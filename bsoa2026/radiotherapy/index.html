@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>body{margin:0}</style></head><body>
+<title>Radiotherapy Review Sources</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600&display=swap">
+<style>
+/* Layout: single reading column — header, key numbers, PRISMA flow, then the searchable source list. Accent comes from the poster this page belongs to. */
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#111827; --muted:#5b6474; --rule:#dde1e8; --soft:#eef1f5;
+  --accent:#6b21a8; --accent-soft:#efe4f8;
+  --display:"Newsreader",Georgia,serif; --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f131a; --card:#171c25; --ink:#e8ebf1; --muted:#9aa3b3; --rule:#2a3140; --soft:#1e2532;
+  --accent:#c99bff; --accent-soft:#222a3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f131a; --card:#171c25; --ink:#e8ebf1; --muted:#9aa3b3; --rule:#2a3140; --soft:#1e2532;
+  --accent:#c99bff; --accent-soft:#222a3a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.kicker{font:600 12px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 clamp(28px,4.6vw,42px)/1.1 var(--display);margin:8px 0 10px;text-wrap:balance}
+h2{font:600 24px/1.2 var(--display);margin:36px 0 12px;text-wrap:balance}
+.dek{color:var(--muted);max-width:70ch;margin:0 0 8px}
+.by{font-size:13.5px;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:22px 0}
+.nums div{background:var(--card);padding:14px 16px;min-width:0}
+.nums b{display:block;font:700 26px/1.1 var(--body);font-variant-numeric:tabular-nums;color:var(--ink)}
+.nums span{font-size:12.5px;color:var(--muted)}
+.flow{display:grid;gap:8px;max-width:720px}
+.flow .box{display:flex;justify-content:space-between;gap:16px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px}
+.flow .box.sub{margin-left:28px;border-left-color:var(--rule);background:var(--soft)}
+.flow .box span{min-width:0}
+.flow .box b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:grid;grid-template-columns:2fr 1fr;gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-top:12px}
+label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+input,select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:7px;padding:8px 10px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 8px}
+.count{font-size:14px;color:var(--muted)} .count b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 13.5px var(--body);border-radius:7px;padding:8px 14px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--card)}
+button.ghost{background:transparent;color:var(--accent)}
+.msg{font-size:13px;color:var(--muted);min-height:1.2em}
+.list{display:grid;gap:8px}
+.rec{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:12px 14px;display:grid;gap:5px;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.id{font:600 12px var(--body);color:var(--muted)}
+.chip{font:600 11px/1 var(--body);padding:4px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.chip.g{background:var(--soft);color:var(--ink)}
+.ti{font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.meta{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+a{color:var(--accent)}
+.more{display:flex;justify-content:center;margin-top:14px}
+.notes{display:grid;gap:6px;font-size:14px;color:var(--muted);max-width:80ch}
+.notes p{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-block;border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:8px 12px;text-decoration:none;font-weight:600;font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--rule);border-radius:9px}
+.extra{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;overflow-x:auto}
+.extra table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+.extra th,.extra td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+.extra th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:640px){.bar{grid-template-columns:1fr}.flow .box.sub{margin-left:12px}}
+</style>
+
+<div class="wrap">
+  <div class="kicker" id="kicker"></div>
+  <h1 id="h1"></h1>
+  <p class="dek" id="dek"></p>
+  <div class="by" id="by"></div>
+  <div class="nums" id="nums"></div>
+
+  <h2 id="flowh">How the sources were found</h2>
+  <div class="flow" id="flow"></div>
+
+  <div id="extraWrap"></div>
+
+  <h2 id="listh">Every included source</h2>
+  <div class="bar" role="search">
+    <label for="q">Search<input id="q" type="search" placeholder="Author, title, finding, country"></label>
+    <label for="cat">Group<select id="cat"><option value="">All groups</option></select></label>
+  </div>
+  <div class="actions">
+    <div class="count" id="count" aria-live="polite">Loading the list…</div>
+    <div class="btns">
+      <button id="dl" type="button" hidden>Download CSV (shown)</button>
+      <button id="dlall" type="button" class="ghost" hidden>Download CSV (all)</button>
+      <button id="copy" type="button" class="ghost">Copy shown records</button>
+    </div>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="list" id="list"></div>
+  <div class="more"><button id="moreBtn" type="button" class="ghost" hidden>Show 50 more</button></div>
+
+  <h2>Notes</h2>
+  <div class="notes" id="notes"></div>
+  <h2 id="linksh">Related pages</h2>
+  <div class="links" id="links"></div>
+</div>
+
+<script>
+let C=null,DATA=[],shown=[],limit=50,downloads=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function csv(rows){return '﻿'+[C.cols,...rows].map(r=>r.map(v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n')}
+function apply(){
+  const q=$('q').value.trim().toLowerCase(),c=$('cat').value;
+  shown=DATA.filter(r=>(!c||r[C.groupCol]===c)&&(!q||r.join(' ').toLowerCase().includes(q)));
+  limit=50;render();
+}
+function render(){
+  $('count').innerHTML=`<b>${shown.length.toLocaleString('en-GB')}</b> of ${DATA.length.toLocaleString('en-GB')} shown`;
+  if(!shown.length){$('list').innerHTML='<div class="empty">No sources match. Clear the group filter or shorten the search.</div>';$('moreBtn').hidden=true;return}
+  const L=C.layout;
+  $('list').innerHTML=shown.slice(0,limit).map(r=>{
+    const chips=L.chips.map((i,k)=>r[i]?`<span class="chip${k?' g':''}">${esc(r[i])}</span>`:'').join('');
+    const meta=L.meta.map(i=>r[i]).filter(Boolean).map(esc).join(' · ');
+    const link=r[L.link]?` · <a href="${esc(r[L.link])}" target="_blank" rel="noopener">Open source</a>`:'';
+    const detail=L.detail!=null&&r[L.detail]?`<div class="meta">${esc(r[L.detail])}</div>`:'';
+    return `<article class="rec"><div class="top"><span class="id">${esc(r[L.id])}</span>${chips}</div><div class="ti">${esc(r[L.title])}</div>${detail}<div class="meta">${meta}${link}</div></article>`}).join('');
+  $('moreBtn').hidden=shown.length<=limit;
+}
+function save(rows,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove();$('msg').textContent='Downloaded '+name+'.';
+}
+$('dl').onclick=()=>save(shown,C.file+'_shown.csv');
+$('dlall').onclick=()=>save(DATA,C.file+'_all.csv');
+$('copy').onclick=async()=>{
+  const text=[C.cols,...shown].map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(text);$('msg').textContent=`Copied ${shown.length} records. Paste into Excel or Google Sheets.`}
+  catch(e){$('msg').textContent='Copy was blocked in this view. Open the page in a browser and try again.'}
+};
+$('moreBtn').onclick=()=>{limit+=50;render()};
+['q','cat'].forEach(id=>$(id).addEventListener('input',apply));
+fetch('data.json').then(r=>r.json()).then(d=>{
+  C=d; DATA=d.rows;
+  $('kicker').textContent=d.kicker; $('h1').textContent=d.title; $('dek').textContent=d.dek; $('by').textContent=d.authors;
+  $('nums').innerHTML=d.numbers.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('');
+  $('flow').innerHTML=d.flow.map(f=>`<div class="box${f[2]?' sub':''}"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('');
+  if(d.extra){$('extraWrap').innerHTML=`<h2>${esc(d.extra.title)}</h2><div class="extra"><table><thead><tr>${d.extra.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${d.extra.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  if(d.listTitle) $('listh').textContent=d.listTitle; if(d.flowTitle) $('flowh').textContent=d.flowTitle;
+  [...new Set(d.rows.map(r=>r[d.groupCol]).filter(Boolean))].sort().forEach(v=>{const o=document.createElement('option');o.textContent=v;$('cat').appendChild(o)});
+  $('notes').innerHTML=d.notes.map(n=>`<p>${esc(n)}</p>`).join('');
+  if(d.links&&d.links.length){$('links').innerHTML=d.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}else{$('linksh').hidden=true}
+  apply();
+}).catch(()=>{$('count').textContent='The list could not be loaded. Reload the page to try again.'});
+$('dl').hidden=false;$('dlall').hidden=false;
+</script>
+
+</body></html>
