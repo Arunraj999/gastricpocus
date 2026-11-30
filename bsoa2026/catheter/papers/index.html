@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>PNC Review Papers</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one working column — header, count strip, filter bar, then the paper list. Utility tool for checking every included record. */
+:root{
+  --paper:#f6f7fb; --card:#ffffff; --ink:#0e1630; --muted:#5d667d; --rule:#dde2ec; --soft:#eef1f8;
+  --cobalt:#2443d1; --cobalt-soft:#e3e8fb; --coral:#d24a28; --coral-soft:#fbe7e1;
+  --display:"Archivo","Inter",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0d1222; --card:#151b2f; --ink:#e7eaf3; --muted:#9aa3b8; --rule:#283152; --soft:#1b2340;
+  --cobalt:#8ea2ff; --cobalt-soft:#1f2a5c; --coral:#ff8a6b; --coral-soft:#3d2219; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1222; --card:#151b2f; --ink:#e7eaf3; --muted:#9aa3b8; --rule:#283152; --soft:#1b2340;
+  --cobalt:#8ea2ff; --cobalt-soft:#1f2a5c; --coral:#ff8a6b; --coral-soft:#3d2219; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 64px}
+.kicker{font:600 12px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+h1{font:800 clamp(28px,5vw,44px)/1.05 var(--display);letter-spacing:-.02em;margin:8px 0 10px;text-wrap:balance}
+.dek{color:var(--muted);max-width:68ch;margin:0 0 6px}
+.by{font-size:13.5px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:24px 0}
+.strip div{background:var(--card);padding:14px 16px}
+.strip b{display:block;font:800 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.strip span{font-size:12.5px;color:var(--muted)}
+.bar{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;align-items:end;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px}
+label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+input,select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:7px;padding:8px 10px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.count{font-size:14px;color:var(--muted)} .count b{color:var(--ink);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 13.5px var(--body);border-radius:7px;padding:8px 14px;cursor:pointer;border:1px solid var(--cobalt);background:var(--cobalt);color:var(--card)}
+button.ghost{background:transparent;color:var(--cobalt)}
+button:disabled{opacity:.5;cursor:default}
+.msg{font-size:13px;color:var(--muted);min-height:1.2em}
+.list{display:grid;gap:8px}
+.rec{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:12px 14px;display:grid;gap:6px;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.id{font:600 12px var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+.ti{font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font:600 11px/1 var(--body);letter-spacing:.04em;padding:4px 7px;border-radius:20px;background:var(--soft);color:var(--ink)}
+.chip.s{background:var(--cobalt-soft);color:var(--cobalt)}
+.chip.t{background:var(--coral-soft);color:var(--coral)}
+details{font-size:13.5px} summary{cursor:pointer;color:var(--cobalt);font-weight:600;width:max-content}
+details p{margin:6px 0 0;max-width:80ch;overflow-wrap:anywhere}
+details p b{color:var(--muted);font-weight:600}
+a{color:var(--cobalt)}
+.more{display:flex;justify-content:center;margin-top:14px}
+.legend{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--rule);padding-top:14px;display:grid;gap:4px;max-width:90ch}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--rule);border-radius:9px}
+@media (max-width:760px){.bar{grid-template-columns:1fr 1fr}.bar label:first-child{grid-column:1/-1}.strip{grid-template-columns:1fr 1fr}}
+</style>
+
+<div class="wrap">
+  <div class="kicker">Scoping review · BSOA Annual Scientific Meeting 2026</div>
+  <h1>Catheter or single shot? Every included paper</h1>
+  <p class="dek">The full list of 1,067 published reports and 319 trial registrations included in the scoping review of peripheral nerve catheter complications and use. Search, filter, open the source, and download the list as a spreadsheet to check our charting.</p>
+  <div class="by"><b>Dr Georgia Halliday (ST7 Anaesthesia), Dr Arun Mohanraj FRCA EDRA</b> · Wrightington, Wigan and Leigh NHS Foundation Trust</div>
+
+  <div class="strip" aria-label="Included records">
+    <div><b>1,067</b><span>published reports (1,045 studies)</span></div>
+    <div><b>319</b><span>trial registrations</span></div>
+    <div><b>14,866</b><span>records screened after deduplication</span></div>
+    <div><b>8</b><span>databases, no language limit</span></div>
+  </div>
+
+  <div class="bar" role="search">
+    <label for="q">Search title, journal, country, finding<input id="q" type="search" placeholder="e.g. interscalene, dislodgement, Japan"></label>
+    <label for="type">Type<select id="type"><option value="">All</option><option>Published</option><option>Trial registration</option></select></label>
+    <label for="stream">Stream<select id="stream"><option value="">All</option><option value="A">A · syntheses</option><option value="B">B · vs single shot</option><option value="C">C · safety</option><option value="D">D · usage</option></select></label>
+    <label for="region">Region<select id="region"><option value="">All</option></select></label>
+    <label for="design">Design<select id="design"><option value="">All</option></select></label>
+  </div>
+
+  <div class="actions">
+    <div class="count" id="count" aria-live="polite">Loading the list…</div>
+    <div class="btns">
+      <button id="dl" type="button" hidden>Download CSV (shown records)</button>
+      <button id="dlall" type="button" class="ghost" hidden>Download CSV (all 1,386)</button>
+      <button id="copy" type="button" class="ghost">Copy shown records</button>
+    </div>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="list" id="list"></div>
+  <div class="more"><button id="moreBtn" type="button" class="ghost" hidden>Show 50 more</button></div>
+
+  <div class="legend">
+    <div><b>Streams.</b> A syntheses and guidelines · B catheter versus single-shot comparisons · C complications and safety · D usage and practice. A study can sit in more than one stream.</div>
+    <div><b>Charting.</b> Data were charted from titles and abstracts; complication text is copied verbatim from the source abstract. Region is taken from the abstract or first-author affiliation, otherwise from the registry or national journal.</div>
+    <div><b>Search.</b> MEDLINE/PubMed, Embase, Emcare, Cochrane Library (CDSR, CENTRAL), Europe PMC, Virtual Health Library, J-STAGE and SciELO. Method: JBI, reported to PRISMA-ScR.</div>
+  </div>
+</div>
+
+<script>
+const COLS=['Record #','Type','Year','Title','Journal / source','Stream(s)','Design','Country','Region','Catheter site(s)','Surgery','n (as reported)','Single-shot comparator','Main finding','Complications (verbatim)','Link'];
+let DATA=[],shown=[],limit=50,downloads=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function csv(rows){return '﻿'+[COLS,...rows].map(r=>r.map(v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n')}
+function fill(sel,vals){vals.forEach(v=>{const o=document.createElement('option');o.textContent=v;sel.appendChild(o)})}
+function apply(){
+  const q=$('q').value.trim().toLowerCase(),t=$('type').value,s=$('stream').value,r=$('region').value,d=$('design').value;
+  shown=DATA.filter(x=>(!t||x[1]===t)&&(!s||x[5].includes(s))&&(!r||x[8]===r)&&(!d||x[6]===d)&&(!q||(x[3]+' '+x[4]+' '+x[7]+' '+x[9]+' '+x[10]+' '+x[13]+' '+x[14]+' '+x[0]).toLowerCase().includes(q)));
+  limit=50;render();
+}
+function render(){
+  $('count').innerHTML=`<b>${shown.length.toLocaleString('en-GB')}</b> of ${DATA.length.toLocaleString('en-GB')} records shown`;
+  if(!shown.length){$('list').innerHTML='<div class="empty">No records match. Clear a filter or shorten the search.</div>';$('moreBtn').hidden=true;return}
+  $('list').innerHTML=shown.slice(0,limit).map(x=>{
+    const streams=x[5]?x[5].split(';').map(v=>`<span class="chip s">${esc(v.trim())}</span>`).join(''):'';
+    const extra=[x[13]&&`<p><b>Main finding.</b> ${esc(x[13])}</p>`,x[14]&&`<p><b>Complications (verbatim).</b> ${esc(x[14])}</p>`,x[11]&&`<p><b>n.</b> ${esc(x[11])}</p>`,x[12]&&`<p><b>Single-shot comparator.</b> ${esc(x[12])}</p>`].filter(Boolean).join('');
+    return `<article class="rec"><div class="top"><span class="id">#${esc(x[0])} · ${esc(x[2])}</span><div class="chips">${x[1]==='Trial registration'?'<span class="chip t">Registration</span>':''}${streams}${x[6]?`<span class="chip">${esc(x[6])}</span>`:''}</div></div>
+      <div class="ti">${esc(x[3])}</div>
+      <div class="meta">${esc(x[4])}${x[7]?' · '+esc(x[7]):''}${x[9]?' · '+esc(x[9]):''}${x[10]?' · '+esc(x[10]):''}${x[15]?` · <a href="${esc(x[15])}" target="_blank" rel="noopener">Open source</a>`:''}</div>
+      ${extra?`<details><summary>Charted data</summary>${extra}</details>`:''}</article>`}).join('');
+  $('moreBtn').hidden=shown.length<=limit;
+}
+function save(rows,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove();$('msg').textContent='Downloaded '+name+'.';
+}
+$('dl').onclick=()=>save(shown,'PNC_included_papers_filtered.csv');
+$('dlall').onclick=()=>save(DATA,'PNC_included_papers_all.csv');
+$('copy').onclick=async()=>{
+  const text=[COLS,...shown].map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(text);$('msg').textContent=`Copied ${shown.length} records. Paste into Excel or Google Sheets.`}
+  catch(e){$('msg').textContent='Copy was blocked in this view. Try the download button or open this page in a browser.'}
+};
+$('moreBtn').onclick=()=>{limit+=50;render()};
+['q','type','stream','region','design'].forEach(id=>$(id).addEventListener('input',apply));
+fetch('papers.json').then(r=>r.json()).then(d=>{
+  DATA=d;
+  fill($('region'),[...new Set(d.map(x=>x[8]).filter(Boolean))].sort());
+  fill($('design'),[...new Set(d.map(x=>x[6]).filter(Boolean))].sort());
+  apply();
+}).catch(()=>{$('count').textContent='The list could not be loaded. Reload the page to try again.'});
+$('dl').hidden=false;$('dlall').hidden=false;
+</script>
+
+</body></html>

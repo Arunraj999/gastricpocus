@@ -1,0 +1,218 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Subsartorial Plexus Search Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an atlas-index tool — slim masthead, tab strip, filter rail over a dense record list. Nerve-yellow marks inclusion. */
+:root{
+  --bg:#F4F6F8; --panel:#FFFFFF; --ink:#18233A; --muted:#5A6577; --rule:#D9DFE7;
+  --accent:#1F4E8C; --nerve:#C98F0E; --nerve-soft:#FBF0D6; --dup:#E9ECF1; --link:#1F4E8C;
+  --display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1522; --panel:#161E2E; --ink:#E6EBF3; --muted:#9AA6B8; --rule:#2A3448;
+  --accent:#8DB4EC; --nerve:#E8B23C; --nerve-soft:#3A2E12; --dup:#222B3B; --link:#9CC0F2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1522; --panel:#161E2E; --ink:#E6EBF3; --muted:#9AA6B8; --rule:#2A3448;
+  --accent:#8DB4EC; --nerve:#E8B23C; --nerve-soft:#3A2E12; --dup:#222B3B; --link:#9CC0F2; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:20px 48px}
+header.mast{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(26px,4vw,38px);line-height:1.1;margin:4px 0 6px;text-wrap:balance}
+.byline{color:var(--muted);font-size:14px}
+.byline em{font-style:italic}
+.toreview{font-size:14px}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--nerve);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:18px 0}
+.stat{background:var(--panel);padding:12px 14px}
+.stat b{display:block;font-family:var(--mono);font-size:22px;font-variant-numeric:tabular-nums;font-weight:500}
+.stat span{font-size:12.5px;color:var(--muted)}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin-bottom:16px}
+nav.tabs button{font:500 14px var(--body);background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:8px 12px;cursor:pointer}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--nerve)}
+.filters{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+@media (max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);min-width:0}
+input,select{font:14px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:8px 9px;width:100%;min-width:0}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:6px 0 10px}
+.pager{display:flex;gap:6px;align-items:center}
+.pager button{font:13px var(--body);background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:5px 10px;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+ol.recs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+ol.recs li{border-bottom:1px solid var(--rule);background:var(--panel)}
+details.rec summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:86px 1fr auto;gap:10px;padding:10px 12px;align-items:start}
+details.rec summary::-webkit-details-marker{display:none}
+.dec{font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 6px;border-radius:3px;text-align:center;border:1px solid var(--rule);color:var(--muted)}
+.dec.INCLUDE{background:var(--nerve-soft);border-color:var(--nerve);color:var(--ink)}
+.dec.DUPLICATE{background:var(--dup)}
+.ttl{min-width:0;overflow-wrap:anywhere}
+.ttl .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.rid{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+@media (max-width:560px){details.rec summary{grid-template-columns:1fr}.rid{white-space:normal}}
+.body{padding:0 12px 14px 108px;font-size:14px}
+@media (max-width:560px){.body{padding-left:12px}}
+.body p{margin:6px 0;max-width:80ch}
+.kv{font-size:13px;color:var(--muted)}
+.kv b{color:var(--ink);font-weight:500}
+.key{background:var(--nerve-soft);border-left:3px solid var(--nerve);padding:6px 10px;margin:8px 0;max-width:80ch}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;background:var(--bg);position:sticky;top:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.code{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere;min-width:280px}
+.flow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.flow{grid-template-columns:1fr}}
+.flow img{background:#fff;border:1px solid var(--rule);width:100%}
+h2{font-family:var(--display);font-weight:650;font-size:22px;margin:24px 0 8px}
+.note{font-size:13px;color:var(--muted);max-width:90ch}
+.loading{padding:30px 12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <div class="eyebrow">Scoping review · search and screening log</div>
+      <h1>Subsartorial Plexus Search Log</h1>
+      <div class="byline">A. Kundu, Dr Arun Mohanraj FRCA EDRA · <em>Wrightington, Wigan and Leigh NHS Foundation Trust</em></div>
+    </div>
+    <div class="toreview" id="reviewlink"></div>
+  </header>
+
+  <section class="stats" aria-label="Totals">
+    <div class="stat"><b>20,164</b><span>records identified (PRISMA-ScR)</span></div>
+    <div class="stat"><b>10,733</b><span>screened after duplicates removed</span></div>
+    <div class="stat"><b>222</b><span>sources of evidence included</span></div>
+    <div class="stat"><b id="s-listed">10,914</b><span>records listed below with decisions</span></div>
+    <div class="stat"><b id="s-abs">—</b><span>with abstract text</span></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="records" id="t-records">Screened records</button>
+    <button role="tab" aria-selected="false" data-tab="flow" id="t-flow">PRISMA-ScR flow</button>
+    <button role="tab" aria-selected="false" data-tab="strings" id="t-strings">Search strategies</button>
+    <button role="tab" aria-selected="false" data-tab="unexported" id="t-unexported">Sets not exported</button>
+  </nav>
+
+  <section id="p-records" role="tabpanel">
+    <div class="filters">
+      <label class="f q" for="q">Search title, abstract, author, journal or ID<input id="q" type="search" placeholder="e.g. vasto-adductor, obturator, 30167824"></label>
+      <label class="f" for="fr">Search round<select id="fr"><option value="">All rounds</option></select></label>
+      <label class="f" for="fd">Database<select id="fd"><option value="">All databases</option></select></label>
+      <label class="f" for="fx">Decision<select id="fx"><option value="">All decisions</option><option>INCLUDE</option><option>EXCLUDE</option><option>DUPLICATE</option></select></label>
+    </div>
+    <div class="meta"><span id="count" aria-live="polite">Loading records…</span>
+      <div class="pager"><button id="prev" type="button">Previous</button><span id="pg"></span><button id="next" type="button">Next</button></div></div>
+    <ol class="recs" id="list"><li class="loading">Loading 10,914 records (about 8 MB)…</li></ol>
+    <p class="note">Each record shows the first reviewer's decision, the exclusion code and a link (PubMed, DOI, Cochrane CENTRAL, VHL or Europe PMC). "Title search" links are used where a record has no public identifier, mostly Embase-only congress abstracts. Codes: A anatomy · B injectate spread · C sensory mapping · D clinical comparison · E review · F motor effects · E1 animal · E2 other structure · E3 efficacy without plane/site data · E4 case report/letter · E5 narrative review · E6 chronic pain · E7 not relevant · E8 registration/congress abstract · E9 preprint · T title-level exclusion · DUP duplicate.</p>
+  </section>
+
+  <section id="p-flow" role="tabpanel" hidden>
+    <div class="flow">
+      <img src="flow.png" alt="PRISMA-ScR flow diagram: 20,155 database and register records and 9 from other methods; 9,422 duplicates removed; 10,733 screened; 997 database reports assessed; 222 sources included.">
+      <div><h2>Numbers by box</h2><div class="tablewrap"><table id="flowtab"></table></div>
+      <p class="note">A random 20% of screened records and of assessed reports is screened independently by a second reviewer; agreement is reported as Cohen's kappa.</p></div>
+    </div>
+  </section>
+
+  <section id="p-strings" role="tabpanel" hidden>
+    <h2>Round 1 — main search</h2><div class="tablewrap"><table id="str1"></table></div>
+    <h2>Round 3 — Embase, CENTRAL and regional databases</h2><div class="tablewrap"><table id="str3"></table></div>
+    <h2>Round 4 — add-on question</h2><div class="tablewrap"><table id="str4"></table></div>
+    <h2>Round 5 — anatomy</h2><div class="tablewrap"><table id="str5"></table></div>
+  </section>
+
+  <section id="p-unexported" role="tabpanel" hidden>
+    <h2>Sets screened inside the database without a per-record export</h2>
+    <p class="note">These records are counted in the flow diagram. They can be regenerated from the strategies above and merged into the list.</p>
+    <div class="tablewrap"><table id="unex"></table></div>
+  </section>
+</div>
+
+<script id="aux" type="application/json">{"Search strings": [["Database", "Query / method", "Hits"], ["PubMed", "(subsartorial[tiab] OR sub-sartorial[tiab] OR subsartorius[tiab] OR \"subsartorial plexus\"[tiab] OR perisartorial[tiab] OR peri-sartorial[tiab] OR parasartorial[tiab] OR para-sartorial[tiab] OR suprasartorial[tiab] OR supra-sartorial[tiab] OR \"adductor canal\"[tiab] OR \"Hunter's canal\"[tiab] OR \"subsartorial canal\"[tiab] OR \"femoral triangle\"[tiab] OR \"saphenous nerve\"[tiab] OR \"nerve to vastus medialis\"[tiab] OR \"nerve to the vastus medialis\"[tiab] OR \"vastus medialis nerve\"[tiab] OR vastoadductor[tiab] OR vasto-adductor[tiab] OR vasoadductor[tiab] OR \"medial femoral cutaneous\"[tiab] OR \"intermediate femoral cutaneous\"[tiab] OR \"anterior femoral cutaneous\"[tiab] OR \"medial cutaneous nerve of the thigh\"[tiab] OR \"infrapatellar branch\"[tiab] OR \"infrapatellar nerve\"[tiab]) AND (block*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab] OR analges*[tiab] OR anatom*[tiab] OR cadaver*[tiab] OR dissection[tiab] OR injectate[tiab] OR dye[tiab] OR sensory[tiab] OR cutaneous[tiab] OR innervation[tiab] OR spread[tiab]) AND english[la]", "2009"], ["PubMed non-English", "(same A AND B string) NOT english[la]", "91"], ["Europe PMC", "(TITLE:subsartorial OR ABSTRACT:subsartorial OR TITLE:\"sub-sartorial\" OR ABSTRACT:\"sub-sartorial\" OR TITLE:subsartorius OR ABSTRACT:subsartorius OR TITLE:\"subsartorial plexus\" OR ABSTRACT:\"subsartorial plexus\" OR TITLE:perisartorial OR ABSTRACT:perisartorial OR TITLE:\"peri-sartorial\" OR ABSTRACT:\"peri-sartorial\" OR TITLE:parasartorial OR ABSTRACT:parasartorial OR TITLE:\"para-sartorial\" OR ABSTRACT:\"para-sartorial\" OR TITLE:suprasartorial OR ABSTRACT:suprasartorial OR TITLE:\"supra-sartorial\" OR ABSTRACT:\"supra-sartorial\" OR TITLE:\"adductor canal\" OR ABSTRACT:\"adductor canal\" OR TITLE:\"Hunter's canal\" OR ABSTRACT:\"Hunter's canal\" OR TITLE:\"subsartorial canal\" OR ABSTRACT:\"subsartorial canal\" OR TITLE:\"femoral triangle\" OR ABSTRACT:\"femoral triangle\" OR TITLE:\"saphenous nerve\" OR ABSTRACT:\"saphenous nerve\" OR TITLE:\"nerve to vastus medialis\" OR ABSTRACT:\"nerve to vastus medialis\" OR TITLE:\"nerve to the vastus medialis\" OR ABSTRACT:\"nerve to the vastus medialis\" OR TITLE:\"vastus medialis nerve\" OR ABSTRACT:\"vastus medialis nerve\" OR TITLE:vastoadductor OR ABSTRACT:vastoadductor OR TITLE:\"vasto-adductor\" OR ABSTRACT:\"vasto-adductor\" OR TITLE:vasoadductor OR ABSTRACT:vasoadductor OR TITLE:\"medial femoral cutaneous\" OR ABSTRACT:\"medial femoral cutaneous\" OR TITLE:\"intermediate femoral cutaneous\" OR ABSTRACT:\"intermediate femoral cutaneous\" OR TITLE:\"anterior femoral cutaneous\" OR ABSTRACT:\"anterior femoral cutaneous\" OR TITLE:\"medial cutaneous nerve of the thigh\" OR ABSTRACT:\"medial cutaneous nerve of the thigh\" OR TITLE:\"infrapatellar branch\" OR ABSTRACT:\"infrapatellar branch\" OR TITLE:\"infrapatellar nerve\" OR ABSTRACT:\"infrapatellar nerve\") AND (TITLE:block* OR ABSTRACT:block* OR TITLE:anesthe* OR ABSTRACT:anesthe* OR TITLE:anaesthe* OR ABSTRACT:anaesthe* OR TITLE:analges* OR ABSTRACT:analges* OR TITLE:anatom* OR ABSTRACT:anatom* OR TITLE:cadaver* OR ABSTRACT:cadaver* OR TITLE:dissection OR ABSTRACT:dissection OR TITLE:injectate OR ABSTRACT:injectate OR TITLE:dye OR ABSTRACT:dye OR TITLE:sensory OR ABSTRACT:sensory OR TITLE:cutaneous OR ABSTRACT:cutaneous OR TITLE:innervation OR ABSTRACT:innervation OR TITLE:spread OR ABSTRACT:spread) AND LANG:\"eng\" AND (SRC:MED OR SRC:PMC OR SRC:AGR OR SRC:CBA OR SRC:ETH OR SRC:CTX OR SRC:HIR OR SRC:PPR)", "2002"], ["Europe PMC non-English", "same string with NOT LANG:\"eng\"", "137"], ["Embase (Ovid)", "10: (subsartorial or sub-sartorial or subsartorius or perisartorial or peri-sartorial or parasartorial or para-sartorial or suprasartorial or supra-sartorial or adductor canal or hunter* canal or femoral triangle or saphenous nerve or nerve to vastus medialis or nerve to the vastus medialis or vastus medialis nerve or vastoadductor or vasto-adductor or vasoadductor or medial femoral cutaneous or intermediate femoral cutaneous or anterior femoral cutaneous or medial cutaneous nerve of the thigh or infrapatellar branch or infrapatellar nerve).ti,ab. or exp adductor canal block/ or exp saphenous nerve/ [5250]\n11: 10 and (block* or anesthe* or anaesthe* or analges* or anatom* or cadaver* or dissection or injectate or dye or sensory or cutaneous or innervation or spread).ti,ab. [4148]\n12: limit 11 to english language [4005]\n13: limit 12 to embase [2365]\n14: 11 not 12 [143]", "4148 (4005 English; 143 non-English)"], ["Cochrane Library", "(subsartorial OR \"sub-sartorial\" OR subsartorius OR perisartorial OR parasartorial OR \"para-sartorial\" OR suprasartorial OR \"adductor canal\" OR \"femoral triangle\" OR \"saphenous nerve\" OR \"nerve to vastus medialis\" OR \"vastus medialis nerve\" OR vastoadductor OR \"vasto-adductor\" OR \"medial femoral cutaneous\" OR \"intermediate femoral cutaneous\" OR \"anterior femoral cutaneous\" OR \"infrapatellar branch\" OR \"infrapatellar nerve\"):ti,ab,kw AND (block* OR anesthe* OR anaesthe* OR analges* OR anatom* OR cadaver* OR dissection OR injectate OR dye OR sensory OR cutaneous OR innervation OR spread):ti,ab,kw", "1 review; 1764 trials; 1 clinical answer"], ["J-STAGE (API)", "Abstract and title fields searched separately for: subsartorial; adductor canal; saphenous nerve; femoral triangle; nerve to vastus medialis; vastoadductor; infrapatellar branch; medial/anterior/intermediate femoral cutaneous; sartorius block; 内転筋管; 伏在神経; 縫工筋; 大腿三角; 内側広筋枝; 膝蓋下枝; 内側大腿皮神経; 前大腿皮神経; 広筋内転筋板; ハンター管", "359 unique"], ["LILACS (VHL)", "LILACS via VHL portal (pesquisa.bvsalud.org); query: (subsartorial OR \"canal aductor\" OR \"canal adutor\" OR \"adductor canal\" OR \"nervio safeno\" OR \"nervo safeno\" OR \"saphenous nerve\" OR \"canal de Hunter\" OR \"triángulo femoral\" OR \"triângulo femoral\" OR \"femoral triangle\" OR \"vasto medial\" OR \"vastus medialis\" OR infrapatelar OR infrapatellar OR \"cutáneo femoral\" OR \"femoral cutaneous\"), filter db=LILACS; n=479", "479"], ["SciELO", "SciELO Search (search.scielo.org), all collections; query: (subsartorial OR \"adductor canal\" OR \"canal aductor\" OR \"canal adutor\" OR \"saphenous nerve\" OR \"nervio safeno\" OR \"nervo safeno\" OR \"femoral triangle\" OR \"triángulo femoral\" OR \"nerve to vastus medialis\" OR \"infrapatellar branch\" OR \"rama infrapatelar\" OR \"femoral cutaneous\"); n=70", "70"], ["KoreaMed", "KoreaMed (koreamed.org) basic search; separate queries: subsartorial(1), adductor canal(26), saphenous nerve(58), femoral triangle(61), vastus medialis nerve(5), nerve to vastus medialis(5), infrapatellar branch, medial femoral cutaneous, anterior femoral cutaneous, vastoadductor, Hunter canal, sartorius; 166 unique records", "166"]], "R3 Search strings": [["Database", "Line", "Exact string", "Hits"], ["Embase (Ovid) 1974 to present", "1", "(subsartorial or sub-sartorial or suprasartorial or supra-sartorial or perisartorial or peri-sartorial or parasartorial or para-sartorial or transsartorial or trans-sartorial).ti,ab,kw.", "126"], ["Embase (Ovid) 1974 to present", "2", "(\"medial femoral cutaneous\" or \"medial cutaneous nerve of the thigh\" or \"medial cutaneous nerve of thigh\" or \"anterior femoral cutaneous\" or \"intermediate femoral cutaneous\" or \"anterior cutaneous branch*\" or \"medial cutaneous nerve*\").ti,ab,kw.", "391"], ["Embase (Ovid) 1974 to present", "3", "(obturator adj5 (knee* or genicular or articular or cutaneous or saphenous or \"adductor canal\" or sartorius or popliteal or subsartorial or patell*)).ti,ab,kw.", "503"], ["Embase (Ovid) 1974 to present", "4", "(\"nerve to vastus medialis\" or \"nerve to the vastus medialis\" or \"vastus medialis nerve*\" or \"vastus medialis branch*\" or vastoadductor or vasto-adductor or \"vasto adductor\").ti,ab,kw.", "127"], ["Embase (Ovid) 1974 to present", "5", "(saphenous adj4 (anatom* or cadaver* or dissect* or branch* or course or variation* or plexus or infrapatellar or communicat*)).ti,ab,kw.  [not used in final union: retrieves saphenous VEIN records]", "1164"], ["Embase (Ovid) 1974 to present", "6", "((saphenous nerve* or infrapatellar branch* or infrapatellar nerve*) and (anatom* or cadaver* or dissect* or variation* or course or plexus or communicat* or territor* or distribution)).ti,ab,kw.", "906"], ["Embase (Ovid) 1974 to present", "7", "((knee* or genicular or patell* or retinacul* or \"joint capsule\" or capsular) adj5 (innervat* or \"nerve supply\" or \"sensory supply\" or \"nerve distribution\" or \"neural supply\" or \"articular branch*\" or \"articular nerve*\")).ti,ab,kw.", "640"], ["Embase (Ovid) 1974 to present", "8", "(\"adductor canal\" or \"femoral triangle\" or \"hunter* canal\" or \"subsartorial canal\" or \"adductor hiatus\").ti,ab,kw.", "2479"], ["Embase (Ovid) 1974 to present", "9", "(cadaver* or dissect* or anatom* or \"sensory map*\" or \"sensory distribution\" or \"cutaneous distribution\" or \"cutaneous anesthesia\" or \"cutaneous anaesthesia\" or dermatom* or volunteer* or spread or dye or \"contrast\" or \"magnetic resonance\" or histolog*).ti,ab,kw. or cadaver/ or anatomy/", "4872787"], ["Embase (Ovid) 1974 to present", "10", "8 and 9", "685"], ["Embase (Ovid) 1974 to present", "11", "1 or 2 or 3 or 4 or 6 or 7 or 10", "2843"], ["Embase (Ovid) 1974 to present", "12", "limit 11 to (human and embase)", "1120"], ["Embase (Ovid) 1974 to present", "13", "limit 11 to embase  [records screened]", "1512"], ["Cochrane Library CENTRAL (Search Manager)", "#14", "(subsartorial OR sub-sartorial OR subsartorius OR suprasartorial OR supra-sartorial OR perisartorial OR peri-sartorial OR parasartorial OR para-sartorial):ti,ab,kw", "177"], ["Cochrane Library CENTRAL (Search Manager)", "#15", "(\"medial femoral cutaneous\" OR \"anterior femoral cutaneous\" OR \"intermediate femoral cutaneous\" OR \"medial cutaneous nerve of the thigh\" OR \"femoral cutaneous nerve\"):ti,ab,kw", "329"], ["Cochrane Library CENTRAL (Search Manager)", "#16", "(\"obturator nerve\" OR \"obturator block\" OR \"obturator nerve block\"):ti,ab,kw AND (knee OR thigh OR saphenous OR \"adductor canal\"):ti,ab,kw", "173"], ["Cochrane Library CENTRAL (Search Manager)", "#17", "(\"nerve to vastus medialis\" OR \"nerve to the vastus medialis\" OR \"vastus medialis nerve\" OR vastoadductor OR \"vasto-adductor\" OR vasoadductor OR \"genicular nerve\" OR \"genicular nerves\" OR \"infrapatellar branch\" OR \"infrapatellar nerve\"):ti,ab,kw", "467"], ["Cochrane Library CENTRAL (Search Manager)", "#18", "(\"adductor canal\" OR \"femoral triangle\" OR \"saphenous nerve\" OR \"subsartorial canal\" OR \"Hunter canal\"):ti,ab,kw AND (sensory OR cutaneous OR pinprick OR mapping OR dermatome OR spread OR dye OR cadaver OR anatomy OR anatomical OR innervation OR volunteer OR volunteers):ti,ab,kw", "544"], ["Cochrane Library CENTRAL (Search Manager)", "#19", "#14 OR #15 OR #16 OR #17 OR #18", "1425"], ["VHL portal (LILACS, IBECS, BINACIS, CUMED)", "L1", "subsartorial OR suprasartorial OR perisartorial OR parasartorial OR transsartorial OR sub-sartorial (all VHL databases)", "2"], ["VHL portal (LILACS, IBECS, BINACIS, CUMED)", "L2", "(safeno OR saphenous OR obturador OR obturatorio OR obturator OR \"canal aductor\" OR \"canal adutor\" OR \"canal de Hunter\" OR \"vasto medial\" OR \"triangulo femoral\" OR \"cutaneo femoral\" OR genicular OR geniculados) AND db:(LILACS OR IBECS OR BINACIS OR CUMED)  [too broad: saphenous vein; not screened]", "2719"], ["VHL portal (LILACS, IBECS, BINACIS, CUMED)", "L3", "(safeno OR saphenous OR obturador OR obturatorio OR obturator OR aductor OR adutor OR adductor OR Hunter OR \"vasto medial\" OR \"vastus medialis\" OR \"triangulo femoral\" OR \"femoral triangle\" OR cutaneo OR cutaneous OR genicular OR geniculados OR sartorio OR sartorius) AND (nervio OR nervo OR nerve OR nervios OR nervos OR nerves OR bloqueo OR bloqueio OR block OR inervacion OR inervacao OR innervation) AND (rodilla OR joelho OR knee OR muslo OR coxa OR thigh) AND db:(LILACS OR IBECS OR BINACIS OR CUMED)  [records screened]", "123"], ["J-STAGE (Japan)", "", "J-STAGE search API (service=3), title+abstract, each term separately: 縫工筋下神経叢 (0); 縫工筋下 (18); 内側大腿皮神経 (7); 前大腿皮神経 (2); 中間大腿皮神経 (3); 閉鎖神経 皮枝 (40); 閉鎖神経 膝関節 (275); 伏在神経 膝蓋下枝 (42); 内側広筋枝 (7); 内側広筋 神経 膝関節 (969); 内転筋管 解剖 (75); 膝関節 神経支配 (1207); 膝関節包 神経 (85); subsartorial (7); medial femoral cutaneous nerve (199); obturator nerve cutaneous branch (35); knee innervation cadaver (31). Up to 200 per term retrieved; 1,000 unique records screened.", "1000"], ["Journals@Ovid Full Text", "", "Journals@Ovid Full Text: (\"subsartorial plexus\" or \"sub-sartorial plexus\" or \"plexus subsartorialis\" or \"subsartorial nerve plexus\").af.  = 46 records (all-fields incl. full text)", "46"], ["Access notes", "", "Embase and Journals@Ovid accessed through the NHS OpenAthens account (Wrightington, Wigan and Leigh NHS Foundation Trust). CENTRAL via the Cochrane Library. Wiley full text of Pannell & Wisco 2011 not covered by the subscription. CNKI/Wanfang (Chinese) and Ichushi-Web (Japanese) not available.", ""]], "R4 Search log": [["Source", "Strategy", "Records"], ["PubMed (MEDLINE), targeted, no language/date limits", "T1 multi-target ACB/FT/saphenous + dual/two-point/added/combined + knee", "268"], ["PubMed", "T2 peri/para/suprasartorial, subsartorial plexus/compartment, TIPS, PASC, Hi-PAC", "24"], ["PubMed", "T3 obturator + ACB/FT/saphenous/femoral + knee", "53"], ["PubMed", "T4 knee + peripheral nerve block + sole/surgical anaesthesia/without general + named nerves", "55"], ["PubMed", "T5 nerve to vastus medialis / medial retinacular nerve + block", "19"], ["PubMed", "T6 medial/anterior/intermediate femoral cutaneous, AFCN + block", "40"], ["PubMed", "Union T1-T6", "425"], ["PubMed (supplementary)", "Term/author checks: \"dual subsartorial\", TIPS, PASC, Kampitak, Johnston, Sonawane, MFCN + ACB/FT, NVM + ACB/FT", "~40 (all already in sets)"], ["Embase (Ovid, 1974 to present)", "1: (ACB or FT or subsartorial or saphenous block) and (dual/double/two-point/triple/added/combin*/supplement*) and knee terms .ti,ab,kw.", "993 (too broad; not used)"], ["Embase", "2: (FT and ACB) or dual adj2 subsartorial or (two/double/dual adj2 point/level/injection/site adj4 ACB/FT/subsartorial/saphenous) or peri-/para-/supra-sartori* or \"triple injection\"; and knee terms", "122"], ["Embase", "3: (obturator or femoral cutaneous or AFCN/IFCN/MFCN or anterior cutaneous) and (ACB or FT or saphenous) and knee terms and block/analges/anesth", "211"], ["Embase", "4: knee terms and femoral and sciatic and obturator and block/anesth", "187"], ["Embase", "5: 2 or 3 or 4 (screened; includes ClinicalTrials.gov records indexed by Embase)", "422"], ["Europe PMC (REST)", "Spanish terms (canal aductor, plexo subsartorial, nervio safeno, vasto medial, triangulo femoral, bloqueo obturador) + rodilla/artroplastia/ligamento cruzado/osteotomia/artroscopia", "14"], ["Europe PMC", "Portuguese terms (canal adutor, nervo safeno, vasto medial, triangulo femoral, nervo obturador, plexo subsartorial) + joelho/artroplastia", "33"], ["Europe PMC", "English concepts restricted to non-English records (NOT LANG:\"eng\")", "49"], ["Europe PMC", "Subsartorial plexus / plexus subsartorialis / peri-, para-, suprasartorial / dual subsartorial / TIPS", "37"], ["Europe PMC", "Block-only: knee/rodilla/joelho + femoral and sciatic and obturator + sole/surgical/exclusive anaesthesia", "88"], ["Crossref (multilingual metadata)", "12 Spanish/Portuguese queries (bloqueo canal aductor rodilla; canal de los aductores artroplastia; plexo subsartorial; bloqueo subsartorial; bloqueio canal adutor joelho; nervio safeno bloqueo rodilla; bloqueo nervio obturador rodilla; bloqueo femoral ciatico obturador rodilla; nervio vasto medial bloqueo; triangulo femoral bloqueo rodilla; inervacion rodilla cadaver; bloqueio nervo obturador joelho) - top 100 by relevance each", "1200 screened"], ["OpenAlex (language filter es, pt, zh, ja, ko, tr, ru, de, fr, it, fa, ar, pl, th, cs, uk, id)", "Attempted", "Not completed (service rate-limited)"], ["LILACS / IBECS / BINACIS / CUMED", "Round-3 string L3 (Spanish/Portuguese/English nerve + block + knee terms) re-screened against the v5 question", "123 re-screened; 1 newly eligible (Geier 2004)"], ["Cochrane CENTRAL", "Round-3 lines #14-#19 (subsartorial/peri/para/suprasartorial; femoral cutaneous; obturator + knee/ACB; NVM/genicular; ACB/FT + sensory/spread/anatomy) re-screened against the v5 question", "1425 re-screened; trials of interest already included or listed as registrations"], ["Spanish/Portuguese web sources (search agent, ~85 searches, each hit screened)", "Medigraphic (Rev Mex Anestesiol, Anestesia en Mexico, Acta Ortop Mex), SciELO (MX, BR, CL, CO, AR, ES, CU, PE, VE), Redalyc, Dialnet, Rev Colomb Anestesiol, Rev Chil Anest, Rev Argent Anestesiol, Rev Argent Artrosc, Braz J Anesthesiol, Rev Bras Ortop, REDAR, Rev Esp Cir Ortop Traumatol, Rev Soc Esp Dolor, Rev Cubana Anestesiol, UNAM/Peru/Nicaragua theses", "See R4 Regional & grey"], ["Other-language web sources (search agent, ~200 searches)", "Chinese (CNKI/Wanfang pages via web, Chinese journals), Japanese (J-STAGE API + web), Korean (KoreaMed/KCI), Thai (ThaiJO), Turkish (DergiPark/TR Dizin/theses), Russian (eLibrary/CyberLeninka, Regional Anesthesia and Acute Pain Management), German, French, Italian, Persian (SID/Magiran/IUMS), Egyptian (EKB), Polish/Czech/Slovak", "See R4 Regional & grey"], ["Not searched directly (no access)", "CNKI/Wanfang/VIP databases, Ichushi-Web, KCI database, SID/Magiran databases, DergiPark search (bot check), BVS portal this round (blocked; LILACS covered by round-3 string)", ""]], "R5 Anatomy round": [["Search / source", "Result", "", ""], ["PubMed anatomy round (6 strategies: MFCN/medial cutaneous; obturator cutaneous/sensory; saphenous branching; plexus terms incl. plexus subsartorius/patellae; canal sensory mapping; medial knee innervation)", "1221 identified; 755 already screened; 466 new; 151 auto-excluded (animal/other organ); 315 titles read; 21 abstracts read", "", ""], ["Europe PMC full-text (BODY) search: \"subsartorial plexus\", \"sub-sartorial plexus\", \"subsartorial nerve plexus\", \"plexus subsartorius\"", "26 records mentioning the plexus anywhere in the text; 16 open-access full texts read", "", ""], ["Journals@Ovid title search for key anatomy papers (full text sought)", "9 records; full text not licensed (abstracts used)", "", ""], ["Publisher full text via OpenAthens (Springer, BMJ/RAPM)", "Not licensed for Fonkoue 2019 and Burckett-St Laurant 2016; abstracts used", "", ""], ["Older German/English anatomy without abstracts (Sirang 1972; Purner 1971; Polacek 1963; Ehler 1959; Gardner 1948)", "Identified; full text not accessible; not used for numbers", "", ""], ["", "", "", ""], ["Study", "Citation", "Code", "Relevant content"], ["Ly 2024", "Cureus 16:e60849; PMID 38910653", "B/C", "4 TKA patients: subsartorial spread with medial cutaneous (+/- obturator) sensory loss and lower opioid use (20, 7.5 vs 75, 118.75 MME)"], ["Tran 2021", "Phys Med Rehabil Clin N Am 32:767; PMID 34593142", "E", "Knee innervation review: variation in supply by saphenous, anterior obturator and common fibular nerves"], ["Kull 2024", "J Clin Anesth 93:111355; PMID 38134484", "D", "RCT n=50 medial opening-wedge HTO: femoral vs sciatic block, 24-h morphine 24 vs 24 mg; tibia innervated by femoral anteriorly and sciatic posteriorly"], ["Infrapatellar saphenous neuralgia diagnostics 2022", "PMID 34342695 (PMC8330472)", "E", "IPBSN-MFCN communications form the infrapatellar subsartorial plexus; deep medial pain mainly via MRN"], ["Costa 2025 review", "Saudi J Anaesth 19(2); PMID 40255353", "E", "Catalogue of SSP-labelled techniques and their definitions (Swenson 2015: MRN + IPBSN between sartorius and VM)"]], "Records not exported": [["Record sets screened inside the database interface without a per-record export", "", "", "", ""], ["These counts are in the PRISMA flow; the records can be regenerated from the exact strings in \"Search strings\" / \"R3 Search strings\" and exported on request.", "", "", "", ""], ["", "", "", "", ""], ["Round / database", "Records", "How they were handled", "Where they appear in PRISMA", "How to obtain a per-record list"], ["R1 Embase (Ovid) - English", "4005", "1,640 also in MEDLINE removed with \"limit to Embase\"; 1,586 exact-title duplicates of PubMed/Europe PMC; 46 vein titles auto-excluded; 733 titles read in the Ovid interface, 18 taken to abstract, 11 excluded, 7 included (included records are listed in \"Included studies\").", "Round 1 identification / duplicates / title exclusions", "Re-run Embase lines 12-13 (\"Search strings\") in Ovid via OpenAthens and export as RIS/CSV; we can merge the export into \"All screened records\"."], ["R1 Cochrane Library (CENTRAL + CDSR)", "1766", "496 records indexed from PubMed/Embase removed as duplicates; 1,268 registry/conference records excluded (E8; trials of interest in \"Registered & new trials\"); journal-only trials counted via Embase.", "Round 1", "Cochrane Library Search Manager: re-run the saved string and export (RIS). Round-3 CENTRAL records ARE listed individually."], ["R1 LILACS (VHL portal)", "479", "Screened in the portal; 7 duplicates; 468 excluded by code (see \"Regional & Cochrane\"); 4 included (listed).", "Round 1", "VHL portal export (CSV/RIS) with the round-1 string. Round-3 VHL records ARE listed individually."], ["R1 SciELO", "70", "Screened in the portal; 5 duplicates; 65 excluded by code (see \"Regional & Cochrane\").", "Round 1", "SciELO search export."], ["R1 KoreaMed", "166", "Screened in the portal; 5 duplicates; 161 excluded by code (see \"Regional & Cochrane\").", "Round 1", "KoreaMed search export."], ["R1 Europe PMC - non-English", "137", "88 duplicates of the PubMed non-English set; 49 unique records listed in the Non-English log.", "Round 1", "Already listed (unique records)."], ["R2 anatomy update - duplicates", "878", "Matched to the round-1 PubMed record set (already listed under R1). 423 of the 429 new records have stored metadata and are listed; 6 lacked stored metadata.", "Round 2", "Re-run the 8 anatomy strategies (\"Anatomy update\") in PubMed."], ["R4 duplicates", "977", "437 already screened in rounds 1-3 + 540 duplicates within round 4 (listed once, under their first appearance).", "Round 4", "Not needed (duplicates)."], ["R5 duplicates", "755", "Already screened in rounds 1-4 (listed under the earlier round).", "Round 5", "Not needed (duplicates)."], ["R5 Europe PMC full-text mentions", "26", "16 open-access full texts read; 10 not retrievable; includes listed in \"R5 Anatomy round\".", "Round 5", "Europe PMC BODY search strings in \"R5 Anatomy round\"."]], "PRISMA-ScR flow": [["PRISMA-ScR flow diagram - numbers", "", "", ""], ["All numbers derive from the \"PRISMA\" sheet (rounds 1-6). Arithmetic checks are formulas.", "", "", ""], ["", "", "", ""], ["Box", "Databases and registers", "Other methods", "Source / derivation"], ["Records identified", "20155", "9", "Databases/registers: PRISMA rounds 1-5 total (C113). Other methods: 6 regional/multilingual web records (round 4) + 3 citation-tracked/author-supplied (round 6)"], ["Duplicate records removed before screening", "9422", "0", "R1 5,848 + R2 878 + R3 964 + R4 977 + R5 755"], ["Records screened (title/abstract)", "10733", "13", "R1 5,379 + R2 429 + R3 3,142 + R4 1,291 + R5 466 + R5 Europe PMC full-text 26. Other methods: 9 + 4 earlier-round records re-assessed after the question was refined"], ["Records excluded at title/abstract", "9726", "0", "R1 5,164 + R2 410 + R3 3,135 (title+abstract combined) + R4 572 (title) + R5 445"], ["Reports sought for retrieval", "1007", "13", "Screened minus excluded"], ["Reports not retrieved", "10", "2", "Europe PMC full-text records without open-access text (10); Drüner 1927 and Jeletsky 1931 (2)"], ["Reports assessed for eligibility", "997", "11", "R1 215 + R2 19 + R3 7 + R4 719 + R5 37 (21 abstracts + 16 full texts)"], ["Reports excluded with reasons", "785", "1", "E3 235; E8 207; E2 90; E6 87; E4 61; E7 45; E5 30; E1 26; duplicate report 4. Other: Grossi 2022 congress abstract"], ["Sources of evidence included", "212", "10", "Total 222 (= \"PRISMA\" C114). Other methods: 6 regional + 4 re-assessed. Textbooks (3) reported separately"], ["", "", "", ""], ["Check (should be 0): screened - excluded - not retrieved - excluded at eligibility - included", "0", "", ""], ["Check (should be 0): identified - duplicates - screened", "0", "", ""]]}</script>
+<script>
+(function(){
+  const AUX = JSON.parse(document.getElementById('aux').textContent);
+  const REVIEW_URL = '/bsoa2026/subsartorial/';
+  if (REVIEW_URL.startsWith('http')) document.getElementById('reviewlink').innerHTML = '<a href="'+REVIEW_URL+'">Read the full review</a>';
+  const ROUND = {1:'R1 main search',2:'R2 anatomy update',3:'R3 Embase, CENTRAL, regional',4:'R4 add-on question',5:'R5 anatomy round'};
+  const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // tabs
+  document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', x===b ? 'true':'false'));
+    ['records','flow','strings','unexported'].forEach(t => document.getElementById('p-'+t).hidden = (t!==b.dataset.tab));
+  }));
+  function table(id, rows, opts){
+    opts = opts||{};
+    const el = document.getElementById(id); if(!el || !rows || !rows.length) return;
+    const head = rows[0], body = rows.slice(1).filter(r => r.some(c => c));
+    el.innerHTML = '<thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+      body.map(r => '<tr>'+r.map((c,i)=>{
+        const cls = (opts.code||[]).includes(i) ? 'code' : (/^[=\d,.\s-]+$/.test(c) && c.trim() ? 'num' : '');
+        return '<td class="'+cls+'">'+esc(c)+'</td>';}).join('')+'</tr>').join('')+'</tbody>';
+  }
+  const flow = AUX['PRISMA-ScR flow'].slice(3).filter(r=>r[0] && !r[0].startsWith('Check'));
+  table('flowtab', flow.map(r=>r.slice(0,3)));
+  table('str1', AUX['Search strings'], {code:[1]});
+  table('str3', AUX['R3 Search strings'], {code:[2]});
+  table('str4', AUX['R4 Search log']);
+  table('str5', AUX['R5 Anatomy round'].slice(0,8));
+  table('unex', AUX['Records not exported'].slice(3));
+
+  // records
+  let RECS = [], IDX = [], view = [], page = 0; const PER = 50;
+  const q = document.getElementById('q'), fr = document.getElementById('fr'), fd = document.getElementById('fd'), fx = document.getElementById('fx');
+  fetch('records.json').then(r => r.json()).then(data => {
+    RECS = data;
+    IDX = data.map(r => (r[2]+' '+r[3]+' '+r[4]+' '+r[5]+' '+r[6]+' '+r[13]+' '+r[14]).toLowerCase());
+    Object.keys(ROUND).forEach(k => fr.insertAdjacentHTML('beforeend','<option value="'+k+'">'+ROUND[k]+'</option>'));
+    [...new Set(data.map(r=>r[1]))].sort().forEach(d => fd.insertAdjacentHTML('beforeend','<option>'+esc(d)+'</option>'));
+    document.getElementById('s-listed').textContent = data.length.toLocaleString('en-GB');
+    document.getElementById('s-abs').textContent = data.filter(r=>r[13]).length.toLocaleString('en-GB');
+    apply();
+  }).catch(() => { document.getElementById('list').innerHTML = '<li class="loading">The record file could not be loaded. Reload the page to try again.</li>'; });
+  let t; [q,fr,fd,fx].forEach(el => el.addEventListener('input', () => { clearTimeout(t); t = setTimeout(()=>{page=0;apply();}, 180); }));
+  function apply(){
+    const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const R = fr.value, D = fd.value, X = fx.value;
+    view = [];
+    for (let i=0;i<RECS.length;i++){
+      const r = RECS[i];
+      if (R && String(r[0])!==R) continue;
+      if (D && r[1]!==D) continue;
+      if (X && r[8]!==X) continue;
+      if (terms.length && !terms.every(w => IDX[i].includes(w))) continue;
+      view.push(i);
+    }
+    render();
+  }
+  function render(){
+    const n = view.length, pages = Math.max(1, Math.ceil(n/PER));
+    page = Math.min(page, pages-1);
+    document.getElementById('count').textContent = n.toLocaleString('en-GB')+' records match';
+    document.getElementById('pg').textContent = 'Page '+(page+1)+' of '+pages;
+    document.getElementById('prev').disabled = page===0; document.getElementById('next').disabled = page>=pages-1;
+    const out = view.slice(page*PER, page*PER+PER).map(i => {
+      const r = RECS[i];
+      const sub = [r[4], r[5], r[3], r[7]].filter(Boolean).map(esc).join(' · ');
+      const link = r[11] ? '<a href="'+esc(r[11])+'" target="_blank" rel="noopener">Open record ('+esc(r[12]||'link')+')</a>' : 'No public link';
+      return '<li><details class="rec"><summary><span class="dec '+esc(r[8])+'">'+esc(r[8]==='DUPLICATE'?'Duplicate':r[8].toLowerCase())+'</span>'+
+        '<span class="ttl">'+esc(r[6]||'(no title)')+'<span class="sub">'+sub+'</span></span><span class="rid">'+esc(ROUND[r[0]].split(' ')[0])+' · '+esc(r[1])+'</span></summary>'+
+        '<div class="body"><p class="kv"><b>ID</b> '+esc(r[2])+' &nbsp; <b>Code</b> '+esc(r[9])+' &nbsp; <b>Reason</b> '+esc(r[10])+'</p>'+
+        (r[14] ? '<div class="key"><b>Charted data:</b> '+esc(r[14])+'</div>' : '')+
+        '<p>'+(r[13] ? esc(r[13]) : '<span class="kv">Abstract not in the exported record. Open the link.</span>')+'</p><p>'+link+'</p></div></details></li>';
+    }).join('');
+    document.getElementById('list').innerHTML = out || '<li class="loading">No records match these filters. Clear the search box or choose "All".</li>';
+  }
+  document.getElementById('prev').addEventListener('click', ()=>{page--;render();window.scrollTo({top:document.getElementById('p-records').offsetTop-10});});
+  document.getElementById('next').addEventListener('click', ()=>{page++;render();window.scrollTo({top:document.getElementById('p-records').offsetTop-10});});
+})();
+</script>
+
+</body></html>
