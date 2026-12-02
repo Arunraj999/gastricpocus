@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastric ultrasound: interactive tutorial · NORA²</title>
+<meta name="description" content="Interactive gastric ultrasound tutorial: positioning adults, pregnant women and children, why the antrum is scanned, the five layers of the antral wall, and live simulated scans of the empty, clear-fluid, thick-fluid and solid stomach.">
+<meta name="theme-color" content="#0A1B3D">
+<meta property="og:title" content="Gastric ultrasound: interactive tutorial">
+<meta property="og:description" content="Position the patient, see the stomach contents move, and read the antrum on a live simulated scanner.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/brand/nora2-logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=87">
+<style>
+.gt-two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:920px){.gt-two{grid-template-columns:1fr}}
+.gt-stage{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(900px 500px at 70% 0%,#163a7a,#0a1b3d 70%);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.gt-stage canvas{display:block;width:100%;height:auto;cursor:grab}
+.gt-tag{position:absolute;left:12px;top:12px;font:700 12px var(--body);padding:5px 10px;border-radius:999px;background:#F6B92B;color:#0A1B3D}
+.gt-read{position:absolute;right:12px;top:12px;font:600 12.5px var(--mono);padding:8px 11px;border-radius:10px;background:rgba(5,14,36,.82);color:#fff;border:1px solid rgba(255,255,255,.16);min-width:190px}
+.gt-read b{color:#3ee6c8}.gt-bar{height:6px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:6px;overflow:hidden}.gt-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fb6e8,#3ee6c8);transition:width .2s}
+.gt-hint{position:absolute;left:12px;bottom:10px;font:500 12px var(--body);color:rgba(255,255,255,.75)}
+.gt-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.gt-ctl .btn{padding:9px 15px;font-size:.86rem}
+.gt-ctl .btn.on{background:linear-gradient(135deg,#1B56E0,#0E3BB0);border-color:transparent;color:#fff}
+.gt-ctl label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem}
+.gt-ctl input[type=range]{accent-color:#11B8A8;width:190px}
+.gt-panel{border-radius:16px;padding:20px 22px;background:var(--card);border:1px solid var(--hair)}
+.gt-panel h3{margin:0 0 8px}.gt-panel dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.93rem}
+.gt-panel dt{font-weight:700;color:#F6B92B}.gt-panel dd{margin:0}
+.gt-svg{width:100%;height:auto;display:block}
+.gt-svg .rg{cursor:pointer;transition:opacity .2s,filter .2s}.gt-svg .rg:hover,.gt-svg .rg.hi{filter:brightness(1.18) drop-shadow(0 0 6px rgba(246,185,43,.6))}
+.gt-svg text{font-family:var(--body);font-weight:700}
+.gt-why{display:grid;gap:12px}
+.gt-why .fact{padding:16px 18px}.gt-why .fact h3{font-size:1.02rem;margin:4px 0 6px}
+.gt-layers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center}
+@media(max-width:860px){.gt-layers{grid-template-columns:1fr}}
+.gt-lay{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gt-lay li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:11px 14px;border-radius:12px;border:1px solid var(--hair);cursor:pointer;transition:background .15s,border-color .15s}
+.gt-lay li.hi{background:rgba(246,185,43,.12);border-color:#F6B92B}
+.gt-lay .sw{width:28px;height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.3)}
+.gt-lay b{display:block}.gt-lay span{font-size:.9rem;color:var(--mute)}
+.gscan-wrap{max-width:900px;margin:0 auto}#scanner .gt-ctl,#scanner .gt-cap,#scanner .gt-quiz{max-width:900px;margin-left:auto;margin-right:auto}
+.gscan{position:relative;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.14)}
+.gscan canvas{display:block;width:100%;height:auto}.gs-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gt-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#05070d;color:#9fb2d8;font:500 12px var(--mono);border-bottom:1px solid rgba(255,255,255,.08)}
+.gt-head b{color:#fff}
+.gt-states{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+@media(max-width:640px){.gt-states{grid-template-columns:repeat(2,1fr)}}
+.gt-states button{font:700 .9rem var(--body);padding:12px 10px;border-radius:12px;border:1.5px solid var(--hair);background:var(--card);color:inherit;cursor:pointer;text-align:left}
+.gt-states button small{display:block;font-weight:500;color:var(--mute);margin-top:3px}
+.gt-states button.on{border-color:#F6B92B;background:rgba(246,185,43,.14)}
+.gt-cap{min-height:3.2em}.gt-quiz{margin-top:10px;padding:14px 16px;border-radius:12px;border:1px dashed #3ee6c8;display:none}
+.gt-quiz.on{display:block}.gt-quiz .ok{color:#3ee6c8;font-weight:700}.gt-quiz .no{color:#ff8a8a;font-weight:700}
+.gt-small{font-size:.82rem;color:var(--mute);margin-top:8px}
+</style>
+</head>
+<body data-page="pocus">
+<div id="site-header"></div>
+<main>
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / <a href="pocus.html">POCUS</a> / <a href="pocus-gastric.html">Gastric</a> / Interactive tutorial</p><h1>Gastric ultrasound: interactive tutorial</h1><p class="lede">Position the patient, watch the stomach contents move with gravity, learn why the antrum is the window, and read it on a live scanner.</p><div class="cta"><a class="btn y" href="pocus-gastric.html">Gastric guide</a> <a class="btn k" href="gastric-tutorial.html">Interactive tutorial</a> <a class="btn" href="gastric-summary.html">Combined summary</a> <a class="btn" href="gastric-videos.html">Video tutorial</a> <a class="btn" href="gastric-populations.html">Patient groups</a> <a class="btn" href="gastric-calculator.html">Volume calculator</a> <a class="btn" href="gastric-quiz.html">Quiz</a> <a class="btn" href="gastric-evidence.html">Evidence summary</a> <a class="btn" href="gastric-references.html">References</a></div><p style="margin-top:10px"><b>Draft for clinical sign-off.</b> Compiled 2 December 2026 by Dr Arun Mohanraj FRCA EDRA, Wrightington, Wigan and Leigh NHS Foundation Trust.</p></div></div>
+
+<section id="position" style="padding-top:40px"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Step 1</p><h2>Position the patient</h2><p class="lede">Scan first supine or semi-recumbent, then turn the patient onto the right side. Watch where the fluid goes.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-3">3</a></p></div>
+<div class="gt-ctl" id="pt-kind"><button class="btn on" data-k="adult" type="button">Adult</button><button class="btn" data-k="preg" type="button">Pregnancy, third trimester</button><button class="btn" data-k="child" type="button">Child</button></div>
+<div class="gt-two">
+<div>
+<div class="gt-stage" id="pt-stage"><span class="gt-tag" id="pt-tag">Supine</span><div class="gt-read"><span id="pt-read-t">Fluid reaching the antrum</span> <b id="pt-read">0%</b><div class="gt-bar"><i id="pt-bar"></i></div></div><span class="gt-hint">Drag to turn the view</span></div>
+<div class="gt-ctl"><button class="btn on" id="pt-sup" type="button">Supine</button><button class="btn" id="pt-rld" type="button">Right lateral</button>
+<label>Turn <input type="range" id="pt-roll" min="0" max="90" value="0"></label>
+<label>Stomach contents <input type="range" id="pt-fill" min="8" max="60" value="30"></label>
+<button class="btn on" id="pt-xray" type="button">See the stomach</button></div>
+<p class="gt-small">The fluid level stays level with the floor while the body turns. In the supine position the fluid lies in the fundus and body, at the back; on the right side it runs into the antrum, which is now the lowest part of the stomach. Schematic stomach; body surface from BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan.</p>
+</div>
+<div class="gt-panel" id="pt-panel"></div>
+</div>
+</div></section>
+
+<section class="band ink" id="antrum"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Step 2</p><h2>The stomach, and why we scan the antrum</h2><p class="lede">Touch a region to name it. The dashed line is the sagittal plane of the probe in the epigastrium.</p></div>
+<div class="gt-two">
+<div class="gt-stage" style="background:radial-gradient(700px 420px at 60% 20%,#173f86,#0a1b3d 75%);padding:10px">
+<svg class="gt-svg" id="st-svg" viewBox="0 0 640 470" role="img" aria-label="Stomach in the frontal view with the antrum highlighted">
+<defs>
+<linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6b4a2"/><stop offset="1" stop-color="#d9786a"/></linearGradient>
+<linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f0a531"/></linearGradient>
+<linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c0a8"/><stop offset="1" stop-color="#e49580"/></linearGradient>
+<clipPath id="stClip"><path id="stPath" d="M318,8 L340,8 C341,48 346,72 356,92 C372,58 414,42 458,52 C516,66 544,126 541,200 C538,280 506,350 432,374 C362,396 280,390 222,356 C200,343 184,328 172,312 L160,306 C140,304 120,302 102,304 C82,310 72,334 74,400 L42,400 C40,330 50,288 94,276 C120,270 146,272 162,276 L176,280 C208,292 244,300 274,290 C300,280 310,254 314,224 C318,186 314,136 312,104 C310,66 314,36 318,8 Z"/></clipPath>
+</defs>
+<g clip-path="url(#stClip)">
+<rect x="0" y="0" width="640" height="470" fill="url(#gW)"/>
+<g class="rg" data-r="fundus"><path d="M300,0 L640,0 L640,108 L356,108 Z" fill="url(#gF)"/></g>
+<g class="rg" data-r="body"><path d="M300,108 L640,108 L640,470 L290,470 L296,250 Z" fill="#e88f7c"/></g>
+<g class="rg" data-r="antrum"><path d="M296,250 L290,470 L172,470 L172,250 Z" fill="url(#gA)"/></g>
+<g class="rg" data-r="pylorus"><path d="M150,250 L176,250 L176,470 L150,470 Z" fill="#c75a4a"/></g>
+<g class="rg" data-r="duodenum"><path d="M0,250 L150,250 L150,470 L0,470 Z" fill="#e7a27d"/></g>
+<g fill="none" stroke="rgba(120,30,30,.35)" stroke-width="3" stroke-linecap="round"><path d="M380,150 C420,190 400,240 440,280"/><path d="M420,130 C460,180 440,230 480,270"/><path d="M350,190 C380,230 360,280 400,320"/><path d="M460,150 C500,200 480,260 500,300"/><path d="M230,320 C260,330 280,322 300,336"/><path d="M215,300 C245,312 270,305 290,316"/></g>
+</g>
+<path d="M318,8 L340,8 C341,48 346,72 356,92 C372,58 414,42 458,52 C516,66 544,126 541,200 C538,280 506,350 432,374 C362,396 280,390 222,356 C200,343 184,328 172,312 L160,306 C140,304 120,302 102,304 C82,310 72,334 74,400 L42,400 C40,330 50,288 94,276 C120,270 146,272 162,276 L176,280 C208,292 244,300 274,290 C300,280 310,254 314,224 C318,186 314,136 312,104 C310,66 314,36 318,8 Z" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/>
+<rect x="158" y="272" width="12" height="40" rx="5" fill="#9e3b30" stroke="#fff" stroke-opacity=".6"/>
+<line x1="232" y1="40" x2="232" y2="450" stroke="#3ee6c8" stroke-width="3" stroke-dasharray="10 8"/>
+<rect x="208" y="16" width="48" height="22" rx="6" fill="#dfe6f2"/><rect x="224" y="2" width="16" height="16" rx="3" fill="#dfe6f2"/>
+<g font-size="15" fill="#fff">
+<text x="356" y="26">Oesophagus</text><line x1="352" y1="22" x2="330" y2="40" stroke="#fff" stroke-opacity=".7"/>
+<text x="362" y="104">Cardia</text>
+<text x="470" y="40">Fundus</text>
+<text x="470" y="230">Body</text>
+<text x="560" y="150" font-size="13" fill="#cfe0ff">Greater</text><text x="560" y="166" font-size="13" fill="#cfe0ff">curvature</text>
+<text x="322" y="200" font-size="13" fill="#cfe0ff">Lesser</text><text x="322" y="216" font-size="13" fill="#cfe0ff">curvature</text>
+<text x="300" y="268" font-size="13" fill="#cfe0ff">Angular incisure</text>
+<text x="236" y="352" fill="#0A1B3D" font-size="17" text-anchor="middle">Antrum</text>
+<text x="96" y="252">Pylorus</text><line x1="140" y1="256" x2="160" y2="276" stroke="#fff" stroke-opacity=".7"/>
+<text x="10" y="430">Duodenum</text>
+<text x="244" y="58" font-size="13" fill="#3ee6c8">Probe plane</text>
+</g>
+<g font-size="13" fill="#9fb2d8"><text x="12" y="22">Patient’s right</text><text x="628" y="462" text-anchor="end">Patient’s left</text></g>
+</svg>
+<p class="gt-small" id="st-cap" style="color:#dfe6f5;margin:6px 8px 4px">Antrum: the distal stomach between the angular incisure and the pylorus. It lies just under the left lobe of the liver, in front of the pancreas.</p>
+</div>
+<div class="gt-why">
+<div class="fact"><span class="chip gl">Most reliable</span><h3>The antrum gives the most reliable measure</h3><p>In volunteers scanned in five prandial states, the antrum gave the most reliable quantitative information; the fundus was the part least amenable to imaging and measurement.<a class="cite" href="#ref-1">1</a></p></div>
+<div class="fact"><span class="chip gl">Tracks volume</span><h3>Its area rises with the volume</h3><p>Antral cross-sectional area rose close to linearly with volumes up to 300 mL, particularly in the right lateral position.<a class="cite" href="#ref-1">1</a> A volume model built on it was then checked against fluid suctioned at gastroscopy.<a class="cite" href="#ref-4">4</a></p></div>
+<div class="fact"><span class="chip gl">Gravity</span><h3>The right lateral position fills it</h3><p>Turned onto the right side, the antrum becomes the dependent part of the stomach. Fluid seen only in that position is grade 1; fluid seen in both positions is grade 2.<a class="cite" href="#ref-3">3</a></p></div>
+<div class="fact"><span class="chip gl">Landmarks</span><h3>It sits in a fixed frame</h3><p>The antrum lies between the left lobe of the liver in front and the pancreas behind, at the level of the aorta or the inferior vena cava, so the same plane can be found each time.<a class="cite" href="#ref-2">2</a></p></div>
+<div class="fact"><span class="chip gl">Children and pregnancy</span><h3>The same window works</h3><p>In children the antral area matched gastric volume on MRI best in the right lateral position.<a class="cite" href="#ref-6">6</a><a class="cite" href="#ref-7">7</a> In the third trimester, anaesthetists agreed on the antral content with a kappa of 0.74.<a class="cite" href="#ref-8">8</a></p></div>
+</div>
+</div>
+</div></section>
+
+<section id="layers"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Step 3</p><h2>The antral wall: five layers on ultrasound</h2><p class="lede">Bright, dark, bright, dark, bright. Touch a layer to follow it from the wall to the scan.<a class="cite" href="#ref-5">5</a></p></div>
+<div class="gt-layers">
+<div class="gt-stage" style="padding:16px;background:radial-gradient(600px 400px at 40% 30%,#173f86,#0a1b3d 75%)">
+<svg class="gt-svg" id="ly-svg" viewBox="0 0 620 330" role="img" aria-label="Antral wall layers: rings, histology bands and echogenicity">
+<defs><radialGradient id="lum" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2a0f2c"/><stop offset="1" stop-color="#7a2f5d"/></radialGradient></defs>
+<g id="ly-rings" transform="translate(165,165)"></g>
+<g id="ly-strip" transform="translate(350,20)"></g>
+<text x="165" y="318" text-anchor="middle" fill="#cfe0ff" font-size="13">Cross-section of the antrum</text>
+<text x="380" y="318" text-anchor="middle" fill="#cfe0ff" font-size="13">Tissue</text>
+<text x="470" y="318" text-anchor="middle" fill="#cfe0ff" font-size="13">Ultrasound</text>
+<text x="555" y="318" text-anchor="middle" fill="#cfe0ff" font-size="13">Echo</text>
+</svg>
+</div>
+<div>
+<ul class="gt-lay" id="ly-list"></ul>
+<p class="gt-small">Measure the area at the outer bright line, the serosa, so the whole wall is included.<a class="cite" href="#ref-4">4</a> The layer pattern follows the histological correlation of gastrointestinal ultrasound images.<a class="cite" href="#ref-5">5</a></p>
+</div>
+</div>
+</div></section>
+
+<section class="band ink" id="scanner"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Step 4</p><h2>Four appearances, live</h2><p class="lede">A moving scan in the sagittal epigastric plane: the patient breathes and the antrum contracts. Switch the content, the position and the labels, or test yourself.<a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-9">9</a></p></div>
+<div class="gt-states" id="sc-states">
+<button type="button" class="on" data-s="empty">A · Empty<small>Bull’s eye</small></button>
+<button type="button" data-s="fluid">B · Clear fluid<small>Dark, round</small></button>
+<button type="button" data-s="milk">C · Thick fluid<small>Uniformly bright</small></button>
+<button type="button" data-s="solid">D · Solid<small>Frosted glass</small></button>
+</div>
+<div class="gscan-wrap"><div class="gt-head"><span><b>NORA² scanner</b> · curved array 2–5 MHz · depth 15 cm</span><span id="sc-pos-t">Right lateral</span></div><div id="sc"></div></div>
+<div class="gt-ctl">
+<button class="btn" id="sc-sup" type="button">Supine</button><button class="btn on" id="sc-rld" type="button">Right lateral</button>
+<button class="btn on" id="sc-lab" type="button">Labels</button><button class="btn" id="sc-frz" type="button">Freeze</button><button class="btn" id="sc-meas" type="button">Measure the area</button>
+<label>Gain <input type="range" id="sc-gain" min="60" max="160" value="100"></label>
+<button class="btn k" id="sc-quiz" type="button">Test yourself</button>
+</div>
+<p class="gt-cap" id="sc-cap"></p>
+<div class="gt-quiz" id="sc-q"><p><b>What does this antrum contain?</b></p><div class="gt-ctl" id="sc-qa"><button class="btn" data-a="empty" type="button">Empty</button><button class="btn" data-a="fluid" type="button">Clear fluid</button><button class="btn" data-a="milk" type="button">Thick fluid</button><button class="btn" data-a="solid" type="button">Solid</button></div><p id="sc-qr"></p></div>
+<p class="gt-small">Simulated in real time by NORA²; not a recording of a patient. The measured area uses two perpendicular diameters (area = π × CC × AP / 4), one of the two methods that agree in practice; the volume calculator turns the right lateral area into a volume.<a class="cite" href="#ref-10">10</a> <a href="gastric-calculator.html">Open the volume calculator</a>.</p>
+</div></section>
+
+<section><div class="wrap"><h2>References</h2><ol class="refs">
+<li id="ref-1">Perlas A, Chan VW, Lupu CM, Mitsakakis N, Hanbidge A. Ultrasound assessment of gastric content and volume. Anesthesiology 2009; 111: 82-9. <a href="https://doi.org/10.1097/ALN.0b013e3181a97250" target="_blank" rel="noopener">https://doi.org/10.1097/ALN.0b013e3181a97250</a></li>
+<li id="ref-2">Van de Putte P, Perlas A. Ultrasound assessment of gastric content and volume. Br J Anaesth 2014; 113: 12-22. <a href="https://doi.org/10.1093/bja/aeu151" target="_blank" rel="noopener">https://doi.org/10.1093/bja/aeu151</a></li>
+<li id="ref-3">Perlas A, Davis L, Khan M, et al. Gastric sonography in the fasted surgical patient: a prospective descriptive study. Anesth Analg 2011; 113: 93-7. <a href="https://doi.org/10.1213/ANE.0b013e31821b98c0" target="_blank" rel="noopener">https://doi.org/10.1213/ANE.0b013e31821b98c0</a></li>
+<li id="ref-4">Perlas A, Mitsakakis N, Liu L, et al. Validation of a mathematical model for ultrasound assessment of gastric volume by gastroscopic examination. Anesth Analg 2013; 116: 357-63. <a href="https://doi.org/10.1213/ANE.0b013e318274fc19" target="_blank" rel="noopener">https://doi.org/10.1213/ANE.0b013e318274fc19</a></li>
+<li id="ref-5">Kimmey MB, Martin RW, Haggitt RC, et al. Histologic correlates of gastrointestinal ultrasound images. Gastroenterology 1989; 96: 433-41. <a href="https://doi.org/10.1016/0016-5085(89)91568-0" target="_blank" rel="noopener">https://doi.org/10.1016/0016-5085(89)91568-0</a></li>
+<li id="ref-6">Schmitz A, Thomas S, Melanie F, et al. Ultrasonographic gastric antral area and gastric contents volume in children. Paediatr Anaesth 2012; 22: 144-9. <a href="https://doi.org/10.1111/j.1460-9592.2011.03718.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.1460-9592.2011.03718.x</a></li>
+<li id="ref-7">Schmitz A, Schmidt AR, Buehler PK, et al. Gastric ultrasound as a preoperative bedside test for residual gastric contents volume in children. Paediatr Anaesth 2016; 26: 1157-64. <a href="https://doi.org/10.1111/pan.12993" target="_blank" rel="noopener">https://doi.org/10.1111/pan.12993</a></li>
+<li id="ref-8">Arzola C, Cubillos J, Perlas A, Downey K, Carvalho JC. Interrater reliability of qualitative ultrasound assessment of gastric content in the third trimester of pregnancy. Br J Anaesth 2014; 113: 1018-23. <a href="https://doi.org/10.1093/bja/aeu257" target="_blank" rel="noopener">https://doi.org/10.1093/bja/aeu257</a></li>
+<li id="ref-9">Perlas A, Arzola C, Van de Putte P. Point-of-care gastric ultrasound and aspiration risk assessment: a narrative review. Can J Anaesth 2018; 65: 437-48. <a href="https://doi.org/10.1007/s12630-017-1031-9" target="_blank" rel="noopener">https://doi.org/10.1007/s12630-017-1031-9</a></li>
+<li id="ref-10">Kruisselbrink R, Arzola C, Endersby R, et al. Intra- and interrater reliability of ultrasound assessment of gastric volume. Anesthesiology 2014; 121: 46-51. <a href="https://doi.org/10.1097/ALN.0000000000000193" target="_blank" rel="noopener">https://doi.org/10.1097/ALN.0000000000000193</a></li>
+<li id="ref-11">Arzola C, Perlas A, Siddiqui NT, et al. Gastric ultrasound in the third trimester of pregnancy: a randomised controlled trial to develop a predictive model of volume assessment. Anaesthesia 2018; 73: 295-303. <a href="https://doi.org/10.1111/anae.14131" target="_blank" rel="noopener">https://doi.org/10.1111/anae.14131</a></li>
+<li id="ref-12">Spencer AO, Walker AM, Yeung AK, et al. Ultrasound assessment of gastric volume in the fasted pediatric patient undergoing upper gastrointestinal endoscopy. Paediatr Anaesth 2015; 25: 301-8. <a href="https://doi.org/10.1111/pan.12581" target="_blank" rel="noopener">https://doi.org/10.1111/pan.12581</a></li>
+<li id="ref-13">Kruisselbrink R, Arzola C, Jackson T, et al. Ultrasound assessment of gastric volume in severely obese individuals: a validation study. Br J Anaesth 2017; 118: 77-82. <a href="https://doi.org/10.1093/bja/aew400" target="_blank" rel="noopener">https://doi.org/10.1093/bja/aew400</a></li>
+<li id="ref-14">El-Boghdadly K, Wojcikiewicz T, Perlas A. Perioperative point-of-care gastric ultrasound. BJA Educ 2019; 19: 219-26. <a href="https://doi.org/10.1016/j.bjae.2019.03.003" target="_blank" rel="noopener">https://doi.org/10.1016/j.bjae.2019.03.003</a></li>
+</ol></div></section>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js?v=57"></script>
+<script src="assets/i18n-text.js?v=89"></script>
+<script src="assets/content.js?v=85"></script>
+<script src="assets/site.js?v=85"></script>
+<script src="assets/gastric-scanner.js?v=3"></script>
+<script>
+(function () {
+  "use strict";
+  var T = function (s) { return window.NORA_T ? window.NORA_T(s) : s; };
+  function $(s) { return document.querySelector(s); }
+  function all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function cite(n) { return '<a class="cite" href="#ref-' + n + '">' + n + '</a>'; }
+
+  /* ---------- step 1: patient groups ---------- */
+  var KIND = {
+    adult: { tag: ["Supine", "Right lateral"], h: "Adult", rows: [
+      ["Probe", "Curved array, 2 to 5 MHz, abdominal preset; sagittal in the epigastrium, marker to the head." + cite(9)],
+      ["Positions", "Supine first, then right lateral decubitus. Call the stomach empty only after the right lateral view." + cite(3) + cite(14)],
+      ["Volume", "Measure the antral area in the right lateral position; the adult model was validated against gastroscopic suction." + cite(4)],
+      ["Obesity", "The model held in severe obesity (BMI above 35)." + cite(13)]] },
+    preg: { tag: ["Semi-recumbent", "Semi-recumbent, right lateral"], h: "Pregnancy, third trimester", rows: [
+      ["Positions", "Semi-recumbent, then semi-recumbent turned to the right; avoid lying her flat." + cite(11)],
+      ["Reliability", "Qualitative grading of empty, clear fluid and solid was reproducible between anaesthetists (kappa 0.74; 87.5% correct)." + cite(8)],
+      ["Cut-off", "An antral area of 9.6 cm² in the semi-recumbent right lateral position identified 1.5 mL/kg or more. Do not use the adult volume formula." + cite(11)]] },
+    child: { tag: ["Supine", "Right lateral"], h: "Child", rows: [
+      ["Probe", "A linear probe can be enough in smaller children; use the curved array when depth is needed." + cite(9)],
+      ["Positions", "The right lateral position gave the best match between antral area and gastric volume on MRI." + cite(6) + cite(7)],
+      ["Volume", "Use a paediatric model; the adult formula does not apply." + cite(12)]] }
+  };
+  var pt = null, kind = "adult", pos = "supine";
+  function panel() {
+    var K = KIND[kind], h = '<h3>' + T(K.h) + '</h3><dl>';
+    K.rows.forEach(function (r) { h += '<dt>' + T(r[0]) + '</dt><dd>' + r[1] + '</dd>'; });
+    $("#pt-panel").innerHTML = h + '</dl>';
+    $("#pt-sup").textContent = T(K.tag[0]); $("#pt-rld").textContent = T(K.tag[1]);
+    $("#pt-tag").textContent = T(K.tag[pos === "rld" ? 1 : 0]);
+  }
+  function setPos(p) { pos = p; $("#pt-sup").classList.toggle("on", p !== "rld"); $("#pt-rld").classList.toggle("on", p === "rld"); if (pt) pt.position(p); panel(); }
+  panel();
+  import("./assets/gastric-patient3d.js").then(function (m) { return m.mountPatient($("#pt-stage"), { kind: "adult", fill: 0.30 }); }).then(function (api) {
+    pt = api; var cvs = $("#pt-stage canvas"); $("#pt-stage").insertBefore(cvs, $("#pt-stage").firstChild);
+    api.onChange(function (i) { var p = Math.round(i.antral * 100); $("#pt-read").textContent = p + "%"; $("#pt-bar").style.width = p + "%"; var d = Math.round(i.roll * 180 / Math.PI); $("#pt-roll").value = d; $("#pt-tag").textContent = T(KIND[kind].tag[d > 60 ? 1 : 0]); });
+    api.onChange && api.fill(0.30);
+  }).catch(function (e) { $("#pt-stage").insertAdjacentHTML("beforeend", '<p class="note" style="padding:40px;color:#fff">' + T("This browser cannot show the 3D model.") + '</p>'); console.error(e); });
+  all("#pt-kind .btn").forEach(function (b) { b.onclick = function () { all("#pt-kind .btn").forEach(function (x) { x.classList.toggle("on", x === b); }); kind = b.getAttribute("data-k"); if (pt) pt.kind(kind); setPos("supine"); }; });
+  $("#pt-sup").onclick = function () { setPos("supine"); };
+  $("#pt-rld").onclick = function () { setPos("rld"); };
+  $("#pt-roll").oninput = function () { if (pt) pt.angle(this.value * Math.PI / 180); };
+  $("#pt-fill").oninput = function () { if (pt) pt.fill(this.value / 100); };
+  $("#pt-xray").onclick = function () { var on = !this.classList.contains("on"); this.classList.toggle("on", on); if (pt) pt.xray(on); };
+
+  /* ---------- step 2: stomach regions ---------- */
+  var REG = {
+    fundus: "Fundus: the dome above the cardia, under the left hemidiaphragm; the part least suited to imaging and measurement.",
+    body: "Body: the large central part, between the fundus and the angular incisure. Supine, small volumes can lie here and in the fundus, out of view.",
+    antrum: "Antrum: the distal stomach between the angular incisure and the pylorus. It lies just under the left lobe of the liver, in front of the pancreas.",
+    pylorus: "Pylorus: the muscular sphincter between the antrum and the duodenum.",
+    duodenum: "Duodenum: the first part of the small bowel, beyond the pylorus."
+  };
+  all("#st-svg .rg").forEach(function (g) { var f = function () { all("#st-svg .rg").forEach(function (x) { x.classList.toggle("hi", x === g); }); $("#st-cap").textContent = T(REG[g.getAttribute("data-r")]); }; g.addEventListener("mouseenter", f); g.addEventListener("click", f); });
+
+  /* ---------- step 3: wall layers ---------- */
+  var LY = [
+    { n: "Serosa", s: "Outer bright line; serosa and subserosal fat. Trace the area here.", e: 1, tc: "#f2d6c4", w: 0.13 },
+    { n: "Muscularis propria", s: "Dark, and usually the most prominent band: the smooth muscle that contracts with each peristaltic wave.", e: 0, tc: "#b9474f", w: 0.40 },
+    { n: "Submucosa", s: "Bright: connective tissue between the two muscle layers.", e: 1, tc: "#f1c9a6", w: 0.18 },
+    { n: "Mucosa", s: "Dark: the deep mucosa with the muscularis mucosae.", e: 0, tc: "#d9738c", w: 0.21 },
+    { n: "Mucosal interface", s: "Inner bright line where the mucosa meets the gastric content.", e: 1, tc: "#fbe7ef", w: 0.08 }
+  ];
+  (function () {
+    var g = $("#ly-rings"), st = $("#ly-strip"), list = $("#ly-list"), R0 = 150, R1 = 52, Rr = R0, h = "", sh = "", y = 0, H = 270;
+    LY.forEach(function (L, i) {
+      var r2 = Rr - (R0 - R1) * L.w;
+      h += '<ellipse class="rg ly" data-i="' + i + '" cx="0" cy="0" rx="' + Rr + '" ry="' + (Rr * 0.82) + '" fill="' + L.tc + '" stroke="rgba(0,0,0,.25)"/>';
+      Rr = r2;
+      var hh = H * L.w;
+      sh += '<g class="rg ly" data-i="' + i + '"><rect x="0" y="' + y + '" width="60" height="' + hh + '" fill="' + L.tc + '"/><rect x="90" y="' + y + '" width="60" height="' + hh + '" fill="' + (L.e ? "#e9eef7" : "#151a24") + '"/><text x="205" y="' + (y + hh / 2 + 5) + '" fill="' + (L.e ? "#fff" : "#9fb2d8") + '" font-size="12" text-anchor="middle">' + T(L.e ? "Bright" : "Dark") + '</text></g>';
+      y += hh;
+      list.insertAdjacentHTML("beforeend", '<li data-i="' + i + '"><i class="sw" style="background:' + (L.e ? "#e9eef7" : "#151a24") + '"></i><div><b>' + (i + 1) + ' · ' + T(L.n) + '</b><span>' + T(L.s) + '</span></div></li>');
+    });
+    h += '<ellipse cx="0" cy="0" rx="' + Rr + '" ry="' + (Rr * 0.82) + '" fill="url(#lum)"/><text x="0" y="5" text-anchor="middle" fill="#fff" font-size="13">' + T("Lumen") + '</text>';
+    g.innerHTML = h; st.innerHTML = sh;
+    function hi(i) { all("#layers .ly").forEach(function (e) { e.classList.toggle("hi", e.getAttribute("data-i") == i); e.style.opacity = (i == null || e.getAttribute("data-i") == i) ? 1 : 0.45; }); all("#ly-list li").forEach(function (e) { e.classList.toggle("hi", e.getAttribute("data-i") == i); }); }
+    all("#layers [data-i]").forEach(function (e) { e.addEventListener("mouseenter", function () { hi(e.getAttribute("data-i")); }); e.addEventListener("click", function () { hi(e.getAttribute("data-i")); }); });
+    $("#layers .gt-layers").addEventListener("mouseleave", function () { hi(null); });
+  })();
+
+  /* ---------- step 4: live scanner ---------- */
+  var CAP = {
+    empty: "Empty: small and flat or round, walls together, thick muscular wall — the bull’s eye or target. Seen empty in both positions: grade 0.",
+    fluid: "Clear fluid: distended, thin-walled, dark content; bright gas bubbles soon after a drink. Measure the area in the right lateral position.",
+    milk: "Thick fluid, such as milk: distended with uniformly bright content. Treat as a full stomach.",
+    solid: "Solid: a bright front wall with shadowing behind it, the frosted-glass pattern, which hides the back wall and the deeper structures. Full stomach."
+  };
+  var sc = window.GSCAN ? GSCAN.mount($("#sc"), { state: "empty", pos: "rld" }) : null, cur = "empty", quiz = null, lab = true;
+  function setState(s) { cur = s; if (sc) sc.state(s); all("#sc-states button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-s") === s); }); $("#sc-cap").textContent = quiz ? "" : T(CAP[s]); }
+  all("#sc-states button").forEach(function (b) { b.onclick = function () { endQuiz(); setState(b.getAttribute("data-s")); }; });
+  function setScPos(p) { if (sc) sc.pos(p); $("#sc-sup").classList.toggle("on", p === "supine"); $("#sc-rld").classList.toggle("on", p === "rld"); $("#sc-pos-t").textContent = T(p === "rld" ? "Right lateral" : "Supine"); }
+  $("#sc-sup").onclick = function () { setScPos("supine"); };
+  $("#sc-rld").onclick = function () { setScPos("rld"); };
+  $("#sc-lab").onclick = function () { lab = !lab; this.classList.toggle("on", lab); if (sc) sc.labels(lab && !quiz); };
+  $("#sc-frz").onclick = function () { var on = !this.classList.contains("on"); this.classList.toggle("on", on); if (sc) sc.freeze(on); };
+  $("#sc-meas").onclick = function () { var on = !this.classList.contains("on"); this.classList.toggle("on", on); if (sc) { sc.measure(on); if (!on) { sc.freeze($("#sc-frz").classList.contains("on")); } } };
+  $("#sc-gain").oninput = function () { if (sc) sc.gain(this.value / 100); };
+  function endQuiz() { if (!quiz) return; quiz = null; $("#sc-q").classList.remove("on"); $("#sc-states").style.visibility = ""; if (sc) sc.labels(lab); }
+  $("#sc-quiz").onclick = function () {
+    var S = ["empty", "fluid", "milk", "solid"], s = S[Math.floor(Math.random() * 4)];
+    quiz = { s: s }; setState(s); $("#sc-states").style.visibility = "hidden"; if (sc) sc.labels(false);
+    $("#sc-q").classList.add("on"); $("#sc-qr").innerHTML = ""; $("#sc-cap").textContent = "";
+  };
+  all("#sc-qa .btn").forEach(function (b) { b.onclick = function () { if (!quiz) return; var ok = b.getAttribute("data-a") === quiz.s; $("#sc-qr").innerHTML = '<span class="' + (ok ? "ok" : "no") + '">' + T(ok ? "Correct." : "Not quite.") + '</span> ' + T(CAP[quiz.s]) + ' <a href="#" id="sc-again">' + T("Try another") + '</a>'; $("#sc-again").onclick = function (e) { e.preventDefault(); $("#sc-quiz").click(); }; $("#sc-states").style.visibility = ""; if (sc) sc.labels(lab); }; });
+  setState("empty");
+})();
+</script>
+</body>
+</html>
