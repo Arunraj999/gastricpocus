@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a question · NORA²</title>
+<meta name="description" content="Send a question to the speakers at a NORA² meeting.">
+<meta name="theme-color" content="#031235">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<script>
+/* ── The live Slido event for the current meeting ──────────────────────────
+   Paste the Slido participant link between the quotes for each meeting
+   (e.g. "https://app.sli.do/event/abc123"). Leave it empty between meetings. */
+var SLIDO = "https://app.sli.do/event/nsZo2jx2HZ1scoGvMFy3Lw";
+if (SLIDO) { location.replace(SLIDO); }
+</script>
+<script data-goatcounter="https://regionalanesthesia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#031235;color:#fff;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+       display:flex;align-items:center;justify-content:center;padding:28px;text-align:center}
+  .box{max-width:420px;width:100%}
+  img{width:min(100%,300px);border-radius:14px;margin-bottom:26px}
+  h1{font-size:1.7rem;margin:0 0 10px}
+  p{color:#B9C6E4;line-height:1.55;margin:0 0 22px}
+  a.btn{display:inline-block;background:#F2B830;color:#031235;font-weight:800;text-decoration:none;
+        padding:14px 26px;border-radius:12px;letter-spacing:.02em}
+  .small{font-size:.85rem;margin-top:26px;color:#7FE3D4}
+  .small a{color:#7FE3D4}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="../media/brand/nora2-logo.webp" alt="NORA²">
+  <h1>Ask the speakers</h1>
+  <p id="msg">Questions open when the meeting starts. If the session is under way, enter the event code shown on the screen at slido.com.</p>
+  <a class="btn" href="https://www.slido.com/">Go to Slido</a>
+  <p class="small"><a href="../index.html">regionalanesthesia.org</a></p>
+</div>
+</body>
+</html>
