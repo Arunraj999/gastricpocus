@@ -1,0 +1,5670 @@
+{
+ "title": "NORA² child figures: trunk dermatome field and groin nerve territories",
+ "status": "Draft for clinical sign-off. Illustrative. An adult map carried to a child surface model by landmarks; nothing here is measured in children and nothing is validated.",
+ "built": "2026-12-06",
+ "script": "docs/nora2-ai/childfig/build_derm.mjs",
+ "readme": "docs/nora2-ai/childfig/DERM.md",
+ "frame": "millimetres; x = patient's left (+), y = back (+) and front (-), z = towards the head. The field is the same on both sides: the patient's left is x > 0 and the patient's right is x < 0 on the supine positions.",
+ "onFigureWords": "General dermatome convention, not measured in children. Borders overlap and vary.",
+ "bands": [
+  {
+   "id": "C4",
+   "level": 1,
+   "name": "C4 (meets T2 on the chest; T1 lies on the arm)",
+   "colour": null,
+   "draw": false,
+   "inSpecLayer": false,
+   "note": "no upper border in this file: do not draw"
+  },
+  {
+   "id": "T2",
+   "level": 2,
+   "name": "T2 dermatome",
+   "colour": "#6A55B8",
+   "draw": true,
+   "inSpecLayer": false,
+   "note": "outside the figure spec's layer (T3 to L1); colour is a suggestion"
+  },
+  {
+   "id": "T3",
+   "level": 3,
+   "name": "T3 dermatome",
+   "colour": "#5B4AA8",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "T4",
+   "level": 4,
+   "name": "T4 dermatome",
+   "colour": "#6A55B8",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "T5",
+   "level": 5,
+   "name": "T5 dermatome",
+   "colour": "#5B4AA8",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "T6",
+   "level": 6,
+   "name": "T6 dermatome",
+   "colour": "#6A55B8",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "T7",
+   "level": 7,
+   "name": "T7 dermatome",
+   "colour": "#5B4AA8",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "T8",
+   "level": 8,
+   "name": "T8 dermatome",
+   "colour": "#6A55B8",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "T9",
+   "level": 9,
+   "name": "T9 dermatome",
+   "colour": "#5B4AA8",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "T10",
+   "level": 10,
+   "name": "T10 dermatome",
+   "colour": "#3E7FB8",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "T11",
+   "level": 11,
+   "name": "T11 dermatome",
+   "colour": "#4C90C8",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "T12",
+   "level": 12,
+   "name": "T12 dermatome",
+   "colour": "#3E7FB8",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "L1",
+   "level": 13,
+   "name": "L1 dermatome",
+   "colour": "#2FA39A",
+   "draw": true,
+   "inSpecLayer": true
+  },
+  {
+   "id": "L2",
+   "level": 14,
+   "name": "L2 dermatome",
+   "colour": null,
+   "draw": false,
+   "inSpecLayer": false,
+   "note": "no lower border in this file: do not draw"
+  }
+ ],
+ "levelRule": "A level value L is stored. The band is round(L): T2 = 2 ... T12 = 12, L1 = 13. Borders are where L passes a half number: 2.5 is T2|T3, 12.5 is T12|L1, 13.5 is the lower border of L1. Draw only 1.5 < L < 13.5.",
+ "variants": {
+  "page": {
+   "file": "derm_trunk_<age>_page.bin",
+   "use": "suggested for F2, F4 and F6, pending Dr Mohanraj's choice",
+   "tag": "illustrative; placement to check",
+   "what": "Built to the figure spec's anchors. Front midline: T4 on the nipple line, T6 on the xiphisternum, T10 on the umbilicus, T5 and T3 one step either side of T4, T7 to T9 at quarters between xiphisternum and umbilicus, T10|T11 at 1/6, T11|T12 at 1/2 and T12|L1 at 5/6 of the way from umbilicus to pubic symphysis along the skin, lower border of L1 on the pubic symphysis. Back midline: band k centred on spinous dot k. Lower border of L1: pubic crest, then the inguinal line to the ASIS, then round above the iliac crest. Between the midlines each border falls from back to front with the median slope profile of the adult map (slopeShare). T11|T12 and T12|L1 are spread between T10|T11 and the lower border of L1, with the corners of the inguinal line eased out of them."
+  },
+  "std": {
+   "file": "derm_trunk_<age>_std.bin",
+   "use": "the site's adult ASIA/ISNCSCI map carried over unchanged",
+   "tag": "illustrative",
+   "what": "Each adult border, read off the adult model at every angle round the trunk, is placed at the same angle and the same landmark-anchored height on the child. No border is moved."
+  },
+  "eb": {
+   "file": null,
+   "use": "not stored separately",
+   "what": "On the trunk the evidence-based map as drawn on the adult model has the same bands as the ASIA/ISNCSCI map from C4|T2 to L1|L2 (the raw adult borders are identical from C4|T2 to T12|L1 and within 1.5 mm at the lower border of L1; values under adult.checks.stdAgainstEb). The two maps differ on the limbs and below L1 at the back, which this layer does not draw. Use std for both."
+  }
+ },
+ "format": {
+  "bands": {
+   "file": "derm_trunk_<age>_<variant>.bin (variant = page or std)",
+   "type": "Float32, little endian: a table of 181 columns by 5 rows, 4 values per cell (load as an RGBA float texture 181 x 5 with NEAREST filtering, or read it as numbers)",
+   "rows0to3": "border heights in mm at each whole degree round the trunk (column 0 = front midline, column 180 = back midline). Border j (0 to 12) has level 1.5 + j and sits in row floor(j / 4), value j mod 4. Border 0 is C4|T2, border 1 is T2|T3, border 11 is T12|L1, border 12 is the lower border of L1.",
+   "row4": "first value of each cell: yc, the front-back position (mm) of the trunk axis at height z0 + column * (z1 - z0) / 180",
+   "lookUp": "yc = row 4 at the height z (blend the two nearest cells); angle = atan(abs(x), -(y - yc)) in degrees; border heights at that angle = blend of the two nearest columns; level = 0.5 + j + (B[j-1] - z) / (B[j-1] - B[j]) for the first border j that lies at or below z. x, y, z are the SUPINE positions of the same age, in every pose.",
+   "clip": "paint no band inside the flat genital area: ages.<age>.genitalClip gives the box and the rounding; the shader in DERM.md tests it per pixel"
+  },
+  "nerve": {
+   "file": "derm_trunk_<age>_nerve.bin",
+   "type": "Uint16 half floats, little endian: a chart of 128 columns (angle 0 to 180 degrees) by 256 rows (height z0 to z1, row 0 lowest), 4 values per texel; read the four texels round the point with NEAREST filtering and blend them by hand",
+   "lookUp": "column = angle / 180 * (W - 1); row = (z - z0) / (z1 - z0) * (H - 1); angle and yc as for the bands (yc from row 4 of either band file)",
+   "channels": [
+    "ih_page",
+    "ii_page",
+    "ih_adult",
+    "iigf_adult"
+   ],
+   "units": "distance-like, about millimetres near the border, positive inside, capped at 12; the border is 0"
+  },
+  "vtx": {
+   "file": "derm_trunk_<age>_vtx.bin",
+   "type": "Float32, little endian, 7 planes of one value per vertex (13,380 each), in the order of the body files",
+   "planes": [
+    "level page",
+    "level std",
+    "trunk: 1 on the trunk and legs, 0 on the shoulder, arm, hand and head, 0 on the flat genital area, smooth between; paint where it is above 0.5. Over the top of the shoulder the cut is taken one ring of vertices further in where the skin faces upwards (normal more than 0.45 upwards, above the nipple line), so no band shows over the shoulder from the front",
+    "ih_page",
+    "ii_page",
+    "ih_adult",
+    "iigf_adult"
+   ]
+  }
+ },
+ "nerveTerritories": {
+  "ih_page": {
+   "name": "Iliohypogastric nerve (L1)",
+   "colour": "#F6C445",
+   "tag": "constructed, illustrative; placement to check",
+   "source": "brief paediatric-abdominal-wall.json [abd-20]: \"Skin above the pubis and over the inguinal incision\"",
+   "rule": "A strip lying on the pubic crest and the inguinal line and reaching upwards from them. From the front midline to the pubic tubercle it is 0.31 of the inguinal line length tall; from there it narrows, to 0.23 of that length at 0.28 of the way to the ASIS and to a rounded tip at about 0.6 of the way. Both sides meet across the midline."
+  },
+  "ii_page": {
+   "name": "Ilioinguinal nerve (L1), groin part only",
+   "colour": "#FF8A3D",
+   "tag": "constructed, illustrative; placement to check",
+   "source": "brief: \"Groin and the front of the scrotum or labia\"; the adult nerve layer only has ilioinguinal and genitofemoral merged",
+   "rule": "A strip lying under the inguinal line, from a narrow tip half-way along it to its widest (0.18 of the inguinal line length) at 0.22 of the way from the pubic tubercle, then turning down the groin crease beside the flat genital area for 2.2 half-widths below the level of the pubis. Its upper edge is the inguinal line (shared border with the iliohypogastric patch). It stops 4 mm short of the flat genital area, which stays unmarked. The scrotal or labial part and the rest of the upper inner thigh are not drawn."
+  },
+  "ih_adult": {
+   "name": "Iliohypogastric nerve (L1)",
+   "colour": "#F6C445",
+   "tag": "carried from the adult nerve layer; illustrative",
+   "note": "An oblique band above the inguinal ligament and over the hip. It does not reach the midline: on the adult layer the skin above the pubis is Subcostal nerve (T12)."
+  },
+  "iigf_adult": {
+   "name": "Ilioinguinal and genitofemoral nerves (L1, L2)",
+   "colour": "#FF8A3D",
+   "tag": "carried from the adult nerve layer; illustrative",
+   "note": "The two nerves are one territory on the adult layer and cannot be told apart. Kept off the flat genital area."
+  }
+ },
+ "method": [
+  "Adult maps decoded with the viewer's own functions (assets/a3skin.js: flat groin, islands cleared, labels rounded), so the borders are the ones the 3D page shows.",
+  "Trunk axis on both bodies: half-way in depth between the front and the back midline skin at each height (front profile replaced by its forward envelope, then smoothed).",
+  "Angle: round that axis from the front midline (0 degrees) through the side (90) to the back midline (180). The two sides are averaged, so the field is symmetrical.",
+  "Height: a fraction between matched landmark levels. Front column: suprasternal notch, xiphisternum, umbilicus, pubic symphysis. Back column: C7 spinous tip and the level of the iliac crest tops. Between the columns the two are blended by (1 - cos angle) / 2. Beyond the last landmark each column runs straight on.",
+  "Adult landmarks by rule from the adult's own bones (xiphisternal joint, upper border of the pubic symphysis, C7 spinous tip, iliac crest tops) and by the child's own skin rules (notch, umbilicus). Child landmarks from media/model3d/child/landmarks.json.",
+  "Borders are held as smooth curves of height against angle (one per border, every degree, smoothed over 4 degrees). Where the adult's arm joins the chest the curve is bridged by a straight line.",
+  "The level is linear in height between neighbouring borders. The border curves themselves are stored (13 heights at every degree), so the shader cuts the bands per pixel exactly at any zoom; the level is also stored per vertex for simple uses."
+ ],
+ "sources": {
+  "std": "ASIA/ISNCSCI map as recorded on the site (assets/anatomy3d.js): \"drawn on the NORA² model to the key sensory points and outlines of the International Standards for Neurological Classification of Spinal Cord Injury worksheet (ASIA and ISCoS, revised 2019). The worksheet does not chart the back of the trunk; those borders follow the vertebral levels.\"",
+  "eb": "Evidence-based map as recorded on the site (assets/anatomy3d.js): \"drawn on the NORA² model after Lee MWL, McPhee RW, Stringer MD. An evidence-based approach to human dermatomes. Clin Anat 2008;21:363-373. Coloured areas are the most consistent tactile area of each root; the neutral tone marks the areas that paper leaves blank for major variability and overlap. Key sensory points: ISNCSCI, revised 2019.\"",
+  "files": [
+   "media/model3d/derm_std_top.wasm",
+   "media/model3d/derm_eb_top.wasm",
+   "media/model3d/skin2_pos.wasm",
+   "media/model3d/skin2_idx.wasm",
+   "media/model3d/skin2_att.wasm",
+   "media/model3d/bone_pos.wasm",
+   "media/model3d/bone_pid.wasm",
+   "media/model3d/model.json",
+   "assets/a3skin.js",
+   "media/model3d/child/landmarks.json",
+   "media/model3d/child/manifest.json"
+  ],
+  "projectLog": "Progress log: \"Dermatome anchors measured on the model: T3 to T7 from intercostal spaces, T10 at the umbilicus, T12 at the inguinal ligament; limbs from ISNCSCI key points\"; \"T12 reaches the inguinal ligament; L1 is a band along and just below the ligament to the root of the penis\".",
+  "pageStatement": "brief paediatric-abdominal-wall.json [abd-1]: \"T6 at the xiphisternum, T10 at the umbilicus, T12 just above the groin; borders overlap and vary\"",
+  "spec": "docs/nora2-ai/childfig/figures-spec.json, shared.trunk_dermatome_layer (derm_trunk)"
+ },
+ "limits": [
+  "Adult map carried to a child surface model by landmarks; borders overlap and vary; illustrative.",
+  "The child bodies are surface models with no bones. Their xiphisternum, ASIS, pubic symphysis, iliac crest, C7 and spinous dots are placed by rule (placement to check), so every band tied to them is placement to check as well.",
+  "The youngest body is about 1 year. No measurement is taken from it or shown.",
+  "Dermatomes, cutaneous nerve territories and block cover are separate layers and must not be read as one another.",
+  "S3 and S4-5 round the natal cleft and L2 below L1 exist on the adult map but are not carried: no figure in scope draws them.",
+  "Where the adult's arm joins the chest (about 75 to 120 degrees, T2 to T8) the adult borders are bridged, not read.",
+  "Where a band closes on the adult map (T12 between about 53 and 70 degrees, where T11 meets L1 beside the ASIS) the std variant keeps it open as a strip of 0.0016 of body height (1.2 mm at about 1 year, 2.3 mm at 10 years), so the border stays a clean line. This is the one place where std departs from the adult map.",
+  "Adult border samples within 6 degrees of the arm gap are not used; the bridge starts from the samples beyond them.",
+  "The genital area is flat and carries no band and no territory."
+ ],
+ "constants": {
+  "chartW": 128,
+  "chartH": 256,
+  "adultThetaStepDeg": 2,
+  "adultZStepMm": 1,
+  "borderSmoothDeg": 4,
+  "gapEdgeTrimDeg": 6,
+  "minBandShareOfHeight": 0.0016,
+  "genitalClipRoundMm": 3,
+  "envelopeWindowShareOfHeight": 0.025,
+  "centreSigmaShareOfHeight": 0.015,
+  "notchSearchShareOfHeight": 0.04,
+  "chartTopAboveNotchShareOfHeight": 0.06,
+  "chartBottomBelowPubisShareOfHeight": 0.085,
+  "pageFront": {
+   "T4": "nipple line carried to the midline",
+   "T6": "xiphisternum",
+   "T10": "umbilicus",
+   "borderT10T11": 0.16666666666666666,
+   "borderT11T12": 0.5,
+   "borderT12L1": 0.8333333333333334,
+   "borderL1L2": 1
+  },
+  "nerve": {
+   "ihRadiusShareOfInguinal": 0.17,
+   "ihPath": [
+    [
+     "midline",
+     1
+    ],
+    [
+     "pubic tubercle",
+     1
+    ],
+    [
+     0.28,
+     0.75
+    ],
+    [
+     0.55,
+     0.35
+    ]
+   ],
+   "iiRadiusShareOfInguinal": 0.1,
+   "iiPath": [
+    [
+     0.5,
+     0.3
+    ],
+    [
+     0.22,
+     1
+    ],
+    [
+     "beside the flat genital area, 1.0 radius below the pubis",
+     0.8
+    ],
+    [
+     "beside the flat genital area, 2.2 radii below the pubis",
+     0.45
+    ]
+   ],
+   "genitalMarginMm": 1,
+   "pathOffsetShareOfHalfWidth": 0.8,
+   "clampMm": 12,
+   "adultBlurTexels": 1.5
+  },
+  "maskSmoothIterations": 3,
+  "shoulderTop": {
+   "normalUpMoreThan": 0.45,
+   "above": "nipple line",
+   "rings": 1
+  }
+ },
+ "adult": {
+  "landmarks": {
+   "heightMm": 1656.3,
+   "suprasternalNotchZ": 1383,
+   "manubriumTopZ": 1343,
+   "xiphisternalJointZ": 1189.1,
+   "xiphoidTipZ": 1169,
+   "umbilicusZ": 974,
+   "umbilicusPitDepthMm": 10.4,
+   "pubicSymphysisUpperBorderZ": 814.1,
+   "c7SpinousTipZ": 1383.9,
+   "iliacCrestTopZ": 967,
+   "asisRight": [
+    -114.7,
+    -152.2,
+    899.3
+   ],
+   "psisRight": [
+    -45.1,
+    -13.6,
+    913.6
+   ],
+   "anglesRoundTrunkDeg": {
+    "asis": 67.3,
+    "iliacCrestTop": 113.6,
+    "psis": 154.2
+   }
+  },
+  "checks": {
+   "bandAtUmbilicus": 9.95,
+   "bandAtXiphisternalJoint": 4.94,
+   "bandAtXiphoidTip": 5.45,
+   "bandAtPubicSymphysisUpperBorder": 12.39,
+   "bandAtC7Tip": 0.5,
+   "bandAtCrestLevelOnBackMidline": 15,
+   "nerveOnFrontMidline10mmAbovePubis": "Subcostal nerve (T12)",
+   "nerveOnFrontMidline40mmAbovePubis": "Subcostal nerve (T12)",
+   "bordersBridgedShare": {
+    "std": 0.101,
+    "eb": 0.098
+   },
+   "stdAgainstEb": [
+    {
+     "border": "C4|T2",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 62
+    },
+    {
+     "border": "T2|T3",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 59
+    },
+    {
+     "border": "T3|T4",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 61
+    },
+    {
+     "border": "T4|T5",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 65
+    },
+    {
+     "border": "T5|T6",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 68
+    },
+    {
+     "border": "T6|T7",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 70
+    },
+    {
+     "border": "T7|T8",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 73
+    },
+    {
+     "border": "T8|T9",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 84
+    },
+    {
+     "border": "T9|T10",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 91
+    },
+    {
+     "border": "T10|T11",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 91
+    },
+    {
+     "border": "T11|T12",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 91
+    },
+    {
+     "border": "T12|L1",
+     "maxDifferenceMm": 0,
+     "anglesCompared": 91
+    },
+    {
+     "border": "L1|L2",
+     "maxDifferenceMm": 1.5,
+     "anglesCompared": 67
+    }
+   ]
+  }
+ },
+ "ages": {
+  "1y": {
+   "files": {
+    "page": "derm_trunk_1y_page.bin",
+    "std": "derm_trunk_1y_std.bin",
+    "nerve": "derm_trunk_1y_nerve.bin",
+    "vtx": "derm_trunk_1y_vtx.bin"
+   },
+   "vertices": 13380,
+   "z0": 257,
+   "z1": 625,
+   "bandTable": {
+    "columns": 181,
+    "rows": 5
+   },
+   "nerveChart": {
+    "width": 128,
+    "height": 256
+   },
+   "genitalClip": {
+    "boxMm": [
+     [
+      -19.9,
+      -82.5,
+      263.5
+     ],
+     [
+      19.9,
+      -9.8,
+      317.1
+     ]
+    ],
+    "roundMm": 3
+   },
+   "landmarks": {
+    "heightMm": 764.3,
+    "suprasternalNotchZ": 578.4,
+    "xiphisternumZ": 492,
+    "nippleLineZ": 505.5,
+    "umbilicusZ": 398.9,
+    "pubicSymphysisZ": 322,
+    "c7Z": 596,
+    "intercristalZ": 399.7,
+    "natalCleftTopZ": 337.1,
+    "asisLeft": [
+     59.8,
+     -66.3,
+     369.8
+    ],
+    "pubicTubercleLeft": [
+     14.4,
+     -74.4,
+     322
+    ],
+    "inguinalLineLengthMm": 66.5,
+    "anglesRoundTrunkDeg": {
+     "asis": 59.7,
+     "iliacCrestTop": 120.4,
+     "psis": 160.4,
+     "pubicTubercle": 16.6,
+     "nipple": 34.7
+    }
+   },
+   "anchors": {
+    "pageFrontBordersZ": [
+     522.3,
+     515.6,
+     508.8,
+     502.1,
+     495.4,
+     480.5,
+     457.4,
+     434,
+     410.6,
+     386.1,
+     359,
+     333.5,
+     322
+    ],
+    "pageBackBordersZ": [
+     579,
+     568.1,
+     556.8,
+     545.1,
+     533.3,
+     521.6,
+     509.9,
+     498.6,
+     487.2,
+     475.7,
+     464.2,
+     452.7,
+     441
+    ],
+    "spinousDotsZ": [
+     596,
+     584.4,
+     573.5,
+     562.6,
+     551,
+     539.2,
+     527.4,
+     515.7,
+     504.2,
+     492.9,
+     481.5,
+     469.9,
+     458.5,
+     446.9,
+     435.1,
+     423.3,
+     411.4,
+     399.7
+    ],
+    "slopeShare": [
+     0,
+     0.022,
+     0.098,
+     0.245,
+     0.574,
+     0.87,
+     1
+    ]
+   },
+   "nervePaths": {
+    "note": "patient's left; mirror x for the right. Each point is [x, y, z, half-width in mm].",
+    "iliohypogastricPathLeft": [
+     [
+      0,
+      -81.5,
+      331,
+      11.3
+     ],
+     [
+      10.9,
+      -80.4,
+      330.3,
+      11.3
+     ],
+     [
+      22.6,
+      -82.7,
+      340.4,
+      8.5
+     ],
+     [
+      38.2,
+      -81.1,
+      351.6,
+      4
+     ]
+    ],
+    "ilioinguinalPathLeft": [
+     [
+      39.1,
+      -78.4,
+      345.8,
+      2
+     ],
+     [
+      28.3,
+      -75.6,
+      329,
+      6.6
+     ],
+     [
+      29.2,
+      -67.3,
+      315.4,
+      5.3
+     ],
+     [
+      26.9,
+      -61.6,
+      307.4,
+      3
+     ]
+    ]
+   },
+   "checks": {
+    "atUmbilicus": {
+     "page": {
+      "level": 9.98,
+      "band": "T10"
+     },
+     "std": {
+      "level": 9.93,
+      "band": "T10"
+     }
+    },
+    "atXiphisternum": {
+     "page": {
+      "level": 5.73,
+      "band": "T6"
+     },
+     "std": {
+      "level": 4.95,
+      "band": "T5"
+     }
+    },
+    "atNippleLineOnMidline": {
+     "page": {
+      "level": 4,
+      "band": "T4"
+     },
+     "std": {
+      "level": 4.13,
+      "band": "T4"
+     }
+    },
+    "atNipple": {
+     "page": {
+      "level": 4.19,
+      "band": "T4"
+     },
+     "std": {
+      "level": 4.26,
+      "band": "T4"
+     }
+    },
+    "just3mmAbovePubicSymphysis": {
+     "page": {
+      "level": 13.24,
+      "band": "L1"
+     },
+     "std": {
+      "level": 12.31,
+      "band": "T12"
+     }
+    },
+    "atAsis": {
+     "page": {
+      "level": 13.39,
+      "band": "L1"
+     },
+     "std": {
+      "level": 11.43,
+      "band": "T11"
+     }
+    },
+    "groinCrease": {
+     "note": "points 3 mm above and 3 mm below the middle of the inguinal line",
+     "above": {
+      "page": {
+       "level": 12.99,
+       "band": "L1"
+      },
+      "std": {
+       "level": 12.2,
+       "band": "T12"
+      }
+     },
+     "below": {
+      "page": {
+       "level": 14.06,
+       "band": "L2"
+      },
+      "std": {
+       "level": 12.57,
+       "band": "L1"
+      }
+     }
+    },
+    "spinousDots": [
+     {
+      "dot": "C7",
+      "z": 596,
+      "page": 0.5,
+      "std": 0.5
+     },
+     {
+      "dot": "T1",
+      "z": 584.4,
+      "page": 1,
+      "std": 1.32
+     },
+     {
+      "dot": "T2",
+      "z": 573.5,
+      "page": 2,
+      "std": 2.53
+     },
+     {
+      "dot": "T3",
+      "z": 562.6,
+      "page": 2.98,
+      "std": 3.62
+     },
+     {
+      "dot": "T4",
+      "z": 551,
+      "page": 4,
+      "std": 4.67
+     },
+     {
+      "dot": "T5",
+      "z": 539.2,
+      "page": 5,
+      "std": 5.57
+     },
+     {
+      "dot": "T6",
+      "z": 527.4,
+      "page": 6,
+      "std": 6.54
+     },
+     {
+      "dot": "T7",
+      "z": 515.7,
+      "page": 7,
+      "std": 7.36
+     },
+     {
+      "dot": "T8",
+      "z": 504.2,
+      "page": 8.01,
+      "std": 8.21
+     },
+     {
+      "dot": "T9",
+      "z": 492.9,
+      "page": 8.99,
+      "std": 9.06
+     },
+     {
+      "dot": "T10",
+      "z": 481.5,
+      "page": 10,
+      "std": 9.91
+     },
+     {
+      "dot": "T11",
+      "z": 469.9,
+      "page": 10.97,
+      "std": 10.73
+     },
+     {
+      "dot": "T12",
+      "z": 458.5,
+      "page": 11.95,
+      "std": 11.5
+     },
+     {
+      "dot": "L1",
+      "z": 446.9,
+      "page": 12.98,
+      "std": 12.24
+     },
+     {
+      "dot": "L2",
+      "z": 435.1,
+      "page": 14.01,
+      "std": 13.03
+     },
+     {
+      "dot": "L3",
+      "z": 423.3,
+      "page": 15,
+      "std": 13.83
+     },
+     {
+      "dot": "L4",
+      "z": 411.4,
+      "page": 15,
+      "std": 14.63
+     },
+     {
+      "dot": "L5",
+      "z": 399.7,
+      "page": 15,
+      "std": 15
+     }
+    ],
+    "rings": {
+     "page": [
+      {
+       "band": "T2",
+       "frontMidlineZ": [
+        522.3,
+        515.6
+       ],
+       "backMidlineZ": [
+        579,
+        568.1
+       ],
+       "fallBackToFrontMm": 54.6,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 6.7,
+       "narrowestAtDeg": 0,
+       "widestMm": 10.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T3",
+       "frontMidlineZ": [
+        515.6,
+        508.8
+       ],
+       "backMidlineZ": [
+        568.1,
+        556.8
+       ],
+       "fallBackToFrontMm": 50.3,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 6.7,
+       "narrowestAtDeg": 0,
+       "widestMm": 11.3,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T4",
+       "frontMidlineZ": [
+        508.8,
+        502.1
+       ],
+       "backMidlineZ": [
+        556.8,
+        545.1
+       ],
+       "fallBackToFrontMm": 45.5,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 6.7,
+       "narrowestAtDeg": 0,
+       "widestMm": 11.7,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T5",
+       "frontMidlineZ": [
+        502.1,
+        495.4
+       ],
+       "backMidlineZ": [
+        545.1,
+        533.3
+       ],
+       "fallBackToFrontMm": 40.5,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 6.7,
+       "narrowestAtDeg": 0,
+       "widestMm": 11.8,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T6",
+       "frontMidlineZ": [
+        495.4,
+        480.5
+       ],
+       "backMidlineZ": [
+        533.3,
+        521.6
+       ],
+       "fallBackToFrontMm": 39.5,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 11.8,
+       "narrowestAtDeg": 180,
+       "widestMm": 14.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T7",
+       "frontMidlineZ": [
+        480.5,
+        457.4
+       ],
+       "backMidlineZ": [
+        521.6,
+        509.9
+       ],
+       "fallBackToFrontMm": 46.8,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 11.6,
+       "narrowestAtDeg": 180,
+       "widestMm": 23.1,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T8",
+       "frontMidlineZ": [
+        457.4,
+        434
+       ],
+       "backMidlineZ": [
+        509.9,
+        498.6
+       ],
+       "fallBackToFrontMm": 58.5,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 11.4,
+       "narrowestAtDeg": 180,
+       "widestMm": 23.4,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T9",
+       "frontMidlineZ": [
+        434,
+        410.6
+       ],
+       "backMidlineZ": [
+        498.6,
+        487.2
+       ],
+       "fallBackToFrontMm": 70.6,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 11.4,
+       "narrowestAtDeg": 180,
+       "widestMm": 23.4,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T10",
+       "frontMidlineZ": [
+        410.6,
+        386.1
+       ],
+       "backMidlineZ": [
+        487.2,
+        475.7
+       ],
+       "fallBackToFrontMm": 83.1,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 11.5,
+       "narrowestAtDeg": 180,
+       "widestMm": 24.5,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T11",
+       "frontMidlineZ": [
+        386.1,
+        359.1
+       ],
+       "backMidlineZ": [
+        475.7,
+        463.5
+       ],
+       "fallBackToFrontMm": 97,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 10,
+       "narrowestAtDeg": 73,
+       "widestMm": 26.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T12",
+       "frontMidlineZ": [
+        359.1,
+        333.5
+       ],
+       "backMidlineZ": [
+        463.5,
+        452.4
+       ],
+       "fallBackToFrontMm": 111.7,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 9.8,
+       "narrowestAtDeg": 63,
+       "widestMm": 26,
+       "closedOverDeg": null
+      },
+      {
+       "band": "L1",
+       "frontMidlineZ": [
+        333.5,
+        322
+       ],
+       "backMidlineZ": [
+        452.4,
+        441
+       ],
+       "fallBackToFrontMm": 118.9,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 4.5,
+       "narrowestAtDeg": 60,
+       "widestMm": 12.4,
+       "closedOverDeg": null
+      }
+     ],
+     "std": [
+      {
+       "band": "T2",
+       "frontMidlineZ": [
+        547.4,
+        530.9
+       ],
+       "backMidlineZ": [
+        582.8,
+        573.8
+       ],
+       "fallBackToFrontMm": 39.2,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 8.9,
+       "narrowestAtDeg": 154,
+       "widestMm": 16.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T3",
+       "frontMidlineZ": [
+        530.9,
+        515.1
+       ],
+       "backMidlineZ": [
+        573.8,
+        563.9
+       ],
+       "fallBackToFrontMm": 45.9,
+       "degreesWhereItRunsTheOtherWay": 6,
+       "narrowestMm": 9.9,
+       "narrowestAtDeg": 180,
+       "widestMm": 26.4,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T4",
+       "frontMidlineZ": [
+        515.1,
+        499.7
+       ],
+       "backMidlineZ": [
+        563.9,
+        553.3
+       ],
+       "fallBackToFrontMm": 51.2,
+       "degreesWhereItRunsTheOtherWay": 4,
+       "narrowestMm": 4.1,
+       "narrowestAtDeg": 86,
+       "widestMm": 17,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T5",
+       "frontMidlineZ": [
+        499.7,
+        482.4
+       ],
+       "backMidlineZ": [
+        553.3,
+        540
+       ],
+       "fallBackToFrontMm": 55.6,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 12.5,
+       "narrowestAtDeg": 170,
+       "widestMm": 17.3,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T6",
+       "frontMidlineZ": [
+        482.4,
+        467.4
+       ],
+       "backMidlineZ": [
+        540,
+        528
+       ],
+       "fallBackToFrontMm": 59.1,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 12,
+       "narrowestAtDeg": 180,
+       "widestMm": 15.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T7",
+       "frontMidlineZ": [
+        467.4,
+        451.3
+       ],
+       "backMidlineZ": [
+        528,
+        513.7
+       ],
+       "fallBackToFrontMm": 61.5,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 10.8,
+       "narrowestAtDeg": 160,
+       "widestMm": 18.5,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T8",
+       "frontMidlineZ": [
+        451.3,
+        430.2
+       ],
+       "backMidlineZ": [
+        513.7,
+        500.4
+       ],
+       "fallBackToFrontMm": 66.3,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 13.3,
+       "narrowestAtDeg": 180,
+       "widestMm": 22.7,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T9",
+       "frontMidlineZ": [
+        430.2,
+        409.6
+       ],
+       "backMidlineZ": [
+        500.4,
+        487
+       ],
+       "fallBackToFrontMm": 73.8,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 13.3,
+       "narrowestAtDeg": 180,
+       "widestMm": 21.4,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T10",
+       "frontMidlineZ": [
+        409.6,
+        384.6
+       ],
+       "backMidlineZ": [
+        487,
+        473.3
+       ],
+       "fallBackToFrontMm": 83.1,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 13.7,
+       "narrowestAtDeg": 180,
+       "widestMm": 24.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T11",
+       "frontMidlineZ": [
+        384.6,
+        357.7
+       ],
+       "backMidlineZ": [
+        473.3,
+        458.5
+       ],
+       "fallBackToFrontMm": 94.7,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 14.8,
+       "narrowestAtDeg": 180,
+       "widestMm": 27.7,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T12",
+       "frontMidlineZ": [
+        357.7,
+        317.6
+       ],
+       "backMidlineZ": [
+        458.5,
+        442.9
+       ],
+       "fallBackToFrontMm": 113.1,
+       "degreesWhereItRunsTheOtherWay": 10,
+       "narrowestMm": 1.2,
+       "narrowestAtDeg": 53,
+       "widestMm": 40.2,
+       "closedOverDeg": null
+      },
+      {
+       "band": "L1",
+       "frontMidlineZ": [
+        317.6,
+        284.3
+       ],
+       "backMidlineZ": [
+        442.9,
+        428.2
+       ],
+       "fallBackToFrontMm": 134.6,
+       "degreesWhereItRunsTheOtherWay": 12,
+       "narrowestMm": 13.8,
+       "narrowestAtDeg": 120,
+       "widestMm": 36.1,
+       "closedOverDeg": null
+      }
+     ]
+    },
+    "heightCoordinate": {
+     "adultCrestTopCarriedByFrontColumnZ": 395.6,
+     "adultCrestTopCarriedByBackColumnZ": 399.7,
+     "childCrestTopZ": 399.7,
+     "adultPsisCarriedByBackColumnZ": 374.6,
+     "childPsisZ": 381.8,
+     "adultAsisCarriedZ": 364.5,
+     "childAsisZ": 369.8,
+     "scaleFront": [
+      0.446,
+      0.433,
+      0.481
+     ],
+     "scaleBack": 0.471
+    },
+    "anglesRoundTrunkDeg": {
+     "child": {
+      "asis": 59.7,
+      "iliacCrestTop": 120.4,
+      "psis": 160.4,
+      "pubicTubercle": 16.6,
+      "nipple": 34.7
+     },
+     "adult": {
+      "asis": 67.3,
+      "iliacCrestTop": 113.6,
+      "psis": 154.2
+     }
+    },
+    "pageFrontBandWidthsMm": {
+     "T3": 6.7,
+     "T4": 6.7,
+     "T5": 6.7,
+     "T6": 14.9,
+     "T7": 23.1,
+     "T8": 23.4,
+     "T9": 23.4,
+     "T10": 24.5,
+     "T11": 27,
+     "T12": 25.6,
+     "L1": 11.5
+    },
+    "nerve": {
+     "ih_page": {
+      "chartTexelsInside": 356,
+      "zRange": [
+       323.4,
+       355.1
+      ],
+      "angleRangeDeg": [
+       0,
+       38.3
+      ],
+      "onFrontMidlineAbovePubis": true
+     },
+     "ii_page": {
+      "chartTexelsInside": 196,
+      "zRange": [
+       306.1,
+       346.5
+      ],
+      "angleRangeDeg": [
+       24.1,
+       41.1
+      ],
+      "onFrontMidlineAbovePubis": false
+     },
+     "ih_adult": {
+      "chartTexelsInside": 750,
+      "zRange": [
+       316.2,
+       404.2
+      ],
+      "angleRangeDeg": [
+       35.4,
+       148.8
+      ],
+      "onFrontMidlineAbovePubis": false
+     },
+     "iigf_adult": {
+      "chartTexelsInside": 302,
+      "zRange": [
+       284.4,
+       339.3
+      ],
+      "angleRangeDeg": [
+       0,
+       53.9
+      ],
+      "onFrontMidlineAbovePubis": false
+     },
+     "texelsPaintedInsideFlatGenitalArea": 0
+    }
+   },
+   "labelPoints": {
+    "page": {
+     "T2": {
+      "0": [
+       0.3,
+       -70,
+       518.9
+      ],
+      "30": [
+       31.7,
+       -68.8,
+       520.1
+      ],
+      "60": [
+       55.9,
+       -45.4,
+       524.3
+      ],
+      "120": [
+       67.4,
+       30.2,
+       550.3
+      ],
+      "150": [
+       27.5,
+       37.1,
+       566.5
+      ],
+      "180": [
+       0.3,
+       38.3,
+       573.5
+      ]
+     },
+     "T3": {
+      "0": [
+       0.3,
+       -71.6,
+       512.2
+      ],
+      "30": [
+       31.9,
+       -70.7,
+       513.3
+      ],
+      "60": [
+       58.4,
+       -48.3,
+       517.1
+      ],
+      "120": [
+       71.2,
+       31,
+       541.1
+      ],
+      "150": [
+       28.3,
+       40.6,
+       555.9
+      ],
+      "180": [
+       0.3,
+       42.9,
+       562.5
+      ]
+     },
+     "T4": {
+      "0": [
+       0.3,
+       -73,
+       505.5
+      ],
+      "30": [
+       31.7,
+       -71.8,
+       506.5
+      ],
+      "60": [
+       59.8,
+       -50.7,
+       509.9
+      ],
+      "90": [
+       62.7,
+       -14.7,
+       516.6
+      ],
+      "120": [
+       72.3,
+       30,
+       531.6
+      ],
+      "150": [
+       29.8,
+       42.2,
+       545.1
+      ],
+      "180": [
+       0.3,
+       44.9,
+       551
+      ]
+     },
+     "T5": {
+      "0": [
+       0.3,
+       -74.5,
+       498.8
+      ],
+      "30": [
+       31.1,
+       -72.7,
+       499.6
+      ],
+      "60": [
+       60,
+       -52.6,
+       502.7
+      ],
+      "90": [
+       67,
+       -16.5,
+       508.7
+      ],
+      "120": [
+       70.9,
+       27.4,
+       522
+      ],
+      "150": [
+       31.7,
+       43.5,
+       534
+      ],
+      "180": [
+       0.3,
+       45.8,
+       539.2
+      ]
+     },
+     "T6": {
+      "0": [
+       0.3,
+       -77.4,
+       488
+      ],
+      "30": [
+       30.3,
+       -74.2,
+       488.8
+      ],
+      "60": [
+       59.8,
+       -55.5,
+       491.8
+      ],
+      "90": [
+       70.3,
+       -19.4,
+       497.6
+      ],
+      "120": [
+       66.4,
+       22.3,
+       510.6
+      ],
+      "150": [
+       32.9,
+       43.5,
+       522.3
+      ],
+      "180": [
+       0.3,
+       45.5,
+       527.4
+      ]
+     },
+     "T7": {
+      "0": [
+       0.3,
+       -83.3,
+       469
+      ],
+      "30": [
+       30,
+       -78.8,
+       470
+      ],
+      "60": [
+       58.5,
+       -59.7,
+       473.6
+      ],
+      "90": [
+       70.3,
+       -24.1,
+       480.4
+      ],
+      "120": [
+       64.6,
+       17.5,
+       495.8
+      ],
+      "150": [
+       33.6,
+       41.9,
+       509.7
+      ],
+      "180": [
+       0.3,
+       43.8,
+       515.8
+      ]
+     },
+     "T8": {
+      "0": [
+       0.3,
+       -89.3,
+       445.7
+      ],
+      "30": [
+       30.1,
+       -84,
+       447
+      ],
+      "60": [
+       57.1,
+       -64,
+       451.5
+      ],
+      "90": [
+       70.7,
+       -29.3,
+       460
+      ],
+      "120": [
+       63.6,
+       12.3,
+       479.3
+      ],
+      "150": [
+       34,
+       39.2,
+       496.7
+      ],
+      "180": [
+       0.3,
+       41.2,
+       504.2
+      ]
+     },
+     "T9": {
+      "0": [
+       0.3,
+       -94,
+       422.3
+      ],
+      "30": [
+       31,
+       -88.2,
+       423.8
+      ],
+      "60": [
+       57.2,
+       -67.1,
+       429.2
+      ],
+      "90": [
+       71.4,
+       -33,
+       439.6
+      ],
+      "120": [
+       61.3,
+       6.7,
+       462.8
+      ],
+      "150": [
+       33.6,
+       35,
+       483.7
+      ],
+      "180": [
+       0.3,
+       37.4,
+       492.9
+      ]
+     },
+     "T10": {
+      "0": [
+       0.3,
+       -94.5,
+       398.3
+      ],
+      "30": [
+       32.6,
+       -90.9,
+       400.1
+      ],
+      "60": [
+       58.7,
+       -68.6,
+       406.5
+      ],
+      "90": [
+       73.9,
+       -34.7,
+       418.7
+      ],
+      "120": [
+       60.4,
+       2.8,
+       446
+      ],
+      "150": [
+       32.8,
+       30.2,
+       470.7
+      ],
+      "180": [
+       0.3,
+       34.6,
+       481.4
+      ]
+     },
+     "T11": {
+      "0": [
+       0.3,
+       -94.5,
+       372.6
+      ],
+      "30": [
+       33.1,
+       -89.7,
+       377.7
+      ],
+      "60": [
+       59.7,
+       -68.1,
+       389.4
+      ],
+      "90": [
+       74.8,
+       -34.6,
+       402.9
+      ],
+      "120": [
+       61.8,
+       1.9,
+       431.9
+      ],
+      "150": [
+       32.1,
+       26,
+       458.2
+      ],
+      "180": [
+       0.3,
+       31.9,
+       469.6
+      ]
+     },
+     "T12": {
+      "0": [
+       0.3,
+       -88.3,
+       346.3
+      ],
+      "30": [
+       32.4,
+       -85.8,
+       357.4
+      ],
+      "60": [
+       60,
+       -67.2,
+       379
+      ],
+      "90": [
+       75,
+       -33.9,
+       392.6
+      ],
+      "120": [
+       63.6,
+       2.1,
+       420.8
+      ],
+      "150": [
+       31.6,
+       22.8,
+       446.8
+      ],
+      "180": [
+       0.3,
+       28.8,
+       458
+      ]
+     },
+     "L1": {
+      "0": [
+       0.3,
+       -79.5,
+       327.7
+      ],
+      "30": [
+       30.7,
+       -81.2,
+       343
+      ],
+      "60": [
+       60.1,
+       -66.3,
+       371.8
+      ],
+      "90": [
+       75.4,
+       -33.2,
+       384.4
+      ],
+      "120": [
+       65.8,
+       3.2,
+       411.4
+      ],
+      "150": [
+       31.4,
+       21,
+       436
+      ],
+      "180": [
+       0.3,
+       26.5,
+       446.7
+      ]
+     }
+    },
+    "std": {
+     "T2": {
+      "0": [
+       0.3,
+       -62.2,
+       539.2
+      ],
+      "30": [
+       26.1,
+       -55.4,
+       540.8
+      ],
+      "120": [
+       61.8,
+       25.3,
+       566.1
+      ],
+      "150": [
+       28,
+       33.1,
+       575
+      ],
+      "180": [
+       0.3,
+       36.2,
+       578.3
+      ]
+     },
+     "T3": {
+      "0": [
+       0.3,
+       -68.9,
+       523
+      ],
+      "30": [
+       31,
+       -66.7,
+       525
+      ],
+      "60": [
+       52,
+       -42,
+       530.6
+      ],
+      "120": [
+       66.4,
+       29.8,
+       552.6
+      ],
+      "150": [
+       27.5,
+       37.7,
+       565.1
+      ],
+      "180": [
+       0.3,
+       40.5,
+       568.9
+      ]
+     },
+     "T4": {
+      "0": [
+       0.3,
+       -72.6,
+       507.4
+      ],
+      "30": [
+       31.8,
+       -71.5,
+       509
+      ],
+      "60": [
+       58.9,
+       -49.1,
+       514.6
+      ],
+      "120": [
+       71.5,
+       31,
+       540.1
+      ],
+      "150": [
+       28.5,
+       40.9,
+       553.9
+      ],
+      "180": [
+       0.3,
+       43.9,
+       558.6
+      ]
+     },
+     "T5": {
+      "0": [
+       0.3,
+       -76.5,
+       491.1
+      ],
+      "30": [
+       30.5,
+       -73.6,
+       492.4
+      ],
+      "60": [
+       60.1,
+       -53.7,
+       498.8
+      ],
+      "90": [
+       66.3,
+       -16,
+       510.5
+      ],
+      "120": [
+       71.7,
+       28.9,
+       527.3
+      ],
+      "150": [
+       30.4,
+       42.7,
+       541.2
+      ],
+      "180": [
+       0.3,
+       45.4,
+       546.7
+      ]
+     },
+     "T6": {
+      "0": [
+       0.3,
+       -81.4,
+       474.9
+      ],
+      "30": [
+       30,
+       -77,
+       477
+      ],
+      "60": [
+       59.1,
+       -57.4,
+       483.5
+      ],
+      "90": [
+       70.2,
+       -20.3,
+       494.3
+      ],
+      "120": [
+       67,
+       23,
+       512.1
+      ],
+      "150": [
+       32.5,
+       43.7,
+       527
+      ],
+      "180": [
+       0.3,
+       45.8,
+       534
+      ]
+     },
+     "T7": {
+      "0": [
+       0.3,
+       -86.3,
+       459.3
+      ],
+      "30": [
+       30,
+       -81,
+       460.8
+      ],
+      "60": [
+       58.2,
+       -61.4,
+       466.4
+      ],
+      "90": [
+       70.5,
+       -25,
+       477.4
+      ],
+      "120": [
+       64.7,
+       17.6,
+       496.2
+      ],
+      "150": [
+       33.4,
+       42.4,
+       512.6
+      ],
+      "180": [
+       0.3,
+       44.7,
+       520.8
+      ]
+     },
+     "T8": {
+      "0": [
+       0.3,
+       -90.4,
+       440.7
+      ],
+      "30": [
+       30.2,
+       -85,
+       441.8
+      ],
+      "60": [
+       57,
+       -64.7,
+       447.6
+      ],
+      "90": [
+       70.7,
+       -29.8,
+       457.6
+      ],
+      "120": [
+       63.5,
+       12,
+       478.6
+      ],
+      "150": [
+       34,
+       39.7,
+       498.4
+      ],
+      "180": [
+       0.3,
+       41.8,
+       507
+      ]
+     },
+     "T9": {
+      "0": [
+       0.3,
+       -94.4,
+       419.9
+      ],
+      "30": [
+       31.2,
+       -88.6,
+       421.4
+      ],
+      "60": [
+       57.3,
+       -67.3,
+       427.4
+      ],
+      "90": [
+       71.7,
+       -33.3,
+       436.9
+      ],
+      "120": [
+       61,
+       5.8,
+       459.4
+      ],
+      "150": [
+       33.6,
+       35,
+       483.6
+      ],
+      "180": [
+       0.3,
+       37.7,
+       493.7
+      ]
+     },
+     "T10": {
+      "0": [
+       0.3,
+       -95,
+       397.1
+      ],
+      "30": [
+       32.6,
+       -90.9,
+       399.1
+      ],
+      "60": [
+       58.8,
+       -68.6,
+       405.2
+      ],
+      "90": [
+       74.1,
+       -34.7,
+       416.7
+      ],
+      "120": [
+       60.7,
+       2.1,
+       440.1
+      ],
+      "150": [
+       32.7,
+       29.3,
+       468.3
+      ],
+      "180": [
+       0.3,
+       34.4,
+       480.2
+      ]
+     },
+     "T11": {
+      "0": [
+       0.3,
+       -94.2,
+       371.2
+      ],
+      "30": [
+       33.1,
+       -89.1,
+       373.2
+      ],
+      "60": [
+       60,
+       -67.4,
+       380.9
+      ],
+      "90": [
+       75,
+       -34.1,
+       394.2
+      ],
+      "120": [
+       63.4,
+       2.1,
+       421.8
+      ],
+      "150": [
+       31.8,
+       23.9,
+       451.4
+      ],
+      "180": [
+       0.3,
+       30.9,
+       465.9
+      ]
+     },
+     "T12": {
+      "0": [
+       0.3,
+       -84.6,
+       337.6
+      ],
+      "30": [
+       31.6,
+       -83.5,
+       349.2
+      ],
+      "60": [
+       60,
+       -65.7,
+       367.5
+      ],
+      "90": [
+       77,
+       -31.6,
+       372
+      ],
+      "120": [
+       68.2,
+       4.7,
+       403.3
+      ],
+      "150": [
+       31.4,
+       20.8,
+       434
+      ],
+      "180": [
+       0.3,
+       27.3,
+       450.7
+      ]
+     },
+     "L1": {
+      "0": [
+       0.1,
+       -48.8,
+       300.9
+      ],
+      "30": [
+       26.3,
+       -71.6,
+       321
+      ],
+      "60": [
+       59.8,
+       -63.7,
+       352.8
+      ],
+      "90": [
+       78.7,
+       -29.4,
+       354.4
+      ],
+      "120": [
+       71.2,
+       7.7,
+       386.8
+      ],
+      "150": [
+       32.1,
+       20.9,
+       417.8
+      ],
+      "180": [
+       0.3,
+       25.9,
+       435.5
+      ]
+     }
+    }
+   }
+  },
+  "5y": {
+   "files": {
+    "page": "derm_trunk_5y_page.bin",
+    "std": "derm_trunk_5y_std.bin",
+    "nerve": "derm_trunk_5y_nerve.bin",
+    "vtx": "derm_trunk_5y_vtx.bin"
+   },
+   "vertices": 13380,
+   "z0": 423,
+   "z1": 948,
+   "bandTable": {
+    "columns": 181,
+    "rows": 5
+   },
+   "nerveChart": {
+    "width": 128,
+    "height": 256
+   },
+   "genitalClip": {
+    "boxMm": [
+     [
+      -25.3,
+      -115.3,
+      440.2
+     ],
+     [
+      25.3,
+      -10.2,
+      508.9
+     ]
+    ],
+    "roundMm": 3
+   },
+   "landmarks": {
+    "heightMm": 1127.9,
+    "suprasternalNotchZ": 880.2,
+    "xiphisternumZ": 755.9,
+    "nippleLineZ": 769.2,
+    "umbilicusZ": 624.4,
+    "pubicSymphysisZ": 519.2,
+    "c7Z": 899.1,
+    "intercristalZ": 622.3,
+    "natalCleftTopZ": 551.4,
+    "asisLeft": [
+     79.3,
+     -81.8,
+     582.7
+    ],
+    "pubicTubercleLeft": [
+     19,
+     -94.1,
+     519.2
+    ],
+    "inguinalLineLengthMm": 88.4,
+    "anglesRoundTrunkDeg": {
+     "asis": 59.1,
+     "iliacCrestTop": 118.7,
+     "psis": 158.2,
+     "pubicTubercle": 16.4,
+     "nipple": 37.9
+    }
+   },
+   "anchors": {
+    "pageFrontBordersZ": [
+     785.8,
+     779.1,
+     772.5,
+     765.9,
+     759.3,
+     739.6,
+     706.8,
+     673.9,
+     640.9,
+     606.9,
+     570.9,
+     535.6,
+     519.2
+    ],
+    "pageBackBordersZ": [
+     876.1,
+     860.4,
+     844.3,
+     827.8,
+     811.2,
+     794.5,
+     778,
+     761.6,
+     745.3,
+     729,
+     712.8,
+     696.6,
+     680.3
+    ],
+    "spinousDotsZ": [
+     899.1,
+     883.7,
+     868.4,
+     852.5,
+     836.1,
+     819.6,
+     802.9,
+     786.2,
+     769.7,
+     753.5,
+     737.2,
+     720.9,
+     704.7,
+     688.5,
+     672.1,
+     655.4,
+     638.7,
+     622.3
+    ],
+    "slopeShare": [
+     0,
+     0.022,
+     0.098,
+     0.245,
+     0.574,
+     0.87,
+     1
+    ]
+   },
+   "nervePaths": {
+    "note": "patient's left; mirror x for the right. Each point is [x, y, z, half-width in mm].",
+    "iliohypogastricPathLeft": [
+     [
+      0,
+      -100.6,
+      531.2,
+      15
+     ],
+     [
+      14.4,
+      -99.6,
+      530.3,
+      15
+     ],
+     [
+      30,
+      -101,
+      543.7,
+      11.3
+     ],
+     [
+      50.2,
+      -97.8,
+      558.1,
+      5.3
+     ]
+    ],
+    "ilioinguinalPathLeft": [
+     [
+      51.6,
+      -95.9,
+      550.4,
+      2.7
+     ],
+     [
+      37.5,
+      -95.2,
+      528.5,
+      8.8
+     ],
+     [
+      36.4,
+      -88.6,
+      510.4,
+      7.1
+     ],
+     [
+      33.3,
+      -82.6,
+      499.7,
+      4
+     ]
+    ]
+   },
+   "checks": {
+    "atUmbilicus": {
+     "page": {
+      "level": 9.98,
+      "band": "T10"
+     },
+     "std": {
+      "level": 9.94,
+      "band": "T10"
+     }
+    },
+    "atXiphisternum": {
+     "page": {
+      "level": 5.67,
+      "band": "T6"
+     },
+     "std": {
+      "level": 4.95,
+      "band": "T5"
+     }
+    },
+    "atNippleLineOnMidline": {
+     "page": {
+      "level": 4,
+      "band": "T4"
+     },
+     "std": {
+      "level": 4.4,
+      "band": "T4"
+     }
+    },
+    "atNipple": {
+     "page": {
+      "level": 4.34,
+      "band": "T4"
+     },
+     "std": {
+      "level": 4.52,
+      "band": "T5"
+     }
+    },
+    "just3mmAbovePubicSymphysis": {
+     "page": {
+      "level": 13.32,
+      "band": "L1"
+     },
+     "std": {
+      "level": 12.33,
+      "band": "T12"
+     }
+    },
+    "atAsis": {
+     "page": {
+      "level": 13.4,
+      "band": "L1"
+     },
+     "std": {
+      "level": 11.44,
+      "band": "T11"
+     }
+    },
+    "groinCrease": {
+     "note": "points 3 mm above and 3 mm below the middle of the inguinal line",
+     "above": {
+      "page": {
+       "level": 13.15,
+       "band": "L1"
+      },
+      "std": {
+       "level": 12.33,
+       "band": "T12"
+      }
+     },
+     "below": {
+      "page": {
+       "level": 13.87,
+       "band": "L2"
+      },
+      "std": {
+       "level": 12.58,
+       "band": "L1"
+      }
+     }
+    },
+    "spinousDots": [
+     {
+      "dot": "C7",
+      "z": 899.1,
+      "page": 0.5,
+      "std": 0.5
+     },
+     {
+      "dot": "T1",
+      "z": 883.7,
+      "page": 1.01,
+      "std": 1.25
+     },
+     {
+      "dot": "T2",
+      "z": 868.4,
+      "page": 1.99,
+      "std": 2.46
+     },
+     {
+      "dot": "T3",
+      "z": 852.5,
+      "page": 2.99,
+      "std": 3.59
+     },
+     {
+      "dot": "T4",
+      "z": 836.1,
+      "page": 4,
+      "std": 4.65
+     },
+     {
+      "dot": "T5",
+      "z": 819.6,
+      "page": 5,
+      "std": 5.54
+     },
+     {
+      "dot": "T6",
+      "z": 802.9,
+      "page": 6,
+      "std": 6.52
+     },
+     {
+      "dot": "T7",
+      "z": 786.2,
+      "page": 7,
+      "std": 7.34
+     },
+     {
+      "dot": "T8",
+      "z": 769.7,
+      "page": 8,
+      "std": 8.21
+     },
+     {
+      "dot": "T9",
+      "z": 753.5,
+      "page": 9,
+      "std": 9.07
+     },
+     {
+      "dot": "T10",
+      "z": 737.2,
+      "page": 10,
+      "std": 9.93
+     },
+     {
+      "dot": "T11",
+      "z": 720.9,
+      "page": 10.97,
+      "std": 10.75
+     },
+     {
+      "dot": "T12",
+      "z": 704.7,
+      "page": 11.96,
+      "std": 11.52
+     },
+     {
+      "dot": "L1",
+      "z": 688.5,
+      "page": 12.98,
+      "std": 12.26
+     },
+     {
+      "dot": "L2",
+      "z": 672.1,
+      "page": 14.01,
+      "std": 13.04
+     },
+     {
+      "dot": "L3",
+      "z": 655.4,
+      "page": 15,
+      "std": 13.84
+     },
+     {
+      "dot": "L4",
+      "z": 638.7,
+      "page": 15,
+      "std": 14.64
+     },
+     {
+      "dot": "L5",
+      "z": 622.3,
+      "page": 15,
+      "std": 15
+     }
+    ],
+    "rings": {
+     "page": [
+      {
+       "band": "T2",
+       "frontMidlineZ": [
+        785.8,
+        779.1
+       ],
+       "backMidlineZ": [
+        876.1,
+        860.4
+       ],
+       "fallBackToFrontMm": 85.8,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 6.6,
+       "narrowestAtDeg": 0,
+       "widestMm": 15.6,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T3",
+       "frontMidlineZ": [
+        779.1,
+        772.5
+       ],
+       "backMidlineZ": [
+        860.4,
+        844.3
+       ],
+       "fallBackToFrontMm": 76.5,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 6.6,
+       "narrowestAtDeg": 0,
+       "widestMm": 16.1,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T4",
+       "frontMidlineZ": [
+        772.5,
+        765.9
+       ],
+       "backMidlineZ": [
+        844.3,
+        827.8
+       ],
+       "fallBackToFrontMm": 66.9,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 6.6,
+       "narrowestAtDeg": 0,
+       "widestMm": 16.5,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T5",
+       "frontMidlineZ": [
+        765.9,
+        759.3
+       ],
+       "backMidlineZ": [
+        827.8,
+        811.2
+       ],
+       "fallBackToFrontMm": 56.9,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 6.6,
+       "narrowestAtDeg": 0,
+       "widestMm": 16.6,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T6",
+       "frontMidlineZ": [
+        759.3,
+        739.6
+       ],
+       "backMidlineZ": [
+        811.2,
+        794.5
+       ],
+       "fallBackToFrontMm": 53.5,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 16.7,
+       "narrowestAtDeg": 180,
+       "widestMm": 19.7,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T7",
+       "frontMidlineZ": [
+        739.6,
+        706.8
+       ],
+       "backMidlineZ": [
+        794.5,
+        778
+       ],
+       "fallBackToFrontMm": 63.1,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 16.6,
+       "narrowestAtDeg": 180,
+       "widestMm": 32.8,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T8",
+       "frontMidlineZ": [
+        706.8,
+        673.9
+       ],
+       "backMidlineZ": [
+        778,
+        761.6
+       ],
+       "fallBackToFrontMm": 79.5,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 16.4,
+       "narrowestAtDeg": 180,
+       "widestMm": 32.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T9",
+       "frontMidlineZ": [
+        673.9,
+        640.9
+       ],
+       "backMidlineZ": [
+        761.6,
+        745.3
+       ],
+       "fallBackToFrontMm": 96.1,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 16.3,
+       "narrowestAtDeg": 180,
+       "widestMm": 33,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T10",
+       "frontMidlineZ": [
+        640.9,
+        606.9
+       ],
+       "backMidlineZ": [
+        745.3,
+        729
+       ],
+       "fallBackToFrontMm": 113.3,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 16.3,
+       "narrowestAtDeg": 180,
+       "widestMm": 34,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T11",
+       "frontMidlineZ": [
+        606.9,
+        571
+       ],
+       "backMidlineZ": [
+        729,
+        711.9
+       ],
+       "fallBackToFrontMm": 131.5,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 14,
+       "narrowestAtDeg": 73,
+       "widestMm": 35.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T12",
+       "frontMidlineZ": [
+        571,
+        535.6
+       ],
+       "backMidlineZ": [
+        711.9,
+        696.2
+       ],
+       "fallBackToFrontMm": 150.7,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 14.2,
+       "narrowestAtDeg": 63,
+       "widestMm": 35.8,
+       "closedOverDeg": null
+      },
+      {
+       "band": "L1",
+       "frontMidlineZ": [
+        535.6,
+        519.2
+       ],
+       "backMidlineZ": [
+        696.2,
+        680.2
+       ],
+       "fallBackToFrontMm": 160.8,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 6.7,
+       "narrowestAtDeg": 60,
+       "widestMm": 17.6,
+       "closedOverDeg": null
+      }
+     ],
+     "std": [
+      {
+       "band": "T2",
+       "frontMidlineZ": [
+        835.6,
+        811.9
+       ],
+       "backMidlineZ": [
+        880.6,
+        867.9
+       ],
+       "fallBackToFrontMm": 50.5,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 12.5,
+       "narrowestAtDeg": 154,
+       "widestMm": 24.3,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T3",
+       "frontMidlineZ": [
+        811.9,
+        789.1
+       ],
+       "backMidlineZ": [
+        867.9,
+        853.9
+       ],
+       "fallBackToFrontMm": 60.4,
+       "degreesWhereItRunsTheOtherWay": 6,
+       "narrowestMm": 14,
+       "narrowestAtDeg": 180,
+       "widestMm": 37.6,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T4",
+       "frontMidlineZ": [
+        789.1,
+        767
+       ],
+       "backMidlineZ": [
+        853.9,
+        838.9
+       ],
+       "fallBackToFrontMm": 68.4,
+       "degreesWhereItRunsTheOtherWay": 6,
+       "narrowestMm": 5.9,
+       "narrowestAtDeg": 86,
+       "widestMm": 24.5,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T5",
+       "frontMidlineZ": [
+        767,
+        742.4
+       ],
+       "backMidlineZ": [
+        838.9,
+        820.2
+       ],
+       "fallBackToFrontMm": 74.8,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 17.6,
+       "narrowestAtDeg": 170,
+       "widestMm": 24.6,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T6",
+       "frontMidlineZ": [
+        742.4,
+        721.1
+       ],
+       "backMidlineZ": [
+        820.2,
+        803.3
+       ],
+       "fallBackToFrontMm": 80,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 16.9,
+       "narrowestAtDeg": 180,
+       "widestMm": 22.5,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T7",
+       "frontMidlineZ": [
+        721.1,
+        698.4
+       ],
+       "backMidlineZ": [
+        803.3,
+        783
+       ],
+       "fallBackToFrontMm": 83.4,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 15.2,
+       "narrowestAtDeg": 160,
+       "widestMm": 26.1,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T8",
+       "frontMidlineZ": [
+        698.4,
+        668.6
+       ],
+       "backMidlineZ": [
+        783,
+        764.3
+       ],
+       "fallBackToFrontMm": 90.2,
+       "degreesWhereItRunsTheOtherWay": 3,
+       "narrowestMm": 18.7,
+       "narrowestAtDeg": 180,
+       "widestMm": 32,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T9",
+       "frontMidlineZ": [
+        668.6,
+        639.5
+       ],
+       "backMidlineZ": [
+        764.3,
+        745.5
+       ],
+       "fallBackToFrontMm": 100.8,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 18.8,
+       "narrowestAtDeg": 180,
+       "widestMm": 30.2,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T10",
+       "frontMidlineZ": [
+        639.5,
+        604.9
+       ],
+       "backMidlineZ": [
+        745.5,
+        726.1
+       ],
+       "fallBackToFrontMm": 113.6,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 19.4,
+       "narrowestAtDeg": 180,
+       "widestMm": 34.6,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T11",
+       "frontMidlineZ": [
+        604.9,
+        568.1
+       ],
+       "backMidlineZ": [
+        726.1,
+        705.2
+       ],
+       "fallBackToFrontMm": 129.2,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 20.9,
+       "narrowestAtDeg": 180,
+       "widestMm": 37.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T12",
+       "frontMidlineZ": [
+        568.1,
+        513.1
+       ],
+       "backMidlineZ": [
+        705.2,
+        683.2
+       ],
+       "fallBackToFrontMm": 153.7,
+       "degreesWhereItRunsTheOtherWay": 10,
+       "narrowestMm": 1.8,
+       "narrowestAtDeg": 53,
+       "widestMm": 54.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "L1",
+       "frontMidlineZ": [
+        513.1,
+        467.6
+       ],
+       "backMidlineZ": [
+        683.2,
+        662.4
+       ],
+       "fallBackToFrontMm": 182.5,
+       "degreesWhereItRunsTheOtherWay": 12,
+       "narrowestMm": 19.4,
+       "narrowestAtDeg": 120,
+       "widestMm": 49.6,
+       "closedOverDeg": null
+      }
+     ]
+    },
+    "heightCoordinate": {
+     "adultCrestTopCarriedByFrontColumnZ": 619.8,
+     "adultCrestTopCarriedByBackColumnZ": 622.3,
+     "childCrestTopZ": 622.3,
+     "adultPsisCarriedByBackColumnZ": 586.9,
+     "childPsisZ": 598.5,
+     "adultAsisCarriedZ": 575.9,
+     "childAsisZ": 582.7,
+     "scaleFront": [
+      0.641,
+      0.611,
+      0.658
+     ],
+     "scaleBack": 0.664
+    },
+    "anglesRoundTrunkDeg": {
+     "child": {
+      "asis": 59.1,
+      "iliacCrestTop": 118.7,
+      "psis": 158.2,
+      "pubicTubercle": 16.4,
+      "nipple": 37.9
+     },
+     "adult": {
+      "asis": 67.3,
+      "iliacCrestTop": 113.6,
+      "psis": 154.2
+     }
+    },
+    "pageFrontBandWidthsMm": {
+     "T3": 6.6,
+     "T4": 6.6,
+     "T5": 6.6,
+     "T6": 19.7,
+     "T7": 32.8,
+     "T8": 32.9,
+     "T9": 33,
+     "T10": 34,
+     "T11": 36,
+     "T12": 35.3,
+     "L1": 16.4
+    },
+    "nerve": {
+     "ih_page": {
+      "chartTexelsInside": 356,
+      "zRange": [
+       519.8,
+       563
+      ],
+      "angleRangeDeg": [
+       0,
+       39.7
+      ],
+      "onFrontMidlineAbovePubis": true
+     },
+     "ii_page": {
+      "chartTexelsInside": 174,
+      "zRange": [
+       497.1,
+       550.6
+      ],
+      "angleRangeDeg": [
+       24.1,
+       39.7
+      ],
+      "onFrontMidlineAbovePubis": false
+     },
+     "ih_adult": {
+      "chartTexelsInside": 716,
+      "zRange": [
+       511.5,
+       628.9
+      ],
+      "angleRangeDeg": [
+       34,
+       148.8
+      ],
+      "onFrontMidlineAbovePubis": false
+     },
+     "iigf_adult": {
+      "chartTexelsInside": 347,
+      "zRange": [
+       468.3,
+       542.4
+      ],
+      "angleRangeDeg": [
+       0,
+       53.9
+      ],
+      "onFrontMidlineAbovePubis": false
+     },
+     "texelsPaintedInsideFlatGenitalArea": 0
+    }
+   },
+   "labelPoints": {
+    "page": {
+     "T2": {
+      "0": [
+       0.4,
+       -90.9,
+       782.5
+      ],
+      "30": [
+       41.4,
+       -91.4,
+       784.3
+      ],
+      "60": [
+       78.6,
+       -64.1,
+       790.9
+      ],
+      "120": [
+       96.1,
+       41.8,
+       831.7
+      ],
+      "150": [
+       33.6,
+       46.9,
+       857.1
+      ],
+      "180": [
+       0.3,
+       44.2,
+       868.3
+      ]
+     },
+     "T3": {
+      "0": [
+       0.4,
+       -92.1,
+       775.8
+      ],
+      "30": [
+       41.5,
+       -92.7,
+       777.5
+      ],
+      "60": [
+       79.8,
+       -66,
+       783.3
+      ],
+      "120": [
+       98.5,
+       41.8,
+       819.8
+      ],
+      "150": [
+       36.6,
+       50.9,
+       842.4
+      ],
+      "180": [
+       0.3,
+       49.2,
+       852.4
+      ]
+     },
+     "T4": {
+      "0": [
+       0.4,
+       -93.4,
+       769.2
+      ],
+      "30": [
+       41.4,
+       -93.6,
+       770.6
+      ],
+      "60": [
+       80.1,
+       -67.4,
+       775.8
+      ],
+      "90": [
+       93.8,
+       -19.5,
+       785.6
+      ],
+      "120": [
+       97.3,
+       39.6,
+       807.6
+      ],
+      "150": [
+       39.3,
+       53.8,
+       827.4
+      ],
+      "180": [
+       0.3,
+       52.5,
+       836.1
+      ]
+     },
+     "T5": {
+      "0": [
+       0.4,
+       -94.8,
+       762.6
+      ],
+      "30": [
+       41.1,
+       -94.4,
+       763.8
+      ],
+      "60": [
+       80.1,
+       -68.7,
+       768.2
+      ],
+      "90": [
+       95.3,
+       -21,
+       776.5
+      ],
+      "120": [
+       94.3,
+       36.3,
+       795.3
+      ],
+      "150": [
+       41.7,
+       56.3,
+       812.1
+      ],
+      "180": [
+       0.4,
+       54.8,
+       819.5
+      ]
+     },
+     "T6": {
+      "0": [
+       0.4,
+       -96.9,
+       749.4
+      ],
+      "30": [
+       40.5,
+       -95.9,
+       750.6
+      ],
+      "60": [
+       79.3,
+       -70.7,
+       754.7
+      ],
+      "90": [
+       95.9,
+       -23.5,
+       762.5
+      ],
+      "120": [
+       90.3,
+       31.7,
+       780.1
+      ],
+      "150": [
+       43.8,
+       57.8,
+       796
+      ],
+      "180": [
+       0.4,
+       55.7,
+       802.9
+      ]
+     },
+     "T7": {
+      "0": [
+       0.4,
+       -100.9,
+       723.2
+      ],
+      "30": [
+       38.7,
+       -97.7,
+       724.5
+      ],
+      "60": [
+       77.6,
+       -74.4,
+       729.4
+      ],
+      "90": [
+       93.4,
+       -27.9,
+       738.6
+      ],
+      "120": [
+       87.6,
+       26.5,
+       759.4
+      ],
+      "150": [
+       44.9,
+       57,
+       778.1
+      ],
+      "180": [
+       0.4,
+       54.7,
+       786.3
+      ]
+     },
+     "T8": {
+      "0": [
+       0.4,
+       -105.4,
+       690.3
+      ],
+      "30": [
+       37.3,
+       -100.9,
+       692.1
+      ],
+      "60": [
+       74.7,
+       -78.5,
+       698.1
+      ],
+      "90": [
+       91.5,
+       -33.3,
+       709.8
+      ],
+      "120": [
+       84.4,
+       20.3,
+       736
+      ],
+      "150": [
+       44.8,
+       53.6,
+       759.5
+      ],
+      "180": [
+       0.4,
+       52,
+       769.8
+      ]
+     },
+     "T9": {
+      "0": [
+       0.4,
+       -108.4,
+       657.4
+      ],
+      "30": [
+       36.7,
+       -103.3,
+       659.5
+      ],
+      "60": [
+       72.9,
+       -81.4,
+       666.8
+      ],
+      "90": [
+       91.4,
+       -37.9,
+       680.9
+      ],
+      "120": [
+       80.7,
+       13.8,
+       712.6
+      ],
+      "150": [
+       43.8,
+       48.4,
+       741
+      ],
+      "180": [
+       0.4,
+       48.1,
+       753.5
+      ]
+     },
+     "T10": {
+      "0": [
+       0.4,
+       -109.3,
+       623.9
+      ],
+      "30": [
+       38.2,
+       -105.5,
+       626.4
+      ],
+      "60": [
+       75.8,
+       -83.5,
+       635
+      ],
+      "90": [
+       94.2,
+       -39.9,
+       651.7
+      ],
+      "120": [
+       77.9,
+       8.1,
+       688.9
+      ],
+      "150": [
+       42.4,
+       42.5,
+       722.5
+      ],
+      "180": [
+       0.4,
+       44.4,
+       737.2
+      ]
+     },
+     "T11": {
+      "0": [
+       0.4,
+       -110.4,
+       589
+      ],
+      "30": [
+       40.1,
+       -105.6,
+       595.4
+      ],
+      "60": [
+       78,
+       -83,
+       611.2
+      ],
+      "90": [
+       97.8,
+       -39.5,
+       629.7
+      ],
+      "120": [
+       76.7,
+       5.1,
+       669.1
+      ],
+      "150": [
+       40.8,
+       36.5,
+       705
+      ],
+      "180": [
+       0.4,
+       40.6,
+       720.4
+      ]
+     },
+     "T12": {
+      "0": [
+       0.4,
+       -106.3,
+       553.3
+      ],
+      "30": [
+       40.6,
+       -103.1,
+       567.4
+      ],
+      "60": [
+       79.3,
+       -82,
+       596.4
+      ],
+      "90": [
+       99.4,
+       -38.4,
+       615.1
+      ],
+      "120": [
+       78,
+       5.1,
+       653.5
+      ],
+      "150": [
+       39.3,
+       31.3,
+       688.9
+      ],
+      "180": [
+       0.4,
+       36.5,
+       704
+      ]
+     },
+     "L1": {
+      "0": [
+       0.4,
+       -99.1,
+       527.4
+      ],
+      "30": [
+       39.4,
+       -99.3,
+       546.7
+      ],
+      "60": [
+       80.2,
+       -81.1,
+       585.9
+      ],
+      "90": [
+       100.7,
+       -37.1,
+       603.2
+      ],
+      "120": [
+       80.7,
+       6.7,
+       640.1
+      ],
+      "150": [
+       38.2,
+       27.5,
+       673.6
+      ],
+      "180": [
+       0.4,
+       32.5,
+       688.2
+      ]
+     }
+    },
+    "std": {
+     "T2": {
+      "0": [
+       0.3,
+       -78.1,
+       823.8
+      ],
+      "30": [
+       33.8,
+       -72.9,
+       825.7
+      ],
+      "120": [
+       85.2,
+       38,
+       858.2
+      ],
+      "150": [
+       31.2,
+       42.2,
+       869.9
+      ],
+      "180": [
+       0.3,
+       41.8,
+       874.2
+      ]
+     },
+     "T3": {
+      "0": [
+       0.4,
+       -86.4,
+       800.5
+      ],
+      "30": [
+       39.7,
+       -85.8,
+       803
+      ],
+      "60": [
+       71.4,
+       -57.4,
+       810.2
+      ],
+      "120": [
+       93.4,
+       41.1,
+       839.1
+      ],
+      "150": [
+       33.8,
+       47.3,
+       855.9
+      ],
+      "180": [
+       0.3,
+       46.9,
+       860.9
+      ]
+     },
+     "T4": {
+      "0": [
+       0.4,
+       -91.7,
+       778
+      ],
+      "30": [
+       41.5,
+       -92.2,
+       780
+      ],
+      "60": [
+       79.3,
+       -65.1,
+       787.3
+      ],
+      "120": [
+       98.5,
+       42,
+       821.4
+      ],
+      "150": [
+       37,
+       51.5,
+       840.1
+      ],
+      "180": [
+       0.3,
+       50.4,
+       846.4
+      ]
+     },
+     "T5": {
+      "0": [
+       0.4,
+       -96.2,
+       754.7
+      ],
+      "30": [
+       40.8,
+       -95.3,
+       756.3
+      ],
+      "60": [
+       80,
+       -69.3,
+       764.7
+      ],
+      "90": [
+       95.2,
+       -20.4,
+       780.4
+      ],
+      "120": [
+       96.4,
+       38.6,
+       803.2
+      ],
+      "150": [
+       40.2,
+       54.8,
+       822.2
+      ],
+      "180": [
+       0.4,
+       53.4,
+       829.6
+      ]
+     },
+     "T6": {
+      "0": [
+       0.4,
+       -99.6,
+       731.8
+      ],
+      "30": [
+       39.5,
+       -97.2,
+       734.5
+      ],
+      "60": [
+       78.4,
+       -72.4,
+       743
+      ],
+      "90": [
+       95.7,
+       -24.4,
+       757.4
+      ],
+      "120": [
+       90.5,
+       32.1,
+       781.7
+      ],
+      "150": [
+       43,
+       57.3,
+       802.1
+      ],
+      "180": [
+       0.4,
+       55.4,
+       811.7
+      ]
+     },
+     "T7": {
+      "0": [
+       0.4,
+       -102.8,
+       709.7
+      ],
+      "30": [
+       38.1,
+       -99,
+       711.7
+      ],
+      "60": [
+       76.7,
+       -75.9,
+       718.8
+      ],
+      "90": [
+       92.9,
+       -28.9,
+       733.5
+      ],
+      "120": [
+       87.5,
+       26.5,
+       759.3
+      ],
+      "150": [
+       44.7,
+       57.3,
+       781.8
+      ],
+      "180": [
+       0.4,
+       55.2,
+       793.1
+      ]
+     },
+     "T8": {
+      "0": [
+       0.4,
+       -106.2,
+       683.5
+      ],
+      "30": [
+       37,
+       -101.5,
+       684.7
+      ],
+      "60": [
+       74.1,
+       -79.1,
+       692.4
+      ],
+      "90": [
+       91.5,
+       -34,
+       705.6
+      ],
+      "120": [
+       84.2,
+       19.9,
+       734.4
+      ],
+      "150": [
+       44.9,
+       54.2,
+       761.7
+      ],
+      "180": [
+       0.4,
+       52.7,
+       773.6
+      ]
+     },
+     "T9": {
+      "0": [
+       0.4,
+       -108.6,
+       654
+      ],
+      "30": [
+       36.7,
+       -103.5,
+       655.9
+      ],
+      "60": [
+       73,
+       -81.6,
+       663.8
+      ],
+      "90": [
+       91.5,
+       -38.4,
+       676.3
+      ],
+      "120": [
+       80,
+       12.4,
+       707.3
+      ],
+      "150": [
+       43.8,
+       48.4,
+       740.8
+      ],
+      "180": [
+       0.4,
+       48.4,
+       754.9
+      ]
+     },
+     "T10": {
+      "0": [
+       0.4,
+       -109.9,
+       622.2
+      ],
+      "30": [
+       38.3,
+       -105.5,
+       624.8
+      ],
+      "60": [
+       76.1,
+       -83.6,
+       632.6
+      ],
+      "90": [
+       94.8,
+       -40,
+       647.9
+      ],
+      "120": [
+       77.2,
+       6.6,
+       680.1
+      ],
+      "150": [
+       42.1,
+       41.4,
+       719.2
+      ],
+      "180": [
+       0.4,
+       44.2,
+       735.8
+      ]
+     },
+     "T11": {
+      "0": [
+       0.4,
+       -110.2,
+       586.5
+      ],
+      "30": [
+       40.5,
+       -105.3,
+       589
+      ],
+      "60": [
+       79.1,
+       -82.2,
+       598.8
+      ],
+      "90": [
+       99.3,
+       -38.5,
+       616.4
+      ],
+      "120": [
+       77.8,
+       5,
+       654.2
+      ],
+      "150": [
+       39.9,
+       33.3,
+       695.4
+      ],
+      "180": [
+       0.4,
+       39.4,
+       715.7
+      ]
+     },
+     "T12": {
+      "0": [
+       0.4,
+       -103.4,
+       540.6
+      ],
+      "30": [
+       40,
+       -101.1,
+       556.1
+      ],
+      "60": [
+       80.7,
+       -80.7,
+       580.3
+      ],
+      "90": [
+       103.9,
+       -34.7,
+       585.4
+      ],
+      "120": [
+       83.7,
+       8.9,
+       628.2
+      ],
+      "150": [
+       38.1,
+       27,
+       670.9
+      ],
+      "180": [
+       0.4,
+       34,
+       694.2
+      ]
+     },
+     "L1": {
+      "0": [
+       0.2,
+       -65.9,
+       490.4
+      ],
+      "30": [
+       36,
+       -91.6,
+       517.4
+      ],
+      "60": [
+       82.2,
+       -79.5,
+       560
+      ],
+      "90": [
+       108.1,
+       -32.1,
+       561.1
+      ],
+      "120": [
+       88.4,
+       13.7,
+       605.1
+      ],
+      "150": [
+       37.9,
+       25.7,
+       648.1
+      ],
+      "180": [
+       0.4,
+       29.6,
+       672.8
+      ]
+     }
+    }
+   }
+  },
+  "10y": {
+   "files": {
+    "page": "derm_trunk_10y_page.bin",
+    "std": "derm_trunk_10y_std.bin",
+    "nerve": "derm_trunk_10y_nerve.bin",
+    "vtx": "derm_trunk_10y_vtx.bin"
+   },
+   "vertices": 13380,
+   "z0": 572,
+   "z1": 1210,
+   "bandTable": {
+    "columns": 181,
+    "rows": 5
+   },
+   "nerveChart": {
+    "width": 128,
+    "height": 256
+   },
+   "genitalClip": {
+    "boxMm": [
+     [
+      -30.3,
+      -139.5,
+      596.1
+     ],
+     [
+      30.3,
+      -51.4,
+      677.5
+     ]
+    ],
+    "roundMm": 3
+   },
+   "landmarks": {
+    "heightMm": 1425.3,
+    "suprasternalNotchZ": 1123.8,
+    "xiphisternumZ": 976.3,
+    "nippleLineZ": 992.2,
+    "umbilicusZ": 820.4,
+    "pubicSymphysisZ": 693.3,
+    "c7Z": 1155,
+    "intercristalZ": 815.8,
+    "natalCleftTopZ": 730.5,
+    "asisLeft": [
+     94.2,
+     -89.6,
+     768.7
+    ],
+    "pubicTubercleLeft": [
+     22.6,
+     -105.9,
+     693.3
+    ],
+    "inguinalLineLengthMm": 105.3,
+    "anglesRoundTrunkDeg": {
+     "asis": 59.4,
+     "iliacCrestTop": 118.4,
+     "psis": 156.1,
+     "pubicTubercle": 16.4,
+     "nipple": 39.9
+    }
+   },
+   "anchors": {
+    "pageFrontBordersZ": [
+     1011.9,
+     1004,
+     996.1,
+     988.2,
+     980.3,
+     956.8,
+     917.9,
+     878.9,
+     839.9,
+     799.3,
+     756.5,
+     713.8,
+     693.3
+    ],
+    "pageBackBordersZ": [
+     1127.5,
+     1108.1,
+     1088.2,
+     1068.1,
+     1047.7,
+     1027.2,
+     1006.8,
+     986.6,
+     966.4,
+     946.3,
+     926.3,
+     906.4,
+     886.4
+    ],
+    "spinousDotsZ": [
+     1155,
+     1137.1,
+     1118,
+     1098.2,
+     1078.2,
+     1057.9,
+     1037.5,
+     1016.9,
+     996.6,
+     976.5,
+     956.4,
+     936.3,
+     916.3,
+     896.4,
+     876.5,
+     856.1,
+     835.7,
+     815.8
+    ],
+    "slopeShare": [
+     0,
+     0.022,
+     0.098,
+     0.245,
+     0.574,
+     0.87,
+     1
+    ]
+   },
+   "nervePaths": {
+    "note": "patient's left; mirror x for the right. Each point is [x, y, z, half-width in mm].",
+    "iliohypogastricPathLeft": [
+     [
+      0,
+      -111,
+      707.6,
+      17.9
+     ],
+     [
+      17.2,
+      -110.1,
+      706.5,
+      17.9
+     ],
+     [
+      35.6,
+      -110.4,
+      722.3,
+      13.4
+     ],
+     [
+      59.3,
+      -105.3,
+      739,
+      6.3
+     ]
+    ],
+    "ilioinguinalPathLeft": [
+     [
+      60.9,
+      -104.1,
+      730,
+      3.2
+     ],
+     [
+      44.6,
+      -105.9,
+      704.3,
+      10.5
+     ],
+     [
+      42.7,
+      -101.7,
+      682.8,
+      8.4
+     ],
+     [
+      39,
+      -96.4,
+      670.1,
+      4.7
+     ]
+    ]
+   },
+   "checks": {
+    "atUmbilicus": {
+     "page": {
+      "level": 9.98,
+      "band": "T10"
+     },
+     "std": {
+      "level": 9.93,
+      "band": "T10"
+     }
+    },
+    "atXiphisternum": {
+     "page": {
+      "level": 5.67,
+      "band": "T6"
+     },
+     "std": {
+      "level": 4.95,
+      "band": "T5"
+     }
+    },
+    "atNippleLineOnMidline": {
+     "page": {
+      "level": 4,
+      "band": "T4"
+     },
+     "std": {
+      "level": 4.4,
+      "band": "T4"
+     }
+    },
+    "atNipple": {
+     "page": {
+      "level": 4.4,
+      "band": "T4"
+     },
+     "std": {
+      "level": 4.56,
+      "band": "T5"
+     }
+    },
+    "just3mmAbovePubicSymphysis": {
+     "page": {
+      "level": 13.35,
+      "band": "L1"
+     },
+     "std": {
+      "level": 12.34,
+      "band": "T12"
+     }
+    },
+    "atAsis": {
+     "page": {
+      "level": 13.39,
+      "band": "L1"
+     },
+     "std": {
+      "level": 11.46,
+      "band": "T11"
+     }
+    },
+    "groinCrease": {
+     "note": "points 3 mm above and 3 mm below the middle of the inguinal line",
+     "above": {
+      "page": {
+       "level": 13.23,
+       "band": "L1"
+      },
+      "std": {
+       "level": 12.44,
+       "band": "T12"
+      }
+     },
+     "below": {
+      "page": {
+       "level": 13.78,
+       "band": "L2"
+      },
+      "std": {
+       "level": 12.62,
+       "band": "L1"
+      }
+     }
+    },
+    "spinousDots": [
+     {
+      "dot": "C7",
+      "z": 1155,
+      "page": 0.5,
+      "std": 0.5
+     },
+     {
+      "dot": "T1",
+      "z": 1137.1,
+      "page": 1.01,
+      "std": 1.2
+     },
+     {
+      "dot": "T2",
+      "z": 1118,
+      "page": 1.99,
+      "std": 2.42
+     },
+     {
+      "dot": "T3",
+      "z": 1098.2,
+      "page": 3,
+      "std": 3.58
+     },
+     {
+      "dot": "T4",
+      "z": 1078.2,
+      "page": 4,
+      "std": 4.64
+     },
+     {
+      "dot": "T5",
+      "z": 1057.9,
+      "page": 5,
+      "std": 5.52
+     },
+     {
+      "dot": "T6",
+      "z": 1037.5,
+      "page": 6,
+      "std": 6.5
+     },
+     {
+      "dot": "T7",
+      "z": 1016.9,
+      "page": 7,
+      "std": 7.33
+     },
+     {
+      "dot": "T8",
+      "z": 996.6,
+      "page": 8,
+      "std": 8.2
+     },
+     {
+      "dot": "T9",
+      "z": 976.5,
+      "page": 9,
+      "std": 9.08
+     },
+     {
+      "dot": "T10",
+      "z": 956.4,
+      "page": 10,
+      "std": 9.94
+     },
+     {
+      "dot": "T11",
+      "z": 936.3,
+      "page": 10.97,
+      "std": 10.76
+     },
+     {
+      "dot": "T12",
+      "z": 916.3,
+      "page": 11.96,
+      "std": 11.54
+     },
+     {
+      "dot": "L1",
+      "z": 896.4,
+      "page": 12.99,
+      "std": 12.28
+     },
+     {
+      "dot": "L2",
+      "z": 876.5,
+      "page": 14,
+      "std": 13.05
+     },
+     {
+      "dot": "L3",
+      "z": 856.1,
+      "page": 15,
+      "std": 13.85
+     },
+     {
+      "dot": "L4",
+      "z": 835.7,
+      "page": 15,
+      "std": 14.65
+     },
+     {
+      "dot": "L5",
+      "z": 815.8,
+      "page": 15,
+      "std": 15
+     }
+    ],
+    "rings": {
+     "page": [
+      {
+       "band": "T2",
+       "frontMidlineZ": [
+        1011.9,
+        1004
+       ],
+       "backMidlineZ": [
+        1127.5,
+        1108.1
+       ],
+       "fallBackToFrontMm": 109.8,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 7.9,
+       "narrowestAtDeg": 0,
+       "widestMm": 19.4,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T3",
+       "frontMidlineZ": [
+        1004,
+        996.1
+       ],
+       "backMidlineZ": [
+        1108.1,
+        1088.2
+       ],
+       "fallBackToFrontMm": 98.1,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 7.9,
+       "narrowestAtDeg": 0,
+       "widestMm": 19.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T4",
+       "frontMidlineZ": [
+        996.1,
+        988.2
+       ],
+       "backMidlineZ": [
+        1088.2,
+        1068.1
+       ],
+       "fallBackToFrontMm": 86,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 7.9,
+       "narrowestAtDeg": 0,
+       "widestMm": 20.1,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T5",
+       "frontMidlineZ": [
+        988.2,
+        980.3
+       ],
+       "backMidlineZ": [
+        1068.1,
+        1047.7
+       ],
+       "fallBackToFrontMm": 73.6,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 7.9,
+       "narrowestAtDeg": 0,
+       "widestMm": 20.4,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T6",
+       "frontMidlineZ": [
+        980.3,
+        956.8
+       ],
+       "backMidlineZ": [
+        1047.7,
+        1027.2
+       ],
+       "fallBackToFrontMm": 68.9,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 20.5,
+       "narrowestAtDeg": 180,
+       "widestMm": 23.4,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T7",
+       "frontMidlineZ": [
+        956.8,
+        917.9
+       ],
+       "backMidlineZ": [
+        1027.2,
+        1006.8
+       ],
+       "fallBackToFrontMm": 79.7,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 20.4,
+       "narrowestAtDeg": 180,
+       "widestMm": 39,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T8",
+       "frontMidlineZ": [
+        917.9,
+        878.9
+       ],
+       "backMidlineZ": [
+        1006.8,
+        986.6
+       ],
+       "fallBackToFrontMm": 98.3,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 20.2,
+       "narrowestAtDeg": 180,
+       "widestMm": 39,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T9",
+       "frontMidlineZ": [
+        878.9,
+        839.9
+       ],
+       "backMidlineZ": [
+        986.6,
+        966.4
+       ],
+       "fallBackToFrontMm": 117.1,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 20.1,
+       "narrowestAtDeg": 180,
+       "widestMm": 39,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T10",
+       "frontMidlineZ": [
+        839.9,
+        799.3
+       ],
+       "backMidlineZ": [
+        966.4,
+        946.3
+       ],
+       "fallBackToFrontMm": 136.8,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 20.1,
+       "narrowestAtDeg": 180,
+       "widestMm": 40.6,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T11",
+       "frontMidlineZ": [
+        799.3,
+        756.6
+       ],
+       "backMidlineZ": [
+        946.3,
+        925.2
+       ],
+       "fallBackToFrontMm": 157.8,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 17.2,
+       "narrowestAtDeg": 73,
+       "widestMm": 42.7,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T12",
+       "frontMidlineZ": [
+        756.6,
+        713.8
+       ],
+       "backMidlineZ": [
+        925.2,
+        906
+       ],
+       "fallBackToFrontMm": 180.4,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 17.6,
+       "narrowestAtDeg": 63,
+       "widestMm": 43.2,
+       "closedOverDeg": null
+      },
+      {
+       "band": "L1",
+       "frontMidlineZ": [
+        713.8,
+        693.3
+       ],
+       "backMidlineZ": [
+        906,
+        886.3
+       ],
+       "fallBackToFrontMm": 192.6,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 8.5,
+       "narrowestAtDeg": 60,
+       "widestMm": 21.9,
+       "closedOverDeg": null
+      }
+     ],
+     "std": [
+      {
+       "band": "T2",
+       "frontMidlineZ": [
+        1070.9,
+        1042.7
+       ],
+       "backMidlineZ": [
+        1132.3,
+        1116.8
+       ],
+       "fallBackToFrontMm": 67.8,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 15.3,
+       "narrowestAtDeg": 154,
+       "widestMm": 29,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T3",
+       "frontMidlineZ": [
+        1042.7,
+        1015.6
+       ],
+       "backMidlineZ": [
+        1116.8,
+        1099.6
+       ],
+       "fallBackToFrontMm": 79,
+       "degreesWhereItRunsTheOtherWay": 6,
+       "narrowestMm": 17.2,
+       "narrowestAtDeg": 180,
+       "widestMm": 45.2,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T4",
+       "frontMidlineZ": [
+        1015.6,
+        989.5
+       ],
+       "backMidlineZ": [
+        1099.6,
+        1081.3
+       ],
+       "fallBackToFrontMm": 87.9,
+       "degreesWhereItRunsTheOtherWay": 7,
+       "narrowestMm": 7.1,
+       "narrowestAtDeg": 86,
+       "widestMm": 29.1,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T5",
+       "frontMidlineZ": [
+        989.5,
+        960.3
+       ],
+       "backMidlineZ": [
+        1081.3,
+        1058.3
+       ],
+       "fallBackToFrontMm": 94.9,
+       "degreesWhereItRunsTheOtherWay": 3,
+       "narrowestMm": 21.6,
+       "narrowestAtDeg": 170,
+       "widestMm": 29.2,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T6",
+       "frontMidlineZ": [
+        960.3,
+        935
+       ],
+       "backMidlineZ": [
+        1058.3,
+        1037.6
+       ],
+       "fallBackToFrontMm": 100.3,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 20.7,
+       "narrowestAtDeg": 180,
+       "widestMm": 26.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T7",
+       "frontMidlineZ": [
+        935,
+        908.1
+       ],
+       "backMidlineZ": [
+        1037.6,
+        1012.7
+       ],
+       "fallBackToFrontMm": 103.6,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 18.6,
+       "narrowestAtDeg": 160,
+       "widestMm": 31.6,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T8",
+       "frontMidlineZ": [
+        908.1,
+        872.7
+       ],
+       "backMidlineZ": [
+        1012.7,
+        989.8
+       ],
+       "fallBackToFrontMm": 110.9,
+       "degreesWhereItRunsTheOtherWay": 4,
+       "narrowestMm": 23,
+       "narrowestAtDeg": 180,
+       "widestMm": 38.7,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T9",
+       "frontMidlineZ": [
+        872.7,
+        838.2
+       ],
+       "backMidlineZ": [
+        989.8,
+        966.7
+       ],
+       "fallBackToFrontMm": 122.8,
+       "degreesWhereItRunsTheOtherWay": 1,
+       "narrowestMm": 23.1,
+       "narrowestAtDeg": 180,
+       "widestMm": 36.1,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T10",
+       "frontMidlineZ": [
+        838.2,
+        796.8
+       ],
+       "backMidlineZ": [
+        966.7,
+        943
+       ],
+       "fallBackToFrontMm": 137.3,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 23.7,
+       "narrowestAtDeg": 180,
+       "widestMm": 41.4,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T11",
+       "frontMidlineZ": [
+        796.8,
+        752.3
+       ],
+       "backMidlineZ": [
+        943,
+        917.4
+       ],
+       "fallBackToFrontMm": 155.7,
+       "degreesWhereItRunsTheOtherWay": 0,
+       "narrowestMm": 25.6,
+       "narrowestAtDeg": 180,
+       "widestMm": 45.9,
+       "closedOverDeg": null
+      },
+      {
+       "band": "T12",
+       "frontMidlineZ": [
+        752.3,
+        685.9
+       ],
+       "backMidlineZ": [
+        917.4,
+        890.5
+       ],
+       "fallBackToFrontMm": 184.8,
+       "degreesWhereItRunsTheOtherWay": 10,
+       "narrowestMm": 2.3,
+       "narrowestAtDeg": 52,
+       "widestMm": 66.3,
+       "closedOverDeg": null
+      },
+      {
+       "band": "L1",
+       "frontMidlineZ": [
+        685.9,
+        631
+       ],
+       "backMidlineZ": [
+        890.5,
+        864.9
+       ],
+       "fallBackToFrontMm": 219.2,
+       "degreesWhereItRunsTheOtherWay": 12,
+       "narrowestMm": 23.7,
+       "narrowestAtDeg": 120,
+       "widestMm": 59.9,
+       "closedOverDeg": null
+      }
+     ]
+    },
+    "heightCoordinate": {
+     "adultCrestTopCarriedByFrontColumnZ": 814.8,
+     "adultCrestTopCarriedByBackColumnZ": 815.8,
+     "childCrestTopZ": 815.8,
+     "adultPsisCarriedByBackColumnZ": 772.3,
+     "childPsisZ": 787.5,
+     "adultAsisCarriedZ": 760.9,
+     "childAsisZ": 768.7,
+     "scaleFront": [
+      0.76,
+      0.725,
+      0.795
+     ],
+     "scaleBack": 0.814
+    },
+    "anglesRoundTrunkDeg": {
+     "child": {
+      "asis": 59.4,
+      "iliacCrestTop": 118.4,
+      "psis": 156.1,
+      "pubicTubercle": 16.4,
+      "nipple": 39.9
+     },
+     "adult": {
+      "asis": 67.3,
+      "iliacCrestTop": 113.6,
+      "psis": 154.2
+     }
+    },
+    "pageFrontBandWidthsMm": {
+     "T3": 7.9,
+     "T4": 7.9,
+     "T5": 7.9,
+     "T6": 23.4,
+     "T7": 39,
+     "T8": 39,
+     "T9": 39,
+     "T10": 40.6,
+     "T11": 42.8,
+     "T12": 42.6,
+     "L1": 20.5
+    },
+    "nerve": {
+     "ih_page": {
+      "chartTexelsInside": 347,
+      "zRange": [
+       694.6,
+       744.6
+      ],
+      "angleRangeDeg": [
+       0,
+       41.1
+      ],
+      "onFrontMidlineAbovePubis": true
+     },
+     "ii_page": {
+      "chartTexelsInside": 178,
+      "zRange": [
+       667.1,
+       732.1
+      ],
+      "angleRangeDeg": [
+       24.1,
+       41.1
+      ],
+      "onFrontMidlineAbovePubis": false
+     },
+     "ih_adult": {
+      "chartTexelsInside": 717,
+      "zRange": [
+       682.1,
+       824.7
+      ],
+      "angleRangeDeg": [
+       35.4,
+       148.8
+      ],
+      "onFrontMidlineAbovePubis": false
+     },
+     "iigf_adult": {
+      "chartTexelsInside": 370,
+      "zRange": [
+       632,
+       722.1
+      ],
+      "angleRangeDeg": [
+       0,
+       53.9
+      ],
+      "onFrontMidlineAbovePubis": false
+     },
+     "texelsPaintedInsideFlatGenitalArea": 0
+    }
+   },
+   "labelPoints": {
+    "page": {
+     "T2": {
+      "0": [
+       0.4,
+       -105.1,
+       1008
+      ],
+      "30": [
+       48.1,
+       -108.1,
+       1010.4
+      ],
+      "60": [
+       94.9,
+       -78.5,
+       1018.8
+      ],
+      "120": [
+       118,
+       49.6,
+       1071.1
+      ],
+      "150": [
+       38.6,
+       50.8,
+       1103.6
+      ],
+      "180": [
+       0.3,
+       45,
+       1117.8
+      ]
+     },
+     "T3": {
+      "0": [
+       0.4,
+       -106.5,
+       1000.1
+      ],
+      "30": [
+       48.2,
+       -109.4,
+       1002.2
+      ],
+      "60": [
+       95.5,
+       -80,
+       1009.7
+      ],
+      "120": [
+       118.5,
+       48.6,
+       1056.4
+      ],
+      "150": [
+       42.1,
+       55.6,
+       1085.4
+      ],
+      "180": [
+       0.3,
+       50.3,
+       1098.2
+      ]
+     },
+     "T4": {
+      "0": [
+       0.4,
+       -108,
+       992.2
+      ],
+      "30": [
+       48.2,
+       -110.4,
+       994
+      ],
+      "60": [
+       95,
+       -80.9,
+       1000.6
+      ],
+      "90": [
+       117.9,
+       -24.4,
+       1013.2
+      ],
+      "120": [
+       116.4,
+       46,
+       1041.5
+      ],
+      "150": [
+       45.4,
+       59.8,
+       1067
+      ],
+      "180": [
+       0.4,
+       54.8,
+       1078.1
+      ]
+     },
+     "T5": {
+      "0": [
+       0.4,
+       -109.6,
+       984.2
+      ],
+      "30": [
+       48,
+       -111.1,
+       985.8
+      ],
+      "60": [
+       94.3,
+       -81.7,
+       991.5
+      ],
+      "90": [
+       117.1,
+       -25.8,
+       1002.3
+      ],
+      "120": [
+       112.2,
+       41.9,
+       1026.5
+      ],
+      "150": [
+       48.1,
+       62.8,
+       1048.3
+      ],
+      "180": [
+       0.4,
+       58.1,
+       1057.9
+      ]
+     },
+     "T6": {
+      "0": [
+       0.4,
+       -110.8,
+       968.6
+      ],
+      "30": [
+       47.6,
+       -112.4,
+       970.1
+      ],
+      "60": [
+       92.8,
+       -82.9,
+       975.3
+      ],
+      "90": [
+       115.2,
+       -28,
+       985.4
+      ],
+      "120": [
+       108.6,
+       37.6,
+       1008.1
+      ],
+      "150": [
+       50.5,
+       64.8,
+       1028.5
+      ],
+      "180": [
+       0.4,
+       59.8,
+       1037.5
+      ]
+     },
+     "T7": {
+      "0": [
+       0.4,
+       -112.1,
+       937.4
+      ],
+      "30": [
+       44.6,
+       -111.2,
+       939.1
+      ],
+      "60": [
+       90.7,
+       -85.5,
+       945.2
+      ],
+      "90": [
+       109.5,
+       -31.6,
+       956.9
+      ],
+      "120": [
+       104.1,
+       31.8,
+       983.1
+      ],
+      "150": [
+       52.1,
+       65,
+       1006.7
+      ],
+      "180": [
+       0.4,
+       59.6,
+       1017
+      ]
+     },
+     "T8": {
+      "0": [
+       0.4,
+       -113.6,
+       898.4
+      ],
+      "30": [
+       41.5,
+       -110.8,
+       900.5
+      ],
+      "60": [
+       86.8,
+       -88.1,
+       908
+      ],
+      "90": [
+       106,
+       -36.1,
+       922.4
+      ],
+      "120": [
+       99,
+       25.3,
+       954.8
+      ],
+      "150": [
+       51.6,
+       61.1,
+       983.9
+      ],
+      "180": [
+       0.4,
+       56.7,
+       996.7
+      ]
+     },
+     "T9": {
+      "0": [
+       0.4,
+       -113.5,
+       859.4
+      ],
+      "30": [
+       39.1,
+       -109.8,
+       861.9
+      ],
+      "60": [
+       82.8,
+       -89.5,
+       870.9
+      ],
+      "90": [
+       104.2,
+       -40.3,
+       888
+      ],
+      "120": [
+       93.7,
+       18.5,
+       926.6
+      ],
+      "150": [
+       50.2,
+       56,
+       961.3
+      ],
+      "180": [
+       0.4,
+       52.9,
+       976.5
+      ]
+     },
+     "T10": {
+      "0": [
+       0.4,
+       -114.1,
+       819.6
+      ],
+      "30": [
+       40.2,
+       -110.4,
+       822.5
+      ],
+      "60": [
+       85.1,
+       -90.7,
+       833
+      ],
+      "90": [
+       107,
+       -42.2,
+       853.1
+      ],
+      "120": [
+       88.9,
+       12.1,
+       898.1
+      ],
+      "150": [
+       48.1,
+       49.4,
+       938.6
+      ],
+      "180": [
+       0.4,
+       48.7,
+       956.4
+      ]
+     },
+     "T11": {
+      "0": [
+       0.4,
+       -116.3,
+       777.9
+      ],
+      "30": [
+       43.5,
+       -111.5,
+       785.3
+      ],
+      "60": [
+       89,
+       -90.2,
+       804.2
+      ],
+      "90": [
+       113.6,
+       -41.2,
+       826.6
+      ],
+      "120": [
+       85.7,
+       8,
+       874
+      ],
+      "150": [
+       45.5,
+       42,
+       917.2
+      ],
+      "180": [
+       0.4,
+       44.2,
+       935.8
+      ]
+     },
+     "T12": {
+      "0": [
+       0.4,
+       -114.5,
+       735.2
+      ],
+      "30": [
+       45.4,
+       -110.6,
+       750.9
+      ],
+      "60": [
+       92.1,
+       -89.4,
+       785.7
+      ],
+      "90": [
+       117.3,
+       -39.3,
+       808.5
+      ],
+      "120": [
+       84.9,
+       6.8,
+       854.8
+      ],
+      "150": [
+       43.1,
+       35.3,
+       897.3
+      ],
+      "180": [
+       0.4,
+       39.3,
+       915.6
+      ]
+     },
+     "L1": {
+      "0": [
+       0.4,
+       -110.3,
+       703.6
+      ],
+      "30": [
+       45.2,
+       -108.4,
+       725.2
+      ],
+      "60": [
+       94.6,
+       -89,
+       772.5
+      ],
+      "90": [
+       119.7,
+       -37.3,
+       793.7
+      ],
+      "120": [
+       88,
+       9,
+       838.1
+      ],
+      "150": [
+       41.2,
+       30.1,
+       878.6
+      ],
+      "180": [
+       0.4,
+       34.5,
+       896.1
+      ]
+     }
+    },
+    "std": {
+     "T2": {
+      "0": [
+       0.4,
+       -91.8,
+       1056.8
+      ],
+      "30": [
+       40.4,
+       -89.5,
+       1059.5
+      ],
+      "120": [
+       107.5,
+       45.9,
+       1103.2
+      ],
+      "150": [
+       35.7,
+       45.8,
+       1118.7
+      ],
+      "180": [
+       0.3,
+       42.6,
+       1124.6
+      ]
+     },
+     "T3": {
+      "0": [
+       0.4,
+       -100.2,
+       1029.2
+      ],
+      "30": [
+       46.7,
+       -103.1,
+       1032.6
+      ],
+      "60": [
+       89.9,
+       -73.1,
+       1042.2
+      ],
+      "120": [
+       116.1,
+       49.2,
+       1080
+      ],
+      "150": [
+       39,
+       51.4,
+       1101.7
+      ],
+      "180": [
+       0.3,
+       47.7,
+       1108.2
+      ]
+     },
+     "T4": {
+      "0": [
+       0.4,
+       -106,
+       1002.5
+      ],
+      "30": [
+       48.2,
+       -109,
+       1005.2
+      ],
+      "60": [
+       95.1,
+       -79.1,
+       1014.7
+      ],
+      "120": [
+       118.5,
+       48.8,
+       1058.4
+      ],
+      "150": [
+       42.7,
+       56.3,
+       1082.3
+      ],
+      "180": [
+       0.4,
+       52.2,
+       1090.5
+      ]
+     },
+     "T5": {
+      "0": [
+       0.4,
+       -110.3,
+       974.9
+      ],
+      "30": [
+       47.8,
+       -111.8,
+       977.1
+      ],
+      "60": [
+       94,
+       -82,
+       987.8
+      ],
+      "90": [
+       117.6,
+       -25.1,
+       1007.6
+      ],
+      "120": [
+       114.8,
+       44.5,
+       1036.4
+      ],
+      "150": [
+       46.4,
+       61,
+       1060.4
+      ],
+      "180": [
+       0.4,
+       56.3,
+       1069.8
+      ]
+     },
+     "T6": {
+      "0": [
+       0.4,
+       -111.8,
+       947.6
+      ],
+      "30": [
+       46.2,
+       -112.3,
+       951.1
+      ],
+      "60": [
+       91.7,
+       -84,
+       961.8
+      ],
+      "90": [
+       114,
+       -28.7,
+       979.9
+      ],
+      "120": [
+       108.9,
+       38.1,
+       1010.2
+      ],
+      "150": [
+       49.6,
+       64.1,
+       1035.9
+      ],
+      "180": [
+       0.4,
+       59.2,
+       1047.9
+      ]
+     },
+     "T7": {
+      "0": [
+       0.4,
+       -112.4,
+       921.5
+      ],
+      "30": [
+       43.3,
+       -110.9,
+       923.9
+      ],
+      "60": [
+       89.6,
+       -86.5,
+       932.8
+      ],
+      "90": [
+       108.7,
+       -32.4,
+       951
+      ],
+      "120": [
+       104.1,
+       31.8,
+       982.9
+      ],
+      "150": [
+       51.8,
+       65,
+       1011
+      ],
+      "180": [
+       0.4,
+       59.7,
+       1025.2
+      ]
+     },
+     "T8": {
+      "0": [
+       0.4,
+       -113.8,
+       890.4
+      ],
+      "30": [
+       40.8,
+       -110.6,
+       891.9
+      ],
+      "60": [
+       86,
+       -88.5,
+       901.2
+      ],
+      "90": [
+       105.6,
+       -36.8,
+       917.3
+      ],
+      "120": [
+       98.7,
+       24.8,
+       952.7
+      ],
+      "150": [
+       51.7,
+       61.7,
+       986.4
+      ],
+      "180": [
+       0.4,
+       57.5,
+       1001.3
+      ]
+     },
+     "T9": {
+      "0": [
+       0.4,
+       -113.4,
+       855.5
+      ],
+      "30": [
+       39,
+       -109.6,
+       857.7
+      ],
+      "60": [
+       82.6,
+       -89.6,
+       867
+      ],
+      "90": [
+       104.2,
+       -40.9,
+       882
+      ],
+      "120": [
+       92.3,
+       16.8,
+       919.7
+      ],
+      "150": [
+       50.2,
+       55.8,
+       960.9
+      ],
+      "180": [
+       0.4,
+       53.2,
+       978.2
+      ]
+     },
+     "T10": {
+      "0": [
+       0.4,
+       -114.7,
+       817.5
+      ],
+      "30": [
+       40.4,
+       -110.5,
+       820.5
+      ],
+      "60": [
+       85.6,
+       -90.8,
+       829.6
+      ],
+      "90": [
+       108.2,
+       -42.2,
+       847.8
+      ],
+      "120": [
+       87.2,
+       9.9,
+       886.6
+      ],
+      "150": [
+       47.6,
+       48,
+       934.5
+      ],
+      "180": [
+       0.4,
+       48.4,
+       954.8
+      ]
+     },
+     "T11": {
+      "0": [
+       0.4,
+       -116.2,
+       774.5
+      ],
+      "30": [
+       44.1,
+       -111.5,
+       777.4
+      ],
+      "60": [
+       91.6,
+       -89.5,
+       788.8
+      ],
+      "90": [
+       117.1,
+       -39.4,
+       809.5
+      ],
+      "120": [
+       84.8,
+       6.8,
+       855.1
+      ],
+      "150": [
+       44,
+       37.9,
+       905.3
+      ],
+      "180": [
+       0.4,
+       42.8,
+       930.2
+      ]
+     },
+     "T12": {
+      "0": [
+       0.4,
+       -113,
+       719.1
+      ],
+      "30": [
+       45.4,
+       -109.6,
+       737.7
+      ],
+      "60": [
+       95.7,
+       -88.9,
+       766.3
+      ],
+      "90": [
+       124.6,
+       -34.3,
+       771.9
+      ],
+      "120": [
+       91.6,
+       12,
+       823.4
+      ],
+      "150": [
+       40.8,
+       29.3,
+       875.3
+      ],
+      "180": [
+       0.4,
+       36.5,
+       903.9
+      ]
+     },
+     "L1": {
+      "0": [
+       0.2,
+       -79.9,
+       658.5
+      ],
+      "30": [
+       43.1,
+       -103.6,
+       690.9
+      ],
+      "60": [
+       99.6,
+       -88.8,
+       741.7
+      ],
+      "90": [
+       130.4,
+       -31.3,
+       742.3
+      ],
+      "120": [
+       98,
+       19,
+       795.2
+      ],
+      "150": [
+       40,
+       27.1,
+       847.4
+      ],
+      "180": [
+       0.4,
+       30,
+       877.7
+      ]
+     }
+    }
+   }
+  }
+ }
+}

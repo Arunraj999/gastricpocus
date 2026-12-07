@@ -1,0 +1,5727 @@
+{
+ "title": "NORA2 child body figures (draft for clinical sign-off)",
+ "status": "Illustrative surface figures, not validated paediatric anatomy. Draft: not for publication until Dr Mohanraj approves the look and the use.",
+ "built": "2026-12-06 15:03",
+ "tool": {
+  "blender": "5.3.0",
+  "mpfb": "2.0.18 (used as a tool; no MPFB code is shipped)",
+  "script": "docs/nora2-ai/childbody/build_childbody.py"
+ },
+ "sources": [
+  {
+   "name": "MakeHuman system assets: hm08 basemesh, macro targets (age, gender), default rig and weights",
+   "licence": "CC0 1.0",
+   "note": "all 94 system assets marked CC0 in packs/makehuman_system_assets.json"
+  },
+  {
+   "name": "MPFB 2.0.18 (MakeHuman plugin for Blender)",
+   "licence": "GPL-3.0",
+   "note": "tool only; its output meshes are not covered by its code licence; no MPFB code shipped"
+  },
+  {
+   "name": "MakeHuman ear targets bundled with MPFB 2.0.18 (data/targets/ears: l/r-ear-wing-decr, l/r-ear-shape-round), used at about 1 and 5 years",
+   "licence": "CC0 1.0 (MakeHuman targets)",
+   "note": "no licence file ships with MPFB's bundled targets; MakeHuman releases its targets as CC0. Confirm at sign-off. Values per age in ages[].earTargets"
+  },
+  {
+   "name": "WHO Child Growth Standards (length/height-for-age, 2006) and WHO Growth Reference 2007 (height-for-age, 5-19 years)",
+   "licence": "reference values only (no WHO material is shipped)",
+   "note": "median heights read from the WHO tables; URLs in ages[].referenceSources"
+  },
+  {
+   "name": "Blender 5.3.0",
+   "licence": "GPL-2.0-or-later",
+   "note": "tool only"
+  }
+ ],
+ "dignity": [
+  "Gender macro 0.5 (gender-neutral). No genital proxy, no clothes, no hair, no eyebrows or eyelashes.",
+  "Plain skin material only; no MakeHuman skin texture (those are adult textures with painted detail).",
+  "Breast-size macro (cupsize) at its minimum.",
+  "Neutral chest: each nipple and the skin around it moved onto a thin-plate surface fitted to the surrounding chest (a shape key applied before rigging, so it holds in every pose; prominence before and after per age in ages[].dignity.chest).",
+  "Genital area: no genital geometry at gender 0.5; the area is smoothed flat in the rest shape (Taubin smoothing along the normal) and, in every posed figure, refilled as a smooth membrane after posing, because hip flexion otherwise squeezes a mound or a cleft between the thighs.",
+  "Eyelids closed in every pose (anaesthetised child)."
+ ],
+ "limitations": [
+  "Illustrative surface figures, not validated paediatric anatomy; no measurement may be taken from them.",
+  "MPFB/MakeHuman cannot make a neonate or a young infant: the youngest body is about 1 year (MakeHuman age 0.0) and must never be labelled as a neonate or an infant under 1 year.",
+  "The 5-year body is MakeHuman's interpolation between its baby (about 1 year) and child (about 10 years) shapes, not a separate model.",
+  "Heights: each body is scaled uniformly from MakeHuman's own height to the WHO median for its age (mean of the boys' and girls' medians; values and table URLs in ages[].reference*). The 1-year value is recumbent length, the others standing height, as WHO tabulates them. Proportions are MakeHuman's.",
+  "Poses are made with linear-blend skinning of the MakeHuman default rig plus a corrective smooth; soft tissue does not flatten against the table and creases at deeply flexed joints are approximations.",
+  "Where flexed limbs press into the trunk or each other, buried skin is pulled back to the touching surface (head, hands and feet excluded); a few self-intersections remain inside deep creases and are counted per pose in poses[].checks.",
+  "The sitting pose at about 1 year is a geometric pose of the same rig, not a clinically typical position for that age.",
+  "Limbs are settled onto the table or the limb below by adjusting a few named angles per age (listed in poses[].settle with the remaining gap); hips at the end of their range can leave a small gap: in the frog-leg position the knees stay raised above the table (gaps in poses[].checks.restingGapsMm), and in the prone position the shins bridge between the knees and the toes.",
+  "Left lateral position: the joint angles differ by age (poseDefinitions.lateral.byAge): at about 1 year the lower hand lies forward in front of the face because the infant head is about as wide as the shoulders; at 5 and 10 years the lower hand lies under the cheek. The head rests on the table or the lower hand (no pillow).",
+  "Body-part labels come from the dominant MakeHuman rig weight per vertex (approximate regions, not anatomical boundaries; spine bones are not vertebral levels).",
+  "Gender-neutral bodies; no sex-specific surface anatomy."
+ ],
+ "axes": {
+  "frame": "body frame, millimetres: x = patient's left (+), y = anterior (-) / posterior (+), z = cranial (up in the anatomical position), the same convention as media/model3d (skin2_pos.wasm). The pelvis (MakeHuman root bone) keeps its standing orientation in every pose; poses[].toRoom (4x4, row-major, mm) places the figure in the room (z = vertical up, table or seat top at z = 0).",
+  "units": "mm"
+ },
+ "format": {
+  "note": "Raw little-endian arrays without headers. The .wasm extension follows the site's convention for raw binaries (media/model3d/*.wasm); these are not WebAssembly.",
+  "positions": "Float32, 3 per vertex, mm, body frame",
+  "normals": "Int16 normalised (value / 32767), 3 per vertex, body frame; area-weighted vertex normals",
+  "indices": "child_idx.wasm: Uint32, 3 per triangle, shared by every age and pose",
+  "part": "child_part.wasm: Uint8 per vertex, index into parts",
+  "side": "child_side.wasm: Uint8 per vertex, index into sides (from MakeHuman's Left/Mid/Right groups)",
+  "bone": "child_bone.wasm: Uint8 per vertex, index into bones (dominant MakeHuman default-rig weight)"
+ },
+ "topology": {
+  "vertexCount": 13380,
+  "triangleCount": 26756,
+  "rule": "MakeHuman hm08 basemesh body (vertices 0..13379, helpers and joint cubes removed); identical vertex count, vertex order and faces for every age and pose, so a landmark on one vertex index carries to every age and pose. Checked by the build script for every age and pose (fails otherwise).",
+  "quadSplit": "each quad split along its shorter diagonal on the unmorphed basemesh (one shared split)",
+  "checks": [
+   {
+    "age": "1y",
+    "pose": "supine",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "1y",
+    "pose": "frog",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "1y",
+    "pose": "lateral",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "1y",
+    "pose": "prone",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "1y",
+    "pose": "sitting",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "5y",
+    "pose": "supine",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "5y",
+    "pose": "frog",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "5y",
+    "pose": "lateral",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "5y",
+    "pose": "prone",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "5y",
+    "pose": "sitting",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "10y",
+    "pose": "supine",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "10y",
+    "pose": "frog",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "10y",
+    "pose": "lateral",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "10y",
+    "pose": "prone",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   },
+   {
+    "age": "10y",
+    "pose": "sitting",
+    "vertices": 19158,
+    "bodyVertices": 13380,
+    "facesIdentical": true
+   }
+  ]
+ },
+ "parts": [
+  "head",
+  "neck",
+  "chest",
+  "abdomen",
+  "pelvis",
+  "shoulder",
+  "arm",
+  "forearm",
+  "hand",
+  "thigh",
+  "leg",
+  "foot",
+  "toes"
+ ],
+ "sides": [
+  "midline",
+  "left",
+  "right"
+ ],
+ "bones": [
+  "root",
+  "pelvis.L",
+  "upperleg01.L",
+  "upperleg02.L",
+  "lowerleg01.L",
+  "lowerleg02.L",
+  "foot.L",
+  "toe1-1.L",
+  "toe1-2.L",
+  "toe2-1.L",
+  "toe2-2.L",
+  "toe2-3.L",
+  "toe3-1.L",
+  "toe3-2.L",
+  "toe3-3.L",
+  "toe4-1.L",
+  "toe4-2.L",
+  "toe4-3.L",
+  "toe5-1.L",
+  "toe5-2.L",
+  "toe5-3.L",
+  "pelvis.R",
+  "upperleg01.R",
+  "upperleg02.R",
+  "lowerleg01.R",
+  "lowerleg02.R",
+  "foot.R",
+  "toe1-1.R",
+  "toe1-2.R",
+  "toe2-1.R",
+  "toe2-2.R",
+  "toe2-3.R",
+  "toe3-1.R",
+  "toe3-2.R",
+  "toe3-3.R",
+  "toe4-1.R",
+  "toe4-2.R",
+  "toe4-3.R",
+  "toe5-1.R",
+  "toe5-2.R",
+  "toe5-3.R",
+  "spine05",
+  "spine04",
+  "spine03",
+  "spine02",
+  "breast.L",
+  "breast.R",
+  "spine01",
+  "clavicle.L",
+  "shoulder01.L",
+  "upperarm01.L",
+  "upperarm02.L",
+  "lowerarm01.L",
+  "lowerarm02.L",
+  "wrist.L",
+  "finger1-1.L",
+  "finger1-2.L",
+  "finger1-3.L",
+  "metacarpal1.L",
+  "finger2-1.L",
+  "finger2-2.L",
+  "finger2-3.L",
+  "metacarpal2.L",
+  "finger3-1.L",
+  "finger3-2.L",
+  "finger3-3.L",
+  "metacarpal3.L",
+  "finger4-1.L",
+  "finger4-2.L",
+  "finger4-3.L",
+  "metacarpal4.L",
+  "finger5-1.L",
+  "finger5-2.L",
+  "finger5-3.L",
+  "clavicle.R",
+  "shoulder01.R",
+  "upperarm01.R",
+  "upperarm02.R",
+  "lowerarm01.R",
+  "lowerarm02.R",
+  "wrist.R",
+  "finger1-1.R",
+  "finger1-2.R",
+  "finger1-3.R",
+  "metacarpal1.R",
+  "finger2-1.R",
+  "finger2-2.R",
+  "finger2-3.R",
+  "metacarpal2.R",
+  "finger3-1.R",
+  "finger3-2.R",
+  "finger3-3.R",
+  "metacarpal3.R",
+  "finger4-1.R",
+  "finger4-2.R",
+  "finger4-3.R",
+  "metacarpal4.R",
+  "finger5-1.R",
+  "finger5-2.R",
+  "finger5-3.R",
+  "neck01",
+  "neck02",
+  "neck03",
+  "head",
+  "jaw",
+  "special04",
+  "oris02",
+  "oris01",
+  "oris06.L",
+  "oris07.L",
+  "oris06.R",
+  "oris07.R",
+  "tongue00",
+  "tongue01",
+  "tongue02",
+  "tongue03",
+  "tongue04",
+  "tongue07.L",
+  "tongue07.R",
+  "tongue06.L",
+  "tongue06.R",
+  "tongue05.L",
+  "tongue05.R",
+  "levator02.L",
+  "levator03.L",
+  "levator04.L",
+  "levator05.L",
+  "levator02.R",
+  "levator03.R",
+  "levator04.R",
+  "levator05.R",
+  "special01",
+  "oris04.L",
+  "oris03.L",
+  "oris04.R",
+  "oris03.R",
+  "oris06",
+  "oris05",
+  "special03",
+  "levator06.L",
+  "levator06.R",
+  "special06.L",
+  "special05.L",
+  "eye.L",
+  "orbicularis03.L",
+  "orbicularis04.L",
+  "special06.R",
+  "special05.R",
+  "eye.R",
+  "orbicularis03.R",
+  "orbicularis04.R",
+  "temporalis01.L",
+  "oculi02.L",
+  "oculi01.L",
+  "temporalis01.R",
+  "oculi02.R",
+  "oculi01.R",
+  "temporalis02.L",
+  "risorius02.L",
+  "risorius03.L",
+  "temporalis02.R",
+  "risorius02.R",
+  "risorius03.R"
+ ],
+ "poseAngleConvention": "Degrees from the anatomical position, body frame. Shoulder and hip: intrinsic sequence flexion (about x) -> ab/adduction -> axial rotation (+ = external), shoulder relative to the thorax, hip relative to the pelvis. Elbow and knee: flexion, 0 = straight (the MakeHuman rest flexion is recorded and removed). Ankle: plantarflexion added to the MakeHuman rest ankle. Spine flexion and neck flexion/turn are totals, split over the MakeHuman spine and neck bones (split recorded); neck lateral flexion + = towards the patient's left. Some angles are then settled per age so that limbs rest on the table or on the limb below (poses[].settle; resulting gaps in poses[].checks.restingGapsMm); jointsCommanded are the final values. Measured values come from the posed rig.",
+ "poseDefinitions": {
+  "supine": {
+   "label": "Supine, arms by the sides",
+   "use": "to be confirmed at clinical sign-off",
+   "room": "supine",
+   "joints": {
+    "shoulder": {
+     "flex": -8,
+     "abd": 24,
+     "rot": -60
+    },
+    "elbow": {
+     "flex": 12
+    },
+    "hip": {
+     "flex": 0,
+     "abd": 4,
+     "rot": 12
+    },
+    "knee": {
+     "flex": 4
+    },
+    "ankle": {
+     "pf": 18
+    },
+    "clavicle": {
+     "elev": 0,
+     "prot": 0
+    },
+    "spine": {
+     "flex": 0
+    },
+    "neck": {
+     "flex": 0,
+     "turn": 0
+    }
+   },
+   "byAge": null,
+   "settle": [
+    {
+     "name": "heels and calves on the table",
+     "joint": "hip.LR",
+     "field": "flex",
+     "range": [
+      -15,
+      10
+     ],
+     "region": [
+      "foot",
+      "leg"
+     ],
+     "support": null,
+     "avoid": null
+    },
+    {
+     "name": "hands on the table",
+     "joint": "shoulder.LR",
+     "field": "flex",
+     "range": [
+      -35,
+      10
+     ],
+     "region": [
+      "hand"
+     ],
+     "support": null,
+     "avoid": [
+      [
+       [
+        "hand",
+        "forearm"
+       ],
+       [
+        "thigh",
+        "pelvis",
+        "abdomen"
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "name": "back of the head on the table",
+     "joint": "neck",
+     "field": "flex",
+     "range": [
+      -25,
+      30
+     ],
+     "region": [
+      "head"
+     ],
+     "support": null,
+     "avoid": null
+    }
+   ]
+  },
+  "frog": {
+   "label": "Supine, frog-leg (hips flexed, abducted and externally rotated)",
+   "use": "to be confirmed at clinical sign-off",
+   "room": "supine",
+   "joints": {
+    "shoulder": {
+     "flex": -8,
+     "abd": 40,
+     "rot": -60
+    },
+    "elbow": {
+     "flex": 20
+    },
+    "hip": {
+     "flex": 20,
+     "abd": 55,
+     "rot": 65
+    },
+    "knee": {
+     "flex": 105
+    },
+    "ankle": {
+     "pf": 15
+    },
+    "clavicle": {
+     "elev": 0,
+     "prot": 0
+    },
+    "spine": {
+     "flex": 0
+    },
+    "neck": {
+     "flex": 0,
+     "turn": 0
+    }
+   },
+   "byAge": null,
+   "settle": [
+    {
+     "name": "feet on the table",
+     "joint": "hip.LR",
+     "field": "flex",
+     "range": [
+      -10,
+      45
+     ],
+     "region": [
+      "foot"
+     ],
+     "support": null,
+     "avoid": null
+    },
+    {
+     "name": "hands on the table or the thighs",
+     "joint": "shoulder.LR",
+     "field": "flex",
+     "range": [
+      -35,
+      10
+     ],
+     "region": [
+      "hand"
+     ],
+     "support": [
+      "thigh"
+     ],
+     "avoid": [
+      [
+       [
+        "hand",
+        "forearm"
+       ],
+       [
+        "thigh",
+        "leg",
+        "pelvis"
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "name": "back of the head on the table",
+     "joint": "neck",
+     "field": "flex",
+     "range": [
+      -25,
+      30
+     ],
+     "region": [
+      "head"
+     ],
+     "support": null,
+     "avoid": null
+    }
+   ]
+  },
+  "lateral": {
+   "label": "Left lateral decubitus, hips and knees flexed",
+   "use": "Caudal, spinal and epidural in children",
+   "room": "lateral_left",
+   "joints": {
+    "shoulder.L": {
+     "flex": 85,
+     "abd": 0,
+     "rot": 0
+    },
+    "elbow.L": {
+     "flex": 120
+    },
+    "clavicle.L": {
+     "elev": 0,
+     "prot": 25
+    },
+    "shoulder.R": {
+     "flex": 100,
+     "abd": 0,
+     "rot": 0
+    },
+    "elbow.R": {
+     "flex": 45
+    },
+    "clavicle.R": {
+     "elev": 0,
+     "prot": 30
+    },
+    "hip.L": {
+     "flex": 75,
+     "abd": 0,
+     "rot": 0
+    },
+    "hip.R": {
+     "flex": 105,
+     "abd": 0,
+     "rot": 0
+    },
+    "knee": {
+     "flex": 95
+    },
+    "ankle": {
+     "pf": 25
+    },
+    "spine": {
+     "flex": 25
+    },
+    "neck": {
+     "flex": 0,
+     "turn": 0,
+     "latflex": 0
+    }
+   },
+   "byAge": {
+    "1y": {
+     "shoulder.L": {
+      "flex": 90
+     },
+     "elbow.L": {
+      "flex": 80
+     }
+    }
+   },
+   "settle": [
+    {
+     "name": "lower (left) knee and leg on the table",
+     "joint": "hip.L",
+     "field": "abd",
+     "range": [
+      -15,
+      30
+     ],
+     "region": [
+      "leg.L",
+      "foot.L"
+     ],
+     "support": null,
+     "avoid": null
+    },
+    {
+     "name": "upper (right) leg brought down onto the lower leg (thighs together)",
+     "joint": "hip.R",
+     "field": "abd",
+     "range": [
+      -45,
+      5
+     ],
+     "region": [
+      "leg.R",
+      "foot.R"
+     ],
+     "support": [
+      "thigh.L",
+      "leg.L",
+      "foot.L"
+     ],
+     "avoid": [
+      [
+       [
+        "thigh.R"
+       ],
+       [
+        "thigh.L"
+       ],
+       3.0
+      ],
+      [
+       [
+        "leg.R",
+        "foot.R"
+       ],
+       [
+        "leg.L",
+        "foot.L",
+        "thigh.L"
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "name": "upper (right) shin and foot resting on the lower leg",
+     "joint": "hip.R",
+     "field": "rot",
+     "range": [
+      -10,
+      45
+     ],
+     "region": [
+      "leg.R",
+      "foot.R"
+     ],
+     "support": [
+      "thigh.L",
+      "leg.L",
+      "foot.L"
+     ],
+     "avoid": [
+      [
+       [
+        "leg.R",
+        "foot.R"
+       ],
+       [
+        "leg.L",
+        "foot.L",
+        "thigh.L"
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "name": "lower (left) forearm and hand on the table",
+     "joint": "shoulder.L",
+     "field": "abd",
+     "range": [
+      -25,
+      45
+     ],
+     "region": [
+      "forearm.L",
+      "hand.L"
+     ],
+     "support": null,
+     "avoid": [
+      [
+       [
+        "forearm.L",
+        "hand.L"
+       ],
+       [
+        "head"
+       ],
+       0
+      ],
+      [
+       [
+        "distal_arm.L"
+       ],
+       [
+        "chest",
+        "abdomen",
+        "head"
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "name": "head resting on the table or the lower hand",
+     "joint": "neck",
+     "field": "latflex",
+     "range": [
+      -20,
+      35
+     ],
+     "region": [
+      "head"
+     ],
+     "support": [
+      "arm.L",
+      "forearm.L",
+      "hand.L"
+     ],
+     "avoid": [
+      [
+       [
+        "head"
+       ],
+       [
+        "hand.L",
+        "forearm.L",
+        "arm.L",
+        "hand.R",
+        "forearm.R"
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "name": "upper (right) arm forward, resting on the lower arm or the table",
+     "joint": "shoulder.R",
+     "field": "abd",
+     "range": [
+      -70,
+      10
+     ],
+     "region": [
+      "forearm.R",
+      "hand.R"
+     ],
+     "support": [
+      "arm.L",
+      "forearm.L",
+      "hand.L",
+      "thigh.R",
+      "leg.R",
+      "thigh.L",
+      "leg.L"
+     ],
+     "avoid": [
+      [
+       [
+        "distal_arm.R"
+       ],
+       [
+        "chest",
+        "abdomen",
+        "head"
+       ],
+       0
+      ],
+      [
+       [
+        "forearm.R",
+        "hand.R"
+       ],
+       [
+        "chest",
+        "abdomen",
+        "head"
+       ],
+       0
+      ],
+      [
+       [
+        "forearm.R",
+        "hand.R",
+        "distal_arm.R"
+       ],
+       [
+        "arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.R",
+        "leg.R",
+        "thigh.L",
+        "leg.L"
+       ],
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  "prone": {
+   "label": "Prone, arms up beside the head, head turned to the right",
+   "use": "to be confirmed at clinical sign-off",
+   "room": "prone",
+   "joints": {
+    "shoulder": {
+     "flex": 0,
+     "abd": 80,
+     "rot": 80
+    },
+    "elbow": {
+     "flex": 90
+    },
+    "hip": {
+     "flex": 0,
+     "abd": 5,
+     "rot": 0
+    },
+    "knee": {
+     "flex": 6
+    },
+    "ankle": {
+     "pf": 35
+    },
+    "clavicle": {
+     "elev": 10,
+     "prot": 0
+    },
+    "spine": {
+     "flex": 0
+    },
+    "neck": {
+     "flex": 0,
+     "turn": 60
+    }
+   },
+   "byAge": null,
+   "settle": [
+    {
+     "name": "thighs on the table",
+     "joint": "hip.LR",
+     "field": "flex",
+     "range": [
+      -10,
+      30
+     ],
+     "region": [
+      "thigh"
+     ],
+     "support": null,
+     "avoid": null
+    },
+    {
+     "name": "feet and toes on the table",
+     "joint": "ankle.LR",
+     "field": "pf",
+     "range": [
+      0,
+      75
+     ],
+     "region": [
+      "foot",
+      "toes"
+     ],
+     "support": null,
+     "avoid": null
+    },
+    {
+     "name": "feet and toes on the table (knees bent a little more where the ankle alone cannot clear them)",
+     "joint": "knee.LR",
+     "field": "flex",
+     "range": [
+      0,
+      40
+     ],
+     "region": [
+      "foot",
+      "toes"
+     ],
+     "support": null,
+     "avoid": null
+    },
+    {
+     "name": "thighs on the table (again)",
+     "joint": "hip.LR",
+     "field": "flex",
+     "range": [
+      -10,
+      30
+     ],
+     "region": [
+      "thigh"
+     ],
+     "support": null,
+     "avoid": null
+    },
+    {
+     "name": "feet and toes on the table (again)",
+     "joint": "knee.LR",
+     "field": "flex",
+     "range": [
+      0,
+      40
+     ],
+     "region": [
+      "foot",
+      "toes"
+     ],
+     "support": null,
+     "avoid": null
+    },
+    {
+     "name": "forearms and hands on the table",
+     "joint": "shoulder.LR",
+     "field": "flex",
+     "range": [
+      -30,
+      40
+     ],
+     "region": [
+      "forearm",
+      "hand"
+     ],
+     "support": null,
+     "avoid": null
+    },
+    {
+     "name": "face on the table",
+     "joint": "neck",
+     "field": "flex",
+     "range": [
+      -30,
+      40
+     ],
+     "region": [
+      "head"
+     ],
+     "support": [
+      "hand",
+      "forearm"
+     ],
+     "avoid": [
+      [
+       [
+        "head"
+       ],
+       [
+        "hand",
+        "forearm"
+       ],
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  "sitting": {
+   "label": "Sitting, spine flexed",
+   "use": "Spinal in older children",
+   "room": "sitting",
+   "joints": {
+    "shoulder": {
+     "flex": 25,
+     "abd": 12,
+     "rot": 0
+    },
+    "elbow": {
+     "flex": 80
+    },
+    "hip": {
+     "flex": 88,
+     "abd": 4,
+     "rot": 5
+    },
+    "knee": {
+     "flex": 88
+    },
+    "ankle": {
+     "pf": 5
+    },
+    "clavicle": {
+     "elev": 0,
+     "prot": 10
+    },
+    "spine": {
+     "flex": 32
+    },
+    "neck": {
+     "flex": -10,
+     "turn": 0
+    }
+   },
+   "byAge": null,
+   "settle": [
+    {
+     "name": "hands resting on the thighs or knees",
+     "joint": "elbow.LR",
+     "field": "flex",
+     "range": [
+      20,
+      130
+     ],
+     "region": [
+      "hand"
+     ],
+     "support": [
+      "thigh",
+      "leg"
+     ],
+     "avoid": [
+      [
+       [
+        "hand"
+       ],
+       [
+        "thigh",
+        "leg"
+       ],
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "ages": [
+  {
+   "key": "1y",
+   "label": "about 1 year",
+   "years": 1,
+   "macro": {
+    "gender": 0.5,
+    "age": 0.0,
+    "muscle": 0.5,
+    "weight": 0.5,
+    "proportions": 0.5,
+    "height": 0.5,
+    "cupsize": 0.0,
+    "firmness": 0.5,
+    "race": {
+     "asian": 0.33,
+     "caucasian": 0.33,
+     "african": 0.33
+    }
+   },
+   "makehumanAgeYears": 1.0,
+   "nativeHeightMm": 665.6,
+   "scale": 1.12494,
+   "heightMm": 748.8,
+   "referenceHeightMm": 748.8,
+   "referenceNote": "WHO Child Growth Standards, length-for-age (recumbent length), 12 months: boys 75.7488 cm, girls 74.0150 cm (median M); mean used",
+   "referenceBoysMedianCm": 75.7488,
+   "referenceGirlsMedianCm": 74.015,
+   "referenceSources": [
+    "https://www.who.int/tools/child-growth-standards/standards/length-height-for-age",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_boys_0_2_zscores.pdf",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_girls_0_2_zscores.pdf"
+   ],
+   "referenceChecked": "2026-12-06, values read from the WHO tables",
+   "earTargets": {
+    "values": {
+     "l/r-ear-wing-decr": 0.7,
+     "l/r-ear-shape-round": 0.3
+    },
+    "note": "MPFB/MakeHuman ear targets (CC0), both sides; rounder ears lying closer to the head than the MakeHuman baby shape"
+   },
+   "earProtrusionMm": {
+    "without": 21.6,
+    "withTargets": 13.8,
+    "note": "outermost ear point beyond the side of the skull just behind the ear, measured once on the rest mesh at reference height (scratch probe, not recomputed by this build)"
+   },
+   "dignity": {
+    "nippleCoreVertices": 96,
+    "genitalAreaCoreVertices": 64,
+    "verticesMoved": 428,
+    "maxShiftMm": 4.56,
+    "chest": [
+     {
+      "side": "right",
+      "regionVertices": 111,
+      "discGamma": 0.6,
+      "maxHeightChangeMm": 2.45,
+      "prominenceBeforeMm": 7.73,
+      "prominenceAfterMm": 5.58
+     },
+     {
+      "side": "left",
+      "regionVertices": 111,
+      "discGamma": 0.6,
+      "maxHeightChangeMm": 2.45,
+      "prominenceBeforeMm": 7.73,
+      "prominenceAfterMm": 5.58
+     }
+    ],
+    "chestNote": "prominence = height of the highest nipple-patch point above the plane through the edge of the flattened region, before and after (mm at final scale); what remains after is the chest wall's own convexity",
+    "genitalMaxShiftMm": 2.08,
+    "settings": {
+     "nipple": {
+      "radius": 0.6,
+      "min_dot": 0.35,
+      "gamma": 0.6,
+      "outer_rings": 4,
+      "lam": 0.001
+     },
+     "genital": {
+      "rings": 3,
+      "iterations": 60
+     },
+     "posedGenital": {
+      "rings": 6,
+      "iterations": 40
+     }
+    },
+    "method": "Chest: for each nipple (MakeHuman nipple and nippleTip groups) every vertex within 0.6 x the nipple's distance from the midline, on that side and facing forward, is moved along one direction only onto a 2D thin-plate spline fitted to the chest around it (four rings of skin outside the region); this removes the nipple and any small mound around it and continues the chest's own curve, with no edge or step. The nipple cap itself is first laid out as flat, evenly spread skin. Genital area (body vertices inside MakeHuman's own genital helper box, extended to the perineum): Taubin smoothing in the normal direction with a feathered edge, which removes the perineal midline crease without shrinking the contour; in posed figures the same area is refilled as a smooth membrane after posing. The MakeHuman basemesh has no genital geometry at gender 0.5 and no genital proxy is used. Breast-size macro (cupsize) set to its minimum.",
+    "genitalAreaBoxMm": [
+     [
+      -19.9,
+      -82.5,
+      263.5
+     ],
+     [
+      19.9,
+      -9.8,
+      317.1
+     ]
+    ]
+   },
+   "restSelfIntersections": {
+    "total": 406,
+    "byParts": {
+     "hand.L-hand.L": 37,
+     "toes.L-toes.L": 129,
+     "toes.R-toes.R": 129,
+     "hand.R-hand.R": 37,
+     "head.L-head.L": 37,
+     "head.R-head.R": 37
+    }
+   },
+   "poses": {
+    "supine": {
+     "label": "Supine, arms by the sides",
+     "use": "to be confirmed at clinical sign-off",
+     "room": "supine",
+     "roomNote": "anterior up (+z), cranial +y, patient's left +x",
+     "toRoom": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -335.9875
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0,
+       45.8906
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 0,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": 11.5,
+       "latflex_left": 0,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -7.1,
+        "abd": 24,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 12,
+        "restFlexMakeHuman": 45.6
+       },
+       "hip": {
+        "flex": -3.0,
+        "abd": 4,
+        "rot": 12
+       },
+       "knee": {
+        "flex": 4,
+        "restFlexMakeHuman": 12.0
+       },
+       "ankle": {
+        "pf": 18
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -7.1,
+        "abd": 24,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 12,
+        "restFlexMakeHuman": 45.6
+       },
+       "hip": {
+        "flex": -3.0,
+        "abd": 4,
+        "rot": 12
+       },
+       "knee": {
+        "flex": 4,
+        "restFlexMakeHuman": 12.0
+       },
+       "ankle": {
+        "pf": 18
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 5.0,
+       "thighSagittalFlex": -3.0,
+       "thighFrontalAbd": 4.0,
+       "kneeIncluded": 176.0,
+       "armFromVertical": 25.0,
+       "elbowIncluded": 168.0
+      },
+      "right": {
+       "thighFromVertical": 5.0,
+       "thighSagittalFlex": -3.0,
+       "thighFrontalAbd": 4.0,
+       "kneeIncluded": 176.0,
+       "armFromVertical": 25.0,
+       "elbowIncluded": 168.0
+      },
+      "trunkFromVertical": 3.0
+     },
+     "bboxBodyMm": [
+      [
+       -173.6,
+       -106.0,
+       -19.8
+      ],
+      [
+       173.6,
+       45.9,
+       744.5
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        118,
+        150,
+        146,
+        138,
+        140,
+        112,
+        116
+       ],
+       "maxMoveMm": 10.63,
+       "posedGenitalMaxMoveMm": 7.55
+      },
+      "selfIntersectingTrianglePairs": 726,
+      "newVersusRest": {
+       "arm.L-arm.L": 21,
+       "arm.L-chest.L": 37,
+       "arm.R-arm.R": 15,
+       "arm.R-chest.R": 43,
+       "head.L-head.L": 104,
+       "head.R-head.R": 104
+      },
+      "edgeLengthRatio": [
+       0.131,
+       4.26
+      ],
+      "edgesBelow40pct": 10,
+      "edgesAbove200pct": 58,
+      "restingGapsMm": {
+       "heels": 1.7,
+       "calves": 0.3,
+       "hands": 0.4,
+       "head": 0.5
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "heels and calves on the table",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 0,
+       "final": -3.0,
+       "restingGapMm": 0.33,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -15,
+        10
+       ]
+      },
+      {
+       "name": "hands on the table",
+       "joint": "shoulder.LR",
+       "field": "flex",
+       "start": -8,
+       "final": -7.1,
+       "restingGapMm": 0.39,
+       "clearanceMm": {
+        "hand/forearm | thigh/pelvis/abdomen": 28.1
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -35,
+        10
+       ]
+      },
+      {
+       "name": "back of the head on the table",
+       "joint": "neck",
+       "field": "flex",
+       "start": 0,
+       "final": 11.5,
+       "restingGapMm": 0.5,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -25,
+        30
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_1y_supine_pos.wasm",
+      "normals": "child_1y_supine_nrm.wasm"
+     },
+     "renders": [
+      "child_1y_supine_front.png",
+      "child_1y_supine_back.png",
+      "child_1y_supine_side.png"
+     ]
+    },
+    "frog": {
+     "label": "Supine, frog-leg (hips flexed, abducted and externally rotated)",
+     "use": "to be confirmed at clinical sign-off",
+     "room": "supine",
+     "roomNote": "anterior up (+z), cranial +y, patient's left +x",
+     "toRoom": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -335.9875
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0,
+       45.9562
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 0,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": 11.0,
+       "latflex_left": 0,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -3.0,
+        "abd": 40,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 20,
+        "restFlexMakeHuman": 45.6
+       },
+       "hip": {
+        "flex": 15.0,
+        "abd": 55,
+        "rot": 65
+       },
+       "knee": {
+        "flex": 105,
+        "restFlexMakeHuman": 12.0
+       },
+       "ankle": {
+        "pf": 15
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -3.0,
+        "abd": 40,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 20,
+        "restFlexMakeHuman": 45.6
+       },
+       "hip": {
+        "flex": 15.0,
+        "abd": 55,
+        "rot": 65
+       },
+       "knee": {
+        "flex": 105,
+        "restFlexMakeHuman": 12.0
+       },
+       "ankle": {
+        "pf": 15
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 56.4,
+       "thighSagittalFlex": 15.0,
+       "thighFrontalAbd": 55.9,
+       "kneeIncluded": 75.0,
+       "armFromVertical": 40.1,
+       "elbowIncluded": 160.0
+      },
+      "right": {
+       "thighFromVertical": 56.4,
+       "thighSagittalFlex": 15.0,
+       "thighFrontalAbd": 55.9,
+       "kneeIncluded": 75.0,
+       "armFromVertical": 40.1,
+       "elbowIncluded": 160.0
+      },
+      "trunkFromVertical": 3.0
+     },
+     "bboxBodyMm": [
+      [
+       -225.4,
+       -105.4,
+       69.0
+      ],
+      [
+       225.4,
+       46.0,
+       744.7
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        184,
+        207,
+        252,
+        212,
+        187,
+        171,
+        165
+       ],
+       "maxMoveMm": 8.24,
+       "posedGenitalMaxMoveMm": 15.44
+      },
+      "selfIntersectingTrianglePairs": 779,
+      "newVersusRest": {
+       "leg.L-thigh.L": 34,
+       "leg.L-leg.L": 6,
+       "leg.R-thigh.R": 35,
+       "leg.R-leg.R": 6,
+       "arm.L-arm.L": 31,
+       "arm.L-chest.L": 11,
+       "arm.R-arm.R": 29,
+       "arm.R-chest.R": 13,
+       "head.L-head.L": 104,
+       "head.R-head.R": 104
+      },
+      "edgeLengthRatio": [
+       0.075,
+       7.736
+      ],
+      "edgesBelow40pct": 41,
+      "edgesAbove200pct": 137,
+      "restingGapsMm": {
+       "feet": 0.7,
+       "knees": 19.8,
+       "hands": 0.6,
+       "head": 0.0
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "feet on the table",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 20,
+       "final": 15.0,
+       "restingGapMm": 0.6,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        45
+       ]
+      },
+      {
+       "name": "hands on the table or the thighs",
+       "joint": "shoulder.LR",
+       "field": "flex",
+       "start": -8,
+       "final": -3.0,
+       "restingGapMm": 0.72,
+       "clearanceMm": {
+        "hand/forearm | thigh/leg/pelvis": 0.7
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -35,
+        10
+       ]
+      },
+      {
+       "name": "back of the head on the table",
+       "joint": "neck",
+       "field": "flex",
+       "start": 0,
+       "final": 11.0,
+       "restingGapMm": 0.03,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -25,
+        30
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_1y_frog_pos.wasm",
+      "normals": "child_1y_frog_nrm.wasm"
+     },
+     "renders": [
+      "child_1y_frog_front.png",
+      "child_1y_frog_back.png",
+      "child_1y_frog_side.png"
+     ]
+    },
+    "lateral": {
+     "label": "Left lateral decubitus, hips and knees flexed",
+     "use": "Caudal, spinal and epidural in children",
+     "room": "lateral_left",
+     "roomNote": "left side down, right side up (+z), cranial +y, anterior +x",
+     "toRoom": [
+      [
+       0.0,
+       -1.0,
+       0.0,
+       35.6905
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -335.9875
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0,
+       90.639
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 25,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": 0,
+       "latflex_left": 17.0,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 25
+       },
+       "shoulder": {
+        "flex": 90,
+        "abd": -5.0,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 80,
+        "restFlexMakeHuman": 45.6
+       },
+       "hip": {
+        "flex": 75,
+        "abd": -2.0,
+        "rot": 0
+       },
+       "knee": {
+        "flex": 95,
+        "restFlexMakeHuman": 12.0
+       },
+       "ankle": {
+        "pf": 25
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 30
+       },
+       "shoulder": {
+        "flex": 100,
+        "abd": -23.3,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 45,
+        "restFlexMakeHuman": 45.6
+       },
+       "hip": {
+        "flex": 105,
+        "abd": -10.8,
+        "rot": 10.5
+       },
+       "knee": {
+        "flex": 95,
+        "restFlexMakeHuman": 12.0
+       },
+       "ankle": {
+        "pf": 25
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 75.0,
+       "thighSagittalFlex": 75.0,
+       "thighFrontalAbd": -7.7,
+       "kneeIncluded": 85.0,
+       "armFromVertical": 65.1,
+       "elbowIncluded": 100.0
+      },
+      "right": {
+       "thighFromVertical": 104.7,
+       "thighSagittalFlex": 105.0,
+       "thighFrontalAbd": -143.6,
+       "kneeIncluded": 85.0,
+       "armFromVertical": 76.2,
+       "elbowIncluded": 135.0
+      },
+      "trunkFromVertical": 14.5
+     },
+     "bboxBodyMm": [
+      [
+       -86.5,
+       -334.5,
+       86.1
+      ],
+      [
+       90.6,
+       37.8,
+       717.8
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        481,
+        535,
+        622,
+        550,
+        490,
+        465,
+        454
+       ],
+       "maxMoveMm": 23.63,
+       "posedGenitalMaxMoveMm": 19.97
+      },
+      "selfIntersectingTrianglePairs": 1089,
+      "newVersusRest": {
+       "head.L-head.L": 104,
+       "head.R-head.R": 104,
+       "arm.L-arm.L": 7,
+       "arm.L-chest.L": 54,
+       "chest.L-chest.L": 5,
+       "arm.R-arm.R": 29,
+       "chest.R-chest.R": 15,
+       "arm.R-chest.R": 43,
+       "arm.L-forearm.L": 24,
+       "forearm.L-forearm.L": 2,
+       "pelvis-thigh.R": 21,
+       "pelvis-pelvis.R": 7,
+       "pelvis.R-thigh.R": 11,
+       "pelvis.R-pelvis.R": 1,
+       "thigh.R-thigh.R": 6,
+       "pelvis-pelvis": 1,
+       "abdomen.R-thigh.R": 61,
+       "abdomen.L-thigh.L": 39,
+       "abdomen.L-thigh.R": 15,
+       "abdomen-thigh.R": 15,
+       "thigh.L-thigh.L": 16,
+       "pelvis.L-thigh.L": 13,
+       "pelvis.L-thigh.R": 8,
+       "leg.R-leg.R": 2,
+       "leg.R-thigh.R": 39,
+       "leg.L-thigh.L": 44,
+       "leg.L-leg.L": 1
+      },
+      "edgeLengthRatio": [
+       0.044,
+       5.528
+      ],
+      "edgesBelow40pct": 116,
+      "edgesAbove200pct": 145,
+      "restingGapsMm": {
+       "lower leg": 0.2,
+       "upper leg": 0.6,
+       "lower arm": 0.4,
+       "upper arm": 0.6,
+       "head": 0.1
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "lower (left) knee and leg on the table",
+       "joint": "hip.L",
+       "field": "abd",
+       "start": 0,
+       "final": -2.0,
+       "restingGapMm": 0.21,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -15,
+        30
+       ]
+      },
+      {
+       "name": "upper (right) leg brought down onto the lower leg (thighs together)",
+       "joint": "hip.R",
+       "field": "abd",
+       "start": 0,
+       "final": -10.8,
+       "restingGapMm": 10.89,
+       "clearanceMm": {
+        "thigh.R | thigh.L": 0.1,
+        "leg.R/foot.R | leg.L/foot.L/thigh.L": 10.9
+       },
+       "softTissueAllowanceMm": {
+        "thigh.R | thigh.L": 3.0
+       },
+       "resting": false,
+       "range": [
+        -45,
+        5
+       ]
+      },
+      {
+       "name": "upper (right) shin and foot resting on the lower leg",
+       "joint": "hip.R",
+       "field": "rot",
+       "start": 0,
+       "final": 10.5,
+       "restingGapMm": 0.58,
+       "clearanceMm": {
+        "leg.R/foot.R | leg.L/foot.L/thigh.L": 0.6
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        45
+       ]
+      },
+      {
+       "name": "lower (left) forearm and hand on the table",
+       "joint": "shoulder.L",
+       "field": "abd",
+       "start": 0,
+       "final": -5.0,
+       "restingGapMm": 0.41,
+       "clearanceMm": {
+        "forearm.L/hand.L | head": 33.7,
+        "distal_arm.L | chest/abdomen/head": 7.9
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -25,
+        45
+       ]
+      },
+      {
+       "name": "head resting on the table or the lower hand",
+       "joint": "neck",
+       "field": "latflex",
+       "start": 0,
+       "final": 17.0,
+       "restingGapMm": 0.07,
+       "clearanceMm": {
+        "head | hand.L/forearm.L/arm.L/hand.R/forearm.R": 27.0
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -20,
+        35
+       ]
+      },
+      {
+       "name": "upper (right) arm forward, resting on the lower arm or the table",
+       "joint": "shoulder.R",
+       "field": "abd",
+       "start": 0,
+       "final": -23.3,
+       "restingGapMm": 0.58,
+       "clearanceMm": {
+        "distal_arm.R | chest/abdomen/head": 5.3,
+        "forearm.R/hand.R | chest/abdomen/head": 39.3,
+        "forearm.R/hand.R/distal_arm.R | arm.L/forearm.L/hand.L/thigh.R/leg.R/thigh.L/leg.L": 0.6
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -70,
+        10
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_1y_lateral_pos.wasm",
+      "normals": "child_1y_lateral_nrm.wasm"
+     },
+     "renders": [
+      "child_1y_lateral_front.png",
+      "child_1y_lateral_back.png",
+      "child_1y_lateral_side.png"
+     ]
+    },
+    "prone": {
+     "label": "Prone, arms up beside the head, head turned to the right",
+     "use": "to be confirmed at clinical sign-off",
+     "room": "prone",
+     "roomNote": "posterior up (+z), cranial +y, patient's left -x",
+     "toRoom": [
+      [
+       -1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -335.9875
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       97.2323
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 0,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": 21.0,
+       "latflex_left": 0,
+       "turn_right": 60,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 10,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -13.1,
+        "abd": 80,
+        "rot": 80
+       },
+       "elbow": {
+        "flex": 90,
+        "restFlexMakeHuman": 45.6
+       },
+       "hip": {
+        "flex": 21.3,
+        "abd": 5,
+        "rot": 0
+       },
+       "knee": {
+        "flex": 17.9,
+        "restFlexMakeHuman": 12.0
+       },
+       "ankle": {
+        "pf": 75.0
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 10,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -13.1,
+        "abd": 80,
+        "rot": 80
+       },
+       "elbow": {
+        "flex": 90,
+        "restFlexMakeHuman": 45.6
+       },
+       "hip": {
+        "flex": 21.3,
+        "abd": 5,
+        "rot": 0
+       },
+       "knee": {
+        "flex": 17.9,
+        "restFlexMakeHuman": 12.0
+       },
+       "ankle": {
+        "pf": 75.0
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 21.9,
+       "thighSagittalFlex": 21.3,
+       "thighFrontalAbd": 5.4,
+       "kneeIncluded": 162.1,
+       "armFromVertical": 80.3,
+       "elbowIncluded": 90.0
+      },
+      "right": {
+       "thighFromVertical": 21.9,
+       "thighSagittalFlex": 21.3,
+       "thighFrontalAbd": 5.4,
+       "kneeIncluded": 162.1,
+       "armFromVertical": 80.3,
+       "elbowIncluded": 90.0
+      },
+      "trunkFromVertical": 3.0
+     },
+     "bboxBodyMm": [
+      [
+       -236.2,
+       -97.2,
+       -45.1
+      ],
+      [
+       236.2,
+       45.3,
+       740.5
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        187,
+        183,
+        182,
+        187,
+        200,
+        184,
+        175
+       ],
+       "maxMoveMm": 8.3,
+       "posedGenitalMaxMoveMm": 11.07
+      },
+      "selfIntersectingTrianglePairs": 781,
+      "newVersusRest": {
+       "head.R-neck.R": 28,
+       "head.R-head.R": 106,
+       "arm.L-forearm.L": 21,
+       "head-neck.R": 10,
+       "head.R-shoulder.R": 6,
+       "arm.R-head.R": 13,
+       "arm.R-head": 21,
+       "head-shoulder.R": 8,
+       "head.L-head.L": 104,
+       "arm.R-forearm.R": 20,
+       "foot.L-leg.L": 22,
+       "foot.L-foot.L": 2,
+       "foot.R-leg.R": 19,
+       "foot.R-foot.R": 3
+      },
+      "edgeLengthRatio": [
+       0.099,
+       4.26
+      ],
+      "edgesBelow40pct": 34,
+      "edgesAbove200pct": 105,
+      "restingGapsMm": {
+       "thighs": 0.4,
+       "knees and shins": 1.1,
+       "feet and toes": 0.6,
+       "forearms and hands": 0.5,
+       "head": 0.2
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "thighs on the table",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 0,
+       "final": 21.5,
+       "restingGapMm": 0.57,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        30
+       ]
+      },
+      {
+       "name": "feet and toes on the table",
+       "joint": "ankle.LR",
+       "field": "pf",
+       "start": 35,
+       "final": 75.0,
+       "restingGapMm": -45.55,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        0,
+        75
+       ]
+      },
+      {
+       "name": "feet and toes on the table (knees bent a little more where the ankle alone cannot clear them)",
+       "joint": "knee.LR",
+       "field": "flex",
+       "start": 6,
+       "final": 18.2,
+       "restingGapMm": 0.38,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        0,
+        40
+       ]
+      },
+      {
+       "name": "thighs on the table (again)",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 21.5,
+       "final": 21.3,
+       "restingGapMm": 0.44,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        30
+       ]
+      },
+      {
+       "name": "feet and toes on the table (again)",
+       "joint": "knee.LR",
+       "field": "flex",
+       "start": 18.2,
+       "final": 17.9,
+       "restingGapMm": 0.6,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        0,
+        40
+       ]
+      },
+      {
+       "name": "forearms and hands on the table",
+       "joint": "shoulder.LR",
+       "field": "flex",
+       "start": 0,
+       "final": -13.1,
+       "restingGapMm": 0.52,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -30,
+        40
+       ]
+      },
+      {
+       "name": "face on the table",
+       "joint": "neck",
+       "field": "flex",
+       "start": 0,
+       "final": 21.0,
+       "restingGapMm": 0.23,
+       "clearanceMm": {
+        "head | hand/forearm": 79.2
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -30,
+        40
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_1y_prone_pos.wasm",
+      "normals": "child_1y_prone_nrm.wasm"
+     },
+     "renders": [
+      "child_1y_prone_front.png",
+      "child_1y_prone_back.png",
+      "child_1y_prone_side.png"
+     ]
+    },
+    "sitting": {
+     "label": "Sitting, spine flexed",
+     "use": "Spinal in older children",
+     "room": "sitting",
+     "roomNote": "upright, seat contact at z = 0",
+     "toRoom": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       -35.6905
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -294.2583
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 32,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": -10,
+       "latflex_left": 0,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 10
+       },
+       "shoulder": {
+        "flex": 25,
+        "abd": 12,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 40.2,
+        "restFlexMakeHuman": 45.6
+       },
+       "hip": {
+        "flex": 88,
+        "abd": 4,
+        "rot": 5
+       },
+       "knee": {
+        "flex": 88,
+        "restFlexMakeHuman": 12.0
+       },
+       "ankle": {
+        "pf": 5
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 10
+       },
+       "shoulder": {
+        "flex": 25,
+        "abd": 12,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 40.2,
+        "restFlexMakeHuman": 45.6
+       },
+       "hip": {
+        "flex": 88,
+        "abd": 4,
+        "rot": 5
+       },
+       "knee": {
+        "flex": 88,
+        "restFlexMakeHuman": 12.0
+       },
+       "ankle": {
+        "pf": 5
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 88.0,
+       "thighSagittalFlex": 88.0,
+       "thighFrontalAbd": 63.5,
+       "kneeIncluded": 92.0,
+       "armFromVertical": 13.9,
+       "elbowIncluded": 139.8
+      },
+      "right": {
+       "thighFromVertical": 88.0,
+       "thighSagittalFlex": 88.0,
+       "thighFrontalAbd": 63.5,
+       "kneeIncluded": 92.0,
+       "armFromVertical": 13.9,
+       "elbowIncluded": 139.8
+      },
+      "trunkFromVertical": 19.4
+     },
+     "bboxBodyMm": [
+      [
+       -125.7,
+       -257.8,
+       151.1
+      ],
+      [
+       125.7,
+       35.0,
+       712.7
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        461,
+        524,
+        590,
+        528,
+        483,
+        419,
+        377
+       ],
+       "maxMoveMm": 11.08,
+       "posedGenitalMaxMoveMm": 20.39
+      },
+      "selfIntersectingTrianglePairs": 1026,
+      "newVersusRest": {
+       "thigh.L-thigh.L": 21,
+       "abdomen.L-thigh.L": 63,
+       "pelvis.L-thigh.L": 32,
+       "thigh.R-thigh.R": 26,
+       "pelvis.R-thigh.R": 36,
+       "abdomen.R-thigh.R": 53,
+       "leg.L-thigh.L": 26,
+       "leg.R-thigh.R": 38,
+       "leg.R-leg.R": 1,
+       "arm.L-chest.L": 54,
+       "abdomen.L-arm.L": 4,
+       "arm.R-chest.R": 53,
+       "abdomen.R-arm.R": 5,
+       "head.L-head.L": 104,
+       "head.R-head.R": 104
+      },
+      "edgeLengthRatio": [
+       0.049,
+       4.26
+      ],
+      "edgesBelow40pct": 73,
+      "edgesAbove200pct": 80,
+      "restingGapsMm": {
+       "hands": 0.5
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "hands resting on the thighs or knees",
+       "joint": "elbow.LR",
+       "field": "flex",
+       "start": 80,
+       "final": 40.2,
+       "restingGapMm": 0.52,
+       "clearanceMm": {
+        "hand | thigh/leg": 0.5
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        20,
+        130
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_1y_sitting_pos.wasm",
+      "normals": "child_1y_sitting_nrm.wasm"
+     },
+     "renders": [
+      "child_1y_sitting_front.png",
+      "child_1y_sitting_back.png",
+      "child_1y_sitting_side.png"
+     ]
+    }
+   }
+  },
+  {
+   "key": "5y",
+   "label": "about 5 years",
+   "years": 5,
+   "macro": {
+    "gender": 0.5,
+    "age": 0.083333,
+    "muscle": 0.5,
+    "weight": 0.5,
+    "proportions": 0.5,
+    "height": 0.5,
+    "cupsize": 0.0,
+    "firmness": 0.5,
+    "race": {
+     "asian": 0.33,
+     "caucasian": 0.33,
+     "african": 0.33
+    }
+   },
+   "makehumanAgeYears": 5.0,
+   "nativeHeightMm": 942.9,
+   "scale": 1.16328,
+   "heightMm": 1096.9,
+   "referenceHeightMm": 1096.9,
+   "referenceNote": "WHO Child Growth Standards, height-for-age (standing height), 60 months: boys 109.9638 cm, girls 109.4233 cm (median M); mean used",
+   "referenceBoysMedianCm": 109.9638,
+   "referenceGirlsMedianCm": 109.4233,
+   "referenceSources": [
+    "https://www.who.int/tools/child-growth-standards/standards/length-height-for-age",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_boys_2_5_zscoresba2ba0820f064f4abf5915abac01e894.pdf",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_girls_2_5_zscores.pdf"
+   ],
+   "referenceChecked": "2026-12-06, values read from the WHO tables",
+   "earTargets": {
+    "values": {
+     "l/r-ear-wing-decr": 0.7,
+     "l/r-ear-shape-round": 0.3
+    },
+    "note": "MPFB/MakeHuman ear targets (CC0), both sides; rounder ears lying closer to the head than the MakeHuman baby shape"
+   },
+   "earProtrusionMm": {
+    "without": 24.1,
+    "withTargets": 15.8,
+    "note": "outermost ear point beyond the side of the skull just behind the ear, measured once on the rest mesh at reference height (scratch probe, not recomputed by this build)"
+   },
+   "dignity": {
+    "nippleCoreVertices": 96,
+    "genitalAreaCoreVertices": 58,
+    "verticesMoved": 440,
+    "maxShiftMm": 6.1,
+    "chest": [
+     {
+      "side": "right",
+      "regionVertices": 119,
+      "discGamma": 0.6,
+      "maxHeightChangeMm": 4.34,
+      "prominenceBeforeMm": 11.35,
+      "prominenceAfterMm": 7.27
+     },
+     {
+      "side": "left",
+      "regionVertices": 119,
+      "discGamma": 0.6,
+      "maxHeightChangeMm": 4.34,
+      "prominenceBeforeMm": 11.35,
+      "prominenceAfterMm": 7.27
+     }
+    ],
+    "chestNote": "prominence = height of the highest nipple-patch point above the plane through the edge of the flattened region, before and after (mm at final scale); what remains after is the chest wall's own convexity",
+    "genitalMaxShiftMm": 3.74,
+    "settings": {
+     "nipple": {
+      "radius": 0.6,
+      "min_dot": 0.35,
+      "gamma": 0.6,
+      "outer_rings": 4,
+      "lam": 0.001
+     },
+     "genital": {
+      "rings": 3,
+      "iterations": 60
+     },
+     "posedGenital": {
+      "rings": 6,
+      "iterations": 40
+     }
+    },
+    "method": "Chest: for each nipple (MakeHuman nipple and nippleTip groups) every vertex within 0.6 x the nipple's distance from the midline, on that side and facing forward, is moved along one direction only onto a 2D thin-plate spline fitted to the chest around it (four rings of skin outside the region); this removes the nipple and any small mound around it and continues the chest's own curve, with no edge or step. The nipple cap itself is first laid out as flat, evenly spread skin. Genital area (body vertices inside MakeHuman's own genital helper box, extended to the perineum): Taubin smoothing in the normal direction with a feathered edge, which removes the perineal midline crease without shrinking the contour; in posed figures the same area is refilled as a smooth membrane after posing. The MakeHuman basemesh has no genital geometry at gender 0.5 and no genital proxy is used. Breast-size macro (cupsize) set to its minimum.",
+    "genitalAreaBoxMm": [
+     [
+      -25.3,
+      -115.3,
+      440.2
+     ],
+     [
+      25.3,
+      -10.2,
+      508.9
+     ]
+    ]
+   },
+   "restSelfIntersections": {
+    "total": 154,
+    "byParts": {
+     "toes.L-toes.L": 57,
+     "toes.R-toes.R": 57,
+     "head.L-head.L": 20,
+     "head.R-head.R": 20
+    }
+   },
+   "poses": {
+    "supine": {
+     "label": "Supine, arms by the sides",
+     "use": "to be confirmed at clinical sign-off",
+     "room": "supine",
+     "roomNote": "anterior up (+z), cranial +y, patient's left +x",
+     "toRoom": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -533.7805
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0,
+       60.2214
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 0,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": -1.2,
+       "latflex_left": 0,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -7.8,
+        "abd": 24,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 12,
+        "restFlexMakeHuman": 46.5
+       },
+       "hip": {
+        "flex": -1.5,
+        "abd": 4,
+        "rot": 12
+       },
+       "knee": {
+        "flex": 4,
+        "restFlexMakeHuman": 11.1
+       },
+       "ankle": {
+        "pf": 18
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -7.8,
+        "abd": 24,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 12,
+        "restFlexMakeHuman": 46.5
+       },
+       "hip": {
+        "flex": -1.5,
+        "abd": 4,
+        "rot": 12
+       },
+       "knee": {
+        "flex": 4,
+        "restFlexMakeHuman": 11.1
+       },
+       "ankle": {
+        "pf": 18
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 4.3,
+       "thighSagittalFlex": -1.5,
+       "thighFrontalAbd": 4.0,
+       "kneeIncluded": 176.0,
+       "armFromVertical": 25.2,
+       "elbowIncluded": 168.0
+      },
+      "right": {
+       "thighFromVertical": 4.3,
+       "thighSagittalFlex": -1.5,
+       "thighFrontalAbd": 4.0,
+       "kneeIncluded": 176.0,
+       "armFromVertical": 25.2,
+       "elbowIncluded": 168.0
+      },
+      "trunkFromVertical": 1.6
+     },
+     "bboxBodyMm": [
+      [
+       -250.4,
+       -125.9,
+       -30.6
+      ],
+      [
+       250.4,
+       60.2,
+       1097.3
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        64,
+        56,
+        52,
+        66,
+        74,
+        70,
+        66
+       ],
+       "maxMoveMm": 1.07,
+       "posedGenitalMaxMoveMm": 10.42
+      },
+      "selfIntersectingTrianglePairs": 403,
+      "newVersusRest": {
+       "pelvis-pelvis": 7,
+       "arm.L-arm.L": 21,
+       "arm.L-chest.L": 12,
+       "arm.R-arm.R": 21,
+       "arm.R-chest.R": 12,
+       "head.L-head.L": 88,
+       "head.R-head.R": 88
+      },
+      "edgeLengthRatio": [
+       0.151,
+       3.973
+      ],
+      "edgesBelow40pct": 10,
+      "edgesAbove200pct": 42,
+      "restingGapsMm": {
+       "heels": 0.8,
+       "calves": 1.4,
+       "hands": 0.6,
+       "head": 0.5
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "heels and calves on the table",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 0,
+       "final": -1.5,
+       "restingGapMm": 0.83,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -15,
+        10
+       ]
+      },
+      {
+       "name": "hands on the table",
+       "joint": "shoulder.LR",
+       "field": "flex",
+       "start": -8,
+       "final": -7.8,
+       "restingGapMm": 0.61,
+       "clearanceMm": {
+        "hand/forearm | thigh/pelvis/abdomen": 52.9
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -35,
+        10
+       ]
+      },
+      {
+       "name": "back of the head on the table",
+       "joint": "neck",
+       "field": "flex",
+       "start": 0,
+       "final": -1.2,
+       "restingGapMm": 0.55,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -25,
+        30
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_5y_supine_pos.wasm",
+      "normals": "child_5y_supine_nrm.wasm"
+     },
+     "renders": [
+      "child_5y_supine_front.png",
+      "child_5y_supine_back.png",
+      "child_5y_supine_side.png"
+     ]
+    },
+    "frog": {
+     "label": "Supine, frog-leg (hips flexed, abducted and externally rotated)",
+     "use": "to be confirmed at clinical sign-off",
+     "room": "supine",
+     "roomNote": "anterior up (+z), cranial +y, patient's left +x",
+     "toRoom": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -533.7805
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0,
+       58.5662
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 0,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": -0.2,
+       "latflex_left": 0,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -11.3,
+        "abd": 40,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 20,
+        "restFlexMakeHuman": 46.5
+       },
+       "hip": {
+        "flex": 15.8,
+        "abd": 55,
+        "rot": 65
+       },
+       "knee": {
+        "flex": 105,
+        "restFlexMakeHuman": 11.1
+       },
+       "ankle": {
+        "pf": 15
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -11.3,
+        "abd": 40,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 20,
+        "restFlexMakeHuman": 46.5
+       },
+       "hip": {
+        "flex": 15.8,
+        "abd": 55,
+        "rot": 65
+       },
+       "knee": {
+        "flex": 105,
+        "restFlexMakeHuman": 11.1
+       },
+       "ankle": {
+        "pf": 15
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 56.5,
+       "thighSagittalFlex": 15.8,
+       "thighFrontalAbd": 56.0,
+       "kneeIncluded": 75.0,
+       "armFromVertical": 41.3,
+       "elbowIncluded": 160.0
+      },
+      "right": {
+       "thighFromVertical": 56.5,
+       "thighSagittalFlex": 15.8,
+       "thighFrontalAbd": 56.0,
+       "kneeIncluded": 75.0,
+       "armFromVertical": 41.3,
+       "elbowIncluded": 160.0
+      },
+      "trunkFromVertical": 1.6
+     },
+     "bboxBodyMm": [
+      [
+       -324.2,
+       -126.7,
+       116.9
+      ],
+      [
+       324.2,
+       58.6,
+       1097.0
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        117,
+        104,
+        135,
+        146,
+        114,
+        105,
+        104
+       ],
+       "maxMoveMm": 9.74,
+       "posedGenitalMaxMoveMm": 22.41
+      },
+      "selfIntersectingTrianglePairs": 434,
+      "newVersusRest": {
+       "leg.L-thigh.L": 36,
+       "thigh.L-thigh.L": 7,
+       "leg.R-thigh.R": 35,
+       "thigh.R-thigh.R": 7,
+       "leg.R-leg.R": 1,
+       "arm.L-chest.L": 4,
+       "arm.L-arm.L": 5,
+       "arm.R-arm.R": 5,
+       "arm.R-chest.R": 4,
+       "head.L-head.L": 88,
+       "head.R-head.R": 88
+      },
+      "edgeLengthRatio": [
+       0.028,
+       7.486
+      ],
+      "edgesBelow40pct": 35,
+      "edgesAbove200pct": 118,
+      "restingGapsMm": {
+       "feet": 0.4,
+       "knees": 22.1,
+       "hands": 0.5,
+       "head": 0.4
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "feet on the table",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 20,
+       "final": 15.8,
+       "restingGapMm": 0.45,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        45
+       ]
+      },
+      {
+       "name": "hands on the table or the thighs",
+       "joint": "shoulder.LR",
+       "field": "flex",
+       "start": -8,
+       "final": -11.3,
+       "restingGapMm": 0.5,
+       "clearanceMm": {
+        "hand/forearm | thigh/leg/pelvis": 40.0
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -35,
+        10
+       ]
+      },
+      {
+       "name": "back of the head on the table",
+       "joint": "neck",
+       "field": "flex",
+       "start": 0,
+       "final": -0.2,
+       "restingGapMm": 0.44,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -25,
+        30
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_5y_frog_pos.wasm",
+      "normals": "child_5y_frog_nrm.wasm"
+     },
+     "renders": [
+      "child_5y_frog_front.png",
+      "child_5y_frog_back.png",
+      "child_5y_frog_side.png"
+     ]
+    },
+    "lateral": {
+     "label": "Left lateral decubitus, hips and knees flexed",
+     "use": "Caudal, spinal and epidural in children",
+     "room": "lateral_left",
+     "roomNote": "left side down, right side up (+z), cranial +y, anterior +x",
+     "toRoom": [
+      [
+       0.0,
+       -1.0,
+       0.0,
+       44.3794
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -533.7805
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0,
+       134.8544
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 25,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": 0,
+       "latflex_left": -6.5,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 25
+       },
+       "shoulder": {
+        "flex": 85,
+        "abd": -8.0,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 120,
+        "restFlexMakeHuman": 46.5
+       },
+       "hip": {
+        "flex": 75,
+        "abd": -1.5,
+        "rot": 0
+       },
+       "knee": {
+        "flex": 95,
+        "restFlexMakeHuman": 11.1
+       },
+       "ankle": {
+        "pf": 25
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 30
+       },
+       "shoulder": {
+        "flex": 100,
+        "abd": -30.6,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 45,
+        "restFlexMakeHuman": 46.5
+       },
+       "hip": {
+        "flex": 105,
+        "abd": -14.2,
+        "rot": 3.2
+       },
+       "knee": {
+        "flex": 95,
+        "restFlexMakeHuman": 11.1
+       },
+       "ankle": {
+        "pf": 25
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 75.0,
+       "thighSagittalFlex": 75.0,
+       "thighFrontalAbd": -5.8,
+       "kneeIncluded": 85.0,
+       "armFromVertical": 60.3,
+       "elbowIncluded": 60.0
+      },
+      "right": {
+       "thighFromVertical": 104.5,
+       "thighSagittalFlex": 105.0,
+       "thighFrontalAbd": -135.6,
+       "kneeIncluded": 85.0,
+       "armFromVertical": 77.1,
+       "elbowIncluded": 135.0
+      },
+      "trunkFromVertical": 16.4
+     },
+     "bboxBodyMm": [
+      [
+       -128.2,
+       -462.7,
+       135.8
+      ],
+      [
+       134.9,
+       52.2,
+       1052.9
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        435,
+        448,
+        488,
+        474,
+        455,
+        434,
+        413
+       ],
+       "maxMoveMm": 24.37,
+       "posedGenitalMaxMoveMm": 27.88
+      },
+      "selfIntersectingTrianglePairs": 752,
+      "newVersusRest": {
+       "head.L-head.L": 88,
+       "head.R-head.R": 88,
+       "arm.L-chest.L": 61,
+       "arm.L-arm.L": 8,
+       "chest.L-chest.L": 4,
+       "arm.R-chest.R": 44,
+       "arm.R-arm.R": 19,
+       "chest.R-chest.R": 9,
+       "arm.L-forearm.L": 21,
+       "abdomen.R-thigh.R": 51,
+       "thigh.R-thigh.R": 9,
+       "pelvis.R-thigh.R": 7,
+       "abdomen.L-thigh.L": 35,
+       "thigh.L-thigh.L": 9,
+       "pelvis.L-thigh.L": 17,
+       "abdomen.L-thigh.R": 17,
+       "abdomen-thigh.R": 12,
+       "leg.R-thigh.R": 40,
+       "pelvis-pelvis": 2,
+       "pelvis-pelvis.R": 6,
+       "pelvis.R-pelvis.R": 1,
+       "pelvis-thigh.R": 15,
+       "pelvis.L-thigh.R": 8,
+       "leg.L-thigh.L": 27
+      },
+      "edgeLengthRatio": [
+       0.037,
+       3.974
+      ],
+      "edgesBelow40pct": 96,
+      "edgesAbove200pct": 95,
+      "restingGapsMm": {
+       "lower leg": 0.8,
+       "upper leg": 0.6,
+       "lower arm": 0.0,
+       "upper arm": 0.7,
+       "head": 0.6
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "lower (left) knee and leg on the table",
+       "joint": "hip.L",
+       "field": "abd",
+       "start": 0,
+       "final": -1.5,
+       "restingGapMm": 0.36,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -15,
+        30
+       ]
+      },
+      {
+       "name": "upper (right) leg brought down onto the lower leg (thighs together)",
+       "joint": "hip.R",
+       "field": "abd",
+       "start": 0,
+       "final": -14.2,
+       "restingGapMm": 5.87,
+       "clearanceMm": {
+        "thigh.R | thigh.L": 0.3,
+        "leg.R/foot.R | leg.L/foot.L/thigh.L": 5.9
+       },
+       "softTissueAllowanceMm": {
+        "thigh.R | thigh.L": 3.0
+       },
+       "resting": false,
+       "range": [
+        -45,
+        5
+       ]
+      },
+      {
+       "name": "upper (right) shin and foot resting on the lower leg",
+       "joint": "hip.R",
+       "field": "rot",
+       "start": 0,
+       "final": 3.2,
+       "restingGapMm": 0.64,
+       "clearanceMm": {
+        "leg.R/foot.R | leg.L/foot.L/thigh.L": 0.6
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        45
+       ]
+      },
+      {
+       "name": "lower (left) forearm and hand on the table",
+       "joint": "shoulder.L",
+       "field": "abd",
+       "start": 0,
+       "final": -8.0,
+       "restingGapMm": 0.03,
+       "clearanceMm": {
+        "forearm.L/hand.L | head": -6.9,
+        "distal_arm.L | chest/abdomen/head": 34.2
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -25,
+        45
+       ]
+      },
+      {
+       "name": "head resting on the table or the lower hand",
+       "joint": "neck",
+       "field": "latflex",
+       "start": 0,
+       "final": -6.5,
+       "restingGapMm": 0.6,
+       "clearanceMm": {
+        "head | hand.L/forearm.L/arm.L/hand.R/forearm.R": 0.6
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -20,
+        35
+       ]
+      },
+      {
+       "name": "upper (right) arm forward, resting on the lower arm or the table",
+       "joint": "shoulder.R",
+       "field": "abd",
+       "start": 0,
+       "final": -30.6,
+       "restingGapMm": 0.75,
+       "clearanceMm": {
+        "distal_arm.R | chest/abdomen/head": 27.6,
+        "forearm.R/hand.R | chest/abdomen/head": 71.4,
+        "forearm.R/hand.R/distal_arm.R | arm.L/forearm.L/hand.L/thigh.R/leg.R/thigh.L/leg.L": 46.9
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -70,
+        10
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_5y_lateral_pos.wasm",
+      "normals": "child_5y_lateral_nrm.wasm"
+     },
+     "renders": [
+      "child_5y_lateral_front.png",
+      "child_5y_lateral_back.png",
+      "child_5y_lateral_side.png"
+     ]
+    },
+    "prone": {
+     "label": "Prone, arms up beside the head, head turned to the right",
+     "use": "to be confirmed at clinical sign-off",
+     "room": "prone",
+     "roomNote": "posterior up (+z), cranial +y, patient's left -x",
+     "toRoom": [
+      [
+       -1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -533.7805
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       112.1119
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 0,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": 10.6,
+       "latflex_left": 0,
+       "turn_right": 60,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 10,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -6.0,
+        "abd": 80,
+        "rot": 80
+       },
+       "elbow": {
+        "flex": 90,
+        "restFlexMakeHuman": 46.5
+       },
+       "hip": {
+        "flex": 12.6,
+        "abd": 5,
+        "rot": 0
+       },
+       "knee": {
+        "flex": 7.7,
+        "restFlexMakeHuman": 11.1
+       },
+       "ankle": {
+        "pf": 75.0
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 10,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -6.0,
+        "abd": 80,
+        "rot": 80
+       },
+       "elbow": {
+        "flex": 90,
+        "restFlexMakeHuman": 46.5
+       },
+       "hip": {
+        "flex": 12.6,
+        "abd": 5,
+        "rot": 0
+       },
+       "knee": {
+        "flex": 7.7,
+        "restFlexMakeHuman": 11.1
+       },
+       "ankle": {
+        "pf": 75.0
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 13.5,
+       "thighSagittalFlex": 12.6,
+       "thighFrontalAbd": 5.1,
+       "kneeIncluded": 172.3,
+       "armFromVertical": 80.1,
+       "elbowIncluded": 90.0
+      },
+      "right": {
+       "thighFromVertical": 13.5,
+       "thighSagittalFlex": 12.6,
+       "thighFrontalAbd": 5.1,
+       "kneeIncluded": 172.3,
+       "armFromVertical": 80.1,
+       "elbowIncluded": 90.0
+      },
+      "trunkFromVertical": 1.6
+     },
+     "bboxBodyMm": [
+      [
+       -341.4,
+       -112.1,
+       -74.1
+      ],
+      [
+       341.4,
+       61.9,
+       1092.3
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        65,
+        64,
+        64,
+        64,
+        72,
+        72,
+        72
+       ],
+       "maxMoveMm": 2.39,
+       "posedGenitalMaxMoveMm": 12.82
+      },
+      "selfIntersectingTrianglePairs": 402,
+      "newVersusRest": {
+       "head.L-head.L": 88,
+       "head.R-head.R": 88,
+       "arm.L-forearm.L": 17,
+       "forearm.L-forearm.L": 2,
+       "arm.L-arm.L": 2,
+       "arm.R-forearm.R": 17,
+       "arm.R-arm.R": 2,
+       "forearm.R-forearm.R": 2,
+       "foot.L-leg.L": 6,
+       "foot.L-foot.L": 2,
+       "foot.R-leg.R": 17,
+       "foot.R-foot.R": 5
+      },
+      "edgeLengthRatio": [
+       0.039,
+       3.973
+      ],
+      "edgesBelow40pct": 37,
+      "edgesAbove200pct": 70,
+      "restingGapsMm": {
+       "thighs": -0.0,
+       "knees and shins": 2.0,
+       "feet and toes": 0.7,
+       "forearms and hands": 0.0,
+       "head": 0.4
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "thighs on the table",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 0,
+       "final": 12.6,
+       "restingGapMm": 0.45,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        30
+       ]
+      },
+      {
+       "name": "feet and toes on the table",
+       "joint": "ankle.LR",
+       "field": "pf",
+       "start": 35,
+       "final": 75.0,
+       "restingGapMm": -10.04,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        0,
+        75
+       ]
+      },
+      {
+       "name": "feet and toes on the table (knees bent a little more where the ankle alone cannot clear them)",
+       "joint": "knee.LR",
+       "field": "flex",
+       "start": 6,
+       "final": 7.7,
+       "restingGapMm": 0.73,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        0,
+        40
+       ]
+      },
+      {
+       "name": "thighs on the table (again)",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 12.6,
+       "final": 12.6,
+       "restingGapMm": 0.44,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        30
+       ]
+      },
+      {
+       "name": "feet and toes on the table (again)",
+       "joint": "knee.LR",
+       "field": "flex",
+       "start": 7.7,
+       "final": 7.7,
+       "restingGapMm": 0.73,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        0,
+        40
+       ]
+      },
+      {
+       "name": "forearms and hands on the table",
+       "joint": "shoulder.LR",
+       "field": "flex",
+       "start": 0,
+       "final": -6.0,
+       "restingGapMm": 0.03,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -30,
+        40
+       ]
+      },
+      {
+       "name": "face on the table",
+       "joint": "neck",
+       "field": "flex",
+       "start": 0,
+       "final": 10.6,
+       "restingGapMm": 0.43,
+       "clearanceMm": {
+        "head | hand/forearm": 146.6
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -30,
+        40
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_5y_prone_pos.wasm",
+      "normals": "child_5y_prone_nrm.wasm"
+     },
+     "renders": [
+      "child_5y_prone_front.png",
+      "child_5y_prone_back.png",
+      "child_5y_prone_side.png"
+     ]
+    },
+    "sitting": {
+     "label": "Sitting, spine flexed",
+     "use": "Spinal in older children",
+     "room": "sitting",
+     "roomNote": "upright, seat contact at z = 0",
+     "toRoom": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       -44.3794
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -479.1669
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 32,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": -10,
+       "latflex_left": 0,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 10
+       },
+       "shoulder": {
+        "flex": 25,
+        "abd": 12,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 40.2,
+        "restFlexMakeHuman": 46.5
+       },
+       "hip": {
+        "flex": 88,
+        "abd": 4,
+        "rot": 5
+       },
+       "knee": {
+        "flex": 88,
+        "restFlexMakeHuman": 11.1
+       },
+       "ankle": {
+        "pf": 5
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 10
+       },
+       "shoulder": {
+        "flex": 25,
+        "abd": 12,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 40.2,
+        "restFlexMakeHuman": 46.5
+       },
+       "hip": {
+        "flex": 88,
+        "abd": 4,
+        "rot": 5
+       },
+       "knee": {
+        "flex": 88,
+        "restFlexMakeHuman": 11.1
+       },
+       "ankle": {
+        "pf": 5
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 88.0,
+       "thighSagittalFlex": 88.0,
+       "thighFrontalAbd": 63.5,
+       "kneeIncluded": 92.0,
+       "armFromVertical": 13.9,
+       "elbowIncluded": 139.8
+      },
+      "right": {
+       "thighFromVertical": 88.0,
+       "thighSagittalFlex": 88.0,
+       "thighFrontalAbd": 63.5,
+       "kneeIncluded": 92.0,
+       "armFromVertical": 13.9,
+       "elbowIncluded": 139.8
+      },
+      "trunkFromVertical": 21.5
+     },
+     "bboxBodyMm": [
+      [
+       -181.1,
+       -383.2,
+       234.6
+      ],
+      [
+       181.1,
+       49.6,
+       1040.3
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        312,
+        302,
+        378,
+        404,
+        337,
+        303,
+        298
+       ],
+       "maxMoveMm": 9.17,
+       "posedGenitalMaxMoveMm": 29.2
+      },
+      "selfIntersectingTrianglePairs": 601,
+      "newVersusRest": {
+       "thigh.L-thigh.L": 20,
+       "abdomen.L-thigh.L": 46,
+       "pelvis.L-thigh.L": 20,
+       "pelvis.L-pelvis.L": 1,
+       "pelvis.R-thigh.R": 22,
+       "abdomen.R-thigh.R": 36,
+       "thigh.R-thigh.R": 34,
+       "leg.L-thigh.L": 13,
+       "leg.R-thigh.R": 19,
+       "arm.L-chest.L": 30,
+       "arm.R-chest.R": 30,
+       "head.L-head.L": 88,
+       "head.R-head.R": 88
+      },
+      "edgeLengthRatio": [
+       0.057,
+       3.974
+      ],
+      "edgesBelow40pct": 77,
+      "edgesAbove200pct": 64,
+      "restingGapsMm": {
+       "hands": 0.5
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "hands resting on the thighs or knees",
+       "joint": "elbow.LR",
+       "field": "flex",
+       "start": 80,
+       "final": 40.2,
+       "restingGapMm": 0.52,
+       "clearanceMm": {
+        "hand | thigh/leg": 0.5
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        20,
+        130
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_5y_sitting_pos.wasm",
+      "normals": "child_5y_sitting_nrm.wasm"
+     },
+     "renders": [
+      "child_5y_sitting_front.png",
+      "child_5y_sitting_back.png",
+      "child_5y_sitting_side.png"
+     ]
+    }
+   }
+  },
+  {
+   "key": "10y",
+   "label": "about 10 years",
+   "years": 10,
+   "macro": {
+    "gender": 0.5,
+    "age": 0.1875,
+    "muscle": 0.5,
+    "weight": 0.5,
+    "proportions": 0.5,
+    "height": 0.5,
+    "cupsize": 0.0,
+    "firmness": 0.5,
+    "race": {
+     "asian": 0.33,
+     "caucasian": 0.33,
+     "african": 0.33
+    }
+   },
+   "makehumanAgeYears": 10.0,
+   "nativeHeightMm": 1312.3,
+   "scale": 1.05321,
+   "heightMm": 1382.1,
+   "referenceHeightMm": 1382.1,
+   "referenceNote": "WHO Growth Reference 2007, height-for-age, 120 months: boys 137.7795 cm, girls 138.6363 cm (median M); mean used",
+   "referenceBoysMedianCm": 137.7795,
+   "referenceGirlsMedianCm": 138.6363,
+   "referenceSources": [
+    "https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/height-for-age",
+    "https://cdn.who.int/media/docs/default-source/child-growth/growth-reference-5-19-years/height-for-age-(5-19-years)/hfa-boys-5-19years-per.pdf",
+    "https://cdn.who.int/media/docs/default-source/child-growth/growth-reference-5-19-years/height-for-age-(5-19-years)/hfa-girls-5-19years-per.pdf"
+   ],
+   "referenceChecked": "2026-12-06, values read from the WHO tables",
+   "earTargets": null,
+   "earProtrusionMm": {
+    "without": 24.6,
+    "withTargets": null,
+    "note": "outermost ear point beyond the side of the skull just behind the ear, measured once on the rest mesh at reference height (scratch probe, not recomputed by this build)"
+   },
+   "dignity": {
+    "nippleCoreVertices": 96,
+    "genitalAreaCoreVertices": 30,
+    "verticesMoved": 382,
+    "maxShiftMm": 6.87,
+    "chest": [
+     {
+      "side": "right",
+      "regionVertices": 120,
+      "discGamma": 0.6,
+      "maxHeightChangeMm": 5.01,
+      "prominenceBeforeMm": 14.23,
+      "prominenceAfterMm": 9.65
+     },
+     {
+      "side": "left",
+      "regionVertices": 120,
+      "discGamma": 0.6,
+      "maxHeightChangeMm": 5.01,
+      "prominenceBeforeMm": 14.23,
+      "prominenceAfterMm": 9.65
+     }
+    ],
+    "chestNote": "prominence = height of the highest nipple-patch point above the plane through the edge of the flattened region, before and after (mm at final scale); what remains after is the chest wall's own convexity",
+    "genitalMaxShiftMm": 5.1,
+    "settings": {
+     "nipple": {
+      "radius": 0.6,
+      "min_dot": 0.35,
+      "gamma": 0.6,
+      "outer_rings": 4,
+      "lam": 0.001
+     },
+     "genital": {
+      "rings": 3,
+      "iterations": 60
+     },
+     "posedGenital": {
+      "rings": 6,
+      "iterations": 40
+     }
+    },
+    "method": "Chest: for each nipple (MakeHuman nipple and nippleTip groups) every vertex within 0.6 x the nipple's distance from the midline, on that side and facing forward, is moved along one direction only onto a 2D thin-plate spline fitted to the chest around it (four rings of skin outside the region); this removes the nipple and any small mound around it and continues the chest's own curve, with no edge or step. The nipple cap itself is first laid out as flat, evenly spread skin. Genital area (body vertices inside MakeHuman's own genital helper box, extended to the perineum): Taubin smoothing in the normal direction with a feathered edge, which removes the perineal midline crease without shrinking the contour; in posed figures the same area is refilled as a smooth membrane after posing. The MakeHuman basemesh has no genital geometry at gender 0.5 and no genital proxy is used. Breast-size macro (cupsize) set to its minimum.",
+    "genitalAreaBoxMm": [
+     [
+      -30.3,
+      -139.5,
+      596.1
+     ],
+     [
+      30.3,
+      -51.4,
+      677.5
+     ]
+    ]
+   },
+   "restSelfIntersections": {
+    "total": 58,
+    "byParts": {
+     "toes.L-toes.L": 29,
+     "toes.R-toes.R": 29
+    }
+   },
+   "poses": {
+    "supine": {
+     "label": "Supine, arms by the sides",
+     "use": "to be confirmed at clinical sign-off",
+     "room": "supine",
+     "roomNote": "anterior up (+z), cranial +y, patient's left +x",
+     "toRoom": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -707.9404
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0,
+       73.1446
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 0,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": -12.0,
+       "latflex_left": 0,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -8.6,
+        "abd": 24,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 12,
+        "restFlexMakeHuman": 47.1
+       },
+       "hip": {
+        "flex": -0.9,
+        "abd": 4,
+        "rot": 12
+       },
+       "knee": {
+        "flex": 4,
+        "restFlexMakeHuman": 10.6
+       },
+       "ankle": {
+        "pf": 18
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -8.6,
+        "abd": 24,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 12,
+        "restFlexMakeHuman": 47.1
+       },
+       "hip": {
+        "flex": -0.9,
+        "abd": 4,
+        "rot": 12
+       },
+       "knee": {
+        "flex": 4,
+        "restFlexMakeHuman": 10.6
+       },
+       "ankle": {
+        "pf": 18
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 4.1,
+       "thighSagittalFlex": -0.9,
+       "thighFrontalAbd": 4.0,
+       "kneeIncluded": 176.0,
+       "armFromVertical": 25.4,
+       "elbowIncluded": 168.0
+      },
+      "right": {
+       "thighFromVertical": 4.1,
+       "thighSagittalFlex": -0.9,
+       "thighFrontalAbd": 4.0,
+       "kneeIncluded": 176.0,
+       "armFromVertical": 25.4,
+       "elbowIncluded": 168.0
+      },
+      "trunkFromVertical": 0.6
+     },
+     "bboxBodyMm": [
+      [
+       -311.9,
+       -133.0,
+       -39.7
+      ],
+      [
+       311.9,
+       73.1,
+       1385.6
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        19,
+        19,
+        19,
+        19,
+        14,
+        15,
+        9
+       ],
+       "maxMoveMm": 8.89,
+       "posedGenitalMaxMoveMm": 11.8
+      },
+      "selfIntersectingTrianglePairs": 219,
+      "newVersusRest": {
+       "pelvis-pelvis": 11,
+       "arm.L-chest.L": 2,
+       "arm.R-chest.R": 2,
+       "head.L-head.L": 72,
+       "head.R-head.R": 74
+      },
+      "edgeLengthRatio": [
+       0.105,
+       3.338
+      ],
+      "edgesBelow40pct": 14,
+      "edgesAbove200pct": 36,
+      "restingGapsMm": {
+       "heels": 0.1,
+       "calves": 3.0,
+       "hands": 0.8,
+       "head": 0.2
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "heels and calves on the table",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 0,
+       "final": -0.9,
+       "restingGapMm": 0.08,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -15,
+        10
+       ]
+      },
+      {
+       "name": "hands on the table",
+       "joint": "shoulder.LR",
+       "field": "flex",
+       "start": -8,
+       "final": -8.6,
+       "restingGapMm": 0.76,
+       "clearanceMm": {
+        "hand/forearm | thigh/pelvis/abdomen": 73.7
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -35,
+        10
+       ]
+      },
+      {
+       "name": "back of the head on the table",
+       "joint": "neck",
+       "field": "flex",
+       "start": 0,
+       "final": -12.0,
+       "restingGapMm": 0.24,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -25,
+        30
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_10y_supine_pos.wasm",
+      "normals": "child_10y_supine_nrm.wasm"
+     },
+     "renders": [
+      "child_10y_supine_front.png",
+      "child_10y_supine_back.png",
+      "child_10y_supine_side.png"
+     ]
+    },
+    "frog": {
+     "label": "Supine, frog-leg (hips flexed, abducted and externally rotated)",
+     "use": "to be confirmed at clinical sign-off",
+     "room": "supine",
+     "roomNote": "anterior up (+z), cranial +y, patient's left +x",
+     "toRoom": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -707.9404
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0,
+       68.3105
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 0,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": -9.2,
+       "latflex_left": 0,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": 6.8,
+        "abd": 40,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 20,
+        "restFlexMakeHuman": 47.1
+       },
+       "hip": {
+        "flex": 17.1,
+        "abd": 55,
+        "rot": 65
+       },
+       "knee": {
+        "flex": 105,
+        "restFlexMakeHuman": 10.6
+       },
+       "ankle": {
+        "pf": 15
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": 6.8,
+        "abd": 40,
+        "rot": -60
+       },
+       "elbow": {
+        "flex": 20,
+        "restFlexMakeHuman": 47.1
+       },
+       "hip": {
+        "flex": 17.1,
+        "abd": 55,
+        "rot": 65
+       },
+       "knee": {
+        "flex": 105,
+        "restFlexMakeHuman": 10.6
+       },
+       "ankle": {
+        "pf": 15
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 56.8,
+       "thighSagittalFlex": 17.1,
+       "thighFrontalAbd": 56.2,
+       "kneeIncluded": 75.0,
+       "armFromVertical": 40.5,
+       "elbowIncluded": 160.0
+      },
+      "right": {
+       "thighFromVertical": 56.8,
+       "thighSagittalFlex": 17.1,
+       "thighFrontalAbd": 56.2,
+       "kneeIncluded": 75.0,
+       "armFromVertical": 40.5,
+       "elbowIncluded": 160.0
+      },
+      "trunkFromVertical": 0.6
+     },
+     "bboxBodyMm": [
+      [
+       -402.9,
+       -136.5,
+       161.1
+      ],
+      [
+       402.9,
+       68.3,
+       1384.9
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        79,
+        80,
+        77,
+        117,
+        96,
+        81,
+        74
+       ],
+       "maxMoveMm": 6.91,
+       "posedGenitalMaxMoveMm": 20.65
+      },
+      "selfIntersectingTrianglePairs": 278,
+      "newVersusRest": {
+       "leg.L-thigh.L": 33,
+       "thigh.L-thigh.L": 10,
+       "leg.R-thigh.R": 23,
+       "thigh.R-thigh.R": 8,
+       "head.L-head.L": 72,
+       "head.R-head.R": 74
+      },
+      "edgeLengthRatio": [
+       0.104,
+       6.184
+      ],
+      "edgesBelow40pct": 28,
+      "edgesAbove200pct": 123,
+      "restingGapsMm": {
+       "feet": 0.4,
+       "knees": 24.9,
+       "hands": 0.1,
+       "head": 0.5
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "feet on the table",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 20,
+       "final": 17.1,
+       "restingGapMm": 0.21,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        45
+       ]
+      },
+      {
+       "name": "hands on the table or the thighs",
+       "joint": "shoulder.LR",
+       "field": "flex",
+       "start": -8,
+       "final": 6.8,
+       "restingGapMm": 0.67,
+       "clearanceMm": {
+        "hand/forearm | thigh/leg/pelvis": 0.7
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -35,
+        10
+       ]
+      },
+      {
+       "name": "back of the head on the table",
+       "joint": "neck",
+       "field": "flex",
+       "start": 0,
+       "final": -9.2,
+       "restingGapMm": 0.47,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -25,
+        30
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_10y_frog_pos.wasm",
+      "normals": "child_10y_frog_nrm.wasm"
+     },
+     "renders": [
+      "child_10y_frog_front.png",
+      "child_10y_frog_back.png",
+      "child_10y_frog_side.png"
+     ]
+    },
+    "lateral": {
+     "label": "Left lateral decubitus, hips and knees flexed",
+     "use": "Caudal, spinal and epidural in children",
+     "room": "lateral_left",
+     "roomNote": "left side down, right side up (+z), cranial +y, anterior +x",
+     "toRoom": [
+      [
+       0.0,
+       -1.0,
+       0.0,
+       50.5094
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -707.9404
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0,
+       172.7749
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 25,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": 0,
+       "latflex_left": 8.4,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 25
+       },
+       "shoulder": {
+        "flex": 85,
+        "abd": -7.7,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 120,
+        "restFlexMakeHuman": 47.1
+       },
+       "hip": {
+        "flex": 75,
+        "abd": -1.2,
+        "rot": 0
+       },
+       "knee": {
+        "flex": 95,
+        "restFlexMakeHuman": 10.6
+       },
+       "ankle": {
+        "pf": 25
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 30
+       },
+       "shoulder": {
+        "flex": 100,
+        "abd": -32.3,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 45,
+        "restFlexMakeHuman": 47.1
+       },
+       "hip": {
+        "flex": 105,
+        "abd": -16.5,
+        "rot": 0.0
+       },
+       "knee": {
+        "flex": 95,
+        "restFlexMakeHuman": 10.6
+       },
+       "ankle": {
+        "pf": 25
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 75.0,
+       "thighSagittalFlex": 75.0,
+       "thighFrontalAbd": -4.6,
+       "kneeIncluded": 85.0,
+       "armFromVertical": 60.3,
+       "elbowIncluded": 60.0
+      },
+      "right": {
+       "thighFromVertical": 104.4,
+       "thighSagittalFlex": 105.0,
+       "thighFrontalAbd": -131.1,
+       "kneeIncluded": 85.0,
+       "armFromVertical": 77.4,
+       "elbowIncluded": 135.0
+      },
+      "trunkFromVertical": 17.8
+     },
+     "bboxBodyMm": [
+      [
+       -164.1,
+       -572.6,
+       180.7
+      ],
+      [
+       172.8,
+       64.6,
+       1325.0
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        386,
+        384,
+        425,
+        456,
+        420,
+        404,
+        373
+       ],
+       "maxMoveMm": 24.67,
+       "posedGenitalMaxMoveMm": 15.6
+      },
+      "selfIntersectingTrianglePairs": 586,
+      "newVersusRest": {
+       "arm.L-chest.L": 47,
+       "arm.L-arm.L": 18,
+       "arm.R-chest.R": 46,
+       "chest.R-chest.R": 21,
+       "arm.R-arm.R": 21,
+       "arm.L-forearm.L": 32,
+       "forearm.L-forearm.L": 10,
+       "abdomen.R-thigh.R": 43,
+       "abdomen.L-thigh.L": 17,
+       "abdomen.L-thigh.R": 15,
+       "abdomen-thigh.R": 12,
+       "pelvis.R-thigh.R": 6,
+       "thigh.R-thigh.R": 7,
+       "leg.R-thigh.R": 14,
+       "pelvis-pelvis": 5,
+       "pelvis-pelvis.R": 7,
+       "pelvis.L-thigh.L": 21,
+       "pelvis.L-pelvis.L": 3,
+       "pelvis.L-thigh.R": 6,
+       "pelvis-thigh.R": 15,
+       "leg.L-thigh.L": 12,
+       "thigh.L-thigh.L": 4,
+       "head.L-head.L": 72,
+       "head.R-head.R": 74
+      },
+      "edgeLengthRatio": [
+       0.06,
+       3.358
+      ],
+      "edgesBelow40pct": 80,
+      "edgesAbove200pct": 79,
+      "restingGapsMm": {
+       "lower leg": 0.9,
+       "upper leg": 0.6,
+       "lower arm": 0.4,
+       "upper arm": 0.5,
+       "head": 1.3
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "lower (left) knee and leg on the table",
+       "joint": "hip.L",
+       "field": "abd",
+       "start": 0,
+       "final": -1.2,
+       "restingGapMm": 0.39,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -15,
+        30
+       ]
+      },
+      {
+       "name": "upper (right) leg brought down onto the lower leg (thighs together)",
+       "joint": "hip.R",
+       "field": "abd",
+       "start": 0,
+       "final": -16.5,
+       "restingGapMm": 0.57,
+       "clearanceMm": {
+        "thigh.R | thigh.L": 1.4,
+        "leg.R/foot.R | leg.L/foot.L/thigh.L": 0.6
+       },
+       "softTissueAllowanceMm": {
+        "thigh.R | thigh.L": 3.0
+       },
+       "resting": true,
+       "range": [
+        -45,
+        5
+       ]
+      },
+      {
+       "name": "upper (right) shin and foot resting on the lower leg",
+       "joint": "hip.R",
+       "field": "rot",
+       "start": 0,
+       "final": 0.0,
+       "restingGapMm": 0.57,
+       "clearanceMm": {
+        "leg.R/foot.R | leg.L/foot.L/thigh.L": 0.6
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        45
+       ]
+      },
+      {
+       "name": "lower (left) forearm and hand on the table",
+       "joint": "shoulder.L",
+       "field": "abd",
+       "start": 0,
+       "final": -7.7,
+       "restingGapMm": 0.41,
+       "clearanceMm": {
+        "forearm.L/hand.L | head": 12.1,
+        "distal_arm.L | chest/abdomen/head": 61.4
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -25,
+        45
+       ]
+      },
+      {
+       "name": "head resting on the table or the lower hand",
+       "joint": "neck",
+       "field": "latflex",
+       "start": 0,
+       "final": 8.4,
+       "restingGapMm": 1.31,
+       "clearanceMm": {
+        "head | hand.L/forearm.L/arm.L/hand.R/forearm.R": 1.3
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -20,
+        35
+       ]
+      },
+      {
+       "name": "upper (right) arm forward, resting on the lower arm or the table",
+       "joint": "shoulder.R",
+       "field": "abd",
+       "start": 0,
+       "final": -32.3,
+       "restingGapMm": 0.49,
+       "clearanceMm": {
+        "distal_arm.R | chest/abdomen/head": 50.2,
+        "forearm.R/hand.R | chest/abdomen/head": 105.5,
+        "forearm.R/hand.R/distal_arm.R | arm.L/forearm.L/hand.L/thigh.R/leg.R/thigh.L/leg.L": 65.8
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -70,
+        10
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_10y_lateral_pos.wasm",
+      "normals": "child_10y_lateral_nrm.wasm"
+     },
+     "renders": [
+      "child_10y_lateral_front.png",
+      "child_10y_lateral_back.png",
+      "child_10y_lateral_side.png"
+     ]
+    },
+    "prone": {
+     "label": "Prone, arms up beside the head, head turned to the right",
+     "use": "to be confirmed at clinical sign-off",
+     "room": "prone",
+     "roomNote": "posterior up (+z), cranial +y, patient's left -x",
+     "toRoom": [
+      [
+       -1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -707.9404
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       117.2979
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 0,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": 2.0,
+       "latflex_left": 0,
+       "turn_right": 60,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 10,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -0.3,
+        "abd": 80,
+        "rot": 80
+       },
+       "elbow": {
+        "flex": 90,
+        "restFlexMakeHuman": 47.1
+       },
+       "hip": {
+        "flex": 6.7,
+        "abd": 5,
+        "rot": 0
+       },
+       "knee": {
+        "flex": 6.0,
+        "restFlexMakeHuman": 10.6
+       },
+       "ankle": {
+        "pf": 57.3
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 10,
+        "prot": 0
+       },
+       "shoulder": {
+        "flex": -0.3,
+        "abd": 80,
+        "rot": 80
+       },
+       "elbow": {
+        "flex": 90,
+        "restFlexMakeHuman": 47.1
+       },
+       "hip": {
+        "flex": 6.7,
+        "abd": 5,
+        "rot": 0
+       },
+       "knee": {
+        "flex": 6.0,
+        "restFlexMakeHuman": 10.6
+       },
+       "ankle": {
+        "pf": 57.3
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 8.4,
+       "thighSagittalFlex": 6.7,
+       "thighFrontalAbd": 5.0,
+       "kneeIncluded": 174.0,
+       "armFromVertical": 80.0,
+       "elbowIncluded": 90.0
+      },
+      "right": {
+       "thighFromVertical": 8.4,
+       "thighSagittalFlex": 6.7,
+       "thighFrontalAbd": 5.0,
+       "kneeIncluded": 174.0,
+       "armFromVertical": 80.0,
+       "elbowIncluded": 90.0
+      },
+      "trunkFromVertical": 0.6
+     },
+     "bboxBodyMm": [
+      [
+       -425.7,
+       -117.3,
+       -90.2
+      ],
+      [
+       425.7,
+       75.3,
+       1386.1
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        30,
+        30,
+        24,
+        24,
+        24,
+        20,
+        20
+       ],
+       "maxMoveMm": 1.1,
+       "posedGenitalMaxMoveMm": 11.12
+      },
+      "selfIntersectingTrianglePairs": 224,
+      "newVersusRest": {
+       "arm.L-forearm.L": 10,
+       "arm.R-forearm.R": 10,
+       "head.L-head.L": 72,
+       "head.R-head.R": 74
+      },
+      "edgeLengthRatio": [
+       0.072,
+       3.338
+      ],
+      "edgesBelow40pct": 34,
+      "edgesAbove200pct": 46,
+      "restingGapsMm": {
+       "thighs": -0.5,
+       "knees and shins": 26.7,
+       "feet and toes": 0.4,
+       "forearms and hands": 0.5,
+       "head": 0.6
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "thighs on the table",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 0,
+       "final": 6.7,
+       "restingGapMm": 0.65,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        30
+       ]
+      },
+      {
+       "name": "feet and toes on the table",
+       "joint": "ankle.LR",
+       "field": "pf",
+       "start": 35,
+       "final": 57.3,
+       "restingGapMm": 0.41,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        0,
+        75
+       ]
+      },
+      {
+       "name": "feet and toes on the table (knees bent a little more where the ankle alone cannot clear them)",
+       "joint": "knee.LR",
+       "field": "flex",
+       "start": 6,
+       "final": 6.0,
+       "restingGapMm": 0.41,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        0,
+        40
+       ]
+      },
+      {
+       "name": "thighs on the table (again)",
+       "joint": "hip.LR",
+       "field": "flex",
+       "start": 6.7,
+       "final": 6.7,
+       "restingGapMm": 0.65,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -10,
+        30
+       ]
+      },
+      {
+       "name": "feet and toes on the table (again)",
+       "joint": "knee.LR",
+       "field": "flex",
+       "start": 6.0,
+       "final": 6.0,
+       "restingGapMm": 0.41,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        0,
+        40
+       ]
+      },
+      {
+       "name": "forearms and hands on the table",
+       "joint": "shoulder.LR",
+       "field": "flex",
+       "start": 0,
+       "final": -0.3,
+       "restingGapMm": 0.55,
+       "clearanceMm": null,
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -30,
+        40
+       ]
+      },
+      {
+       "name": "face on the table",
+       "joint": "neck",
+       "field": "flex",
+       "start": 0,
+       "final": 2.0,
+       "restingGapMm": 0.57,
+       "clearanceMm": {
+        "head | hand/forearm": 208.8
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        -30,
+        40
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_10y_prone_pos.wasm",
+      "normals": "child_10y_prone_nrm.wasm"
+     },
+     "renders": [
+      "child_10y_prone_front.png",
+      "child_10y_prone_back.png",
+      "child_10y_prone_side.png"
+     ]
+    },
+    "sitting": {
+     "label": "Sitting, spine flexed",
+     "use": "Spinal in older children",
+     "room": "sitting",
+     "roomNote": "upright, seat contact at z = 0",
+     "toRoom": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       -50.5094
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -643.7335
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "jointsCommanded": {
+      "spine": {
+       "flex": 32,
+       "latflex": 0,
+       "bones": [
+        "spine05",
+        "spine04",
+        "spine03",
+        "spine02",
+        "spine01"
+       ],
+       "split": [
+        0.18,
+        0.24,
+        0.24,
+        0.18,
+        0.16
+       ]
+      },
+      "neck": {
+       "flex": -10,
+       "latflex_left": 0,
+       "turn_right": 0,
+       "bones": [
+        "neck01",
+        "neck02",
+        "neck03",
+        "head"
+       ],
+       "split": [
+        0.3,
+        0.3,
+        0.15,
+        0.25
+       ]
+      },
+      "left": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 10
+       },
+       "shoulder": {
+        "flex": 25,
+        "abd": 12,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 41.0,
+        "restFlexMakeHuman": 47.1
+       },
+       "hip": {
+        "flex": 88,
+        "abd": 4,
+        "rot": 5
+       },
+       "knee": {
+        "flex": 88,
+        "restFlexMakeHuman": 10.6
+       },
+       "ankle": {
+        "pf": 5
+       }
+      },
+      "right": {
+       "clavicle": {
+        "elev": 0,
+        "prot": 10
+       },
+       "shoulder": {
+        "flex": 25,
+        "abd": 12,
+        "rot": 0
+       },
+       "elbow": {
+        "flex": 41.0,
+        "restFlexMakeHuman": 47.1
+       },
+       "hip": {
+        "flex": 88,
+        "abd": 4,
+        "rot": 5
+       },
+       "knee": {
+        "flex": 88,
+        "restFlexMakeHuman": 10.6
+       },
+       "ankle": {
+        "pf": 5
+       }
+      },
+      "eyelids": {
+       "state": "closed",
+       "upperLidDeg": 34.0,
+       "lowerLidDeg": 13.0
+      }
+     },
+     "jointsMeasured": {
+      "left": {
+       "thighFromVertical": 88.0,
+       "thighSagittalFlex": 88.0,
+       "thighFrontalAbd": 63.5,
+       "kneeIncluded": 92.0,
+       "armFromVertical": 13.9,
+       "elbowIncluded": 139.0
+      },
+      "right": {
+       "thighFromVertical": 88.0,
+       "thighSagittalFlex": 88.0,
+       "thighFrontalAbd": 63.5,
+       "kneeIncluded": 92.0,
+       "armFromVertical": 13.9,
+       "elbowIncluded": 139.0
+      },
+      "trunkFromVertical": 22.9
+     },
+     "bboxBodyMm": [
+      [
+       -225.1,
+       -489.9,
+       306.4
+      ],
+      [
+       225.1,
+       61.4,
+       1308.1
+      ]
+     ],
+     "checks": {
+      "contactResolution": {
+       "rounds": [
+        180,
+        169,
+        199,
+        235,
+        205,
+        185,
+        173
+       ],
+       "maxMoveMm": 6.33,
+       "posedGenitalMaxMoveMm": 16.38
+      },
+      "selfIntersectingTrianglePairs": 349,
+      "newVersusRest": {
+       "abdomen.L-thigh.L": 35,
+       "thigh.L-thigh.L": 9,
+       "pelvis.L-thigh.L": 15,
+       "pelvis.L-pelvis.L": 3,
+       "pelvis-pelvis": 2,
+       "pelvis-pelvis.R": 2,
+       "abdomen.R-thigh.R": 24,
+       "thigh.R-thigh.R": 11,
+       "pelvis.R-thigh.R": 26,
+       "pelvis.R-pelvis.R": 1,
+       "leg.L-thigh.L": 5,
+       "leg.R-thigh.R": 12,
+       "head.L-head.L": 72,
+       "head.R-head.R": 74
+      },
+      "edgeLengthRatio": [
+       0.086,
+       3.825
+      ],
+      "edgesBelow40pct": 63,
+      "edgesAbove200pct": 56,
+      "restingGapsMm": {
+       "hands": 0.8
+      },
+      "restingGapsNote": "gap from each region to the table (top = lowest trunk point; for sitting the seat; vertical) or to the body part it rests on (vertical drop or nearest distance); 0 = touching, negative = passing through the table. Clearances between parts that must not pass into each other are in poses[].settle[].clearanceMm"
+     },
+     "settle": [
+      {
+       "name": "hands resting on the thighs or knees",
+       "joint": "elbow.LR",
+       "field": "flex",
+       "start": 80,
+       "final": 41.0,
+       "restingGapMm": 0.79,
+       "clearanceMm": {
+        "hand | thigh/leg": 0.8
+       },
+       "softTissueAllowanceMm": null,
+       "resting": true,
+       "range": [
+        20,
+        130
+       ]
+      }
+     ],
+     "files": {
+      "positions": "child_10y_sitting_pos.wasm",
+      "normals": "child_10y_sitting_nrm.wasm"
+     },
+     "renders": [
+      "child_10y_sitting_front.png",
+      "child_10y_sitting_back.png",
+      "child_10y_sitting_side.png"
+     ]
+    }
+   }
+  }
+ ],
+ "files": {
+  "child_1y_supine_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "8255ad8414f85a1f"
+  },
+  "child_1y_supine_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "eabb5f1f47152344"
+  },
+  "child_1y_frog_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "ee156c96e873c0ad"
+  },
+  "child_1y_frog_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "29ae8cb32158edd6"
+  },
+  "child_1y_lateral_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "3d711a8b5f1a0268"
+  },
+  "child_1y_lateral_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "9bcfbcae16ebfe6e"
+  },
+  "child_1y_prone_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "6d6e2579ecbeb6e2"
+  },
+  "child_1y_prone_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "ca59b8e1260604af"
+  },
+  "child_1y_sitting_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "6ee91805d3295e90"
+  },
+  "child_1y_sitting_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "a45863c98f60444c"
+  },
+  "child_5y_supine_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "2f930565ffb9f8f0"
+  },
+  "child_5y_supine_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "d39eb91f105f6841"
+  },
+  "child_5y_frog_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "7b9da0966bc11717"
+  },
+  "child_5y_frog_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "c49efcaf0b1a8f26"
+  },
+  "child_5y_lateral_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "1097801d3d8d33ee"
+  },
+  "child_5y_lateral_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "da25f317f99ccd8e"
+  },
+  "child_5y_prone_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "5eb7cddf8ce5f185"
+  },
+  "child_5y_prone_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "373269c44e6d1d70"
+  },
+  "child_5y_sitting_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "3aa5bb0451148f55"
+  },
+  "child_5y_sitting_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "d0d318ccc72bc91e"
+  },
+  "child_10y_supine_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "2d37fb10dce2a9e4"
+  },
+  "child_10y_supine_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "c483b2e55b1d4649"
+  },
+  "child_10y_frog_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "463173205acfc4e0"
+  },
+  "child_10y_frog_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "15218079dbda3344"
+  },
+  "child_10y_lateral_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "f4af85ed0ad47cf2"
+  },
+  "child_10y_lateral_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "fa0e248acf38658e"
+  },
+  "child_10y_prone_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "3448109c746e49c7"
+  },
+  "child_10y_prone_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "e3e35ae5d713e1b9"
+  },
+  "child_10y_sitting_pos.wasm": {
+   "bytes": 160560,
+   "sha256_16": "f70a47dc684102b7"
+  },
+  "child_10y_sitting_nrm.wasm": {
+   "bytes": 80280,
+   "sha256_16": "34af61b1bab4dde9"
+  },
+  "child_idx.wasm": {
+   "bytes": 321072,
+   "sha256_16": "81b534db2effe33b"
+  },
+  "child_part.wasm": {
+   "bytes": 13380,
+   "sha256_16": "f458204fbfb3f47b"
+  },
+  "child_side.wasm": {
+   "bytes": 13380,
+   "sha256_16": "4934fe10545d6e4e"
+  },
+  "child_bone.wasm": {
+   "bytes": 13380,
+   "sha256_16": "c91a3bfbd4398975"
+  }
+ },
+ "totalBytes": 3973812
+}
