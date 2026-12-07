@@ -528,7 +528,7 @@ a.chip.live:hover{background:var(--nerve);color:#1A1400}
 
 /* ===== the home page image, faded, behind every page ===== */
 body{background:#071432}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,20,50,.86) 0%,rgba(7,20,50,.93) 100%),url("../media/hero-science-v3.webp") center top/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,20,50,.86) 0%,rgba(7,20,50,.93) 100%),url("../media/hero-science-v4.webp") center top/cover no-repeat}
 .hero h1{font-size:clamp(2.2rem,4.6vw,3.8rem)}
 
 .langnote{margin:0;padding:8px 22px;text-align:center;font-size:.82rem;font-weight:600;color:#1A1400;background:linear-gradient(135deg,#FFD05A,#F6B92B)}

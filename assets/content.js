@@ -10,7 +10,7 @@ window.NORA = {
 
   /* Optional picture behind the home page headline, e.g. "media/hero.jpg".
      Use only an image you own or have licensed. Leave "" for the animated nerve network alone. */
-  heroImage: "media/hero-science-v3.webp",
+  heroImage: "media/hero-science-v4.webp",
 
   /* Contact address shown on the About page. */
   contactEmail: "",
