@@ -39,6 +39,7 @@ p{margin:0}
 .lede{font-size:1.12rem;max-width:60ch;color:var(--mute)}
 :focus-visible{outline:3px solid var(--nerve);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.chip.sr{position:static;width:auto;height:auto;overflow:visible;clip:auto} /* NORA-015: the evidence chip 'Systematic review' shares the class name of the screen-reader helper and was hidden */
 
 /* header */
 .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--hair)}
@@ -125,7 +126,7 @@ a.tile:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
 .region h3{font-size:1.6rem}
 .region p{color:rgba(255,255,255,.88)}
 .r-upper{background:linear-gradient(140deg,#F0575C,#B4232A)} .r-lower{background:linear-gradient(140deg,#3B7BFF,#1741B8)} .r-chest{background:linear-gradient(140deg,#14B8A6,#0B6F64)}
-.r-abdo{background:linear-gradient(140deg,#F8A72A,#C26A06)} .r-axial{background:linear-gradient(140deg,#8B5CF6,#5521B5)} .r-head{background:linear-gradient(140deg,#0FB2DB,#0A6688)}
+.r-abdo{background:linear-gradient(140deg,#F8A72A,#C26A06)} .r-axial{background:linear-gradient(140deg,#8B5CF6,#5521B5)} .r-head{background:linear-gradient(140deg,#0FB2DB,#0A6688)}  .r-paed{background:linear-gradient(140deg,#EC4899,#9D174D)} .r-obs{background:linear-gradient(140deg,#22C55E,#166534)}
 .chip{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;display:inline-block;background:#EAF0FB;color:#23345A}
 .chip.live{background:#DDF7F3;color:#07695F} .chip.soon{background:#F1F3F8;color:var(--mute)}
 .chip.rct{background:#E3ECFF;color:#1741B8} .chip.sr{background:#EFE7FF;color:#5521B5} .chip.gl{background:#DDF7F3;color:#07695F} .chip.rev{background:#FFF3D6;color:#7A5200} .chip.obs{background:#EEF1F6;color:#3D4A66}
@@ -228,6 +229,8 @@ a.blockrow:hover{transform:translateX(4px);box-shadow:var(--sh)}
 @media (max-width:900px){.doc{grid-template-columns:1fr}.toc{position:static;grid-template-columns:1fr 1fr}}
 .doc article{display:grid;gap:64px;min-width:0}
 .doc article>section{padding:0;display:grid;gap:18px;scroll-margin-top:96px}
+/* NORA-015: grid children may shrink, so wide tables scroll inside .tscroll on phones instead of widening the page */
+.doc article>section>*,.doc article>section>section>*,.doc article>section>div>*{min-width:0}
 .doc article p,.doc article li{max-width:70ch}
 .doc article ul{margin:0;padding-left:20px;display:grid;gap:10px}
 .fact{border:1px solid var(--hair);border-radius:var(--r);background:var(--card);padding:22px;display:grid;gap:8px;box-shadow:var(--sh)}
@@ -924,3 +927,48 @@ html.rtl input[type=number],html.rtl .num{direction:ltr}
 .chip.cad{background:#3B2F5C;color:#E6DBFF}
 html.rtl dl.work dd,html.rtl .num,html.rtl .big,html.rtl output{direction:ltr;unicode-bidi:isolate;text-align:right}
 html.rtl p,html.rtl li,html.rtl dd,html.rtl dt,html.rtl td,html.rtl th,html.rtl h1,html.rtl h2,html.rtl h3,html.rtl h4,html.rtl label,html.rtl figcaption,html.rtl .lede{unicode-bidi:plaintext}
+/* NORA-014 second screen: ultrasound on the left, 3D anatomy on the right, the cards beneath */
+.bp-main.bp-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bp-duo .bp-stage{position:relative;top:auto}
+.bp-duo .bp-side{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;align-items:start}.bp-duo .bp-side .bp-card{margin:0}
+@media (max-width:960px){.bp-main.bp-duo{grid-template-columns:1fr}}
+.bp-sv{background:#0B1020;color:#E9EEF8;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);font-size:14px;line-height:1.5}
+.bp-svcap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 14px 9px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bp-svst{font:700 11px/1 var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#DCE4F5}
+.bp-svst.bad{background:#E5484D;color:#fff}.bp-svst.warn{background:#F4B63F;color:#2A1A00}.bp-svst.good{background:#3CCB7F;color:#04220F}.bp-svst.blue{background:#4DA3FF;color:#03163A}
+.bp-svt{font-size:17px;font-weight:800;color:#fff}.bp-svs{flex:1 1 100%;font-size:13px;color:#AEB9D0}.bp-svs b{color:#FFD27A}
+.bp-svv{position:relative;aspect-ratio:640/400;background:radial-gradient(ellipse at 50% 40%,#1A2440,#070B16)}.bp-svv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.bp-svl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:#AEB9D0;font-size:13px;text-align:center;padding:20px}
+.bp-svb{padding:10px 14px 4px}.bp-svb p{margin:6px 0}.bp-svb h5{margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#9FB0D0}
+.bp-svb .bp-coach{color:#F2F5FB}.bp-svb small{color:#AEB9D0;font-size:12px}.bp-svb a{color:#9CC3FF}
+.bp-svm{list-style:none;padding:0;margin:0;display:grid;gap:4px}.bp-svm li{border-left:3px solid #E5484D;padding:2px 0 2px 9px}.bp-svm li b{display:block;color:#fff}.bp-svm li small{display:block;line-height:1.4}
+.bp-lad{width:100%;max-width:380px;height:auto;display:block;margin:4px 0}.bp-lad text{font:600 10px/1 var(--mono,monospace);fill:#C9D3E6}
+.bp-svtabs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}.bp-svtabs button{background:rgba(255,255,255,.08);color:#E9EEF8;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.bp-svtabs button[aria-pressed=true]{background:#fff;color:#0B1020;border-color:#fff}
+.bp-svl2{list-style:none;padding:0;margin:0;display:grid;gap:3px}.bp-svl2 li{display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}.bp-svl2 li .chip{margin-left:auto;flex:0 0 auto;font-size:11px}
+.bp-svl2 .rt{font:700 12px/1.3 var(--mono,monospace);color:#FFD27A;min-width:46px;flex:0 0 auto}.bp-svl2 small{color:#AEB9D0}
+.bp-svops{padding-left:18px;margin:0}.bp-svops li{margin:3px 0}.bp-svdraft{opacity:.85}
+.bp-svcr{margin:0;padding:6px 14px 10px;font-size:11px;color:#7F8BA6}
+.bp.blocked .st.tgt.t-nerve .shape{fill:#3F8DE0!important;stroke:#D5ECFF;transition:fill 1.6s .8s}
+/* feel through the needle, and opening injection pressure */
+.bp-feel{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:0 0 6px}.bp-feel span{font:700 10.5px/1 var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.bp-feel i{flex:0 0 86px;height:8px;border-radius:99px;background:rgba(10,27,61,.1);overflow:hidden}.bp-feel i b{display:block;height:100%;background:#8FA3BF;border-radius:99px;transition:width .15s}
+.bp-feel em{font-style:normal}.bp-feel.up i b{background:#F4B63F}.bp-feel.up em{font-weight:700;color:#9A6500}.bp-feel.pop em{font-weight:800;color:#1C8A4E}.bp-feel.pop i b{background:#3CCB7F}.bp-feel.hard i b{background:#E5484D}.bp-feel.hard em{color:#B42318;font-weight:700}
+.bp-psi:empty{display:none}.bp-psi{display:flex;align-items:center;gap:10px;margin:6px 0 2px}.bp-gauge{width:120px;flex:0 0 120px;height:auto}
+.bp-gauge path{fill:none;stroke-width:8}.bp-gauge path.ok{stroke:#3CCB7F}.bp-gauge path.hi{stroke:#E5484D}.bp-gauge text{font:600 8.5px/1 var(--mono,monospace);fill:var(--mute)}
+.bp-gauge .nd{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}.bp-gauge .nd.bad{stroke:#B42318}.bp-gauge circle{fill:var(--ink)}
+.bp-psit{margin:0;font-size:13px}.bp-psit.bad b{color:#B42318}
+.bp-sv .cite{font-size:10.5px;vertical-align:.35em;padding:1px 5px}.bp-svtabs button{padding:4px 9px;font-size:12px}.block-player{scroll-margin-top:150px}
+/* block-specific anatomy drawing in the player's right panel (B.svFig); parts with data-k light up when the needle is near them */
+.bp-svfv{background:#0B1020}.bp-svfig{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.bp-svfig svg{width:100%;height:100%;display:block}
+.bp-svfig [data-k]{transition:opacity .25s,filter .25s}.bp-svfig .hl{filter:drop-shadow(0 0 5px #FFD34D) drop-shadow(0 0 2px #FFD34D)}
+.bp-svfig .spread{opacity:0;transition:opacity .6s}.bp-svfig svg[data-st="block"] .spread,.bp-svfig svg[data-st="cover"] .spread{opacity:.85}
+.bp-svfig svg[data-st="injury"] .hl,.bp-svfig svg[data-st="vessel"] .hl,.bp-svfig svg[data-st="hazard"] .hl{filter:drop-shadow(0 0 6px #FF4D4D) drop-shadow(0 0 2px #FF4D4D)}
+.bp-svturn{cursor:grab;touch-action:pan-y}.bp-svturn:active{cursor:grabbing}
+.bp-svvw{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:5px;z-index:2}.bp-svvw button{background:rgba(11,16,32,.85);color:#E9EEF8;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+.bp-svvw button[aria-pressed=true]{background:#fff;color:#0B1020;border-color:#fff}.bp-svvw button:focus-visible{outline:2px solid #F4B63F;outline-offset:1px}.bp-svvh{font-size:11px;color:#9FB0D0;margin-left:3px}
+.bp-sv3d{margin-left:6px;padding:2px 9px;font-size:11px;border-radius:999px;border:1px solid #3A4766;background:#141C33;color:#C9D2E3;cursor:pointer}
+
+/* block library: patient group switch (adult, children, pregnancy) */
+.popswitch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.popswitch .btn{justify-content:center;font-weight:700}
+.popswitch .btn small{opacity:.7;font-weight:600;margin-left:6px}

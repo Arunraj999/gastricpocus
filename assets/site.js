@@ -394,29 +394,45 @@
   P.blocks = function () {
     var slot = $("#bodymap-slot"); if (slot) slot.outerHTML = figure(false);
     var list = $("#block-list"), q = $("#block-q"), fl = $("#block-filters"), cur = (location.hash || "").slice(1);
-    if (!region(cur).id) cur = "";
-    fl.innerHTML = '<button class="btn sm" data-r="">All regions</button>' + N.regions.map(function (r) { return '<button class="btn sm" data-r="' + r.id + '">' + r.name + "</button>"; }).join("");
+    /* three patient groups (Dr Mohanraj, 7 Dec 2026): adult, children, pregnancy */
+    var POP = [["adult", "Adult", ["upper", "lower", "chest", "abdo", "axial", "head"]], ["children", "Children", ["paed"]], ["pregnancy", "Pregnancy", ["obs"]]];
+    var popOf = function (r) { for (var i = 0; i < POP.length; i++) if (POP[i][2].indexOf(r) > -1) return POP[i][0]; return "adult"; };
+    var pop = "adult";
+    if (cur === "adult" || cur === "children" || cur === "pregnancy") { pop = cur; cur = ""; } else if (region(cur).id) pop = popOf(cur); else cur = "";
+    var inPop = function (r) { return POP.filter(function (p) { return p[0] === pop; })[0][2].indexOf(r) > -1; };
+    var pb = document.createElement("div"); pb.className = "popswitch"; pb.setAttribute("role", "group"); pb.setAttribute("aria-label", "Patient group");
+    pb.innerHTML = POP.map(function (p) { var n = N.blocks.filter(function (b) { return p[2].indexOf(b.region) > -1; }).length; return '<button class="btn" type="button" data-pop="' + p[0] + '">' + p[1] + " <small>" + n + "</small></button>"; }).join("");
+    fl.parentNode.insertBefore(pb, fl);
+    var drawFilters = function () {
+      var rs = N.regions.filter(function (r) { return inPop(r.id); });
+      fl.innerHTML = rs.length > 1 ? '<button class="btn sm" data-r="">All regions</button>' + rs.map(function (r) { return '<button class="btn sm" data-r="' + r.id + '">' + r.name + "</button>"; }).join("") : "";
+      fl.style.display = rs.length > 1 ? "" : "none";
+    };
     var draw = function () {
       var s = q.value.trim().toLowerCase();
-      var hits = N.blocks.filter(function (b) { return (!cur || b.region === cur) && (!s || (b.name + " " + (b.also || "")).toLowerCase().indexOf(s) > -1); });
+      var hits = N.blocks.filter(function (b) { return inPop(b.region) && (!cur || b.region === cur) && (!s || (b.name + " " + (b.also || "")).toLowerCase().indexOf(s) > -1); });
       list.innerHTML = hits.length ? hits.map(function (b) {
         var r = region(b.region), inner = '<i></i><span><b>' + esc(b.name) + "</b><small>" + r.name + '</small></span><span class="chip ' + (b.page ? "live" : "soon") + '">' + (b.page ? "Open" : "In preparation") + "</span>";
         return b.page ? '<a class="blockrow" style="--c:' + r.c + '" href="' + b.page + '">' + inner + "</a>" : '<div class="blockrow" style="--c:' + r.c + '">' + inner + "</div>";
       }).join("") : "";
-      var gs = (N.guides || []).filter(function (g) { return (!cur || g.region === cur) && (!s || (g.name + " " + (g.also || "")).toLowerCase().indexOf(s) > -1); });
+      var gs = (N.guides || []).filter(function (g) { return inPop(g.region) && (!cur || g.region === cur) && (!s || (g.name + " " + (g.also || "")).toLowerCase().indexOf(s) > -1); });
       if (gs.length) list.innerHTML = gs.map(function (g) { var r = region(g.region); return '<a class="blockrow guide" style="--c:' + r.c + '" href="' + g.page + '"><i></i><span><b>' + esc(g.name) + "</b><small>" + r.name + '</small></span><span class="chip rev">Guide</span></a>'; }).join("") + list.innerHTML;
-      if (!hits.length && !gs.length) list.innerHTML = '<p class="empty">No block matches that search. Clear the box or choose another region.</p>';
+      if (!hits.length && !gs.length) list.innerHTML = '<p class="empty">No block matches that search. Clear the box, choose another region or another patient group.</p>';
+      $$("button", pb).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-pop") === pop); });
       $$("button", fl).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-r") === cur); });
       $$(".bodymap .rg").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-r") === cur); });
-      $("#block-count").textContent = hits.length + " of " + N.blocks.length + " blocks";
+      $("#block-count").textContent = hits.length + " of " + N.blocks.filter(function (b) { return inPop(b.region); }).length + " blocks";
     };
-    var set = function (r) { cur = r === cur ? "" : r; try { history.replaceState(null, "", cur ? "#" + cur : location.pathname); } catch (e) {} draw(); };
+    var setHash = function () { try { history.replaceState(null, "", cur ? "#" + cur : pop !== "adult" ? "#" + pop : location.pathname); } catch (e) {} };
+    var set = function (r) { cur = r === cur ? "" : r; if (cur) pop = popOf(cur); drawFilters(); setHash(); draw(); };
+    pb.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; pop = b.getAttribute("data-pop"); cur = ""; drawFilters(); setHash(); draw(); });
     fl.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { cur = ""; set(b.getAttribute("data-r")); } });
     $$(".bodymap .rg").forEach(function (g) {
       g.style.setProperty("--c", region(g.getAttribute("data-r")).c);
       g.addEventListener("click", function () { set(g.getAttribute("data-r")); });
       g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(g.getAttribute("data-r")); } });
     });
+    drawFilters();
     q.addEventListener("input", draw); draw();
   };
   P.block = function () {
@@ -436,6 +452,9 @@
     (function () {
       var art = $(".doc article"), toc = $(".toc"); if (!art || !toc) return;
       var ST = [["Understand", ["difficulty", "anatomy", "surface", "nerves", "coverage"]], ["Plan", ["indications", "surgery", "contra", "comparison"]], ["Perform", ["ultrasound", "needle", "performance", "landmark", "continuous", "video"]], ["Stay safe", ["complications", "pearls"]], ["Evidence", ["literature", "evolving", "references"]], ["Test yourself", ["cards", "quiz"]], ["For patients", ["leaflet"]]];
+      /* NORA-015: a top-level section the map does not know (e.g. "The shoulder block") keeps its place at the start and joins "Understand" */
+      var known = [].concat.apply([], ST.map(function (q) { return q[1]; }));
+      ST[0][1] = [].slice.call(art.children).filter(function (c) { return c.tagName === "SECTION" && c.id && known.indexOf(c.id) < 0 && $("h2", c); }).map(function (c) { return c.id; }).concat(ST[0][1]);
       var NM = {};
       var COL = ["#35C6B0", "#F6C445", "#FF8A6B", "#FF6B8A", "#9AA9FF", "#B7E36B", "#7FD4FF"], h = "";
       ST.forEach(function (st, i) {
