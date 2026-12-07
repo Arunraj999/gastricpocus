@@ -49,9 +49,9 @@ const SN=[['rhomboid major','C5:3'],['supraspinatus|infraspinatus','C5:3,C6:1'],
 export function sonoo(n0){const name=n0.replace(/\b(right|left) /,'');for(const [re,v] of SN)if(re.test(name)){if(v[0]==='=')return v.slice(1);const p=v.split(',').map(x=>x.split(':')),lv=k=>p.filter(x=>x[1]===k).map(x=>x[0]).join(', ');return [[lv('3'),'major'],[lv('2'),'moderate'],[lv('1'),'minor']].filter(x=>x[0]).map(x=>(x[1]==='major'?'<b>'+x[0]+'</b>':x[0])+' '+x[1]).join(' · ');}return '';}
 export const GROUPS=[['ASIA key',['elbowflex','wristext','elbowext','fingerflex','abd5','hipflex','kneeext','dorsiflex','toeext','plantarflex']],['Shoulder',['sabd','sflex','sext','sint']],['Elbow and forearm',['elbowflex','elbowext','sup','pro']],['Wrist',['wristext','wristflex']],['Hand',['fingerflex','fingerext','lumb','fingerabd','fingeradd','abd5','thopp','thabd','thext','thflex','thadd']],['Hip',['hipflex','hipext','hipabd','hipadd']],['Knee',['kneeext','kneeflex']],['Ankle and foot',['dorsiflex','plantarflex','inv','ev','toeext','toeflex']]];
 async function buf(n,T){const r=await fetch(BASE+n+VER);return new T(await r.arrayBuffer());}
-export async function createRig(mus,bone,M){const names=M.muscles;
+export async function createRig(mus,bone,M,opt){const names=M.muscles,GIRD=!!(opt&&opt.girdle);
   const [rig,msk,bsk,mfx]=await Promise.all([fetch(BASE+'rig.json'+VER).then(r=>r.json()),buf('mus_sk.wasm',Uint8Array),buf('bone_sk.wasm',Uint8Array),buf('mus_fx.wasm',Int16Array)]);
-  const NS=rig.ns,mats=[];for(let i=0;i<NS;i++)mats.push(new THREE.Matrix4());
+  const NS0=rig.ns,NS=NS0+(GIRD?2:0),GS=NS0,DS=NS0+1,mats=[];for(let i=0;i<NS;i++)mats.push(new THREE.Matrix4());
   const segA=new Float32Array(NS*16),segT=new THREE.DataTexture(segA,4,NS,THREE.RGBAFormat,THREE.FloatType);segT.magFilter=segT.minFilter=THREE.NearestFilter;segT.generateMipmaps=false;
   const upload=()=>{for(let i=0;i<NS;i++)segA.set(mats[i].elements,i*16);segT.needsUpdate=true;};
   const ISO={value:new THREE.Vector4(0,0,-1,-1)},ISOB={value:new THREE.Vector2(-1,-1)},ISON={value:0};const U={uSegT:{value:segT},uGlow:{value:0},uGhost:{value:0},uIso:ISO,uIsoB:ISOB,uIsoOn:ISON},UB={uSegT:U.uSegT,uGlow:{value:0},uGhost:{value:0},uIso:ISO,uIsoB:ISOB,uIsoOn:ISON};
@@ -69,13 +69,31 @@ export async function createRig(mus,bone,M){const names=M.muscles;
       .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nfloat q_n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))));if(uIsoOn>0.5&&vIso<0.5&&vHi<0.25){if(q_n>0.13)discard;}else if(uGhost>0.0&&vHi<0.5){if(q_n>1.0-0.55*uGhost)discard;}')
       .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vHi*uGlow*vec3(0.42,0.10,0.03);');
     if(isM)s.fragmentShader=s.fragmentShader.replace('varying float vHi;','varying float vHi;varying vec3 vFx;').replace('#include <color_fragment>','#include <color_fragment>\nfloat q_f=sin(vFx.x*1.75+sin(vFx.y*0.21)*1.4)*0.5+0.5;q_f=mix(0.80,1.05,smoothstep(0.12,0.88,q_f));float q_g=sin(vFx.x*7.3+vFx.y*0.9)*0.5+0.5;q_f*=mix(0.96,1.0,q_g);diffuseColor.rgb=mix(diffuseColor.rgb*q_f,vec3(0.87,0.83,0.74),clamp(vFx.z,0.0,1.0)*0.82);');};m.material.needsUpdate=true;}
+  /* NORA-014 (stimulator view only, opt.girdle): extra segments for the right shoulder girdle (scapula, lateral clavicle and
+     the muscle ends attached to them) and for the right hemidiaphragm, so scapular and diaphragmatic movement can be shown. */
+  const GM=new THREE.Matrix4(),DM=new THREE.Matrix4(),ARMR=[],GIR={piv:new THREE.Vector3(),glen:new THREE.Vector3()};let lastAng={};
+  if(GIRD){const sst=x=>x<0?0:x>1?1:x*x*(3-2*x),s1=rig.joints.shoulderR.seg,isArm=new Set();GIR.glen.set(rig.joints.shoulderR.c[0],rig.joints.shoulderR.c[1],rig.joints.shoulderR.c[2]);
+    for(let i=1;i<NS0;i++){let k=i,n=0;while(k&&k!==s1&&n++<99)k=rig.par[k];if(k===s1){ARMR.push(i);isArm.add(i);}}
+    const bp=bone.geometry.attributes.position.array,bpid=bone.userData.pid,iS=M.bones.indexOf('right scapula'),iC=M.bones.indexOf('right clavicle'),sp=[];let cn=0,c0=1e9,c1=-1e9;const lo=[1e9,1e9,1e9],hi3=[-1e9,-1e9,-1e9];
+    for(let i=0;i<nb;i++){if(bpid[i]===iS){b[i*3]=b[i*3+1]=GS;b[i*3+2]=0;GIR.piv.x+=bp[i*3];GIR.piv.y+=bp[i*3+1];GIR.piv.z+=bp[i*3+2];cn++;if(cn%6===0)sp.push(bp[i*3],bp[i*3+1],bp[i*3+2]);for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],bp[i*3+k]);hi3[k]=Math.max(hi3[k],bp[i*3+k]);}}
+      else if(bpid[i]===iC){c0=Math.min(c0,-bp[i*3]);c1=Math.max(c1,-bp[i*3]);}}
+    GIR.piv.divideScalar(Math.max(1,cn));
+    for(let i=0;i<nb;i++)if(bpid[i]===iC){b[i*3]=0;b[i*3+1]=GS;b[i*3+2]=sst((-bp[i*3]-c0)/Math.max(1,c1-c0));}
+    const mp=mus.geometry.attributes.position.array,mpid=mus.userData.pid,R=36,nsp=sp.length/3,iD=names.indexOf('diaphragm');let dz0=1e9,dz1=-1e9;
+    for(let i=0;i<nm;i++)if(mpid[i]===iD){dz0=Math.min(dz0,mp[i*3+2]);dz1=Math.max(dz1,mp[i*3+2]);}
+    for(let i=0;i<nm;i++){const x=mp[i*3],y=mp[i*3+1],z=mp[i*3+2];
+      if(mpid[i]===iD){a[i*3]=0;a[i*3+1]=DS;a[i*3+2]=sst((z-dz0-0.3*(dz1-dz0))/(0.7*(dz1-dz0)))*sst((15-x)/50);continue;}
+      if(x>-4||x<lo[0]-R||x>hi3[0]+R||y<lo[1]-R||y>hi3[1]+R||z<lo[2]-R||z>hi3[2]+R)continue;
+      let d2=1e9;for(let j=0;j<nsp;j++){const dx=sp[j*3]-x,dy=sp[j*3+1]-y,dz=sp[j*3+2]-z,q=dx*dx+dy*dy+dz*dz;if(q<d2)d2=q;}
+      const w=1-sst((Math.sqrt(d2)-3)/(R-3));if(w<=0)continue;const A=a[i*3],B=a[i*3+1],W=a[i*3+2];
+      if(A===0&&(B===0||W<0.001)){a[i*3+1]=GS;a[i*3+2]=w;}else if(A===0&&isArm.has(B)){if(w>0.5)a[i*3]=GS;}else if(isArm.has(A)&&B===0){if(w>0.5)a[i*3+1]=GS;}}}
   const pos=mus.geometry.attributes.position.array;
   const loc=[];for(let i=0;i<NS;i++)loc.push(new THREE.Matrix4());
   const T=new THREE.Matrix4(),R=new THREE.Matrix4(),ax=new THREE.Vector3();
-  function pose(ang,side){for(let i=0;i<NS;i++)loc[i].identity();
+  function pose(ang,side){lastAng=ang;for(let i=0;i<NS;i++)loc[i].identity();
     for(const k in ang){const j=rig.joints[k+side];if(!j)continue;ax.set(j.a[0],j.a[1],j.a[2]);
       const tw=j.tw?[[j.seg,1]].concat(j.tw):[[j.seg,1]];for(const [sg,f] of tw){T.makeTranslation(j.c[0],j.c[1],j.c[2]);R.makeRotationAxis(ax,ang[k]*f*Math.PI/180);T.multiply(R);R.makeTranslation(-j.c[0],-j.c[1],-j.c[2]);T.multiply(R);loc[sg].multiply(T);}}
-    mats[0].identity();for(const i of rig.order){if(i)mats[i].multiplyMatrices(mats[rig.par[i]],loc[i]);}upload();}
+    mats[0].identity();for(const i of rig.order){if(i)mats[i].multiplyMatrices(mats[rig.par[i]],loc[i]);}if(GIRD){mats[GS].copy(GM);mats[DS].copy(DM);for(const i of ARMR)mats[i].premultiply(GM);}upload();}
   let cur=null,t0=0,side='R',paused=false,frac=0;
   const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
   const api={rig,MOVES,active:()=>cur,
@@ -93,7 +111,13 @@ export async function createRig(mus,bone,M){const names=M.muscles;
         for(const k in by){const e=by[k];api.anchors.push({name:e.n[0].toUpperCase()+e.n.slice(1),p:new THREE.Vector3(e.vx,e.vy,e.vz),seg:e.seg,prime:e.prime});}}
       for(let i=0;i<nm;i++)hi[i]=set.has(P[i])?1:as.has(P[i])?0.5:0;mus.geometry.attributes.aHi.needsUpdate=true;U.uGhost.value=cur&&cur.ghost?1:0;if(!cur){pose({},side);U.uGlow.value=0;}return set;},
     stop(){return api.select(null,0);},
-    mark(set,ghost){const P=mus.userData.pid;for(let i=0;i<nm;i++)hi[i]=set.has(P[i])?1:0;mus.geometry.attributes.aHi.needsUpdate=true;U.uGhost.value=ghost?1:0;U.uGlow.value=0.55;},pause(p){paused=p;},setFrac(f){frac=f;paused=true;},
+    mark(set,ghost){const P=mus.userData.pid;for(let i=0;i<nm;i++)hi[i]=set.has(P[i])?1:0;mus.geometry.attributes.aHi.needsUpdate=true;U.uGhost.value=ghost?1:0;U.uGlow.value=0.55;},pause(p){paused=p;},setFrac(f){frac=f;paused=true;},glow(v){U.uGlow.value=v;},GIR,
+    markT(mp,ghost){const P=mus.userData.pid;for(let i=0;i<nm;i++)hi[i]=mp.get(P[i])||0;mus.geometry.attributes.aHi.needsUpdate=true;U.uGhost.value=ghost?1:0;},
+    girdle(sp,dia){/* sp: {t:[x,y,z] mm, ry, rz degrees, piv:'g' glenoid or centroid}; dia: mm the right dome descends */
+      GM.identity();if(GIRD&&sp){const p=sp.piv==='g'?GIR.glen:GIR.piv,Q=new THREE.Matrix4().makeTranslation(p.x,p.y,p.z),Rq=new THREE.Matrix4();
+        if(sp.rz){Q.multiply(Rq.makeRotationZ(sp.rz*Math.PI/180));}if(sp.ry){Q.multiply(Rq.makeRotationY(sp.ry*Math.PI/180));}Q.multiply(Rq.makeTranslation(-p.x,-p.y,-p.z));
+        GM.makeTranslation(sp.t?sp.t[0]:0,sp.t?sp.t[1]:0,sp.t?sp.t[2]:0).multiply(Q);}
+      DM.makeTranslation(0,0,-(dia||0));if(GIRD)pose(lastAng,side);},
     focus(m,root){/* world position of the joint to look at, mid-movement */
       const ang={};for(const d of m.dof)ang[d[0]]=(d[1]+d[2])/2;pose(ang,side);const j=rig.joints[m.focus+side],v=new THREE.Vector3(j.c[0],j.c[1],j.c[2]-(m.drop||0)).applyMatrix4(mats[rig.par[j.seg]]);return v.applyMatrix4(root.matrixWorld);},
     posed(a,out){return out.copy(a.p).applyMatrix4(mats[a.seg]);},
