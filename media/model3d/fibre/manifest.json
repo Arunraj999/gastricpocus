@@ -1,0 +1,2381 @@
+{
+ "version": 1,
+ "generated": "2026-12-06",
+ "units": "millimetre",
+ "frame": "NORA site model frame: +x patient left, -y anterior, +z superior (millimetres)",
+ "za_to_site": {
+  "formula": "p_site_mm = scale * (1000 * p_zanatomy_m) + t",
+  "scale": 0.9685,
+  "R": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ],
+  "t": [
+   -0.6,
+   -97.9,
+   -13.4
+  ],
+  "provenance": "Transform recovered by the Z-Anatomy extraction task (6 Dec 2026) and checked in this build against the site muscle and bone buffers (residuals in the build report). The site buffers are decimated Z-Anatomy meshes in this frame."
+ },
+ "source": {
+  "dataset": "Z-Anatomy Startup.blend",
+  "licence": "CC BY-SA 4.0 (Z-Anatomy), built on BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan",
+  "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+  "derivative_licence": "CC BY-SA 4.0",
+  "blend_sha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd"
+ },
+ "statement": "Software output for review. Geometry: Z-Anatomy meshes (BodyParts3D-derived), adult. The fibre lines are procedurally reconstructed from attachment patches and are ILLUSTRATIVE: they show the line of pull between the attachment sets, not measured fascicles, pennation or intramuscular tendons. Nothing here is anatomically validated; that needs review by a qualified human expert. There is no paediatric muscle geometry: these meshes must not be scaled and presented as a child.",
+ "encoding": "<key>.bin, little-endian: pos u16x3 (p = q_min + q * q_step, site mm), pi u16x3 (same grid; streamline foot-point coordinate), fib i8x3 (/127, unit tangent fibre direction), ten u8 (/255 tendon weight), lc u8 (log2 c = v/255*10-5), att u8 (0 none, 1 origin footprint, 2 insertion footprint), pad to 4, idx u16 or u32 triangles",
+ "evidence": {
+  "ward2009": {
+   "ref": "Ward SR, Eng CM, Smallwood LH, Lieber RL. Are current measurements of lower extremity muscle architecture accurate? Clin Orthop Relat Res 2009;467(4):1074-82",
+   "pmid": "18972175",
+   "doi": "10.1007/s11999-008-0594-8",
+   "checked": "abstract (PubMed, 6 Dec 2026)"
+  },
+  "regev2011": {
+   "ref": "Regev GJ, et al. Psoas muscle architectural design, in vivo sarcomere length range, and passive tensile properties support its role as a lumbar spine stabilizer. Spine 2011;36(26):E1666-74",
+   "pmid": "21415810",
+   "doi": "10.1097/BRS.0b013e31821847b3",
+   "checked": "abstract (PubMed, 6 Dec 2026)"
+  },
+  "hasselman1995": {
+   "ref": "Hasselman CT, Best TM, Hughes C, Martinez S, Garrett WE. An explanation for various rectus femoris strain injuries using previously undescribed muscle architecture. Am J Sports Med 1995;23(4):493-9",
+   "pmid": "7573663",
+   "doi": "10.1177/036354659502300421",
+   "checked": "abstract (PubMed, 6 Dec 2026)"
+  },
+  "kamibayashi1998": {
+   "ref": "Kamibayashi LK, Richmond FJ. Morphometry of human neck muscles. Spine 1998;23(12):1314-23",
+   "pmid": "9654620",
+   "doi": "10.1097/00007632-199806150-00005",
+   "checked": "abstract (PubMed, 6 Dec 2026)"
+  },
+  "fung2009": {
+   "ref": "Fung L, Wong B, Ravichandiran K, Agur A, Rindlisbacher T, Elmaraghy A. Three-dimensional study of pectoralis major muscle and tendon architecture. Clin Anat 2009;22(4):500-8",
+   "pmid": "19291757",
+   "doi": "10.1002/ca.20784",
+   "checked": "abstract (PubMed, 6 Dec 2026)"
+  },
+  "nora016": {
+   "ref": "NORA-016 shoulder benchmark architecture evidence file (nora-square/anatomy/muscle_architecture/shoulder_benchmark_architecture.md; 132 claims with PMIDs, 29 checked in full text)",
+   "checked": "evidence file of 6 Dec 2026, not re-checked in this build"
+  },
+  "za": {
+   "ref": "Z-Anatomy, the libre 3D atlas of anatomy (Startup.blend, collection \"2: Muscular insertions\"), CC BY-SA 4.0; built on BodyParts3D (DBCLS, CC BY-SA 2.1 JP)",
+   "checked": "patch geometry read from the blend, 6 Dec 2026"
+  },
+  "descr": {
+   "ref": "Standard descriptive anatomy (origin and insertion as taught; e.g. Gray's Anatomy). Textbook page NOT checked in this build: to be confirmed by a reviewer",
+   "checked": "not checked"
+  }
+ },
+ "muscles": {
+  "psoas_major": {
+   "key": "psoas_major",
+   "name": "right psoas major",
+   "za_object": "Psoas major.r",
+   "fma": "FMA22342",
+   "group": "hip",
+   "file": "psoas_major.bin",
+   "vertices": 10948,
+   "triangles": 21896,
+   "source_vertices": 2737,
+   "q_min": [
+    -105.372762391593,
+    -133.8786430086965,
+    737.6922573617886
+   ],
+   "q_step": 0.005615538636239136,
+   "bbox": [
+    [
+     -105.35,
+     -133.86,
+     737.71
+    ],
+    [
+     -8.51,
+     -58.14,
+     1105.68
+    ]
+   ],
+   "bytes": 328440,
+   "offsets": {
+    "pos": 0,
+    "pi": 65688,
+    "fib": 131376,
+    "ten": 164220,
+    "lc": 175168,
+    "att": 186116,
+    "idx": 197064
+   },
+   "index_type": "u16",
+   "sha256": "932418d5e710840db969d9dde622ab87e5f96072ab2f5911b28689f535064f01",
+   "seed": 1.0,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved: one end from a Z-Anatomy patch, the other from an explicit contact rule with named source structures (cited description; see attachments)",
+   "strict_ok": false,
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source names a class. Regev 2011 (abstract): normalised fibre length 12.70 +/- 2 cm, fibre length to muscle length ratio 0.48 +/- 0.06, so fibres are about half the muscle length; the drawn field is the line of pull only.",
+    "evidence": [
+     "regev2011",
+     "ward2009"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named bone (cited description; Z-Anatomy has no patch for this end)",
+     "bones": [
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5"
+     ],
+     "cite": "descr",
+     "description": "Bodies and transverse processes of T12 to L5 (intervertebral discs and tendinous arches not used)."
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Iliopsoas muscle.er"
+     ]
+    }
+   },
+   "tendon": {
+    "narrowing": [
+     "insertion"
+    ],
+    "cite": "descr",
+    "description": "Psoas tendon to the lesser trochanter; shown only where the source mesh narrows."
+   },
+   "note": null,
+   "context_bones": [
+    "twelfth thoracic vertebra",
+    "first lumbar vertebra",
+    "second lumbar vertebra",
+    "third lumbar vertebra",
+    "fourth lumbar vertebra",
+    "fifth lumbar vertebra",
+    "right hip bone",
+    "right femur",
+    "sacrum"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.77 mm (mean 0.05); 2695 of 8211 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 5.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.858,
+    "align_deg_p50": 2.99,
+    "align_deg_p95": 55.39,
+    "kink_deg_p50": 1.83,
+    "kink_deg_p90": 13.09,
+    "kink_share_over_15deg": 0.088
+   }
+  },
+  "iliacus": {
+   "key": "iliacus",
+   "name": "right iliacus",
+   "za_object": "Iliacus muscle.r",
+   "fma": "FMA22322",
+   "group": "hip",
+   "file": "iliacus.bin",
+   "vertices": 8710,
+   "triangles": 17416,
+   "source_vertices": 2179,
+   "q_min": [
+    -115.61338332473022,
+    -145.18286991301056,
+    734.4333128827986
+   ],
+   "q_step": 0.003423033111521274,
+   "bbox": [
+    [
+     -115.59,
+     -145.16,
+     734.45
+    ],
+    [
+     -61.22,
+     -61.66,
+     958.74
+    ]
+   ],
+   "bytes": 261276,
+   "offsets": {
+    "pos": 0,
+    "pi": 52260,
+    "fib": 104520,
+    "ten": 130650,
+    "lc": 139360,
+    "att": 148070,
+    "idx": 156780
+   },
+   "index_type": "u16",
+   "sha256": "65b4b74368389e27809c66b25172588cef23e66e159e0b19754f5f9e90941d8a",
+   "seed": 8.31,
+   "colour": "#B25348",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source names a class (Ward 2009 reports fibre length and PCSA; class not in the abstract). Fan-shaped fossa muscle converging on the iliopsoas tendon: drawn as a convergent line-of-pull field.",
+    "evidence": [
+     "ward2009"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Iliacus muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Iliopsoas muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right hip bone",
+    "right femur",
+    "sacrum",
+    "fifth lumbar vertebra"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.66 mm (mean 0.04); 1558 of 6531 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 3.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.741,
+    "align_deg_p50": 2.66,
+    "align_deg_p95": 57.97,
+    "kink_deg_p50": 1.35,
+    "kink_deg_p90": 5.62,
+    "kink_share_over_15deg": 0.015
+   }
+  },
+  "pectineus": {
+   "key": "pectineus",
+   "name": "right pectineus",
+   "za_object": "Pectineus muscle.r",
+   "fma": "FMA22450",
+   "group": "hip",
+   "file": "pectineus.bin",
+   "vertices": 3902,
+   "triangles": 7808,
+   "source_vertices": 974,
+   "q_min": [
+    -96.08179581417008,
+    -152.17418719654265,
+    696.7340020826739
+   ],
+   "q_step": 0.0019420332535878527,
+   "bbox": [
+    [
+     -96.06,
+     -152.1,
+     696.81
+    ],
+    [
+     -15.85,
+     -93.43,
+     823.99
+    ]
+   ],
+   "bytes": 117084,
+   "offsets": {
+    "pos": 0,
+    "pi": 23412,
+    "fib": 46824,
+    "ten": 58530,
+    "lc": 62432,
+    "att": 66334,
+    "idx": 70236
+   },
+   "index_type": "u16",
+   "sha256": "f9209750bfb3a16ae87b1103689c0dc49cd72e3880d735c43173623bd0dbf4e6",
+   "seed": 15.62,
+   "colour": "#A9534A",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source names a class.",
+    "evidence": []
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Pectineus muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Pectineus muscle.el"
+     ],
+     "side_note": "The source object is named .l but lies on the right femur (side decided from geometry; flagged source_label_side = l in media/model3d/za/attachments.json of 6 Dec 2026 14:15)."
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right hip bone",
+    "right femur",
+    "sacrum"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.45 mm (mean 0.04); 1026 of 2928 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 1.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.928,
+    "align_deg_p50": 2.25,
+    "align_deg_p95": 21.63,
+    "kink_deg_p50": 1.1,
+    "kink_deg_p90": 4.67,
+    "kink_share_over_15deg": 0.006
+   }
+  },
+  "sartorius": {
+   "key": "sartorius",
+   "name": "right sartorius",
+   "za_object": "Sartorius muscle.r",
+   "fma": "FMA22354",
+   "group": "hip",
+   "file": "sartorius.bin",
+   "vertices": 9930,
+   "triangles": 19864,
+   "source_vertices": 2481,
+   "q_min": [
+    -121.19789102073032,
+    -153.66314226102514,
+    324.3524654908688
+   ],
+   "q_step": 0.008856700564215662,
+   "bbox": [
+    [
+     -121.18,
+     -153.65,
+     324.37
+    ],
+    [
+     -21.21,
+     -66.33,
+     904.73
+    ]
+   ],
+   "bytes": 297924,
+   "offsets": {
+    "pos": 0,
+    "pi": 59580,
+    "fib": 119160,
+    "ten": 148950,
+    "lc": 158880,
+    "att": 168810,
+    "idx": 178740
+   },
+   "index_type": "u16",
+   "sha256": "d52b4da743a5b53cc7de884b67de6bf39cc9a98a68fdb21af64091ef2785c584",
+   "seed": 22.93,
+   "colour": "#B65A50",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "Class name not stated in a checked source. Ward 2009 (abstract) lists sartorius among the muscles with the largest excursion (long fibres), consistent with the usual description as a parallel strap muscle.",
+    "evidence": [
+     "ward2009"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Sartorius muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Sartorius muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": "HELD for site placement below the knee: the insertion patch and the muscle are mutually consistent in the Z-Anatomy frame used here, but the site tibia lies about 2.6 mm from the Z-Anatomy tibia (registration note in media/model3d/za/attachments.json), so the distal end must be checked against the site bones before use in a scene.",
+   "context_bones": [
+    "right hip bone",
+    "right femur",
+    "sacrum",
+    "right tibia",
+    "right patella"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.39 mm (mean 0.04); 1494 of 7449 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 8.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.979,
+    "align_deg_p50": 1.39,
+    "align_deg_p95": 9.36,
+    "kink_deg_p50": 0.67,
+    "kink_deg_p90": 3.74,
+    "kink_share_over_15deg": 0.014
+   }
+  },
+  "rectus_femoris": {
+   "key": "rectus_femoris",
+   "name": "right rectus femoris",
+   "za_object": "Rectus femoris muscle.r",
+   "fma": "FMA38928",
+   "group": "hip",
+   "file": "rectus_femoris.bin",
+   "vertices": 16550,
+   "triangles": 33104,
+   "source_vertices": 4136,
+   "q_min": [
+    -144.26676346830564,
+    -156.367410913752,
+    345.3842694201802
+   ],
+   "q_step": 0.008060216634456352,
+   "bbox": [
+    [
+     -144.25,
+     -156.35,
+     345.4
+    ],
+    [
+     -65.2,
+     -89.11,
+     873.59
+    ]
+   ],
+   "bytes": 496524,
+   "offsets": {
+    "pos": 0,
+    "pi": 99300,
+    "fib": 198600,
+    "ten": 248250,
+    "lc": 264800,
+    "att": 281350,
+    "idx": 297900
+   },
+   "index_type": "u16",
+   "sha256": "e0761333481dd5ac3c3935b2bf5600e250f21ddf46d383373ec1ae133e49ef65",
+   "seed": 30.24,
+   "colour": "#B4564B",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "bipennate",
+    "note": "Hasselman 1995 (abstract): fibres from the superficial anterior tendon of the direct head give the proximal muscle a unipennate architecture; fibres from the intramuscular tendon of the indirect head are bipennate. Pennation and the intramuscular tendon are NOT represented: the drawn field is the line of pull.",
+    "evidence": [
+     "hasselman1995",
+     "ward2009"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Rectus femoris muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Quadriceps femoris muscle.er"
+     ]
+    }
+   },
+   "tendon": {
+    "beyond": "insertion",
+    "cite": "za",
+    "description": "The Z-Anatomy rectus femoris mesh continues over the patella to the tibial tuberosity (it touches the Z-Anatomy patches \"Patellar ligament.or\" and \"Patellar ligament.er\"). Everything distal to the quadriceps insertion patch at the base of the patella is drawn as tendon or ligament, not muscle. The musculotendinous junction above the patella is unresolved."
+   },
+   "note": "HELD for site placement at and below the knee: the mesh continues over the patella to the tibial tuberosity; the site patella and tibia lie about 1.6 and 2.6 mm from the Z-Anatomy bones (registration note in media/model3d/za/attachments.json).",
+   "context_bones": [
+    "right hip bone",
+    "right femur",
+    "sacrum",
+    "right patella",
+    "right tibia"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.50 mm (mean 0.04); 3369 of 12414 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 8.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.954,
+    "align_deg_p50": 2.82,
+    "align_deg_p95": 17.18,
+    "kink_deg_p50": 1.24,
+    "kink_deg_p90": 6.29,
+    "kink_share_over_15deg": 0.03
+   }
+  },
+  "scalenus_anterior": {
+   "key": "scalenus_anterior",
+   "name": "right scalenus anterior",
+   "za_object": "Scalenus anterior muscle.r",
+   "fma": "FMA13392",
+   "group": "neck",
+   "file": "scalenus_anterior.bin",
+   "vertices": 699,
+   "triangles": 1386,
+   "source_vertices": 699,
+   "q_min": [
+    -53.82477798399656,
+    -106.09589042798854,
+    1352.8923100144737
+   ],
+   "q_step": 0.001224612838786117,
+   "bbox": [
+    [
+     -53.81,
+     -106.08,
+     1352.91
+    ],
+    [
+     -20.56,
+     -87.84,
+     1433.13
+    ]
+   ],
+   "bytes": 20900,
+   "offsets": {
+    "pos": 0,
+    "pi": 4194,
+    "fib": 8388,
+    "ten": 10485,
+    "lc": 11184,
+    "att": 11883,
+    "idx": 12584
+   },
+   "index_type": "u16",
+   "sha256": "7fda5e4bfd5d981a6b412230a06f42934c5657e7a5b69dc263d562729f238760",
+   "seed": 37.55,
+   "colour": "#B0554B",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "Kamibayashi and Richmond 1998 (abstract): neck muscles are architecturally complex; the number and location of the tendinous insertions of the scalenes vary considerably between individuals. No class stated.",
+    "evidence": [
+     "kamibayashi1998"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Scalenus anterior muscle.el",
+      "Scalenus anterior muscle.e1l",
+      "Scalenus anterior muscle.e2l"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Scalenus anterior muscle.or"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": "Z-Anatomy labels the first-rib patch \".o\" and the cervical patches \".e\"; here the cervical tubercles (C4, C5, C6 patches) are the origin and the first rib the insertion, as usually described. The cervical patches carry the suffix \"l\" in Z-Anatomy although they lie on the right (x < 0): its l/r suffix is reversed for patches parented to midline vertebrae. They were selected by position. The source mesh is open (12 boundary edges).",
+   "context_bones": [
+    "atlas",
+    "axis",
+    "third cervical vertebra",
+    "fourth cervical vertebra",
+    "fifth cervical vertebra",
+    "sixth cervical vertebra",
+    "seventh cervical vertebra",
+    "right first rib",
+    "right clavicle",
+    "manubrium"
+   ],
+   "best_view": "anterior",
+   "closed": false,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (1 loose vertices and 0 duplicated triangles removed); no subdivision (source edges short enough); triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 1.2 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.899,
+    "align_deg_p50": 5.22,
+    "align_deg_p95": 40.87,
+    "kink_deg_p50": 2.81,
+    "kink_deg_p90": 18.19,
+    "kink_share_over_15deg": 0.117
+   }
+  },
+  "scalenus_medius": {
+   "key": "scalenus_medius",
+   "name": "right scalenus medius",
+   "za_object": "Scalenus medius muscle.r",
+   "fma": "FMA13390",
+   "group": "neck",
+   "file": "scalenus_medius.bin",
+   "vertices": 1037,
+   "triangles": 2078,
+   "source_vertices": 1037,
+   "q_min": [
+    -53.102918813756865,
+    -96.32667555328001,
+    1361.34426086585
+   ],
+   "q_step": 0.0014662944548605847,
+   "bbox": [
+    [
+     -53.08,
+     -96.31,
+     1361.36
+    ],
+    [
+     -23.82,
+     -72.07,
+     1457.42
+    ]
+   ],
+   "bytes": 31136,
+   "offsets": {
+    "pos": 0,
+    "pi": 6222,
+    "fib": 12444,
+    "ten": 15555,
+    "lc": 16592,
+    "att": 17629,
+    "idx": 18668
+   },
+   "index_type": "u16",
+   "sha256": "37a7caf146f0303f08433e4a0daa0f08e914e5af5e565d84dd28be60ae9536ff",
+   "seed": 44.86,
+   "colour": "#AC5248",
+   "status": "neutral",
+   "field_status": "attachments resolved, drawn direction withheld (smoothness gate)",
+   "strict_ok": false,
+   "architecture": {
+    "class": "unresolved",
+    "note": "As scalenus anterior (Kamibayashi and Richmond 1998, abstract). No class stated.",
+    "evidence": [
+     "kamibayashi1998"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Scalenus medius muscle.el",
+      "Scalenus medius muscle.e1l"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Scalenus medius muscle.or"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": "Z-Anatomy has patches for the C6 and C7 slips only; the upper slips (usually described from C2 to C5) have no patch, so the field above C6 simply continues along the belly. Same l/r suffix reversal as scalenus anterior.",
+   "context_bones": [
+    "atlas",
+    "axis",
+    "third cervical vertebra",
+    "fourth cervical vertebra",
+    "fifth cervical vertebra",
+    "sixth cervical vertebra",
+    "seventh cervical vertebra",
+    "right first rib",
+    "right clavicle",
+    "manubrium"
+   ],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no subdivision (source edges short enough); triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 1.5 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "fibre lines failed the automatic smoothness gate: 46% of the surface between the attachment footprints bends the stripes by more than 15 degrees at triangle edges (limit 30%). The source mesh of this muscle is too coarse for a trustworthy drawn direction; it is rendered with the neutral material.",
+   "qa": {
+    "orientation_share": 0.849,
+    "align_deg_p50": 13.41,
+    "align_deg_p95": 68.07,
+    "kink_deg_p50": 13.06,
+    "kink_deg_p90": 64.55,
+    "kink_share_over_15deg": 0.46
+   }
+  },
+  "sternocleidomastoid": {
+   "key": "sternocleidomastoid",
+   "name": "right sternocleidomastoid",
+   "za_object": "Sternocleidomastoid muscle.r",
+   "fma": "FMA13408",
+   "group": "neck",
+   "file": "sternocleidomastoid.bin",
+   "vertices": 2472,
+   "triangles": 4952,
+   "source_vertices": 2472,
+   "q_min": [
+    -60.117242544770136,
+    -160.26701520331477,
+    1324.7709966691277
+   ],
+   "q_step": 0.0028634702901123165,
+   "bbox": [
+    [
+     -60.1,
+     -160.25,
+     1324.79
+    ],
+    [
+     -4.17,
+     -50.16,
+     1512.41
+    ]
+   ],
+   "bytes": 74208,
+   "offsets": {
+    "pos": 0,
+    "pi": 14832,
+    "fib": 29664,
+    "ten": 37080,
+    "lc": 39552,
+    "att": 42024,
+    "idx": 44496
+   },
+   "index_type": "u16",
+   "sha256": "9dfcf734451445c7fa23ed1ed813125dac055f554a1225d3f96c4469b6895dec",
+   "seed": 52.17,
+   "colour": "#B95C51",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "No class stated in a checked source (Kamibayashi and Richmond 1998, abstract, describe multiple attachments and aponeuroses in neck muscles generally).",
+    "evidence": [
+     "kamibayashi1998"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Sternocleidomastoid muscle.or",
+      "Sternocleidomastoid muscle.o1r"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Sternocleidomastoid muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "manubrium",
+    "right temporal bone",
+    "occipital bone",
+    "right first rib"
+   ],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no subdivision (source edges short enough); triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 2.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.921,
+    "align_deg_p50": 5.9,
+    "align_deg_p95": 36.36,
+    "kink_deg_p50": 2.01,
+    "kink_deg_p90": 8.36,
+    "kink_share_over_15deg": 0.032
+   }
+  },
+  "pectoralis_major_clavicular": {
+   "key": "pectoralis_major_clavicular",
+   "name": "clavicular part of right pectoralis major",
+   "za_object": "Clavicular head of pectoralis major muscle.r",
+   "fma": "FMA34690",
+   "group": "pectoral",
+   "file": "pectoralis_major_clavicular.bin",
+   "vertices": 6800,
+   "triangles": 13600,
+   "source_vertices": 425,
+   "q_min": [
+    -194.46162407314623,
+    -145.3647134667057,
+    1249.284845536407
+   ],
+   "q_step": 0.002563714740779608,
+   "bbox": [
+    [
+     -194.44,
+     -145.34,
+     1249.31
+    ],
+    [
+     -26.47,
+     -82.16,
+     1351.61
+    ]
+   ],
+   "bytes": 204000,
+   "offsets": {
+    "pos": 0,
+    "pi": 40800,
+    "fib": 81600,
+    "ten": 102000,
+    "lc": 108800,
+    "att": 115600,
+    "idx": 122400
+   },
+   "index_type": "u16",
+   "sha256": "d6dd06d34dba098fd5614ecd5bb6a78c8b2d11dddab311f94c5b723104b3b943",
+   "seed": 59.48,
+   "colour": "#B65A50",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "Fung 2009 (abstract): architecturally uniform clavicular head and a segmented sternal head with 6 to 7 segments; mean lateral pennation angle 29.4 +/- 6.9 degrees (clavicular head) and 20.6 +/- 2.7 degrees (sternal head); no twisting of muscle or tendon noted. Pennate, but the abstract names no class. Segments, pennation and the two tendon layers are NOT represented.",
+    "evidence": [
+     "fung2009"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Pectoralis major muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Pectoralis major muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus",
+    "manubrium"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x2 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.71 mm (mean 0.10); 1667 of 6375 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 2.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.932,
+    "align_deg_p50": 1.72,
+    "align_deg_p95": 26.5,
+    "kink_deg_p50": 0.97,
+    "kink_deg_p90": 4.66,
+    "kink_share_over_15deg": 0.006
+   }
+  },
+  "pectoralis_major_sternocostal": {
+   "key": "pectoralis_major_sternocostal",
+   "name": "sternocostal part of right pectoralis major",
+   "za_object": "Sternocostal head of pectoralis major muscle.r",
+   "fma": "FMA79979",
+   "group": "pectoral",
+   "file": "pectoralis_major_sternocostal.bin",
+   "vertices": 25776,
+   "triangles": 51552,
+   "source_vertices": 1611,
+   "q_min": [
+    -187.87190157523952,
+    -220.4034371142071,
+    1160.967649534635
+   ],
+   "q_step": 0.0028095011598267237,
+   "bbox": [
+    [
+     -187.85,
+     -220.38,
+     1160.99
+    ],
+    [
+     -3.77,
+     -82.45,
+     1337.47
+    ]
+   ],
+   "bytes": 773280,
+   "offsets": {
+    "pos": 0,
+    "pi": 154656,
+    "fib": 309312,
+    "ten": 386640,
+    "lc": 412416,
+    "att": 438192,
+    "idx": 463968
+   },
+   "index_type": "u16",
+   "sha256": "cb391658339852d1210fcce3bdf2a988cd9ef4819319c69f3b3398fab390a9de",
+   "seed": 66.79,
+   "colour": "#B4564B",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "Fung 2009 (abstract): architecturally uniform clavicular head and a segmented sternal head with 6 to 7 segments; mean lateral pennation angle 29.4 +/- 6.9 degrees (clavicular head) and 20.6 +/- 2.7 degrees (sternal head); no twisting of muscle or tendon noted. Pennate, but the abstract names no class. Segments, pennation and the two tendon layers are NOT represented.",
+    "evidence": [
+     "fung2009"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Sternocostal head of pectoralis major muscle.er",
+      "Sternocostal head of pectoralis major muscle.e1r",
+      "Sternocostal head of pectoralis major muscle.e2r"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Pectoralis major muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": "Z-Anatomy labels the three sternal and costal patches \".e\"; they are used as the origin and the humeral patch as the insertion.",
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus",
+    "manubrium",
+    "body of sternum",
+    "right first rib",
+    "right second rib",
+    "right third rib",
+    "right fourth rib",
+    "right fifth rib",
+    "right sixth rib",
+    "right first costal cartilage",
+    "right second costal cartilage",
+    "right third costal cartilage",
+    "right fourth costal cartilage",
+    "right fifth costal cartilage",
+    "right sixth costal cartilage",
+    "right seventh costal cartilage"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x2 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 1.08 mm (mean 0.09); 6226 of 24165 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 2.8 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.926,
+    "align_deg_p50": 1.46,
+    "align_deg_p95": 22.94,
+    "kink_deg_p50": 0.91,
+    "kink_deg_p90": 3.76,
+    "kink_share_over_15deg": 0.005
+   }
+  },
+  "pectoralis_major_abdominal": {
+   "key": "pectoralis_major_abdominal",
+   "name": "abdominal part of right pectoralis major",
+   "za_object": "(Abdominal part of pectoralis major muscle).r",
+   "fma": "FMA45874",
+   "group": "pectoral",
+   "file": "pectoralis_major_abdominal.bin",
+   "vertices": 3018,
+   "triangles": 6032,
+   "source_vertices": 756,
+   "q_min": [
+    -180.9519541946569,
+    -210.5158372878594,
+    1121.4996806830327
+   ],
+   "q_step": 0.0026144613232946964,
+   "bbox": [
+    [
+     -180.93,
+     -210.49,
+     1121.52
+    ],
+    [
+     -52.98,
+     -81.63,
+     1292.82
+    ]
+   ],
+   "bytes": 90516,
+   "offsets": {
+    "pos": 0,
+    "pi": 18108,
+    "fib": 36216,
+    "ten": 45270,
+    "lc": 48288,
+    "att": 51306,
+    "idx": 54324
+   },
+   "index_type": "u16",
+   "sha256": "425085189f2d096dab2a31528c7f4bd89ea9c0f13de4d9b17893404dd6de2eae",
+   "seed": 74.1,
+   "colour": "#AE544A",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "Fung 2009 (abstract): architecturally uniform clavicular head and a segmented sternal head with 6 to 7 segments; mean lateral pennation angle 29.4 +/- 6.9 degrees (clavicular head) and 20.6 +/- 2.7 degrees (sternal head); no twisting of muscle or tendon noted. Pennate, but the abstract names no class. Segments, pennation and the two tendon layers are NOT represented. The abstract does not treat the abdominal part separately.",
+    "evidence": [
+     "fung2009"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "(Abdominal part of pectoralis major muscle).or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Pectoralis major muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus",
+    "manubrium",
+    "body of sternum",
+    "right first rib",
+    "right second rib",
+    "right third rib",
+    "right fourth rib",
+    "right fifth rib",
+    "right sixth rib",
+    "right first costal cartilage",
+    "right second costal cartilage",
+    "right third costal cartilage",
+    "right fourth costal cartilage",
+    "right fifth costal cartilage",
+    "right sixth costal cartilage",
+    "right seventh costal cartilage"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.54 mm (mean 0.05); 1046 of 2262 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 2.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.956,
+    "align_deg_p50": 3.11,
+    "align_deg_p95": 13.58,
+    "kink_deg_p50": 1.32,
+    "kink_deg_p90": 5.29,
+    "kink_share_over_15deg": 0.007
+   }
+  },
+  "pectoralis_minor": {
+   "key": "pectoralis_minor",
+   "name": "right pectoralis minor",
+   "za_object": "Pectoralis minor muscle.r",
+   "fma": "FMA13375",
+   "group": "pectoral",
+   "file": "pectoralis_minor.bin",
+   "vertices": 2067,
+   "triangles": 4142,
+   "source_vertices": 2067,
+   "q_min": [
+    -131.6135272652656,
+    -171.81970319357083,
+    1208.2325318487551
+   ],
+   "q_step": 0.0020544136727659967,
+   "bbox": [
+    [
+     -131.59,
+     -171.8,
+     1208.25
+    ],
+    [
+     -74.6,
+     -79.72,
+     1342.85
+    ]
+   ],
+   "bytes": 62060,
+   "offsets": {
+    "pos": 0,
+    "pi": 12402,
+    "fib": 24804,
+    "ten": 31005,
+    "lc": 33072,
+    "att": 35139,
+    "idx": 37208
+   },
+   "index_type": "u16",
+   "sha256": "a723f24c63349866a7cef94dbf16962cd7dcf8ef65a834be55b54a9c081df5a4",
+   "seed": 81.41,
+   "colour": "#A9534A",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source names a class.",
+    "evidence": []
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Pectoralis minor muscle.er",
+      "Pectoralis minor muscle.e1r",
+      "Pectoralis minor muscle.e2r"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Pectoralis minor muscle.or"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": "Z-Anatomy labels the coracoid patch \".o\" and the three rib patches \".e\"; here the ribs are the origin and the coracoid process the insertion, as usually described.",
+   "context_bones": [
+    "right scapula",
+    "right clavicle",
+    "right third rib",
+    "right fourth rib",
+    "right fifth rib",
+    "right second rib"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no subdivision (source edges short enough); triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 2.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.816,
+    "align_deg_p50": 8.67,
+    "align_deg_p95": 58.01,
+    "kink_deg_p50": 3.75,
+    "kink_deg_p90": 19.73,
+    "kink_share_over_15deg": 0.143
+   }
+  },
+  "subclavius": {
+   "key": "subclavius",
+   "name": "right subclavius",
+   "za_object": "Subclavius muscle.r",
+   "fma": "FMA13412",
+   "group": "pectoral",
+   "file": "subclavius.bin",
+   "vertices": 397,
+   "triangles": 794,
+   "source_vertices": 397,
+   "q_min": [
+    -99.05116470985114,
+    -145.18188980485237,
+    1327.88116290556
+   ],
+   "q_step": 0.0011038983346164076,
+   "bbox": [
+    [
+     -99.03,
+     -145.16,
+     1327.9
+    ],
+    [
+     -26.73,
+     -85.51,
+     1354.77
+    ]
+   ],
+   "bytes": 11912,
+   "offsets": {
+    "pos": 0,
+    "pi": 2382,
+    "fib": 4764,
+    "ten": 5955,
+    "lc": 6352,
+    "att": 6749,
+    "idx": 7148
+   },
+   "index_type": "u16",
+   "sha256": "a3e32599ced803d7e4301fb0f6df6469254e04e52f9a73c1b4dace78c04a8fbd",
+   "seed": 88.72,
+   "colour": "#C0675C",
+   "status": "neutral",
+   "field_status": "attachments resolved, drawn direction withheld (smoothness gate)",
+   "strict_ok": false,
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source names a class.",
+    "evidence": []
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named bone (cited description; Z-Anatomy has no patch for this end)",
+     "bones": [
+      "First rib.r",
+      "Costal cartilage of first rib.r"
+     ],
+     "cite": "descr",
+     "description": "First rib and its costal cartilage at their junction."
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Subclavius muscle.or"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": "Z-Anatomy has one patch, on the clavicle (labelled \".o\"); it is used as the insertion (subclavian groove).",
+   "context_bones": [
+    "right clavicle",
+    "right first rib",
+    "right first costal cartilage",
+    "manubrium"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no subdivision (source edges short enough); triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 1.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "fibre lines failed the automatic smoothness gate: 43% of the surface between the attachment footprints bends the stripes by more than 15 degrees at triangle edges (limit 30%). The source mesh of this muscle is too coarse for a trustworthy drawn direction; it is rendered with the neutral material.",
+   "qa": {
+    "orientation_share": 0.702,
+    "align_deg_p50": 26.55,
+    "align_deg_p95": 78.08,
+    "kink_deg_p50": 11.8,
+    "kink_deg_p90": 59.53,
+    "kink_share_over_15deg": 0.426
+   }
+  },
+  "deltoid_clavicular": {
+   "key": "deltoid_clavicular",
+   "name": "clavicular part of right deltoid",
+   "za_object": "Clavicular part of deltoid muscle.r",
+   "fma": "FMA34680",
+   "group": "shoulder",
+   "file": "deltoid_clavicular.bin",
+   "vertices": 5806,
+   "triangles": 11608,
+   "source_vertices": 1453,
+   "q_min": [
+    -204.47004191977246,
+    -117.79034257981205,
+    1214.8683412782057
+   ],
+   "q_step": 0.0022989455510492238,
+   "bbox": [
+    [
+     -204.44,
+     -117.77,
+     1214.89
+    ],
+    [
+     -82.4,
+     -64.55,
+     1365.46
+    ]
+   ],
+   "bytes": 174156,
+   "offsets": {
+    "pos": 0,
+    "pi": 34836,
+    "fib": 69672,
+    "ten": 87090,
+    "lc": 92896,
+    "att": 98702,
+    "idx": 104508
+   },
+   "index_type": "u16",
+   "sha256": "0929f9d41d2a480fef6b67c66dda7c2e4fe637a87cb2fe8b059f9a0ebb73f0f5",
+   "seed": 96.03,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "NORA-016 evidence file: no retrieved source states a class for the clavicular part (segmental intramuscular tendons described).",
+    "evidence": [
+     "nora016"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Clavicular part of deltoid muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Deltoid muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.48 mm (mean 0.05); 1217 of 4353 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 2.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.937,
+    "align_deg_p50": 3.49,
+    "align_deg_p95": 42.11,
+    "kink_deg_p50": 1.46,
+    "kink_deg_p90": 7.58,
+    "kink_share_over_15deg": 0.048
+   }
+  },
+  "deltoid_acromial": {
+   "key": "deltoid_acromial",
+   "name": "acromial part of right deltoid",
+   "za_object": "Acromial part of deltoid muscle.r",
+   "fma": "FMA34682",
+   "group": "shoulder",
+   "file": "deltoid_acromial.bin",
+   "vertices": 5928,
+   "triangles": 11856,
+   "source_vertices": 1482,
+   "q_min": [
+    -228.13421725936234,
+    -98.50766790428519,
+    1215.2075495760014
+   ],
+   "q_step": 0.002183961333189963,
+   "bbox": [
+    [
+     -228.11,
+     -98.49,
+     1215.24
+    ],
+    [
+     -155.02,
+     -36.94,
+     1358.31
+    ]
+   ],
+   "bytes": 177840,
+   "offsets": {
+    "pos": 0,
+    "pi": 35568,
+    "fib": 71136,
+    "ten": 88920,
+    "lc": 94848,
+    "att": 100776,
+    "idx": 106704
+   },
+   "index_type": "u16",
+   "sha256": "4e1fd259625ab539d4d435ab8d33742a4fe0d3d7376ef415f90a85e74d9ab23c",
+   "seed": 103.34,
+   "colour": "#B4564B",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "multipennate",
+    "note": "NORA-016 evidence file: Peterson and Rayan 2011 (PMID 21527142, abstract): short fibres, complex multipennate structure. The intramuscular tendons and pennation are NOT represented: the drawn field is the line of pull.",
+    "evidence": [
+     "nora016"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Acromial part of deltoid muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Deltoid muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus"
+   ],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.43 mm (mean 0.06); 996 of 4446 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 2.2 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.969,
+    "align_deg_p50": 2.19,
+    "align_deg_p95": 12.72,
+    "kink_deg_p50": 1.11,
+    "kink_deg_p90": 4.9,
+    "kink_share_over_15deg": 0.008
+   }
+  },
+  "deltoid_spinal": {
+   "key": "deltoid_spinal",
+   "name": "spinal part of right deltoid",
+   "za_object": "Scapular spinal part of deltoid muscle.r",
+   "fma": "FMA34684",
+   "group": "shoulder",
+   "file": "deltoid_spinal.bin",
+   "vertices": 8756,
+   "triangles": 17512,
+   "source_vertices": 2189,
+   "q_min": [
+    -220.53560289636255,
+    -75.6314164135046,
+    1197.942838391764
+   ],
+   "q_step": 0.002312522517033805,
+   "bbox": [
+    [
+     -220.51,
+     -75.61,
+     1197.96
+    ],
+    [
+     -88.06,
+     1.97,
+     1349.47
+    ]
+   ],
+   "bytes": 262680,
+   "offsets": {
+    "pos": 0,
+    "pi": 52536,
+    "fib": 105072,
+    "ten": 131340,
+    "lc": 140096,
+    "att": 148852,
+    "idx": 157608
+   },
+   "index_type": "u16",
+   "sha256": "a92da886bb2815107c6255d5805bd20b8119f5ae2a611d1e94ec9cea95263455",
+   "seed": 110.65,
+   "colour": "#B0554B",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "NORA-016 evidence file: fibre bundles are long, but no source states a class.",
+    "evidence": [
+     "nora016"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Scapular spinal part of deltoid muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Deltoid muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus"
+   ],
+   "best_view": "posterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.67 mm (mean 0.05); 1168 of 6567 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 2.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.967,
+    "align_deg_p50": 1.8,
+    "align_deg_p95": 10.6,
+    "kink_deg_p50": 0.98,
+    "kink_deg_p90": 4.74,
+    "kink_share_over_15deg": 0.011
+   }
+  },
+  "supraspinatus": {
+   "key": "supraspinatus",
+   "name": "right supraspinatus",
+   "za_object": "Supraspinatus muscle.r",
+   "fma": "FMA32544",
+   "group": "shoulder",
+   "file": "supraspinatus.bin",
+   "vertices": 2862,
+   "triangles": 5720,
+   "source_vertices": 717,
+   "q_min": [
+    -189.36825040358318,
+    -87.16875043710569,
+    1321.678054090331
+   ],
+   "q_step": 0.0018501781848927281,
+   "bbox": [
+    [
+     -189.35,
+     -87.15,
+     1321.7
+    ],
+    [
+     -68.14,
+     -4.97,
+     1353.43
+    ]
+   ],
+   "bytes": 85836,
+   "offsets": {
+    "pos": 0,
+    "pi": 17172,
+    "fib": 34344,
+    "ten": 42930,
+    "lc": 45792,
+    "att": 48654,
+    "idx": 51516
+   },
+   "index_type": "u16",
+   "sha256": "786895c7603b1e387740d8cfe8b35a6e0f16d7c88a9952accb252b992ed7df39",
+   "seed": 117.96,
+   "colour": "#B65A50",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "bipennate",
+    "note": "NORA-016 evidence file: regionally composite. Anterior belly bipennate around a long intramuscular tendon, posterior belly strap-like and parallel (Marth 2024, PMID 39382624, full text). The two bellies and the intramuscular tendon are NOT represented.",
+    "evidence": [
+     "nora016"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Supraspinatus muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Supraspinatus muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus"
+   ],
+   "best_view": "superior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.67 mm (mean 0.04); 937 of 2145 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 1.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.787,
+    "align_deg_p50": 5.57,
+    "align_deg_p95": 61.28,
+    "kink_deg_p50": 2.29,
+    "kink_deg_p90": 14.66,
+    "kink_share_over_15deg": 0.098
+   }
+  },
+  "infraspinatus": {
+   "key": "infraspinatus",
+   "name": "right infraspinatus muscle",
+   "za_object": "Infraspinatus muscle.r",
+   "fma": "FMA32547",
+   "group": "shoulder",
+   "file": "infraspinatus.bin",
+   "vertices": 6334,
+   "triangles": 12664,
+   "source_vertices": 1585,
+   "q_min": [
+    -190.04469592206075,
+    -73.4623398439527,
+    1232.006389574957
+   ],
+   "q_step": 0.001960197471944522,
+   "bbox": [
+    [
+     -190.03,
+     -73.44,
+     1232.03
+    ],
+    [
+     -61.6,
+     15.51,
+     1342.18
+    ]
+   ],
+   "bytes": 189996,
+   "offsets": {
+    "pos": 0,
+    "pi": 38004,
+    "fib": 76008,
+    "ten": 95010,
+    "lc": 101344,
+    "att": 107678,
+    "idx": 114012
+   },
+   "index_type": "u16",
+   "sha256": "85dac319e93bcb7f588d8ff72384926d6f196c44e5aabf3a554d160c76c77ea6",
+   "seed": 125.27,
+   "colour": "#B4564B",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "multipennate",
+    "note": "NORA-016 evidence file: multipennate (Bacle 2017, PMID 27286948, abstract: three fibre groups, the two superficial ones pennate about a central tendon). NOT represented.",
+    "evidence": [
+     "nora016"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Infraspinatus muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Infraspinatus muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus"
+   ],
+   "best_view": "posterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.92 mm (mean 0.04); 1232 of 4749 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 2.0 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.772,
+    "align_deg_p50": 2.85,
+    "align_deg_p95": 61.74,
+    "kink_deg_p50": 1.41,
+    "kink_deg_p90": 6.21,
+    "kink_share_over_15deg": 0.017
+   }
+  },
+  "teres_minor": {
+   "key": "teres_minor",
+   "name": "right teres minor",
+   "za_object": "Teres minor muscle.r",
+   "fma": "FMA32553",
+   "group": "shoulder",
+   "file": "teres_minor.bin",
+   "vertices": 3046,
+   "triangles": 6088,
+   "source_vertices": 763,
+   "q_min": [
+    -191.66529062574872,
+    -77.19067607793384,
+    1240.5135119215975
+   ],
+   "q_step": 0.0014215782008197926,
+   "bbox": [
+    [
+     -191.65,
+     -77.17,
+     1240.53
+    ],
+    [
+     -98.52,
+     -3.56,
+     1327.21
+    ]
+   ],
+   "bytes": 91356,
+   "offsets": {
+    "pos": 0,
+    "pi": 18276,
+    "fib": 36552,
+    "ten": 45690,
+    "lc": 48736,
+    "att": 51782,
+    "idx": 54828
+   },
+   "index_type": "u16",
+   "sha256": "37b2bfd26efa90cb74a4bee2ecb2af5ac190812e85a0463329c5f572d684b0c9",
+   "seed": 132.58,
+   "colour": "#AC5248",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "NORA-016 evidence file: sources conflict (parallel and fusiform on dissection, Bacle 2017; multipennate with a pennation angle of 22 degrees on DTI, Zhang 2024).",
+    "evidence": [
+     "nora016"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Teres minor muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Teres minor muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus"
+   ],
+   "best_view": "posterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.70 mm (mean 0.05); 618 of 2283 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 1.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.874,
+    "align_deg_p50": 2.54,
+    "align_deg_p95": 52.63,
+    "kink_deg_p50": 1.48,
+    "kink_deg_p90": 7.42,
+    "kink_share_over_15deg": 0.02
+   }
+  },
+  "subscapularis": {
+   "key": "subscapularis",
+   "name": "right subscapularis",
+   "za_object": "Subscapularis muscle.r",
+   "fma": "FMA13414",
+   "group": "shoulder",
+   "file": "subscapularis.bin",
+   "vertices": 1471,
+   "triangles": 2954,
+   "source_vertices": 1471,
+   "q_min": [
+    -165.41753115773201,
+    -96.59652619502965,
+    1223.848679600278
+   ],
+   "q_step": 0.0016938285669208246,
+   "bbox": [
+    [
+     -165.4,
+     -96.58,
+     1223.87
+    ],
+    [
+     -63.68,
+     5.08,
+     1334.83
+    ]
+   ],
+   "bytes": 44204,
+   "offsets": {
+    "pos": 0,
+    "pi": 8826,
+    "fib": 17652,
+    "ten": 22065,
+    "lc": 23536,
+    "att": 25007,
+    "idx": 26480
+   },
+   "index_type": "u16",
+   "sha256": "0ad32548afc6a29e081cc7396319958a99adf9bbc4c81aedbd1bdae9765738d6",
+   "seed": 139.89,
+   "colour": "#B25348",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "multipennate",
+    "note": "NORA-016 evidence file: multipennate fan with intramuscular tendons converging on a superior tendon. NOT represented.",
+    "evidence": [
+     "nora016"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Subscapularis muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Subscapularis muscle.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no subdivision (source edges short enough); triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 1.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.724,
+    "align_deg_p50": 5.54,
+    "align_deg_p95": 60.28,
+    "kink_deg_p50": 2.09,
+    "kink_deg_p90": 15.62,
+    "kink_share_over_15deg": 0.102
+   }
+  },
+  "biceps_long_head": {
+   "key": "biceps_long_head",
+   "name": "long head of right biceps brachii",
+   "za_object": "Long head of biceps brachii.r",
+   "fma": "FMA37686",
+   "group": "shoulder",
+   "file": "biceps_long_head.bin",
+   "vertices": 6438,
+   "triangles": 12872,
+   "source_vertices": 1611,
+   "q_min": [
+    -230.65469421482467,
+    -106.19924008710284,
+    1004.2918666952122
+   ],
+   "q_step": 0.0052790106479502,
+   "bbox": [
+    [
+     -230.6,
+     -106.18,
+     1004.31
+    ],
+    [
+     -138.4,
+     -57.91,
+     1350.21
+    ]
+   ],
+   "bytes": 193116,
+   "offsets": {
+    "pos": 0,
+    "pi": 38628,
+    "fib": 77256,
+    "ten": 96570,
+    "lc": 103008,
+    "att": 109446,
+    "idx": 115884
+   },
+   "index_type": "u16",
+   "sha256": "646ce9f95071c5fac6a0aec165713ad927469b7dab0e5826161c447874d37ee8",
+   "seed": 147.2,
+   "colour": "#B65A50",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "parallel",
+    "note": "NORA-016 evidence file: parallel, from a whole-biceps DTI statement with the heads combined (Joshi 2024, PMID 37814925, full text); no source states a class for the long head alone.",
+    "evidence": [
+     "nora016"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Long head of biceps brachii.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Biceps brachii muscle.er"
+     ]
+    }
+   },
+   "tendon": {
+    "narrowing": [
+     "origin",
+     "insertion"
+    ],
+    "cite": "descr",
+    "description": "Long tendon of origin from the supraglenoid tubercle and the distal tendon to the radial tuberosity; shown only where the source mesh narrows."
+   },
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus",
+    "right radius",
+    "right ulna"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.61 mm (mean 0.04); 2163 of 4827 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 5.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.989,
+    "align_deg_p50": 5.2,
+    "align_deg_p95": 22.99,
+    "kink_deg_p50": 1.71,
+    "kink_deg_p90": 7.22,
+    "kink_share_over_15deg": 0.022
+   }
+  },
+  "biceps_short_head": {
+   "key": "biceps_short_head",
+   "name": "short head of right biceps brachii",
+   "za_object": "Short head of biceps brachii.r",
+   "fma": "FMA37684",
+   "group": "shoulder",
+   "file": "biceps_short_head.bin",
+   "vertices": 5388,
+   "triangles": 10784,
+   "source_vertices": 1344,
+   "q_min": [
+    -213.38083776168526,
+    -105.61774070596992,
+    1075.3121390484307
+   ],
+   "q_step": 0.004035952956002884,
+   "bbox": [
+    [
+     -213.36,
+     -105.6,
+     1075.33
+    ],
+    [
+     -134.44,
+     -72.16,
+     1339.79
+    ]
+   ],
+   "bytes": 161688,
+   "offsets": {
+    "pos": 0,
+    "pi": 32328,
+    "fib": 64656,
+    "ten": 80820,
+    "lc": 86208,
+    "att": 91596,
+    "idx": 96984
+   },
+   "index_type": "u16",
+   "sha256": "c950011b884fefa1df21fc5c3806c14bb2c2bfb18cd9bac2317d392fde12eb00",
+   "seed": 154.51,
+   "colour": "#B4564B",
+   "status": "directional",
+   "field_status": "resolved: one end from a Z-Anatomy patch, the other from an explicit contact rule with named source structures (cited description; see attachments)",
+   "strict_ok": false,
+   "architecture": {
+    "class": "parallel",
+    "note": "NORA-016 evidence file: parallel, from the whole-biceps statement only.",
+    "evidence": [
+     "nora016"
+    ]
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Short head of biceps brachii.ol"
+     ],
+     "side_note": "The source object is named .l but lies on the right coracoid process (side decided from geometry; flagged source_label_side = l in media/model3d/za/attachments.json of 6 Dec 2026 14:15)."
+    },
+    "insertion": {
+     "source": "explicit: contact with named structure (cited description; the short head has no distal patch of its own)",
+     "bones": [
+      "Long head of biceps brachii.r"
+     ],
+     "cite": "descr",
+     "description": "The two heads unite into one belly and a common tendon to the radial tuberosity. In the data the short-head mesh ends where it meets the long-head mesh, which carries the common tendon and the insertion patch Biceps brachii muscle.er. The solver insertion set is the distal part of the contact with the long-head mesh (rule insertion_far_frac)."
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [
+    "right clavicle",
+    "right scapula",
+    "right humerus",
+    "right radius",
+    "right ulna"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.36 mm (mean 0.04); 1728 of 4044 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 4.0 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.958,
+    "align_deg_p50": 5.88,
+    "align_deg_p95": 32.42,
+    "kink_deg_p50": 2.2,
+    "kink_deg_p90": 10.34,
+    "kink_share_over_15deg": 0.059
+   }
+  },
+  "tensor_fasciae_latae": {
+   "key": "tensor_fasciae_latae",
+   "name": "right tensor fasciae latae",
+   "za_object": "Tensor fasciae latae.r",
+   "fma": "FMA22425",
+   "group": "hip",
+   "file": "tensor_fasciae_latae.bin",
+   "vertices": 3726,
+   "triangles": 7448,
+   "source_vertices": 933,
+   "q_min": [
+    -148.02519422929413,
+    -144.5491342902862,
+    764.3614357839524
+   ],
+   "q_step": 0.0023875507891673825,
+   "bbox": [
+    [
+     -148.01,
+     -144.53,
+     764.38
+    ],
+    [
+     -109.91,
+     -110.31,
+     920.81
+    ]
+   ],
+   "bytes": 111756,
+   "offsets": {
+    "pos": 0,
+    "pi": 22356,
+    "fib": 44712,
+    "ten": 55890,
+    "lc": 59616,
+    "att": 63342,
+    "idx": 67068
+   },
+   "index_type": "u16",
+   "sha256": "7f81961421bf091fea9d61212262b8395b43c7a2bf1e028ef529360a2992f458",
+   "seed": 161.82,
+   "colour": "#B4564B",
+   "status": "directional",
+   "field_status": "resolved: one end from a Z-Anatomy patch, the other from an explicit contact rule with named source structures (cited description; see attachments)",
+   "strict_ok": false,
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source names a class.",
+    "evidence": []
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Tensor fasciae latae.or"
+     ]
+    },
+    "insertion": {
+     "source": "explicit: contact with named structure (cited description; Z-Anatomy has no patch for this end)",
+     "bones": [
+      "Iliotibial tract.r"
+     ],
+     "cite": "descr",
+     "description": "Iliotibial tract. In the data the muscle mesh lies against the iliotibial tract mesh along its length; the solver insertion set is the distal part of that contact (rule insertion_far_frac)."
+    }
+   },
+   "tendon": null,
+   "note": "Added by the fascia iliaca data build (docs/nora2-ai/fi/fi_fibre.py). FMA id read from the BodyParts3D 4.0 file header \"Right tensor fasciae latae\". The source marks part of this mesh with its \"Tendon\" material; the main fibre set does not use source materials, so no tendon is drawn.",
+   "context_bones": [
+    "right hip bone",
+    "right femur",
+    "sacrum"
+   ],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.57 mm (mean 0.06); 231 of 2793 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 2.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.958,
+    "align_deg_p50": 3.45,
+    "align_deg_p95": 21.57,
+    "kink_deg_p50": 1.2,
+    "kink_deg_p90": 5.55,
+    "kink_share_over_15deg": 0.014
+   },
+   "built_by": "docs/nora2-ai/fi/fi_fibre.py (main pipeline functions, sha256 64f7306f3cfc6f7f)"
+  },
+  "adductor_longus": {
+   "key": "adductor_longus",
+   "name": "right adductor longus",
+   "za_object": "Adductor longus.r",
+   "fma": "FMA22456",
+   "group": "hip",
+   "file": "adductor_longus.bin",
+   "vertices": 7426,
+   "triangles": 14856,
+   "source_vertices": 1855,
+   "q_min": [
+    -92.57350038326273,
+    -149.19417838814795,
+    545.2000593913272
+   ],
+   "q_step": 0.003914880492116075,
+   "bbox": [
+    [
+     -92.55,
+     -149.17,
+     545.22
+    ],
+    [
+     -11.95,
+     -91.23,
+     801.74
+    ]
+   ],
+   "bytes": 222804,
+   "offsets": {
+    "pos": 0,
+    "pi": 44556,
+    "fib": 89112,
+    "ten": 111390,
+    "lc": 118816,
+    "att": 126242,
+    "idx": 133668
+   },
+   "index_type": "u16",
+   "sha256": "8d3690bbef7d473b1db9fe2139ca079e4b07a656965dc8b6a3db55156ffa7039",
+   "seed": 169.13,
+   "colour": "#AE544A",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source names a class.",
+    "evidence": []
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Adductor longus.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Adductor longus.er"
+     ]
+    }
+   },
+   "tendon": null,
+   "note": "Added by the fascia iliaca data build (docs/nora2-ai/fi/fi_fibre.py). FMA id read from the BodyParts3D 4.0 file header \"Right adductor longus\".",
+   "context_bones": [
+    "right hip bone",
+    "right femur",
+    "sacrum"
+   ],
+   "best_view": "anterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.36 mm (mean 0.03); 1723 of 5571 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 3.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.974,
+    "align_deg_p50": 3.49,
+    "align_deg_p95": 19.06,
+    "kink_deg_p50": 1.78,
+    "kink_deg_p90": 11.67,
+    "kink_share_over_15deg": 0.074
+   },
+   "built_by": "docs/nora2-ai/fi/fi_fibre.py (main pipeline functions, sha256 64f7306f3cfc6f7f)"
+  },
+  "quadratus_lumborum": {
+   "key": "quadratus_lumborum",
+   "name": "right quadratus lumborum",
+   "za_object": "Quadratus lumborum muscle.r",
+   "fma": null,
+   "group": "hip",
+   "file": "quadratus_lumborum.bin",
+   "vertices": 5664,
+   "triangles": 11328,
+   "source_vertices": 1416,
+   "q_min": [
+    -67.65401855097147,
+    -70.2096224432422,
+    897.2903619345695
+   ],
+   "q_step": 0.0030522021580576034,
+   "bbox": [
+    [
+     -67.55,
+     -70.19,
+     897.31
+    ],
+    [
+     -17.74,
+     -26.4,
+     1097.3
+    ]
+   ],
+   "bytes": 169920,
+   "offsets": {
+    "pos": 0,
+    "pi": 33984,
+    "fib": 67968,
+    "ten": 84960,
+    "lc": 90624,
+    "att": 96288,
+    "idx": 101952
+   },
+   "index_type": "u16",
+   "sha256": "9bb0fc27dc4ec7503a7e8a25a279d95e5fe041e595c1dcc3fe67bccd4b80106d",
+   "seed": 176.44,
+   "colour": "#B0554B",
+   "status": "directional",
+   "field_status": "resolved: both ends from explicit contact rules with named source structures (cited description, not checked; see attachments)",
+   "strict_ok": false,
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source names a class.",
+    "evidence": []
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named bone (cited description; Z-Anatomy has no patch for this muscle)",
+     "bones": [
+      "Hip bone.r",
+      "Iliolumbar ligament.r"
+     ],
+     "cite": "descr",
+     "description": "Iliac crest and iliolumbar ligament."
+    },
+    "insertion": {
+     "source": "explicit: contact with named bone (cited description; Z-Anatomy has no patch for this muscle)",
+     "bones": [
+      "Twelfth rib.r",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4"
+     ],
+     "cite": "descr",
+     "description": "Lower border of the twelfth rib and the transverse processes of L1 to L4."
+    }
+   },
+   "tendon": null,
+   "note": "Added by the fascia iliaca data build (docs/nora2-ai/fi/fi_fibre.py). BOTH ends come from contact rules with named source structures (unchecked textbook description), none from a Z-Anatomy patch, so strict_ok is false. No FMA id: the name was not found in the BodyParts3D 4.0 file headers and none was typed from memory. The abdominal build holds a second, relief-based fibre set for this muscle (media/model3d/abdo/fibre); the two must not be mixed in one scene.",
+   "context_bones": [
+    "twelfth thoracic vertebra",
+    "first lumbar vertebra",
+    "second lumbar vertebra",
+    "third lumbar vertebra",
+    "fourth lumbar vertebra",
+    "fifth lumbar vertebra",
+    "right hip bone",
+    "sacrum",
+    "right twelfth rib"
+   ],
+   "best_view": "posterior",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.48 mm (mean 0.04); 1245 of 4248 new vertices kept on the flat source surface by the intersection guard; triangle connectivity as in the source (subdivided); positions on a 16-bit grid (step 3.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.897,
+    "align_deg_p50": 3.64,
+    "align_deg_p95": 48.1,
+    "kink_deg_p50": 2.94,
+    "kink_deg_p90": 13.72,
+    "kink_share_over_15deg": 0.09
+   },
+   "built_by": "docs/nora2-ai/fi/fi_fibre.py (main pipeline functions, sha256 64f7306f3cfc6f7f)"
+  }
+ },
+ "total_bytes": 4654612
+}
