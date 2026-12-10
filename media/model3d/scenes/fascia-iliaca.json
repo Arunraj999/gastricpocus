@@ -212,8 +212,8 @@
  ],
  "badges": [
   "Striped nerve: corrected by NORA² · dashed ring: DCIA position, schematic [21]",
-  "Fascia iliaca sheet derived · probe, needle, deposit illustrative",
-  "To check: pubic tubercle, AIIS · not shown: external iliac vessels, wall surfaces"
+  "Sheet derived · probe, needle, deposit illustrative · check: pubic tubercle, AIIS",
+  "Not shown: external iliac vessels · abdominal wall muscles: cut faces only"
  ],
  "groups": [
   {
@@ -1544,7 +1544,7 @@
   },
   {
    "name": "Suprainguinal probe footprint",
-   "why": "The page says above the ligament and medial to the anterior superior iliac spine [7][19]. Drawn wholly above the ligament, the caudal end of the footprint over the caudal edge of the inguinal ligament section in the plane through the anterior inferior iliac spine. Whether the probe should lie across the ligament instead is for him."
+   "why": "The page says above the ligament and medial to the anterior superior iliac spine [7][19]. Drawn with the caudal end of the footprint over the caudal edge of the inguinal ligament section in the plane through the anterior inferior iliac spine: nothing of the footprint lies caudal to the ligament, and its caudal 11 mm lies over the section itself. Whether the probe should lie further across the ligament instead is for him."
   },
   {
    "name": "Position over the anterior inferior iliac spine",
@@ -1556,7 +1556,7 @@
   },
   {
    "name": "Abdominal wall layers above iliacus",
-   "why": "The page names internal oblique only [19]. External oblique and transversus abdominis are cut by the suprainguinal plane and named from the Z-Anatomy objects as cut faces; their 3D surfaces (and internal oblique's) are not loaded, because the abdominal wall fibre set needs an engine loader line (assets, another night). Cut faces only: the badge says \"not shown: wall surfaces\"."
+   "why": "The page names internal oblique only [19]. External oblique and transversus abdominis are cut by the suprainguinal plane and named from the Z-Anatomy objects as cut faces; their 3D surfaces (and internal oblique's) are not loaded, because the abdominal wall fibre set needs an engine loader line (assets, another night). Cut faces only: the badge says \"abdominal wall muscles: cut faces only\"."
   },
   {
    "name": "Needle and sartorius (infrainguinal)",
@@ -2574,7 +2574,7 @@
       "t": 12,
       "marker": "u0"
      },
-     "note": "The probe is turned along the long axis of the body, above the ligament and medial to the anterior superior iliac spine.[7][19] A parasagittal plane through the anterior inferior iliac spine (pack plane supra_aiis). Drawn wholly above the ligament, its caudal end over the caudal edge of the inguinal ligament section, as the page's \"above the ligament\" reads; whether it should lie across the ligament instead is an open question. The probe, its beam and its side marker (green dot, towards the head here: the page does not state the marker side) are illustrative: no probe size and no depth is shown.",
+     "note": "The probe is turned along the long axis of the body, above the ligament and medial to the anterior superior iliac spine.[7][19] A parasagittal plane through the anterior inferior iliac spine (pack plane supra_aiis). Drawn with its caudal end over the caudal edge of the inguinal ligament section, so nothing of the footprint lies caudal to the ligament and its caudal 11 mm lies over the section itself, as the page's \"above the ligament\" reads; whether it should lie further across the ligament instead is an open question. The probe, its beam and its side marker (green dot, towards the head here: the page does not state the marker side) are illustrative: no probe size and no depth is shown.",
      "src": "Statements from the page text, references [7] and [19]."
     },
     "inset": {
