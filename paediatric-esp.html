@@ -139,7 +139,49 @@
 </div></section>
 
 <section id="needle"><h2>Needle path and nerve stimulator</h2>
-<p>The needle passes through skin, subcutaneous tissue and the back muscles (trapezius and rhomboid at upper thoracic levels, then erector spinae) to the transverse process. There is no nerve to find, so a nerve stimulator is not needed to place this block. None of the paediatric studies read for this page used one. One adult report used electrical stimulation through the needle: segmental twitches of the paraspinal muscles suggested the tip lay in the erector spinae compartment and not deeper. This is unvalidated and has not been studied in children.<a class="cite" href="#ref-58">58</a> The same adult review advises withdrawing the needle 1 to 2 mm after it touches the transverse process, so the tip sits just under the muscle; an injection deeper, between the transverse processes, behaves more like an intertransverse process block.<a class="cite" href="#ref-58">58</a></p>
+<!--NORA-CUTAWAY:start id=paediatric-esp--><figure class="cutaway" id="cutaway-paediatric-esp" data-block="paediatric-esp" data-def="media/model3d/cutaway/paediatric-esp.figure.json" data-style="" data-stage="" style="margin:14px 0 18px;max-width:100%"><div class="cutaway-host" style="position:relative;min-height:200px"><img class="cutaway-poster" src="media/figs/cutaway/paediatric-esp.jpg?v=0763ac94" width="1385" height="639" alt="Erector spinae plane block at T5 (long axis): still picture of the tissue block in its default view. Small picture: the patient with the probe resting on the skin and a box round the probe. Large picture: the magnified block cut out under the probe, with the layers in cross-section, the needle through them and the local anaesthetic in its plane. Illustrative, not to scale." loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;vertical-align:top"></div><figcaption class="cutaway-cap" style="font-size:13.5px;color:var(--mute);line-height:1.5;margin:8px 0 0;max-width:820px"><b>Tissue block under the probe (still picture).</b> Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child&#x27;s block; illustrative, not verified child anatomy. Not to scale. Draft for clinical sign-off. The spread of local anaesthetic is illustrative. The turning block, with its guided build-up, loads in place of this picture when this part of the page is on screen. <span class="cutaway-note" hidden>The turning block could not be loaded on this device; the still picture stays. </span>Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Child body: MakeHuman (CC0).</figcaption></figure><script type="module">
+/* NORA-CUTAWAY: cutaway tissue block, local draft (docs/nora2-ai/cutaway/apply_cutaway.py). The poster is a still of the
+   default view; the turning block loads when the figure nears the screen. One live block per page: another cutaway figure on
+   the same page takes over only once this one has left the screen; it comes back when it is looked at again. */
+const REG = window.__noraCutaway || (window.__noraCutaway = { live: null, figs: [], bound: false });
+const ENGINE = './assets/cutaway3d.js?v=2';
+const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+function unmount(x) {
+  if (x.fig) { try { x.fig.dispose(); } catch (e) { /* already gone */ } }
+  if (x.el) x.el.remove(); x.fig = x.el = null; x.poster.hidden = false; x.cap.hidden = false; x.state = 'poster'; delete x.fg.dataset.ready;
+  if (REG.live === x) REG.live = null;
+}
+function mount(x) {
+  if (x.state !== 'poster') return; x.state = 'loading';
+  if (REG.live && REG.live !== x) unmount(REG.live); REG.live = x;
+  import(ENGINE).then(m => {
+    if (x.state !== 'loading') return;
+    const el = document.createElement('div'); el.className = 'cutaway-live'; x.host.appendChild(el); x.el = el;
+    const d = x.fg.dataset;
+    const fig = m.mountCutaway(el, { block: d.block, def: d.def || undefined, style: d.style || undefined, stage: d.stage || undefined, labDraft: true });
+    x.fig = fig; window.__cutaway = fig;
+    return fig.ready.then(() => { if (x.state !== 'loading') return; x.state = 'live'; x.poster.hidden = true; x.cap.hidden = true; d.ready = '1'; });
+  }).catch(e => { console.warn('cutaway', e); unmount(x); x.state = 'failed'; x.fg.dataset.ready = 'error'; x.note.hidden = false; });
+}
+function choose() {
+  if (REG.live && REG.live.state !== 'failed' && onScreen(REG.live.fg)) return;
+  const near = REG.figs.filter(x => x.near && x.state === 'poster'); if (!near.length) return;
+  const mid = window.innerHeight / 2, dist = x => { const r = x.fg.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - mid); };
+  near.sort((a, b) => dist(a) - dist(b)); mount(near[0]);
+}
+for (const fg of document.querySelectorAll('figure.cutaway:not([data-bound])')) {
+  fg.dataset.bound = '1';
+  REG.figs.push({ fg, host: fg.querySelector('.cutaway-host'), poster: fg.querySelector('.cutaway-poster'), cap: fg.querySelector('.cutaway-cap'), note: fg.querySelector('.cutaway-note'), fig: null, el: null, state: 'poster', near: false });
+}
+if (!REG.bound) {
+  REG.bound = true;
+  if ('IntersectionObserver' in window) {
+    REG.io = new IntersectionObserver(es => { for (const e of es) { const x = REG.figs.find(f => f.fg === e.target); if (x) x.near = e.isIntersecting; } choose(); }, { rootMargin: '400px' });
+    let tick = false; window.addEventListener('scroll', () => { if (tick || REG.figs.length < 2) return; tick = true; requestAnimationFrame(() => { tick = false; choose(); }); }, { passive: true });
+  }
+}
+for (const x of REG.figs) { if (REG.io && !x.observed) { x.observed = true; REG.io.observe(x.fg); } else if (!REG.io && x.state === 'poster') mount(x); }
+</script><!--NORA-CUTAWAY:end id=paediatric-esp--><p>The needle passes through skin, subcutaneous tissue and the back muscles (trapezius and rhomboid at upper thoracic levels, then erector spinae) to the transverse process. There is no nerve to find, so a nerve stimulator is not needed to place this block. None of the paediatric studies read for this page used one. One adult report used electrical stimulation through the needle: segmental twitches of the paraspinal muscles suggested the tip lay in the erector spinae compartment and not deeper. This is unvalidated and has not been studied in children.<a class="cite" href="#ref-58">58</a> The same adult review advises withdrawing the needle 1 to 2 mm after it touches the transverse process, so the tip sits just under the muscle; an injection deeper, between the transverse processes, behaves more like an intertransverse process block.<a class="cite" href="#ref-58">58</a></p>
 <div class="block-player" data-block="paedesp"></div>
 <p class="note">Draft for clinical sign-off. The drawings in the player are original illustrations at infant scale (about 5 kg), not ultrasound images; the View buttons switch between the long-axis and short-axis approaches. No 3D model is shown on children's pages.</p>
 <div class="grid g2">

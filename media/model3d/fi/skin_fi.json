@@ -1,0 +1,36 @@
+{
+ "format": "nora2-skin-region-1",
+ "generated": "2026-12-07 01:19",
+ "caption": "Adult anatomy model (BodyParts3D / Z-Anatomy). Draft for clinical sign-off.",
+ "what": "Site atlas adult skin, lower trunk and both upper thighs, arms left out; a see-through outline only.",
+ "source": "media/model3d/skin2_pos.wasm, skin2_idx.wasm, skin2_att.wasm (site atlas skin), with the atlas dignity smoothing of the groin (assets/a3skin.js neutralGroin)",
+ "frame": "site model frame, mm: +x patient left, -y anterior, +z superior",
+ "region": {
+  "zMin": 585,
+  "zMax": 1240,
+  "atlas_region_codes_kept": [
+   0,
+   7
+  ]
+ },
+ "changes": {
+  "groin_smoothing_vertices_moved": 7951,
+  "grid_mm": 3,
+  "taubin_passes": 3,
+  "vertices_source_region": 62459,
+  "triangles_source_region": 124060
+ },
+ "deviation_from_atlas_skin_mm": {
+  "note": "distance from each vertex of this copy to the nearest vertex of the atlas skin (an upper bound on the surface distance)",
+  "median": 0.14,
+  "p95": 1.12,
+  "max": 1.93
+ },
+ "vert_count": 49396,
+ "tri_count": 98181,
+ "pos_offset": 0,
+ "idx_offset": 592752,
+ "idx_type": "u16",
+ "bytes": 1181838,
+ "sha256": "2fce800c0f7bdd895e687b3cd311025e447a9bd31f1e196fc9d46196de193459"
+}

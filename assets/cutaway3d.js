@@ -1,0 +1,1565 @@
+/* NORA² cutaway tissue block (standalone ES module; three.js r160, WebGL2). LOCAL DRAFT: lab/cutaway.html is the only consumer.
+   --------------------------------------------------------------------------------------------------------------------------
+   mountCutaway(el, opts) draws, for one block page:
+     1. a STILL picture of the patient with the probe resting in place (rendered once, then left as a picture: it does not turn);
+     2. beside it the MAGNIFIED TISSUE BLOCK cut out under the probe, which turns freely: skin, subcutaneous fat, each muscle in
+        cross-section, bone and target, the probe on top, the needle through every layer and the local anaesthetic in its plane;
+     3. every needle and every deposit the block's data holds, each named.
+
+     import { mountCutaway } from '../assets/cutaway3d.js';
+     const fig = mountCutaway(el, { block: 'paediatric-esp', style: 'stepped', labels: true, autoRotate: true });
+     fig.ready.then(...);  fig.setView('face');  fig.setNeedle(0.6);  fig.setDeposit(1);  fig.setTourStep(3);  fig.dispose();
+
+   opts   block      id of a manifest in media/model3d/cutaway/ (required)
+          style      'box' | 'stepped' (default: the preset the manifest marks as default)
+          labels     true (default) | false
+          autoRotate true (default): a slow gentle sway that stops at the first touch; never when the reader asks for reduced motion
+          stage      'dark' (default, the approved block-scene stage) | 'paper' (white, as printed illustrations)
+          def        optional figure words for this block: an object, or the address of a JSON file holding one definition or a list
+                     of them (the shape of docs/nora2-ai/cutaway/defs-*.json: labels, tour captions, key lines, orientation words).
+                     A manifest may carry the same object under "figure". Without it the engine writes plain words from the manifest.
+          view, needle (0..1), deposit (0..1), probe, beam, needleMarks, labDraft (passed through; nothing is un-held by this module)
+   returns { ready, setView, setStyle, setLayer, setLabels, setNeedle, setDeposit, setProbe, setBeam, play, setTourStep, tourSteps,
+             getState, dispose }  and fires a bubbling event "nora-cutaway-tour" on el at every guided step.
+
+   THE ENGINE KNOWS NO BLOCK. Everything block-specific is read from the manifest (docs/nora2-ai/cutaway/FORMAT.md): frame and face
+   words, box and presets, pieces (real geometry, cut by the block), zones (drawn layers), extras, deposits and their parting fields,
+   needles with the layers they pass, probe, anchors, paths, the still. A new block is data only.
+
+   WHAT IS REAL AND WHAT IS DRAWN
+   Real    every piece of the manifest: adult model geometry (Z-Anatomy, CC BY-SA 4.0, on BodyParts3D, CC BY-SA 2.1 JP), cut exactly
+           by the block's planes. Outlines of all cut faces are the true cuts.
+   Drawn   the inside of every cut face (fascicles, perimysium, marrow, trabeculae, lobules: procedural, ILLUSTRATIVE); the layers the
+           manifest tags "drawn to sourced relations, illustrative" (skin thickness, fat, fascia and loose tissue, pleura or
+           peritoneum, the spinal cord); fibre lines (assets/musclefibre.js); the probe, the needle, the local anaesthetic and the
+           way it parts its plane. No depth, angle or volume is shown: nothing measured from the model is a fact.
+   Body    the still uses the body the manifest names (child: MakeHuman, CC0, about 1 year). The face is kept out of the picture.
+   Rules   Local draft. No external requests. One WebGL context per figure, given back when the figure is off screen.
+           No clinical sign-off by an AI: software checking is never clinical validation. */
+import * as THREE from './vendor/three.module.min.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { muscleFibreMaterial } from './musclefibre.js';
+
+const VER = '2';
+const SITE = new URL('../', import.meta.url);
+const DATA = new URL('media/model3d/cutaway/', SITE);
+const POSTERS = new URL('media/figs/cutaway/', SITE);
+const store = new Map();
+const once = (k, f) => { if (!store.has(k)) { const p = f(); store.set(k, p); p.catch(() => store.delete(k)); } return store.get(k); };
+const getJSON = u => once('j:' + u, () => fetch(u).then(r => { if (!r.ok) throw new Error('cutaway3d: ' + u + ' (' + r.status + ')'); return r.json(); }));
+const getBuf = u => once('b:' + u, () => fetch(u).then(r => { if (!r.ok) throw new Error('cutaway3d: ' + u + ' (' + r.status + ')'); return r.arrayBuffer(); }));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ss = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+const noPaths = s => String(s || '').replace(/\(?\b(?:media|docs|assets|lab)\/[^\s),;]+\)?/g, '').replace(/\s{2,}/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();   /* never show a local file path */
+const bare = s => String(s || '').replace(/\s*\([^)]*\)/g, '').trim();
+const cap1 = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const low1 = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+const norm = s => bare(String(s || '')).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(the|a|an|of|muscle|muscles)\b/g, ' ').replace(/(es|s)\b/g, '').replace(/\s+/g, ' ').trim();
+
+/* ====================================================================================================================
+   1. DATA: decoding (FORMAT.md section 5), preset rule, parting fields
+   ==================================================================================================================== */
+function decodeMesh(buf, r) {
+  const q16 = new Uint16Array(buf, r.pos, r.vertices * 3), pos = new Float32Array(r.vertices * 3);
+  for (let i = 0; i < pos.length; i++) pos[i] = r.q_min[i % 3] + q16[i] * r.q_step;
+  const idx = r.index_type === 'u16' ? new Uint16Array(buf, r.idx, r.triangles * 3) : new Uint32Array(buf, r.idx, r.triangles * 3);
+  const out = { pos, idx, groups: r.groups.map(g => ({ start: g[0], count: g[1], part: g[2], surf: g[3], face: g[4] })) };
+  if (r.nrm !== undefined) out.nrm = Float32Array.from(new Int8Array(buf, r.nrm, r.vertices * 3), v => v / 127);
+  if (r.fib !== undefined) {
+    const p16 = new Uint16Array(buf, r.pi, r.vertices * 3); out.pi = new Float32Array(r.vertices * 3);
+    for (let i = 0; i < out.pi.length; i++) out.pi[i] = r.pi_min[i % 3] + p16[i] * r.pi_step;
+    out.ten = new Uint8Array(buf.slice(r.ten, r.ten + r.vertices)); out.lc = new Uint8Array(buf.slice(r.lc, r.lc + r.vertices));
+    out.fib = new Int8Array(buf.slice(r.fib, r.fib + r.vertices * 3));
+  }
+  if (r.rest !== undefined) out.rest = new Float32Array(buf.slice(r.rest, r.rest + r.vertices * 4));
+  return out;
+}
+function partShown(preset, cutGroup, ext) {
+  const regions = preset.show[cutGroup] || preset.show['*'] || [];
+  const inside = (r, e) => !r || ((r[0] == null || e[0] >= r[0]) && (r[1] == null || e[1] <= r[1]));
+  return regions.some(r => inside(r.u, ext.u) && inside(r.v, ext.v));
+}
+const BIG = 1e5;
+const shownRects = (preset, cutGroup) => (preset.show[cutGroup] || preset.show['*'] || []).map(r => [r.u && r.u[0] != null ? r.u[0] : -BIG, r.u && r.u[1] != null ? r.u[1] : BIG, r.v && r.v[0] != null ? r.v[0] : -BIG, r.v && r.v[1] != null ? r.v[1] : BIG]);
+function fieldOf(buf, dep) {
+  const f = dep.field, F = n => new Float32Array(buf, f[n], f.nu * f.nv);
+  return { f, roof: F('roof'), floor: F('floor'), lift: F('lift'), push: F('push') };
+}
+function sampleField(f, a, u, v) {
+  const x = (u - f.u0) / f.step, y = (v - f.v0) / f.step;
+  if (x < 0 || y < 0 || x > f.nu - 1 || y > f.nv - 1) return null;
+  const i = Math.min(Math.floor(x), f.nu - 2), j = Math.min(Math.floor(y), f.nv - 2), s = x - i, t = y - j;
+  return a[i * f.nv + j] * (1 - s) * (1 - t) + a[(i + 1) * f.nv + j] * s * (1 - t) + a[i * f.nv + j + 1] * (1 - s) * t + a[(i + 1) * f.nv + j + 1] * s * t;
+}
+/* how far a soft-tissue point moves along w when the pocket of one deposit is full (the partPlane rule of FORMAT.md, amount 1) */
+function partShift(F, dep, u, v, w) {
+  const r = sampleField(F.f, F.roof, u, v); if (r === null) return 0;
+  const fl = sampleField(F.f, F.floor, u, v), li = sampleField(F.f, F.lift, u, v), pu = sampleField(F.f, F.push, u, v);
+  if (w >= r) return li * (1 - ss((w - r) / dep.parting.decay_up_mm));
+  if (w <= fl) return -pu * (1 - ss((fl - w) / dep.parting.decay_down_mm));
+  return w - fl > r - w ? li : -pu;
+}
+
+/* ====================================================================================================================
+   2. DISTANCE ATLAS: for every real cut face, the distance from each point to the true outline of the cut (millimetres).
+      It carries the compact rim of cut bone and the thin fascial edge of each cut muscle. Outlines come from the cut triangles
+      themselves (their boundary edges), so they are the exact cuts of the data. Exact Euclidean transform (Felzenszwalb).
+   ==================================================================================================================== */
+function buildAtlas(regions, maxSize) {
+  /* regions: [{ a0, b0, a1, b1, edges: Float32Array [ax, ay, bx, by, ...] in face millimetres }] ; fills x, y, s on each */
+  const PAD = 3; let ppm = maxSize >= 4096 ? 12 : 9, W = 0, H = 0;
+  for (;;) {
+    const order = regions.slice().sort((p, q) => (q.b1 - q.b0) - (p.b1 - p.b0)); let x = 0, y = 0, row = 0, ok = true; W = maxSize;
+    for (const r of order) {
+      r.w = Math.ceil((r.a1 - r.a0) * ppm) + 2 * PAD; r.h = Math.ceil((r.b1 - r.b0) * ppm) + 2 * PAD;
+      if (r.w > W) { ok = false; break; }
+      if (x + r.w > W) { x = 0; y += row; row = 0; }
+      r.x = x; r.y = y; x += r.w; row = Math.max(row, r.h);
+    }
+    H = y + row; if (ok && H <= maxSize) break; ppm *= 0.88; if (ppm < 2) break;
+  }
+  H = Math.max(4, H); const data = new Uint8Array(W * H * 2), INF = 1e12;
+  let n = 16; for (const r of regions) n = Math.max(n, r.w, r.h);
+  const d = new Float64Array(n), z = new Float64Array(n + 1), vv = new Int32Array(n), tmp = new Float64Array(n), xs = [];
+  for (const r of regions) {
+    const w = r.w, h = r.h, f = new Float64Array(w * h), E = r.edges;
+    /* even-odd scan fill of the outline, 3 sub-rows per pixel row for a smooth start value */
+    const cov = new Float32Array(w * h);
+    for (let py = 0; py < h; py++) for (let sub = 0; sub < 3; sub++) {
+      const yy = r.b0 + (py - PAD + (sub + 0.5) / 3) / ppm; xs.length = 0;
+      for (let e = 0; e < E.length; e += 4) { const y0 = E[e + 1], y1 = E[e + 3]; if ((y0 > yy) !== (y1 > yy)) xs.push(E[e] + (yy - y0) / (y1 - y0) * (E[e + 2] - E[e])); }
+      xs.sort((p, q) => p - q);
+      for (let k = 0; k + 1 < xs.length; k += 2) {
+        const xa = (xs[k] - r.a0) * ppm + PAD, xb = (xs[k + 1] - r.a0) * ppm + PAD, i0 = Math.max(0, Math.floor(xa)), i1 = Math.min(w - 1, Math.floor(xb));
+        for (let i = i0; i <= i1; i++) cov[py * w + i] += (Math.min(xb, i + 1) - Math.max(xa, i)) / 3;
+      }
+    }
+    for (let i = 0; i < w * h; i++) { const c = Math.min(1, Math.max(0, cov[i])); f[i] = c >= 0.999 ? INF : c <= 0.001 ? 0 : c * c * 0.25; }
+    const edt = (get, set, len) => { let k = 0; vv[0] = 0; z[0] = -INF; z[1] = INF; for (let q = 0; q < len; q++) tmp[q] = get(q);
+      for (let q = 1; q < len; q++) { let s; do { const p = vv[k]; s = ((tmp[q] + q * q) - (tmp[p] + p * p)) / (2 * q - 2 * p); } while (s <= z[k] && --k >= 0); k++; vv[k] = q; z[k] = s; z[k + 1] = INF; }
+      k = 0; for (let q = 0; q < len; q++) { while (z[k + 1] < q) k++; const p = vv[k]; d[q] = (q - p) * (q - p) + tmp[p]; } for (let q = 0; q < len; q++) set(q, d[q]); };
+    for (let x = 0; x < w; x++) edt(q => f[q * w + x], (q, val) => { f[q * w + x] = val; }, h);
+    for (let y = 0; y < h; y++) edt(q => f[y * w + q], (q, val) => { f[y * w + q] = val; }, w);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const mm = Math.sqrt(f[y * w + x]) / ppm, o = ((r.y + y) * W + r.x + x) * 2; data[o] = Math.min(255, mm / 3 * 255); data[o + 1] = Math.min(255, mm / 16 * 255); }
+    r.s = ppm; r.pad = PAD;
+  }
+  const tex = new THREE.DataTexture(data, W, H, THREE.RGFormat, THREE.UnsignedByteType); tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.unpackAlignment = 1; tex.colorSpace = THREE.NoColorSpace; tex.needsUpdate = true;
+  return { tex, W, H, ppm };
+}
+
+/* ====================================================================================================================
+   3. MATERIALS. All numbers are visual approximations, not tissue measurements. Colours are restrained natural tones.
+   ==================================================================================================================== */
+const GL_NOISE = `
+float cwH1(vec3 p){p=fract(p*0.3183099+vec3(0.1,0.17,0.13));p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float cwN3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(cwH1(i),cwH1(i+vec3(1,0,0)),f.x),mix(cwH1(i+vec3(0,1,0)),cwH1(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(cwH1(i+vec3(0,0,1)),cwH1(i+vec3(1,0,1)),f.x),mix(cwH1(i+vec3(0,1,1)),cwH1(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float cwF3(vec3 p){return 0.55*cwN3(p)+0.3*cwN3(p*2.17+11.3)+0.15*cwN3(p*4.61+3.7);}
+vec3 cwH33(vec3 p){p=fract(p*vec3(0.1031,0.1030,0.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
+vec3 cwVor(vec3 x){vec3 n=floor(x),f=fract(x);float f1=8.0,f2=8.0,id=0.0;
+  for(int k=-1;k<=1;k++)for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec3 g=vec3(float(i),float(j),float(k));vec3 o=cwH33(n+g);vec3 r=g+o-f;float d=dot(r,r);if(d<f1){f2=f1;f1=d;id=o.z;}else if(d<f2){f2=d;}}
+  return vec3(sqrt(f1),sqrt(f2),id);}
+vec2 cwH22(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(0.1031,0.1030,0.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
+float cwH21(vec2 p){vec3 q=fract(vec3(p.xyx)*0.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float cwN2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(cwH21(i),cwH21(i+vec2(1,0)),f.x),mix(cwH21(i+vec2(0,1)),cwH21(i+vec2(1,1)),f.x),f.y);}
+float cwF2(vec2 p){return 0.55*cwN2(p)+0.3*cwN2(p*2.17+11.3)+0.15*cwN2(p*4.61+3.7);}
+vec3 cwVor2(vec2 x){vec2 n=floor(x),f=fract(x);float f1=8.0,f2=8.0,id=0.0;
+  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 r=g+cwH22(n+g)-f;float d=dot(r,r);if(d<f1){f2=f1;f1=d;id=cwH21(n+g);}else if(d<f2){f2=d;}}
+  return vec3(sqrt(f1),sqrt(f2),id);}
+`;
+/* vertex side, shared by every tissue material: the parting of a plane by a deposit is a shift along w (box frame) */
+const VS_PARS = `
+varying vec3 vBx; varying vec3 vNb; varying vec4 vExt; attribute vec4 aExt;
+float cwFront(float s,float dn){return s*smoothstep(0.0,1.0,clamp((s*1.9-dn)/0.9,0.0,1.0));}
+#ifdef CW_PART
+attribute vec3 aPart; attribute vec3 aPartDn; uniform vec3 uPartAmt;
+#endif
+#ifdef CW_FACE
+attribute vec2 aFa; attribute vec2 aAt; varying vec2 vFa; varying vec2 vAt;
+#endif
+#ifdef CW_ZONE
+attribute vec2 aLay; varying vec2 vLay;
+#endif
+#ifdef CW_MUS
+attribute vec3 aPi; attribute float aTen; attribute vec3 aFib; varying vec3 vPi; varying float vTen; varying vec3 vFibD;
+#endif
+#ifdef CW_CORD
+attribute vec2 aCn; varying vec2 vCn;
+#endif
+#ifdef CW_DEP
+attribute float aRest; uniform float uGrow; uniform vec4 uDepC; varying float vThick;
+#endif
+`;
+const VS_MAIN = `
+vBx=position; vNb=normal; vExt=aExt;
+#ifdef CW_PART
+transformed.z+=aPart.x*cwFront(uPartAmt.x,aPartDn.x)+aPart.y*cwFront(uPartAmt.y,aPartDn.y)+aPart.z*cwFront(uPartAmt.z,aPartDn.z);
+#endif
+#ifdef CW_FACE
+vFa=aFa; vAt=aAt;
+#endif
+#ifdef CW_ZONE
+vLay=aLay;
+#endif
+#ifdef CW_MUS
+vPi=aPi; vTen=aTen; vFibD=aFib;
+#endif
+#ifdef CW_CORD
+vCn=aCn;
+#endif
+#ifdef CW_DEP
+{ float cwf=cwFront(uGrow,length((position.xy-uDepC.xy)*uDepC.zw)); transformed.z=aRest+(position.z-aRest)*cwf; vThick=abs(position.z-aRest)*cwf; }
+#endif
+`;
+const FS_PARS = `
+varying vec3 vBx; varying vec3 vNb; varying vec4 vExt;
+uniform float uGhost,uGhostOp,uDim,uFade,uLit; uniform vec3 uGhostCol;
+uniform vec3 uCa,uCb,uCc,uCd,uCe,uSeedV; uniform float uCell,uRim,uBevel,uProbeOn; uniform vec4 uProbe; uniform vec4 uShown[6]; uniform int uShownN;
+uniform sampler2D uAtlas;
+#ifndef USE_NORMALMAP_OBJECTSPACE
+uniform mat3 normalMatrix;
+#endif
+#ifdef CW_FACE
+varying vec2 vFa; varying vec2 vAt;
+#endif
+#ifdef CW_ZONE
+varying vec2 vLay;
+#endif
+#ifdef CW_MUS
+varying vec3 vPi; varying float vTen; varying vec3 vFibD;
+#endif
+#ifdef CW_CORD
+varying vec2 vCn;
+#endif
+#ifdef CW_DEP
+varying float vThick;
+#endif
+float cwRough=0.6,cwHt=0.0;
+${GL_NOISE}
+bool cwIn(vec2 q){for(int i=0;i<6;i++){if(i>=uShownN)break;vec4 s=uShown[i];if(q.x>=s.x&&q.x<=s.y&&q.y>=s.z&&q.y<=s.w)return true;}return false;}
+/* a soft edge wherever a part ends in the open: the normal leans outwards over the last millimetre, so no edge looks cut with a blade */
+vec2 cwEdge(vec3 p){float r=uBevel;vec2 b=vec2(0.0);float e=0.06,d;
+  d=p.x-vExt.x;if(d<r&&!cwIn(vec2(vExt.x-e,p.y)))b.x-=1.0-max(d,0.0)/r;
+  d=vExt.y-p.x;if(d<r&&!cwIn(vec2(vExt.y+e,p.y)))b.x+=1.0-max(d,0.0)/r;
+  d=p.y-vExt.z;if(d<r&&!cwIn(vec2(p.x,vExt.z-e)))b.y-=1.0-max(d,0.0)/r;
+  d=vExt.w-p.y;if(d<r&&!cwIn(vec2(p.x,vExt.w+e)))b.y+=1.0-max(d,0.0)/r;
+  return b;}
+vec3 cwBump(vec3 N,float h){vec3 P=-vViewPosition;vec3 sx=dFdx(P),sy=dFdy(P);vec3 r1=cross(sy,N),r2=cross(N,sx);float det=dot(sx,r1);
+  vec3 g=(dFdx(h)*r1+dFdy(h)*r2)*(sign(det)/max(abs(det),1e-9));float gl=length(g);g*=min(1.0,0.75/max(gl,1e-6));return normalize(N-g);}
+`;
+/* one colour block per tissue. Each sets vec3 col, and may set cwRough (0..1) and cwHt (relief height, mm). */
+const FS_KIND = {
+  SKINTOP: `
+  float px=length(fwidth(vBx)),n1=cwN3(vBx*0.07+uSeedV),n2=cwN3(vBx*0.55+3.1),n3=mix(cwN3(vBx*4.2),0.5,smoothstep(0.07,0.2,px)),n4=mix(cwN3(vBx*9.0+5.0),0.5,smoothstep(0.03,0.09,px));
+  vec3 col=uCa*(0.94+0.11*n1); col=mix(col,uCb,0.28*smoothstep(0.42,0.85,n2)); col*=1.0-0.06*smoothstep(0.55,0.95,n4);
+  vec2 dq=abs(vBx.xy-uProbe.xy)-uProbe.zw; float sd=length(max(dq,0.0))+min(max(dq.x,dq.y),0.0);
+  float sh=1.0-smoothstep(-1.0,10.0,sd); col*=1.0-uProbeOn*0.46*sh*sh;
+  cwHt=0.05*n3+0.025*n4; cwRough=0.64-0.06*n2;`,
+  SKINCUT: `
+  float dT=vLay.x*vLay.y;
+  vec3 derm=mix(uCb,uCc,smoothstep(0.15,1.0,vLay.x))*(0.94+0.12*cwN3(vBx*3.3));
+  vec3 col=mix(uCa*0.80,derm,smoothstep(0.10,0.27,dT)); cwRough=0.56; cwHt=0.03*cwN3(vBx*5.0);`,
+  FAT: `
+  vec3 wq=vBx+0.9*uCell*(vec3(cwN3(vBx*0.17),cwN3(vBx*0.17+9.1),cwN3(vBx*0.17+17.3))-0.5)+0.28*uCell*(vec3(cwN3(vBx*0.62+3.0),cwN3(vBx*0.62+12.0),cwN3(vBx*0.62+21.0))-0.5);
+  float px=length(fwidth(vBx)),aA=px/(uCell*1.9),aB=px/(uCell*0.72);
+  vec3 vA=cwVor(wq/(uCell*1.9)+uSeedV); float eA=vA.y-vA.x;
+  vec3 vB=cwVor(wq/(uCell*0.72)+uSeedV*2.3); float eB=vB.y-vB.x;
+  float sA=1.0-smoothstep(0.028-aA,0.07+aA,eA),sB=1.0-smoothstep(0.03-aB,0.085+aB,eB),lodB=smoothstep(0.3,0.95,aB);
+  sA=mix(sA,0.1,smoothstep(0.35,1.0,aA)); sB=mix(sB,0.15,lodB);
+  float dome=mix(smoothstep(0.0,0.5,eB),0.6,lodB);
+  vec3 col=mix(uCa,uCb,0.55*vB.z+0.45*vA.z)*(0.94+0.06*dome);
+  col=mix(col,uCc,0.15*(1.0-smoothstep(0.0,0.3,eB))*(1.0-lodB)); col=mix(col,uCd,max(0.62*sA,0.3*sB));
+  cwHt=uCell*0.05*dome*(1.0-lodB); cwRough=mix(0.6,0.46,dome);`,
+  LOOSE: `
+  /* loose connective tissue (a drawn layer, not a source mesh): pale, soft, a few fine fibrous wisps, no fat lobules and
+     no cells; a thin grey fascia line along its border (the interface the needle crosses) */
+  float n1=cwN3(vBx*0.12+uSeedV),n2=cwN3(vBx*0.035+uSeedV*2.0),n3=cwN3(vBx*0.6+3.0);
+  vec3 wq=vBx+1.6*(vec3(cwN3(vBx*0.1+1.0),cwN3(vBx*0.1+9.1),cwN3(vBx*0.1+17.3))-0.5);
+  float r1=abs(cwN3(wq*vec3(0.22,1.5,1.3)+uSeedV)-0.5),r2=abs(cwN3(wq*vec3(1.2,1.3,0.3)+5.0)-0.5);   /* strands drawn out along the block and across it */
+  float px=length(fwidth(vBx)),lod=smoothstep(0.15,0.5,px);
+  float wisp=max(1.0-smoothstep(0.006,0.028+px*0.4,r1),0.7*(1.0-smoothstep(0.005,0.022+px*0.4,r2)))*(1.0-lod)*smoothstep(0.35,0.7,cwN3(vBx*0.2+uSeedV*1.7));
+  vec3 col=mix(uCa,uCb,0.4*n1+0.35*n2+0.25*n3); col=mix(col,uCc,0.32*wisp);
+  cwHt=0.025*n3+0.012*wisp; cwRough=0.5;
+  #ifdef CW_ZONE
+  { float dT=vLay.x*vLay.y,aa=max(fwidth(dT),0.01); float ln=1.0-smoothstep(uRim-aa,uRim+aa,dT); col=mix(col*mix(0.86,1.0,smoothstep(uRim,uRim+0.9,dT)),uCd,ln*0.9); cwRough=mix(cwRough,0.3,ln); cwHt*=1.0-ln; }
+  #endif`,
+  LOOSESURF: `
+  float n1=cwN3(vBx*0.35+uSeedV),n2=cwN3(vec3(vBx.x*0.5,vBx.y*2.6,vBx.z*0.8)+7.0);
+  vec3 col=mix(uCd,uCa,0.25+0.25*n1)*(0.95+0.07*n2); cwHt=0.05*n2; cwRough=0.33;`,
+  SEROSA: `
+  float n1=cwN3(vBx*0.22+uSeedV); vec3 col=mix(uCa,uCb,0.35*n1); cwRough=0.2; cwHt=0.04*cwN3(vBx*1.3);`,
+  MUSCUT: `
+  vec3 nb=normalize(vNb),tf=vec3(0.0),bf=vec3(0.0); float kf=1.0,wA=1.0,tl=0.0,cf=1.0;
+  #ifndef CW_NEUTRAL
+  { vec3 f=vFibD; float fl=length(f); f=fl>1e-4?f/fl:nb; cf=abs(dot(f,nb)); vec3 tp=f-nb*dot(f,nb); tl=length(tp); if(tl>1e-4){tf=tp/tl;bf=normalize(cross(nb,tf));}
+    kf=mix(1.0,1.0/max(cf,0.11),smoothstep(0.02,0.25,tl)); wA=smoothstep(0.22,0.5,cf); }
+  #endif
+  /* fascicles are round bundles along the fibre: cut end-on they are small polygons, cut along they are long streaks. The
+     stretch follows the true angle of the fibre to the face (1/cos, up to about nine times), so a muscle cut along its fibres
+     reads as grain and one cut across them as bundles; where the fibre lies in the face the cells follow the fibre lines
+     themselves (the foot point vPi is constant along a fibre line) */
+  vec3 q=vBx-tf*dot(vBx,tf)*(1.0-1.0/kf); q+=0.4*uCell*(vec3(cwN3(vBx*0.21+uSeedV),cwN3(vBx*0.21+8.0),cwN3(vBx*0.21+15.0))-0.5);   /* bundles of uneven size */
+  vec3 v1=cwVor(q/uCell+uSeedV); float e1=v1.y-v1.x;
+  vec3 v2=cwVor(q/(uCell*3.7)+uSeedV*1.7+3.1); float e2=v2.y-v2.x;
+  float a1=length(fwidth(q))/uCell;
+  #ifndef CW_NEUTRAL
+  if(wA<0.999){ vec3 qp=vPi*1.15; vec3 w1=cwVor(qp/uCell+uSeedV); vec3 w2=cwVor(qp/(uCell*3.7)+uSeedV*1.7+3.1);
+    e1=mix(w1.y-w1.x,e1,wA); v1.z=mix(w1.z,v1.z,wA); e2=mix(w2.y-w2.x,e2,wA); v2.z=mix(w2.z,v2.z,wA); a1=mix(length(fwidth(qp))/uCell,a1,wA); }
+  #endif
+  float lod=smoothstep(0.35,1.2,a1);
+  /* grain along the fibres where they lie in the face: fine streaks of light and dark; the bundle walls (perimysium) are thin pale lines */
+  float al=dot(vBx,tf),ac=dot(vBx,bf),inF=smoothstep(0.3,0.85,tl);
+  float gr=mix(0.5,0.55*cwN2(vec2(ac*5.5,al*0.45)+uSeedV.xy)+0.45*cwN2(vec2(ac*13.0,al*0.9)+7.0),inF*(1.0-smoothstep(0.03,0.12,a1)));
+  float p1=1.0-smoothstep(0.035-a1,0.05+a1,e1),p2=1.0-smoothstep(0.025-a1/3.7,0.035+a1/3.7,e2); p1=mix(p1,0.1,lod); p2=mix(p2,0.08,lod);
+  float fine=mix(0.5,0.6*cwN3(q*6.5)+0.4*cwN3(q*14.0+3.0),1.0-smoothstep(0.03,0.09,a1));
+  float dome=smoothstep(0.0,0.5,e1);
+  vec3 red=mix(uCa,uCb,0.7*v1.z+0.3*cwN3(vBx*0.09+uSeedV))*(0.9+0.12*dome)*(0.95+0.1*fine)*(0.93+0.14*gr)*mix(0.965,1.03,v2.z);
+  red=mix(red,red*vec3(0.72,0.6,0.62),0.5*smoothstep(0.6,0.95,cwN3(vBx*0.3+uSeedV*3.0))*(1.0-dome));
+  vec3 col=mix(red,uCc,max(0.18*p1,0.42*p2)); col*=1.0-0.1*p2*(1.0-lod)*smoothstep(0.0,0.08,e2);
+  float tw=smoothstep(0.32,0.7,vTen); col=mix(col,uCd*(0.93+0.1*fine),tw);
+  float dR=texture2D(uAtlas,vAt).r*3.0,aR=max(fwidth(dR),0.02),rim=1.0-smoothstep(uRim-aR,uRim+aR,dR);
+  col*=mix(0.84,1.0,smoothstep(uRim,uRim+1.1,dR)); col=mix(col,uCe,rim*0.9);
+  cwHt=(1.0-rim)*(1.0-tw)*(1.0-lod)*uCell*(0.07*dome*(1.0-0.6*inF)+0.02*(gr-0.5)*inF); cwRough=mix(0.42,0.36,rim);`,
+  BONEOUT: `
+  float big=cwN3(vBx*0.11),mid=cwN3(vBx*0.42+3.0),fine=0.6*cwN3(vBx*1.35)+0.4*cwN3(vBx*3.1+5.0);
+  vec3 col=uCa*(1.0-(0.06*(big-0.5)+0.05*(mid-0.5)+0.06*(fine-0.5))); cwHt=0.05*fine+0.10*mid; cwRough=0.76;`,
+  BONECUT: `
+  vec2 vC=vFa; vec2 df=texture2D(uAtlas,vAt).rg; float dF=df.r*3.0,dC=df.g*16.0,px=max(length(dFdx(vC)),length(dFdy(vC)));
+  /* compact rim: thin (about half to one millimetre), pale grey-white, a little uneven. Under it the marrow: deep red, mottled,
+     seen through a fine lattice of pale trabeculae (cells about a third to two thirds of a millimetre), denser just under the rim */
+  float rimT=mix(0.45,0.95,cwF2(vC*0.13+2.0))*mix(0.85,1.15,cwN2(vC*0.035+9.0));
+  float deep=max(dC-rimT,0.0),nearRim=1.0-smoothstep(0.2,1.6,deep),centre=smoothstep(1.5,8.0,deep);
+  vec2 q=vC+0.3*vec2(cwN2(vC*1.15),cwN2(vC*1.15+19.0))+0.9*vec2(cwN2(vC*0.2+4.0),cwN2(vC*0.2+31.0));
+  float c1=0.62,c2=0.36; vec3 v1=cwVor2(q/c1),v2=cwVor2((q+vec2(5.3,1.7))/c2); float e1=(v1.y-v1.x)*c1,e2=(v2.y-v2.x)*c2;
+  float keep=smoothstep(0.2,0.42,cwN2(q*0.8+90.0)+0.35*nearRim-0.08*centre)*smoothstep(0.1,0.3,v1.z+0.5*nearRim);
+  float w1=(mix(0.028,0.07,cwN2(vC*0.6+40.0))+0.05*nearRim+0.1*exp(-deep/0.25))*keep;
+  float w2=mix(0.02,0.045,cwN2(vC*0.9+70.0))*(0.2+0.8*nearRim)*smoothstep(0.34,0.6,cwN2(q*1.3+7.0));
+  float aa=max(px*0.8,0.01);
+  float t1=(1.0-smoothstep(w1-aa,w1+aa,e1))*step(0.004,w1),t2=(1.0-smoothstep(w2-aa,w2+aa,e2))*step(0.004,w2);
+  float trab=max(t1,t2*0.8); float mean=clamp(1.4*w1/c1+1.0*w2/c2,0.0,0.7),lod=smoothstep(0.5*c2,1.1*c1,px); trab=mix(trab,mean,lod);
+  float tone=cwF2(vC*0.075+5.0),tone2=cwF2(vC*0.33+13.0);
+  vec3 mar=mix(uCc,uCd,clamp(0.15+0.7*tone+0.35*(tone2-0.5)+0.25*nearRim-0.2*centre,0.0,1.0));
+  mar*=(0.95+0.07*v1.z)*mix(1.03,0.9,centre)*(0.94+0.12*cwN2(vC*2.4+21.0));
+  mar=mix(mar,mar*vec3(0.78,0.72,0.76),0.35*smoothstep(0.55,0.9,cwN2(vC*0.2+55.0)));
+  vec3 tr=mix(uCb,mar,0.62)*(0.94+0.1*cwN2(vC*3.0));
+  vec3 col=mix(mar,tr,trab*0.8);
+  float aa2=max(px*0.9,0.04),rim=1.0-smoothstep(rimT-aa2,rimT+aa2,dF);
+  vec3 comp=uCa*(0.955+0.06*cwN2(vC*2.2))*mix(0.86,1.0,smoothstep(0.0,rimT,dF));
+  col=mix(col,comp,rim); cwRough=mix(0.4,0.7,max(trab,rim)); cwHt=0.04*max(trab*0.8,rim)*(1.0-lod);`,
+  DISCOUT: `
+  float n1=cwN3(vBx*0.5+uSeedV); vec3 col=mix(uCa,uCb,0.5*n1); cwRough=0.3;`,
+  DISCCUT: `
+  vec2 df=texture2D(uAtlas,vAt).rg; float dC=df.g*16.0;
+  float ann=1.0-smoothstep(3.2,6.5,dC),ring=0.5+0.5*sin(dC*8.5+2.2*cwN2(vFa*0.35));
+  vec3 col=mix(uCa,uCb,ann)*(1.0-0.13*ann*ring)*(0.96+0.06*cwN2(vFa*1.7));
+  col=mix(col,uCc,(1.0-smoothstep(0.1,0.3,df.r*3.0))*0.6); cwRough=mix(0.24,0.36,ann); cwHt=0.05*ann*ring;`,
+  LUNGOUT: `
+  float n1=cwN3(vBx*0.3+uSeedV),n2=cwN3(vBx*1.4); vec3 col=mix(uCa,uCb,0.4*n1)*(0.96+0.06*n2); cwRough=0.3; cwHt=0.04*n2;`,
+  LUNGCUT: `
+  float lod=smoothstep(0.14,0.42,length(fwidth(vBx))/0.85); vec3 v=cwVor(vBx/0.85+uSeedV); float e=mix(smoothstep(0.0,0.3,v.y-v.x),0.6,lod),big=cwN3(vBx*0.22+uSeedV);
+  vec3 col=mix(uCa,uCb,mix(v.z,0.5,lod)*0.6+0.25*big)*(0.89+0.13*e);
+  float dR=texture2D(uAtlas,vAt).r*3.0; col=mix(col,uCc,(1.0-smoothstep(0.12,0.3,dR))*0.85); cwRough=0.62; cwHt=0.05*e*(1.0-lod);`,
+  SHEET: `
+  float n1=cwN3(vBx*0.4+uSeedV),n2=cwN3(vec3(vBx.x*2.4,vBx.y*0.5,vBx.z*0.8)+3.0);
+  vec3 col=mix(uCa,uCb,0.4*n1)*(0.93+0.1*n2); cwRough=0.36; cwHt=0.05*n2;`,
+  CORDOUT: `
+  float n1=cwN3(vec3(vBx.x*0.12,vBx.y*2.2,vBx.z*2.2)+uSeedV); vec3 col=uCa*(0.93+0.09*n1); cwRough=0.42;`,
+  CORDCUT: `
+  vec2 p=vCn; p.x=abs(p.x);
+  float dv=length((p-vec2(0.30,-0.24))/vec2(0.21,0.27))-1.0;
+  vec2 pd=p-vec2(0.24,0.30); pd=vec2(pd.x*0.94-pd.y*0.34,pd.x*0.34+pd.y*0.94); float dd=length(pd/vec2(0.085,0.36))-1.0;
+  float db=max(p.x-0.30,abs(p.y+0.03)-0.085)*5.0;
+  float gg=min(min(dv,dd),db),grey=1.0-smoothstep(-0.16,0.14,gg);
+  vec3 col=mix(uCa,uCb,grey)*(0.95+0.07*cwN3(vBx*6.0));
+  col=mix(col,uCc,1.0-smoothstep(0.025,0.06,length(vCn+vec2(0.0,0.03))));
+  col*=mix(1.0,0.84,smoothstep(0.80,1.0,length(vCn))); cwRough=0.4;`,
+  DEP: `
+  /* local anaesthetic: a matte, translucent, mottled pool that thins to nothing at its edge; no gloss */
+  float n1=cwF3(vBx*0.15+uSeedV),n2=cwN3(vBx*0.5+7.0),n3=cwN3(vBx*1.6+2.0);
+  vec3 col=mix(uCa,uCb,smoothstep(0.2,0.8,n1)); col=mix(col,uCc,0.25*smoothstep(0.5,0.95,n2)+0.08*n3);
+  #ifdef CW_CUTFACE
+  diffuseColor.a*=0.86;
+  #else
+  diffuseColor.a*=0.55;
+  #endif
+  diffuseColor.a*=smoothstep(0.0,1.4,vThick+0.05)*(0.85+0.15*n2); cwRough=0.62; cwHt=0.04*n2+0.02*n3;`,
+};
+const FS_END = `
+if(uFade<0.999){float th=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))));if(th>uFade)discard;}
+gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(dot(gl_FragColor.rgb,vec3(0.3,0.59,0.11)))*0.5+uGhostCol*0.12,uDim);
+gl_FragColor.rgb+=uLit*vec3(0.22,0.17,0.03);
+if(uGhost>0.5){float fr=1.0-abs(dot(normalize(normal),normalize(vViewPosition)));gl_FragColor=vec4(mix(gl_FragColor.rgb,uGhostCol,0.55),uGhostOp*(0.5+2.2*fr*fr));}
+`;
+const col = h => new THREE.Color(h);
+function seedVec(s) { let x = 0; for (const c of String(s)) x = (x * 31 + c.charCodeAt(0)) >>> 0; return new THREE.Vector3((x % 97) / 7.3, ((x >> 7) % 89) / 6.1, ((x >> 13) % 83) / 5.7); }
+/* kind: a key of FS_KIND. o: { c: [hex...] (uCa..uCe), cell, rim, seed, defs: {...}, coat, side, po (polygon offset), transparent } */
+function tissue(kind, G, L, o = {}) {
+  const P = { color: '#ffffff', roughness: 0.6, metalness: 0, side: o.side || THREE.FrontSide, transparent: !!o.transparent, depthWrite: !o.transparent };
+  if (o.po) Object.assign(P, { polygonOffset: true, polygonOffsetFactor: -o.po, polygonOffsetUnits: -o.po * 2 });
+  const m = o.coat ? new THREE.MeshPhysicalMaterial(Object.assign(P, { clearcoat: o.coat, clearcoatRoughness: o.coatRough == null ? 0.35 : o.coatRough })) : new THREE.MeshStandardMaterial(P);
+  const c = o.c || [], U = Object.assign({}, G.shared, L.u, {
+    uCa: { value: col(c[0] || '#fff') }, uCb: { value: col(c[1] || c[0] || '#fff') }, uCc: { value: col(c[2] || '#fff') }, uCd: { value: col(c[3] || '#fff') }, uCe: { value: col(c[4] || '#fff') },
+    uCell: { value: o.cell || 1 }, uRim: { value: o.rim || 0.3 }, uSeedV: { value: seedVec(o.seed || kind) }, uShown: { value: o.shown || G.noShown }, uShownN: { value: 0 } }, o.uni || {});
+  const defs = Object.assign({ ['CW_K_' + kind]: 1 }, o.defs || {});
+  m.defines = Object.assign({}, m.defines, defs); m.userData.U = U; m.userData.cw = kind;
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>' + VS_PARS).replace('#include <begin_vertex>', '#include <begin_vertex>' + VS_MAIN);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + FS_PARS)
+      .replace('#include <color_fragment>', '#include <color_fragment>\n{' + FS_KIND[kind] + '\n diffuseColor.rgb=col; }')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=cwRough;')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+#ifndef CW_NOBEVEL
+{ vec3 bn=vec3(cwEdge(vBx),0.0); bn-=vNb*dot(bn,vNb); normal=normalize(normal+normalMatrix*bn*0.85); }
+#endif
+if(cwHt!=0.0) normal=cwBump(normal,cwHt);`)
+      .replace('#include <clearcoat_normal_fragment_maps>', '#include <clearcoat_normal_fragment_maps>\n#ifdef USE_CLEARCOAT\nclearcoatNormal=normalize(mix(clearcoatNormal,normal,0.7));\n#endif')
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>' + FS_END);
+  };
+  m.customProgramCacheKey = () => 'cw' + VER + ':' + Object.keys(defs).sort().join(',') + (o.coat ? ':c' : '');
+  return m;
+}
+/* outer surface of a muscle: the fibre material of assets/musclefibre.js (fibre lines along the true fibre direction), plus the
+   parting shift and the shared ghost, dim and fade of this module */
+function muscleOuter(rec, G, L, R) {
+  const dirn = rec.fibre && rec.fibre.status === 'directional';
+  const m = muscleFibreMaterial({ key: rec.id, status: dirn ? 'directional' : 'neutral', seed: seedVec(rec.id).x, colour: rec.colour || '#B4574C', strict_ok: true }, { colour: rec.colour || '#B4574C', quality: G.narrow ? 'low' : 'high', contrast: 1.05 });
+  const inner = m.onBeforeCompile, key0 = m.customProgramCacheKey ? m.customProgramCacheKey() : '', U = Object.assign({}, G.shared, L.u, { uLit: R ? R.uLit : { value: 0 }, uFade: R ? R.uFade : { value: 1 } });
+  m.defines = Object.assign({}, m.defines, { CW_PART: 1 }); m.userData.U = U; m.userData.cw = 'MUSOUT';
+  m.onBeforeCompile = (sh, r) => {
+    inner(sh, r); Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aPart; attribute vec3 aPartDn; uniform vec3 uPartAmt;\nfloat cwFront(float s,float dn){return s*smoothstep(0.0,1.0,clamp((s*1.9-dn)/0.9,0.0,1.0));}')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.z+=aPart.x*cwFront(uPartAmt.x,aPartDn.x)+aPart.y*cwFront(uPartAmt.y,aPartDn.y)+aPart.z*cwFront(uPartAmt.z,aPartDn.z);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uGhost,uGhostOp,uDim,uFade,uLit; uniform vec3 uGhostCol;').replace('#include <dithering_fragment>', '#include <dithering_fragment>' + FS_END);
+  };
+  m.customProgramCacheKey = () => 'cw' + VER + ':mo:' + key0;
+  return m;
+}
+
+/* ====================================================================================================================
+   4. DRAWN OBJECTS: our own generic probe and needle (no maker's shape), nerve tubes
+   ==================================================================================================================== */
+/* A plain linear probe: lens face of the manifest's footprint (len x wid), moulded housing, cable stub. Local frame: x along the
+   long axis, y across, z away from the skin; z = 0 is the lens face. No orientation mark unless the manifest states one. */
+function probeGeometry(len, wid, marker) {
+  /* the shape of a small linear probe: a flat head a little wider than its footprint, a short neck, a hand-sized handle with a
+     rounded end, then the cable. z, half length, half width, squareness (2 = ellipse, higher = squarer) */
+  const hl = len / 2, hw = wid / 2, hL = Math.max(hl * 0.74, 13), hW = Math.max(hw + 4.2, 8.5), S = [
+    [0, hl - 0.5, hw - 0.5, 9], [0.5, hl, hw, 9], [2.6, hl + 0.3, hw + 0.4, 9], [3.4, hl + 1.6, hw + 1.9, 7.5], [7, hl + 2.1, hw + 2.4, 6.5], [12, hl + 2.0, hw + 2.5, 6],
+    [15, hl + 1.2, hw + 2.1, 5.5], [20, hl * 0.6, hw + 1.5, 4.2], [27, hL * 0.94, hW * 0.86, 3.4], [40, hL, hW, 3.1], [60, hL * 0.97, hW * 0.97, 3], [76, hL * 0.82, hW * 0.86, 2.8],
+    [85, hL * 0.5, hW * 0.56, 2.3], [89, hL * 0.2, hW * 0.24, 2], [90.5, 1.2, 1.2, 2]];
+  const NR = 64, NS = 44, P = [], I = [], zs = [], cr = (a, b, c, d, t) => 0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
+  const at = (k, t) => { const i0 = Math.max(0, k - 1), i3 = Math.min(S.length - 1, k + 2); return [0, 1, 2, 3].map(j => cr(S[i0][j], S[k][j], S[k + 1][j], S[i3][j], t)); };
+  for (let r = 0; r < NR; r++) { const f = r / (NR - 1) * (S.length - 1), k = Math.min(S.length - 2, Math.floor(f)); let [z, a, b, n] = at(k, f - k); if (k < 2) { const t = f - k; z = S[k][0] + (S[k + 1][0] - S[k][0]) * t; a = S[k][1] + (S[k + 1][1] - S[k][1]) * t; b = S[k][2] + (S[k + 1][2] - S[k][2]) * t; n = 9; }
+    zs.push(z); for (let s = 0; s < NS; s++) { const th = s / NS * Math.PI * 2, c = Math.cos(th), sn = Math.sin(th), e = 2 / Math.max(2, n); P.push(Math.sign(c) * Math.pow(Math.abs(c), e) * a, Math.sign(sn) * Math.pow(Math.abs(sn), e) * b, z); } }
+  for (let r = 0; r < NR - 1; r++) for (let s = 0; s < NS; s++) { const a = r * NS + s, b = r * NS + (s + 1) % NS, c = a + NS, d = b + NS; I.push(a, b, c, b, d, c); }
+  const c0 = P.length / 3; P.push(0, 0, 0); for (let s = 0; s < NS; s++) I.push(c0, (s + 1) % NS, s);   /* lens face */
+  const c1 = P.length / 3; P.push(0, 0, zs[NR - 1]); for (let s = 0; s < NS; s++) I.push(c1, (NR - 1) * NS + s, (NR - 1) * NS + (s + 1) % NS);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals();
+  let split = 0; while (split < NR && zs[split] < 2.9) split++;
+  const nBody = (NR - 1) * NS * 6, nLens = (split - 1) * NS * 6;
+  g.addGroup(0, nLens, 1); g.addGroup(nLens, nBody - nLens, 0); g.addGroup(nBody, NS * 3, 1); g.addGroup(nBody + NS * 3, NS * 3, 0);
+  g.computeBoundingSphere(); g.userData.top = 90.5; void marker;
+  return g;
+}
+function probeObject(len, wid, marker, stage, fade) {
+  const body = new THREE.MeshPhysicalMaterial({ color: stage === 'paper' ? '#D9DDE3' : '#E2E5EA', roughness: 0.46, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.4, transparent: !!fade });
+  /* moulded head a touch greyer than the handle, one seam, a few grip lines; with fade, only the head is drawn solid and the
+     handle fades out, as a picture would crop it */
+  body.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vPz;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPz=position.z;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vPz;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n{float nose=1.0-smoothstep(14.6,15.2,vPz);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.74,0.77,0.82),nose);float seam=1.0-smoothstep(0.05,0.3,abs(vPz-15.3));float gz=abs(fract(vPz/3.4)-0.5)*3.4;float grip=(1.0-smoothstep(0.16,0.4,gz))*step(33.0,vPz)*step(vPz,62.0);diffuseColor.rgb*=1.0-0.4*seam-0.13*grip;}')
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n' + (fade ? 'gl_FragColor.a*=1.0-smoothstep(' + fade[0].toFixed(1) + ',' + fade[1].toFixed(1) + ',vPz);' : ''));
+  };
+  body.customProgramCacheKey = () => 'cw-probe' + (fade ? fade.join('-') : '');
+  const lens = new THREE.MeshStandardMaterial({ color: '#4A4F58', roughness: 0.55, metalness: 0 });
+  const o = new THREE.Group(), m = new THREE.Mesh(probeGeometry(len, wid, marker), [body, lens]); o.add(m);
+  const cable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 89), new THREE.Vector3(0, 0.6, 104), new THREE.Vector3(0, 3, 118), new THREE.Vector3(0, 8, 130)]), 20, 2.4, 12, false), new THREE.MeshStandardMaterial({ color: '#C9CDD4', roughness: 0.6 }));
+  if (!fade) o.add(cable); o.userData.mats = [body, lens, cable.material]; o.userData.cable = cable;
+  if (marker) { const mk = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.2, 9), new THREE.MeshStandardMaterial({ color: '#2F7BD0', roughness: 0.5 })); mk.position.set((marker.end === 'u-' ? -1 : 1) * (len / 2 + 1.7), 0, 10); o.add(mk); o.userData.mats.push(mk.material); }
+  return o;
+}
+/* A plain block needle: steel shaft with a bevelled tip, clear hub with small wings, coloured cap. Local frame: z from the tip (0)
+   to the hub. No depth marks unless asked for: nothing on the figure is a measurement. */
+function needleObject(shaftLen, o = {}) {
+  const r = o.r || 0.62, NS = 14, P = [], I = [], zr = [0, 1.6, 3.2, shaftLen];
+  for (let k = 0; k < zr.length; k++) for (let s = 0; s < NS; s++) { const th = s / NS * Math.PI * 2, x = Math.cos(th) * r, y = Math.sin(th) * r; P.push(x, y, k === 0 ? zr[0] + (1 + y / r) * 1.35 : zr[k]); }
+  for (let k = 0; k < zr.length - 1; k++) for (let s = 0; s < NS; s++) { const a = k * NS + s, b = k * NS + (s + 1) % NS, c = a + NS, d = b + NS; I.push(a, b, c, b, d, c); }
+  const c0 = P.length / 3; P.push(0, 0, 1.35); for (let s = 0; s < NS; s++) I.push(c0, (s + 1) % NS, s);
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); sg.setIndex(I); sg.computeVertexNormals();
+  const U = { uIn: { value: 0 }, uMarks: { value: o.marks ? 1 : 0 }, uTint: { value: col(o.tint || '#8E97A6') } };
+  const steel = new THREE.MeshStandardMaterial({ color: o.grey ? '#9AA1AC' : '#D5D9E0', roughness: 0.3, metalness: o.grey ? 0.2 : 0.75, transparent: !!o.grey, opacity: o.grey ? 0.8 : 1 });
+  steel.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vNz;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvNz=position.z;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vNz;uniform float uIn,uMarks;uniform vec3 uTint;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n{float ins=1.0-smoothstep(uIn-0.4,uIn+0.4,vNz);diffuseColor.rgb=mix(diffuseColor.rgb,uTint,0.55*ins);float mk=uMarks*step(8.0,vNz)*(1.0-smoothstep(0.35,0.5,abs(fract(vNz/10.0)-0.5)*10.0-4.6+0.5));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.02),mk);}')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,0.6,1.0-smoothstep(uIn-0.4,uIn+0.4,vNz));'); };
+  steel.customProgramCacheKey = () => 'cw-needle' + VER;
+  const g = new THREE.Group(), shaft = new THREE.Mesh(sg, steel); g.add(shaft);
+  /* where tissue hides the shaft it still shows through, pale: the needle can be followed through every layer */
+  const ghost = new THREE.ShaderMaterial({ uniforms: { uIn: U.uIn, uOp: { value: o.grey ? 0.3 : 0.58 }, uCol: { value: col(o.grey ? '#AEB6C2' : '#EEF2F8') } }, transparent: true, depthWrite: false, depthFunc: THREE.GreaterDepth,
+    vertexShader: 'varying float vNz;varying vec3 vN;void main(){vNz=position.z;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.0);mv.xyz*=1.0-0.45/max(length(mv.xyz),1.0);gl_Position=projectionMatrix*mv;}',
+    fragmentShader: 'uniform float uIn,uOp;uniform vec3 uCol;varying float vNz;varying vec3 vN;void main(){if(vNz>uIn+0.3)discard;float e=0.62+0.38*abs(normalize(vN).z);gl_FragColor=vec4(uCol*e,uOp);}' });
+  const gm = new THREE.Mesh(sg, ghost); gm.renderOrder = 30; g.add(gm);
+  const hubM = new THREE.MeshPhysicalMaterial({ color: o.grey ? '#B9C0CC' : '#EEF3F8', roughness: 0.18, metalness: 0, transparent: true, opacity: o.grey ? 0.5 : 0.72, clearcoat: 0.5, clearcoatRoughness: 0.2, depthWrite: true });
+  const capM = new THREE.MeshStandardMaterial({ color: o.grey ? '#8A919C' : (o.cap || '#F6B92B'), roughness: 0.42 });
+  const rot = m => { m.rotation.x = Math.PI / 2; return m; };
+  const cone = rot(new THREE.Mesh(new THREE.CylinderGeometry(2.5, 1.25, 12, 20), hubM)); cone.position.z = shaftLen + 5.5;
+  const collar = rot(new THREE.Mesh(new THREE.CylinderGeometry(2.9, 2.9, 2.2, 20), hubM)); collar.position.z = shaftLen + 12.4;
+  const wings = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.9, 4.6), hubM); wings.position.z = shaftLen + 8.2;
+  const cap = rot(new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.7, 6.5, 20), capM)); cap.position.z = shaftLen + 16.6;
+  g.add(cone, collar, wings, cap); g.userData = { U, len: shaftLen, hubAt: shaftLen + 9, mats: [steel, hubM, capM, ghost], geos: [sg, cone.geometry, collar.geometry, wings.geometry, cap.geometry] };
+  return g;
+}
+function tubeGeometry(lines, rad, segs = 8) {
+  const P = [], I = [];
+  for (const line of lines) {
+    const n = line.length; if (n < 2) continue; const base = P.length / 3, T = new THREE.Vector3(), N = new THREE.Vector3(0, 0, 1), B = new THREE.Vector3();
+    for (let i = 0; i < n; i++) {
+      T.copy(line[Math.min(i + 1, n - 1)]).sub(line[Math.max(i - 1, 0)]).normalize(); if (Math.abs(T.dot(N)) > 0.95) N.set(1, 0, 0); B.crossVectors(T, N).normalize(); N.crossVectors(B, T).normalize();
+      for (let j = 0; j < segs; j++) { const an = j / segs * Math.PI * 2, c = Math.cos(an) * rad, s = Math.sin(an) * rad; P.push(line[i].x + N.x * c + B.x * s, line[i].y + N.y * c + B.y * s, line[i].z + N.z * c + B.z * s); }
+      if (i < n - 1) for (let j = 0; j < segs; j++) { const a = base + i * segs + j, b = base + i * segs + (j + 1) % segs, c = a + segs, d = b + segs; I.push(a, b, c, b, d, c); }
+    }
+    /* closed ends: a cut nerve shows its round face on the cut */
+    for (const [i, flip] of [[0, false], [n - 1, true]]) { const c = P.length / 3; P.push(line[i].x, line[i].y, line[i].z); for (let j = 0; j < segs; j++) { const a = base + i * segs + j, b = base + i * segs + (j + 1) % segs; if (flip) I.push(c, a, b); else I.push(c, b, a); } }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+}
+function dashLines(pts, dash = 2.4, gap = 1.6) {
+  const out = []; let cur = [], s = 0, on = true;
+  for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], L = a.distanceTo(b); let u = 0;
+    while (u < L - 1e-6) { const lim = on ? dash : gap, st = Math.min(lim - s, L - u); if (on && !cur.length) cur.push(a.clone().lerp(b, u / L)); u += st; s += st; if (on) cur.push(a.clone().lerp(b, u / L)); if (s >= lim - 1e-6) { if (on && cur.length > 1) out.push(cur); cur = []; s = 0; on = !on; } } }
+  if (on && cur.length > 1) out.push(cur); return out;
+}
+/* keep the parts of a polyline that lie inside any of the rectangles [u0, u1, v0, v1] */
+function clipLine(pts, rects, proud = 0) {
+  const inside = p => rects.some(r => p.x >= r[0] && p.x <= r[1] && p.y >= r[2] && p.y <= r[3]), out = []; let run = [];
+  const fine = []; for (let i = 0; i < pts.length - 1; i++) { const n = Math.max(1, Math.ceil(pts[i].distanceTo(pts[i + 1]) / 0.3)); for (let k = 0; k < n; k++) fine.push(pts[i].clone().lerp(pts[i + 1], k / n)); } fine.push(pts[pts.length - 1]);
+  const close = () => { if (run.length > 1) { if (proud > 0) { const a = run[0].clone().sub(run[1]).normalize(), b = run[run.length - 1].clone().sub(run[run.length - 2]).normalize(); run.unshift(run[0].clone().addScaledVector(a, proud)); run.push(run[run.length - 1].clone().addScaledVector(b, proud)); } out.push(run); } run = []; };
+  for (const p of fine) { if (inside(p)) run.push(p); else close(); } close(); return out;
+}
+
+/* ====================================================================================================================
+   5. STYLES (the furniture follows assets/blockscene3d.js: dark stage, labels on leader lines)
+   ==================================================================================================================== */
+const CSS = `.cw3d{--cw-bg:#0B1020;--cw-ink:#E9EEF8;--cw-mute:#AEB9D0;--cw-dim:#8A96B0;--cw-line:rgba(255,255,255,.2);--cw-panel:rgba(255,255,255,.05);--cw-lab:rgba(8,14,30,.9);--cw-labink:#fff;--cw-leader:#DCE4F5;--cw-acc:#F6B92B;--cw-accink:#FFD27A;
+background:var(--cw-bg);color:var(--cw-ink);border-radius:14px;overflow:hidden;font:14px/1.5 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.45);max-width:100%}
+.cw3d.cw3d-paper{--cw-bg:#FBFAF7;--cw-ink:#1B2233;--cw-mute:#4A5568;--cw-dim:#6B7588;--cw-line:rgba(20,30,60,.22);--cw-panel:rgba(20,30,60,.05);--cw-lab:rgba(255,255,255,.94);--cw-labink:#141B2D;--cw-leader:#2B3550;--cw-acc:#B97A00;--cw-accink:#8A5A00;box-shadow:0 6px 24px rgba(20,30,60,.16);border:1px solid rgba(20,30,60,.12)}
+.cw3d *{box-sizing:border-box}
+.cw3d [hidden]{display:none!important}
+.cw3d-cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px 9px;border-bottom:1px solid var(--cw-line)}
+.cw3d-t{font-size:16px;font-weight:800;color:var(--cw-labink);margin:0;line-height:1.25}
+.cw3d-sub{flex:1 1 100%;font-size:12.5px;color:var(--cw-mute);margin:0}
+.cw3d-tag{display:inline-block;font:700 10px/1 "DM Mono",ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em;padding:4px 7px;border-radius:999px;background:var(--cw-panel);color:var(--cw-ink);border:1px solid var(--cw-line);white-space:nowrap;vertical-align:middle}
+.cw3d-tag.warn{background:#F4B63F;color:#2A1A00;border-color:#F4B63F}.cw3d-tag.ill{background:#8B6CF6;color:#fff;border-color:#8B6CF6}
+.cw3d-stage{position:relative;height:clamp(430px,71vh,740px);background:radial-gradient(ellipse at 56% 46%,#1A2542,#0B1020 74%);touch-action:none;outline:none;overflow:hidden}
+.cw3d-paper .cw3d-stage{background:radial-gradient(ellipse at 56% 46%,#FFFFFF,#F1EFEA 82%)}
+.cw3d-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--cw-acc)}
+.cw3d-stage canvas.cw3d-gl{display:block;width:100%;height:100%;cursor:grab}.cw3d-stage canvas.cw3d-gl:active{cursor:grabbing}
+.cw3d-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.cw3d-lines .zoom{stroke:var(--cw-leader);stroke-width:1;opacity:.75;fill:none}.cw3d-lines .wedge{fill:var(--cw-leader);opacity:.07}
+.cw3d-lines .ld{stroke:var(--cw-leader);stroke-width:1.1;fill:none;opacity:.9}.cw3d-lines .dot{fill:var(--cw-leader)}.cw3d-lines .ld.on,.cw3d-lines .dot.on{stroke:var(--cw-acc);fill:var(--cw-acc)}.cw3d-lines .ld.on{fill:none;stroke-width:1.6}
+.cw3d-still{position:absolute;left:12px;top:12px;width:min(27%,300px);margin:0;z-index:2;border:1.5px solid var(--cw-leader);border-radius:3px;background:#141C33;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.cw3d-paper .cw3d-still{background:#fff;border-color:#1F2A4D;box-shadow:0 3px 12px rgba(20,30,60,.18)}
+.cw3d-still{transition:width .55s ease,left .55s ease,top .55s ease,transform .55s ease}.cw3d-still.hl{width:min(60%,660px);left:50%;top:47%;transform:translate(-50%,-50%)}.cw3d-narrow .cw3d-still.hl{width:92%;left:50%;top:44%}
+@media (prefers-reduced-motion:reduce){.cw3d-still{transition:none}}
+.cw3d-still canvas,.cw3d-still img{display:block;width:100%;height:auto}
+.cw3d-still.hl i{border-color:var(--cw-acc);border-width:2px;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.cw3d-still i{position:absolute;border:1.5px solid var(--cw-leader);border-radius:1px;pointer-events:none}.cw3d-paper .cw3d-still i{border-color:#1F2A4D}
+.cw3d-still figcaption{font-size:10.5px;line-height:1.3;color:var(--cw-mute);padding:4px 7px 5px;border-top:1px solid var(--cw-line)}
+.cw3d-labs{position:absolute;inset:0;pointer-events:none;z-index:4}
+.cw3d-lab{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;font:700 12px/1.2 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color:var(--cw-labink);background:var(--cw-lab);border:0;border-radius:5px;padding:4px 7px;white-space:normal;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.cw3d-lab.l{border-right:3px solid var(--cw-leader)}.cw3d-lab.r{border-left:3px solid var(--cw-leader)}.cw3d-lab.t{border-bottom:3px solid var(--cw-leader)}.cw3d-lab.b{border-top:3px solid var(--cw-leader)}
+.cw3d-lab.on{border-color:var(--cw-acc);box-shadow:0 0 0 1.5px var(--cw-acc),0 2px 8px rgba(0,0,0,.28)}
+.cw3d-lab small{display:block;font:600 9.5px/1.2 "DM Mono",ui-monospace,monospace;color:var(--cw-accink);letter-spacing:.02em;margin-top:2px}
+.cw3d-num{position:absolute;left:0;top:0;pointer-events:none;font:800 13px/1 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color:#2A2010;text-shadow:0 0 3px #FFF6DC,0 0 3px #FFF6DC,0 0 2px #FFF6DC,0 0 2px #FFF6DC;white-space:nowrap}
+.cw3d-comp{position:absolute;left:44px;bottom:10px;width:128px;height:128px;pointer-events:none;overflow:visible;z-index:2}
+.cw3d-comp text{font:700 10px/1 "DM Mono",ui-monospace,monospace;fill:var(--cw-ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--cw-bg);stroke-width:3px;stroke-linejoin:round}
+.cw3d-comp line{stroke:var(--cw-dim);stroke-width:1.4;stroke-linecap:round}.cw3d-comp .far{opacity:.45}
+.cw3d-side{position:absolute;right:10px;top:8px;margin:0;font:700 10.5px/1.3 "DM Mono",ui-monospace,monospace;letter-spacing:.03em;color:var(--cw-accink);background:var(--cw-lab);padding:4px 8px;border-radius:6px;pointer-events:none;z-index:2;max-width:46%;text-align:right}
+.cw3d-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--cw-mute);font-size:13px;text-align:center;padding:20px;z-index:5}
+.cw3d-sleep,.cw3d-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:6;background:var(--cw-bg)}.cw3d-sleep[hidden]{display:none}
+.cw3d-tour{margin:10px 12px 0;padding:9px 12px;border-radius:10px;background:rgba(246,185,43,.10);border:1px solid rgba(246,185,43,.4)}
+.cw3d-trow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.cw3d-tn{font:800 13px/1.2 inherit;color:var(--cw-accink);margin-right:4px;min-width:92px}
+.cw3d-tcap{margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--cw-labink);font-weight:600;min-height:2.8em}.cw3d-tcap small{display:block;font-size:11.5px;font-weight:500;color:var(--cw-mute);margin-top:2px}
+.cw3d-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 12px 0;margin:0}
+.cw3d-bar>span{font:700 10.5px/1 "DM Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--cw-dim);margin-right:2px;min-width:54px}
+.cw3d button.cw3d-b{background:var(--cw-panel);color:var(--cw-ink);border:1px solid var(--cw-line);border-radius:999px;padding:6px 11px;font:600 12.5px/1.1 inherit;cursor:pointer;min-height:32px}
+.cw3d button.cw3d-b[aria-pressed=true]{background:var(--cw-labink);color:var(--cw-bg);border-color:var(--cw-labink)}
+.cw3d button.cw3d-b.go{background:#F6B92B;color:#1D1400;border-color:#F6B92B;font-weight:800}
+.cw3d button.cw3d-b:disabled{opacity:.4;cursor:default}
+.cw3d button.cw3d-chip{display:inline-flex;align-items:center;gap:6px}.cw3d button.cw3d-chip i{width:11px;height:11px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(128,128,128,.5)}
+.cw3d button.cw3d-chip em{font:600 9.5px/1 "DM Mono",ui-monospace,monospace;font-style:normal;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
+.cw3d button.cw3d-chip[data-s=ghost]{border-style:dashed}.cw3d button.cw3d-chip[data-s=ghost] i{opacity:.4}.cw3d button.cw3d-chip[data-s=hidden]{opacity:.55;text-decoration:line-through}.cw3d button.cw3d-chip[data-s=hidden] i{background:transparent!important}
+.cw3d button:focus-visible,.cw3d summary:focus-visible,.cw3d input:focus-visible{outline:2px solid var(--cw-acc);outline-offset:2px}
+.cw3d-rng{flex:1 1 180px;min-width:120px;max-width:420px;accent-color:#F6B92B;height:28px}
+.cw3d-ncap{flex:1 1 100%;margin:2px 0 0;font-size:13.5px;line-height:1.4;color:var(--cw-labink);font-weight:600;min-height:1.4em}.cw3d-ncap small{font-weight:500;color:var(--cw-mute);font-size:11.5px}
+.cw3d-capn{margin:12px 14px 0;font-size:12.5px;line-height:1.45;color:var(--cw-ink)}.cw3d-capn b{color:var(--cw-accink)}
+.cw3d-credit{margin:4px 14px 0;font-size:11px;color:var(--cw-dim)}
+.cw3d-key{list-style:none;margin:10px 12px 0;padding:8px 10px;border-radius:10px;background:var(--cw-panel);display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 14px;font-size:12px;color:var(--cw-ink)}
+.cw3d-key li{display:flex;align-items:flex-start;gap:7px;line-height:1.35}.cw3d-key li.h{grid-column:1/-1;font:700 10.5px/1.2 "DM Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--cw-dim);margin-top:2px}
+.cw3d-key li.n{grid-column:1/-1;color:var(--cw-mute)}
+.cw3d-key button{all:unset;cursor:pointer;display:flex;align-items:flex-start;gap:7px}.cw3d-key button:hover span,.cw3d-key button[aria-pressed=true] span{text-decoration:underline}
+.cw3d-key i{width:12px;height:12px;border-radius:3px;flex:0 0 auto;margin-top:2px;border:1px solid rgba(128,128,128,.45)}.cw3d-key i.dr{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px)}.cw3d-key i.da{background:none!important;border:0;border-top:2px dashed currentColor;height:0;margin-top:7px;border-radius:0}
+.cw3d-key em{font-style:normal;color:var(--cw-dim);font-size:11px}
+.cw3d-src{margin:10px 12px 12px;font-size:12px;color:var(--cw-mute)}.cw3d-src summary{cursor:pointer;color:var(--cw-ink);font-weight:700}.cw3d-src ul{margin:6px 0;padding-left:18px}.cw3d-src li{margin:3px 0}.cw3d-src h4{margin:9px 0 2px;font-size:12px;color:var(--cw-labink)}
+.cw3d-narrow .cw3d-stage{height:clamp(480px,86vh,640px)}.cw3d-narrow .cw3d-still{left:8px;top:8px;width:46%}.cw3d-narrow .cw3d-still figcaption{display:none}
+.cw3d-narrow .cw3d-lab{font-size:10.5px;padding:3px 5px;white-space:normal;max-width:104px;text-align:center}.cw3d-narrow .cw3d-lab small{font-size:8.5px}
+.cw3d-narrow .cw3d-comp{width:96px;height:96px;left:auto;right:8px;top:30px;bottom:auto}.cw3d-narrow .cw3d-comp text{font-size:9px}.cw3d-narrow .cw3d-side{font-size:9.5px;max-width:50%}
+.cw3d-narrow .cw3d-num{font-size:11px}.cw3d-narrow .cw3d-tcap{font-size:14px}.cw3d-narrow .cw3d-t{font-size:15px}.cw3d-narrow .cw3d-bar>span{min-width:0;flex:1 1 100%}
+@media (prefers-reduced-motion:reduce){.cw3d *{transition:none!important;animation:none!important}}`;
+function injectCSS() { if (document.getElementById('cw3d-css')) return; const s = document.createElement('style'); s.id = 'cw3d-css'; s.textContent = CSS; document.head.appendChild(s); }
+const SWATCH = { skin: '#E3B9A0', fat: '#EDC956', fascia: '#E8D9C4', muscle: '#B4574C', vertebra: '#ECEAE4', rib: '#ECEAE4', bone: '#ECEAE4', disc: '#B9CBDD', cartilage: '#B9CBDD', lung: '#D9A39C', pleura: '#D5DBE6', peritoneum: '#D5DBE6', ligament: '#E2DAC6', sheet: '#E2DAC6', cord: '#EFE2B6', nerve: '#E9D27A', deposit: '#4F9FE0' };
+
+/* ====================================================================================================================
+   6. THE BLOCK: every record of the manifest becomes one mesh; nothing here names a block
+   ==================================================================================================================== */
+const KINDWORD = { ligament: 'Ligaments', sheet: 'Fascia sheets', nerve: 'Nerves', artery: 'Arteries', vein: 'Veins', vessel: 'Vessels' };
+function tissueOf(rec, list) {
+  if (list === 'deposits') return 'deposit';
+  const k = rec.kind, f = rec.cut_fill;
+  if (rec.sheet) return 'sheet';
+  if (k === 'skin' || k === 'fat' || k === 'cord') return k;
+  if (k === 'pleura' || k === 'peritoneum' || k === 'serosa') return 'serosa';
+  if (f === 'muscle' || k === 'muscle') return 'muscle';
+  if (f === 'marrow' || k === 'bone' || k === 'vertebra' || k === 'rib') return 'bone';
+  if (f === 'disc' || f === 'cartilage' || k === 'disc' || k === 'cartilage') return 'disc';
+  if (f === 'lung' || k === 'lung') return 'lung';
+  return list === 'zones' ? 'loose' : 'sheet';
+}
+const tone = (hex, k) => { const c = col(hex), w = k > 0 ? 1 : 0; return c.lerp(new THREE.Color(w, w, w), Math.abs(k)); };
+function materialsFor(R, G, L) {
+  const rec = R.rec, soft = R.soft ? { CW_PART: 1 } : {}, uni = { uLit: R.uLit, uFade: R.uFade }, sh = R.shown, base = { seed: rec.id, uni, shown: sh };
+  const T = (kind, o) => tissue(kind, G, L, Object.assign({}, base, o, { defs: Object.assign({}, soft, o.defs || {}) }));
+  switch (R.T) {
+    case 'skin': { const top = T('SKINTOP', { c: ['#E3B9A0', '#DDA391'] }), cut = T('SKINCUT', { c: ['#D8A48E', '#E39A90', '#F0C4B2'], defs: { CW_ZONE: 1 } }); return [top, cut, cut]; }
+    case 'fat': { const m = T('FAT', { c: ['#F6E3A0', '#F1D27E', '#DDB45E', '#FBF3DC'], cell: 3.1, coat: 0, coatRough: 0.4 }); return [m, m, m]; }
+    case 'loose': { const s = T('LOOSESURF', { c: ['#DCCDBF', 0, 0, '#E6DED2'] }), cut = T('LOOSE', { c: ['#DCCBBD', '#CDB9AA', '#F3EDE5', '#A39E96'], cell: 2.0, rim: 0.34, defs: { CW_ZONE: 1 } }); return [s, cut, s]; }
+    case 'serosa': { const m = T('SEROSA', { c: ['#D9DEE8', '#C7D0DF'], coat: 0.85, coatRough: 0.12 }); return [m, m, m]; }
+    case 'muscle': { const c = rec.colour || '#B4574C', has = !!R.m.pi, sv = seedVec(rec.id).x;   /* bundle size differs a little from muscle to muscle */
+      const cut = T('MUSCUT', { c: [tone(c, 0.03), tone(c, -0.12), '#E9C6BA', '#DCD2BE', '#EFE8DE'], cell: 0.95 + 0.45 * (sv - Math.floor(sv)), rim: 0.2, defs: Object.assign({ CW_FACE: 1 }, has ? { CW_MUS: 1 } : { CW_MUS: 1, CW_NEUTRAL: 1 }) });
+      const out = muscleOuter(rec, G, L, R); return [out, cut, out]; }
+    case 'bone': { const out = T('BONEOUT', { c: ['#ECEAE4'] }), cut = T('BONECUT', { c: ['#EEEBE4', '#E6D9CB', '#8A2E2B', '#B04A42'], defs: { CW_FACE: 1 } }); return [out, cut, out]; }
+    case 'disc': { const out = T('DISCOUT', { c: ['#C4D3E2', '#AFC3D8'], coat: 0.6, coatRough: 0.2 }), cut = T('DISCCUT', { c: ['#CBD8E6', '#AFC3D8', '#EDF1F6'], defs: { CW_FACE: 1 }, coat: 0.5, coatRough: 0.2 }); return [out, cut, out]; }
+    case 'lung': { const out = T('LUNGOUT', { c: ['#D9A39C', '#CF948E'], coat: 0.5, coatRough: 0.2 }), cut = T('LUNGCUT', { c: ['#D89F99', '#C4827E', '#EAD3CF'], defs: { CW_FACE: 1 } }); return [out, cut, out]; }
+    case 'cord': { const out = T('CORDOUT', { c: ['#EFE2B6'] }), cut = T('CORDCUT', { c: ['#F3EBD0', '#C9B3A2', '#8F6F5E'], defs: { CW_CORD: 1 } }); return [out, cut, out]; }
+    case 'deposit': { const c = ['#3588D4', '#63ADE8', '#C3E4FA'], u2 = Object.assign({ uGrow: R.uGrow, uDepC: R.uDepC }, uni);
+      const body = tissue('DEP', G, L, { c, seed: rec.id, uni: u2, shown: sh, transparent: true, side: THREE.DoubleSide, defs: { CW_DEP: 1, CW_NOBEVEL: 1 } });
+      const cut = tissue('DEP', G, L, { c, seed: rec.id, uni: u2, shown: sh, transparent: true, defs: { CW_DEP: 1, CW_CUTFACE: 1, CW_NOBEVEL: 1 } }); return [body, cut, body]; }
+    default: { const m = T('SHEET', { c: [rec.colour || '#E2DAC6', '#D4CAB2'], side: THREE.DoubleSide, defs: { CW_NOBEVEL: 1 } }); return [m, m, m]; }
+  }
+}
+/* how far a real cut face is brought forward of its plane (mm), so that where two source meshes overlap in a cut face the
+   deeper one is drawn over the more superficial one, bone over all (spec R4(c)). Drawn layers sit 0.01 mm behind the plane. */
+const cutPriority = R => R.list !== 'pieces' ? (R.T === 'deposit' ? 0.034 : 0) : R.T === 'bone' ? 0.030 : R.T === 'disc' ? 0.028 : R.T === 'lung' ? 0.026 : R.T === 'muscle' ? 0.004 * clamp(R.rec.layer || 1, 1, 6) : 0;
+function buildBlock(C) {
+  const { man, buf, G } = C, faces = man.box.faces || {}, deps = man.deposits || [], bu = man.box.u, bv = man.box.v;
+  C.fields = deps.map(d => d.field ? fieldOf(buf, d) : null);
+  const never = new Set(); for (const d of deps) for (const g of (d.parting && d.parting.never_move_groups) || []) never.add(g);
+  const recs = [], regions = [];
+  for (const [list, arr] of [['pieces', man.pieces || []], ['zones', man.zones || []], ['extras', man.extras || []], ['deposits', deps]]) for (const rec of arr) {
+    if (!rec.mesh || !rec.mesh.vertices) continue;
+    const m = decodeMesh(buf, rec.mesh), n = m.pos.length / 3, R = { rec, list, m, n, id: rec.id, T: tissueOf(rec, list), uLit: { value: 0 }, uFade: { value: 1 }, vis: true, shown: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector4()) };
+    R.gid = list === 'deposits' ? 'deposit' : (rec.group || rec.cut_group || 'other');
+    R.soft = list === 'zones' || (list === 'pieces' && !never.has(rec.group) && !never.has(rec.cut_group));
+    const pos = m.pos, ext = new Float32Array(n * 4), fa = new Float32Array(n * 2), lay = R.list === 'zones' ? new Float32Array(n * 2) : null, pr = cutPriority(R), wantAtlas = list === 'pieces' && (R.T === 'muscle' || R.T === 'bone' || R.T === 'disc' || R.T === 'lung');
+    for (const gr of m.groups) {
+      const p = (rec.parts || [])[gr.part] || {}, e = [p.u ? p.u[0] : bu[0], p.u ? p.u[1] : bu[1], p.v ? p.v[0] : bv[0], p.v ? p.v[1] : bv[1]];
+      const vs = new Set(); for (let i = gr.start; i < gr.start + gr.count; i++) vs.add(m.idx[i]);
+      const F = gr.surf === 'cut' ? faces[gr.face] : null; gr.F = F; let a0 = 1e9, b0 = 1e9, a1 = -1e9, b1 = -1e9;
+      for (const v of vs) {
+        ext.set(e, v * 4);
+        if (F) {
+          const x = pos[v * 3] - F.origin[0], y = pos[v * 3 + 1] - F.origin[1], z = pos[v * 3 + 2] - F.origin[2], a = x * F.a[0] + y * F.a[1] + z * F.a[2], b = x * F.b[0] + y * F.b[1] + z * F.b[2];
+          fa[v * 2] = a; fa[v * 2 + 1] = b; if (a < a0) a0 = a; if (a > a1) a1 = a; if (b < b0) b0 = b; if (b > b1) b1 = b;
+        }
+      }
+      gr.box = [a0, b0, a1, b1];
+      if (lay && (gr.surf === 'cut' || gr.surf === 'edge')) {   /* walls of a drawn layer: depth below its top, and its thickness, per column */
+        const colm = new Map();
+        for (const v of vs) { const k = Math.round(pos[v * 3] * 50) + ':' + Math.round(pos[v * 3 + 1] * 50), w = pos[v * 3 + 2], c = colm.get(k); if (!c) colm.set(k, [w, w]); else { if (w < c[0]) c[0] = w; if (w > c[1]) c[1] = w; } }
+        for (const v of vs) { const c = colm.get(Math.round(pos[v * 3] * 50) + ':' + Math.round(pos[v * 3 + 1] * 50)), th = c[1] - c[0]; lay[v * 2] = th > 1e-4 ? (c[1] - pos[v * 3 + 2]) / th : 0; lay[v * 2 + 1] = th; }
+      }
+      if (F && wantAtlas && gr.count >= 3) {   /* true outline of this cut = the edges used by one triangle only */
+        const em = new Map(), key = v => Math.round(fa[v * 2] * 400) + ',' + Math.round(fa[v * 2 + 1] * 400);
+        for (let i = gr.start; i < gr.start + gr.count; i += 3) for (let k = 0; k < 3; k++) {
+          const a = m.idx[i + k], b = m.idx[i + (k + 1) % 3], ka = key(a), kb = key(b); if (ka === kb) continue; const kk = ka < kb ? ka + '|' + kb : kb + '|' + ka; em.set(kk, em.has(kk) ? null : [a, b]);
+        }
+        const E = []; for (const ab of em.values()) if (ab) E.push(fa[ab[0] * 2], fa[ab[0] * 2 + 1], fa[ab[1] * 2], fa[ab[1] * 2 + 1]);
+        if (E.length) { gr.reg = { a0, b0, a1, b1, edges: new Float32Array(E) }; regions.push(gr.reg); }
+      }
+      if (F && pr) for (const v of vs) { pos[v * 3] += F.normal[0] * pr; pos[v * 3 + 1] += F.normal[1] * pr; pos[v * 3 + 2] += F.normal[2] * pr; }
+      gr.vs = vs;
+    }
+    const g = new THREE.BufferGeometry(); R.geo = g;
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(m.idx, 1));
+    if (m.nrm) {   /* a vertex that belongs to cut faces only takes the plane's normal: the stored normals belong to the outer surface */
+      const outer = new Set(); for (const gr of m.groups) if (!gr.F) for (const v of gr.vs) outer.add(v);
+      for (const gr of m.groups) if (gr.F) for (const v of gr.vs) if (!outer.has(v)) { m.nrm[v * 3] = gr.F.normal[0]; m.nrm[v * 3 + 1] = gr.F.normal[1]; m.nrm[v * 3 + 2] = gr.F.normal[2]; }
+      g.setAttribute('normal', new THREE.BufferAttribute(m.nrm, 3));
+    } else g.computeVertexNormals();
+    g.setAttribute('aExt', new THREE.BufferAttribute(ext, 4)); if (lay) g.setAttribute('aLay', new THREE.BufferAttribute(lay, 2));
+    R.fa = fa;
+    if (R.T === 'muscle' && m.pi) { g.setAttribute('aPi', new THREE.BufferAttribute(m.pi, 3)); g.setAttribute('aTen', new THREE.BufferAttribute(m.ten, 1, true)); g.setAttribute('aLc', new THREE.BufferAttribute(m.lc, 1, true)); g.setAttribute('aFib', new THREE.BufferAttribute(m.fib, 3, true)); }
+    if (R.soft && deps.length) {
+      const pa = new Float32Array(n * 3), dn = new Float32Array(n * 3).fill(9); let any = false;
+      deps.slice(0, 3).forEach((d, k) => { const F = C.fields[k]; if (!F) return; const cu = d.centre_uv[0], cv = d.centre_uv[1];
+        for (let v = 0; v < n; v++) { const u = pos[v * 3], vv = pos[v * 3 + 1], s = partShift(F, d, u, vv, pos[v * 3 + 2]); if (s) { pa[v * 3 + k] = s; any = true; } dn[v * 3 + k] = Math.hypot((u - cu) / d.radius_u, (vv - cv) / d.radius_v); } });
+      g.setAttribute('aPart', new THREE.BufferAttribute(pa, 3)); g.setAttribute('aPartDn', new THREE.BufferAttribute(dn, 3)); R.parts = any;
+    }
+    if (R.T === 'cord') { const cn = new Float32Array(n * 2); for (const gr of m.groups) if (gr.F) { const [a0, b0, a1, b1] = gr.box, ca = (a0 + a1) / 2, cb = (b0 + b1) / 2, ha = Math.max(1e-3, (a1 - a0) / 2), hb = Math.max(1e-3, (b1 - b0) / 2); for (const v of gr.vs) { cn[v * 2] = (fa[v * 2] - ca) / ha; cn[v * 2 + 1] = (fa[v * 2 + 1] - cb) / hb; } } g.setAttribute('aCn', new THREE.BufferAttribute(cn, 2)); }
+    if (R.T === 'deposit') { g.setAttribute('aRest', new THREE.BufferAttribute(m.rest, 1)); R.uGrow = { value: 0 }; R.uDepC = { value: new THREE.Vector4(rec.centre_uv[0], rec.centre_uv[1], 1 / rec.radius_u, 1 / rec.radius_v) }; R.dep = deps.indexOf(rec); }
+    recs.push(R);
+  }
+  /* distance atlas of the real cut faces */
+  if (regions.length) {
+    const A = buildAtlas(regions, G.narrow ? 2048 : Math.min(4096, G.maxTex)); G.atlas = A; G.shared.uAtlas.value = A.tex;
+    for (const R of recs) { let at = null;
+      for (const gr of R.m.groups) if (gr.reg) { at = at || new Float32Array(R.n * 2); const r = gr.reg; for (const v of gr.vs) { at[v * 2] = ((R.fa[v * 2] - r.a0) * r.s + r.pad + r.x) / A.W; at[v * 2 + 1] = ((R.fa[v * 2 + 1] - r.b0) * r.s + r.pad + r.y) / A.H; } }
+      if (at || R.T === 'muscle' || R.T === 'bone' || R.T === 'disc' || R.T === 'lung') { R.geo.setAttribute('aFa', new THREE.BufferAttribute(R.fa, 2)); R.geo.setAttribute('aAt', new THREE.BufferAttribute(at || new Float32Array(R.n * 2), 2)); }
+    }
+  }
+  /* layers: the stack first (layer_order), then every other group that holds something */
+  const gname = new Map((man.groups || []).map(g => [g.id, g])), order = (man.layer_order || []).concat((man.groups || []).map(g => g.id)), layers = [], byId = new Map();
+  for (const id of order) {
+    if (byId.has(id) || id === 'deposit') continue; const mine = recs.filter(R => R.gid === id); if (!mine.length) continue;
+    const g = gname.get(id) || { id, name: id }, labs = [...new Set(mine.filter(R => R.rec.show === 'label' && R.rec.label).map(R => bare(R.rec.label)))], kinds = [...new Set(mine.map(R => R.rec.kind))];
+    let name = g.label || (labs.length === 1 ? labs[0] : null) || (kinds.length === 1 && KINDWORD[kinds[0]]) || bare(g.name); if (name.length > 32 && name.includes(' with ')) name = name.split(' with ')[0] + ' (group)';
+    const L = { id, name, full: bare(g.name), recs: mine, state: 'solid', want: 1, real: mine.some(R => R.list === 'pieces'), drawn: mine.some(R => R.list !== 'pieces'), swatch: SWATCH[mine[0].rec.kind] || mine[0].rec.colour || SWATCH[mine[0].T] || '#C9CDD4',
+      u: { uGhost: { value: 0 }, uGhostOp: { value: 0.16 }, uDim: { value: 0 }, uGhostCol: { value: col(C.paper ? '#5C6A85' : '#BFD0EE') } } };
+    layers.push(L); byId.set(id, L);
+  }
+  const depL = { id: 'deposit', name: 'Local anaesthetic', recs: recs.filter(R => R.gid === 'deposit'), state: 'solid', u: { uGhost: { value: 0 }, uGhostOp: { value: 0.2 }, uDim: { value: 0 }, uGhostCol: { value: col('#9CCBF2') } } };
+  for (const R of recs) {
+    const L = R.gid === 'deposit' ? depL : byId.get(R.gid); R.L = L; R.mats = materialsFor(R, G, L);
+    R.mesh = new THREE.Mesh(R.geo, R.mats); R.mesh.frustumCulled = false; R.mesh.userData.R = R; R.mesh.renderOrder = R.T === 'deposit' ? 5 : 0; C.block.add(R.mesh);
+  }
+  C.recs = recs; C.layers = layers; C.layerById = byId; C.depLayer = depL; C.recById = new Map(recs.map(R => [R.id, R]));
+}
+/* preset rule of FORMAT.md: a part is shown when its extent lies inside one of the regions of its cut group */
+function applyPreset(C, name) {
+  const man = C.man, preset = man.presets[name]; if (!preset) return false; C.preset = name; const bu = man.box.u, bv = man.box.v;
+  for (const R of C.recs) {
+    const g = R.geo, rec = R.rec; g.clearGroups(); let any = false, ls = -1, lc = 0, lm = -1;
+    const flush = () => { if (lc) g.addGroup(ls, lc, lm); lc = 0; };
+    for (const gr of R.m.groups) {
+      gr.on = partShown(preset, rec.cut_group, (rec.parts || [])[gr.part] || { u: bu, v: bv }); if (!gr.on) continue; any = true;
+      const mi = gr.surf === 'cut' || gr.surf === 'edge' ? 1 : gr.surf === 'bottom' ? 2 : 0;
+      if (lc && mi === lm && ls + lc === gr.start) lc += gr.count; else { flush(); ls = gr.start; lc = gr.count; lm = mi; }
+    }
+    flush(); R.any = any;
+    const rects = shownRects(preset, rec.cut_group).slice(0, 6); rects.forEach((r, i) => R.shown[i].set(Math.max(r[0], bu[0]), Math.min(r[1], bu[1]), Math.max(r[2], bv[0]), Math.min(r[3], bv[1])));
+    for (const m of new Set(R.mats)) if (m.userData.U && m.userData.U.uShownN) m.userData.U.uShownN.value = rects.length;
+  }
+  return true;
+}
+/* which side of the scan plane the reader looks from, and the box that is left standing, for one preset */
+function presetShape(C, name) {
+  const man = C.man, preset = man.presets[name], scan = (man.box.cuts || []).find(c => c.id === 'scan') || { axis: 'v', at: 0 }, ax = scan.axis === 'u' ? 'u' : 'v';
+  let lo = 1e9, hi = -1e9, ulo = 1e9, uhi = -1e9; const o = ax === 'u' ? 'v' : 'u';
+  for (const R of C.recs) if (R.list === 'pieces' || R.list === 'zones') for (const gr of R.m.groups) { const p = (R.rec.parts || [])[gr.part]; if (!p || !partShown(preset, R.rec.cut_group, p)) continue; lo = Math.min(lo, p[ax][0]); hi = Math.max(hi, p[ax][1]); ulo = Math.min(ulo, p[o][0]); uhi = Math.max(uhi, p[o][1]); }
+  const main = (preset.show['*'] || Object.values(preset.show)[Object.keys(preset.show).length >> 1] || [{}])[0] || {}, r = main[ax];
+  const side = r && r[0] === scan.at ? -1 : r && r[1] === scan.at ? 1 : 0;   /* -1: the tissue on the + side is kept, the reader looks from the - side */
+  return { axis: ax, at: scan.at, side, ext: { [ax]: [lo, hi], [o]: [ulo, uhi] } };
+}
+
+/* ====================================================================================================================
+   7. PROBE, NEEDLES, DEPOSITS, NERVE PATHS
+   ==================================================================================================================== */
+function buildProps(C) {
+  const { man, G } = C, P = man.probe;
+  if (P) {
+    const o = probeObject(P.length_mm, P.width_mm, P.marker, C.paper ? 'paper' : 'dark', null), x = V3(P.long_axis).normalize(), z = V3(P.normal).normalize(), y = new THREE.Vector3().crossVectors(z, x).normalize();
+    o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); o.position.copy(V3(P.centre)).addScaledVector(z, -0.35); C.block.add(o); C.probe = o;
+    const cm = o.userData.cable.material; cm.transparent = true; cm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vCz;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCz=position.z;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vCz;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.0-smoothstep(104.0,128.0,vCz);'); }; cm.customProgramCacheKey = () => 'cw-cable';
+    G.shared.uProbe.value.set(P.centre[0], P.centre[1], P.length_mm / 2, P.width_mm / 2);
+    /* the beam: a faint sheet in the scan plane under the lens */
+    const wb = man.box.w[0], bg = new THREE.PlaneGeometry(1, 1), bm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uCol: { value: col(C.paper ? '#2E6FB8' : '#BFE0FF') }, uOp: { value: C.paper ? 0.10 : 0.13 } },
+      vertexShader: 'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+      fragmentShader: 'uniform vec3 uCol;uniform float uOp;varying vec2 vU;void main(){float e=smoothstep(0.0,0.035,vU.x)*smoothstep(0.0,0.035,1.0-vU.x);float edge=1.0-smoothstep(0.0,0.02,min(vU.x,1.0-vU.x));float d=mix(0.45,1.0,vU.y);gl_FragColor=vec4(uCol,uOp*(0.5*e*d+0.9*edge*d)*smoothstep(0.0,0.06,vU.y));}' });
+    const beam = new THREE.Mesh(bg, bm), depth = P.centre[2] - wb, side = C.shape.side || -1;
+    beam.scale.set(P.length_mm, depth, 1); beam.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, z, new THREE.Vector3().crossVectors(x, z)));
+    beam.position.copy(V3(P.centre)).addScaledVector(z, -depth / 2).addScaledVector(y, side * 0.07); beam.renderOrder = 6; C.block.add(beam); C.beam = beam;
+    C.placeBeam = () => { beam.position.copy(V3(P.centre)).addScaledVector(z, -depth / 2).addScaledVector(y, (C.shape.side || -1) * 0.07); };
+  }
+  /* needles: only those whose own checks pass */
+  C.needles = []; const wAx = P ? V3(P.normal).normalize() : new THREE.Vector3(0, 0, 1);
+  const place = (N, t) => { N.t = t; N.obj.position.copy(N.entry).lerp(N.tip, t); N.obj.userData.U.uIn.value = N.len * t; };
+  const make = (n, tip, o) => {
+    const entry = V3(n.entry), dir = entry.clone().sub(tip).normalize(), len = entry.distanceTo(tip), obj = needleObject(len + 15, Object.assign({ marks: C.opts.needleMarks }, o));
+    let x = new THREE.Vector3().crossVectors(wAx, dir); if (x.lengthSq() < 1e-6) x.set(0, 1, 0); x.normalize(); const y = new THREE.Vector3().crossVectors(dir, x);
+    obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, dir)); C.block.add(obj); obj.visible = false;
+    return { n, id: n.id, label: n.label, entry, tip, dir, len, obj, t: 0, on: false, place };
+  };
+  C.skipped = [];
+  for (const n of man.needles || []) {
+    if (n.checks && n.checks.passes === false) { C.skipped.push(n); continue; }
+    const N = make(n, V3(n.tip), {}); N.stops = (n.passes_through || []).map(p => ({ id: p.id, label: p.label || p.name, show: p.show, from: p.from_mm / N.len, to: Math.min(1, p.to_mm / N.len), real: !!p.real, group: p.group })); place(N, 0); C.needles.push(N);
+    N.deps = (man.deposits || []).map((d, k) => (d.needle === n.id ? k : -1)).filter(k => k >= 0);
+  }
+  /* nerve and vessel paths of the source: solid where they pass their tests, dashed where NORA2 constructed them, else left out */
+  C.paths = []; const ptsOf = p => { const f = new Float32Array(C.buf.slice(p.offset, p.offset + p.points * 16)), a = []; for (let i = 0; i < p.points; i++) a.push({ p: new THREE.Vector3(f[i * 4], f[i * 4 + 1], f[i * 4 + 2]), r: f[i * 4 + 3] }); return a; };
+  for (const p of man.paths || []) {
+    const how = /^solid/.test(p.draw || '') ? 'solid' : /^dashed/.test(p.draw || '') ? 'dashed' : null; if (!how || !p.points) continue;
+    const a = ptsOf(p), rad = clamp(a.reduce((s, q) => s + q.r, 0) / a.length || 0.6, 0.45, 1.1);
+    const mat = new THREE.MeshStandardMaterial({ color: how === 'dashed' ? '#DCC56A' : '#E9D27A', roughness: 0.5, metalness: 0, transparent: true, opacity: 1 });
+    const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat); C.block.add(mesh); C.paths.push({ p, how, pts: a.map(q => q.p), rad, mesh, mat, kind: p.kind || 'nerve' });
+  }
+  if (C.paths.length) { const kinds = [...new Set(C.paths.map(q => q.kind))]; for (const k of kinds) { const L = { id: 'path:' + k, name: KINDWORD[k] || cap1(k), full: KINDWORD[k] || cap1(k), recs: [], paths: C.paths.filter(q => q.kind === k), state: 'solid', want: 1, real: C.paths.some(q => q.kind === k && q.how === 'solid'), drawn: C.paths.some(q => q.kind === k && q.how === 'dashed'), swatch: SWATCH[k] || '#E9D27A', u: {} }; C.layers.push(L); C.layerById.set(L.id, L); } }
+}
+/* paths are cut to the footprint of everything standing in this preset (any cut group), so that nothing floats far from the
+   block, and a nerve stays in view where only the bone is left; each run stays a little proud of the cut, so a cut nerve
+   shows as a round pale-yellow face on the cut surface instead of vanishing into it */
+function clipPaths(C) {
+  const preset = C.man.presets[C.preset], rects = []; for (const k of Object.keys(preset.show)) rects.push(...shownRects(preset, k));
+  for (const q of C.paths) {
+    const runs = clipLine(q.pts, rects, 0.6), lines = q.how === 'dashed' ? runs.flatMap(r => dashLines(r)) : runs;
+    q.mesh.geometry.dispose(); q.mesh.geometry = lines.length ? tubeGeometry(lines, q.rad) : new THREE.BufferGeometry(); q.runs = runs; q.any = lines.length > 0;
+  }
+}
+
+/* ====================================================================================================================
+   8. STAGE: renderer, light, camera, views
+   ==================================================================================================================== */
+function studioEnv(renderer, paper) {
+  /* a plain soft studio: light ceiling, two soft boxes, darker floor. Made here, no picture is loaded. */
+  const sc = new THREE.Scene(), g = new THREE.SphereGeometry(50, 32, 16), cA = new THREE.Color(paper ? '#FFFFFF' : '#E9EEF6'), cB = new THREE.Color(paper ? '#C9CDD6' : '#5A6478'), cC = new THREE.Color(paper ? '#8E939E' : '#1B2233');
+  const p = g.attributes.position, cols = new Float32Array(p.count * 3), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 50; if (y > 0) c.copy(cB).lerp(cA, Math.pow(y, 0.6)); else c.copy(cB).lerp(cC, Math.pow(-y, 0.5)); cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(cols, 3)); sc.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+  const box = (x, y, z, w, h, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k * 0.97), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); sc.add(m); };
+  box(-26, 30, 22, 30, 22, 5.5); box(30, 16, 14, 18, 26, 2.6); box(0, 38, -18, 34, 16, 2.2);
+  const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromScene(sc, 0.035); pm.dispose(); g.dispose(); sc.traverse(o => { if (o.material) o.material.dispose(); if (o.geometry) o.geometry.dispose(); });
+  return rt;
+}
+function initGL(C) {
+  const canvas = C.dom.gl; let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return false; }
+  if (!renderer.capabilities.isWebGL2) { renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) { /* no context to lose */ } return false; }
+  C.renderer = renderer; renderer.setPixelRatio(clamp(window.devicePixelRatio || 1, 1.5, 2));   /* never below 1.5: the drawn grain of fat and muscle needs it */ renderer.setClearColor(0x000000, 0);
+  C.G.maxTex = renderer.capabilities.maxTextureSize;
+  const scene = C.scene = new THREE.Scene(), cam = C.camera = new THREE.PerspectiveCamera(24, 1, 10, 2000); scene.add(cam);
+  C.envRT = studioEnv(renderer, C.paper); scene.environment = C.envRT.texture;
+  const hemi = new THREE.HemisphereLight('#FFFFFF', '#9AA0AE', 0.55), key = new THREE.DirectionalLight('#FFF3E4', 2.1), fill = new THREE.DirectionalLight('#DDE8FF', 0.55);
+  key.position.set(-0.55, 0.85, 1); key.target.position.set(0, 0, -1); fill.position.set(0.9, -0.1, 0.7); fill.target.position.set(0, 0, -1);
+  cam.add(hemi, key, key.target, fill, fill.target); C.lights = [hemi, key, fill];
+  C.root = new THREE.Group(); C.block = new THREE.Group(); C.root.add(C.block); scene.add(C.root);
+  const ctl = C.controls = new OrbitControls(cam, C.dom.stage);
+  ctl.enableDamping = true; ctl.dampingFactor = 0.12; ctl.rotateSpeed = 0.85; ctl.enablePan = false; ctl.enableZoom = false; ctl.zoomSpeed = 0.8; ctl.minPolarAngle = 0.04; ctl.maxPolarAngle = Math.PI - 0.04;
+  return true;
+}
+/* box frame -> world: the block's "up" axis is turned to world Y. Up comes from the data (opts.up, manifest view.up, or the opening
+   view words of the definition: "<face word> up" or "<face word> on top"); otherwise the skin is on top. */
+function upOf(C) {
+  const ax = { 'u+': [1, 0, 0], 'u-': [-1, 0, 0], 'v+': [0, 1, 0], 'v-': [0, -1, 0], 'w+': [0, 0, 1], 'w-': [0, 0, -1] }, def = C.def || {}, man = C.man;
+  let k = C.opts.up || (man.view && man.view.up) || (man.figure && man.figure.view && man.figure.view.up);
+  if (!k && def.orientation && def.orientation.opening_view && def.orientation.faces) {
+    const txt = def.orientation.opening_view.toLowerCase(), f = def.orientation.faces;
+    for (const [fk, word] of Object.entries(f)) { const w = String(word).toLowerCase().split(/[ (]/)[0]; if (w && new RegExp('\\b' + w + '\\s+(up|on top|uppermost)\\b').test(txt)) { k = fk[0] + (/plus/.test(fk) ? '+' : '-'); break; } }
+  }
+  return V3(ax[k] || ax['w+']);
+}
+function stageRects(C) {
+  /* where the block may sit: clear of the still picture and of the label columns or rows */
+  const W = C.W, H = C.H, lab = C.S.labels, st = C.stillRect;
+  if (C.narrow) { const top = (st ? st.y + st.h : 0) + (lab ? 58 : 14), bot = H - (lab ? 92 : 12); return { x0: 10, x1: W - 10, y0: top, y1: Math.max(top + 120, bot) }; }
+  const colW = lab ? clamp(W * 0.17, 150, 215) : 20, left = st ? st.x + st.w + 24 : 0;
+  return { x0: Math.max(left, 12) + colW, x1: W - colW - 8, y0: 34, y1: H - 30 };
+}
+function fitPoints(C) {
+  const s = C.shape, man = C.man, e = s.ext, w = man.box.w, P = [];
+  for (const u of e.u) for (const v of e.v) for (const z of [w[0], Math.min(w[1], w[0] + (man.box.depth || w[1] - w[0]) + 4)]) P.push(new THREE.Vector3(u, v, z));
+  if (C.probe && C.S.probe) { const pr = man.probe, x = V3(pr.long_axis), z = V3(pr.normal), c = V3(pr.centre), hl = pr.length_mm / 2 + 2; for (const k of [-1, 1]) for (const h of [0, C.narrow ? 14 : 18]) P.push(c.clone().addScaledVector(x, k * hl * (h ? 0.7 : 1)).addScaledVector(z, h)); }
+  for (const N of C.needles) P.push(N.tip.clone().addScaledVector(N.dir, N.len + 15 + 14));
+  return P;
+}
+function viewDir(C, name) {
+  const s = C.shape, face = (s.axis === 'v' ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0)).multiplyScalar(s.side || -1), along = s.axis === 'v' ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0), w = new THREE.Vector3(0, 0, 1);
+  const N = C.needles[0], hub = N ? Math.sign(N.dir.dot(along)) || 1 : 1, upW = Math.abs(C.upBox.z) > 0.9, d = new THREE.Vector3();
+  if (name === 'side') d.copy(face).addScaledVector(w, upW ? 0.05 : 0.02);
+  else if (name === 'end') d.copy(along).multiplyScalar(hub).addScaledVector(face, 0.04).addScaledVector(w, 0.05);   /* square on to the end face the needle comes from */
+  else if (name === 'above') d.copy(w).addScaledVector(face, 0.16);
+  else if (name === 'along') { if (N) d.copy(N.dir).addScaledVector(face, 0.55).addScaledVector(w, 0.1); else d.copy(along).addScaledVector(face, 0.5); }
+  else d.copy(face).addScaledVector(w, upW ? 0.42 : 0.3).addScaledVector(upW ? along.clone().multiplyScalar(hub) : C.upBox, upW ? 0.34 : 0.5);
+  return d.normalize();
+}
+const VIEWS = [['three', 'Three-quarter'], ['along', 'Along the needle'], ['side', 'From the side'], ['end', 'End on'], ['above', 'From above']];
+const VIEW_ALIAS = { face: 'side', needle: 'along', top: 'above', threequarter: 'three', 'three-quarter': 'three', reset: 'three', endon: 'end', 'end-on': 'end', foot: 'end' };
+/* camera pose for one view: the standing block, the probe and the needle hub fitted into the free part of the stage */
+function poseFor(C, name) {
+  const cam = C.camera, dirW = viewDir(C, name).applyQuaternion(C.root.quaternion).normalize(), pts = fitPoints(C).map(p => p.applyQuaternion(C.root.quaternion));
+  let up = new THREE.Vector3(0, 1, 0); if (Math.abs(dirW.dot(up)) > 0.86) { up = new THREE.Vector3(0, 0, 1).applyQuaternion(C.root.quaternion); up.addScaledVector(dirW, -up.dot(dirW)).normalize(); }   /* end on: skin up */
+  const bb = new THREE.Box3().setFromPoints(pts), target = bb.getCenter(new THREE.Vector3()), R = bb.getSize(new THREE.Vector3()).length() / 2;
+  const f = dirW.clone().negate(), right = new THREE.Vector3().crossVectors(f, up).normalize(), upv = new THREE.Vector3().crossVectors(right, f).normalize();
+  const fr = stageRects(C), W = C.W, H = C.H, tanH = Math.tan(cam.fov * Math.PI / 360), tanW = tanH * W / H, fw = Math.max(0.2, (fr.x1 - fr.x0) / W), fh = Math.max(0.2, (fr.y1 - fr.y0) / H);
+  let d = R / Math.sin(cam.fov * Math.PI / 360), cx = 0, cy = 0;
+  for (let it = 0; it < 6; it++) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const p of pts) { const q = p.clone().sub(target), z = d - q.dot(dirW), x = q.dot(right) / z, y = q.dot(upv) / z; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const k = Math.max((x1 - x0) / (2 * tanW * fw), (y1 - y0) / (2 * tanH * fh)); d *= clamp(k, 0.3, 3); cx = (x0 + x1) / 2; cy = (y0 + y1) / 2; if (Math.abs(k - 1) < 0.003) break;
+  }
+  /* shift the picture so that the fitted box sits in the middle of the free rectangle */
+  const px = cx / tanW * W / 2 + W / 2, py = -cy / tanH * H / 2 + H / 2, ox = px - (fr.x0 + fr.x1) / 2, oy = py - (fr.y0 + fr.y1) / 2;
+  return { pos: target.clone().addScaledVector(dirW, d), target, ox, oy, d, R, up };
+}
+function applyPose(C, P) {
+  const cam = C.camera; cam.position.copy(P.pos); cam.up.copy(P.up || new THREE.Vector3(0, 1, 0)); C.controls.target.copy(P.target); cam.near = Math.max(5, P.d - P.R * 2.2); cam.far = P.d + P.R * 2.6;
+  C.off = { x: P.ox, y: P.oy }; cam.setViewOffset(C.W, C.H, P.ox, P.oy, C.W, C.H); cam.updateProjectionMatrix(); C.controls.minDistance = P.d * 0.35; C.controls.maxDistance = P.d * 1.9; C.controls.update(); C.base = P;
+}
+
+/* ====================================================================================================================
+   9. THE STILL PICTURE of the patient with the probe in place. Rendered once with the figure's own renderer and kept as a
+      picture: it does not turn. Body, probe place and view come from the manifest ("still"). The face is kept out of it.
+   ==================================================================================================================== */
+async function loadStill(C) {
+  const st = C.man.still; if (!st) return null;
+  if (st.image) return { image: new URL(st.image.src || st.image, SITE).href, box: st.image.box || [0.4, 0.4, 0.2, 0.2], label: (st.body && st.body.label) || '' };
+  const pose = st.poses && (st.poses[C.opts.pose] || st.poses[st.default_pose] || Object.values(st.poses)[0]); if (!pose || !pose.files) return null;
+  const f = pose.files, [pb, nb, ib] = await Promise.all([getBuf(new URL(f.positions, SITE).href), getBuf(new URL(f.normals, SITE).href), getBuf(new URL(f.indices, SITE).href)]);
+  let head = null;
+  try {   /* the body data set says which vertices are the head */
+    const dir = new URL(f.positions.replace(/[^/]+$/, ''), SITE), bm = await getJSON(new URL('manifest.json', dir).href), pf = bm.format && /^([\w.-]+)\s*:/.exec(bm.format.part || ''), hi = (bm.parts || []).indexOf('head');
+    if (pf && hi >= 0) { const part = new Uint8Array(await getBuf(new URL(pf[1], dir).href)); head = { part, hi }; }
+  } catch (e) { head = null; }
+  return { pose, pos: new Float32Array(pb), nrm: new Int16Array(nb), idx: new Uint32Array(ib), head, label: (st.body && st.body.label) || '' };
+}
+function buildStillScene(C) {
+  const S = C.still, pose = S.pose, P = pose.probe, sc = new THREE.Scene(); sc.environment = C.envRT.texture;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(S.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(S.nrm, 3, true)); g.setIndex(new THREE.BufferAttribute(S.idx, 1));
+  const skin = new THREE.MeshPhysicalMaterial({ color: '#E2B59C', roughness: 0.6, metalness: 0, sheen: 0.5, sheenColor: new THREE.Color('#F6CDBA'), sheenRoughness: 0.45, envMapIntensity: 0.55 });
+  skin.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSp=position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSp;\n' + GL_NOISE).replace('#include <color_fragment>', '#include <color_fragment>\n{float n1=cwN3(vSp*0.02),n2=cwN3(vSp*0.09+3.0);diffuseColor.rgb*=0.95+0.08*n1;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.86,0.60,0.54),0.16*smoothstep(0.45,0.9,n2));}'); };
+  skin.customProgramCacheKey = () => 'cw-stillskin';
+  sc.add(new THREE.Mesh(g, skin));
+  /* probe: at least large enough to read, never larger than the true probe of the block (a choice of the figure: not to scale) */
+  const x = V3(P.long_axis).normalize(), z = V3(P.normal).normalize(), y = new THREE.Vector3().crossVectors(z, x).normalize(), c = V3(P.centre);
+  const bb = new THREE.Box3().setFromBufferAttribute(g.attributes.position), bodyLen = bb.getSize(new THREE.Vector3()).length(), win = clamp(bodyLen * 0.5, 240, 460);
+  const trueLen = (C.man.probe && C.man.probe.length_mm) || P.length_mm, k = clamp((win / 10.5) / P.length_mm, 1, Math.max(1, trueLen / P.length_mm));
+  const trueWid = (C.man.probe && C.man.probe.width_mm) || P.width_mm, sP = P.length_mm * k / trueLen;
+  const pr = probeObject(trueLen, trueWid, null, 'paper'); pr.scale.setScalar(sP); pr.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); pr.position.copy(c).addScaledVector(z, -0.6); sc.add(pr);
+  if (pose.needle && pose.needle.entry_on_skin) {
+    const e = V3(pose.needle.entry_on_skin), hd = V3(pose.needle.direction_towards_hub || [0, 0, 1]).normalize(), ne = c.clone().add(e.clone().sub(c).multiplyScalar(Math.min(k, 1.6))), nd = needleObject(Math.max(22, win * 0.085), { r: Math.max(0.55, win / 420) });
+    let nx = new THREE.Vector3().crossVectors(z, hd); if (nx.lengthSq() < 1e-6) nx.copy(y); nx.normalize(); nd.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(nx, new THREE.Vector3().crossVectors(hd, nx), hd)); nd.position.copy(ne).addScaledVector(hd, -1.5); nd.scale.setScalar(Math.max(1, win / 300)); nd.userData.U.uIn.value = 0; sc.add(nd);
+  }
+  /* camera: the manifest's view; when that looks straight down the probe, lean over so that the probe stands up in the picture */
+  const vh = pose.view_hint || {}; let t = V3(vh.towards_camera || [0, 1, 0]).normalize(), up = V3(vh.up || [0, 0, 1]).normalize();
+  if (Math.abs(t.dot(z)) > Math.cos(27 * Math.PI / 180)) { const a = 36 * Math.PI / 180, t2 = t.clone().multiplyScalar(Math.cos(a)).addScaledVector(up, -Math.sin(a)), u2 = up.clone().multiplyScalar(Math.cos(a)).addScaledVector(t, Math.sin(a)); t = t2.normalize(); up = u2.normalize(); }
+  const right = new THREE.Vector3().crossVectors(up, t).normalize(); up = new THREE.Vector3().crossVectors(t, right).normalize();
+  const asp = 4 / 3, hw = win / 2, hh = hw / asp, proj = p => new THREE.Vector2(p.clone().sub(c).dot(right), p.clone().sub(c).dot(up));
+  /* centre: the probe a little off the middle, away from the head; the head is pushed out of the picture */
+  let cx = 0, cy = hh * 0.12;
+  if (S.head) { let hx0 = 1e9, hx1 = -1e9, hy0 = 1e9, hy1 = -1e9; const v = new THREE.Vector3(); for (let i = 0; i < S.head.part.length; i++) if (S.head.part[i] === S.head.hi) { v.fromArray(S.pos, i * 3); const q = proj(v); hx0 = Math.min(hx0, q.x); hx1 = Math.max(hx1, q.x); hy0 = Math.min(hy0, q.y); hy1 = Math.max(hy1, q.y); }
+    const hcx = (hx0 + hx1) / 2, hwid = hx1 - hx0, lim = hw * 0.66;
+    if (hcx < 0) cx = clamp(hx1 + 0.015 * win + hw, -lim, lim); else cx = clamp(hx0 - 0.015 * win - hw, -lim, lim); void hwid; }
+  const cam = new THREE.OrthographicCamera(-hw, hw, hh, -hh, 1, 4000), eye = c.clone().addScaledVector(right, cx).addScaledVector(up, cy);
+  cam.position.copy(eye).addScaledVector(t, 1500); cam.up.copy(up); cam.lookAt(eye); cam.updateMatrixWorld(); sc.add(cam);
+  const hemi = new THREE.HemisphereLight('#FFFFFF', '#8C93A6', 0.75), key = new THREE.DirectionalLight('#FFF4E8', 2.0); key.position.set(-0.6, 0.9, 1); key.target.position.set(0, 0, -1); cam.add(hemi, key, key.target);
+  /* the small box round the probe, as a part of the picture (0..1) */
+  const pts = []; for (const a of [-1, 1]) for (const b of [-1, 1]) for (const h of [0, 62 * sP]) pts.push(c.clone().addScaledVector(x, a * P.length_mm * k / 2).addScaledVector(y, b * P.width_mm * k / 2).addScaledVector(z, h));
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of pts) { const q = proj(p); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
+  const pad = win * 0.03, fx = v => (v - cx + hw) / (2 * hw), fy = v => 1 - (v - cy + hh) / (2 * hh);
+  S.box = [clamp(fx(x0 - pad), 0.01, 0.9), clamp(fy(y1 + pad), 0.01, 0.9), 0, 0]; S.box[2] = clamp(fx(x1 + pad), 0.05, 0.99) - S.box[0]; S.box[3] = clamp(fy(y0 - pad), 0.05, 0.99) - S.box[1];
+  S.scene = sc; S.cam = cam; S.asp = asp; S.k = k;
+}
+/* drawn once at the size it has when the first tour step enlarges it, so it stays sharp there */
+function stillWidth(C) { return Math.round(clamp(C.narrow ? 0.92 * C.W : Math.min(0.6 * C.W, 660), 240, 700)); }
+function drawStill(C) {
+  const S = C.still, cv = C.dom.stillCv; if (!S || !cv || S.image) return;
+  if (!S.scene) buildStillScene(C);
+  const r = C.renderer, wCss = stillWidth(C), pr = Math.min(window.devicePixelRatio || 1, 2), pw = Math.round(wCss * pr), ph = Math.round(pw / S.asp), prev = r.getPixelRatio();
+  cv.width = pw; cv.height = ph; r.setPixelRatio(1); r.setSize(pw, ph, false); r.setClearColor(0x000000, 0); r.clear(); r.render(S.scene, S.cam);
+  const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, pw, ph); ctx.drawImage(r.domElement, 0, 0, pw, ph);
+  r.setPixelRatio(prev); r.setSize(C.W, C.H, false); S.drawn = pw;
+}
+function placeStill(C) {
+  const S = C.still, d = C.dom; if (!S) { d.still.hidden = true; C.stillRect = null; return; }
+  const b = S.box, i = d.stillBox;
+  const ch = (d.stillImg || d.stillCv).clientHeight, cw = (d.stillImg || d.stillCv).clientWidth; i.style.left = (b[0] * cw) + 'px'; i.style.top = (b[1] * ch) + 'px'; i.style.width = (b[2] * cw) + 'px'; i.style.height = (b[3] * ch) + 'px';
+  const sr = d.stage.getBoundingClientRect(), fr = d.still.getBoundingClientRect(), big = d.still.classList.contains('hl') || (C.stillMove || 0) > performance.now();
+  /* the place it rests in is what the block is laid out round; while it is enlarged for the first tour step only the small box follows it */
+  if (!big) C.stillRect = { x: fr.left - sr.left, y: fr.top - sr.top, w: fr.width, h: fr.height };
+  else if (!C.stillRect) { const w = C.narrow ? 0.46 * C.W : Math.min(0.27 * C.W, 300); C.stillRect = { x: C.narrow ? 8 : 12, y: C.narrow ? 8 : 12, w, h: w * ch / Math.max(cw, 1) + (C.narrow ? 3 : 37) }; }
+  const br = i.getBoundingClientRect(); C.stillBoxRect = { x: br.left - sr.left, y: br.top - sr.top, w: br.width, h: br.height };
+}
+
+/* ====================================================================================================================
+   10. LABELS on leader lines, numbers on bone, compass, zoom lines. All are real text over the picture.
+   ==================================================================================================================== */
+const same = (a, b) => { a = norm(a); b = norm(b); return !!a && !!b && (a === b || a.startsWith(b + ' ') || b.startsWith(a + ' ')); };
+/* well-inside points of a record's cut faces that look towards the reader (the scan plane), spread along the face */
+function cutCandidates(C, R, limit = 9) {
+  const out = [], s = C.shape, fd = (s.axis === 'v' ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0)).multiplyScalar(s.side || -1), A = C.G.atlas, pos = R.m.pos, idx = R.m.idx, data = A && A.tex.image.data;
+  for (const gr of R.m.groups) {
+    if (!gr.on || !gr.F || V3(gr.F.normal).dot(fd) < 0.9 || gr.count < 3) continue; const reg = gr.reg, cand = []; let best = 0;
+    for (let i = gr.start; i < gr.start + gr.count; i += 3) {
+      const a = idx[i], b = idx[i + 1], c = idx[i + 2], p = new THREE.Vector3((pos[a * 3] + pos[b * 3] + pos[c * 3]) / 3, (pos[a * 3 + 1] + pos[b * 3 + 1] + pos[c * 3 + 1]) / 3, (pos[a * 3 + 2] + pos[b * 3 + 2] + pos[c * 3 + 2]) / 3);
+      let d = 1;
+      if (reg && data) { const fa = (R.fa[a * 2] + R.fa[b * 2] + R.fa[c * 2]) / 3, fb = (R.fa[a * 2 + 1] + R.fa[b * 2 + 1] + R.fa[c * 2 + 1]) / 3, px = Math.round((fa - reg.a0) * reg.s + reg.pad + reg.x), py = Math.round((fb - reg.b0) * reg.s + reg.pad + reg.y); d = data[(py * A.W + px) * 2 + 1] / 255 * 16; }
+      cand.push({ p, d, a: R.fa[a * 2] }); if (d > best) best = d;
+    }
+    const bins = new Map(), bw = Math.max(2, (gr.box[2] - gr.box[0]) / limit);
+    for (const k of cand) { if (k.d < Math.min(0.7, best * 0.55)) continue; const bi = Math.floor((k.a - gr.box[0]) / bw), o = bins.get(bi); if (!o || k.d > o.d) bins.set(bi, k); }
+    for (const k of bins.values()) out.push({ p: k.p, n: fd, d: k.d, R });
+  }
+  return out;
+}
+function zoneCandidates(C, Z, limit = 9) {
+  const I = C.man.interfaces, s = C.shape, out = []; if (!I || !I.grid || !I.surfaces[Z.rec.top_interface] || !I.surfaces[Z.rec.bottom_interface] || s.axis !== 'v') return out;
+  const g = I.grid, iv = g.v.indexOf(s.at); if (iv < 0) return out; const F = n => new Float32Array(C.buf.slice(I.surfaces[n].offset, I.surfaces[n].offset + g.nu * g.nv * 4)), top = F(Z.rec.top_interface), bot = F(Z.rec.bottom_interface);
+  const preset = C.man.presets[C.preset], rects = shownRects(preset, Z.rec.cut_group).filter(r => r[2] <= s.at && r[3] >= s.at), fd = new THREE.Vector3(0, 1, 0).multiplyScalar(s.side || -1), cand = []; let best = 0;
+  for (let iu = 1; iu < g.nu - 1; iu++) { const u = g.u[iu]; if (!rects.some(r => u >= r[0] + 1 && u <= r[1] - 1)) continue; const t = top[iu * g.nv + iv], b = bot[iu * g.nv + iv], th = t - b; if (th < 0.25) continue; cand.push({ p: new THREE.Vector3(u, s.at, (t + b) / 2), d: th, a: u }); best = Math.max(best, th); }
+  const lo = cand.length ? cand[0].a : 0, hi = cand.length ? cand[cand.length - 1].a : 1, bw = Math.max(2, (hi - lo) / limit), bins = new Map();
+  for (const k of cand) { if (k.d < best * 0.5) continue; const bi = Math.floor((k.a - lo) / bw), o = bins.get(bi); if (!o || k.d > o.d) bins.set(bi, k); }
+  for (const k of bins.values()) out.push({ p: k.p, n: fd, d: k.d, R: Z });
+  if (Z.rec.top_is_real_skin) for (const k of bins.values()) { const iu = g.u.indexOf(k.a), jv = clamp(iv + (s.side < 0 ? 3 : -3), 0, g.nv - 1); out.push({ p: new THREE.Vector3(k.a, g.v[jv], top[iu * g.nv + jv] + 0.05), n: new THREE.Vector3(0, 0, 1), d: 1, R: Z, top: true }); }
+  return out;
+}
+function buildLabels(C) {
+  const man = C.man, def = C.def || {}, L = def.labels || {}, labs = [], recs = C.recs;
+  let texts = L.picture && L.picture.slice();
+  if (!texts) { texts = []; for (const R of recs) if (R.rec.show === 'label' && R.rec.label && R.list !== 'deposits' && !texts.some(t => same(t, R.rec.label))) texts.push(R.rec.label); for (const N of C.needles) texts.push(N.label); for (const d of man.deposits || []) texts.push(bare(d.label).split(/ (?:deep to|between|in the|on the|under|around|beneath|within|inside) /)[0]); if (man.probe) texts.push('Probe'); }
+  const first = (L.first_six_at_360px || texts.slice(0, 6)).map(norm);
+  for (const text of texts) {
+    const lab = { text, kind: null, layers: new Set(), cands: [], prio: first.includes(norm(text)) ? 1 : 2, on: false };
+    const N = C.needles.find(n => same(text, n.label) || same(text, bare(n.label).split(',')[0]));
+    const dk = (man.deposits || []).findIndex(d => same(text, d.label) || norm(d.label).startsWith(norm(text)));
+    const anc = Object.values(man.anchors || {}).find(a => a && a.label && same(text, a.label) && a.p);
+    if (N) { lab.kind = 'needle'; lab.needle = N; }
+    else if (norm(text) === 'probe' && C.probe) lab.kind = 'probe';
+    else if (dk >= 0) { lab.kind = 'deposit'; lab.dep = dk; }
+    else {
+      let rs = recs.filter(R => R.list !== 'deposits' && R.rec.label && same(text, R.rec.label));
+      if (!rs.length && def.layers) { const dl = def.layers.find(l => same(text, l.name)); if (dl && dl.data_name) { const ids = String(dl.data_name).split(/[^A-Za-z0-9_]+/); rs = recs.filter(R => ids.includes(R.id)); } }
+      const pth = C.paths.filter(q => same(text, q.p.name) || norm(q.p.name).startsWith(norm(text)));
+      if (rs.length) { lab.kind = 'rec'; lab.recs = rs; rs.forEach(R => lab.layers.add(R.L.id)); }
+      else if (pth.length) { lab.kind = 'path'; lab.paths = pth; lab.layers.add('path:' + pth[0].kind); }
+      if (anc) { lab.fixed = { p: V3(anc.p), n: null }; if (!lab.kind) { lab.kind = 'anchor'; const near = recs.filter(R => R.list === 'zones' && R.rec.show === 'label' && same(text, R.rec.label)); (near.length ? near : recs.filter(R => R.list === 'zones' && R.gid === (C.layers.find(l => l.recs.some(r => r.T === 'serosa')) || {}).id)).forEach(R => lab.layers.add(R.L.id)); } }
+    }
+    if (!lab.kind) { C.unplaced.push(text); continue; }
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cw3d-lab'; b.textContent = text; b.hidden = true; C.dom.labs.appendChild(b); lab.el = b;
+    b.addEventListener('click', () => { C.flash(lab); });
+    labs.push(lab);
+  }
+  C.labels = labs;
+  /* numbers printed on bone */
+  C.numbers = []; const want = L.numbers_on_bone;
+  for (const R of recs) { const num = R.rec.number; if (R.rec.show !== 'number' || !num || (want && !want.includes(String(num)))) continue;
+    const s = document.createElement('span'); s.className = 'cw3d-num'; s.textContent = num; s.hidden = true; C.dom.labs.appendChild(s); C.numbers.push({ R, el: s, text: String(num), cands: [] }); }
+}
+/* candidates depend on the preset (what is standing) and are worked out again when it changes */
+function refreshCandidates(C) {
+  const man = C.man, s = C.shape;
+  for (const lab of C.labels) {
+    lab.cands = [];
+    if (lab.kind === 'rec') {
+      const hit = new Set(C.needles.flatMap(N => N.stops.map(q => q.id)));
+      for (const R of lab.recs.slice().sort((a, b) => (hit.has(b.id) ? 1 : 0) - (hit.has(a.id) ? 1 : 0))) {
+        if (!R.any) continue;
+        const cs = R.list === 'zones' ? zoneCandidates(C, R) : cutCandidates(C, R); cs.forEach(c => { c.w = hit.has(R.id) ? 0 : 40; lab.cands.push(c); });
+        if (R.list === 'extras' || (!cs.length && R.rec.anchor_surface)) { const p = R.rec.anchor_surface ? V3(R.rec.anchor_surface) : null; if (p && pointShown(C, R, p)) lab.cands.push({ p, n: null, R, w: 120, ray: true }); }
+        if (R.list === 'extras') for (const gr of R.m.groups) if (gr.on && gr.F) { const c = new THREE.Vector3(); let k = 0; for (const v of gr.vs) { c.x += R.m.pos[v * 3]; c.y += R.m.pos[v * 3 + 1]; c.z += R.m.pos[v * 3 + 2]; k++; } lab.cands.push({ p: c.multiplyScalar(1 / k), n: V3(gr.F.normal), R, w: 0 }); }
+      }
+    }
+    if (lab.kind === 'path') for (const q of lab.paths) for (const run of q.runs || []) if (run.length > 1) { for (const f of [0.5, 0.25, 0.75]) lab.cands.push({ p: run[Math.floor((run.length - 1) * f)].clone(), n: null, w: f === 0.5 ? 0 : 20, ray: true }); }
+    if (lab.fixed) lab.cands.push({ p: lab.fixed.p.clone(), n: s.axis === 'v' && Math.abs(lab.fixed.p.y - s.at) < 0.5 ? new THREE.Vector3(0, s.side || -1, 0) : null, w: -30 });
+    if (lab.kind === 'deposit') { const d = man.deposits[lab.dep], F = C.fields[lab.dep], cu = d.centre_uv[0], cv = s.axis === 'v' ? s.at + 0.2 * -(s.side || -1) : d.centre_uv[1];
+      for (const du of [0, 0.45, -0.45]) { const u = cu + du * d.radius_u, fl = F && sampleField(F.f, F.floor, u, cv); if (fl == null || fl === false) continue; const rf = sampleField(F.f, F.roof, u, cv) + sampleField(F.f, F.lift, u, cv), pu = sampleField(F.f, F.push, u, cv); lab.cands.push({ p: new THREE.Vector3(u, s.at, (fl - pu + rf) / 2), n: new THREE.Vector3(0, s.side || -1, 0), w: du ? 25 : 0 }); } }
+  }
+  for (const nm of C.numbers) { nm.cands = []; const R = nm.R; if (!R.any) continue; const cs = cutCandidates(C, R, 5), ac = R.rec.anchor_cut && V3(R.rec.anchor_cut);
+    cs.sort((a, b) => (ac ? a.p.distanceTo(ac) - b.p.distanceTo(ac) : b.d - a.d)); const best = cs.filter(c => c.d >= 1.2)[0] || cs[0]; if (best) nm.cands.push(best);
+    if (R.rec.anchor_surface) { const p = V3(R.rec.anchor_surface); if (pointShown(C, R, p)) nm.cands.push({ p, n: null, ray: true }); } }
+  C.layoutStamp = -1;
+}
+function pointShown(C, R, p) { const rects = shownRects(C.man.presets[C.preset], R.rec.cut_group); return rects.some(r => p.x >= r[0] - 0.01 && p.x <= r[1] + 0.01 && p.y >= r[2] - 0.01 && p.y <= r[3] + 0.01); }
+const o2 = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+const segCross = (a, b, c, d) => (o2(a, b, c) > 0) !== (o2(a, b, d) > 0) && (o2(c, d, a) > 0) !== (o2(c, d, b) > 0);
+const inRect = (p, r) => p[0] >= r[0] && p[0] <= r[2] && p[1] >= r[1] && p[1] <= r[3];
+const segRect = (a, b, r) => inRect(a, r) || inRect(b, r) || segCross(a, b, [r[0], r[1]], [r[2], r[1]]) || segCross(a, b, [r[2], r[1]], [r[2], r[3]]) || segCross(a, b, [r[2], r[3]], [r[0], r[3]]) || segCross(a, b, [r[0], r[3]], [r[0], r[1]]);
+function distSeg(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1, t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2, 0, 1); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+function labelVisible(C, lab) {
+  if (lab.kind === 'needle') return lab.needle.obj.visible;
+  if (lab.kind === 'contrast') return !!(C.contrast && C.contrast.obj.visible);
+  if (lab.kind === 'probe') return !!(C.probe && C.probe.visible);
+  if (lab.kind === 'deposit') return C.depAmt[lab.dep] > 0.06;
+  if (lab.layers.size) { for (const id of lab.layers) { const L = C.layerById.get(id); if (!L || L.state === 'hidden') continue; if (lab.kind === 'rec' ? lab.recs.some(R => R.L === L && R.vis) : (L.recs.some(R => R.vis) || (L.paths || []).some(q => q.mesh.visible))) return true; } return false; }
+  return true;
+}
+function occluded(C, p) {
+  const cam = C.camera, wp = p.clone().applyMatrix4(C.block.matrixWorld), dir = wp.clone().sub(cam.position), dist = dir.length(); C.ray = C.ray || new THREE.Raycaster();
+  C.ray.set(cam.position, dir.normalize()); C.ray.near = 1; C.ray.far = dist - 1.4;
+  const objs = C.recs.filter(R => R.mesh.visible && R.vis && R.L.state === 'solid' && R.T !== 'deposit' && R.geo.groups.length).map(R => R.mesh);
+  return C.ray.intersectObjects(objs, false).length > 0;
+}
+/* full: choose anchor and side for every label; otherwise only follow the anchors with the leader lines */
+function updateOverlay(C, full) {
+  const d = C.dom, W = C.W, H = C.H, cam = C.camera; if (!cam || !C.labels || !W) return;
+  C.block.updateWorldMatrix(true, false); const M = C.block.matrixWorld, tv = new THREE.Vector3();
+  const P = p => { tv.copy(p).applyMatrix4(M).project(cam); return [(tv.x * 0.5 + 0.5) * W, (-tv.y * 0.5 + 0.5) * H]; };
+  const camB = C.block.worldToLocal(cam.position.clone()), facing = c => !c.n || c.n.dot(tv.copy(camB).sub(c.p).normalize()) > (full ? 0.2 : 0.1);
+  const fr = stageRects(C), on = C.S.labels && !C.hideOverlay; let svg = '';
+  /* zoom lines from the small box on the still to the block */
+  if (C.stillBoxRect && C.still && !C.hideZoom) {
+    const s = C.shape.ext, w = C.man.box.w;
+    const b = C.stillBoxRect, a = C.zoomAmt == null ? 1 : C.zoomAmt, B = [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y + b.h], [b.x, b.y + b.h]], pts = [];
+    for (const u of s.u) for (const v of s.v) for (const z of w) pts.push(P(new THREE.Vector3(u, v, z)));
+    const all = pts.concat(B); let t1 = null, t2 = null;   /* the two outer tangents of the small box and the block */
+    for (const q of B) for (const t of pts) { let pos = 0, neg = 0; for (const r of all) { const c = o2(q, t, r); if (c > 1) pos++; else if (c < -1) neg++; } if (!neg && !t1) t1 = [q, t]; else if (!pos && !t2) t2 = [q, t]; }
+    if (t1 && t2) { const L = (p, q) => [p[0] + (q[0] - p[0]) * a, p[1] + (q[1] - p[1]) * a], e1 = L(t1[0], t1[1]), e2 = L(t2[0], t2[1]), f = n => n.toFixed(1), p1 = t1[0], p2 = t2[0];
+      svg += `<polygon class="wedge" points="${f(p1[0])},${f(p1[1])} ${f(e1[0])},${f(e1[1])} ${f(e2[0])},${f(e2[1])} ${f(p2[0])},${f(p2[1])}"/><line class="zoom" x1="${f(p1[0])}" y1="${f(p1[1])}" x2="${f(e1[0])}" y2="${f(e1[1])}"/><line class="zoom" x1="${f(p2[0])}" y1="${f(p2[1])}" x2="${f(e2[0])}" y2="${f(e2[1])}"/>`; }
+  }
+  /* things a leader line must not cross */
+  const nd = []; for (const N of C.needles.concat(C.contrast ? [C.contrast] : [])) if (N.obj.visible) nd.push({ N, a: P(N.obj.position), b: P(N.obj.position.clone().addScaledVector(N.dir, N.len + 15 + 19)) });
+  let prb = null; if (C.probe && C.probe.visible) { const pr = C.man.probe, x = V3(pr.long_axis), y = V3(pr.short_axis), z = V3(pr.normal), c = V3(pr.centre); prb = [1e9, 1e9, -1e9, -1e9]; for (const a of [-1, 1]) for (const b of [-1, 1]) for (const h of [0, 100]) { const q = P(c.clone().addScaledVector(x, a * (pr.length_mm / 2 + 2)).addScaledVector(y, b * (pr.width_mm / 2 + 5)).addScaledVector(z, h)); prb[0] = Math.min(prb[0], q[0]); prb[1] = Math.min(prb[1], q[1]); prb[2] = Math.max(prb[2], q[0]); prb[3] = Math.max(prb[3], q[1]); } }
+  const anchorOf = lab => lab.kind === 'contrast' ? [{ p: C.contrast.obj.position.clone().addScaledVector(C.contrast.dir, 1.2), n: null }] : lab.kind === 'needle' ? [{ p: lab.needle.obj.position.clone().addScaledVector(lab.needle.dir, lab.needle.len + 15 + 9), n: null }] : lab.kind === 'probe' ? [40, 26, 15].map((h, i) => ({ p: V3(C.man.probe.centre).addScaledVector(V3(C.man.probe.normal), h), n: null, w: i * 30 })) : lab.cands;
+  const colW = C.narrow ? 104 : clamp(fr.x0 - (C.stillRect ? C.stillRect.x + C.stillRect.w + 24 : 0) - 22, 110, 215), xl = fr.x0 - 14, xr = fr.x1 + 14, yt = fr.y0 - 9, yb = fr.y1 + 9;
+  if (full) {
+    const tb = [1e9, 1e9, -1e9, -1e9]; { const s = C.shape.ext, w = C.man.box.w; for (const u of s.u) for (const v of s.v) for (const z of w) { const q = P(new THREE.Vector3(u, v, z)); tb[0] = Math.min(tb[0], q[0]); tb[1] = Math.min(tb[1], q[1]); tb[2] = Math.max(tb[2], q[0]); tb[3] = Math.max(tb[3], q[1]); } }
+    const count = { l: 0, r: 0, t: 0, b: 0 }, sides = C.narrow ? ['t', 'b'] : ['l', 'r']; C.shownLabels = [];
+    for (const lab of C.labels) {
+      lab.pick = null; const vis = on && labelVisible(C, lab) && (!C.narrow || lab.prio === 1); if (!vis) continue;
+      if (lab.kind === 'needle') { lab.pick = { c: anchorOf(lab)[0], side: 'f' }; continue; }
+      let best = null; const opts = [];
+      for (const c of anchorOf(lab)) {
+        if (!facing(c)) continue; const A = P(c.p); if (A[0] < 2 || A[0] > W - 2 || A[1] < 2 || A[1] > H - 2) continue;
+        for (const side of sides) {
+          const E = side === 'l' ? [xl, A[1]] : side === 'r' ? [xr, A[1]] : side === 't' ? [A[0], yt] : [A[0], yb], I = side === 'l' ? A[0] - tb[0] : side === 'r' ? tb[2] - A[0] : side === 't' ? A[1] - tb[1] : tb[3] - A[1];
+          let cost = Math.max(0, I) * 1.6 + Math.hypot(A[0] - E[0], A[1] - E[1]) * 0.25 + (c.w || 0) - Math.min(c.d || 1, 3) * 9 + count[side] * (C.narrow ? 46 : 12) + (C.narrow && side === 't' && count.t >= 3 ? 240 : 0);
+          for (const n of nd) { if (segCross(A, E, n.a, n.b)) cost += 520; const ds = distSeg(A, n.a, n.b); if (ds < 10) cost += 220 - ds * 12; }
+          if (prb && lab.kind !== 'probe' && segRect(A, E, prb)) cost += 300;
+          opts.push({ c, side, cost, A });
+        }
+      }
+      /* the cheapest choice whose point can be seen: a hidden point falls through to the next one */
+      opts.sort((p, q) => p.cost - q.cost); const seen = new Map(); let tries = 0;
+      for (const o of opts) { if (o.c.ray) { if (!seen.has(o.c)) { if (tries++ > 24) break; seen.set(o.c, occluded(C, o.c.p)); } if (seen.get(o.c)) continue; } best = o; break; }
+      if (best) { lab.pick = best; count[best.side]++; }
+    }
+    /* sizes, then places */
+    for (const lab of C.labels) { const e = lab.el; e.hidden = !lab.pick; if (!lab.pick) continue; e.style.maxWidth = (lab.pick.side === 'f' ? 190 : colW) + 'px'; e.className = 'cw3d-lab ' + (lab.pick.side === 'f' ? 'r' : lab.pick.side) + (lab.on ? ' on' : ''); }
+    for (const lab of C.labels) if (lab.pick) { lab.w = lab.el.offsetWidth; lab.h = lab.el.offsetHeight; }
+    const stack = (side, lo, hi) => { const a = C.labels.filter(l => l.pick && l.pick.side === side).sort((p, q) => p.pick.A[1] - q.pick.A[1]); let y = lo, lim = hi;
+      for (const l of a) { l.y = Math.max(y, l.pick.A[1] - l.h / 2); y = l.y + l.h + 5; }
+      for (let i = a.length - 1; i >= 0; i--) { const l = a[i]; l.y = Math.max(lo, Math.min(l.y, lim - l.h)); lim = l.y - 5; }
+      for (const l of a) l.x = side === 'l' ? xl - l.w : xr; };
+    const row = (side) => { const a = C.labels.filter(l => l.pick && l.pick.side === side).sort((p, q) => p.pick.A[0] - q.pick.A[0]), rows = a.length > 3 ? 2 : 1; let off = 0;
+      for (let r = 0; r < rows; r++) { const b = a.filter((l, i) => i % rows === r); let x = 4; for (const l of b) { l.x = Math.max(x, l.pick.A[0] - l.w / 2); x = l.x + l.w + 4; } let lim = W - 4; for (let i = b.length - 1; i >= 0; i--) { const l = b[i]; l.x = Math.max(4, Math.min(l.x, lim - l.w)); lim = l.x - 4; }
+        const hr = b.reduce((m, l) => Math.max(m, l.h), 0); for (const l of b) l.y = side === 't' ? yt - off - l.h : yb + off; off += hr + 5; } };
+    if (C.narrow) { row('t'); row('b'); } else { stack('l', 8, H - 8); stack('r', 30, H - 8); }
+    C.shownLabels = C.labels.filter(l => l.pick).map(l => l.text);
+    /* numbers on bone */
+    for (const nm of C.numbers) { nm.pick = null; if (!on || !nm.R.vis || nm.R.L.state !== 'solid') { nm.el.hidden = true; continue; } for (const c of nm.cands) { if (!facing(c)) continue; if (c.ray && occluded(C, c.p)) continue; nm.pick = c; break; } nm.el.hidden = !nm.pick; if (nm.pick) { nm.w = nm.el.offsetWidth; nm.h = nm.el.offsetHeight; } }
+  }
+  /* follow */
+  const fol = [];
+  for (const lab of C.labels) {
+    const pk = lab.pick, e = lab.el; if (!pk || !on) { if (!e.hidden) e.hidden = true; continue; }
+    if (pk.side === 'f') {   /* the label of a needle travels with its hub */
+      const N = lab.needle || C.contrast, hub = P(pk.c.p = N.obj.position.clone().addScaledVector(N.dir, N.len + 15 + 9)), tip = P(N.obj.position), dx = hub[0] - tip[0], dy = hub[1] - tip[1], l = Math.hypot(dx, dy) || 1;
+      let cx = hub[0] + dx / l * 30, cy = hub[1] + dy / l * 26; const right = dx >= 0; lab.x = clamp(right ? cx : cx - lab.w, 4, W - lab.w - 4); lab.y = C.narrow ? clamp(cy - lab.h / 2, yt + 4, Math.max(yt + 4, yb - lab.h - 8)) : clamp(cy - lab.h / 2, 4, H - lab.h - 4);
+      /* never over the side word or the compass (fixed furniture in the corners): when the hub sits in a corner, or off screen in a close zoom, move the label to the roomier side of them */
+      const sr = d.stage.getBoundingClientRect();   /* client rects: the compass is an SVG element and has no offsetWidth */
+      for (const f of [d.side, d.comp]) { if (!f || f.hidden) continue; if (f === d.side && !f.textContent) continue; const r = f.getBoundingClientRect(); if (!r.width) continue; const fx = r.left - sr.left - 4, fy = r.top - sr.top - 4, fw = r.width + 8, fh = r.height + 8; if (lab.x < fx + fw && lab.x + lab.w > fx && lab.y < fy + fh && lab.y + lab.h > fy) lab.y = fy + fh / 2 > H / 2 ? clamp(fy - lab.h, 4, H - lab.h - 4) : clamp(fy + fh, 4, H - lab.h - 4); }
+      e.className = 'cw3d-lab ' + (right ? 'r' : 'l') + (lab.on ? ' on' : ''); fol.push(lab);
+      e.hidden = false; e.style.transform = `translate(${lab.x.toFixed(1)}px,${lab.y.toFixed(1)}px)`;
+      const from = [clamp(hub[0], lab.x, lab.x + lab.w), clamp(hub[1], lab.y, lab.y + lab.h)]; if (Math.hypot(from[0] - hub[0], from[1] - hub[1]) > 3) svg += `<line class="ld${lab.on ? ' on' : ''}" x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${hub[0].toFixed(1)}" y2="${hub[1].toFixed(1)}"/>`;
+      continue;
+    }
+    if (!facing(pk.c)) { e.hidden = true; continue; }
+    const A = P(pk.c.p), s = pk.side, from = s === 'l' ? [lab.x + lab.w, lab.y + lab.h / 2] : s === 'r' ? [lab.x, lab.y + lab.h / 2] : s === 't' ? [lab.x + lab.w / 2, lab.y + lab.h] : [lab.x + lab.w / 2, lab.y];
+    e.hidden = false; e.style.transform = `translate(${lab.x.toFixed(1)}px,${lab.y.toFixed(1)}px)`;
+    svg += `<line class="ld${lab.on ? ' on' : ''}" x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${A[0].toFixed(1)}" y2="${A[1].toFixed(1)}"/><circle class="dot${lab.on ? ' on' : ''}" cx="${A[0].toFixed(1)}" cy="${A[1].toFixed(1)}" r="2.6"/>`;
+  }
+  for (const nm of C.numbers) { if (!nm.pick || !on) { if (!nm.el.hidden) nm.el.hidden = true; continue; } if (!facing(nm.pick)) { nm.el.hidden = true; continue; } const A = P(nm.pick.p); nm.el.hidden = false; nm.el.style.transform = `translate(${(A[0] - nm.w / 2).toFixed(1)}px,${(A[1] - nm.h / 2).toFixed(1)}px)`; }
+  d.lines.innerHTML = svg;
+  /* compass: six words, true in every rotation */
+  if (d.comp) { const ax = C.compass, q = new THREE.Quaternion().copy(C.root.quaternion), cr = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), cu = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), cz = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2), R = C.narrow ? 26 : 34; let s = '';
+    const ends = ax.map(a => { const v = a.v.clone().applyQuaternion(q); return { a, x: v.dot(cr), y: -v.dot(cu), z: v.dot(cz) }; }).sort((p, q2) => p.z - q2.z);
+    for (const e of ends) { const far = e.z < -0.25 ? ' class="far"' : '', l = Math.hypot(e.x, e.y), k = l < 0.3 ? 0 : 1; if (!k) continue; s += `<line${far} x1="0" y1="0" x2="${(e.x * R).toFixed(1)}" y2="${(e.y * R).toFixed(1)}"/><text${far} x="${(e.x * (R + 6) + e.x / l * 14).toFixed(1)}" y="${(e.y * (R + 6) + e.y / l * 7).toFixed(1)}">${esc(e.a.word)}</text>`; }
+    d.comp.innerHTML = s + '<circle r="2.2" fill="currentColor"/>'; }
+}
+
+/* ====================================================================================================================
+   11. FIGURE WORDS: the definition of the block (labels, tour captions, key lines), or plain words from the manifest
+   ==================================================================================================================== */
+const clean = s => noPaths(String(s == null ? '' : s)).replace(/\s*\([^()]*\b[\w.-]+\.(?:json|js|bin|md|blend|wasm)\b[^()]*\)/g, '').replace(/\b[\w./-]+\.(?:json|js|bin|md|blend|wasm)\b/g, 'the model data').replace(/^[\w-]+\.html, the page's own text/, "This page's own text").replace(/\s{2,}/g, ' ').trim();
+const normA = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(the|a|an|of|muscle|muscles)\b/g, ' ').replace(/(es|s)\b/g, '').replace(/\s+/g, ' ').trim();
+const hasWords = (hay, t) => t.length >= 3 && (' ' + hay + ' ').includes(' ' + t + ' ');
+async function loadDef(C) {
+  let d = C.opts.def || C.man.figure || null, top = {};
+  if (typeof d === 'string') { try { d = await getJSON(new URL(d, document.baseURI).href); } catch (e) { d = null; } }
+  if (d && Array.isArray(d.blocks)) { top = d; d = d.blocks.find(b => b.id === C.man.id) || d.blocks.find(b => String(C.man.id).startsWith(b.id)) || null; } else if (Array.isArray(d)) d = d.find(b => b.id === C.man.id) || d.find(b => String(C.man.id).startsWith(b.id)) || null;
+  C.def = d; C.defTop = top;
+}
+function matchLayers(C, token) {
+  const t = normA(token), out = new Set(); if (!t) return out; const def = C.def || {};
+  for (const L of C.layers) {
+    if (same(token, L.name) || same(token, L.full)) out.add(L.id);
+    for (const R of L.recs) if (same(token, R.rec.label) || same(token, R.rec.name) || hasWords(normA(R.rec.label), t) || hasWords(normA(R.rec.name), t) || normA(R.rec.kind) === t) out.add(L.id);
+    for (const q of L.paths || []) if (hasWords(t, normA(q.kind)) || hasWords(normA(q.p.name), t)) out.add(L.id);
+  }
+  if (!out.size && def.layers) { const dl = def.layers.find(l => same(token, l.name)); if (dl && dl.data_name) { const ids = String(dl.data_name).split(/[^A-Za-z0-9_]+/); for (const R of C.recs) if (ids.includes(R.id)) out.add(R.L.id); } }
+  return out;
+}
+function captionOf(C) {
+  const man = C.man, def = C.def || {}, top = C.defTop || {}, st = man.still || {}, child = def.population ? def.population === 'child' : /child|infant|baby/i.test((st.body && st.body.label) || '');
+  let cap = (man.captions && (child ? man.captions.child_page : man.captions.adult_page)) || def.caption || top.caption_child || 'Illustrative. Not to scale. Draft for clinical sign-off.';
+  if (man.closed_up && man.closed_up.on && !/closed up/i.test(cap)) cap += ' Layers closed up; not to scale.';
+  return cap;
+}
+function buildTour(C) {
+  const man = C.man, def = C.def || {}, N0 = C.needles[0], steps = [], all = C.layers.map(L => L.id); C.tourWarnings = [];
+  let src = def.tour;
+  if (!src) {   /* plain words from the manifest */
+    src = C.layers.filter(L => (man.layer_order || []).includes(L.id)).map(L => ({ adds: L.name, caption: L.full + '.' })); src.push({ adds: 'Probe', caption: 'The probe on the skin.' });
+    if (N0) { for (const s of N0.stops) if (s.show === 'label' || !s.real) src.push({ adds: 'Needle, tip in ' + bare(s.label).split('. ')[0], caption: 'Tip in ' + low1(bare(s.label).split('. ')[0]) + '.' }); src.push({ adds: 'Needle at its endpoint', caption: 'The needle at its endpoint.' }); }
+    if ((man.deposits || []).length) src.push({ adds: 'Local anaesthetic', caption: man.deposits[0].label + '. Spread shown is illustrative.' });
+    src.push({ adds: 'Whole block, free turning', caption: C.caption });
+  }
+  const stillCap = (def.patient_still && def.patient_still.caption) || (C.still && C.still.label) || '';
+  steps.push({ adds: 'The patient and the probe', caption: 'Where the probe rests on the patient. The box marks the block of tissue that is shown enlarged beside it.', small: stillCap, cite: [], st: { intro: true, layers: [], probe: false, nt: -1, g: 0 } });
+  let layers = [], probe = false, nt = -1, g = 0;
+  for (const t of src) {
+    const a = String(t.adds || ''), ex = {}; let m;
+    if (norm(a) === 'probe') { probe = true; ex.light = ['probe']; }
+    else if ((m = /^needle,?\s+tip in\s+(.+)$/i.exec(a)) && N0) { const s = N0.stops.find(q => same(m[1], q.label) || same(m[1], bare(q.label).split('. ')[0])); nt = s ? (s.from + Math.min(s.to, 1)) / 2 : Math.max(nt, 0.1); ex.stop = s ? s.id : null; if (!s) C.tourWarnings.push('step ' + (steps.length + 1) + ' names a needle stop the needle does not cross: "' + m[1] + '"'); }
+    else if (/^needle at its endpoint/i.test(a)) nt = 1;
+    else if (/^contrast needle/i.test(a)) { ex.contrast = true; if (nt < 0) nt = 1; }
+    else if (/^local anaesthetic/i.test(a)) { g = /first stage/i.test(a) ? 0.45 : 1; nt = 1; ex.light = ['deposit']; }
+    else if (/^the target plane/i.test(a)) ex.plane = true;
+    else if (/^whole block/i.test(a)) { layers = all.slice(); probe = true; if (N0) nt = 1; g = 1; ex.free = true; }
+    else { let ids = matchLayers(C, a); if (!ids.size) for (const tok of a.split(/\s+and\s+|,\s*/)) for (const id of matchLayers(C, tok.replace(/^the\s+/i, ''))) ids.add(id); for (const id of ids) if (!layers.includes(id)) layers.push(id); ex.light = [...ids]; ex.words = a;
+      if (!ids.size) C.tourWarnings.push('step ' + (steps.length + 1) + ' names nothing in the block: "' + a + '"'); }
+    steps.push({ adds: a, caption: t.caption || '', cite: t.cite || [], st: Object.assign({ layers: layers.slice(), probe, nt, g }, ex) });
+  }
+  /* a part no step names comes in with the layer it lies in (its cut group), a ligament with the bone, anything else with the deepest layer */
+  /* a layer that gathers parts of several depths (the loose sheets of the source) never comes in whole: each part waits for its own depth */
+  const mixed = new Set(C.layers.filter(L => new Set(L.recs.map(R => R.rec.cut_group || L.id)).size > 1).map(L => L.id));
+  for (const s of steps) if (!s.st.free) s.st.layers = s.st.layers.filter(id => !mixed.has(id));
+  const named = new Set(); for (const s of steps) if (!s.st.free) s.st.layers.forEach(id => named.add(id));
+  const host = new Map(), bone = C.layers.find(L => L.recs.some(R => R.T === 'bone')), last = [...(man.layer_order || [])].reverse().find(id => named.has(id));
+  for (const R of C.recs) if (!named.has(R.L.id)) host.set(R.id, named.has(R.rec.cut_group) ? R.rec.cut_group : (R.rec.kind === 'ligament' && bone && named.has(bone.id)) ? bone.id : (R.T === 'muscle' && [...named].reverse().find(id => C.layerById.get(id).recs.some(q => q.T === 'muscle'))) || last);
+  C.tour = { steps, host };
+}
+/* contrast needle ("not here"): from the same entry to the tip the manifest's needle.contrast record gives (built on the first bone met, on_bone true); a record not on bone is slid back along its ray to the first bone */
+function buildContrast(C) {
+  const def = C.def || {}, N0 = C.needles[0]; if (!N0) return;
+  const cn = (def.needles || []).find(n => n.role === 'contrast'), list = (N0.n.contrast || []).map(c => Object.assign({}, c, { label: c.label || (cn && cn.name) || 'Not here' })); if (!list.length) return;   /* only from the manifest's needle.contrast records (built and tested by build_cutaway.py); nothing block-specific here */
+  const ref = V3(list[0].tip); if (C.shape.axis === 'v') ref.y = C.shape.at; else ref.x = C.shape.at;
+  let tip = ref.clone();
+  if (!list[0].on_bone) {   /* an old reference point in the air: slide it back along the ray from the skin to the first bone met */
+    C.block.updateWorldMatrix(true, true); const ray = new THREE.Raycaster(), o = N0.entry.clone().applyMatrix4(C.block.matrixWorld), t = ref.clone().addScaledVector(new THREE.Vector3(0, 0, 1), -1.2).applyMatrix4(C.block.matrixWorld), dir = t.clone().sub(o).normalize();
+    ray.set(o, dir); ray.far = o.distanceTo(t) + 12; const bones = C.recs.filter(R => R.T === 'bone').map(R => R.mesh), hit = ray.intersectObjects(bones, false)[0];
+    const tipW = hit ? hit.point.clone().addScaledVector(dir, -0.5) : ref.clone().applyMatrix4(C.block.matrixWorld); tip = C.block.worldToLocal(tipW.clone());
+  }
+  const entry = N0.entry.clone(), d2 = entry.clone().sub(tip).normalize(), len = entry.distanceTo(tip), obj = needleObject(len + 15, { grey: true });
+  let x = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 0, 1), d2); if (x.lengthSq() < 1e-6) x.set(0, 1, 0); x.normalize(); obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, new THREE.Vector3().crossVectors(d2, x), d2)); obj.position.copy(tip); obj.userData.U.uIn.value = len; obj.visible = false; C.block.add(obj);
+  C.contrast = { obj, dir: d2, len, tip, label: list[0].label || 'Not here' };
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'cw3d-lab'; b.textContent = C.contrast.label; b.hidden = true; C.dom.labs.appendChild(b); C.labels.push({ text: C.contrast.label, kind: 'contrast', layers: new Set(), cands: [], prio: 1, el: b, on: false });
+}
+
+/* ====================================================================================================================
+   12. STATE: what is shown
+   ==================================================================================================================== */
+function tween(C, ref, to, ms, done) {
+  C.tweens = C.tweens.filter(t => t.ref !== ref);
+  if (!ms || C.reduce) { ref.value = to; if (done) done(); C.dirty = true; return; }
+  C.tweens.push({ ref, from: ref.value, to, t0: performance.now(), ms, done }); C.dirty = true;
+}
+function syncVis(C, ms) {
+  const tour = C.S.tour >= 0 ? C.tour.steps[C.S.tour].st : null;
+  for (const R of C.recs) {
+    const L = R.L, tv = !tour || tour.free || tour.layers.includes(L.id) || tour.layers.includes(C.tour.host.get(R.id)) || R.T === 'deposit';
+    const want = !!R.any && L.state !== 'hidden' && tv && !(tour && tour.intro) && (R.T !== 'deposit' || C.depAmt[R.dep] > 0.004), ghost = L.state === 'ghost';
+    for (const m of new Set(R.mats)) { const tr = ghost || m.userData.cw === 'DEP'; if (m.transparent !== tr) { m.transparent = tr; m.depthWrite = !tr; } }
+    if (want !== R.vis || (want && !R.mesh.visible)) { R.vis = want; if (want) R.mesh.visible = true; tween(C, R.uFade, want ? 1 : 0, R.T === 'deposit' ? 0 : ms, () => { if (!R.vis) R.mesh.visible = false; }); }
+    else if (!want && !C.tweens.some(t => t.ref === R.uFade)) R.mesh.visible = false;
+  }
+  for (const L of C.layers) { if (L.u.uGhost) L.u.uGhost.value = L.state === 'ghost' ? 1 : 0; for (const q of L.paths || []) { q.mesh.visible = q.any && L.state !== 'hidden' && (!tour || tour.free || tour.layers.includes(L.id)) && !(tour && tour.intro); q.mat.opacity = L.state === 'ghost' ? 0.28 : 1; q.mat.depthWrite = L.state !== 'ghost'; } }
+  const pOn = C.S.probe && !(tour && !tour.probe);
+  if (C.probe) { C.probe.visible = pOn; C.G.shared.uProbeOn.value = pOn ? 1 : 0; } if (C.beam) C.beam.visible = pOn && C.S.beam && !!C.shape.side;
+  C.needFull = true; C.dirty = true;
+}
+function setDep(C, k, g) {
+  C.depAmt[k] = g; if (k < 3) C.G.shared.uPartAmt.value.setComponent(k, g);
+  for (const R of C.depLayer.recs) if (R.dep === k) { R.uGrow.value = g; const on = !!R.any && g > 0.004 && C.depLayer.state !== 'hidden'; if (on !== R.vis) { R.vis = on; R.mesh.visible = on; R.uFade.value = 1; C.needFull = true; } }
+}
+/* the timeline: every needle in turn goes from the skin to its endpoint, then its local anaesthetic spreads */
+const T_NEEDLE = 0.6, T_DEP = 0.64;
+function setTimeline(C, x, keep) {
+  const n = C.needles.length; if (!n) return; x = clamp(x, 0, n); C.S.x = x; const tour = C.S.tour >= 0 ? C.tour.steps[C.S.tour].st : null;
+  let act = clamp(Math.ceil(x - 1e-9) - 1, 0, n - 1), lit = null, capt = '', small = '';
+  C.needles.forEach((N, i) => { const s = clamp(x - i, 0, 1), t = Math.min(1, s / T_NEEDLE), g = ease(clamp((s - T_DEP) / (1 - T_DEP), 0, 1));
+    N.on = (i === 0 || x > i) && !(tour && tour.nt < 0); N.obj.visible = N.on; N.place(N, t); for (const k of N.deps) setDep(C, k, N.on ? g : 0); N.g = g; });
+  const N = C.needles[act], pre = n > 1 ? bare(N.label) + ': ' : '';
+  for (const R of C.recs) R.uLit.value = R.planeLit || 0;
+  for (const lab of C.labels) lab.on = false;
+  if (N.on) {
+    if (N.g > 0.004) { const d = C.man.deposits[N.deps[0]]; capt = pre + (d ? clean(d.label) + '. ' : '') + 'Spread is illustrative.'; const lab = C.labels.find(l => l.kind === 'deposit' && l.dep === N.deps[0]); if (lab) lab.on = true; }
+    else if (N.t >= 0.999) { const e = N.n.endpoint || {}, d = C.man.deposits[N.deps[0]]; capt = pre + 'Tip at its endpoint' + (e.label ? '. ' + clean(e.label) + '.' : d && d.plane ? ', ' + clean(d.plane) + '.' : '.'); }
+    else if (N.t <= 0.001) capt = pre + 'Tip at the skin.';
+    else { let s = null; for (const q of N.stops) if (N.t >= q.from - 1e-6) s = q; if (s) { const nm = bare(s.label).split('. ')[0]; capt = pre + 'Tip in ' + low1(nm) + '.'; small = s.real ? '' : 'Drawn layer, illustrative.'; lit = s; } }
+  }
+  if (lit) { const R = C.recById.get(lit.id); if (R) R.uLit.value = Math.max(R.uLit.value, 0.42); const lab = C.labels.find(l => (l.kind === 'rec' && l.recs.some(r => r.id === lit.id)) || same(l.text, lit.label)); if (lab) lab.on = true; }
+  C.S.ncap = capt; if (C.dom.ncap) C.dom.ncap.innerHTML = esc(capt) + (small ? ' <small>' + esc(small) + '</small>' : '');
+  if (C.dom.rng && !keep) C.dom.rng.value = String(Math.round(x / n * 1000));
+  C.needFull = true; C.dirty = true;
+}
+function setStyle(C, name, ms) {
+  if (!C.man.presets[name] || name === C.preset) return false;
+  applyPreset(C, name); C.shape = presetShape(C, name); clipPaths(C); refreshCandidates(C); if (C.placeBeam) C.placeBeam();
+  for (const R of C.recs) if (!R.any) { R.vis = false; R.mesh.visible = false; }
+  syncVis(C, 0); setTimeline(C, C.S.x); goView(C, C.S.view, ms); syncUI(C); return true;
+}
+function setLayerState(C, id, state, ms) {
+  const L = C.layerById.get(id) || C.layers.find(l => same(id, l.name)) || (id === 'deposit' ? C.depLayer : null); if (!L) return false;
+  L.state = state === true ? 'solid' : state === false ? 'hidden' : (['solid', 'ghost', 'hidden'].includes(state) ? state : 'solid');
+  syncVis(C, ms == null ? 350 : ms); if (L === C.depLayer) C.depAmt.forEach((g, k) => setDep(C, k, g)); syncUI(C); return true;
+}
+function goView(C, name, ms) {
+  name = VIEW_ALIAS[name] || name; if (!VIEWS.some(v => v[0] === name)) name = 'three';
+  const P = poseFor(C, name); C.S.view = name; C.sway0 = performance.now();
+  if (!ms || C.reduce || !C.base) { C.camTween = null; applyPose(C, P); }
+  else { const cam = C.camera; C.camTween = { t0: performance.now(), ms, a: { off: cam.position.clone().sub(C.controls.target), target: C.controls.target.clone(), ox: C.off.x, oy: C.off.y }, b: P }; C.base = P; C.controls.minDistance = 1; C.controls.maxDistance = 1e5; }
+  C.needFull = true; C.dirty = true; syncUI(C);
+}
+function applyTour(C, i, ms) {
+  const T = C.tour, d = C.dom; if (i < 0 || !T) { C.S.tour = -1; C.S.tplay = false; d.tour.hidden = true; if (d.still.classList.contains('hl')) { d.still.classList.remove('hl'); C.stillMove = performance.now() + (C.reduce ? 60 : 700); } C.hideZoom = false; C.zoomAmt = 1; if (C.contrast) C.contrast.obj.visible = false; for (const R of C.recs) R.planeLit = 0; syncVis(C, ms); setTimeline(C, C.needles.length); syncUI(C); return; }
+  i = clamp(i, 0, T.steps.length - 1); const prev = C.S.tour, s = T.steps[i], st = s.st; C.S.tour = i; d.tour.hidden = false;
+  C.hideZoom = !!st.intro; if (prev >= 0 && T.steps[prev].st.intro && !st.intro) { C.zoomAmt = 0; tween(C, C.zoomRef, 1, 700); if (!C.reduce) { C.block.scale.setScalar(0.9); tween(C, C.riseRef, 1, 650); } }
+  if (d.still.classList.contains('hl') !== !!st.intro) { d.still.classList.toggle('hl', !!st.intro); C.stillMove = performance.now() + (C.reduce ? 60 : 700); }
+  for (const R of C.recs) R.planeLit = st.plane && R.rec.between ? 0.75 : 0;
+  syncVis(C, ms);
+  setTimeline(C, st.nt < 0 ? 0 : st.g > 0 ? T_DEP + (1 - T_DEP) * (st.g >= 1 ? 1 : 0.5 * st.g + 0.12) : st.nt * T_NEEDLE);
+  if (C.contrast) C.contrast.obj.visible = !!st.contrast;
+  const lightIds = st.light || [];
+  for (const lab of C.labels) { if (lab.kind === 'contrast') lab.on = !!st.contrast; else if (lightIds.length && ((lab.kind === 'probe' && lightIds.includes('probe')) || (lab.kind === 'deposit' && lightIds.includes('deposit')) || (lab.layers.size && [...lab.layers].some(id => lightIds.includes(id)) && (!st.words || st.words.split(/\s+and\s+|,\s*/).some(w => same(w.replace(/^the\s+/i, ''), lab.text) || hasWords(normA(lab.text), normA(w)) || hasWords(normA(w), normA(lab.text))))))) lab.on = true; }
+  for (const id of lightIds) { const L = C.layerById.get(id); if (L) for (const R of L.recs) if (R.vis) { R.uLit.value = 0.5; tween(C, R.uLit, R.planeLit || 0, 1500); } }
+  d.tn.textContent = 'Step ' + (i + 1) + ' of ' + T.steps.length; const src = (s.cite || []).map(id => clean((C.defTop.source_ids || {})[id] || '')).filter(Boolean).map(t => /^this page's own text/i.test(t) ? "the block page's own text" : t);
+  d.tcap.innerHTML = esc(clean(s.caption)) + (s.small ? '<small>' + esc(clean(s.small)) + '</small>' : '') + (src.length ? '<small>Source: ' + esc(src.join('; ')) + '</small>' : '');
+  d.tback.disabled = i === 0; d.tnext.disabled = i === T.steps.length - 1;
+  if (st.free && C.opts.autoRotate !== false && !C.reduce) { C.S.sway = true; C.sway0 = performance.now(); }
+  C.needFull = true; C.dirty = true; syncUI(C);
+  C.el.dispatchEvent(new CustomEvent('nora-cutaway-tour', { bubbles: true, detail: { step: i, number: i + 1, of: T.steps.length, adds: s.adds, caption: clean(s.caption) } }));
+}
+function syncUI(C) {
+  const d = C.dom; if (!d.views) return;
+  for (const b of d.views.querySelectorAll('[data-v]')) b.setAttribute('aria-pressed', String(b.dataset.v === C.S.view));
+  const q = (a, on) => { const b = C.el.querySelector('[data-a="' + a + '"]'); if (b) b.setAttribute('aria-pressed', String(!!on)); };
+  q('style', C.preset === 'stepped'); q('probe', C.S.probe); q('beam', C.S.beam); q('labels', C.S.labels); q('tour', C.S.tour >= 0);
+  const pb = C.el.querySelector('[data-a="play"]'); if (pb) pb.textContent = C.S.playing ? 'Pause' : (C.S.x >= C.needles.length - 1e-6 ? 'Play again' : 'Play');
+  const tp = C.el.querySelector('[data-a="tplay"]'); if (tp) tp.textContent = C.S.tplay ? 'Pause' : 'Play';
+  for (const b of d.lay.querySelectorAll('[data-l]')) { const L = C.layerById.get(b.dataset.l); if (!L) continue; b.dataset.s = L.state; b.querySelector('em').textContent = L.state === 'solid' ? '' : L.state === 'ghost' ? 'ghost' : 'off'; b.setAttribute('aria-label', L.name + ': ' + (L.state === 'solid' ? 'shown' : L.state === 'ghost' ? 'ghosted' : 'hidden') + '. Press to change.'); }
+}
+
+/* ====================================================================================================================
+   13. THE FIGURE: furniture, loop, events, API
+   ==================================================================================================================== */
+function buildDOM(C) {
+  const el = C.el; el.classList.add('cw3d'); if (C.paper) el.classList.add('cw3d-paper');
+  el.innerHTML = `<div class="cw3d-cap"><h3 class="cw3d-t">Tissue block</h3><span class="cw3d-tag ill">Illustrative</span><span class="cw3d-tag warn">Draft</span><p class="cw3d-sub"></p></div>
+<div class="cw3d-stage" tabindex="0" role="application" aria-label="Tissue block under the probe. Drag, or use the arrow keys, to turn it.">
+<canvas class="cw3d-gl"></canvas><svg class="cw3d-lines" aria-hidden="true"></svg>
+<figure class="cw3d-still"><canvas></canvas><i></i><figcaption></figcaption></figure>
+<div class="cw3d-labs"></div><svg class="cw3d-comp" viewBox="-64 -64 128 128" aria-hidden="true"></svg><p class="cw3d-side"></p><p class="cw3d-load">Loading the tissue block…</p><img class="cw3d-sleep" alt="" hidden></div>
+<div class="cw3d-tour" hidden><div class="cw3d-trow"><b class="cw3d-tn"></b><button type="button" class="cw3d-b" data-a="tback">Back</button><button type="button" class="cw3d-b go" data-a="tnext">Next</button><button type="button" class="cw3d-b" data-a="tplay">Play</button><button type="button" class="cw3d-b" data-a="tend">Close the guide</button></div><p class="cw3d-tcap" aria-live="polite"></p></div>
+<div class="cw3d-bar cw3d-views"></div><div class="cw3d-bar cw3d-ndl"></div><div class="cw3d-bar cw3d-lay"></div>
+<p class="cw3d-capn"></p><p class="cw3d-credit"></p><ul class="cw3d-key"></ul><details class="cw3d-src"><summary>Sources and limits</summary><div></div></details>`;
+  const q = s => el.querySelector(s);
+  C.dom = { stage: q('.cw3d-stage'), gl: q('.cw3d-gl'), lines: q('.cw3d-lines'), still: q('.cw3d-still'), stillCv: q('.cw3d-still canvas'), stillBox: q('.cw3d-still i'), stillCap: q('.cw3d-still figcaption'), labs: q('.cw3d-labs'), comp: q('.cw3d-comp'), side: q('.cw3d-side'), load: q('.cw3d-load'), sleep: q('.cw3d-sleep'),
+    tour: q('.cw3d-tour'), tn: q('.cw3d-tn'), tcap: q('.cw3d-tcap'), tback: q('[data-a="tback"]'), tnext: q('[data-a="tnext"]'), views: q('.cw3d-views'), ndl: q('.cw3d-ndl'), lay: q('.cw3d-lay'), capn: q('.cw3d-capn'), credit: q('.cw3d-credit'), key: q('.cw3d-key'), src: q('.cw3d-src div'), title: q('.cw3d-t'), sub: q('.cw3d-sub') };
+}
+function buildFurniture(C) {
+  const man = C.man, def = C.def || {}, top = C.defTop || {}, d = C.dom, st = man.still || {};
+  C.caption = captionOf(C);
+  d.title.textContent = clean(man.name || def.block || 'Tissue block'); d.sub.textContent = 'The patient with the probe in place, and the block of tissue under the probe, enlarged. Drag the block to turn it; select it first to zoom.';
+  d.capn.innerHTML = '<b>' + esc(C.caption) + '</b>'; d.credit.textContent = clean(top.credit || (man.credits || []).join(' '));
+  d.stillCap.textContent = clean((def.patient_still && def.patient_still.caption) || (st.body && st.body.label) || '');
+  const F = (def.orientation && def.orientation.faces) || {}, D = (man.frame && man.frame.directions) || {}, word = (k, ax, sg) => { const w = F[k] || (D[ax] && D[ax][sg]) || ''; return cap1(bare(String(w)).split(',')[0].trim()); };
+  C.compass = [['u_plus', 'u', 'plus', [1, 0, 0]], ['u_minus', 'u', 'minus', [-1, 0, 0]], ['v_plus', 'v', 'plus', [0, 1, 0]], ['v_minus', 'v', 'minus', [0, -1, 0]], ['w_plus', 'w', 'plus', [0, 0, 1]], ['w_minus', 'w', 'minus', [0, 0, -1]]].map(a => ({ word: word(a[0], a[1], a[2]), v: V3(a[3]) })).filter(a => a.word);
+  d.side.textContent = clean((def.orientation && def.orientation.side) || (st.side ? 'From ' + st.side : ''));
+  /* bars */
+  const both = man.presets.box && man.presets.stepped;
+  d.views.innerHTML = '<button type="button" class="cw3d-b go" data-a="tour" aria-pressed="false">Guide me</button><span>View</span>' + VIEWS.filter(v => v[0] !== 'along' || C.needles.length).map(v => `<button type="button" class="cw3d-b" data-v="${v[0]}" aria-pressed="false">${v[1]}</button>`).join('') + '<button type="button" class="cw3d-b" data-a="reset">Reset</button>'
+    + (both ? '<button type="button" class="cw3d-b" data-a="style" aria-pressed="false">Step the layers</button>' : '') + (C.probe ? '<button type="button" class="cw3d-b" data-a="probe" aria-pressed="true">Probe</button><button type="button" class="cw3d-b" data-a="beam" aria-pressed="true">Beam</button>' : '') + '<button type="button" class="cw3d-b" data-a="labels" aria-pressed="true">Labels</button>';
+  if (C.needles.length) { d.ndl.innerHTML = `<span>Needle</span><button type="button" class="cw3d-b go" data-a="play">Play</button><input class="cw3d-rng" type="range" min="0" max="1000" step="1" value="1000" aria-label="Needle from the skin to its endpoint, then the local anaesthetic">${C.needles.length > 1 ? '<button type="button" class="cw3d-b" data-a="all">Show all needles</button>' : ''}<p class="cw3d-ncap" aria-live="polite"></p>`; d.rng = d.ndl.querySelector('input'); d.ncap = d.ndl.querySelector('.cw3d-ncap'); } else d.ndl.hidden = true;
+  d.lay.innerHTML = '<span>Layers</span>' + C.layers.map(L => `<button type="button" class="cw3d-b cw3d-chip" data-l="${esc(L.id)}" data-s="solid" title="${esc(L.full || L.name)}"><i style="background:${esc(L.swatch)}"></i>${esc(L.name)}<em></em></button>`).join('');
+  /* key: what is real and what is drawn */
+  let k = '<li class="h">What is real and what is drawn</li>';
+  for (const L of C.layers) k += `<li><i style="background:${esc(L.swatch)}"${L.real ? '' : ' class="dr"'}></i><span>${esc(L.name)} <em>${L.real && L.drawn ? 'real model geometry, with drawn tissue round it' : L.real ? (L.paths ? 'source curve of the model' : 'real model geometry, cut by the block') : 'drawn, illustrative'}</em></span></li>`;
+  if (C.paths.some(q => q.how === 'dashed')) k += '<li><i class="da"></i><span>Dashed line <em>drawn by NORA², not in the source model</em></span></li>';
+  if (C.depLayer.recs.length) k += `<li><i class="dr" style="background:${SWATCH.deposit}"></i><span>Local anaesthetic <em>drawn; spread is illustrative</em></span></li>`;
+  k += '<li><i class="dr" style="background:#C9CED6"></i><span>Probe and needle <em>drawn objects, no maker\'s shape</em></span></li>';
+  for (const line of def.key || (man.captions && man.captions.key) || []) k += '<li class="n">' + esc(clean(line)) + '</li>';
+  d.key.innerHTML = k;
+  /* sources and limits */
+  const ids = []; for (const s of (C.tour ? C.tour.steps : [])) for (const id of s.cite || []) if (!ids.includes(id)) ids.push(id);
+  const list = (title, arr) => arr && arr.length ? '<h4>' + esc(title) + '</h4><ul>' + arr.map(x => '<li>' + esc(clean(typeof x === 'string' ? x : x.text || x.name || '')) + '</li>').join('') + '</ul>' : '';
+  d.src.innerHTML = list('Sources named in the guide', ids.map(id => (top.source_ids || {})[id]).filter(Boolean)) + list('Anatomy and body', [top.credit || '', ...(man.credits || [])].filter(Boolean))
+    + list('Limits of the model', def.geometry_gaps) + list('Where the sources differ', def.conflicts) + list('Not stated in the sources', def.not_stated) + list('Left out', def.real_vs_drawn && def.real_vs_drawn.left_out ? [def.real_vs_drawn.left_out.join(', ')] : [])
+    + list('Not shown', C.skipped.map(n => clean(n.label) + ': it does not pass the model\'s own checks.')) + '<p>Software output for review. No depth, angle or volume in this figure is a measurement. Not anatomically or clinically validated.</p>';
+}
+function measure(C) {
+  const el = C.el, st = C.dom.stage; C.narrow = el.clientWidth < 560; C.G.narrow = C.narrow; el.classList.toggle('cw3d-narrow', C.narrow); C.W = Math.max(50, st.clientWidth); C.H = Math.max(50, st.clientHeight);
+  if (C.renderer) { C.renderer.setSize(C.W, C.H, false); C.camera.aspect = C.W / C.H; }
+}
+function render(C, now) {
+  const cam = C.camera, ctl = C.controls; let moving = false;
+  if (C.tweens.length) { moving = true; C.tweens = C.tweens.filter(t => { const k = clamp((now - t.t0) / t.ms, 0, 1); t.ref.value = t.from + (t.to - t.from) * ease(k); if (k >= 1 && t.done) t.done(); return k < 1; }); }
+  if (C.camTween) { const t = C.camTween, k = ease(clamp((now - t.t0) / t.ms, 0, 1)), bo = t.b.pos.clone().sub(t.b.target), dir = t.a.off.clone().normalize().lerp(bo.clone().normalize(), k).normalize(), dist = t.a.off.length() + (bo.length() - t.a.off.length()) * k;
+    ctl.target.copy(t.a.target).lerp(t.b.target, k); cam.position.copy(ctl.target).addScaledVector(dir, dist); C.off = { x: t.a.ox + (t.b.ox - t.a.ox) * k, y: t.a.oy + (t.b.oy - t.a.oy) * k }; cam.setViewOffset(C.W, C.H, C.off.x, C.off.y, C.W, C.H); moving = true;
+    if (k >= 1) { C.camTween = null; applyPose(C, t.b); C.needFull = true; C.sway0 = now; } }
+  else if (C.S.sway && C.base && !C.reduce) { const a = Math.sin((now - C.sway0) / 9000 * Math.PI * 2) * 7 * Math.PI / 180, off = C.base.pos.clone().sub(C.base.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), a); cam.position.copy(C.base.target).add(off); moving = true; }
+  if (C.S.playing) { const n = C.needles.length, dt = Math.min(64, now - (C.playT || now)); C.playT = now; let x = C.S.x + dt / 7500; if (x >= n) { x = n; C.S.playing = false; syncUI(C); } setTimeline(C, x); moving = true; }
+  const changed = ctl.update();
+  if (!(moving || changed || C.dirty)) return;
+  const dist = cam.position.distanceTo(ctl.target), R = C.base ? C.base.R : 200; cam.near = Math.max(4, dist - R * 2.2); cam.far = dist + R * 2.6; cam.updateProjectionMatrix();
+  C.renderer.render(C.scene, cam); C.dirty = false; C.frames = (C.frames || 0) + 1;
+  if (changed || moving) C.lastMove = now;
+  const full = C.needFull && !C.camTween && now - (C.lastFull || 0) > 130 && (!C.user || now - (C.lastMove || 0) > 0); if (full) { C.needFull = false; C.lastFull = now; }
+  updateOverlay(C, full);
+}
+function frame(C, now) {
+  if (C.dead) return; C.raf = requestAnimationFrame(t => frame(C, t)); if (C.asleep || !C.renderer || !C.live || C.lost) return;
+  if (C.settle && now - (C.lastMove || 0) > 260) { C.settle = false; C.needFull = true; C.dirty = true; }
+  if (C.stillMove) { const end = performance.now() >= C.stillMove; if (end) C.stillMove = 0; placeStill(C); if (end) C.needFull = true; C.dirty = true; }
+  render(C, now);
+}
+function bindEvents(C) {
+  const el = C.el, d = C.dom, st = d.stage, ctl = C.controls, on = (t, ev, f, o) => { t.addEventListener(ev, f, o); C.off_.push(() => t.removeEventListener(ev, f, o)); }; C.off_ = [];
+  const touched = () => { if (C.S.sway) { C.S.sway = false; C.base = Object.assign({}, C.base, { pos: C.camera.position.clone() }); } C.user = true; };
+  st.style.touchAction = 'pan-y';
+  on(st, 'pointerdown', () => { touched(); if (document.activeElement !== st) st.focus({ preventScroll: true }); });
+  on(st, 'focus', () => { ctl.enableZoom = true; st.style.touchAction = 'none'; }); on(st, 'blur', () => { ctl.enableZoom = false; st.style.touchAction = 'pan-y'; });
+  const chg = () => { C.dirty = true; C.settle = true; C.lastMove = performance.now(); }; ctl.addEventListener('change', chg); ctl.addEventListener('end', () => { C.settle = true; C.lastMove = performance.now(); }); C.off_.push(() => ctl.removeEventListener('change', chg));
+  on(st, 'keydown', e => { const cam = C.camera, k = e.key, a = 12 * Math.PI / 180; let dx = 0, dy = 0, z = 1;
+    if (k === 'ArrowLeft') dx = -a; else if (k === 'ArrowRight') dx = a; else if (k === 'ArrowUp') dy = -a; else if (k === 'ArrowDown') dy = a; else if (k === '+' || k === '=') z = 0.88; else if (k === '-' || k === '_') z = 1.14; else if (k === 'Home' || k === '0') { touched(); goView(C, 'three', 500); e.preventDefault(); return; }
+    else if (k === 'n' || k === 'N') { e.preventDefault(); C.S.tplay = false; applyTour(C, C.S.tour < 0 ? 0 : C.S.tour + 1, 350); return; }
+    else if ((k === 'b' || k === 'B') && C.S.tour > 0) { e.preventDefault(); C.S.tplay = false; applyTour(C, C.S.tour - 1, 350); return; }
+    else if (k === ' ') { e.preventDefault(); if (C.S.tour >= 0) { C.S.tplay = !C.S.tplay; C.tplayT = performance.now(); syncUI(C); tourTick(C); } else playTimeline(C, !C.S.playing); return; } else return;
+    e.preventDefault(); touched(); C.camTween = null; const off = cam.position.clone().sub(ctl.target), s = new THREE.Spherical().setFromVector3(off); s.theta += dx; s.phi = clamp(s.phi + dy, 0.05, Math.PI - 0.05); s.radius = clamp(s.radius * z, ctl.minDistance, ctl.maxDistance); off.setFromSpherical(s); cam.position.copy(ctl.target).add(off); chg(); });
+  on(el, 'click', e => {
+    const v = e.target.closest('[data-v]'), a = e.target.closest('[data-a]'), l = e.target.closest('[data-l]');
+    if (v) { touched(); goView(C, v.dataset.v, 650); return; }
+    if (l) { const L = C.layerById.get(l.dataset.l); if (L) setLayerState(C, L.id, L.state === 'solid' ? 'ghost' : L.state === 'ghost' ? 'hidden' : 'solid'); return; }
+    if (!a) return; const act = a.dataset.a, n = C.needles.length;
+    if (act === 'reset') { touched(); C.layers.forEach(L => { L.state = 'solid'; }); C.S.probe = true; C.S.beam = true; C.S.playing = false; clearTimeout(C.stepTimer); C.S.stepping = false; syncVis(C, 250); setTimeline(C, n); goView(C, 'three', 600); }
+    else if (act === 'style') setStyle(C, C.preset === 'stepped' ? 'box' : 'stepped', 500);
+    else if (act === 'probe') { C.S.probe = !C.S.probe; syncVis(C, 0); goView(C, C.S.view, 400); }
+    else if (act === 'beam') { C.S.beam = !C.S.beam; syncVis(C, 0); syncUI(C); }
+    else if (act === 'labels') { C.S.labels = !C.S.labels; goView(C, C.S.view, 400); }
+    else if (act === 'play') playTimeline(C, !C.S.playing);
+    else if (act === 'all') { C.S.playing = false; clearTimeout(C.stepTimer); C.S.stepping = false; setTimeline(C, n); syncUI(C); }
+    else if (act === 'tour') { if (C.S.tour >= 0) applyTour(C, -1, 300); else applyTour(C, 0, 300); }
+    else if (act === 'tback') { C.S.tplay = false; applyTour(C, C.S.tour - 1, 350); } else if (act === 'tnext') { C.S.tplay = false; applyTour(C, C.S.tour + 1, 350); }
+    else if (act === 'tend') applyTour(C, -1, 300);
+    else if (act === 'tplay') { C.S.tplay = !C.S.tplay; C.tplayT = performance.now(); if (C.S.tplay && C.S.tour >= C.tour.steps.length - 1) applyTour(C, 0, 300); syncUI(C); tourTick(C); }
+  });
+  if (d.rng) on(d.rng, 'input', () => { C.S.playing = false; clearTimeout(C.stepTimer); C.S.stepping = false; setTimeline(C, +d.rng.value / 1000 * C.needles.length, true); syncUI(C); });
+  if (typeof ResizeObserver === 'function') { C.ro = new ResizeObserver(() => { if (C.dead || !C.live) return; const w = C.W, h = C.H, nr = C.narrow; measure(C); if (w === C.W && h === C.H && nr === C.narrow) return; relayout(C); }); C.ro.observe(el); }
+  if (typeof IntersectionObserver === 'function') { C.io = new IntersectionObserver(es => { for (const e of es) sleep(C, !e.isIntersecting); }, { rootMargin: '200px' }); C.io.observe(el); }
+  on(C.dom.gl, 'webglcontextlost', e => { e.preventDefault(); C.lost = true; });
+  on(C.dom.gl, 'webglcontextrestored', () => { C.lost = false; C.renderer.setClearColor(0x000000, 0); if (C.envRT) C.envRT.dispose(); C.envRT = studioEnv(C.renderer, C.paper); C.scene.environment = C.envRT.texture; if (C.still && C.still.scene) C.still.scene.environment = C.envRT.texture; C.dirty = true; C.needFull = true; });
+}
+function relayout(C) { placeStill(C); if (C.still && !C.still.image && Math.abs((C.still.drawn || 0) - Math.round(stillWidth(C) * Math.min(window.devicePixelRatio || 1, 2))) > 40) { drawStill(C); placeStill(C); } goView(C, C.S.view, 0); C.needFull = true; C.dirty = true; }
+function playTimeline(C, on) {
+  const n = C.needles.length; if (!n) return; C.S.playing = false; clearTimeout(C.stepTimer);
+  if (on) { if (C.S.x >= n - 1e-6) setTimeline(C, 0);
+    if (C.reduce) {   /* reduced motion: no glide, the needle is shown at each stop in turn */
+      const stops = []; C.needles.forEach((N, i) => { for (const s of N.stops) stops.push(i + (s.from + s.to) / 2 * T_NEEDLE); stops.push(i + T_NEEDLE); stops.push(i + 1); });
+      const next = () => { const x = stops.find(s => s > C.S.x + 1e-6); if (x == null || C.dead) { C.S.stepping = false; syncUI(C); return; } setTimeline(C, x); C.stepTimer = setTimeout(next, 1300); }; C.S.stepping = true; next();
+    } else { C.S.playing = true; C.playT = performance.now(); } }
+  C.dirty = true; syncUI(C);
+}
+function tourTick(C) { clearTimeout(C.tourTimer); if (!C.S.tplay || C.dead) return; C.tourTimer = setTimeout(() => { if (!C.S.tplay || C.S.tour < 0) return; if (C.S.tour >= C.tour.steps.length - 1) { C.S.tplay = false; syncUI(C); return; } applyTour(C, C.S.tour + 1, 400); tourTick(C); }, 3600); }
+/* off screen: stop drawing, keep a picture, and after a few seconds give the WebGL context back */
+function sleep(C, off) {
+  if (C.dead || !C.renderer || !C.live) return; clearTimeout(C.sleepTimer);
+  if (off) { C.asleep = true; C.sleepTimer = setTimeout(() => { if (!C.asleep || C.dead || C.lost) return; try { C.renderer.render(C.scene, C.camera); C.dom.sleep.src = C.dom.gl.toDataURL('image/png'); C.dom.sleep.hidden = false; C.renderer.forceContextLoss(); C.released = true; } catch (e) { /* keep the context */ } }, 4000); }
+  else { C.asleep = false; if (C.released) { C.released = false; try { C.renderer.forceContextRestore(); } catch (e) { /* the browser restores it */ } } C.dom.sleep.hidden = true; C.dirty = true; C.needFull = true; }
+}
+async function start(C) {
+  const o = C.opts, d = C.dom; if (!o.block) throw new Error('cutaway3d: opts.block is required');
+  const man = C.man = await getJSON(new URL(o.block + '.json', DATA).href); C.buf = await getBuf(new URL(man.bin.file, DATA).href); await loadDef(C); if (C.dead) return null;
+  measure(C);
+  if (!initGL(C)) {   /* no WebGL2: the poster of the default view, with the same words */
+    C.needles = []; C.paths = []; C.layers = []; C.skipped = []; C.depLayer = { recs: [] }; C.layerById = new Map(); buildFurniture(C); d.load.hidden = true; d.still.hidden = true; d.views.hidden = d.lay.hidden = d.ndl.hidden = true;
+    const im = document.createElement('img'); im.className = 'cw3d-poster'; im.alt = clean(man.name) + ': picture of the default view.'; im.src = new URL(o.block + '.jpg', POSTERS).href; d.stage.appendChild(im); C.fallback = true; return getState(C);
+  }
+  measure(C); C.G.shared.uAtlas.value = C.blank = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); C.blank.needsUpdate = true;
+  buildBlock(C);
+  const dflt = Object.keys(man.presets).find(k => man.presets[k].default) || (man.presets.box ? 'box' : Object.keys(man.presets)[0]), style = man.presets[o.style] ? o.style : dflt;
+  C.preset = style; C.shape = presetShape(C, style); buildProps(C); applyPreset(C, style); clipPaths(C);
+  C.depAmt = (man.deposits || []).map(() => 0);
+  C.upBox = upOf(C); C.root.quaternion.setFromUnitVectors(C.upBox.clone().normalize(), new THREE.Vector3(0, 1, 0)); C.root.updateMatrixWorld(true);
+  C.caption = captionOf(C); buildLabels(C); buildContrast(C); refreshCandidates(C); buildTour(C); buildFurniture(C);
+  C.zoomAmt = 1; C.zoomRef = { get value() { return C.zoomAmt; }, set value(v) { C.zoomAmt = v; } }; C.riseRef = { get value() { return C.block.scale.x; }, set value(v) { C.block.scale.setScalar(v); } };
+  C.flash = lab => { for (const R of lab.recs || []) if (R.vis) { R.uLit.value = 0.6; tween(C, R.uLit, R.planeLit || 0, 1300); } C.dirty = true; };
+  try { C.still = await loadStill(C); } catch (e) { C.still = null; }
+  if (C.dead) return null;
+  if (C.still && C.still.image) { const im = document.createElement('img'); im.alt = ''; im.src = C.still.image; d.stillCv.replaceWith(im); d.stillImg = im; await new Promise(r => { im.onload = im.onerror = r; }); }
+  measure(C); if (C.still && !C.still.image) drawStill(C); placeStill(C);
+  for (const L of C.layers) L.state = 'solid';
+  String(o.layers || '').split(',').forEach(s => { const [id, stt] = s.split(':'); if (id && stt) { const L = C.layerById.get(id) || C.layers.find(l => same(id, l.name)); if (L) L.state = stt === 'ghost' ? 'ghost' : stt === 'hidden' || stt === 'off' ? 'hidden' : 'solid'; } });
+  C.recs.forEach(R => { R.vis = false; R.mesh.visible = false; }); syncVis(C, 0);
+  setTimeline(C, C.needles.length);
+  if (o.needle != null && C.needles.length) setTimeline(C, clamp(+o.needle, 0, 1) * T_NEEDLE);
+  if (o.deposit != null && C.needles.length) setTimeline(C, T_DEP + (1 - T_DEP) * clamp(+o.deposit, 0, 1));
+  bindEvents(C); C.live = true; goView(C, VIEW_ALIAS[o.view] || o.view || 'three', 0); syncUI(C);
+  if (o.step != null && +o.step >= 0) applyTour(C, +o.step, 0);
+  d.load.hidden = true; C.sway0 = performance.now(); C.needFull = true; C.dirty = true; render(C, performance.now()); C.needFull = true; C.lastFull = 0; C.dirty = true; render(C, performance.now() + 200);
+  C.raf = requestAnimationFrame(t => frame(C, t));
+  return getState(C);
+}
+function getState(C) {
+  const S = C.S, out = { block: C.opts.block, ready: !!C.live || !!C.fallback, fallback: !!C.fallback, style: C.preset, view: S.view, labels: S.labels, probe: S.probe, beam: S.beam, narrow: C.narrow, needle: {}, deposit: {}, layers: {}, caption: C.caption };
+  for (const N of C.needles || []) out.needle[N.id] = { t: +N.t.toFixed(3), shown: N.obj.visible }; (C.man && C.man.deposits || []).forEach((dd, k) => { out.deposit[dd.id] = +((C.depAmt || [])[k] || 0).toFixed(3); });
+  for (const L of C.layers || []) out.layers[L.id] = L.state;
+  out.tour = { step: S.tour, of: C.tour ? C.tour.steps.length : 0 }; out.needleCaption = S.ncap || ''; out.labelsShown = C.shownLabels || []; out.unplaced = C.unplaced; out.needlesNotShown = (C.skipped || []).map(n => n.id);
+  out.contextLost = !!C.lost || !!C.released; out.frames = C.frames || 0; out.tourWarnings = C.tourWarnings || []; out.atlas = C.G.atlas ? { w: C.G.atlas.W, h: C.G.atlas.H, pxPerMm: +C.G.atlas.ppm.toFixed(2) } : null;
+  return out;
+}
+export function mountCutaway(el, opts = {}) {
+  if (!el) throw new Error('cutaway3d: no element'); injectCSS();
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = { el, opts, reduce, paper: opts.stage === 'paper', dead: false, tweens: [], unplaced: [], depAmt: [], dirty: true, labels: null, numbers: [], needles: [], layers: [], paths: [], skipped: [],
+    G: { narrow: false, maxTex: 4096, atlas: null, noShown: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector4()), shared: { uPartAmt: { value: new THREE.Vector3() }, uProbe: { value: new THREE.Vector4(0, 0, 1, 1) }, uProbeOn: { value: 1 }, uBevel: { value: 1.1 }, uAtlas: { value: null } } },
+    S: { labels: opts.labels !== false, probe: opts.probe !== false, beam: opts.beam !== false, view: 'three', tour: -1, x: 0, playing: false, tplay: false, sway: opts.autoRotate !== false && !reduce } };
+  buildDOM(C);
+  const releaseGL = () => {
+    if (!C.renderer) return;
+    const kill = sc => sc && sc.traverse(ob => { if (ob.geometry) ob.geometry.dispose(); const ms = ob.material ? (Array.isArray(ob.material) ? ob.material : [ob.material]) : []; for (const m of ms) m.dispose(); });
+    kill(C.scene); kill(C.still && C.still.scene); if (C.G.atlas) C.G.atlas.tex.dispose(); if (C.blank) C.blank.dispose(); if (C.envRT) C.envRT.dispose(); if (C.controls) C.controls.dispose();
+    C.renderer.dispose(); try { C.renderer.forceContextLoss(); } catch (e) { /* already gone */ } C.renderer = null; C.live = false;
+  };
+  const ready = start(C).catch(err => {
+    if (!C.dead) { cancelAnimationFrame(C.raf); clearTimeout(C.sleepTimer); clearTimeout(C.stepTimer); clearTimeout(C.tourTimer); releaseGL(); C.dom.load.hidden = false; C.dom.load.textContent = 'The tissue block could not be loaded.'; }
+    throw err;
+  });
+  ready.catch(() => { /* the rejection is reported through ready to a caller that looks; a caller that does not must not get an unhandled rejection */ });
+  const ok = f => (...a) => (C.live && !C.dead ? f(...a) : false);
+  return {
+    ready, _lab: opts.labDraft ? C : undefined,
+    setView: ok((name, ms) => { goView(C, name, ms == null ? 600 : ms); return true; }),
+    setStyle: ok((name, ms) => setStyle(C, name, ms == null ? 0 : ms)),
+    setLayer: ok((id, state, ms) => setLayerState(C, id, state, ms)),
+    setLabels: ok(on => { C.S.labels = !!on; goView(C, C.S.view, 0); return true; }),
+    setNeedle: ok((t, id) => { const i = Math.max(0, C.needles.findIndex(N => N.id === id)); C.S.playing = false; setTimeline(C, i + clamp(+t, 0, 1) * T_NEEDLE); syncUI(C); return true; }),
+    setDeposit: ok((g, id) => { const dk = (C.man.deposits || []).findIndex(dd => dd.id === id), i = Math.max(0, C.needles.findIndex(N => N.deps.includes(dk))), k = clamp(+g, 0, 1); C.S.playing = false; setTimeline(C, i + (k <= 0 ? T_NEEDLE : T_DEP + (1 - T_DEP) * k)); syncUI(C); return true; }),
+    setProbe: ok(on => { C.S.probe = !!on; syncVis(C, 0); goView(C, C.S.view, 0); return true; }),
+    setBeam: ok(on => { C.S.beam = !!on; syncVis(C, 0); syncUI(C); return true; }),
+    play: ok(on => { playTimeline(C, on !== false); return true; }),
+    setTourStep: ok((i, ms) => { applyTour(C, i == null ? -1 : +i, ms == null ? 0 : ms); return true; }),
+    get tourSteps() { return C.tour ? C.tour.steps.map((s, i) => ({ step: i, adds: s.adds, caption: clean(s.caption) })) : []; },
+    getState: () => getState(C),
+    dispose() {
+      if (C.dead) return; C.dead = true; cancelAnimationFrame(C.raf); clearTimeout(C.sleepTimer); clearTimeout(C.stepTimer); clearTimeout(C.tourTimer); (C.off_ || []).forEach(f => f()); if (C.ro) C.ro.disconnect(); if (C.io) C.io.disconnect();
+      releaseGL();
+      el.innerHTML = ''; el.classList.remove('cw3d', 'cw3d-paper', 'cw3d-narrow');
+    },
+  };
+}

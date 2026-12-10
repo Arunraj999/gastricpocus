@@ -1,0 +1,1893 @@
+{
+ "version": 1,
+ "status": "draft for clinical sign-off",
+ "anatomy": "adult",
+ "note": "Anatomy and wording for the ESP 3D scene. Adult anatomy only. Nothing here is clinically validated. No figure from the model is a clinical number. Spec: docs/nora2-ai/block-figures/esp-3d-spec.md.",
+ "evidence_class_for_children": "C: adult-derived comparison only. Nothing here is child anatomy.",
+ "grades": [
+  "sourced",
+  "standard anatomy text, needs his check",
+  "expert opinion of Dr Mohanraj",
+  "unresolved"
+ ],
+ "layers": {
+  "0": "Skin, shown as a ghost.",
+  "1": "Trapezius (three parts) and latissimus dorsi. At T5 only the ascending part of trapezius lies over the transverse process.",
+  "2": "Rhomboid major and minor, levator scapulae. At T5 only rhomboid major; it is absent below about T7.",
+  "3": "Serratus posterior superior and inferior, splenius. At T5 only a thin medial sheet of splenius cervicis; none is labelled on the scan.",
+  "4": "Erector spinae: spinalis, longissimus, iliocostalis from medial to lateral. Longissimus lies on the transverse process tips. The source meshes of the three columns are thin ribbons that do not fill the groove beside the spine (ribs show between them); in life the muscle fills it. Nothing has been thickened or moved to hide that.",
+  "5": "Two places. Groove: semispinalis, multifidus, rotatores (not erector spinae). Floor between and beside the processes: levatores costarum and external intercostal muscles.",
+  "6": "Bone and beyond: vertebrae, ribs, scapula ghost, pleura. Superior costotransverse ligament, dorsal rami and endothoracic fascia are not in the data."
+ },
+ "layers_at_t5": [
+  {
+   "order": 1,
+   "name": "Skin and subcutaneous tissue",
+   "ids": [
+    "skin"
+   ],
+   "grade": "sourced"
+  },
+  {
+   "order": 2,
+   "name": "Trapezius, ascending part",
+   "ids": [
+    "trapezius_asc"
+   ],
+   "grade": "sourced"
+  },
+  {
+   "order": 3,
+   "name": "Rhomboid major",
+   "ids": [
+    "rhomboid_major"
+   ],
+   "grade": "sourced"
+  },
+  {
+   "order": 4,
+   "name": "Splenius cervicis, thin and medial only",
+   "ids": [
+    "splenius_cervicis"
+   ],
+   "grade": "standard anatomy text, needs his check"
+  },
+  {
+   "order": 5,
+   "name": "Thoracolumbar fascia, thin thoracic part (no mesh)",
+   "ids": [],
+   "grade": "unresolved"
+  },
+  {
+   "order": 6,
+   "name": "Erector spinae: longissimus on the transverse process tip",
+   "ids": [
+    "longissimus_thoracis",
+    "longissimus_cervicis"
+   ],
+   "grade": "standard anatomy text, needs his check"
+  },
+  {
+   "order": 7,
+   "name": "The plane: between erector spinae and the transverse process",
+   "ids": [],
+   "grade": "sourced"
+  },
+  {
+   "order": 8,
+   "name": "Tip of the T5 transverse process, fifth rib at its front",
+   "ids": [
+    "t5",
+    "rib5_r"
+   ],
+   "grade": "standard anatomy text, needs his check"
+  },
+  {
+   "order": 9,
+   "name": "Between processes: levatores costarum, ligament and fat; laterally external intercostal muscle and internal intercostal membrane",
+   "ids": [
+    "levatores_costarum",
+    "ext_intercostal",
+    "mem_int_intercostal"
+   ],
+   "grade": "sourced"
+  },
+  {
+   "order": 10,
+   "name": "Paravertebral space",
+   "ids": [],
+   "grade": "sourced"
+  },
+  {
+   "order": 11,
+   "name": "Endothoracic fascia, parietal pleura, lung",
+   "ids": [
+    "pleura",
+    "lung_r",
+    "lung_l"
+   ],
+   "grade": "sourced"
+  }
+ ],
+ "structures": {
+  "skin": {
+   "name": "Skin",
+   "layer": 0,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": "Skin of the back beside the spine: cutaneous branches of the posterior (dorsal) rami.",
+   "action": null,
+   "block": "Shown as a ghost so the back keeps its shape. The needle enters here, in line with the probe.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ishizuka 2012"
+   ],
+   "at_t5": "on the scan line"
+  },
+  "trapezius_desc": {
+   "name": "Trapezius, descending part",
+   "layer": 1,
+   "column": null,
+   "origin": "Medial superior nuchal line, external occipital protuberance and ligamentum nuchae.",
+   "insertion": "Lateral third of the clavicle.",
+   "innervation": "Accessory nerve (motor); branches of C3 and C4, mainly sensory.",
+   "action": "Raises the scapula and, with the ascending part, turns the glenoid upwards.",
+   "block": "Lies above the field of the block. Context only.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Terminologia Anatomica"
+   ],
+   "at_t5": "not at T5"
+  },
+  "trapezius_trans": {
+   "name": "Trapezius, transverse part",
+   "layer": 1,
+   "column": null,
+   "origin": "Spinous processes and supraspinous ligament from about C7 to T3.",
+   "insertion": "Acromion and the upper edge of the spine of the scapula.",
+   "innervation": "Accessory nerve (motor); branches of C3 and C4, mainly sensory.",
+   "action": "Draws the scapula back towards the midline.",
+   "block": "First muscle under the probe at upper thoracic levels, about T2 to T3.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Terminologia Anatomica",
+    "NORA² model check"
+   ],
+   "at_t5": "not at T5"
+  },
+  "trapezius_asc": {
+   "name": "Trapezius, ascending part",
+   "layer": 1,
+   "column": null,
+   "origin": "Spinous processes and supraspinous ligament from about T4 to T12.",
+   "insertion": "Medial end of the spine of the scapula, through a small aponeurosis.",
+   "innervation": "Accessory nerve (motor); branches of C3 and C4, mainly sensory.",
+   "action": "Lowers the scapula and helps turn the glenoid upwards.",
+   "block": "First muscle under the probe at T5. Published descriptions name it simply as trapezius.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Terminologia Anatomica",
+    "Kot 2019",
+    "NORA² model check"
+   ],
+   "at_t5": "on the scan line",
+   "block_grade": "sourced"
+  },
+  "latissimus": {
+   "name": "Latissimus dorsi",
+   "layer": 1,
+   "column": null,
+   "origin": "Spinous processes of about T7 to T12, thoracolumbar fascia, iliac crest and the lower three or four ribs.",
+   "insertion": "Floor of the intertubercular sulcus of the humerus.",
+   "innervation": "Thoracodorsal nerve (C6 to C8).",
+   "action": "Extends, adducts and medially rotates the arm.",
+   "block": "Not over the T5 transverse process. Lies between trapezius and erector spinae only at lower thoracic levels.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "NORA² model check"
+   ],
+   "at_t5": "not at T5"
+  },
+  "rhomboid_major": {
+   "name": "Rhomboid major",
+   "layer": 2,
+   "column": null,
+   "origin": "Spinous processes and supraspinous ligament of T2 to T5.",
+   "insertion": "Medial border of the scapula, from the root of its spine to the inferior angle.",
+   "innervation": "Dorsal scapular nerve (C4, C5).",
+   "action": "Draws the scapula back and up, and turns the glenoid downwards.",
+   "block": "Second muscle under the probe at T5. It is absent below about T7, which helps confirm the level.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Kot 2019",
+    "Bonvicini 2021"
+   ],
+   "at_t5": "on the scan line",
+   "block_grade": "sourced"
+  },
+  "rhomboid_minor": {
+   "name": "Rhomboid minor",
+   "layer": 2,
+   "column": null,
+   "origin": "Lower ligamentum nuchae and spinous processes of C7 and T1.",
+   "insertion": "Medial border of the scapula at the root of its spine.",
+   "innervation": "Dorsal scapular nerve (C4, C5).",
+   "action": "Draws the scapula back and up.",
+   "block": "Lies above rhomboid major. Under the probe only at the upper end of the field.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "NORA² model check"
+   ],
+   "at_t5": "not at T5"
+  },
+  "levator_scapulae": {
+   "name": "Levator scapulae",
+   "layer": 2,
+   "column": null,
+   "origin": "Transverse processes of C1 to C4.",
+   "insertion": "Medial border of the scapula, from the superior angle to the root of its spine.",
+   "innervation": "Branches of C3 and C4, and the dorsal scapular nerve (C5).",
+   "action": "Raises the scapula.",
+   "block": "Lies lateral to the scan line at the top of the field. Context only.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "NORA² model check"
+   ],
+   "at_t5": "not at T5"
+  },
+  "serratus_post_sup": {
+   "name": "Serratus posterior superior",
+   "layer": 3,
+   "column": null,
+   "origin": "Lower ligamentum nuchae and spinous processes of C7 to about T3.",
+   "insertion": "Upper borders of ribs 2 to 5, just lateral to their angles.",
+   "innervation": "Intercostal nerves (ventral rami) of about T2 to T5.",
+   "action": "Raises the upper ribs; its part in breathing is doubted.",
+   "block": "A thin sheet between the rhomboids and erector spinae at about T2 to T3. Not over the T5 transverse process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "NORA² model check"
+   ],
+   "at_t5": "not at T5"
+  },
+  "serratus_post_inf": {
+   "name": "Serratus posterior inferior",
+   "layer": 3,
+   "column": null,
+   "origin": "Spinous processes of about T11 to L2, through the thoracolumbar fascia.",
+   "insertion": "Lower borders of ribs 9 to 12.",
+   "innervation": "Ventral rami of about T9 to T12.",
+   "action": "Draws the lower ribs down and back.",
+   "block": "Lies caudal to the usual thoracic field. Context only.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ],
+   "at_t5": "not at T5"
+  },
+  "splenius_cervicis": {
+   "name": "Splenius cervicis",
+   "layer": 3,
+   "column": null,
+   "origin": "Spinous processes of about T3 to T6.",
+   "insertion": "Transverse processes of the upper two or three cervical vertebrae.",
+   "innervation": "Posterior (dorsal) rami of lower cervical nerves.",
+   "action": "Extends the neck and turns it to the same side.",
+   "block": "At T2 to T5 a thin sheet between rhomboid and erector spinae near the midline. Block descriptions do not name it.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "NORA² model check"
+   ],
+   "at_t5": "medial edge only"
+  },
+  "splenius_capitis": {
+   "name": "Splenius capitis",
+   "layer": 3,
+   "column": null,
+   "origin": "Lower ligamentum nuchae and spinous processes of C7 to about T3.",
+   "insertion": "Mastoid process and the lateral part of the superior nuchal line.",
+   "innervation": "Posterior (dorsal) rami of middle cervical nerves.",
+   "action": "Extends the head and neck; turns the face to the same side.",
+   "block": "Lies near the midline at the top of the field. Context only.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ],
+   "at_t5": "not at T5"
+  },
+  "spinalis_thoracis": {
+   "name": "Spinalis thoracis",
+   "layer": 4,
+   "column": "spinalis",
+   "origin": "Spinous processes of about T11 to L2.",
+   "insertion": "Spinous processes of the upper thoracic vertebrae, a variable four to eight of them.",
+   "innervation": "Posterior (dorsal) rami of spinal nerves.",
+   "action": "Extends the vertebral column.",
+   "block": "Medial column of erector spinae, against the spinous processes. It lies medial to the scan line.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Kot 2019",
+    "NORA² model check"
+   ],
+   "at_t5": "medial to the scan line"
+  },
+  "spinalis_cervicis": {
+   "name": "Spinalis cervicis",
+   "layer": 4,
+   "column": "spinalis",
+   "origin": "Lower ligamentum nuchae and the spinous process of C7, sometimes T1 and T2. Often absent.",
+   "insertion": "Spinous process of the axis, sometimes C3 and C4.",
+   "innervation": "Posterior (dorsal) rami of spinal nerves.",
+   "action": "Extends the neck.",
+   "block": "Above the field of the block. Context only.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ],
+   "at_t5": "not at T5"
+  },
+  "longissimus_thoracis": {
+   "name": "Longissimus thoracis",
+   "layer": 4,
+   "column": "longissimus",
+   "origin": "Erector spinae aponeurosis from the sacrum, iliac crest and lumbar spinous processes; lumbar fibres from the lumbar transverse and accessory processes.",
+   "insertion": "Tips of the transverse processes of all thoracic vertebrae, and the lower nine or ten ribs between tubercle and angle.",
+   "innervation": "Mainly lateral branches of the posterior (dorsal) rami.",
+   "action": "Extends the vertebral column and bends it to the same side.",
+   "block": "The muscle lying on the transverse process tips. The needle passes through it and the injection should lift it off the bone.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Macintosh 1987",
+    "Kot 2019",
+    "NORA² model check"
+   ],
+   "at_t5": "on the scan line"
+  },
+  "longissimus_cervicis": {
+   "name": "Longissimus cervicis",
+   "layer": 4,
+   "column": "longissimus",
+   "origin": "Transverse processes of the upper four or five thoracic vertebrae, by long thin tendons.",
+   "insertion": "Transverse processes of C2 to C6 (posterior tubercles).",
+   "innervation": "Posterior (dorsal) rami of lower cervical and upper thoracic nerves.",
+   "action": "Extends the neck and bends it to the same side.",
+   "block": "In our adult data its slip lies on the T5 transverse process tip, with longissimus thoracis just lateral. Label both as longissimus.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "NORA² model check"
+   ],
+   "at_t5": "on the scan line"
+  },
+  "longissimus_capitis": {
+   "name": "Longissimus capitis",
+   "layer": 4,
+   "column": "longissimus",
+   "origin": "Transverse processes of the upper four or five thoracic vertebrae and articular processes of the lower three or four cervical.",
+   "insertion": "Posterior margin of the mastoid process.",
+   "innervation": "Posterior (dorsal) rami of middle and lower cervical nerves.",
+   "action": "Extends the head; turns the face to the same side.",
+   "block": "Shares the upper thoracic transverse process attachments. Context at T2 to T3.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "NORA² model check"
+   ],
+   "at_t5": "not at T5"
+  },
+  "iliocostalis_thoracis": {
+   "name": "Iliocostalis thoracis",
+   "layer": 4,
+   "column": "iliocostalis",
+   "origin": "Upper borders of the angles of the lower six ribs.",
+   "insertion": "Angles of the upper six ribs and the transverse process of C7.",
+   "innervation": "Mainly lateral branches of the posterior (dorsal) rami.",
+   "action": "Extends the thoracic column and bends it to the same side.",
+   "block": "Lateral column at T5, over the rib angles, not over the transverse process. Cadaver dye spreads laterally as far as this muscle.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Terminologia Anatomica",
+    "Harbell 2023",
+    "NORA² model check"
+   ],
+   "at_t5": "lateral to the scan line",
+   "ta_note": "Terminologia Anatomica lists it as the thoracic part of iliocostalis lumborum."
+  },
+  "iliocostalis_cervicis": {
+   "name": "Iliocostalis cervicis",
+   "layer": 4,
+   "column": "iliocostalis",
+   "origin": "Angles of ribs 3 to 6.",
+   "insertion": "Transverse processes of C4 to C6 (posterior tubercles).",
+   "innervation": "Posterior (dorsal) rami of lower cervical and upper thoracic nerves.",
+   "action": "Extends the neck and bends it to the same side.",
+   "block": "Lies lateral to the scan line at the top of the field. Context only.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "NORA² model check"
+   ],
+   "at_t5": "not at T5"
+  },
+  "iliocostalis_lumborum": {
+   "name": "Iliocostalis lumborum",
+   "layer": 4,
+   "column": "iliocostalis",
+   "origin": "Erector spinae aponeurosis from the iliac crest and sacrum.",
+   "insertion": "Angles of the lower six or seven ribs.",
+   "innervation": "Mainly lateral branches of the posterior (dorsal) rami.",
+   "action": "Extends the vertebral column and bends it to the same side.",
+   "block": "Lateral column at lower thoracic levels, over the rib angles. Not over the transverse process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Macintosh 1987"
+   ],
+   "at_t5": "not at T5"
+  },
+  "semispinalis_thoracis": {
+   "name": "Semispinalis thoracis",
+   "layer": 5,
+   "column": null,
+   "origin": "Transverse processes of about T6 to T10.",
+   "insertion": "Spinous processes of about C6 to T4.",
+   "innervation": "Medial branches of the posterior (dorsal) rami.",
+   "action": "Extends the column and turns it to the opposite side.",
+   "block": "Lies in the groove medial to the transverse process tip. It is not part of erector spinae and is never labelled as such.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Kot 2019",
+    "Ishizuka 2012",
+    "NORA² model check"
+   ],
+   "sublayer": "groove",
+   "at_t5": "medial to the scan line"
+  },
+  "semispinalis_cervicis": {
+   "name": "Semispinalis cervicis",
+   "layer": 5,
+   "column": null,
+   "origin": "Transverse processes of about T1 to T6.",
+   "insertion": "Spinous processes of C2 to C5.",
+   "innervation": "Medial branches of the posterior (dorsal) rami.",
+   "action": "Extends the neck and turns it to the opposite side.",
+   "block": "Fills the groove at upper thoracic levels, deep to erector spinae. It is not part of erector spinae and is never labelled as such.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ],
+   "sublayer": "groove",
+   "at_t5": "not at T5"
+  },
+  "semispinalis_capitis": {
+   "name": "Semispinalis capitis",
+   "layer": 5,
+   "column": null,
+   "origin": "Transverse processes of about C7 to T6 and articular processes of C4 to C6.",
+   "insertion": "Occipital bone, between the superior and inferior nuchal lines.",
+   "innervation": "Posterior (dorsal) rami of cervical nerves.",
+   "action": "Extends the head.",
+   "block": "Arises from the upper thoracic transverse processes. Context at the top of the field. It is not part of erector spinae and is never labelled as such.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ],
+   "sublayer": "groove",
+   "at_t5": "not at T5"
+  },
+  "multifidus": {
+   "name": "Multifidus (thoracic part)",
+   "layer": 5,
+   "column": null,
+   "origin": "Transverse processes of the thoracic vertebrae.",
+   "insertion": "Spinous processes two to four levels above.",
+   "innervation": "Medial branches of the posterior (dorsal) rami.",
+   "action": "Steadies and extends the column; turns it to the opposite side.",
+   "block": "Deep in the groove, on the laminae. The medial branch of the dorsal ramus enters it after crossing the transverse process. Not erector spinae.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Chua 1995",
+    "Ishizuka 2012",
+    "NORA² model check"
+   ],
+   "sublayer": "groove",
+   "at_t5": "medial to the scan line"
+  },
+  "rotatores": {
+   "name": "Rotatores (thoracic)",
+   "layer": 5,
+   "column": null,
+   "origin": "Transverse process, upper and back part.",
+   "insertion": "Lamina of the vertebra above (short) or two above (long), near the root of the spinous process.",
+   "innervation": "Medial branches of the posterior (dorsal) rami.",
+   "action": "Small turning movements; probably mainly position sense.",
+   "block": "Deepest muscles of the groove, on the laminae. Not erector spinae.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Bonvicini 2021"
+   ],
+   "sublayer": "groove",
+   "at_t5": "medial to the scan line"
+  },
+  "levatores_costarum": {
+   "name": "Levatores costarum",
+   "layer": 5,
+   "column": null,
+   "origin": "Tips of the transverse processes of C7 to T11.",
+   "insertion": "Outer surface of the rib below, between tubercle and angle; the lower four also reach the second rib below.",
+   "innervation": "Texts differ: lateral branches of the posterior (dorsal) rami, or intercostal nerves. Unresolved.",
+   "action": "Raise the ribs weakly; help bend and turn the column.",
+   "block": "Arise from the transverse process tip and lie in the floor of the plane between adjacent processes.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Kim 2022",
+    "Nielsen 2019",
+    "Bonvicini 2021"
+   ],
+   "sublayer": "floor",
+   "at_t5": "between the processes",
+   "note": "Z-Anatomy draws the long slips along the whole thorax; standard texts give them for the lower four levels only. Unresolved."
+  },
+  "ext_intercostal": {
+   "name": "External intercostal muscles",
+   "layer": 5,
+   "column": null,
+   "origin": "Lower border of the rib above, from the tubercle forwards.",
+   "insertion": "Upper border of the rib below. Near the sternum the muscle gives way to a membrane.",
+   "innervation": "Intercostal nerves.",
+   "action": "Raise the ribs in breathing in.",
+   "block": "Floor of the plane lateral to the transverse process tips, between the ribs.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ],
+   "sublayer": "floor",
+   "at_t5": "lateral to the scan line"
+  },
+  "int_intercostal": {
+   "name": "Internal intercostal muscles",
+   "layer": 5,
+   "column": null,
+   "origin": "Costal groove and costal cartilage of the rib above.",
+   "insertion": "Upper border of the rib below.",
+   "innervation": "Intercostal nerves.",
+   "action": "Lower the ribs in forced breathing out.",
+   "block": "Stops at the rib angles. Medial to them the internal intercostal membrane replaces it and continues to the superior costotransverse ligament.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Bonvicini 2021",
+    "Cho 2021"
+   ],
+   "sublayer": "floor",
+   "at_t5": "replaced by its membrane"
+  },
+  "c7": {
+   "name": "Seventh cervical vertebra (vertebra prominens)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its long spinous process is the usual surface starting point for counting down. Surface counting is often a level out.",
+   "grade": "sourced",
+   "sources": [
+    "Teoh 2009",
+    "Cooperstein 2015"
+   ]
+  },
+  "t1": {
+   "name": "First thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its transverse processes carry the ribs and give attachment to longissimus. Each lies level with the spinous tip of the vertebra above.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "t2": {
+   "name": "Second thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its transverse processes carry the ribs and give attachment to longissimus. Each lies level with the spinous tip of the vertebra above.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "t3": {
+   "name": "Third thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its transverse processes carry the ribs and give attachment to longissimus. Each lies level with the spinous tip of the vertebra above.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "t4": {
+   "name": "Fourth thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Transverse process tinted in the tour, one level above the target. Its spinous tip lies level with the T5 transverse processes.",
+   "grade": "sourced",
+   "sources": [
+    "Ardon 2020",
+    "NORA² model check"
+   ]
+  },
+  "t5": {
+   "name": "Fifth thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Target level in this scene. The needle tip rests just off the curved corner of its transverse process, deep to erector spinae.",
+   "grade": "expert opinion of Dr Mohanraj",
+   "sources": [
+    "Dr Mohanraj, expert opinion",
+    "Forero 2016",
+    "Kot 2019"
+   ]
+  },
+  "t6": {
+   "name": "Sixth thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Transverse process tinted in the tour, one level below the target.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "t7": {
+   "name": "Seventh thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its transverse processes carry the ribs and give attachment to longissimus. Each lies level with the spinous tip of the vertebra above.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "t8": {
+   "name": "Eighth thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its transverse processes carry the ribs and give attachment to longissimus. Each lies level with the spinous tip of the vertebra above.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "t9": {
+   "name": "Ninth thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its transverse processes carry the ribs and give attachment to longissimus. Each lies level with the spinous tip of the vertebra above.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "t10": {
+   "name": "Tenth thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its transverse processes carry the ribs and give attachment to longissimus. Each lies level with the spinous tip of the vertebra above.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "t11": {
+   "name": "Eleventh thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its transverse processes are small and carry no rib joint. Outside the usual field.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "t12": {
+   "name": "Twelfth thoracic vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its transverse processes are small and carry no rib joint. Outside the usual field.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "l1": {
+   "name": "First lumbar vertebra",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Lower limit of the scene. Lumbar transverse processes carry no ribs.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib1_r": {
+   "name": "First rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib2_r": {
+   "name": "Second rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib3_r": {
+   "name": "Third rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib4_r": {
+   "name": "Fourth rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib5_r": {
+   "name": "Fifth rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Lies lateral to the target process and deeper on the scan. Its neck is in front of the process; pleura lies between adjacent ribs.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "rib6_r": {
+   "name": "Sixth rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Lies lateral to the target process and deeper on the scan. Its neck is in front of the process; pleura lies between adjacent ribs.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "rib7_r": {
+   "name": "Seventh rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib8_r": {
+   "name": "Eighth rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib9_r": {
+   "name": "Ninth rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib10_r": {
+   "name": "Tenth rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib11_r": {
+   "name": "Eleventh rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Has no joint with a transverse process. Outside the usual field.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib12_r": {
+   "name": "Twelfth rib (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Has no joint with a transverse process. Outside the usual field.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "scapula_r": {
+   "name": "Scapula (right)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Ghost for orientation. Its inferior angle is only a rough guide to level: on average near the T8 spinous process, with a wide range.",
+   "grade": "sourced",
+   "sources": [
+    "Cooperstein 2015",
+    "Teoh 2009"
+   ]
+  },
+  "rib1_l": {
+   "name": "First rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib2_l": {
+   "name": "Second rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib3_l": {
+   "name": "Third rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib4_l": {
+   "name": "Fourth rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib5_l": {
+   "name": "Fifth rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Lies lateral to the target process and deeper on the scan. Its neck is in front of the process; pleura lies between adjacent ribs.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "rib6_l": {
+   "name": "Sixth rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Lies lateral to the target process and deeper on the scan. Its neck is in front of the process; pleura lies between adjacent ribs.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Ardon 2020"
+   ]
+  },
+  "rib7_l": {
+   "name": "Seventh rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib8_l": {
+   "name": "Eighth rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib9_l": {
+   "name": "Ninth rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib10_l": {
+   "name": "Tenth rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Its tubercle meets the transverse process of the same number; its neck lies in front of that process.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib11_l": {
+   "name": "Eleventh rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Has no joint with a transverse process. Outside the usual field.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "rib12_l": {
+   "name": "Twelfth rib (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Has no joint with a transverse process. Outside the usual field.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "scapula_l": {
+   "name": "Scapula (left)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Ghost for orientation. Its inferior angle is only a rough guide to level: on average near the T8 spinous process, with a wide range.",
+   "grade": "sourced",
+   "sources": [
+    "Cooperstein 2015",
+    "Teoh 2009"
+   ]
+  },
+  "lung_r": {
+   "name": "Right lung (pleural surface)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Lies just deep to the plane, between and lateral to the transverse processes. The needle must never reach it.",
+   "grade": "sourced",
+   "sources": [
+    "Kim 2022",
+    "Ardon 2020",
+    "Aksu 2025",
+    "Choi 2019"
+   ],
+   "note": "The exported data hold one pleura sheet for both sides and no lung lobes. Map this id to 'pleura' or export the lobes."
+  },
+  "lung_l": {
+   "name": "Left lung (pleural surface)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Lies just deep to the plane, between and lateral to the transverse processes. The needle must never reach it.",
+   "grade": "sourced",
+   "sources": [
+    "Kim 2022",
+    "Ardon 2020",
+    "Aksu 2025",
+    "Choi 2019"
+   ],
+   "note": "The exported data hold one pleura sheet for both sides and no lung lobes. Map this id to 'pleura' or export the lobes."
+  },
+  "pleura": {
+   "name": "Parietal pleura (source sheet)",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Lies just deep to the plane, between and lateral to the transverse processes. The needle must never reach it.",
+   "grade": "sourced",
+   "sources": [
+    "Kim 2022",
+    "Ardon 2020",
+    "Aksu 2025",
+    "Choi 2019"
+   ],
+   "note": "One Z-Anatomy sheet for both sides. Which pleural surface it represents is not stated in the source: unresolved."
+  },
+  "lig_costotransverse": {
+   "name": "Costotransverse ligament",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Short band from a rib neck to the transverse process of the same number. It is not the superior costotransverse ligament and must not be labelled as one.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "NORA² model check"
+   ]
+  },
+  "mem_int_intercostal": {
+   "name": "Internal intercostal membrane",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Continues the internal intercostal muscle medially, deep to the external intercostal muscle, to join the superior costotransverse ligament. Pleura lies deep to it.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy",
+    "Bonvicini 2021",
+    "Cho 2021"
+   ]
+  },
+  "ganglia": {
+   "name": "Spinal (dorsal root) ganglia",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Lie in the intervertebral foramina, well in front of the plane. Cadaver dye reached them in some studies only.",
+   "grade": "sourced",
+   "sources": [
+    "Ivanusic 2018",
+    "Harbell 2023"
+   ]
+  },
+  "lig_supraspinous": {
+   "name": "Supraspinous ligament",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Marks the midline over the spinous tips. Context only.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "lig_interspinous": {
+   "name": "Interspinous ligaments",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Join adjacent spinous processes in the midline. Context only.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "lig_flavum": {
+   "name": "Ligamenta flava",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "Join the laminae at the back of the vertebral canal. Context only; not part of this block.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  },
+  "lig_radiate": {
+   "name": "Radiate ligament of the head of the rib",
+   "layer": 6,
+   "column": null,
+   "origin": null,
+   "insertion": null,
+   "innervation": null,
+   "action": null,
+   "block": "At the front of the joint between rib head and vertebral bodies. Context only.",
+   "grade": "standard anatomy text, needs his check",
+   "sources": [
+    "Gray's Anatomy"
+   ]
+  }
+ },
+ "nerves": {
+  "dorsal_ramus": {
+   "name": "Dorsal (posterior) ramus of the T5 spinal nerve",
+   "course": "Leaves the spinal nerve beside the foramen and passes backwards through the costotransverse foramen, between the transverse process above and the rib neck below, then divides into medial and lateral branches.",
+   "reached": "Yes, consistently: stained in cadaver dye studies, and a narrative review calls its involvement consistent.",
+   "grade": "sourced",
+   "draw": "Constructed path: dashed, tagged 'drawn by NORA²'.",
+   "sources": [
+    "Ishizuka 2012",
+    "Bonvicini 2021",
+    "Ivanusic 2018",
+    "Luchsinger 2025",
+    "Chin 2021"
+   ]
+  },
+  "medial_branch": {
+   "name": "Medial branch of the dorsal ramus",
+   "course": "Crosses the superolateral corner of the transverse process, then runs medially and downwards across its posterior surface into multifidus. At T5 to T8 it turns slightly above the corner.",
+   "reached": "Not reported separately: studies report staining of the dorsal ramus as a whole.",
+   "grade": "sourced",
+   "draw": "Not drawn: unresolved (no course tied to landmarks in the data). If ever constructed: dashed, tagged 'drawn by NORA²'.",
+   "sources": [
+    "Chua 1995",
+    "Ishizuka 2012"
+   ]
+  },
+  "lateral_branch": {
+   "name": "Lateral branch of the dorsal ramus",
+   "course": "Runs beneath the intertransverse ligament, then laterally through or deep to longissimus towards the interval between longissimus and iliocostalis, supplying both.",
+   "reached": "Not reported separately. Its course beyond the ligament is from standard texts only.",
+   "grade": "standard anatomy text, needs his check",
+   "draw": "Not drawn: unresolved (no course tied to landmarks in the data). If ever constructed: dashed, tagged 'drawn by NORA²'.",
+   "sources": [
+    "Ishizuka 2012",
+    "Standard anatomy text (not opened): needs his check"
+   ]
+  },
+  "ventral_ramus": {
+   "name": "Ventral (anterior) ramus of T5, the intercostal nerve",
+   "course": "Runs laterally across the paravertebral space in front of the superior costotransverse ligament and internal intercostal membrane, then under the rib between the internal and innermost intercostal muscles.",
+   "reached": "Unresolved. Rarely or never stained in several cadaver studies; MRI in a few living adults shows spread to the foramina and intercostal space.",
+   "grade": "unresolved",
+   "draw": "Dashed path with a question mark. Z-Anatomy spline or constructed path, tagged either way.",
+   "sources": [
+    "Ardon 2020",
+    "Ivanusic 2018",
+    "Luchsinger 2025",
+    "Schwartzmann 2020",
+    "Sørenstua 2023"
+   ]
+  }
+ },
+ "unresolved": [
+  {
+   "id": "lig_sup_costotransverse",
+   "name": "Superior costotransverse ligament",
+   "reason": "In neither data set. Runs from the neck of the rib below to the transverse process above. Not drawn; if ever constructed it is a schematic sheet tagged 'drawn by NORA²'.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "lig_intertransverse",
+   "name": "Intertransverse ligament",
+   "reason": "In Z-Anatomy but not exported to bones.json. Texts describe thin cords between adjacent transverse processes. Export it or leave it out; do not model it.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "lig_lateral_costotransverse",
+   "name": "Lateral costotransverse ligament",
+   "reason": "No mesh by this name. Joins the transverse process tip to the rib tubercle. Not drawn.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "intertransversarii_thoracis",
+   "name": "Thoracic intertransversarii",
+   "reason": "No mesh. Standard texts place them only between the lowest thoracic vertebrae, yet block papers list them between the processes. Not drawn at T5.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "thoracolumbar_fascia_thoracic",
+   "name": "Thoracolumbar fascia, thoracic part",
+   "reason": "No mesh above the lumbar region. A thin sheet over erector spinae, attached to the spinous processes and rib angles. Not drawn.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "endothoracic_fascia",
+   "name": "Endothoracic fascia",
+   "reason": "No mesh. Lies between the parietal pleura and the superior costotransverse ligament. Not drawn.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "paravertebral_space",
+   "name": "Thoracic paravertebral space",
+   "reason": "A space, not an object. Shown by a label in the cut view only, between the processes and deep to the plane.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "levatores_longi",
+   "name": "Levatores costarum longi",
+   "reason": "Z-Anatomy draws them along the whole thorax; standard texts give them for the lower four levels only. Show short slips only until he decides.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "dorsal_ramus_paths",
+   "name": "Dorsal rami and their branches",
+   "reason": "No path in either data set. Any path is constructed from the bones by rule, dashed, and tagged 'drawn by NORA²'.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "intercostal_nerve_paths",
+   "name": "Intercostal nerve paths in Z-Anatomy",
+   "reason": "Source splines lie too high in the space and have no cutaneous branches. Use only as flagged, dashed paths.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "ventral_ramus_reach",
+   "name": "Whether the injectate reaches the ventral rami",
+   "reason": "Cadaver studies disagree and living MRI studies are small. Shown with a question mark, never as a fact.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "screen_orientation",
+   "name": "Probe marker and screen orientation",
+   "reason": "Not stated in any source read. The page player's convention is used until he confirms.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "square_round_sign",
+   "name": "Square process, round rib sign",
+   "reason": "Commonly taught but not confirmed in a source read for this build. No caption uses it.",
+   "grade": "unresolved"
+  },
+  {
+   "id": "muscle_fill",
+   "name": "Muscle bulk between skin and bone",
+   "reason": "The source muscle meshes are thin ribbons: along the scan line they fill well under half of the depth from skin to bone, and ribs show between the erector spinae columns. The pale fill on the cut stands for the space the model does not fill; in life muscle fills most of it. Nothing is thickened, moved or added to close the gap. The site-atlas copies of the same BodyParts3D meshes were tried as substitutes and are the same geometry (build note).",
+   "grade": "unresolved"
+  },
+  {
+   "id": "patient_position",
+   "name": "Patient position",
+   "reason": "The model stands in the atlas pose, scapulae in the atlas position; the block is done sitting, lateral or prone. Which position to draw is open (plan question 2).",
+   "grade": "unresolved"
+  },
+  {
+   "id": "short_axis_needle",
+   "name": "Short-axis needle direction",
+   "reason": "The lateral-to-medial in-plane needle in the short axis is how the page player draws it, not a technique the page describes. Shown for the pleura relation only (spec question 6).",
+   "grade": "unresolved"
+  },
+  {
+   "id": "flat_top_contrast_step",
+   "name": "Flat-top teaching contrast as a tour step",
+   "reason": "Taken out of the tour: the engine's contrast draws a second needle, against the rule of one needle per step. The flat top is marked in red as 'not the endpoint' at Contact instead (Dr Mohanraj, expert opinion). The Needle bar's 'Flat top: not here' button is the engine's.",
+   "grade": "unresolved"
+  }
+ ],
+ "steps": {
+  "skin": "The needle enters the skin in line with the probe, so its whole length stays in view.",
+  "trapezius": "First muscle: trapezius. At this level it is the ascending part.",
+  "rhomboid_major": "Second muscle: rhomboid major. Lower down the back it is no longer there.",
+  "erector_spinae": "Third muscle: erector spinae. Here it is longissimus, which lies on the transverse process.",
+  "contact": "The tip meets the curved corner of the transverse process, not its flat top (Dr Mohanraj, expert opinion).",
+  "inject": "A small test injection should lift erector spinae off the transverse processes. The spread shown is illustrative.",
+  "spread": "The fluid tracks up and down beneath the muscle, beyond the level injected. Its extent here is illustrative."
+ },
+ "steps_meta": {
+  "skin": {
+   "grade": "sourced",
+   "cite": "Aksu 2025; Kot 2019"
+  },
+  "trapezius": {
+   "grade": "standard anatomy text, needs his check",
+   "cite": "Kot 2019"
+  },
+  "rhomboid_major": {
+   "grade": "sourced",
+   "cite": "Kot 2019"
+  },
+  "erector_spinae": {
+   "grade": "standard anatomy text, needs his check",
+   "cite": "Kot 2019"
+  },
+  "contact": {
+   "grade": "expert opinion of Dr Mohanraj",
+   "cite": "Dr Mohanraj, expert opinion"
+  },
+  "inject": {
+   "grade": "sourced",
+   "cite": "Aksu 2025; Kot 2019"
+  },
+  "spread": {
+   "grade": "sourced",
+   "cite": "Aksu 2025; Ivanusic 2018"
+  }
+ },
+ "captions": {
+  "adult": "Adult anatomy.",
+  "draft": "Draft for clinical sign-off.",
+  "no_numbers": "Nothing measured from this model is a clinical number.",
+  "fibres": "Fibre lines are illustrative.",
+  "nerves": "Dashed nerve paths are drawn by NORA². They are not from the anatomy data.",
+  "spread": "Local anaesthetic spread is illustrative.",
+  "needle": "The needle path is illustrative. No depth or angle from this model is a clinical measurement.",
+  "probe": "The probe footprint and scan plane are illustrative. The model stands in the atlas pose; the block is done sitting, lateral or prone (the scapulae move with the arms).",
+  "level": "Count the spinous processes, then confirm with ultrasound. Surface counting is often a level out.",
+  "tp_offset": "Each transverse process lies level with the spinous tip of the vertebra above.",
+  "columns": "Erector spinae has three columns: spinalis, longissimus and iliocostalis, from medial to lateral.",
+  "not_erector_spinae": "Semispinalis, multifidus and rotatores lie deeper, in the groove. They are not erector spinae.",
+  "tp_t4": "T4 transverse process.",
+  "tp_t5": "T5 transverse process: the target in this scene.",
+  "tp_t6": "T6 transverse process.",
+  "long_axis": "Long axis: probe parasagittal over the transverse processes. Needle in plane, from either end. On this cut the source muscle meshes are thin ribbons: in life muscle fills most of the depth from skin to the transverse process, so the pale fill overstates the fat and fascia. The bone in front of each transverse process is the rib at its costotransverse joint.",
+  "short_axis": "Short axis: probe across the spine at one transverse process. The source muscle meshes are thin ribbons: in life muscle fills most of this depth, so the pale fill overstates the fat and fascia. The needle drawn in plane from the lateral end is not a technique described on this page; it is shown for the pleura relation only (unresolved).",
+  "corner": "Endpoint: the curved corner of the transverse process, not its flat top (Dr Mohanraj, expert opinion).",
+  "flat_top": "On the flat top the tip can slide and may lift only the muscle's covering (Dr Mohanraj, expert opinion).",
+  "pleura": "Pleura lies just deep to the plane, between and beside the transverse processes. Keep the needle tip in view.",
+  "between_processes": "Between the processes: levatores costarum, ligament and fat. Deeper: the paravertebral space and pleura.",
+  "sctl_absent": "Superior costotransverse ligament: not in our anatomy data, so not drawn.",
+  "evidence": "Reported spread reaches the dorsal rami consistently; the ventral rami and paravertebral space variably, and studies disagree.",
+  "evidence_children": "In children, spread has been studied only in a few neonatal cadavers. This model is adult anatomy.",
+  "ventral_unresolved": "Whether the block reaches the ventral rami is unresolved.",
+  "no_coverage_map": "No area of numbness is shown: sources do not agree on one."
+ },
+ "tour": [
+  {
+   "id": "back",
+   "caption": "The back, seen from behind. The model stands in the atlas pose with the arms by the sides; the block itself is done sitting, lateral or prone, and the scapulae move with the arms. Adult anatomy. Draft for clinical sign-off.",
+   "shows": "Intact back with the skin as a ghost; nothing else is labelled. The tags 'Adult anatomy' and 'Draft for clinical sign-off' appear and stay for every step. The pose is stated: standing atlas pose, scapulae in the atlas position; which patient position to draw is open (plan question 2).",
+   "grade": "standard anatomy text, needs his check",
+   "cite": "Kot 2019"
+  },
+  {
+   "id": "landmarks",
+   "caption": "Find the prominent C7 spine and count down. Surface counting is often a level out.",
+   "shows": "Adds: the C7 spinous process tinted and named, then the spinous tips T1 to T6 marked in turn. The scapula shows as a ghost, a rough guide only.",
+   "grade": "sourced",
+   "cite": "Teoh 2009; Cooperstein 2015"
+  },
+  {
+   "id": "trapezius",
+   "caption": "Trapezius is the first muscle. Over T5 it is the ascending part.",
+   "shows": "Skin fades. Adds: trapezius in its three parts, each tinted; the ascending part over T5 is named. Latissimus dorsi shows lower down, unlabelled.",
+   "grade": "standard anatomy text, needs his check",
+   "cite": "Kot 2019; Gray's Anatomy"
+  },
+  {
+   "id": "rhomboids",
+   "caption": "Peel trapezius: rhomboid major lies beneath, from the spine to the scapula.",
+   "shows": "Trapezius and latissimus dorsi peel away. Adds: rhomboid major tinted and named. Rhomboid minor and levator scapulae show above it, unlabelled.",
+   "grade": "sourced",
+   "cite": "Kot 2019; Bonvicini 2021"
+  },
+  {
+   "id": "erector_spinae",
+   "caption": "Peel the rhomboids: erector spinae runs the length of the back beside the spine.",
+   "shows": "Rhomboids, levator scapulae, serratus posterior and splenius peel away together. Adds: erector spinae as one muscle mass, named.",
+   "grade": "sourced",
+   "cite": "Aksu 2025; Kot 2019"
+  },
+  {
+   "id": "columns",
+   "caption": "Three columns, medial to lateral: spinalis, longissimus, iliocostalis. Longissimus lies on the transverse processes.",
+   "shows": "Adds: each column tinted and named in turn. Any fibre lines carry the tag 'illustrative'.",
+   "grade": "standard anatomy text, needs his check",
+   "cite": "Kot 2019; Gray's Anatomy"
+  },
+  {
+   "id": "transverse_processes",
+   "caption": "Under longissimus: the transverse processes of T4, T5 and T6. T5 is the target here.",
+   "shows": "Erector spinae becomes a ghost. Adds: the T4, T5 and T6 transverse processes tinted and labelled one after another, T5 marked as the target.",
+   "grade": "sourced",
+   "cite": "Forero 2016; Kot 2019"
+  },
+  {
+   "id": "probe",
+   "caption": "Long axis: the probe lies parasagittal over the transverse process tips, beside the midline.",
+   "shows": "Adds: the probe footprint on the skin over T4 to T6 and a translucent coloured scan plane through the three processes. Tag: 'illustrative'.",
+   "grade": "sourced",
+   "cite": "Kot 2019; Aksu 2025"
+  },
+  {
+   "id": "cut",
+   "caption": "Open the cut: skin, trapezius, rhomboid major, erector spinae, then bone. The bone in front of each transverse process is the rib at its costotransverse joint.",
+   "shows": "Tissue on the near side of the scan plane is removed. Adds: the cut faces named in turn from skin to the transverse processes, erector spinae deepest. Each process has the cut rib directly in front of it (its costotransverse joint); the engine labels the process only, so the caption names the rib.",
+   "grade": "sourced",
+   "cite": "Kot 2019; Bonvicini 2021; Ardon 2020"
+  },
+  {
+   "id": "between_processes",
+   "caption": "Between the processes lie small muscles, ligament and fat; just deeper, the paravertebral space and pleura.",
+   "shows": "Adds: levatores costarum between adjacent processes and the pleura sheet deep to them, both named. A note says the superior costotransverse ligament is not in our data.",
+   "grade": "sourced",
+   "cite": "Kim 2022; Nielsen 2019; Aksu 2025"
+  },
+  {
+   "id": "needle",
+   "caption": "The needle passes in plane through skin, trapezius and rhomboid major into erector spinae.",
+   "shows": "Adds: the needle, advancing in the scan plane and pausing in each layer with its step caption. It may come from either end. Tag: 'illustrative'.",
+   "grade": "sourced",
+   "cite": "Kot 2019; Aksu 2025"
+  },
+  {
+   "id": "corner",
+   "caption": "The tip stops on the curved corner of the transverse process, deep to erector spinae: not the flat top, where the tip can slide and may lift only the muscle's covering.",
+   "shows": "Adds: a close view of the T5 transverse process with the tip just off bone on its curved corner; the flat top carries the red 'not the endpoint' mark. One needle only. Tag: 'Dr Mohanraj, expert opinion'. No published study tests this.",
+   "grade": "expert opinion of Dr Mohanraj",
+   "cite": "Dr Mohanraj, expert opinion"
+  },
+  {
+   "id": "inject",
+   "caption": "A small test injection lifts erector spinae off the bone.",
+   "shows": "Adds: a thin fluid layer opening between longissimus and the transverse process. Tag: 'illustrative'.",
+   "grade": "sourced",
+   "cite": "Aksu 2025; Kot 2019"
+  },
+  {
+   "id": "spread",
+   "caption": "The fluid tracks up and down under the muscle, beyond the level injected.",
+   "shows": "Adds: the fluid layer reaching over the neighbouring transverse processes and a little laterally. Tag: 'illustrative'. No count of levels is shown.",
+   "grade": "sourced",
+   "cite": "Aksu 2025; Ivanusic 2018"
+  },
+  {
+   "id": "nerves",
+   "caption": "Each spinal nerve sends a dorsal ramus back past the transverse process and a ventral ramus round the chest.",
+   "shows": "Adds: dashed paths at T5 for the trunk of the dorsal ramus (constructed) and for the ventral ramus (atlas path, placement to check). The medial and lateral branches of the dorsal ramus are unresolved and not drawn. Tag: 'drawn by NORA²'.",
+   "grade": "sourced",
+   "cite": "Ishizuka 2012; Chua 1995; Ardon 2020"
+  },
+  {
+   "id": "evidence",
+   "caption": "Reported spread reaches the dorsal rami consistently; the ventral rami and paravertebral space variably, and studies disagree.",
+   "shows": "Adds: an evidence card with this one sentence and its paper. The dorsal ramus path is highlighted; the ventral ramus path carries a question mark.",
+   "grade": "sourced",
+   "cite": "Chin 2021"
+  },
+  {
+   "id": "evidence_children",
+   "caption": "In children, spread has been studied only in a few neonatal cadavers. This model is adult anatomy.",
+   "shows": "Adds: a second card, for children. Nothing in the adult model changes and no child anatomy is shown.",
+   "grade": "sourced",
+   "cite": "Govender 2020a; Govender 2020b; Govender 2020c"
+  },
+  {
+   "id": "short_axis",
+   "caption": "Short axis: turn the probe across the spine at T5. The needle drawn from the lateral end is not a technique described on this page; it is shown for the relation of the process to the pleura.",
+   "shows": "The long-axis plane fades. Adds: the probe turned transverse and a second scan plane through the spinous process, lamina and T5 transverse process. The lateral-to-medial needle is how the page player draws it, not a technique the page describes; unresolved (spec question 6).",
+   "grade": "unresolved",
+   "cite": "Aksu 2019; Aksu 2025"
+  },
+  {
+   "id": "pleura",
+   "caption": "Pleura lies just lateral and deeper. Do not slide past the corner; keep the tip in view.",
+   "shows": "Adds: the pleura sheet tinted as a warning beside and deep to the transverse process tip, with the caution label. This ends the tour.",
+   "grade": "sourced",
+   "cite": "Aksu 2025; Aksu 2019; Choi 2019"
+  }
+ ],
+ "sources": [
+  {
+   "key": "Gray's Anatomy",
+   "text": "Standring S, ed. Gray's Anatomy: The Anatomical Basis of Clinical Practice. 42nd ed. Elsevier; 2020. Standard text; not opened in this session, so every fact graded to it needs his check.",
+   "doi": null
+  },
+  {
+   "key": "Standard anatomy text (not opened): needs his check",
+   "text": "Standard anatomy text (Standring S, ed. Gray's Anatomy, 42nd ed., 2020), not opened in this session: every fact graded to it needs his check.",
+   "doi": null
+  },
+  {
+   "key": "Terminologia Anatomica",
+   "text": "Federative International Programme for Anatomical Terminology. Terminologia Anatomica. 2nd ed. 2019. Source of the English names; not opened in this session.",
+   "doi": null
+  },
+  {
+   "key": "NORA² model check",
+   "text": "Internal consistency check of our own adult meshes (site atlas and Z-Anatomy extract), 6 December 2026. Never displayed and never a clinical measurement.",
+   "doi": null
+  },
+  {
+   "key": "Dr Mohanraj, expert opinion",
+   "text": "Teaching of Dr Mohanraj, consultant anaesthetist, as recorded on the site's ESP page. No published study tests it.",
+   "doi": null
+  },
+  {
+   "key": "Kot 2019",
+   "text": "Kot P, et al. The erector spinae plane block: a narrative review. Korean J Anesthesiol 2019;72:209-20.",
+   "doi": "10.4097/kja.d.19.00012"
+  },
+  {
+   "key": "Forero 2016",
+   "text": "Forero M, Adhikary SD, Lopez H, Tsui C, Chin KJ. The erector spinae plane block: a novel analgesic technique in thoracic neuropathic pain. Reg Anesth Pain Med 2016;41:621-7.",
+   "doi": "10.1097/AAP.0000000000000451"
+  },
+  {
+   "key": "Kim 2022",
+   "text": "Kim SH. Anatomical classification and clinical application of thoracic paraspinal blocks. Korean J Anesthesiol 2022;75:295-306.",
+   "doi": "10.4097/kja.22138"
+  },
+  {
+   "key": "Bonvicini 2021",
+   "text": "Bonvicini D, Boscolo-Berto R, De Cassai A, et al. Anatomical basis of erector spinae plane block: a dissection and histotopographic pilot study. J Anesth 2021;35:102-111.",
+   "doi": "10.1007/s00540-020-02881-w"
+  },
+  {
+   "key": "Ardon 2020",
+   "text": "Ardon AE, Lee J, Franco CD, Riutort KT, Greengrass RA. Paravertebral block: anatomy and relevant safety issues. Korean J Anesthesiol 2020;73:394-400.",
+   "doi": "10.4097/kja.20065"
+  },
+  {
+   "key": "Aksu 2025",
+   "text": "Aksu C, Yörükoğlu HU, Cesur S, Kuş A. Pediatric fascial plane blocks: an educational review with technique, tips and tricks. BMC Anesthesiol 2025;25:320.",
+   "doi": "10.1186/s12871-025-03193-w"
+  },
+  {
+   "key": "Aksu 2019",
+   "text": "Aksu C, Gurkan Y. Defining the indications and levels of erector spinae plane block in pediatric patients: a retrospective study of our current experience. Cureus 2019;11:e5348.",
+   "doi": "10.7759/cureus.5348"
+  },
+  {
+   "key": "El-Boghdadly 2021",
+   "text": "El-Boghdadly K, Wolmarans M, Stengel AD, et al. Standardizing nomenclature in regional anesthesia: an ASRA-ESRA Delphi consensus study of abdominal wall, paraspinal, and chest wall blocks. Reg Anesth Pain Med 2021;46:571-580.",
+   "doi": "10.1136/rapm-2020-102451"
+  },
+  {
+   "key": "Chin 2021",
+   "text": "Chin KJ, El-Boghdadly K. Mechanisms of action of the erector spinae plane (ESP) block: a narrative review. Can J Anaesth 2021;68:387-408.",
+   "doi": "10.1007/s12630-020-01875-2"
+  },
+  {
+   "key": "Chin 2017",
+   "text": "Chin KJ, Malhas L, Perlas A. The erector spinae plane block provides visceral abdominal analgesia in bariatric surgery: a report of 3 cases. Reg Anesth Pain Med 2017;42:372-376.",
+   "doi": "10.1097/AAP.0000000000000581"
+  },
+  {
+   "key": "Ivanusic 2018",
+   "text": "Ivanusic J, Konishi Y, Barrington MJ. A cadaveric study investigating the mechanism of action of erector spinae blockade. Reg Anesth Pain Med 2018;43:567-71.",
+   "doi": "10.1097/AAP.0000000000000789"
+  },
+  {
+   "key": "Adhikary 2018",
+   "text": "Adhikary SD, Bernard S, Lopez H, Chin KJ. Erector spinae plane block versus retrolaminar block: a magnetic resonance imaging and anatomical study. Reg Anesth Pain Med 2018;43:756-62.",
+   "doi": "10.1097/AAP.0000000000000798"
+  },
+  {
+   "key": "Yang 2018",
+   "text": "Yang HM, et al. Comparison of injectate spread and nerve involvement between retrolaminar and erector spinae plane blocks in the thoracic region: a cadaveric study. Anaesthesia 2018;73:1244-50.",
+   "doi": "10.1111/anae.14408"
+  },
+  {
+   "key": "Dautzenberg 2019",
+   "text": "Dautzenberg KHW, et al. Unpredictable injectate spread of the erector spinae plane block in human cadavers. Anesth Analg 2019;129:e163-6.",
+   "doi": "10.1213/ANE.0000000000004187"
+  },
+  {
+   "key": "Aponte 2019",
+   "text": "Aponte A, et al. Anatomical evaluation of the extent of spread in the erector spinae plane block: a cadaveric study. Can J Anaesth 2019;66:886-93.",
+   "doi": "10.1007/s12630-019-01399-4"
+  },
+  {
+   "key": "Choi 2019",
+   "text": "Choi YJ, et al. Influence of injectate volume on paravertebral spread in erector spinae plane block: an endoscopic and anatomical evaluation. PLoS One 2019;14:e0224487.",
+   "doi": "10.1371/journal.pone.0224487"
+  },
+  {
+   "key": "Nielsen 2019",
+   "text": "Nielsen MV, et al. Are single-injection erector spinae plane block and multiple-injection costotransverse block equivalent to thoracic paravertebral block? Acta Anaesthesiol Scand 2019;63:1231-8.",
+   "doi": "10.1111/aas.13424"
+  },
+  {
+   "key": "Harbell 2023",
+   "text": "Harbell MW, Langley NR, Seamans DP, et al. Evaluating two approaches to the erector spinae plane block: an anatomical study. Reg Anesth Pain Med 2023;48:495-500.",
+   "doi": "10.1136/rapm-2022-104132"
+  },
+  {
+   "key": "Luchsinger 2025",
+   "text": "Luchsinger M, Varela V, Diwan S, Prats-Galino A, Sala-Blanch X. Erector spinae plane infiltration and anterior rami of spinal nerve: a cadaveric study. Reg Anesth Pain Med 2025;50:815-819.",
+   "doi": "10.1136/rapm-2024-105691"
+  },
+  {
+   "key": "Gadsden 2024",
+   "text": "Gadsden J, Gonzales J, Chen A. Relationship between injectate volume and disposition in erector spinae plane block: a cadaveric study. Reg Anesth Pain Med 2024;49:511-517.",
+   "doi": "10.1136/rapm-2023-104717"
+  },
+  {
+   "key": "Diwan 2024",
+   "text": "Diwan S, Shivamallappa S, Timane R, Pai P, Gupta A. Pathways of dye spread after injections in the paraspinal spaces: a cadaveric study. Saudi J Anaesth 2024;18:181-186.",
+   "doi": "10.4103/sja.sja_582_23"
+  },
+  {
+   "key": "Schwartzmann 2020",
+   "text": "Schwartzmann A, Peng P, Maciel MA, et al. A magnetic resonance imaging study of local anesthetic spread in patients receiving an erector spinae plane block. Can J Anaesth 2020;67:942-948.",
+   "doi": "10.1007/s12630-020-01613-8"
+  },
+  {
+   "key": "Sørenstua 2023",
+   "text": "Sørenstua M, Zantalis N, Raeder J, Vamnes JS, Leonardsen AL. Spread of local anesthetics after erector spinae plane block: an MRI study in healthy volunteers. Reg Anesth Pain Med 2023;48:74-79.",
+   "doi": "10.1136/rapm-2022-104012"
+  },
+  {
+   "key": "Zhang 2020",
+   "text": "Zhang J, He Y, Wang S, et al. The erector spinae plane block causes only cutaneous sensory loss on ipsilateral posterior thorax: a prospective observational volunteer study. BMC Anesthesiol 2020;20:88.",
+   "doi": "10.1186/s12871-020-01002-0"
+  },
+  {
+   "key": "Cho 2021",
+   "text": "Cho TH, Kim SH, O J, et al. Anatomy of the thoracic paravertebral space: 3D micro-CT findings and their clinical implications for nerve blockade. Reg Anesth Pain Med 2021;46:699-703.",
+   "doi": "10.1136/rapm-2021-102588"
+  },
+  {
+   "key": "Cho 2022",
+   "text": "Cho TH, Kwon HJ, O J, et al. The pathway of injectate spread during thoracic intertransverse process (ITP) block: micro-computed tomography findings and anatomical evaluations. J Clin Anesth 2022;77:110646.",
+   "doi": "10.1016/j.jclinane.2022.110646"
+  },
+  {
+   "key": "Ishizuka 2012",
+   "text": "Ishizuka K, Sakai H, Tsuzuki N, Nagashima M. Topographic anatomy of the posterior ramus of thoracic spinal nerve and surrounding structures. Spine 2012;37:E817-22.",
+   "doi": "10.1097/BRS.0b013e31824b65ea"
+  },
+  {
+   "key": "Chua 1995",
+   "text": "Chua WH, Bogduk N. The surgical anatomy of thoracic facet denervation. Acta Neurochir (Wien) 1995;136:140-4.",
+   "doi": "10.1007/BF01410616"
+  },
+  {
+   "key": "Macintosh 1987",
+   "text": "Macintosh JE, Bogduk N. The morphology of the lumbar erector spinae. Spine 1987;12:658-68.",
+   "doi": "10.1097/00007632-198709000-00004"
+  },
+  {
+   "key": "Willard 2012",
+   "text": "Willard FH, Vleeming A, Schuenke MD, Danneels L, Schleip R. The thoracolumbar fascia: anatomy, function and clinical considerations. J Anat 2012;221:507-36.",
+   "doi": "10.1111/j.1469-7580.2012.01511.x"
+  },
+  {
+   "key": "Teoh 2009",
+   "text": "Teoh DA, Santosham KL, Lydell CC, Smith DF, Beriault MT. Surface anatomy as a guide to vertebral level for thoracic epidural placement. Anesth Analg 2009;108:1705-7.",
+   "doi": "10.1213/ane.0b013e31819cd8a3"
+  },
+  {
+   "key": "Cooperstein 2015",
+   "text": "Cooperstein R, Haneline M, Young M. The location of the inferior angle of the scapula in relation to the spine in the upright position: a systematic review of the literature and meta-analysis. Chiropr Man Therap 2015;23:7.",
+   "doi": "10.1186/s12998-014-0050-7"
+  },
+  {
+   "key": "Govender 2020a",
+   "text": "Govender S, Mohr D, Bosenberg A, Van Schoor AN. A cadaveric study of the erector spinae plane block in a neonatal sample. Reg Anesth Pain Med 2020;45:386-388.",
+   "doi": "10.1136/rapm-2019-100985"
+  },
+  {
+   "key": "Govender 2020b",
+   "text": "Govender S, Mohr D, Van Schoor AN, Bosenberg A. The extent of cranio-caudal spread within the erector spinae fascial plane space using computed tomography scanning in a neonatal cadaver. Paediatr Anaesth 2020;30:667-670.",
+   "doi": "10.1111/pan.13864"
+  },
+  {
+   "key": "Govender 2020c",
+   "text": "Govender S, Mohr D, Bosenberg A, Van Schoor AN. The anatomical features of an ultrasound-guided erector spinae fascial plane block in a cadaveric neonatal sample. Paediatr Anaesth 2020;30:1216-1223.",
+   "doi": "10.1111/pan.14009"
+  },
+  {
+   "key": "Singh 2022",
+   "text": "Singh S, Andaleeb R, Lalin D. Can ultrasound-guided erector spinae plane block replace thoracic epidural analgesia for postoperative analgesia in pediatric patients undergoing thoracotomy? A prospective randomized controlled trial. Ann Card Anaesth 2022;25:429-434.",
+   "doi": "10.4103/aca.aca_269_20"
+  },
+  {
+   "key": "Lönnqvist 2024",
+   "text": "Lönnqvist PA. Fascial plane blocks in children: scientifically supported or not? Paediatr Anaesth 2024;34:13-18.",
+   "doi": "10.1111/pan.14752"
+  },
+  {
+   "key": "Marhofer 2025",
+   "text": "Marhofer P, Zadrazil M, Opfermann P. Pediatric regional anesthesia: a practical guideline for daily clinical practice. Anesthesiology 2025;143:444-461.",
+   "doi": "10.1097/ALN.0000000000005554"
+  }
+ ]
+}

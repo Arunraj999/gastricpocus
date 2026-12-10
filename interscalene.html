@@ -45,7 +45,13 @@
 <p>The interscalene block is one of the small set of basic blocks proposed as core skills for every anaesthetist.<a class="cite" href="#ref-13">13</a> It is still an invasive procedure with potentially serious complications, and should be performed by practitioners with appropriate experience.<a class="cite" href="#ref-15">15</a></p></section>
 
 <section id="anatomy"><h2>Anatomy</h2>
-<p>Winnie described the interscalene approach to the brachial plexus in 1970.<a class="cite" href="#ref-3">3</a> The C5, C6 and C7 roots lie stacked between the anterior and middle scalene muscles, beneath the lateral edge of sternocleidomastoid. The phrenic nerve runs on the anterior scalene close to the C5 root, which is the anatomical reason the diaphragm is so often affected.<a class="cite" href="#ref-12">12</a> The dorsal scapular and long thoracic nerves leave the upper roots and pass through the middle scalene.<a class="cite" href="#ref-8">8</a></p>
+<!--NORA-SCENE3D:start--><div class="scene3d" id="scene3d" data-scene="interscalene" style="min-height:420px;margin:12px 0 18px"></div><script type="module">
+/* NORA-SCENE3D: block-specific rotating 3D, local draft. Loads when it nears the screen; if it cannot load it is simply left out. */
+const host = document.getElementById('scene3d');
+const start = () => import('./assets/blockscene3d.js?v=1').then(m => { const sc = m.mountBlockScene(host, { scene: host.dataset.scene }); window.__scene3d = sc; return sc.ready.then(() => { host.dataset.ready = '1'; }); })
+  .catch(e => { console.warn('scene3d', e); host.hidden = true; host.dataset.ready = 'error'; });
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '600px' }); io.observe(host); } else start();
+</script><!--NORA-SCENE3D:end--><p>Winnie described the interscalene approach to the brachial plexus in 1970.<a class="cite" href="#ref-3">3</a> The C5, C6 and C7 roots lie stacked between the anterior and middle scalene muscles, beneath the lateral edge of sternocleidomastoid. The phrenic nerve runs on the anterior scalene close to the C5 root, which is the anatomical reason the diaphragm is so often affected.<a class="cite" href="#ref-12">12</a> The dorsal scapular and long thoracic nerves leave the upper roots and pass through the middle scalene.<a class="cite" href="#ref-8">8</a></p>
 <div class="slot">Cadaver dissection of the interscalene groove, with and without labels. Add the image files in media/cadaver.</div></section>
 
 <section id="surface"><h2>Surface anatomy</h2>

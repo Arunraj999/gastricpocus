@@ -1,0 +1,688 @@
+{
+ "about": "Figure words for the cutaway tissue block \"paediatric-esp\", copied from docs/nora2-ai/cutaway/defs-pilots.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-pilots.json",
+ "source_sha256_16": "8f270cf67f3efb07",
+ "blocks": [
+  {
+   "id": "paediatric-esp",
+   "page": "paediatric-esp.html",
+   "block": "Erector spinae plane (ESP) block",
+   "population": "child",
+   "variant": "Thoracic, long-axis (parasagittal) view at T5, needle in plane from the caudal end. Not shown: the short-axis view, the lumbar approach, the out-of-plane approach, the modified infant approach that avoids bone.",
+   "show_first": true,
+   "evidence_class": "C for every real part (adult-derived geometry, plainly labelled, under Dr Mohanraj's decision of 6 December 2026 recorded in PROJECT.md); D for the shape of every drawn layer. Relations come from the page's sources.",
+   "patient_still": {
+    "position": "Prone (the page allows lateral, prone or sitting). Child body: child_1y_prone, head to the left, seen from above and a little from the child's right. Eyes not shown.",
+    "probe": {
+     "site": "Right upper back, beside the midline over the transverse processes; one trial placed it 1 to 2 cm lateral to the midline. Level found by counting; the surface body has no bones, so no vertebral level is claimed on the still.",
+     "orientation": "Long axis of the probe parallel to the midline (long-axis, parasagittal view). Marker direction not stated. A small needle at the caudal end.",
+     "src": [
+      "esp-1",
+      "esp-9",
+      "esp-27",
+      "esp-4",
+      "pl-paedesp"
+     ]
+    },
+    "body": "media/model3d/child: child_1y_prone",
+    "landmarks": [
+     "spinous_line",
+     "c7_spinous",
+     "scapular_spine_root_r",
+     "scapula_inferior_angle_r"
+    ],
+    "caption": "Child of about 1 year (illustrative body). Probe position illustrative; the level is found by counting."
+   },
+   "box": {
+    "where": "Right side of the back from the midline (or a little beyond) to the scan plane, from below the T6 transverse process to the T3 vertebra, skin to pleura. Lateral face: the long-axis scan plane (data set plane 'long', parasagittal through the outer third of the right T5 transverse process). Cranial end stepped; caudal end a true transverse cut.",
+    "style": "stepped",
+    "why": "His image 3: the muscles shown as overlapping sheets, whole numbered bone, the cord and a nerve beside the target. Ours also keeps the unbroken section along the needle and shows the deposit, which image 3 lacks."
+   },
+   "layers": [
+    {
+     "number": 1,
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "body surface (media/model3d skin2)",
+     "show": "label",
+     "note": "surface real (adult model); thickness drawn, illustrative",
+     "src": [
+      "pg-esp"
+     ]
+    },
+    {
+     "number": 2,
+     "name": "Subcutaneous fat",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "show": "label",
+     "note": "drawn to sourced relations, illustrative",
+     "src": [
+      "pg-esp"
+     ]
+    },
+    {
+     "number": 3,
+     "name": "Trapezius",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "trapezius_asc_r (and trapezius_trans_r where it enters the box)",
+     "show": "label",
+     "note": "order at upper thoracic levels is the page's unreferenced text",
+     "src": [
+      "pg-esp"
+     ]
+    },
+    {
+     "number": 4,
+     "name": "Rhomboid major",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "rhomboid_major_r",
+     "show": "label",
+     "src": [
+      "pg-esp"
+     ]
+    },
+    {
+     "number": 5,
+     "name": "Splenius cervicis",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "splenius_cervicis_r",
+     "show": "key",
+     "note": "medial to the scan plane; not crossed by the needle; not named by the page",
+     "src": []
+    },
+    {
+     "number": 6,
+     "name": "Fascia of erector spinae",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "show": "key",
+     "note": "drawn; the page says it can be hard to pierce",
+     "src": [
+      "esp-1"
+     ]
+    },
+    {
+     "number": 7,
+     "name": "Erector spinae",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "longissimus_thoracis_r, longissimus_cervicis_r, iliocostalis_thoracis_r, spinalis_thoracis_r",
+     "show": "label",
+     "note": "at the scan plane the needle crosses longissimus_cervicis_r; thin ribbons in the source, thinner than in life",
+     "src": [
+      "esp-1",
+      "pg-esp"
+     ]
+    },
+    {
+     "number": 8,
+     "name": "Deep muscles of the groove (not erector spinae)",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "semispinalis_thoracis_r, multifidus_r, rotatores_r",
+     "show": "key",
+     "note": "medial to the scan plane",
+     "src": []
+    },
+    {
+     "number": 9,
+     "name": "Transverse process",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "t4, t5, t6 (right transverse processes; T5 is the target)",
+     "show": "label",
+     "numbers": [
+      "T4",
+      "T5",
+      "T6"
+     ],
+     "note": "cut on the scan plane with rim, trabeculae and marrow; inside illustrative",
+     "src": [
+      "esp-1"
+     ]
+    },
+    {
+     "number": 10,
+     "name": "Levatores costarum",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "levatores_costarum_r",
+     "show": "key",
+     "note": "deep to erector spinae, from each process to the rib below; the model's needle path passes it just before the corner",
+     "src": []
+    },
+    {
+     "number": 11,
+     "name": "Tissue between the processes (drawn)",
+     "kind": "ligament",
+     "in_data": false,
+     "data_name": null,
+     "show": "key",
+     "note": "intertransverse ligament and fat; the data set's wire skeleton for this ligament is held and not used",
+     "src": [
+      "esp-1"
+     ]
+    },
+    {
+     "number": 12,
+     "name": "Superior costotransverse ligament (drawn)",
+     "kind": "ligament",
+     "in_data": false,
+     "data_name": null,
+     "show": "key",
+     "note": "not in the data (lig_costotransverse_r is a different ligament); drawn as a tagged sheet only if Dr Mohanraj agrees, otherwise named in the caption only",
+     "src": [
+      "esp-1"
+     ]
+    },
+    {
+     "number": 13,
+     "name": "Ribs",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "rib4_r, rib5_r, rib6_r",
+     "show": "number",
+     "numbers": [
+      "4",
+      "5",
+      "6"
+     ],
+     "src": [
+      "pg-esp"
+     ]
+    },
+    {
+     "number": 14,
+     "name": "External intercostal muscle",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "ext_intercostal_r, mem_int_intercostal_r",
+     "show": "key",
+     "src": []
+    },
+    {
+     "number": 15,
+     "name": "Paravertebral space",
+     "kind": "other",
+     "in_data": false,
+     "data_name": null,
+     "show": "label",
+     "note": "drawn as fat between the processes, deep to the ligament",
+     "src": [
+      "esp-1"
+     ]
+    },
+    {
+     "number": 16,
+     "name": "Pleura",
+     "kind": "pleura",
+     "in_data": true,
+     "data_name": "lung_r (the pleura is drawn as a sheet on the source lung surface; the source has no parietal pleura)",
+     "show": "label",
+     "src": [
+      "esp-1"
+     ]
+    },
+    {
+     "number": 17,
+     "name": "Ventral ramus of T5 (intercostal nerve)",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "vr_t5_r",
+     "show": "label",
+     "note": "source path, solid only where it passes its relation tests",
+     "src": [
+      "esp-1"
+     ]
+    },
+    {
+     "number": 18,
+     "name": "Dorsal ramus (drawn by NORA²)",
+     "kind": "nerve",
+     "in_data": false,
+     "data_name": "dr_t5_r_trunk (constructed)",
+     "show": "key",
+     "note": "dashed",
+     "src": []
+    },
+    {
+     "number": 19,
+     "name": "Spinal cord (illustrative)",
+     "kind": "other",
+     "in_data": false,
+     "data_name": null,
+     "show": "label",
+     "note": "a smooth shape drawn inside the real bony canal; no cord mesh from the source model is used; dura, cerebrospinal fluid, epidural fat and ganglia not drawn",
+     "src": [
+      "pg-esp"
+     ]
+    },
+    {
+     "number": 20,
+     "name": "Vertebrae and discs",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "t3, t4, t5, t6 and the discs between them",
+     "show": "number",
+     "numbers": [
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+     ],
+     "note": "adult bone: no growth cartilage is shown",
+     "src": []
+    },
+    {
+     "number": 21,
+     "name": "Ligamentum flavum, interspinous and supraspinous ligaments",
+     "kind": "ligament",
+     "in_data": true,
+     "data_name": "lig_flavum, lig_interspinous, lig_supraspinous",
+     "show": "key",
+     "src": []
+    }
+   ],
+   "target": {
+    "name": "Erector spinae plane at T5",
+    "where": "Between the deep surface of erector spinae and the T5 transverse process",
+    "src": [
+     "esp-1"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle, in plane",
+     "role": "block",
+     "approach": "in-plane",
+     "from": "The caudal end of the probe, travelling cranially (the page allows cranial to caudal or the reverse; the page player and his image 3 come from the caudal end)",
+     "through": [
+      "Skin",
+      "Subcutaneous fat",
+      "Trapezius",
+      "Rhomboid major",
+      "Erector spinae"
+     ],
+     "through_note": "In the model the tip comes within a twentieth of a millimetre of levatores costarum, deep to erector spinae, without entering it (checks.within_half_a_mm_of_the_tip): key only, not a guided stop.",
+     "endpoint": "The curved corner of the T5 transverse process that faces the needle (the caudal corner; data landmark t5_tp_r_corner_caudal), tip just off bone, deep to erector spinae. Never the flat top. Dr Mohanraj, expert opinion; the page's reference 1 also advises the corner.",
+     "data": "media/model3d/esp cuts.json planes.long.needle_paths.caudal_to_cranial",
+     "src": [
+      "esp-1",
+      "expert-mohanraj",
+      "pl-paedesp"
+     ]
+    },
+    {
+     "name": "Not here: flat top",
+     "role": "contrast",
+     "approach": "in-plane",
+     "from": "The caudal end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous fat",
+      "Trapezius",
+      "Rhomboid major",
+      "Erector spinae"
+     ],
+     "endpoint": "The flat top of the T5 transverse process (data landmark t5_tp_r_flat_top). Drawn grey, with no deposit, in one guided step only.",
+     "data": "media/model3d/esp cuts.json planes.long flat_top_contrast",
+     "src": [
+      "expert-mohanraj"
+     ]
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic",
+     "plane": "Between erector spinae and the transverse process. It lifts the muscle off the bone (the muscle moves, the bone does not) and runs up and down deep to the muscle. Extent illustrative; no volume shown.",
+     "needle": "Needle, in plane",
+     "src": [
+      "esp-1",
+      "esp-31",
+      "esp-27"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Pleura",
+     "where": "Between adjacent transverse processes, just deep to the target; lateral to the tip of the process it is close",
+     "src": [
+      "esp-1"
+     ]
+    },
+    {
+     "name": "Paravertebral space",
+     "where": "Between adjacent transverse processes, deep to the superior costotransverse ligament",
+     "src": [
+      "esp-1"
+     ]
+    }
+   ],
+   "sourced_numbers": [
+    {
+     "text": "One trial placed the probe 1 to 2 cm lateral to the midline.",
+     "src": [
+      "esp-27"
+     ]
+    }
+   ],
+   "conflicts": [
+    "Needle direction: cranial to caudal or the reverse (esp-1); the page player and his image 3 come from the caudal end. Shown: from the caudal end. The cranial needle is an alternative, not shown by default.",
+    "An out-of-plane approach is also described (esp-9), with no detail. Not shown.",
+    "Position: lateral, prone or sitting (esp-9); lateral may be easier in small children (esp-1). Shown: prone.",
+    "The page's step text says 'to the transverse process'; the endpoint drawn is the corner (Dr Mohanraj, expert opinion; esp-1 in support).",
+    "One cardiac centre uses a modified approach in neonates and infants that avoids contact with bone (esp-14); the figure, labelled 'about 1 year', shows a bone-corner endpoint.",
+    "The page's existing drawing is an infant of about 5 kg; the new still is a child of about 1 year."
+   ],
+   "not_stated": [
+    "Probe marker direction",
+    "Operator side and side uppermost",
+    "Needle angle",
+    "Depth from the skin to the transverse process in children: the page quotes a figure from esp-4 that the verifier did not re-read, so it is not used here",
+    "A paediatric source for the muscle order at upper thoracic levels (the page's text is unreferenced; adult anatomy sources are in esp-3d-spec.md)"
+   ],
+   "geometry_gaps": [
+    "No geometry: skin thickness, subcutaneous fat, every fascia, the superior costotransverse ligament, the intertransverse ligament, endothoracic fascia, parietal pleura, spinal cord, dura, ganglia, dorsal rami. Drawn and tagged, or left out, as the layers list says.",
+    "The source leaves empty space of several millimetres between trapezius, rhomboid major and erector spinae (spec R4(b)).",
+    "Erector spinae is a set of thin ribbons, thinner than in life. It is not thickened. Key: 'Erector spinae is thinner in this model than in life.'",
+    "Only the T4 and T5 ventral rami pass their relation tests as source paths; dorsal rami are constructed.",
+    "Adult bone and adult muscle: no child anatomy, no growth cartilage."
+   ],
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous fat",
+     "Trapezius",
+     "Rhomboid major",
+     "Erector spinae",
+     "Transverse process",
+     "Pleura",
+     "Paravertebral space",
+     "Spinal cord (illustrative)",
+     "Ventral ramus of T5 (intercostal nerve)",
+     "Needle, in plane",
+     "Local anaesthetic",
+     "Probe"
+    ],
+    "numbers_on_bone": [
+     "T3",
+     "T4",
+     "T5",
+     "T6",
+     "4",
+     "5",
+     "6"
+    ],
+    "first_six_at_360px": [
+     "Erector spinae",
+     "Transverse process",
+     "Needle, in plane",
+     "Local anaesthetic",
+     "Pleura",
+     "Trapezius"
+    ],
+    "key_only": [
+     "Fascia of erector spinae (drawn)",
+     "Dorsal ramus (drawn by NORA²)",
+     "Superior costotransverse ligament (drawn)",
+     "Tissue between the processes (drawn)",
+     "Deep muscles of the groove (not erector spinae)",
+     "Splenius cervicis",
+     "Levatores costarum",
+     "External intercostal muscle",
+     "Not here: flat top"
+    ]
+   },
+   "orientation": {
+    "side": "Right side of the back",
+    "faces": {
+     "u_plus": "Cranial",
+     "u_minus": "Caudal",
+     "v_plus": "Medial (midline)",
+     "v_minus": "Lateral",
+     "w_plus": "Skin",
+     "w_minus": "Deep"
+    },
+    "opening_view": "Cranial up, looking at the scan-plane face from the lateral side and slightly from behind. With right-side anatomy the skin is on the left of the picture."
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "The level is found by counting the spinous processes.",
+     "cite": [
+      "esp-1",
+      "esp-27"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous fat",
+     "caption": "Subcutaneous tissue.",
+     "cite": [
+      "pg-esp"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Trapezius",
+     "caption": "Trapezius: the first back muscle at upper thoracic levels.",
+     "cite": [
+      "pg-esp"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Rhomboid major",
+     "caption": "Rhomboid major: the second muscle at upper thoracic levels.",
+     "cite": [
+      "pg-esp"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Erector spinae",
+     "caption": "Erector spinae: the block plane lies between this muscle and the transverse process.",
+     "cite": [
+      "esp-1"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Transverse processes and ribs",
+     "caption": "Transverse processes of T4, T5 and T6; T5 is the target here. Its depth is measured on the scan in each child.",
+     "cite": [
+      "pg-esp"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Spinal cord and the T5 nerve",
+     "caption": "The target is bone under muscle, well away from the spinal cord.",
+     "cite": [
+      "pg-esp"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Pleura and paravertebral space",
+     "caption": "Between the processes lie the paravertebral space and the pleura, just deep to the target.",
+     "cite": [
+      "esp-1"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Probe",
+     "caption": "Linear probe in the long axis, beside the midline over the transverse processes.",
+     "cite": [
+      "esp-1",
+      "esp-9"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Needle, tip in Subcutaneous fat",
+     "caption": "Needle in plane from the caudal end: tip in the subcutaneous tissue.",
+     "cite": [
+      "esp-1"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Needle, tip in Trapezius",
+     "caption": "Tip in trapezius.",
+     "cite": [
+      "pg-esp"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Needle, tip in Rhomboid major",
+     "caption": "Tip in rhomboid major.",
+     "cite": [
+      "pg-esp"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Needle, tip in Erector spinae",
+     "caption": "Tip in erector spinae. Its fascia can be hard to pierce.",
+     "cite": [
+      "esp-1"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Needle at its endpoint",
+     "caption": "Tip on the curved corner of the transverse process, not its flat top (Dr Mohanraj, expert opinion).",
+     "cite": [
+      "expert-mohanraj",
+      "esp-1"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Contrast needle: Not here: flat top",
+     "caption": "Not the flat top: the tip can slide and may lift only the covering of the muscle (Dr Mohanraj, expert opinion).",
+     "cite": [
+      "expert-mohanraj"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Local anaesthetic, first stage",
+     "caption": "A small volume lifts the muscle off the bone.",
+     "cite": [
+      "esp-27",
+      "esp-31"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Local anaesthetic, spread",
+     "caption": "The injectate can travel up and down deep to the muscle. Spread shown is illustrative.",
+     "cite": [
+      "esp-1"
+     ]
+    },
+    {
+     "n": 18,
+     "adds": "Whole block, free turning",
+     "caption": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft for clinical sign-off.",
+     "cite": []
+    }
+   ],
+   "caption": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft for clinical sign-off.",
+   "key": [
+    "Solid: real model geometry.",
+    "Drawn to sourced relations, illustrative: skin thickness, fat, fascia, tissue between the processes, pleura sheet, spinal cord.",
+    "Dashed: drawn by NORA².",
+    "Fibre lines illustrative.",
+    "Inside of cut bone illustrative.",
+    "Spread of local anaesthetic illustrative.",
+    "Needle path illustrative: no depth or angle here is a measurement.",
+    "Erector spinae is thinner in this model than in life.",
+    "The pale tissue between the muscles is drawn where the model's muscles are thinner than in life; it is not a measured layer.",
+    "Fat thickness is the adult model's, not a child's.",
+    "Ligament sheets shown are the model's: ligamentum flavum, interspinous and supraspinous ligaments, costotransverse ligament. The superior costotransverse ligament is not in the model and is not shown.",
+    "Pleura is drawn as a thin sheet on the model's lung surface.",
+    "Needle shown from the caudal end; the page allows either direction.",
+    "Dura, cerebrospinal fluid, epidural fat, ganglia, intercostal vessels and the sympathetic chain are not shown."
+   ],
+   "real_vs_drawn": {
+    "real": [
+     "skin surface",
+     "trapezius",
+     "rhomboid major",
+     "splenius cervicis",
+     "erector spinae columns",
+     "deep muscles of the groove",
+     "levatores costarum",
+     "external intercostal muscle and internal intercostal membrane",
+     "vertebrae T3 to T6 and discs",
+     "ribs 4 to 6",
+     "ligamentum flavum, interspinous and supraspinous ligaments",
+     "lung surface that carries the pleura",
+     "T5 ventral ramus where it passes its tests"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous fat",
+     "every fascia line",
+     "fascia of erector spinae",
+     "tissue between the processes",
+     "superior costotransverse ligament (if agreed)",
+     "paravertebral fat",
+     "pleura sheet",
+     "spinal cord",
+     "dorsal ramus (constructed)",
+     "inside of cut bone",
+     "fibre lines",
+     "needle, probe and deposit"
+    ],
+    "left_out": [
+     "dura",
+     "cerebrospinal fluid",
+     "epidural fat",
+     "spinal ganglia",
+     "endothoracic fascia",
+     "intercostal vessels",
+     "sympathetic chain"
+    ]
+   }
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-06",
+ "source_ids": {
+  "pg-esp": "paediatric-esp.html, the page's own text where it carries no reference number",
+  "pl-paedesp": "the page's existing player (assets/bp/paedesp.js): T5, right side, long axis, needle from the caudal end",
+  "esp-1": "Aksu 2025, page reference 1",
+  "esp-4": "Aksu and Gurkan 2019, page reference 4",
+  "esp-9": "Quiroz 2026, page reference 9",
+  "esp-14": "Gopalakrishnan 2025, page reference 14",
+  "esp-27": "Singh 2022, page reference 27",
+  "esp-31": "Domagalska 2024, page reference 31",
+  "expert-mohanraj": "Dr Mohanraj, expert opinion (his standing rule on the ESP needle endpoint)",
+  "pg-abd": "paediatric-abdominal-wall.html, the page's own text where it carries no reference number",
+  "pl-paedabdo": "the page's existing player (assets/bp/paedabdo.js): right flank, needle from the anterior end",
+  "abd-1": "Quiroz 2026, page reference 1",
+  "abd-2": "Ivani 2015, page reference 2",
+  "abd-3": "Long 2014 (PRAN), page reference 3",
+  "abd-5": "Bryskin 2015, page reference 5",
+  "abd-52": "Ofri 2018, page reference 52",
+  "x-aksu2025": "Aksu 2025, a verified full-text source in the brief; not in this page's reference list"
+ },
+ "caption_child": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft for clinical sign-off.",
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Child body: MakeHuman (CC0)."
+}

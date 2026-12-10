@@ -1,0 +1,3223 @@
+{
+ "id": "fascia-iliaca",
+ "title": "Fascia iliaca block: 3D anatomy (suprainguinal and infrainguinal)",
+ "page": "fascia-iliaca.html",
+ "status": "draft for clinical sign-off",
+ "side": "right",
+ "caption": "Illustrative. Adult anatomy model. Draft for clinical sign-off.",
+ "kicker": "Right groin, adult model: both approaches",
+ "summary": "The fascia iliaca lines the inner surface of iliacus and psoas. The femoral nerve and the lateral femoral cutaneous nerve run in the iliac fossa beneath it; the obturator nerve runs along the medial border of psoas, deep in the pelvis, and is reached inconsistently.[5][17] The local anaesthetic, in green, is placed beneath the fascia iliaca on iliacus: below the inguinal ligament (infrainguinal) or above it, in the iliac fossa (suprainguinal).[5][1] ASIS: anterior superior iliac spine. AIIS: anterior inferior iliac spine. LFCN: lateral femoral cutaneous nerve. DCIA: deep circumflex iliac artery.",
+ "pack": {
+  "index": "fi/fi.json?v=1",
+  "bin": "fi/meshes.bin?v=1"
+ },
+ "paths": {
+  "fi": "fi/paths_fi_r.json?v=1"
+ },
+ "fibreOnly": true,
+ "musclesSolid": true,
+ "frame": [
+  "hip_r",
+  "femur_r",
+  "vert_l1",
+  "vert_l5"
+ ],
+ "frameScale": 1,
+ "target": [
+  -50,
+  -95,
+  888
+ ],
+ "defaultView": "front",
+ "labelGutter": true,
+ "views": [
+  {
+   "id": "front",
+   "label": "Front",
+   "dir": [
+    0,
+    -1,
+    0.06
+   ],
+   "box": [
+    [
+     -152,
+     -160,
+     762
+    ],
+    [
+     12,
+     -60,
+     1012
+    ]
+   ],
+   "target": [
+    -70,
+    -105,
+    887
+   ]
+  },
+  {
+   "id": "wide",
+   "label": "Whole trunk",
+   "dir": [
+    0,
+    -1,
+    0.04
+   ],
+   "box": [
+    [
+     -185,
+     -190,
+     662
+    ],
+    [
+     185,
+     -10,
+     1212
+    ]
+   ],
+   "target": [
+    0,
+    -100,
+    937
+   ]
+  },
+  {
+   "id": "spine",
+   "label": "Spine and pelvis",
+   "button": false,
+   "dir": [
+    0,
+    -1,
+    0.06
+   ],
+   "box": [
+    [
+     -152,
+     -160,
+     762
+    ],
+    [
+     40,
+     -60,
+     1084
+    ]
+   ],
+   "target": [
+    -56,
+    -105,
+    923
+   ]
+  },
+  {
+   "id": "oblique",
+   "label": "Front oblique",
+   "dir": [
+    0.4,
+    -0.84,
+    0.36
+   ],
+   "box": [
+    [
+     -152,
+     -160,
+     762
+    ],
+    [
+     12,
+     -60,
+     1000
+    ]
+   ],
+   "target": [
+    -70,
+    -105,
+    881
+   ]
+  },
+  {
+   "id": "above",
+   "label": "From above",
+   "dir": [
+    0.12,
+    -0.5,
+    1
+   ],
+   "box": [
+    [
+     -152,
+     -160,
+     762
+    ],
+    [
+     12,
+     -60,
+     1000
+    ]
+   ],
+   "target": [
+    -78,
+    -112,
+    890
+   ]
+  },
+  {
+   "id": "medial",
+   "label": "From the midline side",
+   "button": false,
+   "dir": [
+    0.62,
+    -0.74,
+    0.24
+   ],
+   "box": [
+    [
+     -122,
+     -160,
+     772
+    ],
+    [
+     6,
+     -70,
+     952
+    ]
+   ],
+   "target": [
+    -58,
+    -116,
+    862
+   ]
+  },
+  {
+   "id": "side",
+   "label": "From the side",
+   "dir": [
+    -0.93,
+    -0.36,
+    0.07
+   ],
+   "zoom": 0.86
+  },
+  {
+   "id": "block",
+   "label": "Block close-up",
+   "per": true,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  }
+ ],
+ "badges": [
+  "Striped nerve: corrected by NORA² · dashed ring: DCIA position, schematic [21]",
+  "Fascia iliaca sheet derived · probe, needle, deposit illustrative",
+  "To check: pubic tubercle, AIIS · not shown: external iliac vessels, wall surfaces"
+ ],
+ "groups": [
+  {
+   "id": "skin",
+   "label": "Skin",
+   "on": true
+  },
+  {
+   "id": "landmarks",
+   "label": "Landmarks",
+   "on": true
+  },
+  {
+   "id": "muscles",
+   "label": "Muscles",
+   "on": true
+  },
+  {
+   "id": "fascia",
+   "label": "Fascia iliaca",
+   "on": true
+  },
+  {
+   "id": "vessels",
+   "label": "Vessels",
+   "on": true
+  },
+  {
+   "id": "nerves",
+   "label": "Nerves",
+   "on": true
+  },
+  {
+   "id": "branches",
+   "label": "Smaller branches",
+   "on": true
+  },
+  {
+   "id": "more",
+   "label": "Other muscles",
+   "on": true
+  }
+ ],
+ "structures": [
+  {
+   "id": "skin",
+   "type": "skin",
+   "src": {
+    "index": "fi/skin_fi.json?v=1",
+    "bin": "fi/skin_fi.bin?v=1"
+   },
+   "back": false,
+   "role": "skin",
+   "group": "skin",
+   "label": "Skin",
+   "colour": "#E6C6B2",
+   "opacity": 0.36,
+   "clip": {
+    "zMin": 648,
+    "zMax": 1226
+   },
+   "fade": 44,
+   "pick": false,
+   "list": false,
+   "order": 8,
+   "note": "Adult skin of the site atlas: the lower trunk and both upper thighs, made see-through, so the body is plain around the structures. The arms are left out. The groin is smoothed for dignity, as in the atlas."
+  },
+  {
+   "id": "vert_t12",
+   "type": "bone",
+   "pack": "vert_t12",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "T12 vertebra",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Vertebra T12\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Vertebra T12",
+   "list": false,
+   "note": "Context only: L1 is counted from the twelfth rib."
+  },
+  {
+   "id": "rib12_r",
+   "type": "bone",
+   "pack": "rib12_r",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "Twelfth rib (right)",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Twelfth rib.r\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Twelfth rib.r",
+   "list": false,
+   "note": "Context only: L1 is counted from the twelfth rib."
+  },
+  {
+   "id": "vert_l1",
+   "type": "bone",
+   "pack": "vert_l1",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "L1 vertebra",
+   "short": "L1",
+   "citation": "Geometry: Z-Anatomy \"Vertebra L1\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Vertebra L1",
+   "prelabel": 2,
+   "labelStyle": "on",
+   "keepLabel": true,
+   "anchor": {
+    "p": [
+     -0.6,
+     -112,
+     1066
+    ]
+   },
+   "note": "Named so the root values of the nerves can be counted. The page does not state root values: L2 to L4 for the femoral and obturator nerves and L2, L3 for the lateral femoral cutaneous nerve are standard anatomy (femoral.html, lfcn.html). The name on the model needs his check."
+  },
+  {
+   "id": "vert_l2",
+   "type": "bone",
+   "pack": "vert_l2",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "L2 vertebra",
+   "short": "L2",
+   "citation": "Geometry: Z-Anatomy \"Vertebra L2\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Vertebra L2",
+   "prelabel": 2,
+   "labelStyle": "on",
+   "keepLabel": true,
+   "anchor": {
+    "p": [
+     -0.6,
+     -117,
+     1035
+    ]
+   },
+   "note": "Named so the root values of the nerves can be counted. The page does not state root values: L2 to L4 for the femoral and obturator nerves and L2, L3 for the lateral femoral cutaneous nerve are standard anatomy (femoral.html, lfcn.html). The name on the model needs his check."
+  },
+  {
+   "id": "vert_l3",
+   "type": "bone",
+   "pack": "vert_l3",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "L3 vertebra",
+   "short": "L3",
+   "citation": "Geometry: Z-Anatomy \"Vertebra L3\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Vertebra L3",
+   "prelabel": 2,
+   "labelStyle": "on",
+   "keepLabel": true,
+   "anchor": {
+    "p": [
+     -0.6,
+     -119,
+     1001
+    ]
+   },
+   "note": "Named so the root values of the nerves can be counted. The page does not state root values: L2 to L4 for the femoral and obturator nerves and L2, L3 for the lateral femoral cutaneous nerve are standard anatomy (femoral.html, lfcn.html). The name on the model needs his check."
+  },
+  {
+   "id": "vert_l4",
+   "type": "bone",
+   "pack": "vert_l4",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "L4 vertebra",
+   "short": "L4",
+   "citation": "Geometry: Z-Anatomy \"Vertebra L4\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Vertebra L4",
+   "prelabel": 2,
+   "labelStyle": "on",
+   "keepLabel": true,
+   "anchor": {
+    "p": [
+     -0.6,
+     -118,
+     967.5
+    ]
+   },
+   "note": "Named so the root values of the nerves can be counted. The page does not state root values: L2 to L4 for the femoral and obturator nerves and L2, L3 for the lateral femoral cutaneous nerve are standard anatomy (femoral.html, lfcn.html). The name on the model needs his check."
+  },
+  {
+   "id": "vert_l5",
+   "type": "bone",
+   "pack": "vert_l5",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "L5 vertebra",
+   "short": "L5",
+   "citation": "Geometry: Z-Anatomy \"Vertebra L5\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Vertebra L5",
+   "prelabel": 2,
+   "labelStyle": "on",
+   "keepLabel": true,
+   "anchor": {
+    "p": [
+     -0.6,
+     -112,
+     939.5
+    ]
+   },
+   "note": "Named so the root values of the nerves can be counted. The page does not state root values: L2 to L4 for the femoral and obturator nerves and L2, L3 for the lateral femoral cutaneous nerve are standard anatomy (femoral.html, lfcn.html). The name on the model needs his check."
+  },
+  {
+   "id": "disc_t12_l1",
+   "type": "bone",
+   "pack": "disc_t12_l1",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#C4D0DA",
+   "label": "Intervertebral disc T12-L1",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Intervertebral disc T12-L1\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "list": false,
+   "kindText": "Intervertebral disc",
+   "za": "Intervertebral disc T12-L1",
+   "note": "Context only: closes the gap between the vertebrae."
+  },
+  {
+   "id": "disc_l1_l2",
+   "type": "bone",
+   "pack": "disc_l1_l2",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#C4D0DA",
+   "label": "Intervertebral disc L1-L2",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Intervertebral disc L1-L2\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "list": false,
+   "kindText": "Intervertebral disc",
+   "za": "Intervertebral disc L1-L2",
+   "note": "Context only: closes the gap between the vertebrae."
+  },
+  {
+   "id": "disc_l2_l3",
+   "type": "bone",
+   "pack": "disc_l2_l3",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#C4D0DA",
+   "label": "Intervertebral disc L2-L3",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Intervertebral disc L2-L3\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "list": false,
+   "kindText": "Intervertebral disc",
+   "za": "Intervertebral disc L2-L3",
+   "note": "Context only: closes the gap between the vertebrae."
+  },
+  {
+   "id": "disc_l3_l4",
+   "type": "bone",
+   "pack": "disc_l3_l4",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#C4D0DA",
+   "label": "Intervertebral disc L3-L4",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Intervertebral disc L3-L4\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "list": false,
+   "kindText": "Intervertebral disc",
+   "za": "Intervertebral disc L3-L4",
+   "note": "Context only: closes the gap between the vertebrae."
+  },
+  {
+   "id": "disc_l4_l5",
+   "type": "bone",
+   "pack": "disc_l4_l5",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#C4D0DA",
+   "label": "Intervertebral disc L4-L5",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Intervertebral disc L4-L5\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "list": false,
+   "kindText": "Intervertebral disc",
+   "za": "Intervertebral disc L4-L5",
+   "note": "Context only: closes the gap between the vertebrae."
+  },
+  {
+   "id": "disc_l5_s1",
+   "type": "bone",
+   "pack": "disc_l5_s1",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#C4D0DA",
+   "label": "Intervertebral disc L5-S1",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Intervertebral disc L5-S1\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "list": false,
+   "kindText": "Intervertebral disc",
+   "za": "Intervertebral disc L5-S1",
+   "note": "Context only: closes the gap between the vertebrae."
+  },
+  {
+   "id": "sacrum",
+   "type": "bone",
+   "pack": "sacrum",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "Sacrum",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Sacrum\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "note": "Context only. L5 sits on it."
+  },
+  {
+   "id": "coccyx",
+   "type": "bone",
+   "pack": "coccyx",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "Coccyx",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Coccyx\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "list": false,
+   "note": "Context only."
+  },
+  {
+   "id": "hip_r",
+   "type": "bone",
+   "pack": "hip_r",
+   "role": "focus",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "Right hip bone",
+   "short": "Hip bone",
+   "citation": "Geometry: Z-Anatomy \"Hip bone.r\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Hip bone.r",
+   "note": "Carries every bony landmark of the block and the iliac fossa that iliacus lines. Drawn at the source resolution (1,894 vertices)."
+  },
+  {
+   "id": "femur_r",
+   "type": "bone",
+   "pack": "femur_r",
+   "role": "focus",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "Right femur (upper part)",
+   "short": "Femur",
+   "citation": "Geometry: Z-Anatomy \"Femur.r\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Femur.r",
+   "clip": {
+    "zMin": 686
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "note": "Context: the hip joint below the block. The shaft is cut for display only."
+  },
+  {
+   "id": "hip_l",
+   "type": "bone",
+   "pack": "hip_l",
+   "role": "ghost",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "Left hip bone",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Hip bone.l\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Hip bone.l",
+   "list": false,
+   "note": "Context only, ghosted, so the pelvis reads as a pelvis and the midline is plain."
+  },
+  {
+   "id": "femur_l",
+   "type": "bone",
+   "pack": "femur_l",
+   "role": "ghost",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "Left femur",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Femur.l\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "za": "Femur.l",
+   "clip": {
+    "zMin": 686
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "list": false,
+   "note": "Context only, ghosted."
+  },
+  {
+   "id": "pubic_symphysis",
+   "type": "bone",
+   "pack": "pubic_symphysis",
+   "role": "ghost",
+   "group": "bones",
+   "colour": "#E8DCC0",
+   "label": "Pubic symphysis",
+   "short": "",
+   "citation": "Geometry: Z-Anatomy \"Pubic symphysis\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied.",
+   "list": false,
+   "kindText": "Joint",
+   "note": "Context only: marks the midline."
+  },
+  {
+   "id": "hip_capsule_r",
+   "type": "ligament",
+   "pack": "hip_capsule_r",
+   "role": "solid",
+   "group": "bones",
+   "colour": "#D6CFC0",
+   "label": "Hip joint capsule",
+   "kindText": "Joint capsule",
+   "list": false,
+   "note": "Closes the joint so no gap shows behind iliopsoas. Named on click only.",
+   "citation": "Geometry: Z-Anatomy \"Articular capsule of hip joint.r\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied."
+  },
+  {
+   "id": "psoas",
+   "type": "muscle",
+   "name": "right psoas major",
+   "role": "toggle",
+   "group": "muscles",
+   "label": "Psoas major",
+   "colour": "#B8584D",
+   "prelabel": 1,
+   "fibreOpacity": 0.62,
+   "anchor": {
+    "p": [
+     -38.8,
+     -112,
+     983.8
+    ]
+   },
+   "note": "Lies beside the lumbar vertebrae. The fascia iliaca lines its inner surface; the femoral nerve leaves the pelvis between iliacus and psoas, and the obturator nerve runs along the medial border of psoas, deep in the pelvis.",
+   "citation": "Statements from the page text (Anatomy). Geometry: Z-Anatomy \"Psoas major.r\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied. Fibre lines from the fibre pipeline: a display aid, not histology."
+  },
+  {
+   "id": "iliacus",
+   "type": "muscle",
+   "name": "right iliacus",
+   "role": "toggle",
+   "group": "muscles",
+   "label": "Iliacus",
+   "colour": "#B25348",
+   "prelabel": 1,
+   "fibreOpacity": 0.62,
+   "anchor": {
+    "p": [
+     -100.9,
+     -124,
+     918.2
+    ]
+   },
+   "note": "Lines the iliac fossa. The fascia iliaca lies on its surface; the local anaesthetic is placed beneath the fascia on this muscle in both approaches, and the fascia lifts off it as the solution spreads.",
+   "citation": "Statements from the page text (Anatomy; Ultrasound technique). Geometry: Z-Anatomy \"Iliacus muscle.r\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied. Fibre lines from the fibre pipeline."
+  },
+  {
+   "id": "sartorius",
+   "type": "muscle",
+   "name": "right sartorius",
+   "role": "toggle",
+   "group": "muscles",
+   "label": "Sartorius",
+   "colour": "#B65A50",
+   "prelabel": 9,
+   "fibreOpacity": 0.62,
+   "clip": {
+    "zMin": 686
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "anchor": {
+    "p": [
+     -97.4,
+     -147,
+     803.6
+    ]
+   },
+   "note": "Below the ligament it lies superficial and lateral in the probe view, and the needle comes in from its side, well lateral to the nerve (page); in this model the needle passes through its medial part. Above the ligament the model's parasagittal section cuts it towards the feet, caudal to the probe window: not a statement of the page.",
+   "citation": "Statement from the page text (Ultrasound technique, infrainguinal). Geometry: Z-Anatomy \"Sartorius muscle.r\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied. Shown to the lower edge of the frame."
+  },
+  {
+   "id": "rectus_femoris",
+   "type": "muscle",
+   "name": "right rectus femoris",
+   "role": "toggle",
+   "group": "more",
+   "label": "Rectus femoris",
+   "colour": "#B4564B",
+   "fibreOpacity": 0.62,
+   "clip": {
+    "zMin": 686
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "note": "Fills the thigh or loin around the block so nothing floats. Not taught on the page for this block; named on click only.",
+   "citation": "Geometry: Z-Anatomy muscle of the same name, with fibre lines from the fibre pipeline."
+  },
+  {
+   "id": "pectineus",
+   "type": "muscle",
+   "name": "right pectineus",
+   "role": "toggle",
+   "group": "more",
+   "label": "Pectineus",
+   "colour": "#A9534A",
+   "fibreOpacity": 0.62,
+   "clip": {
+    "zMin": 686
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "note": "Fills the thigh or loin around the block so nothing floats. Not taught on the page for this block; named on click only.",
+   "citation": "Geometry: Z-Anatomy muscle of the same name, with fibre lines from the fibre pipeline."
+  },
+  {
+   "id": "tfl",
+   "type": "muscle",
+   "name": "right tensor fasciae latae",
+   "role": "toggle",
+   "group": "more",
+   "label": "Tensor fasciae latae",
+   "colour": "#B4564B",
+   "fibreOpacity": 0.62,
+   "clip": {
+    "zMin": 686
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "note": "Fills the thigh or loin around the block so nothing floats. Not taught on the page for this block; named on click only.",
+   "citation": "Geometry: Z-Anatomy muscle of the same name, with fibre lines from the fibre pipeline."
+  },
+  {
+   "id": "adductor_longus",
+   "type": "muscle",
+   "name": "right adductor longus",
+   "role": "toggle",
+   "group": "more",
+   "label": "Adductor longus",
+   "colour": "#AE544A",
+   "fibreOpacity": 0.62,
+   "clip": {
+    "zMin": 686
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "note": "Fills the thigh or loin around the block so nothing floats. Not taught on the page for this block; named on click only.",
+   "citation": "Geometry: Z-Anatomy muscle of the same name, with fibre lines from the fibre pipeline."
+  },
+  {
+   "id": "quadratus_lumborum",
+   "type": "muscle",
+   "name": "right quadratus lumborum",
+   "role": "toggle",
+   "group": "more",
+   "label": "Quadratus lumborum",
+   "colour": "#B0554B",
+   "fibreOpacity": 0.62,
+   "clip": {
+    "zMin": 686
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "note": "Fills the thigh or loin around the block so nothing floats. Not taught on the page for this block; named on click only.",
+   "citation": "Geometry: Z-Anatomy muscle of the same name, with fibre lines from the fibre pipeline."
+  },
+  {
+   "id": "inguinal_ligament_r",
+   "type": "ligament",
+   "pack": "inguinal_ligament_r",
+   "role": "solid",
+   "group": "landmarks",
+   "colour": "#F2EEE4",
+   "label": "Inguinal ligament",
+   "prelabel": 2,
+   "anchor": {
+    "p": [
+     -62.2,
+     -153,
+     837.4
+    ]
+   },
+   "note": "Runs from the anterior superior iliac spine to the pubic tubercle and divides the two approaches. The lateral femoral cutaneous nerve passes under it close to the anterior superior iliac spine; the femoral nerve passes behind it lateral to the artery.",
+   "citation": "Statements from the page text (Anatomy; Surface anatomy). Geometry: Z-Anatomy \"Inguinal ligament.r\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied."
+  },
+  {
+   "id": "fascia_iliaca_r",
+   "type": "fascia",
+   "pack": "fascia_iliaca_r",
+   "mat": "sheet",
+   "role": "sheet",
+   "group": "fascia",
+   "colour": "#C6E6FF",
+   "opacity": 0.25,
+   "order": 3,
+   "pick": false,
+   "label": "Fascia iliaca",
+   "prelabel": 1,
+   "flags": [
+    "derived"
+   ],
+   "anchor": {
+    "p": [
+     -102.4,
+     -111.8,
+     933.2
+    ]
+   },
+   "note": "Lines the inner surface of iliacus and psoas. Dalens described it as bounding a potential space in which the femoral, lateral femoral cutaneous and obturator nerves run for much of their course.[5] The sheet shown is our display copy of the Z-Anatomy sheet, fitted over the two muscles and the two nerves: derived, illustrative; its true extent is not settled. Lift the fascia peels it off iliacus; the Fascia iliaca button hides it.",
+   "citation": "Statement from the page text, reference [5]. Geometry: Z-Anatomy \"Iliopsoas fascia.r\" (874 vertices), subdivided and moved outwards to clear the muscle surfaces and the two nerve paths; same outline. The source names the object iliopsoas fascia; the page's term is used here."
+  },
+  {
+   "id": "fascia_lata_r",
+   "type": "fascia",
+   "pack": "fascia_lata_r",
+   "mat": "sheet",
+   "role": "sheet",
+   "group": "fascia_lata",
+   "colour": "#D9D2F0",
+   "opacity": 0.26,
+   "order": 3,
+   "pick": false,
+   "list": false,
+   "when": "needle:infra",
+   "clip": {
+    "zMin": 772,
+    "zMax": 858,
+    "xMin": -150,
+    "xMax": -18,
+    "yMax": -96
+   },
+   "label": "Fascia lata",
+   "note": "The first layer the needle crosses below the ligament: the first loss of resistance of the landmark technique (page, Landmark technique: unreferenced there). Shown only near the probe plane, with the needle.",
+   "citation": "Statement from the page text (Landmark technique). Geometry: Z-Anatomy \"Fascia lata.r\" (CC BY-SA 4.0, built on BodyParts3D), mesh as supplied. Clipped to the groin for display."
+  },
+  {
+   "id": "a_femoral",
+   "type": "vessel",
+   "file": "fi",
+   "name": "Femoral artery",
+   "role": "key",
+   "group": "vessels",
+   "colour": "#D8433F",
+   "tube": "smooth",
+   "rk": 0.8,
+   "clip": {
+    "zMin": 690,
+    "zMax": 846
+   },
+   "endTop": {
+    "fade": 16
+   },
+   "endBottom": {
+    "fade": 14
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "label": "Femoral artery",
+   "short": "Femoral a.",
+   "cutShort": "Femoral artery",
+   "prelabel": 2,
+   "anchor": {
+    "z": 790
+   },
+   "note": "The landmark of the view below the ligament and the pulse felt for the landmark technique. The femoral nerve lies lateral to it on iliopsoas. Drawn from the inguinal ligament downwards: the external iliac vessels above it are left out (see the list of unresolved items), so its upper end fades.",
+   "citation": "Statements from the page text (Surface anatomy; Ultrasound technique). Path: Z-Anatomy, as supplied, drawn as a smooth tube through the stored points at 0.8 of the source radius."
+  },
+  {
+   "id": "v_femoral",
+   "type": "vessel",
+   "file": "fi",
+   "name": "Femoral vein",
+   "role": "key",
+   "group": "vessels",
+   "colour": "#4A72D8",
+   "tube": "smooth",
+   "rk": 0.8,
+   "clip": {
+    "zMin": 690,
+    "zMax": 838
+   },
+   "endTop": {
+    "fade": 14
+   },
+   "endBottom": {
+    "fade": 14
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "label": "Femoral vein",
+   "short": "Femoral v.",
+   "cutShort": "Femoral vein",
+   "prelabel": 9,
+   "anchor": {
+    "z": 772
+   },
+   "note": "Medial to the artery. Path as supplied: just below the ligament its centre line touches the pectineus mesh and its tube touches the ligament mesh, faults of the source data listed under unresolved. Drawn from the inguinal ligament downwards: the external iliac vein above it is left out with its artery (the source artery path runs inside psoas), so its upper end fades.",
+   "flags": [
+    "check"
+   ],
+   "citation": "Path: Z-Anatomy, as supplied, drawn as a smooth tube through the stored points at 0.8 of the source radius."
+  },
+  {
+   "id": "n_femoral",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Femoral nerve",
+   "role": "key",
+   "group": "nerves",
+   "colour": "#F6B92B",
+   "label": "Femoral nerve",
+   "wide": "Femoral nerve",
+   "short": "Femoral n.",
+   "cutShort": "Femoral nerve",
+   "prelabel": 1,
+   "labelThrough": true,
+   "r": 2.3,
+   "tube": "smooth",
+   "lines": [
+    0
+   ],
+   "clip": {
+    "zMin": 690,
+    "zMax": 972
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "endTop": {
+    "fade": 16
+   },
+   "endBottom": {
+    "fade": 16
+   },
+   "thin": {
+    "below": 821,
+    "over": 22,
+    "to": 0.56
+   },
+   "stripe": true,
+   "stripeZ": [
+    [
+     915,
+     1044
+    ],
+    [
+     620,
+     836
+    ]
+   ],
+   "cutShape": {
+    "rx": 4.4,
+    "ry": 1.6
+   },
+   "xray": 0.2,
+   "flags": [
+    "corrected"
+   ],
+   "anchor": {
+    "z": 872
+   },
+   "note": "Leaves the pelvis between iliacus and psoas, beneath the fascia iliaca, and passes under the inguinal ligament lateral to the femoral artery. A reliable target: sensory block in 88% after a landmark injection with contrast.[17] Striped parts (a fine dashed line along the nerve): the path of the source model was moved by NORA² (the lumbar part into psoas; the thigh part lateral to the artery). Drawn from inside psoas downwards and its upper end fades: the plexus is not in the data, so no line is drawn to the spine. Below the ligament it thins and its smaller branches fan out. Root values are not stated on the page: L2 to L4 is standard anatomy (as femoral.html and lfcn.html have it) and is not written on the model until Dr Mohanraj confirms it.",
+   "citation": "Statements from the page text (Anatomy), reference [17]. Path: Z-Anatomy \"Femoral nerve\", position corrected by NORA² where striped; drawn as a smooth tube through the stored points."
+  },
+  {
+   "id": "n_lfcn",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Lateral femoral cutaneous nerve",
+   "role": "key",
+   "group": "nerves",
+   "colour": "#FFE08A",
+   "r": 1.35,
+   "label": "Lateral femoral cutaneous nerve",
+   "wide": "Lateral femoral cutaneous nerve",
+   "short": "LFCN",
+   "cutShort": "LFCN",
+   "prelabel": 1,
+   "labelThrough": true,
+   "tube": "smooth",
+   "lines": [
+    0
+   ],
+   "clip": {
+    "zMin": 690,
+    "zMax": 985
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "endTop": {
+    "fade": 14
+   },
+   "endBottom": {
+    "fade": 16
+   },
+   "stripe": true,
+   "stripeZ": [
+    [
+     892,
+     1028
+    ]
+   ],
+   "cutShape": {
+    "rx": 1.5,
+    "ry": 1
+   },
+   "xray": 0.2,
+   "flags": [
+    "corrected"
+   ],
+   "anchor": {
+    "z": 842
+   },
+   "note": "Runs in the iliac fossa beneath the fascia iliaca and passes under the inguinal ligament close to the anterior superior iliac spine. A reliable target: sensory block in 90% after a landmark injection with contrast.[17] Striped part: laid on the front of iliacus by NORA²; where it leaves psoas is a modelling choice. Drawn from inside psoas downwards; its branches in the thigh are not drawn. Root values are not stated on the page: L2, L3 is standard anatomy (as femoral.html and lfcn.html have it) and is not written on the model until Dr Mohanraj confirms it.",
+   "citation": "Statements from the page text (Anatomy), reference [17]. Path: Z-Anatomy \"Lateral femoral cutaneous nerve\", position corrected by NORA² where striped; drawn as a smooth tube through the stored points."
+  },
+  {
+   "id": "n_obturator",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Obturator nerve",
+   "role": "key",
+   "group": "nerves",
+   "colour": "#FF7A3D",
+   "r": 1.6,
+   "label": "Obturator nerve",
+   "wide": "Obturator nerve",
+   "short": "Obturator n.",
+   "cutShort": "Obturator nerve",
+   "prelabel": 1,
+   "labelThrough": true,
+   "tube": "smooth",
+   "lines": [
+    1
+   ],
+   "clip": {
+    "zMax": 950
+   },
+   "endTop": {
+    "fade": 14
+   },
+   "xray": 0.26,
+   "anchor": {
+    "z": 846
+   },
+   "note": "Runs along the medial border of psoas, deep in the pelvis, and leaves through the obturator canal. Reached inconsistently, even from above the ligament: 38% after a landmark injection [17]; MRI spread to its expected position in 8 of 10 suprainguinal and 1 of 10 infrainguinal injections [1]; blocked in 2.4% after 40 mL above the ligament in a 2026 trial [10]. Much of it lies behind psoas, so it is drawn to show through. Drawn from inside psoas to the obturator canal: no line is drawn to the spine. Root values are not stated on the page: L2 to L4 is standard anatomy (as femoral.html and lfcn.html have it) and is not written on the model until Dr Mohanraj confirms it.",
+   "citation": "Statements from the page text, references [1], [10] and [17]. Path: Z-Anatomy \"Obturator nerve\", as supplied, drawn as a smooth tube through the stored points."
+  },
+  {
+   "id": "n_saphenous",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Saphenous nerve",
+   "role": "key",
+   "group": "branches",
+   "parent": "n_femoral",
+   "colour": "#F3C552",
+   "r": 1,
+   "tube": "smooth",
+   "lines": [
+    0
+   ],
+   "clip": {
+    "zMin": 690
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "endBottom": {
+    "fade": 18
+   },
+   "stripe": true,
+   "flags": [
+    "corrected"
+   ],
+   "label": "Saphenous nerve",
+   "short": "Saphenous n.",
+   "note": "A smaller branch, drawn fine so that the nerve is seen to divide. The whole path was moved by NORA² out of bone, muscle or vessel in the source model, so it carries the stripe. Covered: medial leg below the knee (coverage table).",
+   "citation": "Path: Z-Anatomy, position corrected by NORA²; drawn as a smooth tube through the stored points."
+  },
+  {
+   "id": "n_acb",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Anterior cutaneous branches of femoral nerve",
+   "role": "key",
+   "group": "branches",
+   "parent": "n_femoral",
+   "colour": "#F3C552",
+   "r": 1,
+   "tube": "smooth",
+   "lines": [
+    0
+   ],
+   "clip": {
+    "zMin": 690
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "endBottom": {
+    "fade": 18
+   },
+   "stripe": true,
+   "flags": [
+    "corrected"
+   ],
+   "label": "Anterior cutaneous branches of femoral nerve",
+   "short": "Anterior cutaneous brs.",
+   "note": "A smaller branch, drawn fine so that the nerve is seen to divide. The whole path was moved by NORA² out of bone, muscle or vessel in the source model, so it carries the stripe. Covered: front of the thigh (coverage table).",
+   "citation": "Path: Z-Anatomy, position corrected by NORA²; drawn as a smooth tube through the stored points."
+  },
+  {
+   "id": "n_gfn",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Genitofemoral nerve",
+   "role": "key",
+   "group": "branches",
+   "colour": "#FFC9A3",
+   "r": 1.1,
+   "tube": "smooth",
+   "lines": [
+    0
+   ],
+   "clip": {
+    "zMin": 690,
+    "zMax": 1040
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "endTop": {
+    "fade": 14
+   },
+   "xray": 0.2,
+   "prelabel": 9,
+   "anchor": {
+    "z": 985
+   },
+   "label": "Genitofemoral nerve",
+   "short": "Genitofemoral n.",
+   "note": "Forms inside psoas and runs down on its front, where it divides. Blocked in 34% after a landmark injection.[17] Drawn as its main line only, from the front of psoas downwards; the root spline and the genital branch are not drawn. Context only.",
+   "citation": "Statement from the page text, reference [17]. Path: Z-Anatomy \"Genitofemoral nerve\" (origin source, as supplied), drawn as a smooth tube through the stored points."
+  },
+  {
+   "id": "n_gfn_fem",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Femoral branch of genitofemoral nerve",
+   "role": "key",
+   "group": "branches",
+   "parent": "n_gfn",
+   "colour": "#FFC9A3",
+   "r": 0.9,
+   "tube": "smooth",
+   "lines": [
+    0
+   ],
+   "clip": {
+    "zMin": 690
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "endBottom": {
+    "fade": 18
+   },
+   "stripe": true,
+   "flags": [
+    "corrected"
+   ],
+   "xray": 0.2,
+   "prelabel": 9,
+   "anchor": {
+    "z": 850
+   },
+   "label": "Femoral branch of genitofemoral nerve",
+   "short": "GFN, femoral br.",
+   "note": "Passes under the inguinal ligament beside the femoral vessels to the skin over the femoral triangle: blocked in about a third.[17] Striped: in the source model the path ran inside the vessel tubes and was moved clear by NORA². Context only.",
+   "citation": "Statement from the page text, reference [17]. Path: Z-Anatomy \"Femoral branch of genitofemoral nerve\", position corrected by NORA²; drawn as a smooth tube through the stored points."
+  },
+  {
+   "id": "n_ilioinguinal",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Ilio-inguinal nerve",
+   "role": "key",
+   "group": "branches",
+   "colour": "#D8B56B",
+   "r": 1.0,
+   "tube": "smooth",
+   "lines": [
+    0
+   ],
+   "clip": {
+    "zMin": 690,
+    "zMax": 1040
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "endTop": {
+    "fade": 14
+   },
+   "endBottom": {
+    "fade": 14
+   },
+   "stripe": true,
+   "flags": [
+    "corrected"
+   ],
+   "xray": 0.2,
+   "prelabel": 9,
+   "anchor": {
+    "z": 930
+   },
+   "label": "Ilioinguinal nerve",
+   "short": "Ilioinguinal n.",
+   "note": "Crosses iliacus in the iliac fossa, where it can be reached: with 20 mL of dye placed above the ligament it crossed iliacus in eight hemipelves and was stained in seven of them.[6] Not a taught target on the page. Striped: in the source model the path ran through the vessel tubes and into bone beside the anterior superior iliac spine and was moved clear by NORA² (flagged review). Drawn as its main line only, from psoas downwards; context only.",
+   "citation": "Statements from the page text (Anatomy; Nerves blocked), reference [6]. Path: Z-Anatomy \"Ilio-inguinal nerve\", position corrected by NORA²; drawn as a smooth tube through the stored points."
+  },
+  {
+   "id": "n_iliohypogastric",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Iliohypogastric nerve",
+   "role": "key",
+   "group": "branches",
+   "colour": "#D8B56B",
+   "r": 1.0,
+   "tube": "smooth",
+   "lines": [
+    0
+   ],
+   "clip": {
+    "zMin": 690,
+    "zMax": 1040
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "endTop": {
+    "fade": 14
+   },
+   "endBottom": {
+    "fade": 14
+   },
+   "xray": 0.2,
+   "prelabel": 9,
+   "anchor": {
+    "z": 1000
+   },
+   "label": "Iliohypogastric nerve",
+   "short": "Iliohypogastric n.",
+   "note": "Runs above the ilioinguinal nerve towards the abdominal wall. The page does not name it: shown for context only, as the data pack supplies it. Drawn as its main line only, from psoas downwards.",
+   "citation": "Not on the page. Path: Z-Anatomy \"Iliohypogastric nerve\" (origin source, as supplied), drawn as a smooth tube through the stored points."
+  },
+  {
+   "id": "n_obt_ant",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Anterior branch of obturator nerve",
+   "role": "key",
+   "group": "branches",
+   "parent": "n_obturator",
+   "colour": "#FF9A5C",
+   "r": 1,
+   "tube": "smooth",
+   "lines": [
+    0
+   ],
+   "clip": {
+    "zMin": 690
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "endBottom": {
+    "fade": 18
+   },
+   "stripe": true,
+   "flags": [
+    "corrected"
+   ],
+   "label": "Anterior branch of obturator nerve",
+   "short": "Obturator n., anterior br.",
+   "note": "A smaller branch, drawn fine so that the nerve is seen to divide. The whole path was moved by NORA² out of bone, muscle or vessel in the source model, so it carries the stripe. Context only.",
+   "citation": "Path: Z-Anatomy, position corrected by NORA²; drawn as a smooth tube through the stored points."
+  },
+  {
+   "id": "n_obt_post",
+   "type": "nerve",
+   "file": "fi",
+   "name": "Posterior branch of obturator nerve",
+   "role": "key",
+   "group": "branches",
+   "parent": "n_obturator",
+   "colour": "#FF9A5C",
+   "r": 1,
+   "tube": "smooth",
+   "lines": [
+    0
+   ],
+   "clip": {
+    "zMin": 690
+   },
+   "planeClip": {
+    "zMin": 694
+   },
+   "endBottom": {
+    "fade": 18
+   },
+   "stripe": true,
+   "flags": [
+    "corrected"
+   ],
+   "label": "Posterior branch of obturator nerve",
+   "short": "Obturator n., posterior br.",
+   "note": "A smaller branch, drawn fine so that the nerve is seen to divide. The whole path was moved by NORA² out of bone, muscle or vessel in the source model, so it carries the stripe. Context only.",
+   "citation": "Path: Z-Anatomy, position corrected by NORA²; drawn as a smooth tube through the stored points."
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "asis",
+   "bone": "hip_r",
+   "group": "landmarks",
+   "label": "Anterior superior iliac spine (ASIS)",
+   "short": "ASIS",
+   "prelabel": 2,
+   "r": 2,
+   "p": [
+    -114.82,
+    -152.2,
+    901.96
+   ],
+   "note": "The lateral end of the landmark line. The probe above the ligament lies medial to it, and the lateral femoral cutaneous nerve passes under the ligament close to it.",
+   "method": "most anterior vertex of the right hip bone at the front end of the iliac crest; close to the Z-Anatomy label anchor."
+  },
+  {
+   "id": "pubic_tubercle",
+   "bone": "hip_r",
+   "group": "landmarks",
+   "label": "Pubic tubercle",
+   "short": "Pubic tubercle",
+   "prelabel": 2,
+   "r": 2,
+   "flags": [
+    "check"
+   ],
+   "p": [
+    -23.2,
+    -148.85,
+    804.46
+   ],
+   "note": "The medial end of the landmark line. This mesh has no distinct tubercle: the point is where the ligament mesh meets the bone, which is not where the Z-Anatomy label anchor lies (12.5 mm away). The ligament line and the landmark point move with the choice: his decision.",
+   "method": "point of the hip bone nearest the medial attachment of the inguinal ligament mesh."
+  },
+  {
+   "id": "aiis",
+   "bone": "hip_r",
+   "group": "landmarks",
+   "label": "Anterior inferior iliac spine (AIIS)",
+   "short": "AIIS",
+   "prelabel": 2,
+   "r": 2,
+   "flags": [
+    "check"
+   ],
+   "cutLabel": [
+    "supra"
+   ],
+   "p": [
+    -92.22,
+    -123.39,
+    849.96
+   ],
+   "note": "The parasagittal cut plane of the suprainguinal view passes through it (pack plane supra_aiis). The page does not name it. On this mesh the spine is only a low swelling, so the point is approximate: to check.",
+   "method": "anterior border of the ilium traced down from the ASIS on thin sections of the bone; it lies close to the Z-Anatomy label anchor."
+  }
+ ],
+ "schematic": [
+  {
+   "id": "lm_line",
+   "group": "landmarks",
+   "tourOnly": true,
+   "points": [
+    [
+     -114.82,
+     -155.2,
+     901.96
+    ],
+    [
+     -23.2,
+     -151.85,
+     804.46
+    ]
+   ],
+   "label": "Line from the anterior superior iliac spine to the pubic tubercle",
+   "short": "Landmark line",
+   "prelabel": 9,
+   "colour": "#5EEAD4",
+   "radius": 0.7,
+   "dash": 3.5,
+   "gap": 2.2,
+   "note": "A straight construction line between the two points, drawn just in front of the inguinal ligament."
+  },
+  {
+   "id": "asis_pt_third",
+   "group": "landmarks",
+   "tourOnly": true,
+   "points": [
+    [
+     -88.68,
+     -154.68,
+     865.36
+    ],
+    [
+     -79.88,
+     -154.68,
+     873.5600000000001
+    ]
+   ],
+   "label": "Junction of the lateral third and medial two thirds",
+   "short": "Landmark injection point",
+   "prelabel": 9,
+   "colour": "#5EEAD4",
+   "radius": 1.1,
+   "dash": 9,
+   "gap": 0.1,
+   "note": "The landmark injection point lies just below this point: the junction of the lateral third of the ligament with its medial two thirds.[5] A construction from the page's own rule; it depends on the pubic tubercle point, which needs his check."
+  },
+  {
+   "id": "pt_third2",
+   "group": "landmarks",
+   "tourOnly": true,
+   "points": [
+    [
+     -58.14,
+     -153.57,
+     832.86
+    ],
+    [
+     -49.34,
+     -153.57,
+     841.0600000000001
+    ]
+   ],
+   "label": "Junction of the middle and medial thirds",
+   "short": "Second third",
+   "prelabel": 9,
+   "colour": "#5EEAD4",
+   "radius": 1.1,
+   "dash": 9,
+   "gap": 0.1,
+   "note": "The second tick that divides the line into thirds. Construction only."
+  }
+ ],
+ "legend": [
+  {
+   "label": "Femoral nerve",
+   "colour": "#F6B92B"
+  },
+  {
+   "label": "Lateral femoral cutaneous nerve",
+   "colour": "#FFE08A"
+  },
+  {
+   "label": "Obturator nerve",
+   "colour": "#FF7A3D"
+  },
+  {
+   "label": "Genitofemoral nerve and its femoral branch",
+   "colour": "#FFC9A3"
+  },
+  {
+   "label": "Ilioinguinal and iliohypogastric nerves (context)",
+   "colour": "#D8B56B"
+  },
+  {
+   "label": "Artery",
+   "colour": "#E5484D"
+  },
+  {
+   "label": "Vein",
+   "colour": "#4C7DFF"
+  },
+  {
+   "label": "Fascia iliaca (see-through sheet)",
+   "colour": "#BFE3FF"
+  },
+  {
+   "label": "Local anaesthetic (illustrative)",
+   "colour": "#8AE234"
+  },
+  {
+   "label": "Bony landmark",
+   "colour": "#5EEAD4"
+  },
+  {
+   "label": "Fine dashed stripe along a nerve: position corrected by NORA²",
+   "kind": "dash",
+   "colour": "#F6B92B"
+  },
+  {
+   "label": "Dashed ring: schematic, drawn to the described course",
+   "kind": "dash",
+   "colour": "#7CF2E2"
+  }
+ ],
+ "schematicNote": "Illustrative, never a measurement: the probes and their planes, the cut faces, both needles, both patches of local anaesthetic, the lift of the fascia and the upward arrows. Derived: the fascia iliaca sheet shown is a display copy of the Z-Anatomy sheet, fitted over the muscles and the two nerves. Schematic, drawn to the described position: the deep circumflex iliac artery ring, in the suprainguinal plane only.[21] Position corrected by NORA²: the striped parts of the femoral and lateral femoral cutaneous nerves, the femoral branch of the genitofemoral nerve, the ilio-inguinal nerve and every smaller branch. Drawing conventions, not histology: the textures of the cut faces. No distance, depth, angle or volume is shown.",
+ "unresolved": [
+  {
+   "name": "Suprainguinal needle entry",
+   "why": "The page says the needle usually enters from the caudal end of the probe (no reference number); Cho 2024 enters 1 cm cephalad to the inguinal ligament [20]. Drawn as the page has it: the skin entry 3 mm caudal to the caudal end of the probe, which lies over the caudal edge of the ligament section, the needle steep (about 60 degrees to the skin in this model), passing in front of the ligament section and through the caudal edge of internal oblique and transversus to the fascia iliaca. The 1 cm cephalad entry is not drawn: his choice."
+  },
+  {
+   "name": "Suprainguinal probe footprint",
+   "why": "The page says above the ligament and medial to the anterior superior iliac spine [7][19]. Drawn wholly above the ligament, the caudal end of the footprint over the caudal edge of the inguinal ligament section in the plane through the anterior inferior iliac spine. Whether the probe should lie across the ligament instead is for him."
+  },
+  {
+   "name": "Position over the anterior inferior iliac spine",
+   "why": "The page does not name the spine. The cut plane of the pack passes through it; the point is a low swelling on this mesh and is flagged to check."
+  },
+  {
+   "name": "Deep circumflex iliac artery, course",
+   "why": "In no data set we hold. The page gives its layer (superficial to the fascia iliaca above the ligament; between fascia lata and fascia iliaca around the femoral triangle) [21], not a landmark-tied course. Only its position in the suprainguinal plane is marked, as a dashed ring tagged schematic. No course is drawn."
+  },
+  {
+   "name": "Abdominal wall layers above iliacus",
+   "why": "The page names internal oblique only [19]. External oblique and transversus abdominis are cut by the suprainguinal plane and named from the Z-Anatomy objects as cut faces; their 3D surfaces (and internal oblique's) are not loaded, because the abdominal wall fibre set needs an engine loader line (assets, another night). Cut faces only: the badge says \"not shown: wall surfaces\"."
+  },
+  {
+   "name": "Needle and sartorius (infrainguinal)",
+   "why": "Whether the needle passes through sartorius or under its medial border is not stated on the page. In this model sartorius lies over the lateral part of the fascia iliaca in the probe plane, so a needle from the lateral end of the probe to a tip well lateral to the nerve passes through its medial part (drawn so); a line round its medial border ends within 10 mm of the nerve."
+  },
+  {
+   "name": "Infrainguinal probe: one position drawn",
+   "why": "The page describes two steps (find the artery, then slide laterally until iliacus fills the image). Only the slid block position is drawn, lateral to the artery; the starting position over the artery is not drawn separately. The pack holds one transverse plane."
+  },
+  {
+   "name": "Root values",
+   "why": "Not stated on this page, so no longer written on the labels. L2 to L4 (femoral, obturator) and L2, L3 (lateral femoral cutaneous) are standard anatomy, as femoral.html and lfcn.html have them, and stay in the notes until he confirms them. Do not count root levels from the model: the plexus inside psoas is not in the data."
+  },
+  {
+   "name": "Lumbar plexus inside psoas",
+   "why": "The source draws each lumbar root only as a short stub at its foramen; the plexus inside psoas is not in the data. The stubs are not shown and are never joined to a nerve by an invented line. Each of the three nerves is drawn from inside psoas downwards, as its main line only, and fades at its upper end."
+  },
+  {
+   "name": "Upward limit of spread",
+   "why": "Local anaesthetic reached the lumbar plexus on only five of 92 radiographs after a landmark injection [17]; on MRI it tracked over iliacus and psoas up to the retroperitoneum [9]; the suprainguinal injection spread further cranially than the infrainguinal one [1]. Shown as a dashed arrow, not as a patch."
+  },
+  {
+   "name": "Obturator nerve and the compartment",
+   "why": "Dalens described the space as holding all three nerves [5]; the obturator nerve is reached inconsistently (38% [17]; 8 of 10 suprainguinal against 1 of 10 infrainguinal on MRI [1]; 2.4% [10]; not stained at 30 mL by either approach, only after 60 mL above the ligament [20]). The deposit drawn does not reach it."
+  },
+  {
+   "name": "External iliac artery and vein (left out)",
+   "why": "The source centre line of the external iliac artery runs inside the psoas mesh between the sacrum and the ligament, a fault of the data. A vein drawn without its artery would mislead, so both are left out and the femoral artery and vein fade in at the ligament. Said on a badge (\"not shown: external iliac vessels\") and in the vessel notes."
+  },
+  {
+   "name": "Femoral vessels at the ligament (source fault)",
+   "why": "Just below the ligament the source femoral vein touches the pectineus mesh, the vessel tubes touch the ligament mesh, and the artery tube touches the display fascia sheet, each by a small amount. Shown as supplied, as smooth tubes a little thinner than the source tubes, and flagged \"placement to check\". Not corrected: moving the vein clear of one mesh pushes it into the other."
+  },
+  {
+   "name": "Ilio-inguinal and iliohypogastric nerves",
+   "why": "Drawn as context (\"Smaller branches\"): the ilio-inguinal path corrected and flagged review (in the source it ran through the vessel tubes and into bone), so striped; the iliohypogastric path as supplied. The page says the ilioinguinal nerve can be reached in the iliac fossa [6] but does not teach it as a target and does not name the iliohypogastric nerve. Whether to keep them is his call."
+  },
+  {
+   "name": "Accessory obturator nerve and articular branches of the femoral nerve",
+   "why": "Present in the data pack only as constructed paths. Left out of this scene."
+  },
+  {
+   "name": "Internal oblique and sartorius",
+   "why": "In this adult model the two muscles do not meet in the suprainguinal plane; the place where they meet in some descriptions is not drawn."
+  },
+  {
+   "name": "Fascia iliaca, extent",
+   "why": "The display sheet is derived from the Z-Anatomy sheet and the muscle surfaces: its true extent (to the iliac crest, the femoral sheath, the lacunar ligament) is not in the data. The femoral sheath, the lacunar ligament and the peritoneum are not in the data and are not drawn."
+  },
+  {
+   "name": "Tissue between the skin and the named structures",
+   "why": "Drawn in the cut as a band of skin, a layer of fat down to the first surface the model holds, and one quiet fill below that, so the cut has no holes. No thickness is meant; subcutaneous fat is not a modelled layer. The textures of the cut faces (muscle bundles, marrow, fat lobules, nerve bundles) are drawing conventions, not histology."
+  },
+  {
+   "name": "Branches of the lateral femoral cutaneous nerve in the thigh",
+   "why": "In the data, but not drawn: the page does not teach them for this block."
+  },
+  {
+   "name": "Femoral head in the suprainguinal plane",
+   "why": "In this adult model the parasagittal plane through the anterior inferior iliac spine also cuts the femoral head, below the spine. It is drawn as the model has it and named in the drawing. Whether the taught view should include it is for clinical sign-off."
+  },
+  {
+   "name": "Probe marker and screen side",
+   "why": "Not stated on the page. Drawn with the marker lateral (infrainguinal) and towards the head (suprainguinal) as a draft default: one rule for the whole group, please."
+  },
+  {
+   "name": "Front oblique, side and from-above views",
+   "why": "The front oblique view looks into the iliac fossa from the front, the midline side and above; the side view is turned a little to the front so that iliacus and the vessels are not hidden by the wing of the ilium; the from-above view looks down into the iliac fossa for the suprainguinal spread. Camera directions only."
+  }
+ ],
+ "method": [
+  "Bones, discs, inguinal ligament, hip capsule and fascial sheets: Z-Anatomy meshes at source resolution from media/model3d/fi/ (built on BodyParts3D), on the site frame. No vertex was moved except in the fascia iliaca display copy, which is tagged derived.",
+  "Muscles: Z-Anatomy muscle meshes drawn with fibre lines from the fibre pipeline (media/model3d/fibre/). The lines show the line of pull from origin to insertion; they are a display aid, not histology.",
+  "Nerves and vessels: curated Z-Anatomy paths (media/model3d/fi/paths_fi_r.json), each loaded by file and name and drawn as a smooth tube through the stored points. A fine dashed stripe marks the parts whose position NORA² corrected; \"constructed\" paths are left out. Each of the three target nerves, the genitofemoral nerve and the ilio-inguinal and iliohypogastric nerves is drawn from inside or on psoas downwards, as its main line only: the root lines of the path file are not drawn. Vessel tubes are a little thinner than the source tubes. The external iliac artery and vein are left out (the source path of the artery lies inside psoas).",
+  "Skin: a lighter copy of the site atlas adult skin for the lower trunk and upper thighs (media/model3d/fi/skin_fi.json, made by docs/nora2-ai/fi/fi_skin.mjs), front faces only, faded at its upper and lower ends, with the atlas's dignity smoothing of the groin.",
+  "Cut faces and the \"what the probe sees\" drawings: the true sections of the model in each probe plane (media/model3d/fi/cuts.json), plus the points where the drawn nerve and vessel paths cross the plane. The textures of the cut faces are drawing conventions. Two planes only: transverse below the ligament, parasagittal through the anterior inferior iliac spine above it.",
+  "Local anaesthetic: the fascia sheet's own surface inside an uneven outline, lifted off the muscle; in the cut it fills the space between the lifted sheet and the muscle surface. Illustrative. It stays on iliacus beneath the sheet and does not reach the obturator nerve, the iliac crest or the iliopubic eminence. Below the ligament it starts at the needle tip, 22 mm lateral to the femoral nerve in the model, and reaches medially to the nerve's lateral edge.",
+  "Landmarks: points found on the bone mesh by the rules given with each point, checked against the Z-Anatomy label anchors. Each still needs a clinician's check.",
+  "Checked by software only. Not anatomically or clinically validated. Reference numbers are those of fascia-iliaca.html."
+ ],
+ "sources": [
+  {
+   "text": "[1] Vermeylen K, Desmet M, Leunen I, et al. Supra-inguinal injection for fascia iliaca compartment block results in more consistent spread towards the lumbar plexus than an infra-inguinal injection: a volunteer study. Reg Anesth Pain Med 2019; 44: 483-491.",
+   "url": "https://doi.org/10.1136/rapm-2018-100092"
+  },
+  {
+   "text": "[5] Dalens B, Vanneuville G, Tanguy A. Comparison of the fascia iliaca compartment block with the 3-in-1 block in children. Anesth Analg 1989; 69: 705-13.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/2589650/"
+  },
+  {
+   "text": "[6] Hebbard P, Ivanusic J, Sha S. Ultrasound-guided supra-inguinal fascia iliaca block: a cadaveric evaluation of a novel approach. Anaesthesia 2011; 66: 300-5.",
+   "url": "https://doi.org/10.1111/j.1365-2044.2011.06628.x"
+  },
+  {
+   "text": "[7] Desmet M, Vermeylen K, Van Herreweghe I, et al. A longitudinal supra-inguinal fascia iliaca compartment block reduces morphine consumption after total hip arthroplasty. Reg Anesth Pain Med 2017; 42: 327-333.",
+   "url": "https://doi.org/10.1097/AAP.0000000000000543"
+  },
+  {
+   "text": "[9] Swenson JD, Davis JJ, Stream JO, Crim JR, Burks RT, Greis PE. Local anesthetic injection deep to the fascia iliaca at the level of the inguinal ligament: the pattern of distribution and effects on the obturator nerve. J Clin Anesth 2015; 27: 652-7.",
+   "url": "https://doi.org/10.1016/j.jclinane.2015.07.001"
+  },
+  {
+   "text": "[10] Miao Y, Zhang H, Wu J, et al. Clinical evaluation of obturator nerve involvement following a supra-inguinal fascia iliaca compartment block: a randomized, double-blind trial. J Clin Anesth 2026; 111: 112193.",
+   "url": "https://doi.org/10.1016/j.jclinane.2026.112193"
+  },
+  {
+   "text": "[17] Capdevila X, Biboulet P, Bouregba M, Barthelet Y, Rubenovitch J, d'Athis F. Comparison of the three-in-one and fascia iliaca compartment blocks in adults: clinical and radiographic analysis. Anesth Analg 1998; 86: 1039-44.",
+   "url": "https://doi.org/10.1097/00000539-199805000-00025"
+  },
+  {
+   "text": "[18] Vermeylen K, Soetens F, Leunen I, et al. The effect of the volume of supra-inguinal injected solution on the spread of the injectate under the fascia iliaca: a preliminary study. J Anesth 2018; 32: 908-913.",
+   "url": "https://doi.org/10.1007/s00540-018-2558-9"
+  },
+  {
+   "text": "[19] Kantakam P, Maikong N, Sinthubua A, Mahakkanukrauh P, Tran Q, Leurcharusmee P. Cadaveric investigation of the minimum effective volume for ultrasound-guided suprainguinal fascia iliaca block. Reg Anesth Pain Med 2021; 46: 757-762.",
+   "url": "https://doi.org/10.1136/rapm-2021-102563"
+  },
+  {
+   "text": "[20] Cho TH, Jun B, Yang HM, Kim SH. Comparison of dye spread pattern and nerve involvement between suprainguinal and infrainguinal fascia iliaca blocks with different injectate volumes: a cadaveric evaluation. Medicina (Kaunas) 2024; 60: 1391.",
+   "url": "https://doi.org/10.3390/medicina60091391"
+  },
+  {
+   "text": "[21] Ogami K, Murata H, Sakai A, et al. Deep and superficial circumflex iliac arteries and their relationship to the ultrasound-guided femoral nerve block procedure: a cadaver study. Clin Anat 2017; 30: 413-420.",
+   "url": "https://doi.org/10.1002/ca.22852"
+  },
+  {
+   "text": "[31] Qian Y, Guo Z, Huang J, et al. Electromyographic comparison of the efficacy of ultrasound-guided suprainguinal and infrainguinal fascia iliaca compartment block for blockade of the obturator nerve in total knee arthroplasty: a prospective randomized controlled trial. Clin J Pain 2020; 36: 260-266.",
+   "url": "https://doi.org/10.1097/AJP.0000000000000795"
+  },
+  {
+   "text": "Reference numbers are those of fascia-iliaca.html. Every clinical statement in this scene is taken from that page's text; no paper was opened for the scene. Statements the page leaves unreferenced (the two losses of resistance; the needle from the caudal end of the probe) carry no number here."
+  },
+  {
+   "text": "Z-Anatomy, the libre 3D atlas of anatomy (CC BY-SA 4.0), built on BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan). Adult anatomy."
+  }
+ ],
+ "block": {
+  "cuts": "fi/cuts.json?v=1",
+  "sheet": "fascia_iliaca_r",
+  "approach": "supra",
+  "la": 1,
+  "spread": true,
+  "arrow": true,
+  "laColour": "#8AE234",
+  "skinCut": 0.34,
+  "insetShift": 0.3,
+  "isoMuscle": 0.1,
+  "isoOther": 0.14,
+  "releaseAfter": 4000,
+  "note": "Illustrative. Adult anatomy model. Draft for clinical sign-off.",
+  "focus": [
+   "n_femoral",
+   "n_lfcn",
+   "n_obturator"
+  ],
+  "tourOff": [],
+  "peel": {
+   "p": [
+    -56.7,
+    -113.9,
+    891
+   ],
+   "n": [
+    -0.998,
+    0,
+    -0.065
+   ],
+   "up": [
+    0.2,
+    -0.98,
+    0
+   ],
+   "r": 15,
+   "label": "Lift the fascia"
+  },
+  "fold": "More: layers, list of structures and key",
+  "isoKeep": {
+   "psoas": 0.46,
+   "iliacus": 0.6,
+   "sartorius": 0.3,
+   "inguinal_ligament_r": 0.9,
+   "a_femoral": 0.85,
+   "v_femoral": 0.5,
+   "fascia_iliaca_r": 0.55
+  },
+  "tourIntro": "Guide me builds the picture one thing at a time, in 28 steps. You can still turn the model at every step.",
+  "cards": {
+   "volume": "Volume: 20 mL of dye placed above the ligament stained the femoral nerve in 12 of 12 injections.[6] 40 mL was the suggested volume to reach all three nerves in a pilot CT study.[18] Staining all three in 90% of specimens needed 62.5 mL, far more than is used clinically.[19] At 30 mL the obturator nerve was not stained by either approach; only after 60 mL above the ligament.[20]",
+   "volunteers": "In ten volunteers, each given one approach on each side, complete sensory block of the front, side and inner thigh followed 80% of suprainguinal and 30% of infrainguinal injections.[1]",
+   "adductor": "No medial spread to the obturator nerve and no loss of hip adductor strength in ten patients after injections at the inguinal ligament.[9] An electromyographic trial did show a greater fall in adductor longus response after suprainguinal than infrainguinal injection of 30 mL.[31]",
+   "dcia": "In 100 cadavers, at least one superficial and one deep circumflex iliac artery were found around each femoral triangle; every deep circumflex iliac artery ran between the fascia lata and the fascia iliaca, and these vessels may lie on the needle path superficial to the fascia iliaca.[21] It is not in our anatomy data: the dashed ring marks only its position in this plane.",
+   "genitofemoral": "Other nerves: the genitofemoral nerve was blocked in 34% after a landmark injection.[17] The ilioinguinal nerve can be reached in the iliac fossa [6]: next step.",
+   "ilioinguinal": "With 20 mL of dye placed above the ligament, the ilioinguinal nerve crossed iliacus in eight hemipelves and was stained in seven of them.[6] Its path is striped: position corrected by NORA² (in the source it ran through the vessel tubes and into bone). The iliohypogastric nerve is drawn as supplied, for context: the page does not name it."
+  },
+  "dcia": {
+   "id": "dcia_marker",
+   "ap": "supra",
+   "p": [
+    -90.91,
+    -137.31,
+    887.96
+   ],
+   "r": 2.0,
+   "clear": 0.8,
+   "colour": "#7CF2E2",
+   "label": "Deep circumflex iliac artery (schematic)",
+   "short": "DCIA (schematic)",
+   "note": "Above the ligament there is no fascia lata: the deep circumflex iliac artery runs just superficial to the fascia iliaca, beneath the abdominal wall muscles, and can lie on the needle path; run colour Doppler.[21] Not in BodyParts3D or Z-Anatomy: the ring marks its position in the suprainguinal plane only. No course is drawn. The ring is a marker, not a vessel size.",
+   "citation": "Statement from the page text, reference [21]."
+  },
+  "arrows": [
+   {
+    "id": "arrow_supra",
+    "ap": "supra",
+    "points": [
+     [
+      -85.8,
+      -99.8,
+      934.1
+     ],
+     [
+      -80.7,
+      -90.6,
+      939.5
+     ],
+     [
+      -60.3,
+      -106.4,
+      957.3
+     ],
+     [
+      -53.7,
+      -110.8,
+      965.4
+     ],
+     [
+      -50.3,
+      -110.9,
+      973.2
+     ],
+     [
+      -45.3,
+      -109.6,
+      985.3
+     ],
+     [
+      -42.6,
+      -107.5,
+      996.1
+     ]
+    ],
+    "colour": "#8AE234",
+    "label": "Further up, towards the lumbar plexus: on only 5 of 92 radiographs",
+    "short": "Further up? 5 of 92 [17]",
+    "note": "Above the ligament, spread goes further up: the suprainguinal injection spread further cranially than the infrainguinal one [1], and on MRI local anaesthetic tracked over iliacus and psoas up to the retroperitoneum [9]; but it reached the lumbar plexus on only five of 92 radiographs after a landmark injection [17]. An arrow only: no patch is drawn there.",
+    "citation": "Statements from the page text, references [1], [9] and [17].",
+    "prelabel": 9
+   },
+   {
+    "id": "arrow_infra",
+    "ap": "infra",
+    "points": [
+     [
+      -78.4,
+      -140.7,
+      820.3
+     ],
+     [
+      -83.3,
+      -140.1,
+      834.5
+     ],
+     [
+      -84.7,
+      -141.6,
+      847.9
+     ],
+     [
+      -87.3,
+      -142.1,
+      857.3
+     ],
+     [
+      -88.7,
+      -143.3,
+      865
+     ]
+    ],
+    "colour": "#8AE234",
+    "label": "Pushed upwards by finger compression; the infrainguinal injection spreads further caudally",
+    "short": "Upwards? [5][1]",
+    "note": "In the landmark technique finger compression pushes the solution upwards [5]; in volunteers the infrainguinal injection spread further caudally and the suprainguinal one further cranially [1]. An arrow only: no patch is drawn above the ligament for this approach.",
+    "citation": "Statements from the page text, references [1] and [5]."
+   }
+  ],
+  "sections": {
+   "infra": {
+    "win": {
+     "u": [
+      -90,
+      70
+     ],
+     "v": [
+      -50,
+      150
+     ]
+    },
+    "sheet": "Fascia iliaca (display copy)",
+    "restSkip": "bursa|fascia|arch|septum|tract|alba|disc",
+    "floor": [
+     "Iliacus muscle.r",
+     "Psoas major.r"
+    ],
+    "noPaths": [
+     "n_saphenous",
+     "n_acb",
+     "n_obt_ant",
+     "n_obt_post",
+     "n_gfn",
+     "n_gfn_fem",
+     "n_ilioinguinal",
+     "n_iliohypogastric"
+    ],
+    "slab": {
+     "label": "Tissue not drawn separately",
+     "short": "Not drawn separately",
+     "colour": "#8C6A62",
+     "fat": "#E6CE96",
+     "skinColour": "#E9C2AA",
+     "note": "One quiet fill for every structure this model does not hold separately in the plane, so the cut has no holes. It is not a tissue."
+    },
+    "rest": [
+     {
+      "kinds": [
+       "muscle",
+       "muscular"
+      ],
+      "colour": "#A86358",
+      "layer": 2,
+      "note": "Cut face of a muscle that the page does not teach for this block. Named from the Z-Anatomy object."
+     }
+    ],
+    "pathLabels": {
+     "n_femoral": 1,
+     "a_femoral": 1,
+     "v_femoral": 1
+    },
+    "shapes": {
+     "Hip bone.r": {
+      "label": "Hip bone",
+      "colour": "#E2D5B5",
+      "layer": 1
+     },
+     "Hip bone.l": {
+      "skip": true
+     },
+     "Femur.r": {
+      "label": "Femur (head)",
+      "colour": "#E2D5B5",
+      "layer": 1
+     },
+     "Pubic symphysis": {
+      "label": "Pubic symphysis",
+      "colour": "#C4D0DA",
+      "layer": 1
+     },
+     "Articular capsule of hip joint.r": {
+      "label": "Hip joint capsule",
+      "colour": "#D6CFC0",
+      "line": true,
+      "w": 1.1,
+      "layer": 3
+     },
+     "Inguinal ligament.r": {
+      "label": "Inguinal ligament",
+      "colour": "#F2EEE4",
+      "tissue": "lig",
+      "layer": 3
+     },
+     "Fascia lata.r": {
+      "label": "Fascia lata",
+      "colour": "#D9D2F0",
+      "line": true,
+      "w": 0.9,
+      "layer": 4,
+      "lab": 2,
+      "at": [
+       -56,
+       -6.3
+      ]
+     },
+     "Iliopsoas fascia.r": {
+      "skip": true
+     },
+     "Fascia iliaca (display copy)": {
+      "label": "Fascia iliaca",
+      "colour": "#BFE3FF",
+      "line": true,
+      "w": 0.9,
+      "layer": 5,
+      "lab": 1,
+      "at": [
+       -27.5,
+       5.5
+      ],
+      "note": "The cut edge of the fascia iliaca sheet (display copy: derived, illustrative). The second loss of resistance of the landmark technique (page, unreferenced); the injection goes beneath it."
+     },
+     "Psoas major.r": {
+      "label": "Psoas major",
+      "colour": "#A9524A",
+      "layer": 2,
+      "lab": 2,
+      "at": [
+       7,
+       8
+      ]
+     },
+     "Iliacus muscle.r": {
+      "label": "Iliacus",
+      "colour": "#BA5F54",
+      "layer": 2,
+      "lab": 1,
+      "at": [
+       -14,
+       11
+      ]
+     },
+     "Sartorius muscle.r": {
+      "label": "Sartorius",
+      "colour": "#CC786B",
+      "layer": 2,
+      "lab": 1,
+      "at": [
+       -36,
+       -5
+      ]
+     }
+    }
+   },
+   "supra_aiis": {
+    "win": {
+     "u": [
+      -170,
+      160
+     ],
+     "v": [
+      -95,
+      110
+     ]
+    },
+    "sheet": "Fascia iliaca (display copy)",
+    "restSkip": "bursa|fascia|arch|septum|tract|alba|disc",
+    "floor": [
+     "Iliacus muscle.r",
+     "Psoas major.r"
+    ],
+    "noPaths": [
+     "n_saphenous",
+     "n_acb",
+     "n_obt_ant",
+     "n_obt_post",
+     "n_gfn",
+     "n_gfn_fem",
+     "n_ilioinguinal",
+     "n_iliohypogastric"
+    ],
+    "slab": {
+     "label": "Tissue not drawn separately",
+     "short": "Not drawn separately",
+     "colour": "#8C6A62",
+     "fat": "#E6CE96",
+     "skinColour": "#E9C2AA",
+     "note": "One quiet fill for every structure this model does not hold separately in the plane, so the cut has no holes. It is not a tissue. The peritoneum and the bowel are not in the model."
+    },
+    "rest": [
+     {
+      "kinds": [
+       "muscle",
+       "muscular"
+      ],
+      "colour": "#A86358",
+      "layer": 2,
+      "note": "Cut face of a muscle that the page does not teach for this block. Named from the Z-Anatomy object."
+     }
+    ],
+    "pathLabels": {},
+    "shapes": {
+     "Hip bone.r": {
+      "label": "Ilium (hip bone)",
+      "short": "Ilium",
+      "colour": "#E2D5B5",
+      "layer": 1,
+      "lab": 2,
+      "at": [
+       -45,
+       22
+      ]
+     },
+     "Femur.r": {
+      "label": "Femur (head)",
+      "colour": "#E2D5B5",
+      "layer": 1
+     },
+     "Articular capsule of hip joint.r": {
+      "label": "Hip joint capsule",
+      "colour": "#D6CFC0",
+      "line": true,
+      "w": 1.1,
+      "layer": 3
+     },
+     "Inguinal ligament.r": {
+      "label": "Inguinal ligament",
+      "colour": "#F2EEE4",
+      "tissue": "lig",
+      "fd": [
+       1,
+       -0.2,
+       1
+      ],
+      "layer": 3,
+      "lab": 1,
+      "at": [
+       -19,
+       -26
+      ]
+     },
+     "Fascia lata.r": {
+      "label": "Fascia lata",
+      "colour": "#D9D2F0",
+      "line": true,
+      "w": 0.9,
+      "layer": 4
+     },
+     "Iliopsoas fascia.r": {
+      "skip": true
+     },
+     "Transversalis fascia": {
+      "skip": true
+     },
+     "Investing abdominal fascia.r": {
+      "skip": true
+     },
+     "Fascia iliaca (display copy)": {
+      "label": "Fascia iliaca",
+      "colour": "#BFE3FF",
+      "line": true,
+      "w": 0.9,
+      "layer": 5,
+      "lab": 1,
+      "at": [
+       -60,
+       1.5
+      ],
+      "note": "The cut edge of the fascia iliaca sheet (display copy: derived, illustrative). The needle tip goes between internal oblique and iliacus, beneath it.[19]"
+     },
+     "Iliacus muscle.r": {
+      "label": "Iliacus",
+      "colour": "#BA5F54",
+      "layer": 2,
+      "lab": 1,
+      "at": [
+       -30,
+       2
+      ]
+     },
+     "Sartorius muscle.r": {
+      "label": "Sartorius",
+      "colour": "#CC786B",
+      "layer": 2,
+      "lab": 1,
+      "at": [
+       45,
+       -15
+      ]
+     },
+     "Internal abdominal oblique muscle.r": {
+      "label": "Internal oblique",
+      "colour": "#C98A76",
+      "layer": 2,
+      "lab": 1,
+      "at": [
+       -46,
+       -38.5
+      ],
+      "note": "The abdominal wall muscle above iliacus in this view.[7] The needle tip goes between it and iliacus, beneath the fascia iliaca.[19] In this model it does not meet sartorius."
+     },
+     "External abdominal oblique muscle.r": {
+      "label": "External oblique",
+      "colour": "#B06E62",
+      "layer": 2,
+      "note": "Cut by this plane. The page names the abdominal wall muscles above iliacus [7] without naming this one. Its 3D surface is not loaded (the abdominal wall fibre set needs an engine loader line): cut face only.",
+      "lab": 9,
+      "at": [
+       -60,
+       -47
+      ]
+     },
+     "Transversus abdominis muscle.r": {
+      "label": "Transversus abdominis",
+      "colour": "#B87568",
+      "layer": 2,
+      "note": "Cut by this plane. The page names the abdominal wall muscles above iliacus [7] without naming this one. Its 3D surface is not loaded (the abdominal wall fibre set needs an engine loader line): cut face only.",
+      "lab": 9,
+      "at": [
+       -60,
+       -34
+      ]
+     }
+    }
+   }
+  },
+  "approaches": [
+   {
+    "id": "infra",
+    "label": "Below the inguinal ligament (infrainguinal)",
+    "caption": "Infrainguinal: place the probe across the thigh just below the inguinal ligament, lateral to the femoral artery, and find the artery and, lateral to it, the femoral nerve on iliopsoas.",
+    "view": {
+     "dir": [
+      -0.1,
+      -0.62,
+      -0.78
+     ],
+     "target": [
+      -95,
+      -160,
+      811
+     ],
+     "box": [
+      [
+       -150,
+       -226,
+       806
+      ],
+      [
+       -38,
+       -94,
+       816
+      ]
+     ],
+     "zoom": 1
+    },
+    "viewOpen": {
+     "dir": [
+      -0.3,
+      -0.88,
+      0.36
+     ],
+     "target": [
+      -88,
+      -140,
+      838
+     ],
+     "box": [
+      [
+       -150,
+       -226,
+       772
+      ],
+      [
+       -4,
+       -92,
+       912
+      ]
+     ],
+     "zoom": 1
+    },
+    "plane": {
+     "id": "plane_infra",
+     "data": "infra",
+     "keep": 1,
+     "colour": "#9BD8FF",
+     "label": "Probe: below the inguinal ligament (infrainguinal)",
+     "short": "Probe: infrainguinal",
+     "rect": {
+      "u": [
+       -58,
+       2
+      ],
+      "v": [
+       -46,
+       34
+      ]
+     },
+     "foot": {
+      "u": [
+       -58,
+       2
+      ],
+      "t": 12,
+      "marker": "u0"
+     },
+     "note": "The probe lies across the thigh just below the inguinal ligament, lateral to the femoral artery (page): its medial end is 7 mm lateral to the artery wall in this plane, after the slide laterally that the page describes. A transverse plane (pack plane \"infra\"). The probe, its beam and its side marker (green dot, lateral here: the page does not state the marker side) are illustrative: no probe size and no depth is shown. The starting position over the artery is not drawn separately.",
+     "src": "Statements from the page text (Surface anatomy; Ultrasound technique)."
+    },
+    "inset": {
+     "win": {
+      "u": [
+       -84,
+       12
+      ],
+      "v": [
+       -41,
+       38
+      ]
+     },
+     "flip": false,
+     "title": "What the probe sees: below the ligament",
+     "sub": "Transverse cut of the adult model in the probe plane. Not an ultrasound image.",
+     "aria": "Transverse section below the inguinal ligament after sliding laterally: skin on top; fascia lata; sartorius superficial and lateral; iliacus beneath the fascia iliaca; the femoral nerve at the medial edge with the femoral artery just beyond it; tensor fasciae latae laterally.",
+     "left": "LATERAL",
+     "right": "MEDIAL",
+     "top": "SKIN",
+     "idle": "The block position: after finding the femoral artery and, lateral to it, the femoral nerve on iliopsoas, the probe has slid laterally until iliacus fills the image, covered by the bright line of the fascia iliaca, with sartorius superficial and lateral (page). The nerve is at the medial edge, the artery just beyond it.",
+     "labels": [
+      {
+       "t": "Femoral artery",
+       "at": [
+        11,
+        -18
+       ],
+       "a": "end",
+       "to": [
+        9.6,
+        -9.6
+       ],
+       "b": "a_femoral"
+      },
+      {
+       "t": "Femoral nerve",
+       "at": [
+        -14,
+        -27
+       ],
+       "to": [
+        -2,
+        -2.4
+       ],
+       "b": "n_femoral"
+      },
+      {
+       "t": "Sartorius",
+       "at": [
+        -36,
+        6.5
+       ],
+       "to": [
+        -36,
+        -3.5
+       ]
+      },
+      {
+       "t": "Iliacus",
+       "at": [
+        -14,
+        11
+       ]
+      },
+      {
+       "t": "Psoas major",
+       "at": [
+        10,
+        20
+       ],
+       "a": "end",
+       "to": [
+        7,
+        10
+       ],
+       "sm": true
+      },
+      {
+       "t": "Fascia lata",
+       "at": [
+        -62,
+        -19
+       ],
+       "to": [
+        -55,
+        -6.6
+       ],
+       "sm": true
+      },
+      {
+       "t": "Fascia iliaca",
+       "at": [
+        -18,
+        -9
+       ],
+       "to": [
+        -14,
+        -2.6
+       ],
+       "sm": true
+      },
+      {
+       "t": "Femoral head",
+       "at": [
+        -36,
+        35.5
+       ],
+       "sm": true
+      },
+      {
+       "t": "LFCN",
+       "at": [
+        -73,
+        -14
+       ],
+       "to": [
+        -62.5,
+        -10.5
+       ],
+       "sm": true,
+       "b": "n_lfcn"
+      },
+      {
+       "t": "Tensor fasciae latae",
+       "at": [
+        -67,
+        14
+       ],
+       "sm": true
+      },
+      {
+       "t": "Rectus femoris",
+       "at": [
+        -45,
+        21
+       ],
+       "sm": true
+      }
+     ]
+    },
+    "needle": {
+     "id": "needle_infra",
+     "label": "Needle: in plane, lateral to medial (illustrative)",
+     "short": "Needle",
+     "from": [
+      -69.25,
+      -38.61
+     ],
+     "to": {
+      "under": {
+       "u": -22,
+       "f": 0.5
+      }
+     },
+     "lead": 16,
+     "length": 60,
+     "labelAt": 34,
+     "note": "In plane from the lateral end of the probe, lateral to medial, through the fascia lata and then the fascia iliaca, to lie on iliacus well lateral to the femoral nerve (page). In this model the line passes through the medial part of sartorius, which here lies over the lateral part of the fascia iliaca; the page does not say whether the needle passes through sartorius or under its medial border (unresolved). Illustrative: no angle or depth is measured.",
+     "stops": [
+      {
+       "id": "skin",
+       "cap": "Skin and subcutaneous fat.",
+       "at": "skin",
+       "plus": 4,
+       "la": 0
+      },
+      {
+       "id": "fascia_lata",
+       "cap": "Fascia lata: the first loss of resistance (page, Landmark technique).",
+       "at": {
+        "hit": "Fascia lata.r"
+       },
+       "plus": 0.5,
+       "la": 0
+      },
+      {
+       "id": "junction",
+       "cap": "Through the medial part of sartorius, between the two fasciae, well lateral to the nerve. Whether the needle passes through sartorius or under its medial border is not stated on the page.",
+       "at": {
+        "between": [
+         "Fascia lata.r",
+         "Fascia iliaca (display copy)"
+        ],
+        "f": 0.55
+       },
+       "la": 0
+      },
+      {
+       "id": "fascia_iliaca",
+       "cap": "Fascia iliaca: the second loss of resistance (page, Landmark technique). The injection goes beneath it.",
+       "at": {
+        "hit": "Fascia iliaca (display copy)"
+       },
+       "plus": 0.2,
+       "la": 0
+      },
+      {
+       "id": "target",
+       "cap": "On iliacus beneath the fascia iliaca: the target, well lateral to the femoral nerve.",
+       "at": "to",
+       "la": 0
+      },
+      {
+       "id": "too_deep",
+       "cap": "Deeper lie iliopsoas and the hip bone: too deep.",
+       "at": "stay",
+       "la": 0,
+       "dwell": 2600
+      },
+      {
+       "id": "inject",
+       "cap": "Inject beneath the fascia iliaca and watch the fascia lift off iliacus and the solution spread medially towards the femoral nerve and laterally towards the iliac crest.",
+       "at": "stay",
+       "la": 1,
+       "dwell": 3200
+      }
+     ]
+    },
+    "spread": {
+     "from": [
+      -87.31,
+      -134.19,
+      811.3
+     ],
+     "centre": [
+      -80.3,
+      -135.5,
+      810.3
+     ],
+     "r": [
+      14.5,
+      70,
+      9.5
+     ],
+     "h": 3.2,
+     "floor": 0.5,
+     "label": [
+      -80.3,
+      -137.5,
+      813.5
+     ],
+     "note": "A thin layer on iliacus beneath the fascia iliaca at the level of the plane, spreading medially towards the femoral nerve and laterally towards the iliac crest (page). Illustrative: an oval outline on the fascia sheet's own surface, lifted off the muscle. Not a measured spread.",
+     "citation": "Statement from the page text (Ultrasound technique, infrainguinal)."
+    }
+   },
+   {
+    "id": "supra",
+    "label": "Above the inguinal ligament (suprainguinal)",
+    "caption": "Suprainguinal: turn the probe along the long axis of the body, above the ligament and medial to the anterior superior iliac spine; identify iliacus on the ilium with the fascia iliaca on its surface and the abdominal wall muscles above.[7][19]",
+    "view": {
+     "dir": [
+      -1,
+      -0.22,
+      0.1
+     ],
+     "target": [
+      -92,
+      -160,
+      862
+     ],
+     "box": [
+      [
+       -93,
+       -232,
+       790
+      ],
+      [
+       -91,
+       -88,
+       934
+      ]
+     ],
+     "zoom": 1
+    },
+    "viewOpen": {
+     "dir": [
+      -0.42,
+      -0.86,
+      0.3
+     ],
+     "target": [
+      -84,
+      -140,
+      884
+     ],
+     "box": [
+      [
+       -160,
+       -232,
+       812
+      ],
+      [
+       -10,
+       -90,
+       964
+      ]
+     ],
+     "zoom": 1
+    },
+    "plane": {
+     "id": "plane_supra",
+     "data": "supra_aiis",
+     "keep": 1,
+     "colour": "#9BD8FF",
+     "label": "Probe: above the inguinal ligament (suprainguinal)",
+     "short": "Probe: suprainguinal",
+     "rect": {
+      "u": [
+       -73,
+       -13
+      ],
+      "v": [
+       -66,
+       26
+      ]
+     },
+     "foot": {
+      "u": [
+       -73,
+       -13
+      ],
+      "t": 12,
+      "marker": "u0"
+     },
+     "note": "The probe is turned along the long axis of the body, above the ligament and medial to the anterior superior iliac spine.[7][19] A parasagittal plane through the anterior inferior iliac spine (pack plane supra_aiis). Drawn wholly above the ligament, its caudal end over the caudal edge of the inguinal ligament section, as the page's \"above the ligament\" reads; whether it should lie across the ligament instead is an open question. The probe, its beam and its side marker (green dot, towards the head here: the page does not state the marker side) are illustrative: no probe size and no depth is shown.",
+     "src": "Statements from the page text, references [7] and [19]."
+    },
+    "inset": {
+     "win": {
+      "u": [
+       -82,
+       6
+      ],
+      "v": [
+       -66,
+       28
+      ]
+     },
+     "flip": false,
+     "title": "What the probe sees: above the ligament",
+     "sub": "Parasagittal cut of the adult model in the probe plane. Not an ultrasound image.",
+     "aria": "Parasagittal section above the inguinal ligament: skin on top; the abdominal wall muscles (external oblique, internal oblique, transversus abdominis) towards the head; the inguinal ligament section towards the feet; the fascia iliaca on iliacus, which lies on the ilium; the anterior inferior iliac spine at the caudal edge.",
+     "left": "HEAD",
+     "right": "FEET",
+     "top": "SKIN",
+     "idle": "Iliacus on the ilium with the fascia iliaca on its surface, and the abdominal wall muscles above, towards the head.[7] The cut passes through the anterior inferior iliac spine (the model's section).",
+     "labels": [
+      {
+       "t": "Internal oblique",
+       "at": [
+        -46,
+        -48.5
+       ],
+       "to": [
+        -46,
+        -38.6
+       ]
+      },
+      {
+       "t": "Iliacus",
+       "at": [
+        -36,
+        5
+       ]
+      },
+      {
+       "t": "Ilium",
+       "at": [
+        -18,
+        21
+       ]
+      },
+      {
+       "t": "AIIS",
+       "at": [
+        -9,
+        -6
+       ],
+       "to": [
+        -1,
+        -0.5
+       ],
+       "sm": true
+      },
+      {
+       "t": "Inguinal ligament",
+       "at": [
+        -18,
+        -44
+       ],
+       "a": "end",
+       "to": [
+        -19,
+        -27.5
+       ],
+       "sm": true
+      },
+      {
+       "t": "Fascia iliaca",
+       "at": [
+        -61,
+        -12.5
+       ],
+       "a": "start",
+       "to": [
+        -53,
+        -2.9
+       ],
+       "sm": true
+      },
+      {
+       "t": "DCIA (schematic)",
+       "at": [
+        -52,
+        -26
+       ],
+       "to": [
+        -39.5,
+        -16.2
+       ],
+       "sm": true,
+       "b": "dcia_marker"
+      }
+     ]
+    },
+    "needle": {
+     "id": "needle_supra",
+     "label": "Needle: in plane, towards the head (illustrative)",
+     "short": "Needle",
+     "from": [
+      -3.84,
+      -63.45
+     ],
+     "to": {
+      "under": {
+       "u": -34,
+       "f": 0.5
+      }
+     },
+     "lead": 12,
+     "length": 74,
+     "labelAt": 44,
+     "note": "In plane from caudal to cranial, entering the skin just caudal to the caudal end of the probe, as the page has it (\"the needle usually enters from the caudal end of the probe\"), steeply, to lie between internal oblique and iliacus beneath the fascia iliaca above the ligament [19], then further towards the head inside the opened plane. In this model the line passes in front of the inguinal ligament section and through the caudal edge of internal oblique and transversus abdominis before the fascia iliaca. Cho 2024 enters 1 cm cephalad to the ligament [20]: not drawn; his choice. Illustrative: no angle or depth is measured.",
+     "stops": [
+      {
+       "id": "skin",
+       "cap": "Skin.",
+       "at": "skin",
+       "plus": 4,
+       "la": 0
+      },
+      {
+       "id": "approach",
+       "cap": "Towards the fascia iliaca. Run colour Doppler first: here the deep circumflex iliac artery runs just superficial to the fascia iliaca and can lie on the needle path.[21]",
+       "at": {
+        "f": 0.5
+       },
+       "la": 0
+      },
+      {
+       "id": "beneath",
+       "cap": "Between internal oblique and iliacus, beneath the fascia iliaca: inject.[19] The fascia lifts from iliacus.",
+       "at": "to",
+       "la": 0.55,
+       "dwell": 3200
+      },
+      {
+       "id": "advance",
+       "cap": "The solution spreads up into the iliac fossa.[6][7]",
+       "at": {
+        "under": {
+         "u": -56,
+         "f": 0.5
+        }
+       },
+       "la": 1,
+       "dwell": 3200
+      }
+     ]
+    },
+    "spread": {
+     "from": [
+      -92.22,
+      -136.39,
+      883.96
+     ],
+     "centre": [
+      -85,
+      -112,
+      903
+     ],
+     "r": [
+      17,
+      80,
+      31
+     ],
+     "h": 4.6,
+     "floor": 0.5,
+     "label": [
+      -87.9,
+      -122.6,
+      902.4
+     ],
+     "note": "A thin layer on iliacus beneath the fascia iliaca in the iliac fossa above the ligament, longer towards the head than it is wide (the solution spreads up into the iliac fossa [6][7]; the suprainguinal injection spread further cranially [1]), reaching medially to the femoral nerve in the groove between iliacus and psoas and laterally to where the lateral femoral cutaneous nerve crosses iliacus (20 mL of dye stained the femoral nerve in 12 of 12 injections and the lateral femoral cutaneous nerve wherever present [6]). Illustrative: an oval outline on the fascia sheet's own surface, lifted off the muscle. Not a measured spread.",
+     "citation": "Statements from the page text, references [1], [6] and [7]."
+    }
+   }
+  ],
+  "tour": [
+   {
+    "n": 1,
+    "cap": "The adult model from the front: lower trunk and thighs. The patient lies supine with the leg straight.",
+    "id": "surface",
+    "view": "wide",
+    "add": [
+     "skin"
+    ],
+    "skin": 2.6,
+    "lab": []
+   },
+   {
+    "n": 2,
+    "cap": "Beneath the skin: the lumbar vertebrae L1 to L5, the hip bone and the upper femur.",
+    "id": "bones",
+    "view": "wide",
+    "add": [
+     "g:bones"
+    ],
+    "skin": 0.7,
+    "lab": [
+     "vert_l1",
+     "vert_l2",
+     "vert_l3",
+     "vert_l4",
+     "vert_l5"
+    ]
+   },
+   {
+    "n": 3,
+    "cap": "Mark the anterior superior iliac spine and the pubic tubercle.",
+    "id": "landmarks",
+    "view": "front",
+    "add": [
+     "asis",
+     "pubic_tubercle"
+    ],
+    "skin": 0.45,
+    "lab": [
+     "asis",
+     "pubic_tubercle"
+    ]
+   },
+   {
+    "n": 4,
+    "cap": "The inguinal ligament runs between them. The landmark injection point is just below the ligament at the junction of its lateral third with its medial two thirds.[5]",
+    "id": "ligament",
+    "view": "front",
+    "add": [
+     "inguinal_ligament_r",
+     "lm_line",
+     "asis_pt_third",
+     "pt_third2"
+    ],
+    "lab": [
+     "inguinal_ligament_r",
+     "asis_pt_third"
+    ]
+   },
+   {
+    "n": 5,
+    "cap": "Psoas major lies beside the lumbar vertebrae. The fascia iliaca lines its inner surface; the obturator nerve runs along its medial border.",
+    "id": "psoas",
+    "view": "spine",
+    "add": [
+     "psoas"
+    ],
+    "rm": [
+     "lm_line",
+     "asis_pt_third",
+     "pt_third2"
+    ],
+    "skin": 0.2,
+    "lab": [
+     "psoas"
+    ]
+   },
+   {
+    "n": 6,
+    "cap": "Iliacus lines the iliac fossa. The local anaesthetic is placed on this muscle, beneath the fascia iliaca, in both approaches.",
+    "id": "iliacus",
+    "view": "oblique",
+    "add": [
+     "iliacus"
+    ],
+    "lab": [
+     "iliacus"
+    ]
+   },
+   {
+    "n": 7,
+    "cap": "Sartorius: below the ligament it lies superficial and lateral in the probe view, and the needle comes in from its side, well lateral to the nerve.",
+    "id": "sartorius",
+    "view": "oblique",
+    "add": [
+     "sartorius",
+     "g:more"
+    ],
+    "lab": [
+     "sartorius"
+    ]
+   },
+   {
+    "n": 8,
+    "cap": "The fascia iliaca lines the inner surface of iliacus and psoas. Dalens described it as bounding a potential space in which the femoral, lateral femoral cutaneous and obturator nerves run for much of their course.[5]",
+    "id": "fascia",
+    "view": "oblique",
+    "add": [
+     "fascia_iliaca_r"
+    ],
+    "lab": [
+     "fascia_iliaca_r"
+    ]
+   },
+   {
+    "n": 9,
+    "cap": "Feel the femoral artery. In the ultrasound view below the ligament the femoral nerve lies lateral to it, on iliopsoas.",
+    "id": "vessels",
+    "view": "medial",
+    "add": [
+     "g:vessels"
+    ],
+    "rm": [],
+    "lab": [
+     "a_femoral",
+     "v_femoral",
+     "fascia_iliaca_r",
+     "inguinal_ligament_r"
+    ]
+   },
+   {
+    "n": 10,
+    "cap": "Femoral nerve: leaves the pelvis between iliacus and psoas, beneath the fascia iliaca, and passes under the ligament lateral to the artery. A reliable target: sensory block in 88% after a landmark injection with contrast.[17]",
+    "id": "femoral_nerve",
+    "view": "front",
+    "add": [
+     "n_femoral",
+     "n_saphenous",
+     "n_acb"
+    ],
+    "iso": "n_femoral",
+    "keep": {
+     "psoas": 0.46,
+     "iliacus": 0.6,
+     "sartorius": 0.3,
+     "inguinal_ligament_r": 0.9,
+     "a_femoral": 0.85,
+     "v_femoral": 0.5,
+     "fascia_iliaca_r": 0.55
+    },
+    "lab": [
+     "n_femoral",
+     "a_femoral",
+     "inguinal_ligament_r",
+     "psoas"
+    ]
+   },
+   {
+    "n": 11,
+    "cap": "Lateral femoral cutaneous nerve: runs in the iliac fossa beneath the fascia iliaca and passes under the inguinal ligament close to the anterior superior iliac spine. A reliable target: 90%.[17]",
+    "id": "lfcn",
+    "view": "front",
+    "add": [
+     "n_lfcn"
+    ],
+    "iso": "n_lfcn",
+    "keep": {
+     "psoas": 0.46,
+     "iliacus": 0.6,
+     "sartorius": 0.3,
+     "inguinal_ligament_r": 0.9,
+     "a_femoral": 0.85,
+     "v_femoral": 0.5,
+     "fascia_iliaca_r": 0.55
+    },
+    "lab": [
+     "n_lfcn",
+     "asis",
+     "inguinal_ligament_r",
+     "psoas"
+    ]
+   },
+   {
+    "n": 12,
+    "cap": "Obturator nerve: runs along the medial border of psoas, deep in the pelvis, and leaves through the obturator canal. Reached inconsistently: 38% after a landmark injection.[17]",
+    "id": "obturator",
+    "view": "front",
+    "add": [
+     "n_obturator",
+     "n_obt_ant",
+     "n_obt_post"
+    ],
+    "iso": "n_obturator",
+    "keep": {
+     "psoas": 0.34,
+     "iliacus": 0.34,
+     "sartorius": 0.3,
+     "inguinal_ligament_r": 0.9,
+     "a_femoral": 0.85,
+     "v_femoral": 0.5,
+     "fascia_iliaca_r": 0.55
+    },
+    "lab": [
+     "n_obturator",
+     "psoas"
+    ]
+   },
+   {
+    "n": 13,
+    "cap": "Infrainguinal approach: place the probe across the thigh just below the inguinal ligament, lateral to the femoral artery.",
+    "id": "probe_infra",
+    "view": "block",
+    "ap": "infra",
+    "plane": true,
+    "lab": [
+     "foot_infra",
+     "n_femoral",
+     "n_lfcn",
+     "n_obturator"
+    ]
+   },
+   {
+    "n": 14,
+    "cap": "Find the femoral artery and, lateral to it, the femoral nerve on iliopsoas; then slide laterally until iliacus fills the image, covered by the bright line of the fascia iliaca, with sartorius superficial and lateral. The cut shows the slid position: the nerve at the medial edge, the artery just beyond it.",
+    "id": "cut_infra",
+    "view": "block",
+    "cut": true,
+    "lab": [
+     "cut:infra:n_femoral",
+     "cut:infra:a_femoral",
+     "cut:infra:Iliacus muscle.r",
+     "cut:infra:Sartorius muscle.r",
+     "cut:infra:Fascia iliaca (display copy)"
+    ]
+   },
+   {
+    "n": 15,
+    "cap": "Advance the needle in plane from lateral to medial through the fascia lata and the fascia iliaca, well lateral to the nerve.",
+    "id": "needle_infra",
+    "view": "block",
+    "add": [
+     "fascia_lata_r"
+    ],
+    "needle": 3,
+    "np": true,
+    "lab": [
+     "needle_infra",
+     "cut:infra:Fascia lata.r",
+     "cut:infra:Fascia iliaca (display copy)"
+    ]
+   },
+   {
+    "n": 16,
+    "cap": "It stops on iliacus beneath the fascia iliaca, well lateral to the femoral nerve. The two fasciae give the two losses of resistance of the landmark technique (page, Landmark technique).",
+    "id": "tip_infra",
+    "view": "block",
+    "needle": 4,
+    "lab": [
+     "needle_infra",
+     "cut:infra:Iliacus muscle.r",
+     "cut:infra:n_femoral"
+    ]
+   },
+   {
+    "n": 17,
+    "cap": "Inject beneath the fascia iliaca and watch the fascia lift off iliacus and the solution spread medially towards the femoral nerve and laterally towards the iliac crest.",
+    "id": "spread_infra",
+    "view": "block",
+    "needle": 6,
+    "spread": true,
+    "la": 1,
+    "lab": [
+     "cut:infra:la",
+     "cut:infra:n_femoral",
+     "cut:infra:Fascia iliaca (display copy)"
+    ]
+   },
+   {
+    "n": 18,
+    "cap": "Suprainguinal approach: turn the probe along the long axis of the body, above the ligament and medial to the anterior superior iliac spine.[7][19]",
+    "id": "probe_supra",
+    "view": "block",
+    "ap": "supra",
+    "plane": true,
+    "cut": false,
+    "needle": -1,
+    "spread": false,
+    "la": 0,
+    "rm": [
+     "fascia_lata_r"
+    ],
+    "lab": [
+     "foot_supra",
+     "asis",
+     "inguinal_ligament_r"
+    ]
+   },
+   {
+    "n": 19,
+    "cap": "Identify iliacus lying on the ilium with the fascia iliaca on its surface, and the abdominal wall muscles above.[7] The model's cut plane passes through the anterior inferior iliac spine.",
+    "id": "cut_supra",
+    "view": "block",
+    "cut": true,
+    "add": [
+     "aiis"
+    ],
+    "lab": [
+     "cut:supra:Iliacus muscle.r",
+     "cut:supra:Hip bone.r",
+     "cut:supra:Internal abdominal oblique muscle.r",
+     "aiis"
+    ]
+   },
+   {
+    "n": 20,
+    "cap": "Internal oblique lies above iliacus towards the head, in front of the fascia iliaca; the needle tip will go between internal oblique and iliacus.[19] External oblique and transversus abdominis are cut by the plane as well: named from the model, not by the page.",
+    "id": "internal_oblique",
+    "view": "block",
+    "lab": [
+     "cut:supra:Internal abdominal oblique muscle.r",
+     "cut:supra:External abdominal oblique muscle.r",
+     "cut:supra:Transversus abdominis muscle.r",
+     "cut:supra:Fascia iliaca (display copy)"
+    ]
+   },
+   {
+    "n": 21,
+    "cap": "Run colour Doppler. Above the ligament there is no fascia lata: here the deep circumflex iliac artery runs just superficial to the fascia iliaca, beneath the abdominal wall muscles, and can lie on the needle path.[21]",
+    "id": "dcia",
+    "view": "block",
+    "add": [
+     "dcia_marker"
+    ],
+    "lab": [
+     "dcia_marker",
+     "cut:supra:Fascia iliaca (display copy)"
+    ],
+    "cards": [
+     "dcia"
+    ]
+   },
+   {
+    "n": 22,
+    "cap": "Advance the needle in plane from caudal to cranial. Aim for the tip to lie between internal oblique and iliacus, beneath the fascia iliaca.[19]",
+    "id": "needle_supra",
+    "view": "block",
+    "needle": 2,
+    "np": true,
+    "lab": [
+     "needle_supra",
+     "dcia_marker",
+     "cut:supra:Fascia iliaca (display copy)"
+    ]
+   },
+   {
+    "n": 23,
+    "cap": "Inject and watch the fascia iliaca lift from iliacus as the solution spreads up into the iliac fossa.[6][7]",
+    "id": "spread_supra",
+    "view": "block",
+    "needle": 3,
+    "spread": true,
+    "la": 1,
+    "lab": [
+     "cut:supra:la",
+     "dcia_marker",
+     "needle_supra"
+    ]
+   },
+   {
+    "n": 24,
+    "cap": "Above the ligament, spread goes further up: the suprainguinal injection spread further cranially, the infrainguinal one further caudally.[1] After a landmark injection the solution reached the lumbar plexus on only five of 92 radiographs.[17]",
+    "id": "spread_limit",
+    "view": "wide",
+    "plane": false,
+    "cut": false,
+    "needle": -1,
+    "spread": true,
+    "la": 1,
+    "arrow": true,
+    "lab": [
+     "la",
+     "arrow_supra"
+    ]
+   },
+   {
+    "n": 25,
+    "cap": "Reached reliably: the femoral and lateral femoral cutaneous nerves. In 50 adults given a landmark injection with contrast, sensory block followed in 88% and 90%.[17]",
+    "id": "covered",
+    "view": "front",
+    "lab": [
+     "n_femoral",
+     "n_lfcn",
+     "la"
+    ],
+    "tags": {
+     "n_femoral": "88% [17]",
+     "n_lfcn": "90% [17]"
+    },
+    "cards": [
+     "volunteers"
+    ]
+   },
+   {
+    "n": 26,
+    "cap": "The obturator nerve is reached inconsistently, even from above the ligament: 38% after a landmark injection [17]; spread to its expected position in 8 of 10 suprainguinal and 1 of 10 infrainguinal injections on MRI [1]; blocked in 2.4% after 40 mL above the ligament in a 2026 trial [10].",
+    "id": "obturator_caveat",
+    "view": "front",
+    "lab": [
+     "n_obturator",
+     "la"
+    ],
+    "ghost": [
+     "psoas"
+    ],
+    "tags": {
+     "n_obturator": "reached inconsistently [17][1][10]"
+    },
+    "cards": [
+     "volume",
+     "adductor"
+    ]
+   },
+   {
+    "n": 27,
+    "cap": "Other nerves: the genitofemoral nerve was blocked in 34% after a landmark injection.[17] Its femoral branch supplies the skin over the femoral triangle.",
+    "id": "genitofemoral",
+    "view": "spine",
+    "add": [
+     "n_gfn",
+     "n_gfn_fem"
+    ],
+    "lab": [
+     "n_gfn",
+     "n_gfn_fem",
+     "la"
+    ],
+    "cards": [
+     "genitofemoral"
+    ]
+   },
+   {
+    "n": 28,
+    "cap": "The ilioinguinal nerve crosses iliacus in the iliac fossa and can be reached there: it crossed iliacus in eight hemipelves and was stained in seven of them after 20 mL of dye above the ligament.[6] The iliohypogastric nerve, above it, is context only: the page does not name it.",
+    "id": "ilioinguinal",
+    "view": "oblique",
+    "add": [
+     "n_ilioinguinal",
+     "n_iliohypogastric"
+    ],
+    "lab": [
+     "n_ilioinguinal",
+     "n_iliohypogastric",
+     "iliacus",
+     "la"
+    ],
+    "cards": [
+     "ilioinguinal"
+    ]
+   }
+  ]
+ }
+}

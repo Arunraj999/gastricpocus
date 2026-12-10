@@ -1,0 +1,2987 @@
+{
+ "format": "nora2-fi-data/1",
+ "generated": "2026-12-06",
+ "block": "fascia iliaca compartment block",
+ "population": "adult",
+ "caption": "Adult anatomy model (BodyParts3D / Z-Anatomy). Draft for clinical sign-off.",
+ "statement": "Software output for review. Adult geometry from Z-Anatomy (built on BodyParts3D). Checked by software only: not anatomically or clinically validated. There is no child geometry here.",
+ "frame": "site model frame, millimetres: +x = patient's left (right limb is x < -0.6), -y = anterior, +z = superior",
+ "za_to_site": {
+  "scale": 0.9685,
+  "t": [
+   -0.6,
+   -97.9,
+   -13.4
+  ],
+  "rotation": "none"
+ },
+ "source": {
+  "dataset": "Z-Anatomy Startup.blend",
+  "blend_sha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd",
+  "blender": "5.3.0",
+  "licence": "CC BY-SA 4.0 (Z-Anatomy), built on BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan",
+  "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+  "derivative_licence": "CC BY-SA 4.0",
+  "curated_paths": "media/model3d/za/curated/paths_lower-limb_r.json (format nora2-za-curated/1, generated 2026-12-06T16:15:57.328Z)"
+ },
+ "files": {
+  "meshes": "meshes.bin",
+  "paths": "paths_fi_r.json",
+  "cuts": "cuts.json",
+  "fibre_manifest": "../fibre/manifest.json"
+ },
+ "meshes": [
+  {
+   "id": "hip_r",
+   "name": "Hip bone.r",
+   "kind": "bone",
+   "role": "core",
+   "source_object": "Hip bone.r",
+   "site_name": "right hip bone",
+   "fma": "FMA16586",
+   "vert_count": 1894,
+   "tri_count": 3788,
+   "pos_offset": 0,
+   "idx_offset": 22728,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -131.25,
+     -152.2,
+     758.82
+    ],
+    [
+     -3.44,
+     -13.85,
+     966.66
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1894,
+    "source_tris": 3788,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 728,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.28,
+     "p95": 0.89,
+     "max": 1.75
+    }
+   }
+  },
+  {
+   "id": "hip_l",
+   "name": "Hip bone.l",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Hip bone.l",
+   "site_name": "left hip bone",
+   "fma": "FMA16587",
+   "vert_count": 1894,
+   "tri_count": 3788,
+   "pos_offset": 45456,
+   "idx_offset": 68184,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     2.24,
+     -152.2,
+     758.82
+    ],
+    [
+     130.05,
+     -13.85,
+     966.66
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1894,
+    "source_tris": 3788,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 710,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 1.15,
+     "p95": 2.21,
+     "max": 3.19
+    }
+   }
+  },
+  {
+   "id": "femur_r",
+   "name": "Femur.r",
+   "kind": "bone",
+   "role": "core",
+   "source_object": "Femur.r",
+   "site_name": "right femur",
+   "fma": "FMA24474",
+   "vert_count": 1899,
+   "tri_count": 3794,
+   "pos_offset": 90912,
+   "idx_offset": 113700,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -144.45,
+     -116.07,
+     402.93
+    ],
+    [
+     -31.53,
+     -40.42,
+     843.05
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1899,
+    "source_tris": 3794,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 976,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.39,
+     "p95": 1.86,
+     "max": 2.67
+    }
+   }
+  },
+  {
+   "id": "femur_l",
+   "name": "Femur.l",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Femur.l",
+   "site_name": "left femur",
+   "fma": "FMA24475",
+   "vert_count": 1899,
+   "tri_count": 3794,
+   "pos_offset": 136464,
+   "idx_offset": 159252,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     30.33,
+     -116.07,
+     402.93
+    ],
+    [
+     143.25,
+     -40.42,
+     843.05
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1899,
+    "source_tris": 3794,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 992,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.37,
+     "p95": 1.73,
+     "max": 2.57
+    }
+   }
+  },
+  {
+   "id": "sacrum",
+   "name": "Sacrum",
+   "kind": "bone",
+   "role": "core",
+   "source_object": "Sacrum",
+   "site_name": "sacrum",
+   "fma": "FMA16202",
+   "vert_count": 5810,
+   "tri_count": 11674,
+   "pos_offset": 182016,
+   "idx_offset": 251736,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -60.17,
+     -94.41,
+     825.08
+    ],
+    [
+     58.89,
+     -5.89,
+     936.54
+    ]
+   ],
+   "closed": false,
+   "open_edges": 13,
+   "non_manifold_edges": 3,
+   "changes": {
+    "source_verts": 5832,
+    "source_tris": 11676,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 2,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 22,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 3317,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.75,
+     "p95": 16.14,
+     "max": 35.09
+    }
+   }
+  },
+  {
+   "id": "coccyx",
+   "name": "Coccyx",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Coccyx",
+   "site_name": null,
+   "fma": null,
+   "vert_count": 585,
+   "tri_count": 1166,
+   "pos_offset": 321780,
+   "idx_offset": 328800,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -16.81,
+     -33.36,
+     790.74
+    ],
+    [
+     15.64,
+     -14.25,
+     820.6
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 589,
+    "source_tris": 1166,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 4,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"
+  },
+  {
+   "id": "vert_t12",
+   "name": "Vertebra T12",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Vertebra T12",
+   "site_name": "twelfth thoracic vertebra",
+   "fma": "FMA10081",
+   "vert_count": 1293,
+   "tri_count": 2586,
+   "pos_offset": 335796,
+   "idx_offset": 351312,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -23.21,
+     -101.41,
+     1063.62
+    ],
+    [
+     22.01,
+     -23.24,
+     1115.97
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1293,
+    "source_tris": 2586,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 452,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.3,
+     "p95": 1.67,
+     "max": 3.22
+    }
+   }
+  },
+  {
+   "id": "vert_l1",
+   "name": "Vertebra L1",
+   "kind": "bone",
+   "role": "core",
+   "source_object": "Vertebra L1",
+   "site_name": "first lumbar vertebra",
+   "fma": "FMA13072",
+   "vert_count": 1581,
+   "tri_count": 3162,
+   "pos_offset": 366828,
+   "idx_offset": 385800,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -36.63,
+     -109.81,
+     1027.04
+    ],
+    [
+     35.43,
+     -29.36,
+     1084.44
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1581,
+    "source_tris": 3162,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 970,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.23,
+     "p95": 2.29,
+     "max": 3.67
+    }
+   }
+  },
+  {
+   "id": "vert_l2",
+   "name": "Vertebra L2",
+   "kind": "bone",
+   "role": "core",
+   "source_object": "Vertebra L2",
+   "site_name": "second lumbar vertebra",
+   "fma": "FMA13073",
+   "vert_count": 1344,
+   "tri_count": 2688,
+   "pos_offset": 404772,
+   "idx_offset": 420900,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -41.19,
+     -114.8,
+     1003.58
+    ],
+    [
+     39.99,
+     -34.31,
+     1051.74
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1344,
+    "source_tris": 2688,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 520,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.3,
+     "p95": 2.12,
+     "max": 5.1
+    }
+   }
+  },
+  {
+   "id": "vert_l3",
+   "name": "Vertebra L3",
+   "kind": "bone",
+   "role": "core",
+   "source_object": "Vertebra L3",
+   "site_name": "third lumbar vertebra",
+   "fma": "FMA13074",
+   "vert_count": 1580,
+   "tri_count": 3160,
+   "pos_offset": 437028,
+   "idx_offset": 455988,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -41.0,
+     -116.6,
+     975.45
+    ],
+    [
+     39.82,
+     -34.33,
+     1018.75
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1600,
+    "source_tris": 3160,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 20,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 1106,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.29,
+     "p95": 2.53,
+     "max": 6.07
+    }
+   }
+  },
+  {
+   "id": "vert_l4",
+   "name": "Vertebra L4",
+   "kind": "bone",
+   "role": "core",
+   "source_object": "Vertebra L4",
+   "site_name": "fourth lumbar vertebra",
+   "fma": "FMA13075",
+   "vert_count": 1901,
+   "tri_count": 3802,
+   "pos_offset": 474948,
+   "idx_offset": 497760,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -43.57,
+     -115.44,
+     948.91
+    ],
+    [
+     42.37,
+     -33.77,
+     990.44
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1902,
+    "source_tris": 3804,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 2,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 1,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 1156,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.23,
+     "p95": 1.91,
+     "max": 3.91
+    }
+   }
+  },
+  {
+   "id": "vert_l5",
+   "name": "Vertebra L5",
+   "kind": "bone",
+   "role": "core",
+   "source_object": "Vertebra L5",
+   "site_name": "fifth lumbar vertebra",
+   "fma": "FMA13076",
+   "vert_count": 2016,
+   "tri_count": 4032,
+   "pos_offset": 520572,
+   "idx_offset": 544764,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -51.86,
+     -109.75,
+     914.03
+    ],
+    [
+     50.66,
+     -29.64,
+     962.86
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 2016,
+    "source_tris": 4032,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 1296,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.25,
+     "p95": 2.72,
+     "max": 6.02
+    }
+   }
+  },
+  {
+   "id": "rib12_r",
+   "name": "Twelfth rib.r",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Twelfth rib.r",
+   "site_name": "right twelfth rib",
+   "fma": "FMA8533",
+   "vert_count": 1503,
+   "tri_count": 3002,
+   "pos_offset": 568956,
+   "idx_offset": 586992,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -83.35,
+     -74.92,
+     1009.77
+    ],
+    [
+     -19.42,
+     -31.93,
+     1104.57
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1503,
+    "source_tris": 3002,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 996,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.03,
+     "p95": 0.08,
+     "max": 0.12
+    }
+   }
+  },
+  {
+   "id": "disc_t12_l1",
+   "name": "Intervertebral disc T12-L1",
+   "kind": "disc",
+   "role": "context",
+   "source_object": "Intervertebral disc T12-L1",
+   "site_name": "intervertebral disk of twelfth thoracic vertebra",
+   "fma": null,
+   "vert_count": 1666,
+   "tri_count": 3328,
+   "pos_offset": 605004,
+   "idx_offset": 624996,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -22.13,
+     -104.64,
+     1074.57
+    ],
+    [
+     20.93,
+     -66.21,
+     1092.17
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1666,
+    "source_tris": 3328,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 1092,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.08,
+     "p95": 0.94,
+     "max": 1.88
+    }
+   }
+  },
+  {
+   "id": "disc_l1_l2",
+   "name": "Intervertebral disc L1-L2",
+   "kind": "disc",
+   "role": "context",
+   "source_object": "Intervertebral disc L1-L2",
+   "site_name": "intervertebral disk of first lumbar vertebra",
+   "fma": "FMA16033",
+   "vert_count": 1567,
+   "tri_count": 3132,
+   "pos_offset": 644964,
+   "idx_offset": 663768,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -21.5,
+     -111.74,
+     1045.01
+    ],
+    [
+     20.3,
+     -74.79,
+     1059.81
+    ]
+   ],
+   "closed": false,
+   "open_edges": 5,
+   "non_manifold_edges": 7,
+   "changes": {
+    "source_verts": 1568,
+    "source_tris": 3132,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 1,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 1060,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.09,
+     "p95": 0.74,
+     "max": 1.15
+    }
+   }
+  },
+  {
+   "id": "disc_l2_l3",
+   "name": "Intervertebral disc L2-L3",
+   "kind": "disc",
+   "role": "context",
+   "source_object": "Intervertebral disc L2-L3",
+   "site_name": "intervertebral disk of second lumbar vertebra",
+   "fma": "FMA16034",
+   "vert_count": 1696,
+   "tri_count": 3388,
+   "pos_offset": 682560,
+   "idx_offset": 702912,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -22.84,
+     -115.84,
+     1014.43
+    ],
+    [
+     21.64,
+     -78.79,
+     1024.36
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1696,
+    "source_tris": 3388,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 1022,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.09,
+     "p95": 1.28,
+     "max": 1.77
+    }
+   }
+  },
+  {
+   "id": "disc_l3_l4",
+   "name": "Intervertebral disc L3-L4",
+   "kind": "disc",
+   "role": "context",
+   "source_object": "Intervertebral disc L3-L4",
+   "site_name": "intervertebral disk of third lumbar vertebra",
+   "fma": "FMA16035",
+   "vert_count": 1560,
+   "tri_count": 3116,
+   "pos_offset": 723240,
+   "idx_offset": 741960,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -22.94,
+     -115.91,
+     977.98
+    ],
+    [
+     21.74,
+     -79.49,
+     990.35
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1560,
+    "source_tris": 3116,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 1072,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.09,
+     "p95": 1.01,
+     "max": 1.54
+    }
+   }
+  },
+  {
+   "id": "disc_l4_l5",
+   "name": "Intervertebral disc L4-L5",
+   "kind": "disc",
+   "role": "context",
+   "source_object": "Intervertebral disc L4-L5",
+   "site_name": "intervertebral disk of fourth lumbar vertebra",
+   "fma": "FMA16036",
+   "vert_count": 1645,
+   "tri_count": 3286,
+   "pos_offset": 760656,
+   "idx_offset": 780396,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -25.15,
+     -111.63,
+     942.05
+    ],
+    [
+     23.95,
+     -74.1,
+     961.05
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1645,
+    "source_tris": 3286,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 1088,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.11,
+     "p95": 1.37,
+     "max": 2.81
+    }
+   }
+  },
+  {
+   "id": "disc_l5_s1",
+   "name": "Intervertebral disc L5-S1",
+   "kind": "disc",
+   "role": "context",
+   "source_object": "Intervertebral disc L5-S1",
+   "site_name": "intervertebral disk of fifth lumbar vertebra",
+   "fma": "FMA16037",
+   "vert_count": 1795,
+   "tri_count": 3586,
+   "pos_offset": 800112,
+   "idx_offset": 821652,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -25.14,
+     -102.8,
+     903.88
+    ],
+    [
+     23.94,
+     -63.58,
+     932.25
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 1795,
+    "source_tris": 3586,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "site_copy": {
+    "vertices": 1215,
+    "site_vertex_to_this_surface_mm": {
+     "p50": 0.1,
+     "p95": 1.92,
+     "max": 3.73
+    }
+   }
+  },
+  {
+   "id": "pubic_symphysis",
+   "name": "Pubic symphysis",
+   "kind": "joint",
+   "role": "context",
+   "source_object": "Pubic symphysis",
+   "site_name": null,
+   "fma": null,
+   "vert_count": 210,
+   "tri_count": 416,
+   "pos_offset": 843168,
+   "idx_offset": 845688,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -17.22,
+     -151.86,
+     795.18
+    ],
+    [
+     16.02,
+     -126.72,
+     813.79
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 210,
+    "source_tris": 416,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [
+     "SUBSURF"
+    ],
+    "note": "stored as the source displays it (its own modifiers applied)"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"
+  },
+  {
+   "id": "inguinal_ligament_r",
+   "name": "Inguinal ligament.r",
+   "kind": "ligament",
+   "role": "core",
+   "source_object": "Inguinal ligament.r",
+   "site_name": null,
+   "fma": null,
+   "vert_count": 530,
+   "tri_count": 1056,
+   "pos_offset": 848184,
+   "idx_offset": 854544,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -120.5,
+     -152.96,
+     799.67
+    ],
+    [
+     -19.25,
+     -143.97,
+     909.31
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 530,
+    "source_tris": 1056,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"
+  },
+  {
+   "id": "iliopectineal_arch_r",
+   "name": "Iliopectineal arch.r",
+   "kind": "ligament",
+   "role": "context",
+   "source_object": "Iliopectineal arch.r",
+   "site_name": null,
+   "fma": null,
+   "vert_count": 142,
+   "tri_count": 280,
+   "pos_offset": 860880,
+   "idx_offset": 862584,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -72.33,
+     -147.32,
+     815.02
+    ],
+    [
+     -44.09,
+     -127.8,
+     842.06
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 142,
+    "source_tris": 280,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [
+     "SUBSURF",
+     "SOLIDIFY"
+    ],
+    "note": "stored as the source displays it (its own modifiers applied)"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"
+  },
+  {
+   "id": "iliolumbar_ligament_r",
+   "name": "Iliolumbar ligament.r",
+   "kind": "ligament",
+   "role": "context",
+   "source_object": "Iliolumbar ligament.r",
+   "site_name": null,
+   "fma": null,
+   "vert_count": 60,
+   "tri_count": 112,
+   "pos_offset": 864264,
+   "idx_offset": 864984,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -82.96,
+     -72.42,
+     948.69
+    ],
+    [
+     -36.79,
+     -51.55,
+     976.41
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 60,
+    "source_tris": 112,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [
+     "SUBSURF",
+     "SOLIDIFY"
+    ],
+    "note": "stored as the source displays it (its own modifiers applied)"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"
+  },
+  {
+   "id": "hip_capsule_r",
+   "name": "Articular capsule of hip joint.r",
+   "kind": "capsule",
+   "role": "context",
+   "source_object": "Articular capsule of hip joint.r",
+   "site_name": null,
+   "fma": null,
+   "vert_count": 630,
+   "tri_count": 1120,
+   "pos_offset": 865656,
+   "idx_offset": 873216,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -117.38,
+     -119.97,
+     771.31
+    ],
+    [
+     -64.99,
+     -64.47,
+     847.48
+    ]
+   ],
+   "closed": false,
+   "open_edges": 140,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 630,
+    "source_tris": 1120,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [
+     "SUBSURF"
+    ],
+    "note": "stored as the source displays it (its own modifiers applied)"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"
+  },
+  {
+   "id": "fascia_iliaca_src_r",
+   "name": "Iliopsoas fascia.r",
+   "kind": "fascia",
+   "role": "reference",
+   "source_object": "Iliopsoas fascia.r",
+   "site_name": null,
+   "fma": null,
+   "vert_count": 874,
+   "tri_count": 1602,
+   "pos_offset": 879936,
+   "idx_offset": 890424,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -113.54,
+     -145.19,
+     743.93
+    ],
+    [
+     -19.48,
+     -62.22,
+     1070.33
+    ]
+   ],
+   "closed": false,
+   "open_edges": 144,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 874,
+    "source_tris": 1602,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "flags": [
+    "source_sheet",
+    "coarse",
+    "partly_inside_muscle_mesh",
+    "reference_not_for_display"
+   ]
+  },
+  {
+   "id": "fascia_lata_r",
+   "name": "Fascia lata.r",
+   "kind": "fascia",
+   "role": "context",
+   "source_object": "Fascia lata.r",
+   "site_name": null,
+   "fma": null,
+   "vert_count": 6682,
+   "tri_count": 12907,
+   "pos_offset": 900036,
+   "idx_offset": 980220,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -154.94,
+     -156.78,
+     403.73
+    ],
+    [
+     -0.6,
+     12.84,
+     955.69
+    ]
+   ],
+   "closed": false,
+   "open_edges": 457,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 6682,
+    "source_tris": 12907,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0,
+    "transform": "uniform scale 0.9685 and translation (-0.6, -97.9, -13.4) mm into the site frame; no rotation",
+    "stored": "Float32 millimetres",
+    "modifiers_applied": [],
+    "note": "stored as in the source mesh data"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"
+  },
+  {
+   "id": "fascia_iliaca_r",
+   "name": "Fascia iliaca (display copy)",
+   "kind": "fascia",
+   "role": "core",
+   "source_object": "Iliopsoas fascia.r (+ Psoas major.r, Iliacus muscle.r surfaces; femoral nerve and LFCN paths)",
+   "site_name": null,
+   "fma": null,
+   "vert_count": 13105,
+   "tri_count": 25632,
+   "pos_offset": 1057664,
+   "idx_offset": 1214924,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -113.52,
+     -147.34,
+     743.86
+    ],
+    [
+     -19.48,
+     -62.18,
+     1070.33
+    ]
+   ],
+   "closed": false,
+   "open_edges": 576,
+   "non_manifold_edges": 0,
+   "changes": {
+    "source_verts": 874,
+    "source_tris": 1602,
+    "subdivision": "2 levels, midpoints only",
+    "vertices_moved": 12682,
+    "max_deviation_mm": 15.04,
+    "mean_deviation_mm": 0.48,
+    "winding": "turned so that normals face away from the muscles",
+    "note": "The source sheet (Iliopsoas fascia.r) lies on psoas major and iliacus but is coarse: parts of it dip inside the muscle meshes and it lines the cleft between the two muscles instead of spanning it, so the femoral nerve path would lie in front of it. The display copy is the same sheet, same outline, subdivided twice (midpoints only), then moved in four measured steps: (1) sharp clefts are bridged: each vertex moves towards the mean of its neighbours, outwards only and only where the sheet is sharply concave (240 passes, threshold 0.02 mm per pass); (2) it is lifted along its smoothed normal by the smallest amount that clears the real psoas and iliacus surfaces by 0.4 mm; (3) it is lifted to pass in front of the femoral nerve and the lateral femoral cutaneous nerve where the page text places them deep to the fascia, the lift being a damped membrane over obstacles (t = max(required, 0.9 x mean of neighbours); edge vertices keep only the required lift) so the sheet tents over the nerves and comes back to the muscle within a few millimetres; (4) any vertex carried into a muscle wall is pushed out the shortest way. No outline was invented: the edges are the source sheet's own."
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "flags": [
+    "derived",
+    "illustrative"
+   ],
+   "tag": "derived from the source fascia sheet and the muscle surfaces, illustrative",
+   "attrs": {
+    "gap": {
+     "offset": 1368716,
+     "count": 13105,
+     "type": "f32",
+     "unit": "mm"
+    },
+    "d_infra": {
+     "offset": 1421136,
+     "count": 13105,
+     "type": "f32",
+     "unit": "mm"
+    },
+    "d_supra": {
+     "offset": 1473556,
+     "count": 13105,
+     "type": "f32",
+     "unit": "mm"
+    }
+   },
+   "attrs_meaning": {
+    "gap": "distance from the sheet vertex to the nearer of the psoas and iliacus surfaces (the drawing clearance that stands for the potential space)",
+    "d_infra": "distance along the sheet from the illustrative infra-inguinal injection point",
+    "d_supra": "distance along the sheet from the illustrative supra-inguinal injection point"
+   }
+  }
+ ],
+ "muscles": [
+  {
+   "id": "psoas_major",
+   "source_object": "Psoas major.r",
+   "site_name": "right psoas major",
+   "role": "core",
+   "fma": "FMA22342",
+   "source_vertices": 2737,
+   "fibre_key": "psoas_major",
+   "fibre_vertices": 10948,
+   "fibre_status": "directional",
+   "fibre_field": "resolved: one end from a Z-Anatomy patch, the other from an explicit contact rule with named source structures (cited description; see attachments)",
+   "in_fibre_manifest": true
+  },
+  {
+   "id": "iliacus",
+   "source_object": "Iliacus muscle.r",
+   "site_name": "right iliacus",
+   "role": "core",
+   "fma": "FMA22322",
+   "source_vertices": 2179,
+   "fibre_key": "iliacus",
+   "fibre_vertices": 8710,
+   "fibre_status": "directional",
+   "fibre_field": "resolved: both ends from Z-Anatomy attachment patches",
+   "in_fibre_manifest": true
+  },
+  {
+   "id": "sartorius",
+   "source_object": "Sartorius muscle.r",
+   "site_name": "right sartorius",
+   "role": "core",
+   "fma": "FMA22354",
+   "source_vertices": 2481,
+   "fibre_key": "sartorius",
+   "fibre_vertices": 9930,
+   "fibre_status": "directional",
+   "fibre_field": "resolved: both ends from Z-Anatomy attachment patches",
+   "in_fibre_manifest": true
+  },
+  {
+   "id": "rectus_femoris",
+   "source_object": "Rectus femoris muscle.r",
+   "site_name": "right rectus femoris",
+   "role": "context",
+   "fma": "FMA38928",
+   "source_vertices": 4136,
+   "fibre_key": "rectus_femoris",
+   "fibre_vertices": 16550,
+   "fibre_status": "directional",
+   "fibre_field": "resolved: both ends from Z-Anatomy attachment patches",
+   "in_fibre_manifest": true
+  },
+  {
+   "id": "pectineus",
+   "source_object": "Pectineus muscle.r",
+   "site_name": "right pectineus",
+   "role": "context",
+   "fma": "FMA22450",
+   "source_vertices": 974,
+   "fibre_key": "pectineus",
+   "fibre_vertices": 3902,
+   "fibre_status": "directional",
+   "fibre_field": "resolved: both ends from Z-Anatomy attachment patches",
+   "in_fibre_manifest": true
+  },
+  {
+   "id": "tensor_fasciae_latae",
+   "source_object": "Tensor fasciae latae.r",
+   "site_name": "right tensor fasciae latae",
+   "role": "context",
+   "fma": "FMA22425",
+   "source_vertices": 933,
+   "fibre_key": "tensor_fasciae_latae",
+   "fibre_vertices": 3726,
+   "fibre_status": "directional",
+   "fibre_field": "resolved: one end from a Z-Anatomy patch, the other from an explicit contact rule with named source structures (cited description; see attachments)",
+   "in_fibre_manifest": true
+  },
+  {
+   "id": "adductor_longus",
+   "source_object": "Adductor longus.r",
+   "site_name": "right adductor longus",
+   "role": "context",
+   "fma": "FMA22456",
+   "source_vertices": 1855,
+   "fibre_key": "adductor_longus",
+   "fibre_vertices": 7426,
+   "fibre_status": "directional",
+   "fibre_field": "resolved: both ends from Z-Anatomy attachment patches",
+   "in_fibre_manifest": true
+  },
+  {
+   "id": "quadratus_lumborum",
+   "source_object": "Quadratus lumborum muscle.r",
+   "site_name": "right quadratus lumborum",
+   "role": "context",
+   "fma": null,
+   "source_vertices": 1416,
+   "fibre_key": "quadratus_lumborum",
+   "fibre_vertices": 5664,
+   "fibre_status": "directional",
+   "fibre_field": "resolved: both ends from explicit contact rules with named source structures (cited description, not checked; see attachments)",
+   "in_fibre_manifest": true
+  },
+  {
+   "id": "external_oblique",
+   "source_object": "External abdominal oblique muscle.r",
+   "site_name": "right external oblique",
+   "role": "context",
+   "fma": "FMA13336",
+   "source_vertices": 14811,
+   "fibre_key": null,
+   "fibre_vertices": null,
+   "fibre_status": null,
+   "fibre_field": null,
+   "in_fibre_manifest": false
+  },
+  {
+   "id": "internal_oblique",
+   "source_object": "Internal abdominal oblique muscle.r",
+   "site_name": "right internal oblique",
+   "role": "context",
+   "fma": null,
+   "source_vertices": 14411,
+   "fibre_key": null,
+   "fibre_vertices": null,
+   "fibre_status": null,
+   "fibre_field": null,
+   "in_fibre_manifest": false
+  },
+  {
+   "id": "transversus_abdominis",
+   "source_object": "Transversus abdominis muscle.r",
+   "site_name": "right transversus abdominis",
+   "role": "context",
+   "fma": null,
+   "source_vertices": 17164,
+   "fibre_key": null,
+   "fibre_vertices": null,
+   "fibre_status": null,
+   "fibre_field": null,
+   "in_fibre_manifest": false
+  }
+ ],
+ "fascia": {
+  "source_object": "Iliopsoas fascia.r",
+  "source": {
+   "vertices": 874,
+   "triangles": 1602,
+   "open_edges": 144,
+   "cleanup": {
+    "source_verts": 874,
+    "source_tris": 1602,
+    "welded_identical_vertices": 0,
+    "duplicate_triangles_removed": 0,
+    "degenerate_triangles_removed": 0,
+    "loose_vertices_removed": 0,
+    "vertices_moved": 0,
+    "max_deviation_mm": 0.0
+   },
+   "to_muscle_mm": {
+    "min": -1.11,
+    "p5": 0.03,
+    "p50": 0.73,
+    "p95": 2.22,
+    "max": 7.43
+   },
+   "share_of_vertices_inside_a_muscle": 0.035
+  },
+  "display": {
+   "tag": "derived from the source fascia sheet and the muscle surfaces, illustrative",
+   "how": "The source sheet (Iliopsoas fascia.r) lies on psoas major and iliacus but is coarse: parts of it dip inside the muscle meshes and it lines the cleft between the two muscles instead of spanning it, so the femoral nerve path would lie in front of it. The display copy is the same sheet, same outline, subdivided twice (midpoints only), then moved in four measured steps: (1) sharp clefts are bridged: each vertex moves towards the mean of its neighbours, outwards only and only where the sheet is sharply concave (240 passes, threshold 0.02 mm per pass); (2) it is lifted along its smoothed normal by the smallest amount that clears the real psoas and iliacus surfaces by 0.4 mm; (3) it is lifted to pass in front of the femoral nerve and the lateral femoral cutaneous nerve where the page text places them deep to the fascia, the lift being a damped membrane over obstacles (t = max(required, 0.9 x mean of neighbours); edge vertices keep only the required lift) so the sheet tents over the nerves and comes back to the muscle within a few millimetres; (4) any vertex carried into a muscle wall is pushed out the shortest way. No outline was invented: the edges are the source sheet's own.",
+   "vertices": 13105,
+   "triangles": 25632,
+   "moved_from_source_mm": {
+    "p50": 0.11,
+    "p95": 2.24,
+    "max": 15.04,
+    "share_over_1mm": 0.14,
+    "share_over_3mm": 0.027
+   },
+   "bridging_mm": {
+    "p95": 1.52,
+    "max": 5.71,
+    "share_over_1mm": 0.085
+   },
+   "vertices_pushed_out_of_a_muscle": 30,
+   "gap_to_muscle_mm": {
+    "min": 0.39,
+    "p5": 0.4,
+    "p50": 0.87,
+    "p95": 3.36,
+    "max": 9.38
+   },
+   "nerve_samples_used": {
+    "femoral": 216,
+    "lfcn": 110,
+    "under_the_sheet": 326,
+    "beyond_its_edge": 0
+   },
+   "solver_passes": [
+    22,
+    7,
+    2,
+    2,
+    0
+   ],
+   "vertices_line_searched": 27,
+   "vertices_still_inside_a_muscle": 0,
+   "vertices_under_clearance": 0,
+   "la_space": "The local anaesthetic space is the gap between this sheet and the muscle surface under it (per-vertex attribute gap, mm). It is a potential space: the gap in the model is a drawing clearance, not a measurement."
+  },
+  "edges": {
+   "note": "nearest distance from the open edge of the source sheet to the attachments named in the page text (model measurement for checking only)",
+   "inner_lip_of_iliac_crest_pointer_mm": 12.7,
+   "iliopubic_eminence_mm": 19.3,
+   "inguinal_ligament_mm": 1.0,
+   "z_range": [
+    743.9,
+    1070.3
+   ],
+   "lowest_point_below_ligament_medial_end_mm": 60.7
+  }
+ },
+ "landmarks": [
+  {
+   "id": "asis",
+   "bone": "hip_r",
+   "label": "Anterior superior iliac spine",
+   "p": [
+    -114.82,
+    -152.2,
+    901.96
+   ],
+   "method": "most anterior vertex of the right hip bone more than 60 mm above the femoral head centre (the front end of the iliac crest)",
+   "flags": [],
+   "on_bone_mm": 0.0,
+   "atlas_pointer": {
+    "object": "Anterior superior iliac spine.j",
+    "tip": [
+     -117.45,
+     -152.04,
+     901.88
+    ],
+    "tip_to_bone_mm": 0.02,
+    "distance_mm": 2.6
+   }
+  },
+  {
+   "id": "aiis",
+   "bone": "hip_r",
+   "label": "Anterior inferior iliac spine",
+   "p": [
+    -92.22,
+    -123.39,
+    849.96
+   ],
+   "method": "anterior border of the ilium traced down from the ASIS on exact 1 mm transverse sections of the bone: below the notch between the two spines, the point where the border comes nearest to the straight line from the ASIS to the front of the acetabular rim",
+   "flags": [
+    "subtle_on_this_mesh"
+   ],
+   "on_bone_mm": 0.0,
+   "atlas_pointer": {
+    "object": "Anterior inferior iliac spine.j",
+    "tip": [
+     -91.45,
+     -120.86,
+     847.2
+    ],
+    "tip_to_bone_mm": 0.01,
+    "distance_mm": 3.8
+   },
+   "note": "The border is only 0.8 mm behind that line at this point and 7.9 mm behind it at the notch above: the spine is a low swelling on this mesh, so the point is good to a few millimetres only."
+  },
+  {
+   "id": "ipe",
+   "bone": "hip_r",
+   "label": "Iliopubic eminence",
+   "p": [
+    -68.68,
+    -120.77,
+    838.71
+   ],
+   "method": "bone vertex nearest the tip of the atlas label pointer \"Iliopubic eminence\" (the Z-Anatomy authors' own placement). Checked by rule: it is the medial lip of the groove measured below (iliopsoas notch), and one of the three most convex points of this part of the bone at 8 mm scale. No rule tried isolates it alone on this mesh",
+   "flags": [
+    "atlas_pointer",
+    "check"
+   ],
+   "on_bone_mm": 0.0,
+   "atlas_pointer": {
+    "object": "Iliopubic eminence.j",
+    "tip": [
+     -68.66,
+     -120.47,
+     839.39
+    ],
+    "tip_to_bone_mm": 0.06,
+    "distance_mm": 0.7
+   }
+  },
+  {
+   "id": "iliopsoas_notch",
+   "bone": "hip_r",
+   "label": "Iliopsoas notch",
+   "p": [
+    -81.63,
+    -117.44,
+    843.74
+   ],
+   "method": "point of the bone farthest behind the straight line from the AIIS to the iliopubic eminence (line sampled every 0.5 mm, nearest bone point): the floor of the groove between them",
+   "flags": [
+    "no_atlas_pointer"
+   ],
+   "on_bone_mm": 0.0,
+   "groove_depth_mm": 5.0
+  },
+  {
+   "id": "pubic_tubercle",
+   "bone": "hip_r",
+   "label": "Pubic tubercle",
+   "p": [
+    -23.2,
+    -148.85,
+    804.46
+   ],
+   "method": "point of the right hip bone nearest the medial bony attachment of the source inguinal ligament (mean of the ligament vertices within 1.5 mm of the bone). This mesh has no distinct tubercle, so the ligament attachment defines it",
+   "flags": [
+    "check",
+    "two_candidates"
+   ],
+   "on_bone_mm": 0.0,
+   "atlas_pointer": {
+    "object": "Pubic tubercle.j",
+    "tip": [
+     -31.81,
+     -140.26,
+     807.13
+    ],
+    "tip_to_bone_mm": 0.02,
+    "distance_mm": 12.5
+   },
+   "note": "The atlas label pointer for the pubic tubercle lies 12 mm from this point (more lateral, on the pubic crest side). Both are given; a clinician should choose."
+  },
+  {
+   "id": "inguinal_lig_lateral",
+   "bone": "hip_r",
+   "label": "Inguinal ligament, lateral attachment",
+   "p": [
+    -116.56,
+    -151.18,
+    900.99
+   ],
+   "method": "mean of the source inguinal ligament vertices within 1.5 mm of the right hip bone, lateral group",
+   "flags": [],
+   "on_bone_mm": 0.92,
+   "atlas_pointer": {
+    "object": "Anterior superior iliac spine.j",
+    "tip": [
+     -117.45,
+     -152.04,
+     901.88
+    ],
+    "tip_to_bone_mm": 0.02,
+    "distance_mm": 1.5
+   }
+  },
+  {
+   "id": "inguinal_lig_medial",
+   "bone": "hip_r",
+   "label": "Inguinal ligament, medial attachment",
+   "p": [
+    -22.67,
+    -148.08,
+    804.6
+   ],
+   "method": "mean of the source inguinal ligament vertices within 1.5 mm of the right hip bone, medial group",
+   "flags": [],
+   "on_bone_mm": 0.95,
+   "atlas_pointer": {
+    "object": "Pubic tubercle.j",
+    "tip": [
+     -31.81,
+     -140.26,
+     807.13
+    ],
+    "tip_to_bone_mm": 0.02,
+    "distance_mm": 12.3
+   }
+  },
+  {
+   "id": "asis_pt_third",
+   "bone": null,
+   "label": "Junction of the lateral and middle thirds of the ASIS to pubic tubercle line",
+   "p": [
+    -84.28,
+    -151.09,
+    869.46
+   ],
+   "flags": [
+    "construction",
+    "depends_on_pubic_tubercle"
+   ],
+   "method": "one third of the way along the straight line from the ASIS to the pubic tubercle (the page text places the landmark-technique entry point relative to this junction; no distance from the model is to be shown)"
+  },
+  {
+   "id": "femoral_head_centre",
+   "bone": "femur_r",
+   "label": "Centre of the femoral head",
+   "p": [
+    -81.5,
+    -92.98,
+    820.02
+   ],
+   "radius_mm": 23.1,
+   "flags": [
+    "construction"
+   ],
+   "method": "least-squares sphere through the vertices of the head of the right femur"
+  },
+  {
+   "id": "pecten_pubis",
+   "bone": "hip_r",
+   "label": "Pecten pubis",
+   "p": [
+    -47.87,
+    -123.23,
+    829.96
+   ],
+   "method": "tip of the atlas label pointer \"Pecten pubis.j\" (the source's own label line), not found by a rule here",
+   "on_bone_mm": 0.01,
+   "flags": [
+    "atlas_pointer_only"
+   ]
+  },
+  {
+   "id": "iliac_crest_inner_lip",
+   "bone": "hip_r",
+   "label": "Inner lip of iliac crest",
+   "p": [
+    -97.35,
+    -75.66,
+    966.05
+   ],
+   "method": "tip of the atlas label pointer \"Inner lip of iliac crest.j\" (the source's own label line), not found by a rule here",
+   "on_bone_mm": 0.01,
+   "flags": [
+    "atlas_pointer_only"
+   ]
+  },
+  {
+   "id": "iliac_fossa",
+   "bone": "hip_r",
+   "label": "Iliac fossa",
+   "p": [
+    -86.01,
+    -90.47,
+    894.95
+   ],
+   "method": "tip of the atlas label pointer \"Iliac fossa.j\" (the source's own label line), not found by a rule here",
+   "on_bone_mm": 0.02,
+   "flags": [
+    "atlas_pointer_only"
+   ]
+  },
+  {
+   "id": "linea_terminalis",
+   "bone": "hip_r",
+   "label": "Linea terminalis",
+   "p": [
+    -61.95,
+    -92.98,
+    866.65
+   ],
+   "method": "tip of the atlas label pointer \"Linea terminalis.j\" (the source's own label line), not found by a rule here",
+   "on_bone_mm": 0.12,
+   "flags": [
+    "atlas_pointer_only"
+   ]
+  }
+ ],
+ "planes": [
+  {
+   "id": "infra",
+   "name": "Infra-inguinal, transverse",
+   "approach": "A: probe transverse just below the inguinal ligament, needle in plane from lateral to medial",
+   "origin": [
+    -65.307,
+    -133.789,
+    811.257
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "window": {
+    "u": [
+     -80,
+     70
+    ],
+    "v": [
+     -50,
+     95
+    ]
+   },
+   "rule": "transverse plane (normal = cranial) 3 mm below the lowest point of the inguinal ligament over the femoral nerve, artery and vein (ligament mesh between the nerve path and the medial edge of the vein tube): the highest level at which the probe sees all three with no ligament over them; origin = the femoral nerve path at that level",
+   "level_note": "8.8 mm below the centre of the femoral head (model geometry, for checking only)",
+   "axes": "u = towards the patient's left (medial on this right limb), v = posterior (depth); the on-screen left/right sense is a drawing convention: the sources do not state the marker side",
+   "cut_structures": 43,
+   "cut_loops": 51,
+   "path_crossings": 15,
+   "equation": "dot(normal, p - origin) = 0"
+  },
+  {
+   "id": "supra_asis",
+   "name": "Supra-inguinal start, sagittal through the ASIS",
+   "approach": "B1: probe along the body over the inguinal ligament at the ASIS (start position)",
+   "origin": [
+    -114.822,
+    -152.203,
+    901.956
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    0,
+    -1
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "window": {
+    "u": [
+     -75,
+     85
+    ],
+    "v": [
+     -45,
+     95
+    ]
+   },
+   "rule": "sagittal plane through the ASIS landmark; origin = the ASIS",
+   "axes": "u = caudal, v = posterior (depth); cranial is drawn on the left as a convention only",
+   "cut_structures": 16,
+   "cut_loops": 18,
+   "path_crossings": 4,
+   "equation": "dot(normal, p - origin) = 0"
+  },
+  {
+   "id": "supra_aiis",
+   "name": "Supra-inguinal, sagittal through the AIIS (bow tie view)",
+   "approach": "B2: the probe slid medially until the AIIS appears beneath iliacus",
+   "origin": [
+    -92.224,
+    -123.394,
+    849.956
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    0,
+    -1
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "window": {
+    "u": [
+     -90,
+     70
+    ],
+    "v": [
+     -70,
+     70
+    ]
+   },
+   "rule": "sagittal plane through the AIIS landmark; origin = the AIIS",
+   "axes": "u = caudal, v = posterior (depth); cranial is drawn on the left as a convention only",
+   "cut_structures": 30,
+   "cut_loops": 33,
+   "path_crossings": 4,
+   "equation": "dot(normal, p - origin) = 0"
+  }
+ ],
+ "targets": [
+  {
+   "id": "infra",
+   "plane": "infra",
+   "label": "Infra-inguinal injection point (illustrative)",
+   "p_on_fascia": [
+    -84.77,
+    -135.19,
+    811.16
+   ],
+   "p_in_space": [
+    -84.69,
+    -134.88,
+    811.3
+   ],
+   "gap_mm": 0.69,
+   "sheet_vertex": 8965,
+   "attr": "d_infra",
+   "rule": "point of the fascia sheet in the infra plane directly deep to the junction of the lateral and middle thirds of the ASIS to pubic tubercle line (the page's landmark rule); the local anaesthetic is drawn in the gap under the sheet at this point",
+   "flags": [
+    "illustrative",
+    "construction",
+    "not_a_clinical_measurement"
+   ]
+  },
+  {
+   "id": "supra",
+   "plane": "supra_aiis",
+   "label": "Supra-inguinal injection point (illustrative)",
+   "p_on_fascia": [
+    -92.06,
+    -135.88,
+    885.74
+   ],
+   "p_in_space": [
+    -92.27,
+    -135.62,
+    885.6
+   ],
+   "gap_mm": 0.73,
+   "sheet_vertex": 8520,
+   "attr": "d_supra",
+   "rule": "point of the fascia sheet in the AIIS plane 15 mm cranial to where that plane crosses the inguinal ligament (middle of the page's \"1 to 2 cm above the ligament\" for the deep circumflex iliac artery level); construction value only",
+   "flags": [
+    "illustrative",
+    "construction",
+    "not_a_clinical_measurement"
+   ]
+  }
+ ],
+ "schematic": [
+  {
+   "id": "dcia_marker",
+   "label": "Deep circumflex iliac artery (position marker)",
+   "p": [
+    -90.91,
+    -137.31,
+    886.53
+   ],
+   "plane": "supra_aiis",
+   "tag": "schematic, drawn to the described course",
+   "flags": [
+    "schematic",
+    "not_in_source",
+    "position_only"
+   ],
+   "basis": "Page text: in the supra-inguinal view the deep circumflex iliac artery lies superficial to the fascia iliaca, 1 to 2 cm above the inguinal ligament. The source model has no such vessel. One marker is placed in the AIIS plane, 2 mm superficial to the display fascia sheet, 15 mm cranial to the ligament crossing. No course is drawn."
+  }
+ ],
+ "checks": [
+  {
+   "id": "femoral_in_groove",
+   "nerve": "Femoral nerve",
+   "path_origin": "corrected",
+   "expect": "inside psoas above, then in the groove between psoas and iliacus, deep to the fascia iliaca",
+   "found": {
+    "inside_psoas_z": [
+     1042.8,
+     937.4
+    ],
+    "leaves_psoas": {
+     "z": 933.0,
+     "offset_from_psoas_centre_mm": [
+      -24.0,
+      -8.8
+     ],
+     "side": "anterolateral",
+     "note": "x negative = lateral (right side), y negative = anterior"
+    },
+    "in_groove_z": [
+     892.9,
+     816.2
+    ],
+    "deep_to_display_sheet": {
+     "samples": 216,
+     "offset_mm": {
+      "min": -3.31,
+      "max": -1.18
+     },
+     "all_deep": true,
+     "not_under_sheet": {
+      "samples": 0,
+      "z": null,
+      "note": "these samples lie beyond the edge of the source sheet, so there is no sheet over them"
+     }
+    },
+    "branches_first_12mm": {
+     "samples": 26,
+     "offset_mm": [
+      -1.56,
+      3.77
+     ],
+     "share_deep": 0.42,
+     "note": "saphenous nerve and anterior cutaneous branches, first 12 mm from the trunk, measured only: where the offset is positive the branch path lies in front of the sheet from its origin (the sheet was not lifted over them)"
+    }
+   },
+   "result": "pass"
+  },
+  {
+   "id": "femoral_lateral_to_artery",
+   "nerve": "Femoral nerve",
+   "expect": "lateral to the femoral artery at and below the inguinal ligament (SOURCE.md section 7 fault: the uncorrected source swaps them below the ligament)",
+   "found": {
+    "closest_to_ligament": {
+     "z": 832.6,
+     "ligament_mm": 10.9
+    },
+    "artery_dx_mm": [
+     -12.7,
+     -12.6,
+     -12.7,
+     -13.4,
+     -13.4,
+     -12.2,
+     -10.3,
+     -9.2,
+     -9.3
+    ],
+    "vein_dx_mm": [
+     -21.1,
+     -21.5,
+     -21.7,
+     -23.1,
+     -23.0,
+     -21.3,
+     -20.0,
+     -19.2,
+     -19.0
+    ],
+    "levels_z": [
+     840.4,
+     832.6,
+     824.7,
+     816.2,
+     808.9,
+     802.1,
+     794.8,
+     787.2,
+     779.8
+    ],
+    "note": "dx = nerve x minus vessel x at the same level; negative = nerve lateral (right limb)"
+   },
+   "result": "pass"
+  },
+  {
+   "id": "vessels_superficial_to_fascia",
+   "nerve": null,
+   "expect": "the femoral vessels lie superficial to (outside) the fascia iliaca at and below the inguinal ligament",
+   "found": {
+    "artery": {
+     "samples": 72,
+     "offset_mm": [
+      0.3,
+      12.9
+     ],
+     "nearest_sheet_mm": 0.3,
+     "share_superficial": 1.0,
+     "radius_mm": 4.5,
+     "share_whole_tube_clear": 0.67,
+     "tube_cuts_sheet_z": [
+      853.2,
+      793.0
+     ]
+    },
+    "vein": {
+     "samples": 57,
+     "offset_mm": [
+      9.1,
+      18.4
+     ],
+     "nearest_sheet_mm": 11.5,
+     "share_superficial": 1.0
+    },
+    "note": "offset = signed distance from the display sheet along its outward normal, vessel centre line, femoral artery and vein from their start at the ligament down to 30 mm below the femoral head centre"
+   },
+   "result": "pass"
+  },
+  {
+   "id": "lfcn_to_asis",
+   "nerve": "Lateral femoral cutaneous nerve",
+   "path_origin": "corrected",
+   "expect": "leaves psoas laterally, crosses iliacus deep to the fascia, passes under the inguinal ligament near the ASIS",
+   "found": {
+    "leaves_psoas": {
+     "z": 950.1,
+     "offset_from_psoas_centre_mm": [
+      -25.7,
+      -3.0
+     ],
+     "side": "lateral",
+     "note": "x negative = lateral (right side), y negative = anterior"
+    },
+    "on_iliacus_z": [
+     937.9,
+     909.2
+    ],
+    "ligament_passage": {
+     "p": [
+      -104.2,
+      -152.7,
+      889.0
+     ],
+     "ligament_mm": 1.1,
+     "medial_to_asis_mm": 10.6,
+     "from_asis_mm": 16.8,
+     "note": "model measurement for checking only; not for display"
+    },
+    "deep_to_display_sheet": {
+     "samples": 110,
+     "offset_mm": {
+      "min": -3.19,
+      "max": -0.9
+     },
+     "all_deep": true,
+     "not_under_sheet": {
+      "samples": 0,
+      "z": null,
+      "note": "these samples lie beyond the edge of the source sheet, so there is no sheet over them"
+     }
+    }
+   },
+   "result": "pass"
+  },
+  {
+   "id": "obturator_medial",
+   "nerve": "Obturator nerve",
+   "path_origin": "source",
+   "expect": "leaves psoas medially and runs on the pelvic side wall, outside the fascia iliaca compartment, to the obturator canal",
+   "found": {
+    "leaves_psoas": {
+     "z": 908.5,
+     "offset_from_psoas_centre_mm": [
+      4.8,
+      18.7
+     ],
+     "side": "posteromedial",
+     "note": "x negative = lateral (right side), y negative = anterior"
+    },
+    "end": [
+     -39.5,
+     -112.4,
+     821.1
+    ],
+    "end_to_hip_bone_mm": 2.2,
+    "end_to_obturator_artery_mm": 3.6,
+    "below_exit_sheet": [
+     {
+      "z": 1031.8,
+      "sheet_side": -0.9,
+      "sheet_dist": 0.9,
+      "psoas": 6.3
+     },
+     {
+      "z": 1023.8,
+      "sheet_side": 2.4,
+      "sheet_dist": 2.4,
+      "psoas": 4.1
+     },
+     {
+      "z": 1014.8,
+      "sheet_side": 0.3,
+      "sheet_dist": 0.3,
+      "psoas": 1.2
+     },
+     {
+      "z": 948.7,
+      "sheet_side": -3.4,
+      "sheet_dist": 3.4,
+      "psoas": 0.2
+     },
+     {
+      "z": 940.1,
+      "sheet_side": 3.0,
+      "sheet_dist": 3.9,
+      "psoas": 1.0
+     },
+     {
+      "z": 932.3,
+      "sheet_side": 8.5,
+      "sheet_dist": 8.5,
+      "psoas": 0.8
+     },
+     {
+      "z": 908.5,
+      "sheet_side": 0.2,
+      "sheet_dist": 0.2,
+      "psoas": 1.0
+     },
+     {
+      "z": 900.9,
+      "sheet_side": 2.8,
+      "sheet_dist": 2.8,
+      "psoas": 3.4
+     }
+    ]
+   },
+   "result": "pass"
+  },
+  {
+   "id": "genitofemoral_on_psoas",
+   "nerve": "Genitofemoral nerve",
+   "path_origin": "source",
+   "expect": "pierces psoas and comes out on its front surface",
+   "found": {
+    "leaves_psoas": {
+     "z": 977.9,
+     "offset_from_psoas_centre_mm": [
+      -6.4,
+      -26.1
+     ],
+     "side": "anterior",
+     "note": "x negative = lateral (right side), y negative = anterior"
+    },
+    "rows": [
+     {
+      "z": 1045.4,
+      "psoas": 2.1,
+      "y": -74.0
+     },
+     {
+      "z": 1037.7,
+      "psoas": 0.9,
+      "y": -73.9
+     },
+     {
+      "z": 1029.0,
+      "psoas": -0.6,
+      "y": -74.5
+     },
+     {
+      "z": 1021.1,
+      "psoas": -1.9,
+      "y": -77.7
+     },
+     {
+      "z": 1012.8,
+      "psoas": -5.1,
+      "y": -82.9
+     },
+     {
+      "z": 1006.0,
+      "psoas": -7.9,
+      "y": -88.5
+     },
+     {
+      "z": 999.6,
+      "psoas": -8.4,
+      "y": -94.7
+     },
+     {
+      "z": 992.6,
+      "psoas": -3.6,
+      "y": -101.7
+     },
+     {
+      "z": 986.0,
+      "psoas": -0.2,
+      "y": -107.7
+     },
+     {
+      "z": 977.9,
+      "psoas": 2.6,
+      "y": -113.3
+     },
+     {
+      "z": 970.0,
+      "psoas": 5.6,
+      "y": -117.3
+     }
+    ]
+   },
+   "result": "pass"
+  },
+  {
+   "id": "source_external_iliac_artery_in_psoas",
+   "nerve": null,
+   "expect": "the external iliac artery lies on the medial border of psoas, outside the muscle and outside the fascia iliaca",
+   "found": {
+    "artery_centre_to_psoas_surface_mm": [
+     -5.4,
+     2.6
+    ],
+    "artery_radius_mm": [
+     4.5,
+     5.8
+    ],
+    "share_of_centre_line_inside_psoas": 0.4,
+    "share_of_tube_cutting_psoas": 1.0,
+    "z": [
+     938.5,
+     853.2
+    ],
+    "offset_from_display_sheet_mm": [
+     -6.5,
+     1.8
+    ],
+    "vein_centre_to_psoas_surface_mm": [
+     5.8,
+     13.0
+    ],
+    "note": "negative = inside the psoas mesh. The path is origin \"source\" in the curated file: it has not been moved. Drawn at its radius the artery tube is sunk into psoas and cuts the fascia sheet."
+   },
+   "result": "source fault recorded"
+  },
+  {
+   "id": "source_vessel_tubes_touch_ligament",
+   "nerve": null,
+   "expect": "the femoral artery and vein pass under the inguinal ligament without cutting it",
+   "found": {
+    "vein_tube_to_ligament_mm": -3.0,
+    "artery_tube_to_ligament_mm": -0.9,
+    "vein_overlap_z": [
+     825.1,
+     811.5
+    ],
+    "artery_overlap_z": [
+     824.1,
+     818.4
+    ],
+    "note": "distance from the vessel centre line to the ligament mesh minus the vessel radius; negative = the tube drawn at its stored radius cuts into the ligament mesh. Paths are origin \"source\": not moved."
+   },
+   "result": "source fault recorded"
+  },
+  {
+   "id": "source_femoral_vein_in_pectineus",
+   "nerve": null,
+   "expect": "the femoral vein lies on pectineus, outside the muscle",
+   "found": {
+    "vein_centre_to_pectineus_surface_mm": [
+     -2.4,
+     20.8
+    ],
+    "vein_radius_mm": 4.84,
+    "share_of_centre_line_inside": 0.53,
+    "inside_z": [
+     811.5,
+     780.6
+    ],
+    "tube_cuts_muscle_z": [
+     820.2,
+     780.6
+    ],
+    "artery_centre_to_pectineus_surface_mm": [
+     -0.6,
+     29.6
+    ],
+    "note": "negative = inside the pectineus mesh; from the ligament down to 40 mm below the femoral head centre. Paths are origin \"source\": not moved."
+   },
+   "result": "source fault recorded"
+  },
+  {
+   "id": "source_femoral_faults",
+   "nerve": "Femoral nerve (uncorrected source path; NOT shipped)",
+   "expect": "record of what is wrong in the source, so it is not passed on",
+   "found": {
+    "inside_psoas_levels": 2,
+    "levels": 62,
+    "artery_dx_mm": [
+     -12.6,
+     -12.8,
+     -12.8,
+     -11.2,
+     -7.2,
+     -2.0,
+     2.8,
+     6.5,
+     8.7
+    ],
+    "levels_z": [
+     840.7,
+     833.1,
+     824.3,
+     816.3,
+     808.4,
+     800.4,
+     792.4,
+     783.5,
+     775.5
+    ],
+    "first_level_medial_to_artery": 792.4
+   },
+   "result": "source fault recorded"
+  },
+  {
+   "id": "source_lfcn_faults",
+   "nerve": "Lateral femoral cutaneous nerve (uncorrected source path; NOT shipped)",
+   "expect": "record of what is wrong in the source",
+   "found": {
+    "max_off_iliacus_mm": 26.0,
+    "levels": 69
+   },
+   "result": "source fault recorded"
+  }
+ ],
+ "paths": {
+  "file": "paths_fi_r.json",
+  "nerves": [
+   {
+    "n": "Femoral nerve",
+    "k": "nerve",
+    "role": "target",
+    "origin": "corrected",
+    "flags": [
+     "review"
+    ],
+    "lines": 3,
+    "points": 171
+   },
+   {
+    "n": "Lateral femoral cutaneous nerve",
+    "k": "nerve",
+    "role": "target",
+    "origin": "corrected",
+    "flags": [
+     "review"
+    ],
+    "lines": 3,
+    "points": 195
+   },
+   {
+    "n": "Obturator nerve",
+    "k": "nerve",
+    "role": "target",
+    "origin": "source",
+    "flags": [],
+    "lines": 3,
+    "points": 147
+   },
+   {
+    "n": "Anterior branch of obturator nerve",
+    "k": "branch",
+    "role": "context",
+    "origin": "corrected",
+    "flags": [],
+    "lines": 1,
+    "points": 73
+   },
+   {
+    "n": "Posterior branch of obturator nerve",
+    "k": "branch",
+    "role": "context",
+    "origin": "corrected",
+    "flags": [],
+    "lines": 1,
+    "points": 49
+   },
+   {
+    "n": "Genitofemoral nerve",
+    "k": "nerve",
+    "role": "context",
+    "origin": "source",
+    "flags": [],
+    "lines": 2,
+    "points": 38
+   },
+   {
+    "n": "Femoral branch of genitofemoral nerve",
+    "k": "branch",
+    "role": "context",
+    "origin": "corrected",
+    "flags": [
+     "review"
+    ],
+    "lines": 2,
+    "points": 110
+   },
+   {
+    "n": "Genital branch of genitofemoral nerve",
+    "k": "branch",
+    "role": "context",
+    "origin": "corrected",
+    "flags": [
+     "review"
+    ],
+    "lines": 1,
+    "points": 73
+   },
+   {
+    "n": "Ilio-inguinal nerve",
+    "k": "nerve",
+    "role": "context",
+    "origin": "corrected",
+    "flags": [
+     "review"
+    ],
+    "lines": 1,
+    "points": 157
+   },
+   {
+    "n": "Iliohypogastric nerve",
+    "k": "nerve",
+    "role": "context",
+    "origin": "source",
+    "flags": [],
+    "lines": 2,
+    "points": 74
+   },
+   {
+    "n": "Saphenous nerve",
+    "k": "nerve",
+    "role": "context",
+    "origin": "corrected",
+    "flags": [
+     "review"
+    ],
+    "lines": 4,
+    "points": 280
+   },
+   {
+    "n": "Anterior cutaneous branches of femoral nerve",
+    "k": "branch",
+    "role": "context",
+    "origin": "corrected",
+    "flags": [],
+    "lines": 1,
+    "points": 61
+   },
+   {
+    "n": "Accessory obturator nerve",
+    "k": "nerve",
+    "role": "context",
+    "origin": "constructed",
+    "flags": [
+     "radius_nominal",
+     "variant",
+     "review",
+     "schematic_origin"
+    ],
+    "lines": 1,
+    "points": 140
+   },
+   {
+    "n": "Articular branches of femoral nerve to hip joint (high branches)",
+    "k": "nerve",
+    "role": "context",
+    "origin": "constructed",
+    "flags": [
+     "radius_nominal",
+     "review",
+     "schematic_origin"
+    ],
+    "lines": 1,
+    "points": 62
+   },
+   {
+    "n": "Lumbar nerve root stubs",
+    "k": "root",
+    "role": "context",
+    "origin": "source",
+    "flags": [
+     "stub",
+     "review",
+     "not_curated"
+    ],
+    "lines": 5,
+    "points": 89
+   }
+  ],
+  "vessels": [
+   {
+    "n": "External iliac artery",
+    "k": "artery",
+    "role": "landmark",
+    "origin": "source",
+    "flags": [],
+    "lines": 1,
+    "points": 37
+   },
+   {
+    "n": "External iliac vein",
+    "k": "vein",
+    "role": "landmark",
+    "origin": "source",
+    "flags": [],
+    "lines": 1,
+    "points": 25
+   },
+   {
+    "n": "Femoral artery",
+    "k": "artery",
+    "role": "landmark",
+    "origin": "source",
+    "flags": [],
+    "lines": 1,
+    "points": 181
+   },
+   {
+    "n": "Femoral vein",
+    "k": "vein",
+    "role": "landmark",
+    "origin": "source",
+    "flags": [],
+    "lines": 1,
+    "points": 169
+   },
+   {
+    "n": "Deep femoral artery",
+    "k": "artery",
+    "role": "context",
+    "origin": "source",
+    "flags": [],
+    "lines": 1,
+    "points": 97
+   },
+   {
+    "n": "Lateral circumflex femoral artery",
+    "k": "artery",
+    "role": "context",
+    "origin": "corrected",
+    "flags": [],
+    "lines": 2,
+    "points": 122
+   },
+   {
+    "n": "Medial circumflex femoral artery",
+    "k": "artery",
+    "role": "context",
+    "origin": "source",
+    "flags": [],
+    "lines": 1,
+    "points": 133
+   },
+   {
+    "n": "Superficial epigastric artery",
+    "k": "artery",
+    "role": "context",
+    "origin": "source",
+    "flags": [],
+    "lines": 2,
+    "points": 170
+   },
+   {
+    "n": "Obturator artery",
+    "k": "artery",
+    "role": "context",
+    "origin": "source",
+    "flags": [],
+    "lines": 1,
+    "points": 73
+   },
+   {
+    "n": "Common iliac artery",
+    "k": "artery",
+    "role": "context",
+    "origin": "source",
+    "flags": [
+     "not_curated"
+    ],
+    "lines": 1,
+    "points": 25
+   },
+   {
+    "n": "Common iliac vein",
+    "k": "vein",
+    "role": "context",
+    "origin": "source",
+    "flags": [
+     "not_curated"
+    ],
+    "lines": 1,
+    "points": 13
+   },
+   {
+    "n": "Internal iliac artery",
+    "k": "artery",
+    "role": "context",
+    "origin": "source",
+    "flags": [
+     "not_curated"
+    ],
+    "lines": 1,
+    "points": 25
+   },
+   {
+    "n": "Inferior epigastric artery",
+    "k": "artery",
+    "role": "context",
+    "origin": "source",
+    "flags": [
+     "not_curated"
+    ],
+    "lines": 1,
+    "points": 121
+   },
+   {
+    "n": "Inferior epigastric vein",
+    "k": "vein",
+    "role": "context",
+    "origin": "source",
+    "flags": [
+     "not_curated"
+    ],
+    "lines": 1,
+    "points": 121
+   },
+   {
+    "n": "Iliolumbar artery",
+    "k": "artery",
+    "role": "context",
+    "origin": "source",
+    "flags": [
+     "not_curated"
+    ],
+    "lines": 1,
+    "points": 25
+   },
+   {
+    "n": "Iliacus branch of iliolumbar artery",
+    "k": "artery",
+    "role": "context",
+    "origin": "source",
+    "flags": [
+     "not_curated"
+    ],
+    "lines": 1,
+    "points": 133
+   }
+  ]
+ },
+ "unresolved": [
+  {
+   "id": "lumbar_plexus_in_psoas",
+   "what": "Anterior rami of L1 to L4 and the lumbar plexus inside psoas, and the lumbosacral trunk",
+   "why": "not in the source: it draws each lumbar root only as a stub from the cord to just outside its foramen",
+   "action": "not drawn; the stubs are supplied flagged (Lumbar nerve root stubs)"
+  },
+  {
+   "id": "dcia",
+   "what": "Deep circumflex iliac artery",
+   "why": "not in the source model",
+   "action": "one position marker in the AIIS plane, tagged schematic; no course drawn"
+  },
+  {
+   "id": "femoral_sheath",
+   "what": "Femoral sheath, lacunar ligament, peritoneum",
+   "why": "no mesh in the source (label lines only)",
+   "action": "not drawn"
+  },
+  {
+   "id": "bow_tie_fasciae",
+   "what": "The separate fascial layers of the bow tie (the knot where the internal oblique and sartorius fasciae meet)",
+   "why": "not modelled as such; the muscles and the fascia lata are real meshes",
+   "action": "the true cut shows the muscles; the knot is not marked"
+  },
+  {
+   "id": "accessory_obturator",
+   "what": "Accessory obturator nerve",
+   "why": "not in the source; the curated file holds a CONSTRUCTED path (a variant, present in a minority)",
+   "action": "supplied flagged constructed/variant/schematic_origin: draw dashed or leave out"
+  },
+  {
+   "id": "femoral_articular",
+   "what": "Articular branches of the femoral nerve to the hip",
+   "why": "not in the source; curated file holds a constructed path",
+   "action": "supplied flagged constructed: draw dashed or leave out"
+  },
+  {
+   "id": "pubic_tubercle",
+   "what": "Pubic tubercle position",
+   "why": "this hip bone mesh has no distinct tubercle; the ligament attachment and the atlas label pointer differ",
+   "action": "landmark flagged check with both candidates"
+  },
+  {
+   "id": "fascia_extent",
+   "what": "True extent and attachments of the fascia iliaca",
+   "why": "the source sheet is a coarse artist's surface; its outline was kept and never extended",
+   "action": "display copy tagged derived, illustrative"
+  },
+  {
+   "id": "abdominal_wall_fibres",
+   "what": "Fibre fields for external oblique, internal oblique and transversus abdominis in the main fibre set",
+   "why": "left to the abdominal build (media/model3d/abdo/fibre holds them) to avoid two different fibre sets for one muscle",
+   "action": "their true cuts are in cuts.json; in 3D draw them from the abdominal pack or as plain ghosts from the site buffers"
+  },
+  {
+   "id": "vessel_tubes",
+   "what": "External iliac artery sunk in psoas, femoral vein sunk in pectineus, vein and artery tubes cutting the inguinal ligament",
+   "why": "the source centre lines lie in or on those meshes; the paths are origin \"source\" in the curated file",
+   "action": "not moved here (see checks source_*); needs the lead's curation"
+  },
+  {
+   "id": "femoral_branch_origins",
+   "what": "First part of the saphenous nerve and the anterior cutaneous branches",
+   "why": "their corrected paths start up to 3.8 mm in front of the display fascia sheet; lifting the sheet over them made a spike beside the artery",
+   "action": "left as they are; measured in check femoral_in_groove"
+  },
+  {
+   "id": "quadratus_lumborum_two_sets",
+   "what": "Quadratus lumborum fibre field",
+   "why": "the main fibre set (contact-rule harmonic field, added here) and the abdominal pack (relief-based) each hold one",
+   "action": "use one per scene; never mix"
+  },
+  {
+   "id": "fma_missing",
+   "what": "FMA ids for coccyx, pubic symphysis, ligaments, capsule, fascia sheets, quadratus lumborum, internal oblique, transversus abdominis",
+   "why": "no matching English name in the BodyParts3D 4.0 file headers",
+   "action": "left empty; none typed from memory"
+  },
+  {
+   "id": "child",
+   "what": "Child anatomy",
+   "why": "there is no paediatric geometry; this is the adult model",
+   "action": "label it \"Adult anatomy model\"; never scale it and call it a child"
+  },
+  {
+   "id": "probe_marker",
+   "what": "Probe marker side and screen left/right",
+   "why": "not stated in the sources",
+   "action": "u axes are a drawing convention only"
+  }
+ ],
+ "loading": "meshes.bin: for mesh m, positions = new Float32Array(buf, m.pos_offset, m.vert_count * 3) (site mm), indices = new Uint16Array(buf, m.idx_offset, m.tri_count * 3) (Uint32Array when idx_type is \"u32\"); compute normals in the engine. The display fascia (id fascia_iliaca_r) also has per-vertex Float32 attributes in m.attrs (gap, d_infra, d_supra). Muscles: loadMuscleFibre(site_name) from the main fibre set, as the PENG scene does. Paths: paths_fi_r.json has the plexus file shape (nerves/vessels with n, k, l); draw origin \"corrected\" flagged and \"constructed\" dashed. Cuts: cuts.json, per plane, outlines in plane (u, v) mm.",
+ "sha256": {
+  "meshes.bin": "bc9eb7932de7bd2b9302786b770da8bcb5d97d443572ba80353671a1fa875b69",
+  "paths_fi_r.json": "f3c57447174685dbcb3d09629b84b85b4dfa5e805b3d7662d39c526df2515865",
+  "cuts.json": "65896a50b11d0b1359586d2f429e7978fda254387a75020bc015863776d2624a"
+ },
+ "bytes": {
+  "meshes.bin": 1525976,
+  "paths_fi_r.json": 114410,
+  "cuts.json": 162833,
+  "fi.json": 79899,
+  "total": 1883118
+ }
+}
