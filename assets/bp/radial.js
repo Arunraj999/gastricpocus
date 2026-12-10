@@ -342,3 +342,35 @@
       note: NOTE }
   };
 })();
+
+/* ---- v100 virtual nerve stimulator records (added 10 December 2026). Whole-block registries radial_arm and radial_elbow get a stim object
+   keyed by shape id (rn) with the block-level fields beside it; radial_forearm and radial_wrist are blocks of the sensory superficial branch and
+   carry a block-level record with none: true (stim-format.md sections 3 and 4). Reference numbers (ref:N) are those on radial-nerve.html:
+   3 Sehmbi 2015, 34 Bigeleisen 2009, 35 Perlas 2006. Named sources beyond the page are given in full (block-check source verification,
+   7 December 2026, record radial-nerve.html). Thresholds are a teaching model. Draft awaiting clinical sign-off by Dr Arun Mohanraj. */
+(function () {
+  var P = (window.NORA_BP = window.NORA_BP || {}); if (!P.radial_arm) return;
+  var ROOTS = "Roots: standard anatomy (Gray's Anatomy) and the NORA² 3D model muscle table (media/model3d/model.json, table MT)";
+  var NEAL = { short: "Neal 2009", cite: "Neal JM, Gerancher JC, Hebl JR, Ilfeld BM, McCartney CJL, Franco CD, Hogan QH. Upper extremity regional anesthesia: essentials of our current understanding, 2008. Reg Anesth Pain Med 2009; 34: 134-70.", url: "https://doi.org/10.1097/AAP.0b013e31819624eb" };
+  var NBE = { short: "nerveblocks.co.uk, elbow page (Cambridge Anaesthetics)", cite: "Cambridge Anaesthetics. Advanced nerve blocks: elbow block (reached from nerveblocks.co.uk; dated 2009). Stimulator at 0.5 mA; radial: finger extension; median: finger flexion and wrist flexion; ulnar: finger flexion on the ulnar side and ulnar deviation of the wrist; no twitch below 0.2 mA. Read 7 Dec 2026 for verification only.", url: "http://www.cambridgeorthopaedics.com/cambridgeanaesthetics/advancednerveblocks/Elbow%20block.htm" };
+  var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. No threshold study exists at this nerve; the 0.2 mA warning was measured at the trunks (ref 34).";
+  function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: THR, responses: responses, sources: sources }; }
+  var NOTE = "A stimulator response is described for the arm only: thumb and finger extension below the spiral groove or at the elbow (ref 3); finger extension at the elbow (nerveblocks.co.uk); wrist and finger extension as the hallmark of radial nerve stimulation in general (Neal 2009). The stimulator is set at 0.5 mA from the start for elbow blocks and the current reduced so that there is no twitch below 0.2 mA (nerveblocks.co.uk). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz. No twitch does not prove distance (ref 35).";
+  var RESP = [
+    { movement: "Finger and thumb extension", muscles: "extensor digitorum, extensor pollicis longus", nerve: "radial nerve (posterior interosseous)", roots: "C7, C8 (T1)", acceptable: true, move: "fingerext", sketch: "fingerext",
+      note: "Thumb and finger extension is the response named for a block in the arm (ref 3); finger extension at the elbow (nerveblocks.co.uk)." },
+    { movement: "Wrist extension", muscles: "extensor carpi radialis longus and brevis", nerve: "radial nerve", roots: "C6, C7", acceptable: true, move: "wristext", sketch: "wristext",
+      note: "Wrist and finger extension is the hallmark of radial nerve stimulation in general (Neal 2009); not named for this block by ref 3." }
+  ];
+  P.radial_arm.stim = { start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: NOTE + " In the spiral groove the branches to triceps have usually already left (page text), so the elbow does not extend.",
+    sources: ["ref:3", "ref:34", "ref:35", NBE, NEAL],
+    rn: rec(RESP, ["ref:3", NBE, NEAL, ROOTS]) };
+  P.radial_elbow.stim = { start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: NOTE + " Above the elbow triceps is no longer supplied, so the response is in the wrist, fingers and thumb.",
+    sources: ["ref:3", "ref:34", "ref:35", NBE, NEAL],
+    rn: rec(JSON.parse(JSON.stringify(RESP)), ["ref:3", NBE, NEAL, ROOTS]) };
+  var NONE_NOTE = "The superficial branch of the radial nerve carries no motor fibres, so a nerve stimulator gives no twitch here; the block is guided by ultrasound, or by landmarks at the wrist (page text). The muscles the deep branch supplies lie in the forearm, out of reach of this injection.";
+  if (P.radial_forearm) P.radial_forearm.stim = { none: true, compartment: "the plane under brachioradialis, beside the superficial branch on the side away from the radial artery", muscles_affected: [], note: NONE_NOTE + " Brachioradialis, flexor carpi radialis and flexor pollicis longus surround the plane: a twitch in one of them would be direct muscle stimulation, meaning the tip is in muscle, not in the plane.", sources: ["ref:3", "Roots: the superficial branch carries C6 to C8 sensory fibres (standard anatomy, Gray's Anatomy)"] };
+  if (P.radial_wrist) P.radial_wrist.stim = { none: true, compartment: "the subcutaneous fat at the wrist, beneath the cephalic vein and superficial to the deep fascia, beside the branches of the superficial radial nerve", muscles_affected: [], note: NONE_NOTE + " Only tendons lie beneath: there is no muscle here to twitch.", sources: ["ref:3", "Roots: the superficial branch carries C6 to C8 sensory fibres (standard anatomy, Gray's Anatomy)"] };
+})();

@@ -192,3 +192,22 @@
       cites: { derm: [18, 19] }, note: NOTE }
   };
 })();
+
+/* ---- v100 virtual nerve stimulator records (added 10 December 2026). Both blocks in this file are blocks of sensory nerves: no motor response
+   is sought, so each carries a block-level record with none: true (stim-format.md section 3); the engine then shows "No motor response is sought
+   for this block", the compartment the needle enters and the muscles affected, and disables the stimulator. Reference numbers (ref:N) are those
+   on intercostobrachial.html: 7 Seyed Siamdoust 2023. The wording repeats the page's "Needle path and nerve stimulator" section and the registry's
+   stimNote. Draft awaiting clinical sign-off by Dr Arun Mohanraj. */
+(function () {
+  var P = (window.NORA_BP = window.NORA_BP || {});
+  if (P.icbn) P.icbn.stim = { none: true,
+    compartment: "the fat beneath the axillary fascia, on the anterior surface of the conjoint tendon of latissimus dorsi and teres major, beside the intercostobrachial nerve",
+    muscles_affected: [],
+    note: "The intercostobrachial nerve (T2, with the medial cutaneous nerve of the arm) is sensory: there is no twitch to seek, and the published techniques use ultrasound alone (ref 7, page text). The nearest motor nerves, the radial and ulnar nerves, lie deeper in the axilla and are not drawn in this scene. A twitch of latissimus dorsi or teres major would be direct muscle stimulation, meaning the tip has entered the conjoint tendon.",
+    sources: ["ref:7", "Roots: standard anatomy (Gray's Anatomy)"] };
+  if (P.mcnarm) P.mcnarm.stim = { none: true,
+    compartment: "the groove between the anterior muscles and triceps, beneath the brachial fascia, beside the basilic vein and the medial cutaneous nerve of the forearm",
+    muscles_affected: [],
+    note: "The medial cutaneous nerve of the forearm (C8, T1) is sensory: there is no twitch to seek, and the published techniques use ultrasound alone (page text). The median and ulnar nerves lie deeper, towards the brachial artery: a twitch of the wrist and finger flexors (median) or of the small muscles of the hand (ulnar) would mean the tip has gone too deep. Withdraw towards the vein.",
+    sources: ["Roots: standard anatomy (Gray's Anatomy)"] };
+})();

@@ -17,6 +17,31 @@
   var ALTS = [["paedtap", "TAP"], ["paedrsb", "Rectus sheath"], ["paedilih", "Ilioinguinal"], ["paedql", "Quadratus lumborum"]];
   var RECLAB = { strong: ["Named in the technique", "technique"], weak: ["Worth finding", "worth finding"] };
   var STIM = "A nerve stimulator has no role. These are plane blocks, or blocks of small sensory nerves, and the end point is the spread of fluid seen on the screen.";
+  /* v100 virtual nerve stimulator (engine blockplayer.js v100; format docs/nora2-ai/blockplayer/stim-format.md): block-level records only, because these are
+     plane blocks and no twitch is sought. The engine shows "No motor response is sought for this block" with the compartment and the muscles, and keeps the
+     stimulator symbol disabled. Reference numbers are those on paediatric-abdominal-wall.html. Draft awaiting clinical sign-off by Dr Arun Mohanraj (10 December 2026). */
+  var ROOTS = "Roots and muscle supply: standard anatomy (Gray's Anatomy)";
+  var NOTWITCH = "No twitch is sought: a plane block, placed by watching the fluid spread on the screen. No paediatric study read for this page used a nerve stimulator. ";
+  var TAP_STIM = { none: true,
+    compartment: "the transversus abdominis plane: between internal oblique and transversus abdominis, in the mid-axillary line (lateral TAP block, ASRA-ESRA nomenclature, ref 16)",
+    muscles_affected: ["External oblique", "Internal oblique", "Transversus abdominis", "Rectus abdominis: the T10 to T12 segments of these muscles, through the anterior rami that run in the plane"],
+    note: NOTWITCH + "The landmark TAP block relied on feeling two losses of resistance instead. The anterior rami of T10 to T12 in the plane carry the motor supply of the abdominal wall muscles at those segments as well as the skin; the cited studies measured pain relief, not abdominal wall weakness (refs 14, 4). Stimulating a nerve in the plane would twitch the abdominal wall at that segment, but this is not used to place the block. Roots: T10 to T12, from the technique and standard anatomy.",
+    sources: ["ref:16", "ref:1", "ref:5", "ref:14", "ref:4", ROOTS] };
+  var RSB_STIM = { none: true,
+    compartment: "the posterior rectus sheath: between rectus abdominis and the posterior layer of its sheath, beside the umbilicus (ASRA-ESRA nomenclature, ref 16)",
+    muscles_affected: ["Rectus abdominis: the T9 to T11 segments beside the umbilicus, through the lower intercostal nerves that cross the sheath"],
+    note: NOTWITCH + "The landmark block relied on feeling the needle pass the anterior sheath and stop on the posterior sheath; with ultrasound the end point is the muscle lifting off the posterior sheath (ref 9). The anterior cutaneous branches of T9 to T11 cross the sheath to the skin, and the same nerves supply rectus abdominis segmentally; weakness was not measured in the cited studies (refs 14, 4). Roots: T9 to T11 at the umbilicus, from the page and standard anatomy.",
+    sources: ["ref:16", "ref:9", "ref:1", "ref:14", "ref:4", ROOTS] };
+  var ILIH_STIM = { none: true,
+    compartment: "the plane between internal oblique and transversus abdominis, medial to the anterior superior iliac spine, where the ilioinguinal and iliohypogastric nerves lie (ASRA-ESRA nomenclature, ref 16)",
+    muscles_affected: ["Lowest fibres of internal oblique and transversus abdominis (L1, through the iliohypogastric and ilioinguinal nerves)"],
+    note: NOTWITCH + "The older landmark block relied on a fascial click. The two nerves are mainly sensory, to the groin and the skin above the inguinal ligament; they also carry the motor supply of the lowest fibres of internal oblique and transversus abdominis (standard anatomy). Quadriceps weakness after the block is a complication, not an effect of the block: the fluid has reached the femoral nerve, for example after an injection into iliacus; leg weakness followed 8.8% of landmark blocks (ref 24). Roots: L1, with a contribution from T12, from standard anatomy.",
+    sources: ["ref:16", "ref:8", "ref:20", "ref:24", ROOTS] };
+  var QL_STIM = { none: true,
+    compartment: "the plane deep to the aponeurosis of transversus abdominis at the anterolateral border of quadratus lumborum, superficial to the transversalis fascia (lateral quadratus lumborum block, ASRA-ESRA nomenclature, ref 16)",
+    muscles_affected: ["External oblique, internal oblique, transversus abdominis and rectus abdominis at the T10 to L1 segments, through the subcostal, iliohypogastric and ilioinguinal nerves"],
+    note: NOTWITCH + "There is no landmark version of this block. Quadratus lumborum itself (T12 to L4, from standard anatomy) is the landmark, not a target. Quadriceps weakness after the block is a complication from spread to the lumbar plexus, reported mainly with the anterior approach: 29.6% after a transmuscular block and 3.7% after injection into the muscle (ref 25); the lateral approach drawn here gives a more limited, mainly somatic spread (ref 1). Roots: T10 to L1, from the page and standard anatomy.",
+    sources: ["ref:16", "ref:1", "ref:25", "ref:29", ROOTS] };
   var PRESS = "No study has measured opening injection pressure at these nerves in children";
   var REFUSE = "No study has measured opening injection pressure at these nerves in children. Withdraw slightly until the tip lies beside the nerve, not against it.";
   var CONS = "No consensus list of structures exists for these blocks in children. These are the structures named in the techniques cited on this page.";
@@ -46,7 +71,7 @@
       alts: ALTS, altLabel: "Block",
       entry: [640, 52], target: [tx, ty], mm: 0.039, ori: ["Posterior", "Anterior"],
       scanTitle: "Schematic of the lateral abdominal wall, neonate about 2.4 kg: mid-axillary line, transverse, 25 mm linear probe",
-      recLab: RECLAB, injScale: 0.2, noStim: 1, no3d: 1, stimNote: STIM + " The landmark TAP block relied on feeling two losses of resistance instead.", pressNote: PRESS,
+      recLab: RECLAB, injScale: 0.2, noStim: 1, no3d: 1, stimNote: STIM + " The landmark TAP block relied on feeling two losses of resistance instead.", stim: TAP_STIM, pressNote: PRESS,
       dopNote: "Scan the needle path in colour before the needle goes in. No named vessel lies in this view, but in 1,994 TAP blocks in children blood was aspirated once before injection.",
       fascia: [
         { id: "inv", n: "Fascia between external and internal oblique", d: line(INV, 0, 640), t: "The first layer that gives. In the landmark block this is the first of two losses of resistance." },
@@ -146,7 +171,7 @@
       alts: ALTS, altLabel: "Block",
       entry: [640, 54], target: [tx, ty], mm: 0.039, ori: ["Medial: towards the linea alba", "Lateral"],
       scanTitle: "Schematic of the rectus sheath just lateral to the umbilicus, small infant about 2.2 kg: transverse, 25 mm linear probe",
-      recLab: RECLAB, injScale: 0.1, noStim: 1, no3d: 1, stimNote: STIM + " The landmark block relied on feeling the needle pass the anterior sheath and stop on the posterior sheath.", pressNote: PRESS,
+      recLab: RECLAB, injScale: 0.1, noStim: 1, no3d: 1, stimNote: STIM + " The landmark block relied on feeling the needle pass the anterior sheath and stop on the posterior sheath.", stim: RSB_STIM, pressNote: PRESS,
       dopNote: "Check with colour Doppler for the inferior epigastric vessels before the needle goes in: they may run in or beside the sheath. Their position here is schematic.",
       fascia: [
         { id: "inv", n: "Anterior rectus sheath", d: line(INV, 0, 640), t: "The first layer that gives, over the front of the muscle." },
@@ -241,7 +266,7 @@
       alts: ALTS, altLabel: "Block",
       entry: [640, 52], target: [tx, ty], mm: 0.039, ori: ["Lateral: anterior superior iliac spine", "Medial: towards the umbilicus"],
       scanTitle: "Schematic medial to the anterior superior iliac spine, neonate about 2.2 kg: probe pointing at the umbilicus, 25 mm linear probe",
-      recLab: RECLAB, injScale: 0.1, noStim: 1, no3d: 1, stimNote: STIM + " The older landmark block relied on a “fascial click” instead.", pressNote: PRESS,
+      recLab: RECLAB, injScale: 0.1, noStim: 1, no3d: 1, stimNote: STIM + " The older landmark block relied on a “fascial click” instead.", stim: ILIH_STIM, pressNote: PRESS,
       dopNote: "Scan the needle path in colour before the needle goes in. No named vessel is drawn in this view.",
       fascia: [
         { id: "inv", n: "External oblique aponeurosis", d: line(INV, 0, 640), t: "Near the iliac spine external oblique is a thin aponeurosis. Passing it gives the “fascial click” of the landmark block." },
@@ -342,7 +367,7 @@
       alts: ALTS, altLabel: "Block",
       entry: [640, 52], target: [tx, ty], mm: 0.0594, ori: ["Posterior", "Anterior"], up: 0,
       scanTitle: "Schematic of the flank at the level of the umbilicus, child about 17 kg: transverse, 38 mm linear probe. Depths illustrative: no paediatric measurement was found",
-      recLab: RECLAB, noStim: 1, no3d: 1, stimNote: STIM + " There is no landmark version of this block.", pressNote: PRESS,
+      recLab: RECLAB, noStim: 1, no3d: 1, stimNote: STIM + " There is no landmark version of this block.", stim: QL_STIM, pressNote: PRESS,
       dopNote: "Scan the needle path in colour before the needle goes in. A 2026 review lists intravascular injection among the complications of this block.",
       fascia: [
         { id: "inv", n: "Deep fascia over external oblique and latissimus dorsi", d: "M0 80C160 79 320 80 480 81C560 81 600 80 640 80", t: "The first layer under the skin and fat of the flank." },

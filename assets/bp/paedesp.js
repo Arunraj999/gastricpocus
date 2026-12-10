@@ -37,6 +37,15 @@
   var ESM = "iliocostalis thoracis|longissimus thoracis|spinalis thoracis|semispinalis thoracis|multifidus";
   var RECLAB = { strong: ["Name on the scan", "name on the scan"], weak: ["Worth finding", "worth finding"] };
   var STIM = "There is no nerve to find, so a nerve stimulator has no end point here. None of the paediatric studies read for this page used one.";
+  /* v100 virtual nerve stimulator (engine blockplayer.js v100; format docs/nora2-ai/blockplayer/stim-format.md): a block-level record only, because this is a
+     fascial plane block and no twitch is sought. The engine shows "No motor response is sought for this block" with the compartment and the muscles, and keeps
+     the stimulator symbol disabled. Reference numbers are those on paediatric-esp.html. Draft awaiting clinical sign-off by Dr Arun Mohanraj (10 December 2026). */
+  var ROOTS = "Roots and muscle supply: standard anatomy (Gray's Anatomy)";
+  var ESP_STIM = { none: true,
+    compartment: "the erector spinae plane: the fascial plane between the deep surface of erector spinae and the transverse process, deep to the muscle and superficial to the superior costotransverse ligament and the paravertebral space (ASRA-ESRA nomenclature, ref 18)",
+    muscles_affected: ["Erector spinae (iliocostalis, longissimus, spinalis) and multifidus at the injected levels, through the dorsal rami, which the block reaches consistently", "Intercostal muscles at the injected levels, through the ventral rami, which the block reaches variably"],
+    note: "No twitch is sought: the end point is the fluid lifting erector spinae off the transverse process and spreading along the plane. None of the paediatric studies read for this page used a nerve stimulator. In adults, electrical stimulation through the needle has been described: segmental twitches of the paraspinal muscles, from the dorsal rami, suggested that the tip lay in the erector spinae compartment and not deeper; this is unvalidated and has not been studied in children (ref 58). A twitch of the intercostal muscles, the response sought in nerve-stimulator-guided paravertebral blocks (adult sources, see the paravertebral page), would mean the tip had passed through the superior costotransverse ligament into the paravertebral space: too deep for this block. Weakness of the back muscles after the block is not measured in children (ref 16). Roots: dorsal and ventral rami of T3 to T7 for a T5 injection, from standard anatomy.",
+    sources: ["ref:18", "ref:58", "ref:16", "ref:3", "ref:25", ROOTS] };
   var PRESS = "No study has measured opening injection pressure for this block in children. Withdraw until the tip is clear of the nerve before injecting";
   var REFUSE = "No study has measured injection pressure for this block in children. The tip is against a nerve: withdraw slightly before injecting.";
   /* the dose step: study volume, with the sources that differ named on screen (Dr Mohanraj, 6 Dec 2026) */
@@ -71,7 +80,7 @@
     alts: ALTS, altLabel: "View",
     entry: [640, 52], target: [430, 213], mm: 0.06, ori: ["Cephalad", "Caudad"],
     scanTitle: "Schematic of the long-axis (parasagittal) view over the transverse processes, T3 to T6: infant about 5 kg, 38 mm linear probe. Not an ultrasound image",
-    recLab: RECLAB, injScale: 0.2, noStim: 1, no3d: 1, stimNote: STIM, pressNote: PRESS,
+    recLab: RECLAB, injScale: 0.2, noStim: 1, no3d: 1, stimNote: STIM, stim: ESP_STIM, pressNote: PRESS,
     dopNote: "No vessel is drawn in this schematic. Scan the needle path in colour before the needle goes in.",
     fascia: [
       { id: "inv", n: "Fascia over trapezius", d: "M-10 78C200 77 440 77 650 79", t: "The superficial fascia of the back, over trapezius." },
@@ -150,7 +159,7 @@
     alts: ALTS, altLabel: "View",
     entry: [640, 52], target: [334, 216], mm: 0.06, ori: ["Medial", "Lateral"],
     scanTitle: "Schematic of the short-axis (transverse) view at the T5 transverse process: infant about 5 kg, 38 mm linear probe. Not an ultrasound image",
-    recLab: RECLAB, injScale: 0.2, noStim: 1, no3d: 1, stimNote: STIM, pressNote: PRESS,
+    recLab: RECLAB, injScale: 0.2, noStim: 1, no3d: 1, stimNote: STIM, stim: ESP_STIM, pressNote: PRESS,
     dopNote: "No vessel is drawn in this schematic. Scan the needle path in colour before the needle goes in.",
     fascia: [
       { id: "inv", n: "Fascia over trapezius", d: "M-10 78C200 77 440 77 650 79", t: "The superficial fascia of the back, over trapezius." },

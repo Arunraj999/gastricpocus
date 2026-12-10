@@ -321,3 +321,64 @@
   var X = (window.NORA_BP = window.NORA_BP || {});
   X.median_elbow = elbow; X.median_forearm = forearm; X.median_wrist = wrist;
 })();
+
+/* ---- v100 virtual nerve stimulator records (added 10 December 2026). Whole-block registries median_elbow, median_forearm and median_wrist:
+   each gets a stim object keyed by shape id with the block-level fields beside them; mount() moves the per-nerve records onto the shapes
+   (stim-format.md section 4). Reference numbers (ref:N) are those on median-nerve.html: 15 Dufour 2010, 17 Macaire 2008, 26 Bigeleisen 2009,
+   27 Perlas 2006. Named sources beyond the page are given in full (block-check source verification, 7 December 2026, record median-nerve.html).
+   The response at the wrist is named by no source read (ref 17 used 'sensory-motor nerve stimulation' without naming the twitch): the wrist
+   records say so. Thresholds are a teaching model except where ref 15 is quoted. Draft awaiting clinical sign-off by Dr Arun Mohanraj. */
+(function () {
+  var P = (window.NORA_BP = window.NORA_BP || {}); if (!P.median_elbow) return;
+  var ROOTS = "Roots: standard anatomy (Gray's Anatomy) and the NORA² 3D model muscle table (media/model3d/model.json, table MT)";
+  var NEAL = { short: "Neal 2009", cite: "Neal JM, Gerancher JC, Hebl JR, Ilfeld BM, McCartney CJL, Franco CD, Hogan QH. Upper extremity regional anesthesia: essentials of our current understanding, 2008. Reg Anesth Pain Med 2009; 34: 134-70.", url: "https://doi.org/10.1097/AAP.0b013e31819624eb" };
+  var SEHMBI = { short: "Sehmbi 2015", cite: "Sehmbi H, Madjdpour C, Shah UJ, Chin KJ. Ultrasound guided distal peripheral nerve block of the upper limb: a technical review. J Anaesthesiol Clin Pharmacol 2015; 31: 296-307.", url: "https://doi.org/10.4103/0970-9185.161654" };
+  var OREB = { short: "Orebaugh 2006", cite: "Orebaugh SL, Pennington S. Variant location of the musculocutaneous nerve during axillary nerve block. J Clin Anesth 2006; 18: 541-4.", url: "https://doi.org/10.1016/j.jclinane.2006.03.010" };
+  var NBE = { short: "nerveblocks.co.uk, elbow page (Cambridge Anaesthetics)", cite: "Cambridge Anaesthetics. Advanced nerve blocks: elbow block (reached from nerveblocks.co.uk; dated 2009). Stimulator at 0.5 mA; median: finger flexion and wrist flexion (the page also says 'supination', which is anatomically wrong for the median nerve and is not used here); ulnar: finger flexion on the ulnar side and ulnar deviation of the wrist; radial: finger extension; no twitch below 0.2 mA. Read 7 Dec 2026 for verification only.", url: "http://www.cambridgeorthopaedics.com/cambridgeanaesthetics/advancednerveblocks/Elbow%20block.htm" };
+  var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5;
+  var THR_E = "Teaching model: 0.3 mA at contact, rising with the square of the distance. At the elbow, 100 blocks were placed with a twitch at 0.5 mA or less (2 Hz, 0.1 ms) and the nerve swelled by 75% or more in 43 of them: a twitch at 0.5 mA or less did not keep the injection out of the nerve (ref 15).";
+  var THR_D = "Teaching model: 0.3 mA at contact, rising with the square of the distance. No threshold study exists at this nerve; the 0.2 mA warning was measured at the trunks (ref 26).";
+  function rec(thr, responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: thr, responses: responses, sources: sources }; }
+  var ULN_WRONG = { movement: "The fingers spread and the little finger moves away from the ring finger", muscles: "interossei, abductor digiti minimi", nerve: "ulnar nerve", roots: "C8, T1", acceptable: false, move: "fingerabd", sketch: "generic",
+    action: "this is the ulnar nerve, medial to the ulnar artery: withdraw and aim laterally, towards the plane beneath flexor digitorum superficialis",
+    note: "Flaring of the fingers, thumb adduction and little finger flexion are ulnar nerve responses (Neal 2009; Sehmbi 2015). No source names this as a response to reject for this block: the position follows from the anatomy." };
+  P.median_elbow.stim = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "At the elbow the stimulator is set at 0.5 mA from the start (nerveblocks.co.uk); the end point in 100 stimulator-guided blocks was a twitch at 0.5 mA or less at 2 Hz and 0.1 ms (ref 15). Reduce the current so that there is no twitch below 0.2 mA (nerveblocks.co.uk). A twitch at 0.5 mA or less did not keep the injection out of the nerve: it swelled by 75% or more in 43 of 100 (ref 15). No twitch does not prove distance (ref 27).",
+    sources: ["ref:15", "ref:26", "ref:27", NBE, NEAL],
+    mn: rec(THR_E, [
+      { movement: "Wrist flexion", muscles: "flexor carpi radialis, palmaris longus", nerve: "median nerve", roots: "C6, C7", acceptable: true, move: "wristflex", sketch: "wristflex",
+        note: "Finger flexion and wrist flexion are the median nerve's responses at the elbow (nerveblocks.co.uk); pronation, wrist flexion and thumb opposition in general (Neal 2009)." },
+      { movement: "Finger flexion", muscles: "flexor digitorum superficialis, flexor digitorum profundus (index and middle fingers, through the anterior interosseous nerve)", nerve: "median nerve", roots: "C7, C8, T1", acceptable: true, move: "fingerflex", sketch: "fingerflex",
+        note: "Finger flexion is the response named for the median nerve above the elbow (Sehmbi 2015)." },
+      { movement: "Forearm pronation", muscles: "pronator teres", nerve: "median nerve", roots: "C6, C7", acceptable: true, move: "pro", sketch: "generic",
+        note: "Reported as the median response when the needle moved from the musculocutaneous nerve to a median nerve lying with it in the axilla (Orebaugh 2006); the player shows it at the elbow." }
+    ], ["ref:15", NBE, NEAL, SEHMBI, OREB, ROOTS])
+  };
+  P.median_forearm.stim = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "No source gives a current for the mid-forearm. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz, as at the elbow (nerveblocks.co.uk). The branches to pronator teres, the wrist flexors and flexor digitorum superficialis leave the nerve at and just below the elbow, and the anterior interosseous nerve soon after, so the twitch here comes mainly from the hand. A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 26); no twitch does not prove distance (ref 27).",
+    sources: ["ref:26", "ref:27", NBE, SEHMBI, NEAL],
+    mn: rec(THR_D, [
+      { movement: "Thumb opposition, with flexion of the index and middle fingers", muscles: "the thenar muscles (abductor pollicis brevis, opponens pollicis, the superficial head of flexor pollicis brevis), the first and second lumbricals; flexor digitorum superficialis if its branches have not yet left", nerve: "median nerve", roots: "C8, T1 (thenar muscles and lumbricals); C7, C8, T1 (flexor digitorum superficialis)", acceptable: true, move: "thopp", sketch: "thopp",
+        note: "Sources differ in wording: finger flexion is the response named for the median nerve at the mid-forearm (Sehmbi 2015); thumb opposition is named for the nerve in general (Neal 2009). The player shows the thumb moving across the palm because at this level most forearm branches have left. No source names a response for this block itself." }
+    ], [SEHMBI, NEAL, NBE, ROOTS]),
+    un: rec(THR_D, [ULN_WRONG], [NEAL, SEHMBI, ROOTS])
+  };
+  P.median_wrist.stim = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "Wrist blocks placed with a stimulator succeeded as often as with ultrasound, 93% each (ref 17), but the trial's abstract says only that 'sensory-motor nerve stimulation' was used and does not name the twitch accepted or the current. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz, a teaching choice. At the wrist the median nerve still carries the recurrent motor branch to the thenar muscles and the branches to the first two lumbricals (standard anatomy). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 26); no twitch does not prove distance (ref 27).",
+    sources: ["ref:17", "ref:26", "ref:27", NEAL],
+    mn: rec(THR_D, [
+      { movement: "Thumb abduction: the thumb lifts away from the palm", muscles: "abductor pollicis brevis, opponens pollicis, the superficial head of flexor pollicis brevis (through the recurrent branch), the first and second lumbricals", nerve: "median nerve", roots: "C8, T1", acceptable: true, move: "thabd", sketch: "thopp",
+        note: "No source read names the twitch at the wrist (ref 17 does not give it). Thumb opposition is the response named for the median nerve in general (Neal 2009); the movement shown follows from the muscles the nerve still supplies below the forearm branches (standard anatomy). Marked for Dr Mohanraj's decision." }
+    ], ["ref:17", NEAL, ROOTS]),
+    mn2: { threshold_mA: MODEL, slope: SLOPE, limit_mm: 0, pulse_ms: 0.1, threshold_note: "No response at any distance: this part of a high division is mainly sensory. Inside it the engine still shows the 0.2 mA warning.",
+      responses: [
+        { movement: "None visible: a sensory part of the nerve", muscles: "none: this part usually carries the digital nerves to the middle and ring fingers", nerve: "median nerve, ulnar part of a high division", roots: "C7, C8", acceptable: false, sketch: "generic",
+          action: "withdraw: the tip is inside the nerve",
+          note: "A high division of the median nerve is a variant; its ulnar part is mainly sensory at the wrist (standard anatomy, the scene's description). No source read describes stimulation of it." }
+      ],
+      sources: [ROOTS] }
+  };
+})();

@@ -247,3 +247,17 @@
     cover: cover(palmRows("Adjacent fingers: not the target of this technique"), [3, 4, 33, 12, 16, 22])
   };
 })();
+
+/* ---- v100 virtual nerve stimulator records (added 10 December 2026). The three digital block scenes are blocks of sensory nerves: no motor
+   response is sought, so each carries a block-level record with none: true (stim-format.md section 3); the engine then shows "No motor response
+   is sought for this block", the compartment the needle enters and the muscles affected, and disables the stimulator. The wording repeats the
+   page's "Needle path and nerve stimulator" section of digital-block.html and the registry's stimNote; the page's reference 2 (Borbón 2022
+   meta-analysis) is cited for the trials, none of which used a stimulator. Draft awaiting clinical sign-off by Dr Arun Mohanraj. */
+(function () {
+  var P = (window.NORA_BP = window.NORA_BP || {});
+  var NOTE = "Digital blocks are landmark techniques and a nerve stimulator is not used: the proper palmar and dorsal digital nerves are sensory, so there is no twitch to seek, and none of the trials read for the page used one (page text; ref 2). The finger has no muscle bellies: a twitch from the flexor or extensor tendons is not possible, and the muscles that move the finger lie in the forearm and hand, outside the scene.";
+  var SRC = ["ref:2", "Roots: the digital nerves carry C6 to C8 fibres through the median, ulnar and radial nerves (standard anatomy, Gray's Anatomy)"];
+  if (P.digital_web) P.digital_web.stim = { none: true, compartment: "the subcutaneous tissue at the side of the finger, beside the palmar digital nerve at the side of the flexor sheath", muscles_affected: [], note: NOTE, sources: SRC };
+  if (P.digital_sc) P.digital_sc.stim = { none: true, compartment: "the palmar subcutaneous fat over the flexor sheath, in the midline at the base of the finger", muscles_affected: [], note: NOTE, sources: SRC };
+  if (P.digital_transthecal) P.digital_transthecal.stim = { none: true, compartment: "the flexor tendon sheath, the potential space between the sheath and the tendons, from which the solution reaches the digital nerves", muscles_affected: [], note: NOTE, sources: SRC };
+})();

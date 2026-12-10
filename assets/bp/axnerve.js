@@ -95,3 +95,29 @@
     }
   };
 })();
+
+/* ---- v100 virtual nerve stimulator records (added 10 December 2026). Whole-block registry: the stim object below is keyed by shape id (axn)
+   with the block-level fields beside it; mount() moves the per-nerve record onto the shape (stim-format.md section 4).
+   Reference numbers (ref:N) are those on axillary-nerve.html: 1 Rothe 2011, 35 Bigeleisen 2009, 36 Perlas 2006. The response is the one named
+   on nerveblocks.co.uk (shoulder page), given in full; the volunteer study placed the needle with the help of a stimulator but its abstract
+   gives no current (ref 1). No source read names a response to reject at the quadrangular space. Thresholds are a teaching model.
+   Draft awaiting clinical sign-off by Dr Arun Mohanraj. */
+(function () {
+  var P = (window.NORA_BP = window.NORA_BP || {}); if (!P.axnerve) return;
+  var ROOTS = "Roots: standard anatomy (Gray's Anatomy) and the NORA² 3D model muscle table (media/model3d/model.json, table MT)";
+  var NBS = { short: "nerveblocks.co.uk, shoulder page (Cambridge Anaesthetics)", cite: "Cambridge Anaesthetics. Advanced nerve blocks: axillary and suprascapular nerve blocks (reached from nerveblocks.co.uk; dated 2009). Axillary nerve: twitching of deltoid. Its stimulator statements carry no in-line reference. Read 7 Dec 2026 for verification only.", url: "http://www.cambridgeorthopaedics.com/cambridgeanaesthetics/advancednerveblocks/AXNSSN.htm" };
+  var NEAL = { short: "Neal 2009", cite: "Neal JM, Gerancher JC, Hebl JR, Ilfeld BM, McCartney CJL, Franco CD, Hogan QH. Upper extremity regional anesthesia: essentials of our current understanding, 2008. Reg Anesth Pain Med 2009; 34: 134-70.", url: "https://doi.org/10.1097/AAP.0b013e31819624eb" };
+  P.axnerve.stim = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "In the volunteer study that described the block, needle placement was aided by simultaneous nerve stimulation because the nerve is hard to see; 8 mL of lidocaine 2% placed cranial to the posterior circumflex humeral artery gave a sensory block in all 12 and a complete motor block in 10 (ref 1). The abstract gives no current, pulse width or frequency. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz, a teaching choice. No threshold study exists at this nerve: the 0.2 mA warning was measured at the trunks (ref 35), and no twitch does not prove distance (ref 36).",
+    sources: ["ref:1", "ref:35", "ref:36", NBS, NEAL],
+    axn: { threshold_mA: 0.3, slope: 0.04, limit_mm: 6.5, pulse_ms: 0.1, threshold_note: "Teaching model: 0.3 mA at contact, rising with the square of the distance; no source gives a measured current for this response.",
+      responses: [
+        { movement: "Deltoid twitch: the shoulder abducts", muscles: "deltoid, teres minor", nerve: "axillary nerve", roots: "C5, C6 (C4)", acceptable: true, move: "sabd", sketch: "sabd",
+          note: "Twitching of deltoid is the response named for this nerve (nerveblocks.co.uk). That the shoulder abducts is the model's movement for deltoid, not a statement of the source. The stimulator confirmed the nerve in the study that described the block (ref 1)." },
+        { movement: "External rotation of the shoulder", muscles: "teres minor", nerve: "axillary nerve", roots: "C5, C6", acceptable: true, sketch: "generic",
+          note: "From the branch to teres minor (standard anatomy); not named by a source as a response to seek." }
+      ],
+      sources: ["ref:1", NBS, NEAL, ROOTS] }
+  };
+})();

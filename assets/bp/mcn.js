@@ -146,3 +146,43 @@
     }
   };
 })();
+
+/* ---- v100 virtual nerve stimulator records (added 10 December 2026). Whole-block registry: the stim object below is keyed by shape id
+   (mcn, mn, un, rn) with the block-level fields beside them; mount() moves the per-nerve records onto the shapes (stim-format.md section 4).
+   Reference numbers (ref:N) are those on musculocutaneous.html: 3 Remerand 2010, 4 Orebaugh 2006, 28 Bouaziz 1997, 32 Bigeleisen 2009,
+   33 Perlas 2006. Named sources beyond the page are given in full (block-check source verification, 7 December 2026, record musculocutaneous.html).
+   Thresholds are a teaching model. Draft awaiting clinical sign-off by Dr Arun Mohanraj. */
+(function () {
+  var P = (window.NORA_BP = window.NORA_BP || {}); if (!P.mcn) return;
+  var ROOTS = "Roots: standard anatomy (Gray's Anatomy) and the NORA² 3D model muscle table (media/model3d/model.json, table MT)";
+  var NEAL = { short: "Neal 2009", cite: "Neal JM, Gerancher JC, Hebl JR, Ilfeld BM, McCartney CJL, Franco CD, Hogan QH. Upper extremity regional anesthesia: essentials of our current understanding, 2008. Reg Anesth Pain Med 2009; 34: 134-70.", url: "https://doi.org/10.1097/AAP.0b013e31819624eb" };
+  var SEHMBI = { short: "Sehmbi 2015", cite: "Sehmbi H, Madjdpour C, Shah UJ, Chin KJ. Ultrasound guided distal peripheral nerve block of the upper limb: a technical review. J Anaesthesiol Clin Pharmacol 2015; 31: 296-307.", url: "https://doi.org/10.4103/0970-9185.161654" };
+  var NBE = { short: "nerveblocks.co.uk, elbow page (Cambridge Anaesthetics)", cite: "Cambridge Anaesthetics. Advanced nerve blocks: elbow block (reached from nerveblocks.co.uk; dated 2009). Stimulator at 0.5 mA; median: finger flexion and wrist flexion; ulnar: finger flexion on the ulnar side and ulnar deviation of the wrist; radial: finger extension; no twitch below 0.2 mA. Read 7 Dec 2026 for verification only.", url: "http://www.cambridgeorthopaedics.com/cambridgeanaesthetics/advancednerveblocks/Elbow%20block.htm" };
+  var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, NOTE_THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. No threshold study exists at this nerve; the 0.2 mA warning was measured at the trunks (ref 32).";
+  function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: NOTE_THR, responses: responses, sources: sources }; }
+  P.mcn.stim = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "Needle contact with the nerve gave a strong biceps contraction during axillary block (ref 4). A stimulator guided the older mid-humeral technique (ref 28); no source gives the current, pulse width or frequency for this nerve. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz (0.5 mA at the elbow, nerveblocks.co.uk). The nerve lay outside coracobrachialis in 1 in 5 (ref 3) and may run with the median nerve: watch for pronation or wrist flexion on stimulation (ref 4). No twitch does not prove distance (ref 33).",
+    sources: ["ref:3", "ref:4", "ref:28", "ref:32", "ref:33", NEAL, SEHMBI, NBE],
+    mcn: rec([
+      { movement: "Elbow flexion: biceps contracts", muscles: "biceps, brachialis, coracobrachialis", nerve: "musculocutaneous nerve", roots: "C5, C6, C7", acceptable: true, move: "elbowflex", sketch: "elbowflex",
+        note: "A strong biceps contraction on needle contact (ref 4); elbow flexion is the response named for this nerve in the arm (Sehmbi 2015; Neal 2009)." }
+    ], ["ref:4", SEHMBI, NEAL, ROOTS]),
+    mn: rec([
+      { movement: "Forearm pronation and wrist flexion", muscles: "pronator teres, flexor carpi radialis", nerve: "median nerve", roots: "C6, C7", acceptable: false, move: "pro", sketch: "wristflex",
+        action: "withdraw and redirect anteriorly, deeper to biceps, to the plane on coracobrachialis: the tip is on the median nerve",
+        note: "The median nerve may lie with, or be joined to, the musculocutaneous nerve: a small move of the needle changed a biceps twitch into pronation (ref 4). Wrist flexion is a median nerve response (Neal 2009; nerveblocks.co.uk at the elbow)." },
+      { movement: "Finger flexion and thumb opposition", muscles: "flexor digitorum superficialis, the thenar muscles", nerve: "median nerve", roots: "C7, C8, T1", acceptable: false, move: "thopp", sketch: "thopp", action: "withdraw and redirect anteriorly: the tip is on the median nerve" }
+    ], ["ref:4", NEAL, NBE, ROOTS]),
+    un: rec([
+      { movement: "Ring and little finger flexion with thumb adduction", muscles: "flexor digitorum profundus (ulnar half), flexor carpi ulnaris, adductor pollicis, the small muscles of the hand", nerve: "ulnar nerve", roots: "C8, T1 (C7)", acceptable: false, move: "fingerflex", sketch: "fingerflex",
+        action: "withdraw and redirect anteriorly, past the artery, to the plane beneath biceps: the tip is on the ulnar nerve",
+        note: "Finger flexion on the ulnar side and ulnar deviation are the ulnar nerve's responses (nerveblocks.co.uk at the elbow); thumb adduction and ring finger flexion at the mid-humeral level (Sehmbi 2015). No source names this as a response to reject for this block: the position follows from the anatomy." }
+    ], [NBE, SEHMBI, NEAL, ROOTS]),
+    rn: rec([
+      { movement: "Elbow and wrist extension", muscles: "triceps, extensor carpi radialis longus and brevis, extensor digitorum", nerve: "radial nerve", roots: "C6, C7, C8", acceptable: false, move: "elbowext", sketch: "elbowext",
+        action: "withdraw: this is deep and posterior to the artery, on the radial nerve. The target lies anterior, beneath biceps",
+        note: "Wrist and finger extension is the hallmark of radial nerve stimulation (Neal 2009). No source names this as a response to reject for this block: the position follows from the anatomy." }
+    ], [NEAL, NBE, ROOTS])
+  };
+})();

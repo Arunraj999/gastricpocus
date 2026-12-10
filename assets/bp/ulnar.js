@@ -307,3 +307,53 @@
     sv: { region: "Right wrist and hand", view: { body: "hand" }, blockView: { body: "hand" }, oi: OI, level: LV_WR }
   };
 })();
+
+/* ---- v100 virtual nerve stimulator records (added 10 December 2026). Whole-block registries ulnar_arm, ulnar_forearm and ulnar_wrist: each
+   gets a stim object keyed by shape id with the block-level fields beside them; mount() moves the per-nerve records onto the shapes
+   (stim-format.md section 4). Reference numbers (ref:N) are those on ulnar-nerve.html: 19 Macaire 2008, 37 Bigeleisen 2009, 38 Perlas 2006.
+   Named sources beyond the page are given in full (block-check source verification, 7 December 2026, record ulnar-nerve.html). The response at
+   the wrist is named by no source read: the wrist record says so. Thresholds are a teaching model. Draft awaiting clinical sign-off by Dr Arun Mohanraj. */
+(function () {
+  var P = (window.NORA_BP = window.NORA_BP || {}); if (!P.ulnar_arm) return;
+  var ROOTS = "Roots: standard anatomy (Gray's Anatomy) and the NORA² 3D model muscle table (media/model3d/model.json, table MT)";
+  var NEAL = { short: "Neal 2009", cite: "Neal JM, Gerancher JC, Hebl JR, Ilfeld BM, McCartney CJL, Franco CD, Hogan QH. Upper extremity regional anesthesia: essentials of our current understanding, 2008. Reg Anesth Pain Med 2009; 34: 134-70.", url: "https://doi.org/10.1097/AAP.0b013e31819624eb" };
+  var SEHMBI = { short: "Sehmbi 2015", cite: "Sehmbi H, Madjdpour C, Shah UJ, Chin KJ. Ultrasound guided distal peripheral nerve block of the upper limb: a technical review. J Anaesthesiol Clin Pharmacol 2015; 31: 296-307.", url: "https://doi.org/10.4103/0970-9185.161654" };
+  var NBE = { short: "nerveblocks.co.uk, elbow page (Cambridge Anaesthetics)", cite: "Cambridge Anaesthetics. Advanced nerve blocks: elbow block (reached from nerveblocks.co.uk; dated 2009). Stimulator at 0.5 mA; ulnar: finger flexion on the ulnar side and ulnar deviation of the wrist; median: finger flexion and wrist flexion; radial: finger extension; no twitch below 0.2 mA. Read 7 Dec 2026 for verification only.", url: "http://www.cambridgeorthopaedics.com/cambridgeanaesthetics/advancednerveblocks/Elbow%20block.htm" };
+  var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. No threshold study exists at this nerve (page text); the 0.2 mA warning was measured at the trunks (ref 37).";
+  function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: THR, responses: responses, sources: sources }; }
+  var START = "The stimulator is set at 0.5 mA from the start for elbow blocks, and the current is reduced so that there is no twitch below 0.2 mA (nerveblocks.co.uk). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz. No twitch does not prove distance (ref 38).";
+  P.ulnar_arm.stim = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "Above the elbow every forearm branch is still inside the nerve, so the wrist flexors answer as well as the hand. " + START,
+    sources: ["ref:37", "ref:38", NBE, SEHMBI, NEAL],
+    un: rec([
+      { movement: "Wrist flexion to the ulnar side, with the ring and little fingers curling", muscles: "flexor carpi ulnaris, flexor digitorum profundus (ring and little fingers)", nerve: "ulnar nerve", roots: "C7, C8 (flexor carpi ulnaris); C8, T1 (C7) (flexor digitorum profundus)", acceptable: true, move: "wristflex", sketch: "wristflex",
+        note: "Finger flexion on the ulnar side and ulnar deviation of the wrist (nerveblocks.co.uk, elbow); thumb adduction and ring finger flexion at the mid-humeral level (Sehmbi 2015); ulnar deviation, little finger flexion, thumb adduction and flaring of the fingers in general (Neal 2009)." },
+      { movement: "Thumb adduction and finger spreading", muscles: "adductor pollicis, interossei, abductor digiti minimi", nerve: "ulnar nerve", roots: "C8, T1", acceptable: true, move: "thadd", sketch: "generic" }
+    ], [NBE, SEHMBI, NEAL, ROOTS])
+  };
+  P.ulnar_forearm.stim = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "At the mid-forearm the branches to flexor carpi ulnaris and flexor digitorum profundus have usually left, so the twitch comes from the hand muscles. " + START,
+    sources: ["ref:37", "ref:38", NBE, SEHMBI, NEAL],
+    un: rec([
+      { movement: "Thumb adduction, with the fingers closing together", muscles: "adductor pollicis, the interossei, the hypothenar muscles, the third and fourth lumbricals", nerve: "ulnar nerve", roots: "C8, T1", acceptable: true, move: "thadd", sketch: "generic",
+        note: "Thumb adduction and ring finger flexion are the responses named for the ulnar nerve at the mid-forearm (Sehmbi 2015); thumb adduction and flaring of the fingers in general (Neal 2009)." },
+      { movement: "Ring and little finger flexion", muscles: "flexor digitorum profundus (ulnar half), if its branch has not yet left", nerve: "ulnar nerve", roots: "C8, T1 (C7)", acceptable: true, move: "fingerflex", sketch: "fingerflex" }
+    ], [SEHMBI, NEAL, NBE, ROOTS]),
+    mn: rec([
+      { movement: "Thumb opposition, with flexion of the index and middle fingers", muscles: "the thenar muscles, the first and second lumbricals", nerve: "median nerve", roots: "C8, T1", acceptable: false, move: "thopp", sketch: "thopp",
+        action: "this is the median nerve, not the ulnar: withdraw and redirect towards the ulnar side, under flexor carpi ulnaris",
+        note: "Thumb opposition is a median nerve response (Neal 2009); finger flexion at the mid-forearm (Sehmbi 2015). No source names this as a response to reject for this block: the position follows from the anatomy." }
+    ], [NEAL, SEHMBI, ROOTS])
+  };
+  P.ulnar_wrist.stim = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "Wrist blocks placed with a stimulator succeeded as often as with ultrasound, 93% each (ref 19), but the trial's abstract says only that 'sensory-motor nerve stimulation' was used and does not name the twitch accepted or the current. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz, a teaching choice. " + START,
+    sources: ["ref:19", "ref:37", "ref:38", NEAL, SEHMBI],
+    un: rec([
+      { movement: "The fingers spread and the thumb draws in", muscles: "the interossei, abductor digiti minimi, adductor pollicis", nerve: "ulnar nerve (deep branch)", roots: "C8, T1", acceptable: true, move: "fingerabd", sketch: "generic",
+        note: "No source read names the twitch at the wrist (ref 19 does not give it). Flaring of the fingers and thumb adduction are named for the ulnar nerve in general (Neal 2009); at the wrist only the hand muscles remain to answer (standard anatomy). Marked for Dr Mohanraj's decision." }
+    ], ["ref:19", NEAL, SEHMBI, ROOTS])
+  };
+})();

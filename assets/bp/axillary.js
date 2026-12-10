@@ -220,3 +220,49 @@
     }
   };
 })();
+
+/* ---- v100 virtual nerve stimulator records (added 10 December 2026). Whole-block registry: one stim object keyed by shape id (med, uln,
+   rad, mcn) with the block-level fields beside them, shared by BP.axillary and BP.axillary_mc; mount() moves the per-nerve records onto the
+   shapes (stim-format.md section 4). Reference numbers (ref:N) are those on axillary-plexus.html: 5 Remerand 2010, 9 Chan 2007, 12 Chin 2013,
+   15 Bernucci 2012, 28 Bigeleisen 2009, 29 Perlas 2006. Named sources beyond the page are given in full (block-check source verification,
+   7 December 2026, record axillary-plexus.html). No source written for the axilla names the twitch of each nerve: the movements are those
+   named for each nerve at the elbow (nerveblocks.co.uk) and in general (Neal 2009), and by joint in the axilla (Riegler 1992).
+   Thresholds are a teaching model. Draft awaiting clinical sign-off by Dr Arun Mohanraj. */
+(function () {
+  var P = (window.NORA_BP = window.NORA_BP || {}); if (!P.axillary) return;
+  var ROOTS = "Roots: standard anatomy (Gray's Anatomy) and the NORA² 3D model muscle table (media/model3d/model.json, table MT)";
+  var NEAL = { short: "Neal 2009", cite: "Neal JM, Gerancher JC, Hebl JR, Ilfeld BM, McCartney CJL, Franco CD, Hogan QH. Upper extremity regional anesthesia: essentials of our current understanding, 2008. Reg Anesth Pain Med 2009; 34: 134-70.", url: "https://doi.org/10.1097/AAP.0b013e31819624eb" };
+  var RIEG = { short: "Riegler 1992", cite: "Riegler FX. Brachial plexus block with the nerve stimulator: motor response characteristics at three sites. Reg Anesth 1992; 17: 295-9.", url: "https://pubmed.ncbi.nlm.nih.gov/1419945/" };
+  var NBE = { short: "nerveblocks.co.uk, elbow page (Cambridge Anaesthetics)", cite: "Cambridge Anaesthetics. Advanced nerve blocks: elbow block (reached from nerveblocks.co.uk; dated 2009). Stimulator at 0.5 mA; median: finger flexion and wrist flexion; ulnar: finger flexion on the ulnar side and ulnar deviation of the wrist; radial: finger extension; no twitch below 0.2 mA. Read 7 Dec 2026 for verification only.", url: "http://www.cambridgeorthopaedics.com/cambridgeanaesthetics/advancednerveblocks/Elbow%20block.htm" };
+  var OREB = { short: "Orebaugh 2006", cite: "Orebaugh SL, Pennington S. Variant location of the musculocutaneous nerve during axillary nerve block. J Clin Anesth 2006; 18: 541-4.", url: "https://doi.org/10.1016/j.jclinane.2006.03.010" };
+  var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, NOTE_THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. No threshold study exists at the terminal nerves in the axilla; the 0.2 mA warning was measured at the trunks (ref 28). In one stimulator series the mean lowest current was 0.69 mA (range 0.2 to 1.5) and did not predict success (Riegler 1992).";
+  function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: NOTE_THR, responses: responses, sources: sources }; }
+  var STIM = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "What matters here is how many nerves are found. With a stimulator, multiple injections failed less often than one (risk ratio 0.25) or two (0.28) (ref 12); four stimulations gave 91% success against 76%, and the radial nerve is the most important to find and the ulnar the least (Neal 2009). Success was 82.8% with ultrasound, 80.7% with both and 62.9% with the stimulator alone (ref 9). The current did not predict success: mean lowest current 0.69 mA, range 0.2 to 1.5 (Riegler 1992). Start current: no source for this block; 0.5 mA at the elbow (nerveblocks.co.uk), 0.5 to 1 mA elsewhere (Neal 2009). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz. No twitch does not prove distance (ref 29).",
+    sources: ["ref:9", "ref:12", "ref:28", "ref:29", RIEG, NEAL, NBE],
+    med: rec([
+      { movement: "Wrist and finger flexion with thumb opposition", muscles: "flexor carpi radialis, flexor digitorum superficialis, the thenar muscles", nerve: "median nerve", roots: "C6, C7 (flexor carpi radialis); C7, C8, T1 (flexor digitorum superficialis); C8, T1 (thenar muscles)", acceptable: true, move: "thopp", sketch: "thopp",
+        note: "Named for the median nerve at the elbow (nerveblocks.co.uk) and in general: pronation, wrist flexion and thumb opposition (Neal 2009). In the axilla the strongest movement was in the fingers in 61% and at the wrist in 35% (Riegler 1992)." },
+      { movement: "Forearm pronation", muscles: "pronator teres", nerve: "median nerve", roots: "C6, C7", acceptable: true, move: "pro", sketch: "generic",
+        note: "Seen when a needle moved from the musculocutaneous nerve to a median nerve lying with it during axillary block (Orebaugh 2006)." }
+    ], [NBE, NEAL, RIEG, OREB, ROOTS]),
+    uln: rec([
+      { movement: "Finger flexion on the ulnar side, with the fingers spreading and the thumb drawing in", muscles: "flexor digitorum profundus (ring and little fingers), flexor carpi ulnaris, interossei, adductor pollicis", nerve: "ulnar nerve", roots: "C8, T1 (C7)", acceptable: true, move: "fingerabd", sketch: "fingerflex",
+        note: "Named for the ulnar nerve at the elbow: finger flexion on the ulnar side and ulnar deviation of the wrist (nerveblocks.co.uk); in general: ulnar deviation, little finger flexion, thumb adduction and flaring of the fingers (Neal 2009). The least important nerve to find in the axilla (Neal 2009)." },
+      { movement: "Ulnar deviation of the wrist", muscles: "flexor carpi ulnaris", nerve: "ulnar nerve", roots: "C7, C8", acceptable: true, sketch: "wristflex" }
+    ], [NBE, NEAL, RIEG, ROOTS]),
+    rad: rec([
+      { movement: "Wrist and finger extension", muscles: "extensor carpi radialis longus and brevis, extensor digitorum", nerve: "radial nerve", roots: "C6, C7, C8", acceptable: true, move: "wristext", sketch: "wristext",
+        note: "Wrist and finger extension is the hallmark of radial nerve stimulation (Neal 2009); finger extension is the response at the elbow (nerveblocks.co.uk). The most important nerve to find in the axilla (Neal 2009)." },
+      { movement: "Thumb extension", muscles: "extensor pollicis longus", nerve: "radial nerve (posterior interosseous)", roots: "C7, C8 (T1)", acceptable: true, move: "thext", sketch: "fingerext" }
+    ], [NBE, NEAL, RIEG, ROOTS]),
+    mcn: rec([
+      { movement: "Elbow flexion", muscles: "biceps, brachialis, coracobrachialis", nerve: "musculocutaneous nerve", roots: "C5, C6, C7", acceptable: false, move: "elbowflex", sketch: "elbowflex",
+        action: "not the end point for the plexus injection: elbow flexion as the strongest response predicted failure. Give this nerve its own injection here, where a biceps twitch is the right response, then return to the nerves round the artery",
+        note: "In the axilla, elbow flexion as the strongest movement predicted failure of the block (Riegler 1992). The nerve has usually left the others and needs a separate injection (refs 5, 15); it lay outside coracobrachialis in 1 in 5 (ref 5). For that separate injection a strong biceps contraction on needle contact is the response (Orebaugh 2006)." }
+    ], [RIEG, NEAL, "ref:5", "ref:15", OREB, ROOTS])
+  };
+  P.axillary.stim = STIM;
+  if (P.axillary_mc) P.axillary_mc.stim = JSON.parse(JSON.stringify(STIM));
+})();

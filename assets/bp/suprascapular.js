@@ -84,3 +84,64 @@
     }
   };
 })();
+
+/* ---- v100 virtual nerve stimulator records (added 10 December 2026). Patch form (stim-format.md section 4): one stim object for each of
+   DATA.suprascapular (posterior approach: ssn) and DATA.suprascapularant (anterior approach, copied from the superior trunk scene: st, ssn,
+   mt, phr, dsn, ltn), keyed by shape id, with the block-level fields beside them; reg() moves the per-nerve records onto the shapes.
+   Reference numbers (ref:N) are those on suprascapular.html: 12 Blasco 2020, 16 Sehmbi 2019 and 17 Diwan 2025 (cadaver dye studies, phrenic nerve), 2 Chan and Peng 2011, 24 Bigeleisen 2009, 25 Perlas 2006,
+   39 Taskaynatan 2012, 40 Dangoisse 1994, 41 Meier 2002. Named sources beyond the page are given in full (block-check source verification,
+   7 December 2026, record suprascapular.html). Thresholds are a teaching model. Draft awaiting clinical sign-off by Dr Arun Mohanraj. */
+(function () {
+  var P = (window.NORA_BP = window.NORA_BP || {}); P.suprascapular = P.suprascapular || {}; P.suprascapularant = P.suprascapularant || {};
+  var ROOTS = "Roots: standard anatomy (Gray's Anatomy) and the NORA² 3D model muscle table (media/model3d/model.json, table MT)";
+  var NEAL = { short: "Neal 2009", cite: "Neal JM, Gerancher JC, Hebl JR, Ilfeld BM, McCartney CJL, Franco CD, Hogan QH. Upper extremity regional anesthesia: essentials of our current understanding, 2008. Reg Anesth Pain Med 2009; 34: 134-70.", url: "https://doi.org/10.1097/AAP.0b013e31819624eb" };
+  var NBS = { short: "nerveblocks.co.uk, shoulder page (Cambridge Anaesthetics)", cite: "Cambridge Anaesthetics. Advanced nerve blocks: axillary and suprascapular nerve blocks (reached from nerveblocks.co.uk; dated 2009). Suprascapular nerve: slight external rotation and abduction of the shoulder. Its stimulator statements carry no in-line reference. Read 7 Dec 2026 for verification only.", url: "http://www.cambridgeorthopaedics.com/cambridgeanaesthetics/advancednerveblocks/AXNSSN.htm" };
+  var BORG = { short: "Borgeat 2012", cite: "Borgeat A, Ekatodramis G, Guzzella S, Ruland P, Votta-Velis G, Aguirre J. Deltoid, triceps, or both responses improve the success rate of the interscalene catheter surgical block compared with the biceps response. Br J Anaesth 2012; 109: 975-80.", url: "https://doi.org/10.1093/bja/aes296" };
+  var HANSON = { short: "Hanson and Auyong 2013", cite: "Hanson NA, Auyong DB. Systematic ultrasound identification of the dorsal scapular and long thoracic nerves during interscalene block. Reg Anesth Pain Med 2013; 38: 54-7.", url: "https://doi.org/10.1097/AAP.0b013e31826f0a63" };
+  var NYS = { short: "NYSORA interscalene page (secondary source)", cite: "NYSORA. Interscalene brachial plexus block: landmarks and nerve stimulator technique (serratus anterior for the long thoracic nerve; its troubleshooting table reads a 'twitch of the scapula' as serratus anterior, re-read 10 December 2026). Secondary source, not on Dr Mohanraj's named list; read for verification only.", url: "https://www.nysora.com/techniques/upper-extremity/intescalene/interscalene-brachial-plexus-block/" };
+  var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, NOTE_THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. With the needle placed by ultrasound alone, only 5 of 27 patients answered at 0.8 mA or less (ref 39); no source gives the current at a given distance from this nerve.";
+  function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: NOTE_THR, responses: responses, sources: sources }; }
+  var SSN = rec([
+    { movement: "Slight shoulder abduction and external rotation", muscles: "supraspinatus, infraspinatus", nerve: "suprascapular nerve", roots: "C5, C6", acceptable: true, move: "sabd", sketch: "sabd",
+      note: "Slight external rotation and abduction of the shoulder (nerveblocks.co.uk). In 27 patients with the needle placed by ultrasound alone, the current was then raised until the shoulder muscles twitched or the patient felt it: 0.1 to 0.8 mA in 5, 0.9 to 1.4 mA in 19, 1.5 mA or more in 3, which the authors read as the needle not being close enough with ultrasound alone (ref 39)." },
+    { movement: "External rotation of the shoulder alone", muscles: "infraspinatus", nerve: "suprascapular nerve, beyond the notch", roots: "C5, C6", acceptable: true, sketch: "generic",
+      note: "Beyond the suprascapular notch the nerve divides into a medial branch to supraspinatus and a lateral trunk to infraspinatus (page text): a response from infraspinatus alone means the tip is lateral or distal." }
+  ], [NBS, "ref:39", NEAL, ROOTS]);
+  P.suprascapular.stim = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "No accepted figure for this nerve. The landmark and stimulator techniques came first, most by the posterior route (ref 2; refs 40 and 41 are landmark techniques); one study placed the needle by ultrasound and then raised the current until the muscles twitched (ref 39). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz, a teaching choice. No threshold study exists at this nerve: the 0.2 mA warning was measured at the trunks (ref 24), and no twitch does not prove distance (ref 25).",
+    sources: ["ref:39", "ref:2", "ref:40", "ref:41", "ref:24", "ref:25", NBS, NEAL],
+    ssn: SSN
+  };
+  P.suprascapularant.stim = {
+    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "Anterior approach, under omohyoid. No source read gives a stimulating current or a response to reject for this approach; the responses below are the nerve's own (nerveblocks.co.uk, ref 39) and the standard supply of the neighbouring structures. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz. The brachial plexus lies beside the nerve here: a clinical volume can be expected to reach part of it (page text). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 24).",
+    sources: ["ref:39", "ref:24", "ref:25", NBS, NEAL],
+    ssn: SSN,
+    st: rec([
+      { movement: "Shoulder abduction and elbow flexion", muscles: "deltoid, the rotator cuff, biceps, brachialis", nerve: "superior trunk of the brachial plexus (axillary, suprascapular and musculocutaneous nerves)", roots: "C5, C6", acceptable: false, move: "sabd", sketch: "sabd",
+        action: "too medial: this is the brachial plexus, not the suprascapular nerve alone. Withdraw laterally to the nerve under omohyoid",
+        note: "A deltoid or biceps response marks the superior trunk (Neal 2009). An injection here is a superior trunk block, with the risk to the diaphragm this approach is meant to avoid. No source names this response as one to reject for the anterior suprascapular block: the position follows from the anatomy." }
+    ], [NEAL, BORG, ROOTS]),
+    mt: rec([
+      { movement: "Elbow extension", muscles: "triceps", nerve: "radial nerve", roots: "C6, C7, C8", acceptable: false, move: "elbowext", sketch: "elbowext",
+        action: "too medial and too low: this is C7 or the middle trunk. Withdraw laterally to the nerve under omohyoid",
+        note: "A triceps response means C7 or the middle trunk (Neal 2009)." }
+    ], [NEAL, ROOTS]),
+    phr: rec([
+      { movement: "Diaphragm contraction: a hiccup-like twitch", muscles: "diaphragm", nerve: "phrenic nerve", roots: "C3, C4, C5", acceptable: false, sketch: "dia",
+        action: "withdraw laterally: the tip is far too medial, on the anterior scalene",
+        note: "The phrenic nerve is being stimulated on the anterior scalene (Neal 2009). Under omohyoid even 5 mL of dye reached the phrenic nerve in a fifth to two fifths of cadaver injections (refs 16, 17), so the needle must stay lateral." }
+    ], [NEAL, "ref:16", ROOTS]),
+    dsn: rec([
+      { movement: "Scapular elevation and retraction", muscles: "levator scapulae, rhomboid major and minor", nerve: "dorsal scapular nerve", roots: "C5 (C4)", acceptable: false, sketch: "scapelev",
+        action: "withdraw: a nerve inside the middle scalene; the tip is too deep and posterior. Come back to the plane under omohyoid",
+        note: "This nerve was located in or on the middle scalene at the interscalene level, 77% of them by stimulation (Hanson and Auyong 2013). The movement wording is the player's, inferred from the muscles the nerve supplies (levator scapulae and the rhomboids): the cited abstract names the nerve, not the movement, and no source read names the stimulator response of this nerve. NYSORA's interscalene table reads a 'twitch of the scapula' at this level as serratus anterior, which it attributes to the thoracodorsal nerve; the player keeps the dorsal scapular nerve's own muscles. Awaiting Dr Mohanraj's decision." }
+    ], [HANSON, NEAL, NYS, ROOTS]),
+    ltn: rec([
+      { movement: "Scapular protraction: the chest wall twitches", muscles: "serratus anterior", nerve: "long thoracic nerve", roots: "C5, C6, C7", acceptable: false, sketch: "scappro",
+        action: "withdraw: a nerve inside the middle scalene; the tip is too deep. Come back to the plane under omohyoid",
+        note: "Sources differ: the cited study found this nerve by stimulation in 23% of the nerves in the middle scalene (Hanson and Auyong 2013) but its abstract names neither the muscle nor the movement; a secondary source (NYSORA) names serratus anterior. Kept pending Dr Mohanraj's decision." }
+    ], [HANSON, NYS, ROOTS])
+  };
+})();

@@ -2,6 +2,8 @@
    One engine; each block supplies its own scene in DATA. Original schematic drawings, not to scale. */
 (function () {
   "use strict";
+  var VER = 101;   /* v101 (v100 re-tagged at publish, 10 Dec 2026): virtual nerve stimulator with named motor responses (stim records, see docs/nora2-ai/blockplayer/stim-format.md) */
+  window.NORA_BLOCKPLAYER_VER = VER;
   var MM = 0.0952; /* 105 px = 1 cm */
   /* lower-case a leading ordinary word only, so "C5 root" and "EJV" keep their capitals */
   function lc(x) { return /^[A-Z][a-z]/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x; }
@@ -560,12 +562,63 @@
     var at = g.createLinearGradient(0, 46 * K, 0, H * K); at.addColorStop(0, "rgba(0,0,0,0)"); at.addColorStop(1, "rgba(0,0,0,.34)"); g.fillStyle = at; g.fillRect(0, 0, W * K, H * K);
     return c.toDataURL("image/jpeg", 0.86);
   }
+  /* v100 nerve stimulator records. A nerve shape may carry stim: { threshold_mA, pulse_ms, slope, limit_mm, responses: [{ movement, muscles,
+     nerve, roots, acceptable, action, note, move, sketch }], sources: [...] }; a block may carry stim: { none, compartment, muscles_affected,
+     note, other: [...], start_mA, sources }. Format: docs/nora2-ai/blockplayer/stim-format.md. Without records the v99 behaviour is unchanged. */
+  var REDUCE = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function stimRec(s) { return s && s.stim && s.stim.responses && s.stim.responses.length ? s.stim : null; }
+  function respLine(r) { return esc(r.movement || "") + (r.muscles ? " (" + esc(r.muscles) + ")" : "") + (r.nerve || r.roots ? ": " + esc([r.nerve, r.roots].filter(Boolean).join(", ")) : ""); }
+  function respMark(r) { return r.acceptable === false ? '<span class="bp-mark no">Not acceptable: ' + esc(r.action || "withdraw") + "</span>" : '<span class="bp-mark ok">Acceptable</span>'; }
+  function srcList(list, cite) { if (!list || !list.length) return "";
+    return '<p class="bp-src"><small>Sources: ' + list.map(function (q) { if (typeof q === "number") return (cite(q) || "").trim(); var m = typeof q === "string" && /^ref:(\d+)$/.exec(q); if (m) return (cite(+m[1]) || "").trim();
+      if (typeof q === "string") return esc(q); var t = esc(q.short || q.cite || ""); return q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener"' + (q.cite ? ' title="' + esc(q.cite) + '"' : "") + ">" + t + "</a>" : (q.cite && q.short ? '<span title="' + esc(q.cite) + '">' + t + "</span>" : t); }).filter(Boolean).join(" · ") + "</small></p>"; }
+  /* a short labelled joint-angle sketch for a motor response the 3D atlas cannot play: two line segments and the moving part, twitching at 2 Hz.
+     Schematic lines only (no anatomy is drawn). ids: elbowflex, elbowext, sabd, sflex, wristext, wristflex, fingerflex, fingerext, thopp, scapelev, scapret, scappro, shrug, dia, generic. */
+  var SKETCH = {
+    elbowflex: { f: ["M30 18L70 60", "M28 14l4 6"], m: "M70 60L132 60", r: [70, 60, 0, -70], tip: [132, 60] },
+    elbowext: { f: ["M30 18L70 60", "M28 14l4 6"], m: "M70 60L132 60", r: [70, 60, -70, -4], tip: [132, 60] },
+    sabd: { f: ["M80 8L80 86", "M62 26L98 26", "M80 26L80 40"], m: "M80 26L86 80", r: [80, 26, 0, -78], tip: [86, 80] },
+    sflex: { f: ["M60 8L60 86", "M44 26L76 26"], m: "M60 26L62 80", r: [60, 26, 0, 78], tip: [62, 80] },
+    wristext: { f: ["M18 52L98 52", "M18 46L18 58"], m: "M98 52L142 52", r: [98, 52, 0, -52], tip: [142, 52] },
+    wristflex: { f: ["M18 52L98 52", "M18 46L18 58"], m: "M98 52L142 52", r: [98, 52, 0, 52], tip: [142, 52] },
+    fingerflex: { f: ["M24 52L88 52", "M24 46L24 58"], m: "M88 52L128 52", r: [88, 52, 0, 82], tip: [128, 52] },
+    fingerext: { f: ["M24 52L88 52", "M24 46L24 58"], m: "M88 52L128 52", r: [88, 52, 64, 0], tip: [128, 52] },
+    thopp: { f: ["M60 24L60 86", "M60 24L96 24", "M96 24L96 86"], m: "M60 62L28 34", r: [60, 62, 0, 70], tip: [28, 34] },
+    scapelev: { f: ["M80 6L80 86", "M62 30L98 30"], m: "M100 30L130 32L108 76Z", t: [0, -9] },
+    scapret: { f: ["M80 6L80 86", "M62 30L98 30"], m: "M104 30L134 32L112 76Z", t: [-9, 0] },
+    scappro: { f: ["M80 6L80 86", "M62 30L98 30"], m: "M96 30L126 32L104 76Z", t: [11, 0] },
+    shrug: { f: ["M80 6L80 86"], m: "M80 30L130 42L136 86", t: [0, -9] },
+    dia: { f: ["M24 20L24 84", "M136 20L136 84", "M24 84L136 84"], m: "M26 60Q80 18 134 60", t: [0, 10] },
+    generic: { f: ["M30 46L110 46"], m: "M110 46L136 46M126 36L136 46L126 56", t: [8, 0] }
+  };
+  function sketchSvg(id, label) { var k = SKETCH[id] || SKETCH.generic, tr, an, cap0 = String(label || "").split(/[:(]/)[0].trim() || "Motor response";
+    if (k.r) { var R0 = k.r; tr = "rotate(" + R0[3] + " " + R0[0] + " " + R0[1] + ")"; an = '<animateTransform attributeName="transform" type="rotate" values="' + R0[2] + " " + R0[0] + " " + R0[1] + ";" + R0[3] + " " + R0[0] + " " + R0[1] + ";" + R0[2] + " " + R0[0] + " " + R0[1] + '" keyTimes="0;0.14;1" dur="0.5s" repeatCount="indefinite"/>'; }
+    else { tr = "translate(" + k.t[0] + " " + k.t[1] + ")"; an = '<animateTransform attributeName="transform" type="translate" values="0 0;' + k.t[0] + " " + k.t[1] + ';0 0" keyTimes="0;0.14;1" dur="0.5s" repeatCount="indefinite"/>'; }
+    return '<svg class="bp-sk" viewBox="0 0 160 100" role="img" aria-label="' + esc(label || "Motor response") + ', schematic"><g class="fx">' + k.f.map(function (d) { return '<path d="' + d + '"/>'; }).join("") +
+      '</g><g class="mv"' + (REDUCE ? ' transform="' + tr + '"' : "") + '><path d="' + k.m + '"/>' + (k.tip ? '<circle cx="' + k.tip[0] + '" cy="' + k.tip[1] + '" r="3.2"/>' : "") + (REDUCE ? "" : an) + '</g><text x="80" y="97" text-anchor="middle"' + (cap0.length > 24 ? ' textLength="152" lengthAdjust="spacingAndGlyphs"' : "") + ">" + esc(cap0) + "</text></svg>"; }
+  /* the stimulator symbol: a needle with a pulse, drawn as a CSS mask in the button's text colour (not an inline <svg>, so the stage
+     svg stays the first svg in the player for code that looks it up with querySelector("svg")) */
+  var STIM_ICON = '<i class="bp-stimico" aria-hidden="true"></i>';
+  var STIM_MASK = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2 15l9-9" stroke="#000" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M9 4l3-1 1 3-2 2z" fill="#000"/><path d="M11 17h2l1.5-5 2 7 1.5-4h1" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') + "\")";
+  function stimCss() { if (document.getElementById("bp-stim-css")) return; var s = document.createElement("style"); s.id = "bp-stim-css";
+    s.textContent = ".bp-stimico{display:inline-block;width:15px;height:15px;vertical-align:-3px;margin-right:5px;background:currentColor;-webkit-mask:" + STIM_MASK + " center/contain no-repeat;mask:" + STIM_MASK + " center/contain no-repeat}.bp-stimbtn[aria-disabled=true]{opacity:.55;cursor:not-allowed}" +
+      ".bp-stimcur{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans,inherit);color:var(--mute);min-height:32px}.bp-stimcur input{width:96px;accent-color:#F4B63F;margin:0}.bp-stimcur output{font:800 13px/1 \"DM Mono\",var(--mono,monospace);color:#F4B63F;min-width:54px;text-align:right}" +
+      ".bp:not(.stim-on) .bp-stimcur{opacity:.5}.bp.scan .bp-stimbtn,.bp.scan .bp-stimcur{display:none}" +
+      ".bp-mark{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12px;line-height:1.3;vertical-align:middle}.bp-mark.ok{background:rgba(60,203,127,.2);color:#2FB36B}.bp-mark.no{background:rgba(255,90,90,.2);color:#E2554F}.bp-sv .bp-mark.ok{color:#5EDC98}.bp-sv .bp-mark.no{color:#FF8A8A}" +
+      ".bp-rsp{border-left:3px solid #FFC61A;padding-left:9px;margin:6px 0}.bp-rsp b{font-size:15px}.bp-rsp .bp-mark{margin-left:6px}" +
+      ".bp-sk{width:100%;max-width:230px;height:auto;display:block;margin:6px 0 2px}.bp-sk .fx path{fill:none;stroke:#9FB0D0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.bp-sk .mv path{fill:none;stroke:#FFC61A;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.bp-sk .mv circle{fill:#FFC61A}.bp-sk text{font:600 10px/1 var(--sans,inherit);fill:currentColor;opacity:.85}" +
+      ".bp-oth{margin:6px 0 0;font-size:12.5px}.bp-oth summary{cursor:pointer;font-weight:700}.bp-oth ul{margin:4px 0 0;padding-left:18px}.bp-src{margin-top:4px}.bp-src small{overflow-wrap:anywhere}" +
+      "@media (prefers-reduced-motion:reduce){.bp.twitch .bp-twitch{animation:none}}";
+    document.head.appendChild(s); }
   function mount(el) {
     var B0 = DATA[el.getAttribute("data-block")]; if (!B0) return; var MM = B0.mm || 0.0952, PC = 10 / MM; var B = JSON.parse(JSON.stringify(B0)); if (el.getAttribute("data-alts")) { B.alts = el.getAttribute("data-alts").split(",").map(function (q) { return q.split(":"); }); B.altLabel = el.getAttribute("data-alt-label") || B.altLabel; } var VI = +(el.getAttribute("data-var") || 0), VV = B.variants && B.variants[VI];
     var USA = B.look === "acoustic" && window.NORA_USA ? window.NORA_USA : null, USAH = null;   /* opt-in acoustic look: painter, labels, guided build-up */
     if (VV && VV.set) B.shapes.forEach(function (s) { var o = VV.set[s.id], k; if (o) for (k in o) s[k] = o[k]; });
     B.shapes = B.shapes.filter(function (s) { return !s.hide; });
     B.shapes.forEach(function (s) { if (s.sheath) s.fas = s.k === "duo" ? [s.a, s.b] : [[s.cx, s.cy, s.r]]; });
+    /* v100 stim records: a block-level stim may also carry entries keyed by shape id (a registry that patches an existing block); move them onto the shapes */
+    if (B.stim && typeof B.stim === "object") Object.keys(B.stim).forEach(function (k) { var q = B.stim[k]; if (q && typeof q === "object" && !Array.isArray(q) && (q.responses || q.threshold_mA != null)) { B.shapes.forEach(function (s) { if (s.id === k) s.stim = q; }); delete B.stim[k]; } });
+    var HAS_STIM = B.shapes.some(function (s) { return s.t === "nerve" && stimRec(s); }), NONE = !!(B.stim && B.stim.none), START_MA = B.stim && B.stim.start_mA != null ? +B.stim.start_mA : 0.5, PULSE = B.stim && B.stim.pulse_ms != null ? +B.stim.pulse_ms : 0.1;
     var I = B.inj, RL = B.recLab || { strong: ["Core structure", "core"], weak: ["Also recommended", "also recommended"] }, ORI = B.ori || ["Anteromedial", "Posterolateral"];
     var LX = { on: false, move: function () {}, off: function () {} };
     var u = "bp" + Math.random().toString(36).slice(2, 7), cite = function (n) { return n ? ' <a class="cite" href="#ref-' + n + '">' + n + "</a>" : ""; };
@@ -610,17 +663,19 @@
     el.innerHTML = '<div class="bp-bar" role="toolbar" aria-label="View"><span>View</span><button data-v="0" aria-pressed="true">Ultrasound</button><button data-v="50" aria-pressed="false">Half and half</button><button data-v="100" aria-pressed="false">Anatomy</button><input type="range" min="0" max="100" value="0" class="bp-wipe" aria-label="Wipe between ultrasound and anatomy"><button data-a="labels" aria-pressed="true">Labels</button><button data-a="tint" aria-pressed="false">Colour the structures</button><button data-a="avoid" aria-pressed="false">Structures to avoid</button><button data-a="test" aria-pressed="false">Test me</button><button data-a="play" class="bp-play">Play the block</button><button data-a="reset">Reset</button></div>' +
       '<div class="bp-bar bp-bar2" role="toolbar" aria-label="Live tools"><span>Live</span><button data-x="motion" aria-pressed="true">Motion</button><button data-x="doppler" aria-pressed="false">Colour Doppler</button>' +
       (B.shapes.some(function (s) { return s.t === "vein" && s.k === "ellipse"; }) ? '<label class="bp-prs">Probe pressure <input type="range" min="0" max="100" value="10" class="bp-press" aria-label="Probe pressure"></label>' : "") +
+      '<button data-x="stim" class="bp-stimbtn" aria-pressed="false"' + (B.noStim || NONE ? ' aria-disabled="true" title="No motor response is sought for this block"' : ' title="Virtual nerve stimulator: switch on, then set the current"') + '>' + STIM_ICON + 'Stimulator</button>' +
+      '<label class="bp-stimcur"><input type="range" class="bp-ma2" min="0.1" max="2" step="0.1" value="1" aria-label="Stimulating current in milliamps"' + (B.noStim || NONE ? ' disabled' : '') + '><output class="bp-ma2o" aria-live="off">1.0 mA</output></label>' +
       '<button data-x="lens" aria-pressed="false">Anatomy lens</button>' + (B.no3d || B.child ? '' : '<button data-x="3d" aria-pressed="false">3D probe view</button>') + '<button data-x="sound" aria-pressed="true">Sound</button></div>' +
       (B.alts ? '<div class="bp-var bp-alt"><span>' + esc(B.altLabel || "Approach") + '</span>' + B.alts.map(function (q) { return '<button data-alt="' + q[0] + '" aria-pressed="' + (q[0] === el.getAttribute("data-block")) + '">' + esc(q[1]) + "</button>"; }).join("") + "</div>" : "") +
       (B.variants ? '<div class="bp-var"><span>' + esc(B.varLabel || "Variations") + '</span>' + B.variants.map(function (v, i) { return '<button data-var="' + i + '" aria-pressed="' + (i === VI) + '">' + esc(v.n) + (v.f ? " <b>" + v.f + "</b>" : "") + "</button>"; }).join("") + '<p class="bp-varn">' + esc(VV.t) + cite(B.varRef) + "</p></div>" : "") +
       '<div class="bp-main"><div class="bp-stage">' + svg + '<p class="bp-hint">Drag anywhere on the image to steer the needle tip. Arrow keys also work: left and right advance and withdraw, up and down change the angle. Each fascia resists the tip, tents, then gives with a pop.</p></div>' +
       '<div class="bp-side"><div class="bp-card bp-where" aria-live="polite"></div>' +
-      '<div class="bp-card bp-stim"><h4>Nerve stimulator <label class="bp-sw"' + (B.noStim ? ' style="display:none"' : '') + '><input type="checkbox" class="bp-on"> on</label></h4><div class="bp-cur"' + (B.noStim ? ' style="display:none"' : '') + '><button data-c="-0.1" aria-label="Reduce current">−</button><output>1.0 mA</output><button data-c="0.1" aria-label="Increase current">+</button><input type="range" min="0.1" max="2" step="0.1" value="1" class="bp-ma" aria-label="Stimulating current in milliamps"><small>2 Hz · 0.1 ms</small></div><div class="bp-resp" aria-live="polite"></div></div>' +
+      '<div class="bp-card bp-stim"><h4>Nerve stimulator <label class="bp-sw"' + (B.noStim || NONE ? ' style="display:none"' : '') + '><input type="checkbox" class="bp-on"> on</label></h4><div class="bp-cur"' + (B.noStim || NONE ? ' style="display:none"' : '') + '><button data-c="-0.1" aria-label="Reduce current">−</button><output>1.0 mA</output><button data-c="0.1" aria-label="Increase current">+</button><input type="range" min="0.1" max="2" step="0.1" value="1" class="bp-ma" aria-label="Stimulating current in milliamps"><small>2 Hz · ' + PULSE + ' ms</small></div><div class="bp-resp" aria-live="polite"></div></div>' +
       '<div class="bp-card bp-inj"><h4>Injection <span class="bp-vol">0 mL</span></h4><button data-a="inject">Test dose ' + (B.injScale || 1) + ' mL</button><button class="bp-hold" type="button" aria-label="Hold to inject; Enter adds ' + 5 * (B.injScale || 1) + ' mL">Hold to inject</button><button data-a="clear">Clear</button><div class="bp-psi"></div><div class="bp-injr" aria-live="polite"></div></div>' +
       '<div class="bp-card bp-chk"><h4>Find before you needle</h4><ul>' + B.shapes.filter(function (s) { return s.rec; }).map(function (s) { return '<li data-id="' + s.id + '"><span></span>' + esc(s.n) + (s.rec === "strong" ? " <b>" + RL.strong[1] + "</b>" : " <i>" + RL.weak[1] + "</i>") + "</li>"; }).join("") + "</ul><small>" + esc(B.consensus) + cite(B.refs.cons) + "</small></div></div></div>" +
-      '<p class="bp-cap">Original schematic, not to scale.' + (B.noStim ? "</p>" : ' The twitch thresholds are a teaching model: the current needed rises with the square of the distance from the nerve. Real thresholds vary between patients and are higher in diabetes.' + cite(B.refs.stim) + "</p>");
+      '<p class="bp-cap">Original schematic, not to scale.' + (B.noStim || NONE ? "</p>" : ' The twitch thresholds are a teaching model: the current needed rises with the square of the distance from the nerve. Real thresholds vary between patients and are higher in diabetes.' + cite(B.refs.stim) + "</p>");
     var $ = function (q) { return el.querySelector(q); }, $$ = function (q) { return [].slice.call(el.querySelectorAll(q)); };
-    var sv = $("svg"), byId = {}; B.shapes.forEach(function (s) { byId[s.id] = s; });
+    var sv = $("svg.bp-svg"), byId = {}; B.shapes.forEach(function (s) { byId[s.id] = s; });
     var scan = el.getAttribute("data-mode") === "scan"; el.classList.toggle("scan", scan);
     try { var bbf = function (s) { return sv.querySelector('.bp-us [data-id="' + s.id + '"]').getBBox(); }; $(".bp-usimg").setAttribute("href", paintUS(B, bbf)); $(".bp-animg").setAttribute("href", paintAN(B, bbf)); } catch (e) {}
     /* fascia as y(x) look-ups, and path regions for hit tests */
@@ -655,7 +710,7 @@
     }
     var name = function (z) { return byId[z] ? byId[z].n : B.zones[z][0]; };
     /* state */
-    var S = { tip: [B.entry[0] - 6, B.entry[1] + 3], on: false, ma: 1, la: null, seen: {}, play: 0 };
+    var S = { tip: [B.entry[0] - 6, B.entry[1] + 3], on: false, ma: HAS_STIM && !NONE ? START_MA : 1, la: null, seen: {}, play: 0 };   /* v100 fix round: a block with response records shows its start current (0.5 mA) before the stimulator is switched on, as the card says */
     var SV = null, svT = 0, svU = function () { if (!SV) return; clearTimeout(svT); svT = setTimeout(SV.update, 30); };
     var FR = { f: null, t0: 0, holes: {}, k: 0, pop: -1e9, popN: "" }, SND = { on: true };
     var nx = $$(".bp-ndl .nx"), pulse = $(".bp-ndl .pulse"), tw = $(".bp-twitch"), laE = $(".bp-la .la");
@@ -672,7 +727,22 @@
       if (s.sheath) { var q = s.sheath, rho = Math.sqrt(Math.pow((x - q[0]) / q[2], 2) + Math.pow((y - q[1]) / q[3], 2)) || 1e-6; return Math.hypot(x - q[0], y - q[1]) * (1 - 1 / rho); }
       if (s.k === "duo") return Math.min(Math.hypot(x - s.a[0], y - s.a[1]) - s.a[2], Math.hypot(x - s.b[0], y - s.b[1]) - s.b[2]);
       return Math.hypot(x - s.cx, y - s.cy) - s.r; }
-    function thr(s) { var d = gap(s, S.tip[0], S.tip[1]); if (d <= 0) return 0.2; var mm = d * MM; return 0.3 + 0.04 * mm * mm; }
+    /* lowest current that makes this nerve answer with the tip where it is. Teaching model: the current rises with the square of the distance.
+       v99 (no record): 0.3 mA at contact, 0.04 mA per mm², which reaches the 2 mA top of the range at 6.5 mm. A stim record may set its own
+       threshold_mA, slope and limit_mm; at or beyond the limit there is no response at any current. Inside the nerve: 0.2 mA (the warning current). */
+    function thr(s) { var d = gap(s, S.tip[0], S.tip[1]), R = stimRec(s); if (d <= 0) return 0.2; var mm = d * MM; if (!R) return 0.3 + 0.04 * mm * mm;
+      var t0 = R.threshold_mA != null ? +R.threshold_mA : 0.3, k = R.slope != null ? +R.slope : 0.04, lim = R.limit_mm != null ? +R.limit_mm : Math.sqrt(Math.max(0, (2 - t0) / k));
+      return mm >= lim ? Infinity : t0 + k * mm * mm; }
+    function startMa() { if (HAS_STIM && !S.maSet) S.ma = START_MA; }
+    function can3d(s, rp) { return !!(SV && SV.live && SV.live() && ((rp && rp.move) || (s.r3 && (s.r3.move || s.r3.scap || s.r3.dia)))); }
+    function coachFor(rp, s) {
+      if (S.ma <= 0.2 + 1e-9) return '<p class="bp-coach bad"><b>Response at a very low current: the tip may be inside the nerve. Withdraw. Do not inject.</b> A twitch at 0.2 mA or less was never seen with the needle outside the nerve.' + cite(B.refs.stim) + "</p>";
+      if (rp.acceptable === false) { var a = rp.action || s.wn || B.wrongNote || "Withdraw and redirect."; return '<p class="bp-coach warn"><b>Not acceptable.</b> ' + esc(a.charAt(0).toUpperCase() + a.slice(1)).replace(/\.?$/, ".") + "</p>"; }
+      if (S.ma <= 0.5 + 1e-9) return '<p class="bp-coach good"><b>Acceptable response at ' + S.ma.toFixed(1) + ' mA: the tip is close.</b> Turn the current down to 0.2 mA: the twitch must disappear. If it stays, the tip may be inside the nerve. A twitch between 0.2 and 0.5 mA did not rule out an intraneural tip, so confirm the tip position on ultrasound and inject only against low pressure.' + cite(B.refs.stim) + cite(B.refs.press) + "</p>";
+      return '<p class="bp-coach"><b>Acceptable response.</b> Reduce the current in steps and advance only when the twitch fades, until it is still present at 0.5 mA or less.</p>'; }
+    function otherList() { var O = B.stim && B.stim.other; if (!O || !O.length) return "";
+      return '<details class="bp-oth"><summary>Other responses to reject, not drawn on this image</summary><ul>' + O.map(function (r) { return "<li>" + respLine(r) + " " + respMark(r) + (r.note ? " <small>" + esc(r.note) + "</small>" : "") + "</li>"; }).join("") + "</ul>" + srcList(B.stim.sources, cite) + "</details>"; }
+    function stimSync() { $(".bp-cur output").textContent = S.ma.toFixed(1) + " mA"; $(".bp-ma").value = S.ma; $(".bp-on").checked = S.on; var m2 = $(".bp-ma2"), o2 = $(".bp-ma2o"), sb = $(".bp-stimbtn"); if (m2) m2.value = S.ma; if (o2) o2.textContent = S.ma.toFixed(1) + " mA"; if (sb) sb.setAttribute("aria-pressed", String(!!S.on)); }
     function draw() {
       if (scan) return;
       var e = B.entry, t = S.tip, dx = t[0] - e[0], dy = t[1] - e[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
@@ -707,26 +777,40 @@
       else { k = 0.2; t = "Little resistance: fat and loose tissue"; }
       return '<div class="bp-feel ' + c + '" title="What the operator feels through the needle"><span>Feel</span><i><b style="width:' + Math.round(k * 100) + '%"></b></i><em>' + esc(t) + "</em></div>"; }
     function stim(z) {
-      var r = $(".bp-resp"); $(".bp-cur output").textContent = S.ma.toFixed(1) + " mA"; $(".bp-ma").value = S.ma; $(".bp-on").checked = S.on;
+      var r = $(".bp-resp"); stimSync();
       el.classList.toggle("stim-on", S.on); tw.textContent = ""; el.classList.remove("twitch");
-      if (B.noStim) { S.on = false; el.classList.remove("stim-on"); r.innerHTML = "<p>" + esc(B.stimNote || "") + "</p>"; return; }
-      if (!S.on) { r.innerHTML = "<p>Switch the stimulator on, start at 1.0 mA and watch for a twitch as the tip nears a motor nerve.</p>"; return; }
+      if (NONE) { S.on = false; el.classList.remove("stim-on"); stimSync(); var N = B.stim;   /* a plane block or the eye: nothing to twitch */
+        r.innerHTML = "<p><b>No motor response is sought for this block.</b></p>" + (N.compartment ? "<p><b>The needle enters:</b> " + esc(N.compartment) + ".</p>" : "") +
+          (N.muscles_affected && N.muscles_affected.length ? "<p><b>Muscles the block affects:</b> " + esc([].concat(N.muscles_affected).join(", ")) + ".</p>" : "") + (N.note ? "<p><small>" + esc(N.note) + "</small></p>" : "") + srcList(N.sources, cite); return; }
+      if (B.noStim) { S.on = false; el.classList.remove("stim-on"); stimSync(); r.innerHTML = "<p>" + esc(B.stimNote || "") + "</p>"; return; }
+      if (!S.on) { r.innerHTML = "<p>Switch the stimulator on" + (HAS_STIM ? " with the symbol above the image or the switch here, start at " + START_MA.toFixed(1) + " mA at " + PULSE + " ms" : ", start at 1.0 mA") + " and watch for a twitch as the tip nears a motor nerve.</p>" + (HAS_STIM ? otherList() : ""); return; }
       var ns = B.shapes.filter(function (s) { return s.t === "nerve"; }).map(function (s) { return { s: s, t: thr(s) }; }).filter(function (q) { return S.ma + 1e-9 >= q.t; }).sort(function (a, b) { return a.t - b.t; });
       var h = "";
       var close = B.shapes.filter(function (s) { return s.target && thr(s) <= 0.5 + 1e-9; }).length;
       if (!ns.length && close && S.ma <= 0.2 + 1e-9) h = "<p class=\"bp-coach good\"><b>No twitch at 0.2 mA, with a twitch still present at 0.5 mA.</b> This is the pattern to look for before injecting: the tip is close to the nerve and the stimulator gives no sign that it is inside it.</p>";
       else if (!ns.length && close) h = "<p class=\"bp-none\"><b>No twitch at " + S.ma.toFixed(1) + " mA.</b> The tip is close: the twitch returns at 0.5 mA.</p>";
+      else if (!ns.length && HAS_STIM) { var reach = B.shapes.some(function (s) { return s.t === "nerve" && isFinite(thr(s)); });
+        h = "<p class=\"bp-none\"><b>No twitch at " + S.ma.toFixed(1) + " mA.</b> " + (reach ? "Increase the current or advance." : "No motor nerve is within reach of the stimulator here: advance towards the target.") + "</p>"; }
       else if (!ns.length) h = "<p class=\"bp-none\"><b>No twitch at " + S.ma.toFixed(1) + " mA.</b> " + (S.ma < 0.95 ? "Raise the current to 1.0 mA to search, or advance a millimetre at a time." : "The tip is not yet close to a motor nerve. Advance.") + "</p>";
       else {
-        var q = ns[0], s = q.s, inside = gap(s, S.tip[0], S.tip[1]) <= 0;
-        el.classList.add("twitch"); tw.textContent = s.s.split(":")[0];
-        h = "<p class=\"bp-tw\"><b>Twitch:</b> " + esc(s.s) + ".<br><small>" + esc(s.n) + " · " + esc(s.m) + "</small>" + (s.mv ? ' <a class="bp-3d" href="anatomy-3d.html?mode=myo&amp;move=' + s.mv + '" target="_blank" rel="noopener">See this movement in 3D</a>' : "") + "</p>";
-        if (s.wrong) h += "<p class=\"bp-coach warn\">" + esc(B.wrongLab || "Not the target nerve.") + " " + (s.wn || B.wrongNote) + "</p>";
-        else if (S.ma <= 0.2 + 1e-9) h += "<p class=\"bp-coach bad\"><b>Stop. Do not inject.</b> A twitch at 0.2 mA or less was never seen with the needle outside the nerve, so treat this tip as inside it. Withdraw until the twitch is lost at 0.2 mA." + cite(B.refs.stim) + "</p>";
-        else if (S.ma <= 0.5 + 1e-9) h += "<p class=\"bp-coach good\"><b>Close to the nerve.</b> Now turn the current down to 0.2 mA. The twitch should disappear; if it stays, the tip may be inside the nerve. A twitch between 0.2 and 0.5 mA did not rule out an intraneural tip, so confirm the tip position on ultrasound and inject only against low pressure." + cite(B.refs.stim) + cite(B.refs.press) + "</p>";
-        else h += "<p class=\"bp-coach\">Right muscle group. Reduce the current in steps and advance only when the twitch fades, until it is still present at 0.5 mA or less." + (inside ? "" : "") + "</p>";
-        if (ns.length > 1) h += "<p><small>Also answering: " + ns.slice(1).map(function (k) { return esc(k.s.n); }).join(", ") + ".</small></p>";
+        var q = ns[0], s = q.s, inside = gap(s, S.tip[0], S.tip[1]) <= 0, R = stimRec(s), rp = R && R.responses[0];
+        el.classList.add("twitch"); tw.textContent = rp ? rp.movement : s.s.split(":")[0];
+        if (rp) {   /* v100: the record names the response and marks it */
+          h = '<div class="bp-rsp"><b>Twitch: ' + esc(rp.movement) + "</b> " + respMark(rp) + "<br>" + respLine(rp) + (rp.note ? "<br><small>" + esc(rp.note) + "</small>" : "") + "</div>" + coachFor(rp, s);
+          if (!can3d(s, rp)) h += sketchSvg(rp.sketch || rp.move || (s.r3 && s.r3.move) || "generic", rp.movement);
+          if (R.responses.length > 1) h += "<p><small>Also from this nerve: " + R.responses.slice(1).map(respLine).join("; ") + ".</small></p>";
+          if (ns.length > 1) h += "<p><small>Also answering: " + ns.slice(1).map(function (k) { return esc(k.s.n); }).join(", ") + ".</small></p>";
+          h += srcList(R.sources, cite);
+        } else {
+          h = "<p class=\"bp-tw\"><b>Twitch:</b> " + esc(s.s) + ".<br><small>" + esc(s.n) + " · " + esc(s.m) + "</small>" + (s.mv ? ' <a class="bp-3d" href="anatomy-3d.html?mode=myo&amp;move=' + s.mv + '" target="_blank" rel="noopener">See this movement in 3D</a>' : "") + "</p>";
+          if (s.wrong) h += "<p class=\"bp-coach warn\">" + esc(B.wrongLab || "Not the target nerve.") + " " + (s.wn || B.wrongNote) + "</p>";
+          else if (S.ma <= 0.2 + 1e-9) h += "<p class=\"bp-coach bad\"><b>Stop. Do not inject.</b> A twitch at 0.2 mA or less was never seen with the needle outside the nerve, so treat this tip as inside it. Withdraw until the twitch is lost at 0.2 mA." + cite(B.refs.stim) + "</p>";
+          else if (S.ma <= 0.5 + 1e-9) h += "<p class=\"bp-coach good\"><b>Close to the nerve.</b> Now turn the current down to 0.2 mA. The twitch should disappear; if it stays, the tip may be inside the nerve. A twitch between 0.2 and 0.5 mA did not rule out an intraneural tip, so confirm the tip position on ultrasound and inject only against low pressure." + cite(B.refs.stim) + cite(B.refs.press) + "</p>";
+          else h += "<p class=\"bp-coach\">Right muscle group. Reduce the current in steps and advance only when the twitch fades, until it is still present at 0.5 mA or less." + (inside ? "" : "") + "</p>";
+          if (ns.length > 1) h += "<p><small>Also answering: " + ns.slice(1).map(function (k) { return esc(k.s.n); }).join(", ") + ".</small></p>";
+        }
       }
+      if (HAS_STIM) h += otherList();
       h += "<p class=\"bp-ev\"><small>No twitch does not mean no contact: a motor response at 0.5 mA or less was present in 74.5% of needle-to-nerve contacts seen on ultrasound." + cite(B.refs.sens) + "</small></p>";
       r.innerHTML = h;
     }
@@ -851,21 +935,22 @@
         [].forEach.call(document.querySelectorAll(".block-player"), function (pl) { if (ids.indexOf(pl.getAttribute("data-block")) < 0) return; var nn = pl.cloneNode(false); nn.className = "block-player"; nn.setAttribute("data-block", to); nn.removeAttribute("data-var"); pl.parentNode.replaceChild(nn, pl); mount(nn); }); return; }
       if (b.hasAttribute("data-var")) { S.play = 0; var nn = el.cloneNode(false); nn.className = "block-player"; nn.setAttribute("data-var", b.getAttribute("data-var")); el.parentNode.replaceChild(nn, el); mount(nn); return; }
       if (b.hasAttribute("data-v")) { LX.off(); setView(b.getAttribute("data-v")); }
-      else if (b.hasAttribute("data-c")) { stop(); S.on = true; S.ma = Math.max(0.1, Math.min(2, Math.round((S.ma + +b.getAttribute("data-c")) * 10) / 10)); draw(); }
+      else if (b.hasAttribute("data-c")) { stop(); S.on = true; S.maSet = 1; S.ma = Math.max(0.1, Math.min(2, Math.round((S.ma + +b.getAttribute("data-c")) * 10) / 10)); draw(); }
       else { var a = b.getAttribute("data-a"); if (a === "labels") { var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); el.classList.toggle("no-lbl", !on); } else if (a === "tint") { var tn = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(tn)); el.classList.toggle("tint", tn); }
         else if (a === "avoid") { var av = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(av)); el.classList.toggle("avoid", av); if (scan || av) home(); else draw(); }
         else if (a === "test") { TQ.on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(TQ.on)); el.classList.toggle("testing", TQ.on); if (TQ.on) { TQ.ok = TQ.n = 0; TQ.q = null; ask(); } else home(); }
         else if (a === "inject") { stop(); inject(B.injScale || 1, 800); } else if (a === "clear") clearLa(); else if (a === "reset") { stop(); reset(); } else if (a === "play") { if (USAH && USAH.toggle) USAH.toggle(); else if (S.play) stop(); else play(); } } });
     $(".bp-wipe").addEventListener("input", function () { LX.off(); setView(this.value); });
-    $(".bp-ma").addEventListener("input", function () { stop(); S.on = true; S.ma = +this.value; draw(); });
-    $(".bp-on").addEventListener("change", function () { stop(); S.on = this.checked; draw(); });
+    $(".bp-ma").addEventListener("input", function () { stop(); S.on = true; S.maSet = 1; S.ma = +this.value; draw(); });
+    $(".bp-on").addEventListener("change", function () { stop(); S.on = this.checked; if (S.on) startMa(); draw(); });
+    $(".bp-ma2").addEventListener("input", function () { if (this.disabled) return; stop(); S.on = true; S.maSet = 1; S.ma = +this.value; draw(); });
     function home() { var av = B.shapes.filter(function (s) { return s.avoid; });
       $(".bp-where").className = "bp-card bp-where"; $(".bp-where").innerHTML = el.classList.contains("avoid") ? "<h4>Structures to avoid</h4><p>" + esc(B.avoidNote) + '</p><ul class="bp-av">' + av.map(function (s) { return '<li><button data-pick="' + s.id + '">' + esc(s.n) + "</button> " + esc(s.x.split(". ")[0]) + ".</li>"; }).join("") + "</ul>" : "<h4>" + esc(B.scanTitle || "Sonoanatomy") + "</h4><p>Tap any structure on the image. Its colour shows what it is: muscle, artery, vein, nerve or bone. Tap a nerve to see what it supplies.</p>"; }
     var TQ = { on: false, q: null, ok: 0, n: 0 };
     function ask(fb) { var pool = B.shapes.filter(function (s) { return s.id !== TQ.q; }), s = pool[Math.floor(Math.random() * pool.length)]; TQ.q = s.id; $$(".st").forEach(function (g) { g.classList.remove("sel"); });
       $(".bp-where").className = "bp-card bp-where"; $(".bp-where").innerHTML = (fb || "") + "<h4>Test me · " + TQ.ok + " of " + TQ.n + '</h4><p class="bp-z">Find: ' + esc(s.n) + ".</p><p><small>Labels are hidden while the test runs.</small></p>"; }
     function answer(id) { TQ.n++; var good = id === TQ.q, s = byId[TQ.q]; if (good) TQ.ok++; ask('<p class="bp-coach ' + (good ? "good" : "bad") + '">' + (good ? "<b>Correct.</b> " : "<b>Not quite.</b> You tapped: " + esc(byId[id] ? byId[id].n : "background") + ". ") + esc(s.n) + ": " + esc(s.x.split(". ")[0]) + ".</p>"); }
-    function reset() { if (scan) { home(); return; } S.on = false; S.ma = 1; FR.f = null; FR.holes = {}; tent(null); clearLa(); setTip(B.entry[0] - 6, B.entry[1] + 3); $$(".st").forEach(function (g) { g.classList.remove("sel"); }); }
+    function reset() { if (scan) { home(); return; } S.on = false; S.ma = HAS_STIM && !NONE ? START_MA : 1; S.maSet = 0; FR.f = null; FR.holes = {}; tent(null); clearLa(); setTip(B.entry[0] - 6, B.entry[1] + 3); $$(".st").forEach(function (g) { g.classList.remove("sel"); }); }
     /* guided run: the same controls, moved for the learner, with a caption at each step */
     var cap = document.createElement("div"); cap.className = "bp-capn"; $(".bp-stage").appendChild(cap);
     function stop() { if (!S.play) return; S.play = 0; cap.classList.remove("on"); $(".bp-play").textContent = "Play the block"; }
@@ -947,6 +1032,7 @@
         if (k === "motion") { M.on = on; btn("motion", on); go(); }
         else if (k === "doppler") { DP.on = on; btn("doppler", on); dop.style.display = on ? "" : "none"; go(); if (on && B.dopNote) card("<h4>Colour Doppler</h4><p>" + esc(B.dopNote) + "</p>"); else if (on) card("<h4>Colour Doppler</h4><p>Scan the whole needle path in colour before the needle goes in: a vessel that looks like a nerve, or one hidden by probe pressure, shows up here. Red and blue give the direction of flow relative to the beam, not whether a vessel is an artery or a vein. In this view the artery and vein run in opposite directions, so they show opposite colours.</p>"); }
         else if (k === "lens") { if (on) lensOn(); else LX.off(); }
+        else if (k === "stim") { if (b.getAttribute("aria-disabled") === "true") { var c0 = $(".bp-stim"); if (c0 && c0.scrollIntoView) c0.scrollIntoView({ block: "nearest" }); return; } stop(); S.on = on; if (on) startMa(); draw(); }
         else if (k === "3d") show3d(on);
         else if (k === "sound") { SND.on = on; btn("sound", on); } });
     })();
@@ -1079,14 +1165,19 @@
         var s0 = state(), spec = { kind: "idle", ghost: false }, html = "", n = s0.s, r = n && n.r3;
         if (figEl) { var on = {}; if (n) on[n.id] = 1; (s0.reach || []).forEach(function (q) { on[q.id] = 1; });   /* the drawing follows the needle: data-st on the svg, class "hl" on parts whose data-k matches */
           figEl.setAttribute("data-st", s0.k); [].forEach.call(figEl.querySelectorAll("[data-k]"), function (g) { g.classList.toggle("hl", g.getAttribute("data-k").split(" ").some(function (k) { return on[k]; })); }); }
-        if (s0.k === "stim") { var amp = Math.max(0.28, Math.min(0.55, 0.28 + 0.22 * (S.ma - s0.th) / Math.max(s0.th, 0.15)));
-          spec = { kind: "stim", groups: [{ re: r.re, k: 1 }], move: r.move, scap: r.scap, dia: r.dia, twitch: !!(r.scap || r.dia), amp: amp, view: r.view };
+        if (s0.k === "stim") { var amp = Math.max(0.28, Math.min(0.55, 0.28 + 0.22 * (S.ma - s0.th) / Math.max(s0.th, 0.15))), R = stimRec(n), rp = R && R.responses[0], mv = (rp && rp.move) || r.move;
+          spec = { kind: "stim", groups: [{ re: r.re, k: 1 }], move: mv, scap: r.scap, dia: r.dia, twitch: !!(r.scap || r.dia), amp: amp, view: r.view };
+          if (rp) {   /* v100: the record names the response; the atlas plays it when it can move the muscle, otherwise a drawn sketch does */
+            cap("Stimulator · " + S.ma.toFixed(1) + " mA", S.ma <= 0.2 + 1e-9 ? "bad" : rp.acceptable === false ? "warn" : "good", rp.movement, respLine(rp) + " " + respMark(rp));
+            html = lad(S.ma, s0.th) + coachFor(rp, n) + "<h5>Contracting now</h5>" + li(r.mus) + (W && (mv || r.scap || r.dia) ? "" : sketchSvg(rp.sketch || mv || "generic", rp.movement)) +
+              (rp.note ? "<p><small>" + esc(rp.note) + "</small></p>" : "") + (R.responses.length > 1 ? "<p><small>Also from this nerve: " + R.responses.slice(1).map(respLine).join("; ") + ".</small></p>" : "") + srcList(R.sources, cite); }
+          else {
           cap("Stimulator · " + S.ma.toFixed(1) + " mA", n.wrong ? "warn" : "", r.cap, esc(r.who) + (n.wrong ? " · <b>" + esc((B.wrongLab || "Not the target nerve.").replace(/\.$/, "").toLowerCase()) + "</b>" : ""));
           var v = S.ma <= 0.2 + 1e-9 ? '<p class="bp-coach bad"><b>Not safe to inject.</b> A twitch at 0.2 mA or less: treat the tip as inside the nerve. Withdraw until the twitch is lost at 0.2 mA.' + cite(B.refs.stim) + "</p>"
             : n.wrong ? '<p class="bp-coach warn"><b>Wrong nerve.</b> ' + esc(n.wn || B.wrongNote) + "</p>"
             : S.ma <= 0.5 + 1e-9 ? '<p class="bp-coach good"><b>Close.</b> Turn the current down to 0.2 mA: the twitch must disappear (here it starts at ' + s0.th.toFixed(2) + ' mA). If it is still there at 0.2 mA, it is not safe to inject.' + cite(B.refs.stim) + "</p>"
             : '<p class="bp-coach">Reduce the current in steps and advance only when the twitch fades. The lowest current that still gives a twitch here is ' + s0.th.toFixed(2) + " mA.</p>";
-          html = lad(S.ma, s0.th) + v + "<h5>Contracting now</h5>" + li(r.mus); }
+          html = lad(S.ma, s0.th) + v + "<h5>Contracting now</h5>" + li(r.mus); } }
         else if (s0.k === "near") { spec = { kind: "near", groups: [grp(n, n.target ? 5 : 4)], view: r.view && !r.view.move ? r.view : null };
           cap("Needle near · " + s0.d.toFixed(1) + " mm", n.avoid ? "warn" : "", n.n, "Supplies " + esc(lc(n.m)) + ".");
           html = (n.avoid ? '<p class="bp-coach warn"><b>Structure to avoid.</b> If it is injured or injected: ' + esc(r.palsy) + "</p>" : "") + musH("Muscles it supplies", r.mus, r.noMus) + (r.root ? "<p><small>The 3D view tints every muscle whose main root is " + r.root + ".</small></p>" : ""); }
@@ -1106,22 +1197,31 @@
         else if (s0.k === "cover") { spec = cover({}, s0); if (stage < 0) cap("Block complete", "good", B.cover && B.cover.nerves ? "Skin · cutaneous nerves" : "Skin · dermatomes", B.cover && B.cover.nerves ? "The skin coloured by the cutaneous nerve that supplies it." : "The skin coloured by dermatome."); html = covBody(s0); }
         else { spec.view = SVC.view || null; cap("3D anatomy", "", REG, B.noStim ? "Move the needle or inject: what the block reaches appears here." : "Move the needle near a nerve, switch on the stimulator or inject: the muscles involved appear here.");
           html = (SVC.level ? '<p class="bp-coach"><b>' + esc(SVC.level[0]) + "</b> " + esc(SVC.level[1]) + (SVC.level[2] ? cite(SVC.level[2]) : "") + "</p>" : "") + "<p>The 3D view follows the needle. Near a nerve it shows the muscles it supplies; with the stimulator on, the movement it produces; as local anaesthetic spreads, the muscles that will be weak; and when the block is complete, the skin, muscle and bone it covers.</p>"; }
-        var key = s0.k + "|" + (n ? n.id : "") + "|" + (s0.reach ? s0.reach.map(function (q) { return q.id; }).join(",") : "") + "|" + (s0.k === "stim" ? S.ma.toFixed(1) : "") + "|" + covTab;
+        var key = s0.k + "|" + (n ? n.id : "") + "|" + (s0.reach ? s0.reach.map(function (q) { return q.id; }).join(",") : "") + "|" + (s0.k === "stim" ? S.ma.toFixed(1) + (W ? "w" : "") : "") + "|" + covTab;
         if (key !== lastKey) { lastKey = key; body.innerHTML = html; }
         var sk = JSON.stringify(spec); if (s0.k !== "cover") stage = -1;
         if (W && sk !== last) { last = sk.indexOf('"kind":"cover"') > -1 ? "cover" + sk : sk; try { W.A3show(spec); } catch (e) {} }
-      }, replay: function () { run++; stage = -1; last = ""; api.update(); } };
+      }, replay: function () { run++; stage = -1; last = ""; api.update(); }, live: function () { return !!W; } };
       body.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-sv]"); if (!b) return; covTab = b.getAttribute("data-sv"); if (covTab === "seq") api.replay(); lastKey = ""; api.update(); });
       return api;
     })();
     (function () { var l = "en"; try { l = JSON.parse(localStorage.getItem("nora2.lang")) || "en"; } catch (e) {} var i = ["fr", "es", "de", "it", "tr", "sv", "ta"].indexOf(l); return;
       var k = "This interactive figure and the notes beneath it are in English for now. Translation is in progress.", d = window.NORA_TEXT && window.NORA_TEXT[k], n = document.createElement("p"); n.className = "langnote"; n.style.cssText = "border-radius:12px;text-align:left;padding:10px 14px;margin:0 0 12px"; n.textContent = d && d[i] ? d[i] : k; el.insertBefore(n, el.firstChild); })();
     if (USA && USA.attach) USAH = USA.attach({ el: el, B: B, S: S, scan: scan, uid: u, setTip: setTip, reset: reset, inject: inject, clearLa: clearLa, passFx: passFx, where: where, fy: fy, stop: stop });
+    /* v100 read-only state and a setter for lab pages and headless checks (not used by site pages) */
+    el.__bpState = function () { var t = S.tip, ns = B.shapes.filter(function (s) { return s.t === "nerve"; }).map(function (s) { var th = thr(s); return { id: s.id, n: s.n, mm: +(gap(s, t[0], t[1]) * MM).toFixed(2), thr: isFinite(th) ? +th.toFixed(3) : null, stim: !!stimRec(s) }; }).sort(function (a, b) { return a.mm - b.mm; });
+      var sb = $(".bp-stimbtn"), cp = el.querySelector(".bp-svcap"), rs = $(".bp-resp");
+      return { ver: VER, block: el.getAttribute("data-block"), hasStim: HAS_STIM, none: NONE, startMa: START_MA, on: !!S.on, ma: S.ma, tip: [+t[0].toFixed(1), +t[1].toFixed(1)], zone: where(t[0], t[1]), nearest: ns.slice(0, 4), twitch: el.classList.contains("twitch"), twitchLabel: tw.textContent,
+        button: sb ? { pressed: sb.getAttribute("aria-pressed"), disabled: sb.getAttribute("aria-disabled") } : null, resp: rs ? rs.textContent.replace(/\s+/g, " ").trim() : "", respMain: rs && rs.querySelector(".bp-rsp") ? rs.querySelector(".bp-rsp").textContent.replace(/\s+/g, " ").trim() : "", sketchInCard: !!(rs && rs.querySelector(".bp-sk")),
+        side: SV ? { live: SV.live(), cap: cp ? cp.textContent.replace(/\s+/g, " ").trim() : "", body: (el.querySelector(".bp-svb") || { textContent: "" }).textContent.replace(/\s+/g, " ").trim().slice(0, 400), sketch: !!el.querySelector(".bp-svb .bp-sk") } : null }; };
+    el.__bpSet = function (o) { o = o || {}; stop(); if (o.on != null) { S.on = !!o.on; if (S.on) startMa(); } if (o.ma != null) { S.ma = Math.max(0.1, Math.min(2, Math.round(+o.ma * 10) / 10)); S.maSet = 1; } if (o.tip) setTip(+o.tip[0], +o.tip[1]); else draw(); if (SV) SV.update(); return el.__bpState(); };
     var Q = new URLSearchParams(location.search); if (Q.get("bp") === "play") { if (USAH && USAH.toggle) USAH.toggle(); else play(); } if (Q.get("bpv")) setView(Q.get("bpv")); if (Q.get("bpt")) { var a = Q.get("bpt").split(",").map(Number); setTip(a[0], a[1]); if (a[2]) { S.on = true; S.ma = a[2]; draw(); } if (a[3]) inject(); }
   }
   function reg() { var X = window.NORA_BP || {}; Object.keys(X).forEach(function (id) { var p = X[id], b = DATA[id]; if (p._done) return; p._done = 1;
       if (!b) { DATA[id] = p; return; }
-      Object.keys(p).forEach(function (k) { if (k === "_done") return; if (k === "r3" || k === "set") Object.keys(p[k]).forEach(function (sid) { b.shapes.forEach(function (q) { if (q.id === sid) { if (k === "r3") q.r3 = p[k][sid]; else Object.assign(q, p[k][sid]); } }); }); else b[k] = p[k]; }); }); }
-  function boot() { reg(); [].forEach.call(document.querySelectorAll(".block-player[data-block]"), mount); }
+      Object.keys(p).forEach(function (k) { if (k === "_done") return; if (k === "r3" || k === "set") Object.keys(p[k]).forEach(function (sid) { b.shapes.forEach(function (q) { if (q.id === sid) { if (k === "r3") q.r3 = p[k][sid]; else Object.assign(q, p[k][sid]); } }); });
+        else if (k === "stim" && p.stim && typeof p.stim === "object") { b.stim = b.stim || {}; Object.keys(p.stim).forEach(function (sid) { var hit = false; b.shapes.forEach(function (q) { if (q.id === sid) { q.stim = p.stim[sid]; hit = true; } }); if (!hit) b.stim[sid] = p.stim[sid]; }); }   /* v100: stim entries keyed by shape id go on the shapes; the rest is the block's own record */
+        else b[k] = p[k]; }); }); }
+  function boot() { stimCss(); reg(); [].forEach.call(document.querySelectorAll(".block-player[data-block]"), mount); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
