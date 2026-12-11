@@ -407,7 +407,7 @@
     var inPop = function (r) { return POP.filter(function (p) { return p[0] === pop; })[0][2].indexOf(r) > -1; };
     var pb = document.createElement("div"); pb.className = "popswitch"; pb.setAttribute("role", "group"); pb.setAttribute("aria-label", "Patient group");
     pb.innerHTML = POP.map(function (p) { var n = N.blocks.filter(function (b) { return p[2].indexOf(b.region) > -1; }).length; return '<button class="btn" type="button" data-pop="' + p[0] + '">' + p[1] + " <small>" + n + "</small></button>"; }).join("");
-    pb.hidden = true; fl.parentNode.insertBefore(pb, fl);
+    pb.hidden = true; pb.style.display = "none"; fl.parentNode.insertBefore(pb, fl);
     var drawFilters = function () {
       var rs = N.regions.filter(function (r) { return inPop(r.id); });
       fl.innerHTML = rs.length > 1 ? '<button class="btn sm" data-r="">All regions</button>' + rs.map(function (r) { return '<button class="btn sm" data-r="' + r.id + '">' + r.name + "</button>"; }).join("") : "";
