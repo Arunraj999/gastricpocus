@@ -138,7 +138,49 @@
 <p><b>Dose.</b> No working dose has been chosen for this page yet. Count the axillary dose, the suprascapular dose and any infiltration by the surgeon as one total; two drugs count together. Keep that total within the maximum in the <a href="dose.html">dose calculator</a>: plain ropivacaine 3 mg/kg, no more than 200 mg; plain bupivacaine 2 mg/kg, no more than 175 mg; plain lidocaine 5 mg/kg, no more than 350 mg.<a class="cite" href="#ref-44">44</a> Some trial doses use much of this on one nerve. 20 mL of ropivacaine 0.75% is 150 mg, the whole maximum for a 50 kg adult before the suprascapular block is added.<a class="cite" href="#ref-11">11</a> The authors of that trial wrote that a smaller volume would probably have been enough and safer.<a class="cite" href="#ref-11">11</a> 20 mL of bupivacaine 0.5% for the whole shoulder block is 100 mg, also the whole maximum at 50 kg.<a class="cite" href="#ref-13">13</a> 10 mL of ropivacaine 0.375% on each nerve is 75 mg in all.<a class="cite" href="#ref-12">12</a></p></section>
 
 <section id="needle"><h2>Needle path and nerve stimulator</h2>
-<p>Steer the needle yourself. The panel names each layer the tip crosses and how it feels. Wipe between the ultrasound picture and the anatomy beneath it, switch on the nerve stimulator to see deltoid answer and how the current is brought down, then inject and watch where the fluid goes. Or press Play the block to watch the whole sequence first.</p>
+<!--NORA-CUTAWAY:start id=ul-cut-10-axillary-nerve--><figure class="cutaway" id="cutaway-ul-cut-10-axillary-nerve" data-block="ul-cut-10-axillary-nerve" data-def="media/model3d/cutaway/ul-cut-10-axillary-nerve.figure.json" data-style="stepped" data-stage="paper" style="margin:14px 0 18px;max-width:100%"><div class="cutaway-host" style="position:relative;min-height:200px"><img class="cutaway-poster" src="media/figs/cutaway/ul-cut-10-axillary-nerve.jpg?v=841e95a6" width="1385" height="639" alt="Axillary nerve block, posterior approach behind the surgical neck of the humerus (UL-10): adult cutaway tissue block: still picture of the tissue block in its default view. Small picture: the patient with the probe resting on the skin and a box round the probe. Large picture: the magnified block cut out under the probe, with the layers in cross-section, the needle through them and the local anaesthetic in its plane. Illustrative, not to scale." loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;vertical-align:top"></div><figcaption class="cutaway-cap" style="font-size:13.5px;color:var(--mute);line-height:1.5;margin:8px 0 0;max-width:820px"><b>Tissue block under the probe (still picture).</b> Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off. The spread of local anaesthetic is illustrative. The turning block, with its guided build-up, loads in place of this picture when this part of the page is on screen. <span class="cutaway-note" hidden>The turning block could not be loaded on this device; the still picture stays. </span>Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived).</figcaption></figure><script type="module">
+/* NORA-CUTAWAY: cutaway tissue block, local draft (docs/nora2-ai/cutaway/apply_cutaway.py). The poster is a still of the
+   default view; the turning block loads when the figure nears the screen. One live block per page: another cutaway figure on
+   the same page takes over only once this one has left the screen; it comes back when it is looked at again. */
+const REG = window.__noraCutaway || (window.__noraCutaway = { live: null, figs: [], bound: false });
+const ENGINE = './assets/cutaway3d.js?v=3';
+const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+function unmount(x) {
+  if (x.fig) { try { x.fig.dispose(); } catch (e) { /* already gone */ } }
+  if (x.el) x.el.remove(); x.fig = x.el = null; x.poster.hidden = false; x.cap.hidden = false; x.state = 'poster'; delete x.fg.dataset.ready;
+  if (REG.live === x) REG.live = null;
+}
+function mount(x) {
+  if (x.state !== 'poster') return; x.state = 'loading';
+  if (REG.live && REG.live !== x) unmount(REG.live); REG.live = x;
+  import(ENGINE).then(m => {
+    if (x.state !== 'loading') return;
+    const el = document.createElement('div'); el.className = 'cutaway-live'; x.host.appendChild(el); x.el = el;
+    const d = x.fg.dataset;
+    const fig = m.mountCutaway(el, { block: d.block, def: d.def || undefined, style: d.style || undefined, stage: d.stage || undefined, labDraft: true });
+    x.fig = fig; window.__cutaway = fig;
+    return fig.ready.then(() => { if (x.state !== 'loading') return; x.state = 'live'; x.poster.hidden = true; x.cap.hidden = true; d.ready = '1'; });
+  }).catch(e => { console.warn('cutaway', e); unmount(x); x.state = 'failed'; x.fg.dataset.ready = 'error'; x.note.hidden = false; });
+}
+function choose() {
+  if (REG.live && REG.live.state !== 'failed' && onScreen(REG.live.fg)) return;
+  const near = REG.figs.filter(x => x.near && x.state === 'poster'); if (!near.length) return;
+  const mid = window.innerHeight / 2, dist = x => { const r = x.fg.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - mid); };
+  near.sort((a, b) => dist(a) - dist(b)); mount(near[0]);
+}
+for (const fg of document.querySelectorAll('figure.cutaway:not([data-bound])')) {
+  fg.dataset.bound = '1';
+  REG.figs.push({ fg, host: fg.querySelector('.cutaway-host'), poster: fg.querySelector('.cutaway-poster'), cap: fg.querySelector('.cutaway-cap'), note: fg.querySelector('.cutaway-note'), fig: null, el: null, state: 'poster', near: false });
+}
+if (!REG.bound) {
+  REG.bound = true;
+  if ('IntersectionObserver' in window) {
+    REG.io = new IntersectionObserver(es => { for (const e of es) { const x = REG.figs.find(f => f.fg === e.target); if (x) x.near = e.isIntersecting; } choose(); }, { rootMargin: '400px' });
+    let tick = false; window.addEventListener('scroll', () => { if (tick || REG.figs.length < 2) return; tick = true; requestAnimationFrame(() => { tick = false; choose(); }); }, { passive: true });
+  }
+}
+for (const x of REG.figs) { if (REG.io && !x.observed) { x.observed = true; REG.io.observe(x.fg); } else if (!REG.io && x.state === 'poster') mount(x); }
+</script><!--NORA-CUTAWAY:end id=ul-cut-10-axillary-nerve--><p>Steer the needle yourself. The panel names each layer the tip crosses and how it feels. Wipe between the ultrasound picture and the anatomy beneath it, switch on the nerve stimulator to see deltoid answer and how the current is brought down, then inject and watch where the fluid goes. Or press Play the block to watch the whole sequence first.</p>
 <div class="block-player" data-block="axnerve"></div>
 <p class="langnote" style="border-radius:14px;text-align:left;padding:14px 18px;margin:16px 0">Draft for clinical sign-off. The player and the 3D panel beside it (the movement the nerve produces, the muscles at risk, and the skin, muscle and bone the block covers) were written on 6 December 2026 from the references on this page and have not yet been reviewed. The schematic is original and not to scale for any one patient.</p>
 <div class="grid g2">

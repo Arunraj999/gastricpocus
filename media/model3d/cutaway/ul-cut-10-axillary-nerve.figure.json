@@ -1,0 +1,610 @@
+{
+ "about": "Figure words for the cutaway tissue block \"ul-cut-10-axillary-nerve\", copied from docs/nora2-ai/cutaway/defs-ul-cut-10-axillary-nerve.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-ul-cut-10-axillary-nerve.json",
+ "source_sha256_16": "0a910a78d036444a",
+ "blocks": [
+  {
+   "id": "ul-cut-10-axillary-nerve",
+   "page": "axillary-nerve.html",
+   "block": "Axillary nerve block, posterior approach behind the surgical neck of the humerus",
+   "population": "adult",
+   "variant": "Posterior approach behind the surgical neck of the humerus, tip cranial to the posterior circumflex humeral artery [r1]. The only picture needed (definition axillary-nerve).",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "patient_still": {
+    "position": "Not settled by the sources: the lateral position in the cadaver studies [r20, r21]; seated with the shoulder in neutral in the landmark study [r3]; the page asks for the back of the shoulder accessible and the arm by the side. The still shows the adult surface as it is: standing in the anatomical position, arm at the side, not posed.",
+    "caption": "Adult model, back of the right shoulder below the posterolateral corner of the acromion. Position not settled by the sources (lateral or seated); the surface is not posed. Illustrative.",
+    "probe": {
+     "site": "Back of the upper arm below the posterolateral corner of the acromion, over the surgical neck of the humerus, towards the line to the posterior axillary fold",
+     "orientation": "In line with the humerus (longitudinal on the back of the arm)",
+     "src": [
+      "r3",
+      "r9",
+      "r11"
+     ]
+    }
+   },
+   "box": {
+    "where": "A block of the back of the right shoulder below the posterolateral corner of the acromion, cut along the line of the humerus under the probe, down past the surgical neck. The lateral cut face is the scan plane and holds the in-plane needle from the caudal end; cranial is towards the acromion, caudal towards the elbow, skin on top; the block runs medially towards the quadrangular space.",
+    "style": "stepped",
+    "why": "The teaching point is the stack down to bone: deltoid on top, teres minor and triceps beneath it, and the nerve with its artery on the humerus in the gap between those two. At the cranial end each soft layer is cut back further than the one beneath it, so deltoid, its deep fascia, the fat beneath it and teres minor show as steps down to the bone."
+   },
+   "layers": [
+    {
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "body surface (skin2)",
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "outer surface is the real body surface; thickness drawn, illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Subcutaneous tissue",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "drawn between the skin and the real top of deltoid: about 9 mm on the needle path in this model",
+     "show": "label"
+    },
+    {
+     "name": "Deltoid fascia",
+     "kind": "fascia",
+     "in_data": true,
+     "data_name": "deltoid_fascia_r",
+     "number": null,
+     "src": [
+      "PLAYER",
+      "gray1918"
+     ],
+     "note": "the definition's 'fascia over deltoid': the real sheet of the source (no thickness); the needle crosses it about 9 mm along its path",
+     "show": "key"
+    },
+    {
+     "name": "Deltoid",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "scapular_spinal_part_of_deltoid_muscle_r, acromial_part_of_deltoid_muscle_r",
+     "number": null,
+     "src": [
+      "r1",
+      "r9"
+     ],
+     "note": "the definition's 'posterior part' is the source's scapular spinal part; the needle crosses it (about 27 mm in this model). Z-Anatomy meshes with their fibre fields",
+     "show": "label"
+    },
+    {
+     "name": "Deep fascia of deltoid",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "r1",
+      "r9",
+      "gray1918"
+     ],
+     "note": "constructed from published anatomy: a sheet 0.6 mm thick under the real deep surface of deltoid (Gray 1918: the deep fascia invests the muscle); the needle pops through it into the space beneath (the target plane of the needle)",
+     "show": "label"
+    },
+    {
+     "name": "Fat beneath deltoid",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "r1",
+      "r43"
+     ],
+     "note": "drawn: no mesh in the source. The source leaves more space here than in life (about 18 mm on the needle path): see the key and the questions. Fix round 11 Dec: named in the key and the tour only, not on the picture (spec R4(b) way 1).",
+     "show": "key"
+    },
+    {
+     "name": "Teres minor",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "teres_minor_muscle_r",
+     "number": null,
+     "src": [
+      "r1",
+      "r43"
+     ],
+     "note": "on the cranial side of the gap; the cranial border of the quadrangular space",
+     "show": "label"
+    },
+    {
+     "name": "Triceps, lateral head",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "lateral_head_of_triceps_brachii_r",
+     "number": null,
+     "src": [
+      "r1"
+     ],
+     "note": "on the caudal side of the gap at the scan plane in this model (the scan description says 'triceps' without the head; definition not_stated); its thin tendon of origin on the humerus shows pale on the cut (tendon in the source fibre field)",
+     "show": "label"
+    },
+    {
+     "name": "Triceps, long head",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "long_head_of_triceps_brachii_r",
+     "number": null,
+     "src": [
+      "r43"
+     ],
+     "note": "the medial border of the quadrangular space; in this model it lies medial and caudal of the scan plane",
+     "show": "key"
+    },
+    {
+     "name": "Posterior circumflex humeral artery",
+     "kind": "artery",
+     "in_data": true,
+     "data_name": "posterior_circumflex_humeral_artery__curated_r",
+     "number": null,
+     "src": [
+      "r1",
+      "r3",
+      "vandepol2017"
+     ],
+     "note": "corrected path (the pack's curated redraw, flagged), seated in the gap between teres minor and triceps at the bone (fix round 11 Dec: the corrected line ran into the humerus and the lateral head of triceps), drawn as a closed tube 2.4 mm across: see the key",
+     "show": "label"
+    },
+    {
+     "name": "Axillary nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "axillary_nerve__curated_r + muscular_branches_of_axillary_nerve_r",
+     "number": null,
+     "src": [
+      "r1",
+      "r3",
+      "r43",
+      "kim2024"
+     ],
+     "note": "the corrected axillary nerve joined to the source course named 'muscular branches of the axillary nerve', which winds round the back of the surgical neck; seated on the bone cranial of the artery (fix round 11 Dec: the source course ran into the lateral head of triceps); drawn as a closed tube 2.4 mm across (the published mean of the anterior division [kim2024]) with an epineurium and illustrative fascicles",
+     "show": "label"
+    },
+    {
+     "name": "Fat of the quadrangular space",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "r43",
+      "r3"
+     ],
+     "note": "drawn: the fat in which the nerve and the artery run, and the loose tissue between the deeper muscles. Fix round 11 Dec: named in the key and the tour only (it runs on from the fat beneath deltoid with no boundary in the drawing; the space itself is bordered by teres minor, deltoid, triceps and the humerus [r1, r43]).",
+     "show": "key"
+    },
+    {
+     "name": "Humerus, surgical neck",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "humerus_r",
+     "number": null,
+     "src": [
+      "r1",
+      "r3"
+     ],
+     "note": "the bright line at the bottom of the ultrasound picture; cut bone shows a pale rim and marrow (inside illustrative)",
+     "show": "label"
+    }
+   ],
+   "target": {
+    "name": "Axillary nerve behind the surgical neck of the humerus",
+    "where": "beneath deltoid and its deep fascia, in the gap between teres minor (cranial) and triceps (caudal), on the humerus, just cranial to the posterior circumflex humeral artery, where the nerve leaves the quadrangular space",
+    "src": [
+     "r1",
+     "r43"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle: in plane from caudal, tip cranial to the artery beside the axillary nerve",
+     "approach": "in-plane",
+     "from": "the caudal end of the probe, travelling towards the head [r1, r9]",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Deltoid fascia",
+      "Deltoid",
+      "Deep fascia of deltoid",
+      "Fat beneath deltoid",
+      "Fat of the quadrangular space"
+     ],
+     "endpoint": "Tip cranial to the posterior circumflex humeral artery, beside the axillary nerve, beneath deltoid, between teres minor and triceps on the humerus [r1, r9, r11]. In this model the tip lies over the groove between the nerve (cranial) and the artery (caudal), about 0.9 mm off the nerve and 0.6 mm off the artery surface to surface, about 4.6 mm off the bone, under the caudal edge of teres minor; the drawn needle is about 63 mm long and steep (the page: humerus about 4.0 cm deep [r3]; needle angle only described as steep [r11]).",
+     "src": [
+      "r1",
+      "r9",
+      "r11"
+     ],
+     "role": "block",
+     "through_note": "the definition lists skin, subcutaneous tissue, the fascia over deltoid, deltoid and its deep fascia; in this model the needle then runs through about 18 mm of drawn fat beneath deltoid (the source leaves this space) into the fat of the quadrangular space; it crosses no other muscle",
+     "indentation": {
+      "tag": "illustrative",
+      "status": "specified in the data (the target pop at the deep fascia of deltoid marked: it pops at about 61 per cent of the travel and settles at 62 per cent; the deep fat pressed); NOT drawn: the viewer (assets/cutaway3d.js VER 3) has no indentation. Engine work needed (VER 4).",
+      "data": "media/model3d/cutaway/ul-cut-10-axillary-nerve.indentation.json (with the timing on the needle progress and the cross-section dent of each surface; written by docs/nora2-ai/cutaway/indent_ul_cut_04.py, the target marked by docs/nora2-ai/cutaway/indent_target_ul_cut_10.py)",
+      "source": "the 10 and 11 December dictum of Dr Mohanraj (needle indentation on every block: the skin dimples, the fat is pressed, each layer tents and then pops); depths, radii and spring-back are figure choices, not measurements",
+      "note": "on this path: the skin dimples and pops, the subcutaneous fat is pressed round the tip, the deltoid fascia and the surface of deltoid tent and give, and the constructed deep fascia of deltoid tents over the tip and pops into the fat beneath (the pop at the target plane, marked); the drawn fat beneath deltoid and the drawn fat of the quadrangular space are pressed ahead of the tip and round the shaft until the tip stops beside the nerve."
+     }
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic beside the axillary nerve",
+     "plane": "beneath deltoid and its deep fascia, in the fat of the quadrangular space on the back of the surgical neck, cranial to the artery, lying over and round the nerve and the artery (held clear of their tubes so that both stay visible inside the spread); a lens about 12 mm along the probe and 20 mm across it (along the nerve, into the space), at most 5 mm thick. Extent illustrative; no volume shown.",
+     "needle": "Needle: in plane from caudal, tip cranial to the artery beside the axillary nerve",
+     "src": [
+      "r1",
+      "r21"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Posterior circumflex humeral artery",
+     "where": "beside the nerve in the same space, caudal and deep to the needle tip (about 1.8 mm caudal and 2.5 mm deep of the tip, centre to tip, in this model)",
+     "src": [
+      "r1",
+      "r3"
+     ]
+    }
+   ],
+   "conflicts": [
+    "Patient position. Lateral (cadaver studies [r20, r21]); seated with the shoulder in neutral [r3]; arm by the side (page, no reference). The still shows the unposed adult surface.",
+    "Depth. Humerus 4.0 cm (men) and 3.6 cm (women) on ultrasound in living subjects [r3]; nerve 2.1 cm from the skin in embalmed cadavers [r4]; the page player about 3 cm. In this model the nerve lies deeper than any of these, because the source leaves more space beneath deltoid than in life: drawn as sourced, not closed up (question).",
+    "Citation. The page cites r9, an anterior-approach study, for the caudal-to-cephalic posterior needle path; the posterior in-line approach is described in r1 and r11.",
+    "Surface point. A Doppler study placed the artery on the line from the posterolateral corner of the acromion to the posterior axillary fold in 77% of 88 shoulders, 0.6 of the way down [r3]. In this model the probe (on the skin nearest the nerve) lies higher on that line and a little lateral of it (build record; question)."
+   ],
+   "not_stated": [
+    "Operator side",
+    "Probe marker direction",
+    "Needle angle (described only as steep [r11]) and entry distance",
+    "Which head of triceps forms the caudal side of the space on the scan (the lateral head in this model)",
+    "Named plane between deltoid and the muscles beneath (player only)",
+    "Shape of the spread"
+   ],
+   "geometry_gaps": [
+    "Subcutaneous tissue (drawn)",
+    "Deep fascia of deltoid (constructed from published anatomy)",
+    "Fat beneath deltoid (drawn; the source leaves more space here than in life)",
+    "Fat of the quadrangular space (drawn; the space is not named in the source)",
+    "Anterior and posterior divisions and the articular branches of the axillary nerve (the source has one course behind the neck: drawn as one nerve)",
+    "Posterior circumflex humeral vein (its source curve runs inside the humerus: not drawn)",
+    "Glenoid labrum (source mesh does not stay closed on the block grid: left out; deep at the glenoid rim, well away from the needle)"
+   ],
+   "definition_id": "axillary-nerve",
+   "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
+   "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-10-axillary-nerve)",
+   "key_layers": {
+    "deep_fascia": "constructed from published anatomy (Gray 1918: the deep fascia invests deltoid; the page: through deltoid and its deep fascia [r1, r9]): a thin sheet under the real deep surface of deltoid",
+    "subdeltoid": "drawn between the deep fascia of deltoid and the real tops of teres minor, the triceps heads and the humerus; thicker than in life (the source leaves the space; named in the key only)",
+    "deep": "drawn: the fat of the quadrangular space round the nerve and the artery, and the loose tissue between the deeper muscles",
+    "nerve": "one closed tube 2.4 mm across (the published mean of the anterior division, the branch that winds round the surgical neck [kim2024]) with an epineurium and illustrative fascicles, round the corrected axillary nerve and the source course of its 'muscular branches'; its course is seated on the bone cranial of the artery, clear of the lateral head of triceps, which the source course ran into (figure choice)",
+    "artery": "a closed tube round the pack's corrected centre line, seated in the gap between teres minor and triceps at the bone, clear of the humerus and the lateral head of triceps, which the corrected line ran into (figure choice); drawn 2.4 mm across, smaller than its published size near its origin (3.5 to 3.8 mm [vandepol2017])",
+    "triceps_lateral": "real model geometry (Z-Anatomy) with its fibre field; its thin tendon of origin on the back of the humerus shows pale on the cut (tendon in the source fibre field), caudal of the nerve and the artery"
+   },
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Deltoid",
+     "Deep fascia of deltoid (constructed)",
+     "Teres minor",
+     "Triceps, lateral head",
+     "Humerus",
+     "Posterior circumflex humeral artery",
+     "Axillary nerve",
+     "Needle: in plane from caudal, tip cranial to the artery beside the axillary nerve",
+     "Local anaesthetic beside the axillary nerve",
+     "Probe"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Axillary nerve",
+     "Posterior circumflex humeral artery",
+     "Deltoid",
+     "Teres minor",
+     "Needle: in plane from caudal, tip cranial to the artery beside the axillary nerve",
+     "Local anaesthetic beside the axillary nerve"
+    ],
+    "key_only": [
+     "Fat beneath deltoid (drawn; thicker than in life: the source leaves the space)",
+     "Fat of the quadrangular space (drawn)",
+     "Deltoid fascia",
+     "Loose tissue round deltoid (drawn)",
+     "Triceps, long head (the medial border of the quadrangular space [r43]; inside the block, medial of the scan face)",
+     "Infraspinatus",
+     "Teres major",
+     "Latissimus dorsi",
+     "Scapula",
+     "Clavicle",
+     "Capsule of the shoulder joint",
+     "Bursa of the shoulder",
+     "Brachial fascia",
+     "Other ligaments and bursae of the shoulder (named in the key)",
+     "Subscapularis",
+     "Supraspinatus",
+     "Biceps brachii, long and short heads",
+     "Superior lateral brachial cutaneous nerve (source curve)",
+     "Posterior circumflex humeral vein: in the data, not drawn (its source curve runs inside the humerus)",
+     "Glenoid labrum: left out (mesh does not close on the block grid)"
+    ],
+    "anchors": {},
+    "anchors_note": "Fix round 11 Dec: the fat beneath deltoid and the fat of the quadrangular space are named in the key and the tour only (review: one continuous drawn region with two names; spec R4(b) way 1), so the fixed anchor of the quadrangular-space label is withdrawn. The nerve and the artery keep their scan-face anchors in the geometry (the artery label sits on its visible cut)."
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the back of the right shoulder, below the posterolateral corner of the acromion.",
+     "cite": [
+      "r3",
+      "PLAN"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Subcutaneous tissue (drawn) between the skin and deltoid.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Deltoid",
+     "caption": "Deltoid on top [r1], its posterior part under the probe; its fascia wraps it (Gray 1918).",
+     "cite": [
+      "r1",
+      "gray1918"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Deep fascia of deltoid",
+     "caption": "The deep fascia of deltoid (constructed from published anatomy): the needle passes through it into the space beneath [r1, r9].",
+     "cite": [
+      "r1",
+      "r9",
+      "gray1918"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Fat beneath deltoid",
+     "caption": "Fat beneath deltoid (drawn). The source model leaves more room here than in life, so the nerve lies deeper in this model than on ultrasound, where the humerus lies about 4.0 cm (men) and 3.6 cm (women) under the skin [r3].",
+     "cite": [
+      "r3",
+      "r43"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Teres minor",
+     "caption": "Teres minor on the cranial side of the gap [r1], the cranial border of the quadrangular space [r43].",
+     "cite": [
+      "r1",
+      "r43"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Triceps, lateral head",
+     "caption": "Triceps on the caudal side [r1]: at this plane in the model it is the lateral head.",
+     "cite": [
+      "r1"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Humerus",
+     "caption": "The humerus: its surgical neck is the bright line at the bottom of the picture [r1].",
+     "cite": [
+      "r1",
+      "r3"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Posterior circumflex humeral artery",
+     "caption": "The posterior circumflex humeral artery in the gap between teres minor and triceps, on the bone; colour Doppler finds it [r1, r3]. Corrected path, seated clear of the bone and triceps, drawn smaller than its published size (see the key).",
+     "cite": [
+      "r1",
+      "r3",
+      "vandepol2017"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Axillary nerve",
+     "caption": "The axillary nerve runs with the artery, cranial to it, on the back of the surgical neck, and is often harder to see [r1, r3]. Drawn at the published size of its anterior division (see the key).",
+     "cite": [
+      "r1",
+      "r3",
+      "kim2024"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Fat of the quadrangular space",
+     "caption": "The fat of the quadrangular space (drawn): the nerve and the artery leave the space here and wind round the back of the surgical neck [r43].",
+     "cite": [
+      "r43"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Probe",
+     "caption": "Probe on the back of the upper arm below the posterolateral corner of the acromion, in line with the humerus [r3, r9].",
+     "cite": [
+      "r3",
+      "r9",
+      "r11"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Needle, tip in Deltoid",
+     "caption": "In plane from the caudal end, travelling towards the head, through the skin, the fat and the deltoid fascia into deltoid [r1, r9].",
+     "cite": [
+      "r1",
+      "r9"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Needle, tip in Fat beneath deltoid",
+     "caption": "Through the deep fascia of deltoid: it tents ahead of the tip and pops (in the data; not yet drawn by the viewer).",
+     "cite": [
+      "r1",
+      "r9"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Needle at its endpoint",
+     "caption": "The tip lies cranial to the artery, beside the nerve, on the back of the surgical neck under the edge of teres minor [r1, r11].",
+     "cite": [
+      "r1",
+      "r11"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Local anaesthetic",
+     "caption": "Local anaesthetic beside the nerve, cranial to the artery, lying over and round both; in cadavers dye stained the nerve and tracked along the quadrangular space [r21]. Spread shown is illustrative.",
+     "cite": [
+      "r1",
+      "r21"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Whole block, free turning",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+     "cite": []
+    }
+   ],
+   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "key": [
+    "Solid: real model geometry.",
+    "Nerves and vessels: courses named 'corrected path' are the upper limb pack's curated redraws (flagged).",
+    "Axillary nerve: one tube 2.4 mm across (the published mean of the anterior division, which winds round the surgical neck [kim2024]) round the corrected axillary nerve and the source course named 'muscular branches of the axillary nerve' (the nerve has divided before the quadrangular space in life; the model has one course here); fascicles illustrative. Its course is seated on the bone cranial of the artery, clear of the lateral head of triceps, which the source course ran into (figure choice).",
+    "Posterior circumflex humeral artery: a tube round the corrected path, seated in the gap between teres minor and triceps at the bone, clear of the humerus and the lateral head of triceps, which the corrected line ran into (figure choice); drawn 2.4 mm across, smaller than its published size near its origin (3.5 to 3.8 mm [vandepol2017]).",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the loose tissue round deltoid, the fat beneath deltoid, the fat of the quadrangular space.",
+    "Triceps, lateral head: its thin tendon of origin on the back of the humerus shows pale on the cut (tendon in the source fibre field).",
+    "Constructed from published anatomy: the deep fascia of deltoid (Gray 1918; the page [r1, r9]).",
+    "The fat beneath deltoid is thicker than in life: the source model leaves more space between deltoid and the nerve than in life; on ultrasound the humerus lies about 4.0 cm (men) and 3.6 cm (women) under the skin [r3].",
+    "Fibre lines illustrative. Inside of cut bone illustrative.",
+    "Spread of local anaesthetic illustrative.",
+    "Needle path illustrative: no depth or angle here is a measurement. Needle indentation (the skin dimpling, the layers tenting and popping) is in the data and not yet drawn by the viewer.",
+    "Posterior circumflex humeral vein: in the data, not drawn (its source curve runs inside the humerus). Glenoid labrum: left out (its mesh does not close on the block grid)."
+   ],
+   "orientation": {
+    "side": "Back of the right shoulder, below the posterolateral corner of the acromion",
+    "faces": {
+     "u_plus": "Cranial (towards the acromion; the stepped end)",
+     "u_minus": "Caudal (down the arm; the needle side)",
+     "v_plus": "Medial (towards the quadrangular space and the scapula)",
+     "v_minus": "Lateral (the outer side of the arm)",
+     "w_plus": "Skin",
+     "w_minus": "Deep (the humerus and the front of the shoulder)"
+    },
+    "opening_view": "Three-quarter, from the outer side of the arm and slightly above: skin on top, the scan-plane face in front with the needle side (caudal) on the left and the stepped cranial end on the right."
+   },
+   "real_vs_drawn": {
+    "real": [
+     "deltoid (scapular spinal, acromial and clavicular parts)",
+     "teres minor",
+     "infraspinatus",
+     "triceps (long and lateral heads)",
+     "teres major and latissimus dorsi",
+     "subscapularis, supraspinatus and the biceps heads (deep, key only)",
+     "deltoid fascia and brachial fascia (sheets)",
+     "capsule and ligaments of the shoulder joint, bursae",
+     "humerus, scapula and clavicle (cut by the box)",
+     "axillary nerve and posterior circumflex humeral artery (corrected and source centre lines, seated clear of the humerus and the lateral head of triceps; tubes of published size)",
+     "superior lateral brachial cutaneous nerve (source curve)"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous tissue",
+     "loose tissue round deltoid",
+     "deep fascia of deltoid (constructed from published anatomy)",
+     "fat beneath deltoid",
+     "fat of the quadrangular space and round the deep muscles",
+     "fibre lines",
+     "needle, probe and deposit",
+     "needle indentation (in the data; the target pop marked; not yet drawn by the viewer)"
+    ],
+    "left_out": [
+     "posterior circumflex humeral vein (source curve inside the humerus)",
+     "glenoid labrum (mesh does not close on the block grid)",
+     "anterior and posterior divisions and articular branches of the axillary nerve (one course in the source)"
+    ]
+   },
+   "constructed": [
+    {
+     "name": "Deep fascia of deltoid",
+     "tag": "constructed from published anatomy",
+     "description": "A sheet 0.6 mm thick laid under the real deep surface of deltoid (both parts), carried on beyond the muscle borders from the nearest columns, so that the needle crosses deltoid and then this layer before it enters the fat beneath.",
+     "sources": [
+      "Gray H. Anatomy of the Human Body, 20th ed. 1918, the muscles and fasciae of the shoulder: 'The deep fascia covering the Deltoideus invests the muscle, and sends numerous septa between its fasciculi' (behind it is continuous with the fascia over infraspinatus; below with the deep fascia of the arm): https://theodora.com/anatomy/the_muscles_and_fasciae_of_the_shoulder.html (public-domain text), scan at https://archive.org/details/anatomyofhumanbo1918gray; not a page reference",
+      "r1, r9 (the page: through deltoid and its deep fascia)"
+     ]
+    },
+    {
+     "name": "Axillary nerve tube",
+     "tag": "constructed from published anatomy (size and fascicles) on source and corrected centre lines",
+     "description": "A closed tube of radius 1.2 mm (the published mean of the anterior division) round the joined centre lines, seated clear of the real pieces, with six illustrative fascicles (about a third of the cross-section).",
+     "sources": [
+      "Kim SJ et al. Anatomical considerations for nerve transfer in axillary nerve injury. Sci Rep 2024;14:1262, doi 10.1038/s41598-024-51923-w, https://pmc.ncbi.nlm.nih.gov/articles/PMC10787799/ (50 cadaver limbs: the nerve 3.0 +/- 0.5 mm across before it divides, the anterior division 2.4 +/- 0.5 mm, the posterior 2.0 +/- 0.5 mm; it divides before the quadrangular space): the drawn nerve size; not a page reference"
+     ]
+    }
+   ],
+   "fix_round": {
+    "date": "2026-12-11",
+    "review": "docs/nora2-ai/cutaway/reports/build-ul-cut-10-axillary-nerve.md, section Fix round",
+    "changes": [
+     "nerve and artery courses seated clear of the humerus and the lateral head of triceps (checks.axn.seat); builder checks for tube overlap and scan-face cover added (checks.axn_tube_checks)",
+     "nerve drawn 2.4 mm across (anterior division [kim2024])",
+     "tip moved over the groove between the nerve and the artery; pool held clear of the tubes so both show inside the spread",
+     "fat beneath deltoid and fat of the quadrangular space named in the key and the tour only (R4(b) way 1)",
+     "tour step 9 (viewer step 10) no longer says the artery is drawn at a published size; key lines without repeated names; key line for the tendon of origin of the lateral head of triceps"
+    ]
+   }
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-11",
+ "source_ids": {
+  "PAGE": "axillary-nerve.html, the page's own text where it carries no reference number",
+  "PLAYER": "the page's existing 3D player (layer names: skin, subcutaneous tissue, the fascia over deltoid, the named plane between deltoid and the muscles beneath); no reference",
+  "PLAN": "Upper limb cutaway plan, entry ul-cut-10-axillary-nerve (docs/nora2-ai/cutaway/plan-upper-limb.json): set axilla_arm, style stepped, probe along the humerus on the back of the shoulder below the posterior angle of the acromion, needle in plane from caudal, tip cranial to the artery beside the nerve",
+  "r1": "Rothe C, Asghar S, Andersen HL, Christensen JK, Lange KHW. Ultrasound-guided block of the axillary nerve: a volunteer study of a new method. Acta Anaesthesiol Scand 2011;55:565-70 (volunteer study), page reference 1, https://doi.org/10.1111/j.1399-6576.2011.02420.x",
+  "r3": "Kim YA, Yoon KB, Kwon TD, Kim DH, Yoon DM. Evaluation of anatomic landmarks for axillary nerve block in the quadrilateral space. Acta Anaesthesiol Scand 2014;58:567-71 (observational), page reference 3, https://doi.org/10.1111/aas.12294",
+  "r4": "Nam YS, Jeong JJ, Han SH, Park SE. An anatomic and clinical study of the suprascapular and axillary nerve blocks for shoulder arthroscopy. J Shoulder Elbow Surg 2011;20:1061-8 (cadaver and clinical study), page reference 4, https://doi.org/10.1016/j.jse.2011.04.022",
+  "r9": "González-Arnay E et al. Ultrasonography-guided anterior approach for axillary nerve blockade: an anatomical study. Clin Anat 2020;33:488-99 (cadaver study), page reference 9, https://doi.org/10.1002/ca.23394 (the page cites it for the caudal-to-cephalic posterior path; it describes an anterior approach: definition conflict)",
+  "r11": "Rothe C et al. A randomized controlled trial evaluating the impact of selective axillary nerve block after arthroscopic subacromial decompression. BMC Anesthesiol 2020;20:33 (RCT), page reference 11, https://doi.org/10.1186/s12871-020-0952-y",
+  "r20": "Imanaka A et al. Ultrasound-guided axillary approach for axillary nerve block: a cadaveric study. Reg Anesth Pain Med 2026 (cadaver study), page reference 20, https://doi.org/10.1136/rapm-2025-107503",
+  "r21": "Chong M, Ivanusic J, Burns D, Peng P. Ultrasound-guided trans-quadrangular space (TQS) approach to axillary nerve block: evaluation of dye spread after simulated cadaveric injections. Reg Anesth Pain Med 2026 (cadaver study), page reference 21, https://doi.org/10.1136/rapm-2026-107774",
+  "r43": "Mishra N et al. Exploring the quadrilateral space: clinical anatomy, pathology, and imaging insights. Clin Imaging 2025;121:110460 (review), page reference 43, https://doi.org/10.1016/j.clinimag.2025.110460",
+  "gray1918": "Gray H. Anatomy of the Human Body, 20th ed. 1918, the muscles and fasciae of the shoulder: 'The deep fascia covering the Deltoideus invests the muscle, and sends numerous septa between its fasciculi' (behind it is continuous with the fascia over infraspinatus; below with the deep fascia of the arm): https://theodora.com/anatomy/the_muscles_and_fasciae_of_the_shoulder.html (public-domain text), scan at https://archive.org/details/anatomyofhumanbo1918gray; not a page reference",
+  "kim2024": "Kim SJ et al. Anatomical considerations for nerve transfer in axillary nerve injury. Sci Rep 2024;14:1262, doi 10.1038/s41598-024-51923-w, https://pmc.ncbi.nlm.nih.gov/articles/PMC10787799/ (50 cadaver limbs: the nerve 3.0 +/- 0.5 mm across before it divides, the anterior division 2.4 +/- 0.5 mm, the posterior 2.0 +/- 0.5 mm; it divides before the quadrangular space): the drawn nerve size; not a page reference",
+  "vandepol2017": "van de Pol D et al. Ultrasound assessment of the posterior circumflex humeral artery in elite volleyball players: aneurysm prevalence, anatomy, branching pattern and vessel characteristics. Eur Radiol 2017;27(3):889-98, doi 10.1007/s00330-016-4401-8, https://pmc.ncbi.nlm.nih.gov/articles/PMC5306316/ (the artery 3.8 +/- 0.6 mm (men) and 3.5 +/- 0.6 mm (women) 1 cm from its origin): the basis of the drawn artery size; not a page reference"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
+}

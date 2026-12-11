@@ -1,0 +1,1188 @@
+{
+ "about": "Figure words for the cutaway tissue block \"ul-cut-09-selective-trunk\", copied from docs/nora2-ai/cutaway/defs-ul-cut-09-selective-trunk.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-ul-cut-09-selective-trunk.json",
+ "source_sha256_16": "4835b44505ef0f9b",
+ "blocks": [
+  {
+   "id": "ul-cut-09-selective-trunk",
+   "page": "selective-trunk.html",
+   "block": "Selective trunk block (single-entry version)",
+   "population": "adult",
+   "variant": "Single-entry version (S-SeTB): one skin entry and one probe position midway between the scalene groove and the supraclavicular fossa, three injections deepest first [R6]. The two-entry version [R1] is not drawn: no source read gives its probe sites. Step 1 is the default needle; Play runs the three in order; Show all needles shows them together.",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "patient_still": {
+    "position": "Supine, head turned slightly to the opposite side, arm in a neutral position [R6]. The still shows the adult surface as it is: not posed, head not turned.",
+    "caption": "Adult model, right root of the neck between the supraclavicular fossa and the scalene groove. Supine; the head is not turned in this picture. Illustrative.",
+    "probe": {
+     "site": "Midway between the scalene groove and the supraclavicular fossa [R6]; drawn a little above the fossa in this model (see the key)",
+     "orientation": "As in the supraclavicular fossa, parallel to the clavicle, tilted [R6]; drawn turned from the clavicle line, the beam tilted down onto the first rib",
+     "src": [
+      "R6"
+     ]
+    }
+   },
+   "box": {
+    "where": "A slab of the right root of the neck a little above the clavicle, between the supraclavicular fossa and the scalene groove, cut in the plane of the probe and its beam down past the first rib to the pleura. That cut face holds the in-plane needle paths from the posterolateral end of the probe and the three trunks cut across: the superior trunk most lateral and superficial, the inferior trunk on the first rib beside the subclavian artery; skin on top; the block runs back from the cut face into the root of the neck.",
+    "style": "box",
+    "why": "Three nerve targets stacked from the surface to the first rib between two muscles, each with its own deposit: a plane-and-nerve picture with three named steps."
+   },
+   "layers": [
+    {
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "body surface (skin2)",
+     "number": null,
+     "src": [
+      "PAGE"
+     ],
+     "note": "outer surface real (adult model); thickness drawn, illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Subcutaneous tissue",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "drawn between the skin and the investing layer; platysma lies in it. Drawn in two parts: a shallow zone 4 mm under the skin, which is all that stays in the lip under the probe in front of the scan face, and the rest under it, behind the face only. The source leaves 12 to 18 mm here, more than in life; this build lifts the platysma and the investing layer 6 mm towards the skin as whole parts (layers closed up, recorded), which leaves about 8 to 9 mm over the trunks",
+     "show": "label"
+    },
+    {
+     "name": "Platysma",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "platysma_r",
+     "number": null,
+     "src": [
+      "PLAN"
+     ],
+     "note": "Z-Anatomy mesh, moved as a whole 6.0 mm towards the skin together with the investing layer and sternocleidomastoid (layers closed up; shape unchanged; recorded); not in the definition's list; every needle crosses it 19 to 25 mm along the needle in this model",
+     "show": "label"
+    },
+    {
+     "name": "Investing layer of the deep cervical fascia",
+     "kind": "fascia",
+     "in_data": true,
+     "data_name": "superficial_investing_cervical_fascia_r",
+     "number": null,
+     "src": [
+      "PAGE",
+      "PLAYER"
+     ],
+     "note": "real sheet of the source, moved as a whole 6.0 mm towards the skin together with the platysma and sternocleidomastoid (layers closed up, recorded), so that the source trunks lie under it; drawn with a 0.4 mm thickness so that the needle is seen to cross it",
+     "show": "label"
+    },
+    {
+     "name": "Fat of the posterior triangle (between the two fascial layers)",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "drawn between the investing and prevertebral layers; thin over the superior trunk, thick posterolaterally over the scalenes, where the source middle scalene lies behind the scan face",
+     "show": "label"
+    },
+    {
+     "name": "Omohyoid, inferior belly",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "omohyoid_muscle_r",
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "NOT drawn in this block: the source muscle crosses the scan plane at the depth of the trunks (it overlaps the middle and lower trunk tubes); in life it bounds the subclavian triangle above, superficial to the plexus (gray1918a). Question for Dr Mohanraj",
+     "show": "key"
+    },
+    {
+     "name": "Prevertebral layer of the deep cervical fascia",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "PAGE",
+      "PLAYER",
+      "gray1918b"
+     ],
+     "note": "constructed from published anatomy: over the scalenes, the ribs and the cupola, and over the trunks and the artery as one sheath (Gray 1918, p. 389); the trunks lie beneath it [PAGE]",
+     "show": "label"
+    },
+    {
+     "name": "Fat round the trunks, inside the sheath",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "gray1918b"
+     ],
+     "note": "drawn between the drawn prevertebral layer and the real surfaces of the scalenes, ribs, intercostal muscles and pleura; all three needles end in it",
+     "show": "key"
+    },
+    {
+     "name": "Middle scalene (behind the cut face)",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "scalenus_medius_muscle_r",
+     "number": null,
+     "src": [
+      "R6",
+      "PAGE"
+     ],
+     "note": "the lateral and deep wall of the trunks [R6]; in this model the source middle scalene lies 4 mm and more behind the scan face, beneath and medial to the inferior trunk towards its insertion on the first rib, and reaches the face at no probe site, turn or tilt that keeps the inferior trunk on the first rib beside the artery (surveyed from the fossa to midway to the groove); the posterior scalene lies further back on the needle side. Its label reads 'behind the cut face' and shows where the muscle can be seen; question for Dr Mohanraj",
+     "show": "label"
+    },
+    {
+     "name": "Dorsal scapular nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "dorsal_scapular_nerve__curated_r",
+     "number": null,
+     "src": [
+      "R6"
+     ],
+     "note": "the corrected path of the pack runs outside this block (far behind the middle scalene in this frame): not drawn; named in the key",
+     "show": "key"
+    },
+    {
+     "name": "Long thoracic nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "long_thoracic_nerve__curated_r",
+     "number": null,
+     "src": [
+      "R6"
+     ],
+     "note": "corrected path, flagged: crosses the scan face beside the superior trunk, a little deeper; not labelled on the picture",
+     "show": "key"
+    },
+    {
+     "name": "Superior trunk (C5, C6)",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "superior_trunk_of_brachial_plexus__curated_r",
+     "number": null,
+     "src": [
+      "R6",
+      "PAGE"
+     ],
+     "note": "the most superficial trunk [PAGE]; corrected path drawn as a closed tube (radius 1.45 mm, the pack's) at its own crossing of the scan plane, not moved (fix round: the first build's moves are withdrawn); the most superficial and most lateral of the three, about 2.5 mm under the investing layer after the layers are closed up",
+     "show": "label"
+    },
+    {
+     "name": "Suprascapular nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "suprascapular_nerve__curated_r",
+     "number": null,
+     "src": [
+      "R6",
+      "PAGE"
+     ],
+     "note": "leaves the superior trunk in this region [PAGE]; corrected path, flagged, not moved: crosses the scan face posterolateral of the superior trunk and deeper; not labelled on the picture",
+     "show": "key"
+    },
+    {
+     "name": "Middle trunk (C7)",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "middle_trunk_of_brachial_plexus__curated_r",
+     "number": null,
+     "src": [
+      "R6",
+      "PAGE"
+     ],
+     "note": "corrected path drawn as a closed tube at its own crossing of the scan plane, not moved: between the superior and inferior trunks in depth, about 2 mm from the superior trunk and 1 mm from the inferior",
+     "show": "label"
+    },
+    {
+     "name": "C8 ventral ramus (to the inferior trunk)",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "root_c8__curated_r",
+     "number": null,
+     "src": [
+      "R6"
+     ],
+     "note": "in this model the C8 and T1 roots join behind the scan face, over the pleura, and the C8 root runs 8 to 10 mm above the first rib; the part of the lower plexus that rests on the first rib lateral to the artery in this view is the inferior trunk, so the inferior trunk on the rib stands for the C8 ramus target. The C8 and T1 roots are drawn behind the face (corrected paths, flagged)",
+     "show": "key"
+    },
+    {
+     "name": "Inferior trunk (C8, T1)",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "inferior_trunk_of_brachial_plexus__curated_r",
+     "number": null,
+     "src": [
+      "PAGE",
+      "R3"
+     ],
+     "note": "the deepest trunk, beside the artery and the rib [PAGE]; corrected path drawn as a closed tube, not moved; it rests on the first rib in this model; the step 1 target in this view (see the C8 ventral ramus)",
+     "show": "label"
+    },
+    {
+     "name": "Anterior scalene",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "scalenus_anterior_muscle_r",
+     "number": null,
+     "src": [
+      "PAGE",
+      "R6"
+     ],
+     "note": "medial wall; in this model it reaches the scan face only at its lower end, by the first rib anteromedial of and deep to the artery (u 10 to 14 mm); the rest lies behind the face",
+     "show": "key"
+    },
+    {
+     "name": "Phrenic nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "phrenic_nerve__constructed_r",
+     "number": null,
+     "src": [
+      "R3",
+      "R4",
+      "PLAYER"
+     ],
+     "note": "constructed path (no source object), dashed, drawn by NORA2: on the front of anterior scalene, 12 mm and more behind the scan face; paresis 82% [R3]",
+     "show": "key"
+    },
+    {
+     "name": "Subclavian artery",
+     "kind": "artery",
+     "in_data": true,
+     "data_name": "subclavian_artery_tube",
+     "number": null,
+     "src": [
+      "R6"
+     ],
+     "note": "source centre line and radius drawn as a closed tube (nearest engine material); centre line moved 1.3 mm out of the first rib at the scan plane and up to 4.8 mm further back, out of the rib, pleura and scalenes (recorded); source radius 2.4 mm at the plane",
+     "show": "label"
+    },
+    {
+     "name": "Transverse cervical artery (variant course)",
+     "kind": "artery",
+     "in_data": true,
+     "data_name": "transverse_cervical_artery_r",
+     "number": null,
+     "src": [
+      "R6"
+     ],
+     "note": "the source artery runs inside the source platysma here; after the closing up (the platysma and the investing layer lifted 6 mm) it lies under the investing layer in the fat of the triangle over the plexus, 10 to 23 mm behind the scan face: still held, not drawn (not yet checked against the trunk tubes; question)",
+     "show": "key"
+    },
+    {
+     "name": "Dorsal scapular artery (variant course)",
+     "kind": "artery",
+     "in_data": false,
+     "data_name": "dorsal_scapular_artery_constructed",
+     "number": null,
+     "src": [
+      "R6",
+      "laiho2023"
+     ],
+     "note": "constructed from published anatomy: from the third part of the subclavian artery, between the inferior and middle trunks 8 to 10 mm behind the scan face, then backwards beneath the superior trunk over the middle scalene (the commonest course of those from the subclavian artery, laiho2023)",
+     "show": "label"
+    },
+    {
+     "name": "First rib",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "first_rib_r",
+     "number": "1",
+     "src": [
+      "R6",
+      "PAGE"
+     ],
+     "note": "the floor under the inferior trunk and the artery; the T1 transverse process [R6] lies outside this block",
+     "show": "label"
+    },
+    {
+     "name": "Second rib",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "second_rib_r",
+     "number": "2",
+     "src": [
+      "PAGE"
+     ],
+     "note": "below the first intercostal space",
+     "show": "key"
+    },
+    {
+     "name": "External intercostal",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "ext_intercostal_r",
+     "number": null,
+     "src": [
+      "gray1918c"
+     ],
+     "note": "the model's own muscle (Z-Anatomy, read from the thoracic pack) with its fibre field",
+     "show": "label"
+    },
+    {
+     "name": "Internal intercostal",
+     "kind": "muscle",
+     "in_data": false,
+     "data_name": "internal_intercostal_constructed",
+     "number": null,
+     "src": [
+      "gray1918c",
+      "innermost"
+     ],
+     "note": "constructed from published anatomy in the first space, fibres at right angles to the external; the membrane below is the model's own sheet",
+     "show": "label"
+    },
+    {
+     "name": "Lung apex, under the pleural dome",
+     "kind": "pleura",
+     "in_data": true,
+     "data_name": "pleura",
+     "number": null,
+     "src": [
+      "R6"
+     ],
+     "note": "the pleural dome lies medially next to the C8 ventral ramus [R6]. The source carries the pleura as the surface of the lung; there is no separate parietal pleura sheet, so the label names the lung apex and the suprapleural membrane is drawn over it (constructed). About 10 mm deep to the inferior trunk in this model, under the first rib and the first intercostal space",
+     "show": "label"
+    },
+    {
+     "name": "Suprapleural membrane",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "endothoracic"
+     ],
+     "note": "constructed from published anatomy over the dome of the pleura",
+     "show": "key"
+    },
+    {
+     "name": "Endothoracic fascia",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "endothoracic"
+     ],
+     "note": "drawn, illustrative: loose tissue between the chest wall and the pleura",
+     "show": "key"
+    }
+   ],
+   "target": {
+    "name": "The three trunks, each injected on its own",
+    "where": "between the anterior and middle scalene muscles, lateral to the subclavian artery and above the first rib: superior trunk most superficial, C8 ramus and inferior trunk deepest beside the artery and the rib",
+    "src": [
+     "R6",
+     "R3",
+     "PAGE"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Step 1: beneath the C8 ramus",
+     "id": "c8",
+     "approach": "in-plane",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Platysma",
+      "Investing layer of the deep cervical fascia",
+      "Fat of the posterior triangle (between the two fascial layers)",
+      "Prevertebral layer of the deep cervical fascia"
+     ],
+     "endpoint": "Between the first rib and the C8 ventral ramus [R6]: drawn on the first rib in the corner under the posterolateral side of the inferior trunk, which stands for the C8 ramus in this view (the trunk rests on the rib in the model, so there is no room under it until the injection lifts it); the shaft passes beneath the superior and middle trunks",
+     "src": [
+      "R6",
+      "PLAYER"
+     ],
+     "role": "block",
+     "default": true,
+     "from": "the posterolateral end of the probe (the page's player uses the lateral end; the technique paper does not state the end)",
+     "through_note": "the definition lists skin, subcutaneous tissue, the investing layer, the fat of the triangle and the prevertebral layer; in the source model the needle also crosses the platysma (in the plan's list), about 19 to 25 mm along the needle from the skin, and ends in the drawn fat round the trunks inside the sheath",
+     "indentation": {
+      "tag": "illustrative",
+      "status": "specified in the data; NOT drawn: the viewer (assets/cutaway3d.js VER 3) has no indentation. Engine work needed (VER 4).",
+      "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+      "events": [
+       {
+        "at_mm": 0.0,
+        "surface": "Skin",
+        "kind": "dimple",
+        "depth_mm": 2.0,
+        "radius_mm": 6.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 3.0,
+        "target_fascia": false,
+        "words": "the skin dimples under the tip, then gives and springs most of the way back"
+       },
+       {
+        "at_mm": 2.4,
+        "surface": "Subcutaneous tissue",
+        "kind": "compress",
+        "depth_mm": 1.0,
+        "radius_mm": 5.0,
+        "spring_back": null,
+        "pop": false,
+        "relax_mm": 0.0,
+        "target_fascia": false,
+        "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
+       },
+       {
+        "at_mm": 19.34,
+        "surface": "Platysma, right",
+        "kind": "tent then pop",
+        "depth_mm": 0.8,
+        "radius_mm": 3.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "target_fascia": false,
+        "words": "the muscle surface tents a little ahead of the tip, then gives"
+       },
+       {
+        "at_mm": 21.51,
+        "surface": "Superficial investing cervical fascia",
+        "kind": "tent then pop",
+        "depth_mm": 1.2,
+        "radius_mm": 4.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "target_fascia": false,
+        "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+       },
+       {
+        "at_mm": 29.35,
+        "surface": "Prevertebral layer of the deep cervical fascia (constructed from published anatomy; not in the source)",
+        "kind": "tent then pop",
+        "depth_mm": 1.5,
+        "radius_mm": 4.0,
+        "spring_back": 0.6,
+        "pop": true,
+        "relax_mm": 2.0,
+        "target_fascia": true,
+        "words": "the prevertebral layer, the target fascia, tents ahead of the tip, then the tip pops through into the fat round the trunks. This is the pop at the target: draw it clearly"
+       }
+      ],
+      "data": "media/model3d/cutaway/ul-cut-09-selective-trunk.indentation.json (with the timing on the needle progress and the cross-section dent of each surface; written by docs/nora2-ai/cutaway/indent_ul_cut_04.py, the target pop marked by docs/nora2-ai/cutaway/indent_target_ul_cut_09.py)",
+      "source": "the 10 and 11 December dictum of Dr Mohanraj (needle indentation on every block: the skin dimples, the fat is pressed, each layer tents and then pops); depths, radii and spring-back are figure choices, not measurements",
+      "note": "on this path: the skin dimples and pops, the subcutaneous fat is pressed round the tip, the platysma and the investing layer tent and give, the constructed prevertebral layer tents and the tip pops through it into the fat round the trunks (the pop at the target fascia); on every needle the pop and the settling fall before the end of the needle travel (fix round)"
+     }
+    },
+    {
+     "name": "Step 2: middle and superior trunks",
+     "id": "mid_sup",
+     "approach": "in-plane",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Platysma",
+      "Investing layer of the deep cervical fascia",
+      "Fat of the posterior triangle (between the two fascial layers)",
+      "Prevertebral layer of the deep cervical fascia"
+     ],
+     "endpoint": "Between and around the middle and superior trunks [R6]: drawn at the mouth of the plane between them, on its posterolateral side, about equally far from both (the superior trunk lies above and lateral to the middle trunk here)",
+     "src": [
+      "R6"
+     ],
+     "role": "block",
+     "default": false,
+     "from": "same skin entry, needle redirected [R6]",
+     "through_note": "the definition lists skin, subcutaneous tissue, the investing layer, the fat of the triangle and the prevertebral layer; in the source model the needle also crosses the platysma (in the plan's list), about 19 to 25 mm along the needle from the skin, and ends in the drawn fat round the trunks inside the sheath",
+     "indentation": {
+      "tag": "illustrative",
+      "status": "specified in the data; NOT drawn: the viewer (assets/cutaway3d.js VER 3) has no indentation. Engine work needed (VER 4).",
+      "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+      "events": [
+       {
+        "at_mm": 0.0,
+        "surface": "Skin",
+        "kind": "dimple",
+        "depth_mm": 2.0,
+        "radius_mm": 6.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 3.0,
+        "target_fascia": false,
+        "words": "the skin dimples under the tip, then gives and springs most of the way back"
+       },
+       {
+        "at_mm": 2.5,
+        "surface": "Subcutaneous tissue",
+        "kind": "compress",
+        "depth_mm": 1.0,
+        "radius_mm": 5.0,
+        "spring_back": null,
+        "pop": false,
+        "relax_mm": 0.0,
+        "target_fascia": false,
+        "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
+       },
+       {
+        "at_mm": 20.02,
+        "surface": "Platysma, right",
+        "kind": "tent then pop",
+        "depth_mm": 0.8,
+        "radius_mm": 3.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "target_fascia": false,
+        "words": "the muscle surface tents a little ahead of the tip, then gives"
+       },
+       {
+        "at_mm": 21.96,
+        "surface": "Superficial investing cervical fascia",
+        "kind": "tent then pop",
+        "depth_mm": 1.2,
+        "radius_mm": 4.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "target_fascia": false,
+        "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+       },
+       {
+        "at_mm": 29.0,
+        "surface": "Prevertebral layer of the deep cervical fascia (constructed from published anatomy; not in the source)",
+        "kind": "tent then pop",
+        "depth_mm": 1.5,
+        "radius_mm": 4.0,
+        "spring_back": 0.6,
+        "pop": true,
+        "relax_mm": 2.0,
+        "target_fascia": true,
+        "words": "the prevertebral layer, the target fascia, tents ahead of the tip, then the tip pops through into the fat round the trunks. This is the pop at the target: draw it clearly"
+       }
+      ],
+      "data": "media/model3d/cutaway/ul-cut-09-selective-trunk.indentation.json (with the timing on the needle progress and the cross-section dent of each surface; written by docs/nora2-ai/cutaway/indent_ul_cut_04.py, the target pop marked by docs/nora2-ai/cutaway/indent_target_ul_cut_09.py)",
+      "source": "the 10 and 11 December dictum of Dr Mohanraj (needle indentation on every block: the skin dimples, the fat is pressed, each layer tents and then pops); depths, radii and spring-back are figure choices, not measurements",
+      "note": "on this path: the skin dimples and pops, the subcutaneous fat is pressed round the tip, the platysma and the investing layer tent and give, the constructed prevertebral layer tents and the tip pops through it into the fat round the trunks (the pop at the target fascia); on every needle the pop and the settling fall before the end of the needle travel (fix round)"
+     }
+    },
+    {
+     "name": "Step 3: above the superior trunk",
+     "id": "above_sup",
+     "approach": "in-plane",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Platysma",
+      "Investing layer of the deep cervical fascia",
+      "Fat of the posterior triangle (between the two fascial layers)",
+      "Prevertebral layer of the deep cervical fascia"
+     ],
+     "endpoint": "Above the superior trunk, towards the suprascapular nerve [R6]: drawn over the top of the trunk, under the prevertebral layer",
+     "src": [
+      "R6"
+     ],
+     "role": "block",
+     "default": false,
+     "from": "same skin entry, needle redirected [R6]",
+     "through_note": "the definition lists skin, subcutaneous tissue, the investing layer, the fat of the triangle and the prevertebral layer; in the source model the needle also crosses the platysma (in the plan's list), about 19 to 25 mm along the needle from the skin, and ends in the drawn fat round the trunks inside the sheath",
+     "indentation": {
+      "tag": "illustrative",
+      "status": "specified in the data; NOT drawn: the viewer (assets/cutaway3d.js VER 3) has no indentation. Engine work needed (VER 4).",
+      "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+      "events": [
+       {
+        "at_mm": 0.0,
+        "surface": "Skin",
+        "kind": "dimple",
+        "depth_mm": 2.0,
+        "radius_mm": 6.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 3.0,
+        "target_fascia": false,
+        "words": "the skin dimples under the tip, then gives and springs most of the way back"
+       },
+       {
+        "at_mm": 3.1,
+        "surface": "Subcutaneous tissue",
+        "kind": "compress",
+        "depth_mm": 1.0,
+        "radius_mm": 5.0,
+        "spring_back": null,
+        "pop": false,
+        "relax_mm": 0.0,
+        "target_fascia": false,
+        "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
+       },
+       {
+        "at_mm": 24.43,
+        "surface": "Platysma, right",
+        "kind": "tent then pop",
+        "depth_mm": 0.8,
+        "radius_mm": 3.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "target_fascia": false,
+        "words": "the muscle surface tents a little ahead of the tip, then gives"
+       },
+       {
+        "at_mm": 27.72,
+        "surface": "Superficial investing cervical fascia",
+        "kind": "tent then pop",
+        "depth_mm": 1.2,
+        "radius_mm": 4.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "target_fascia": false,
+        "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+       },
+       {
+        "at_mm": 29.05,
+        "surface": "Prevertebral layer of the deep cervical fascia (constructed from published anatomy; not in the source)",
+        "kind": "tent then pop",
+        "depth_mm": 1.2,
+        "radius_mm": 4.0,
+        "spring_back": 0.6,
+        "pop": true,
+        "relax_mm": 0.3,
+        "target_fascia": true,
+        "words": "the prevertebral layer, the target fascia, tents ahead of the tip, then the tip pops through into the fat round the trunks. This is the pop at the target: draw it clearly"
+       }
+      ],
+      "data": "media/model3d/cutaway/ul-cut-09-selective-trunk.indentation.json (with the timing on the needle progress and the cross-section dent of each surface; written by docs/nora2-ai/cutaway/indent_ul_cut_04.py, the target pop marked by docs/nora2-ai/cutaway/indent_target_ul_cut_09.py)",
+      "source": "the 10 and 11 December dictum of Dr Mohanraj (needle indentation on every block: the skin dimples, the fat is pressed, each layer tents and then pops); depths, radii and spring-back are figure choices, not measurements",
+      "note": "on this path: the skin dimples and pops, the subcutaneous fat is pressed round the tip, the platysma and the investing layer tent and give, the constructed prevertebral layer tents and the tip pops through it into the fat round the trunks (the pop at the target fascia); on every needle the pop and the settling fall before the end of the needle travel (fix round)"
+     }
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic between the first rib and the C8 ramus",
+     "id": "c8",
+     "plane": "between the first rib and the C8 ventral ramus; it lifts the ramus off the rib [R6]. Drawn on the rib under the inferior trunk and round the tip, lifting the trunk 2 mm off the rib; the middle and superior trunks above it rise less (pushed towards the surface [R6]). Extent and lift illustrative",
+     "needle": "Step 1: beneath the C8 ramus",
+     "volume_in_source": "8 to 10 mL, injected first [R6]; not shown, the pool is not to scale",
+     "src": [
+      "R6"
+     ]
+    },
+    {
+     "name": "Local anaesthetic between and around the middle and superior trunks",
+     "id": "mid_sup",
+     "plane": "between and around the middle and superior trunks [R6]; drawn under the superior trunk and over the middle trunk, round the tip, lifting the superior trunk 1.2 mm off the middle trunk. Extent and lift illustrative",
+     "needle": "Step 2: middle and superior trunks",
+     "volume_in_source": "8 to 10 mL [R6]; not shown",
+     "src": [
+      "R6"
+     ]
+    },
+    {
+     "name": "Local anaesthetic above the superior trunk",
+     "id": "above_sup",
+     "plane": "above the superior trunk, towards the suprascapular nerve [R6]; drawn on top of the trunk under the prevertebral layer, lifting the layer 1 mm. Extent and lift illustrative",
+     "needle": "Step 3: above the superior trunk",
+     "volume_in_source": "4 to 5 mL [R6]; not shown",
+     "src": [
+      "R6"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Pleural dome",
+     "where": "medially next to the C8 ventral ramus, beside the first rib",
+     "src": [
+      "R6"
+     ]
+    },
+    {
+     "name": "Subclavian artery",
+     "where": "medial to the C8 ventral ramus",
+     "src": [
+      "R6"
+     ]
+    },
+    {
+     "name": "Dorsal scapular artery",
+     "where": "can lie between the trunks; risk of puncture when the inferior trunk is targeted [R6]; drawn (constructed) between the inferior and middle trunks, 8 to 10 mm behind the scan face",
+     "src": [
+      "R6",
+      "laiho2023"
+     ]
+    },
+    {
+     "name": "Transverse cervical artery",
+     "where": "in front of or between the trunks when it arises from the subclavian artery (about 30%) [R6]; the source artery lies over the plexus behind the cut face after the closing up: not drawn (question)",
+     "src": [
+      "R6"
+     ]
+    },
+    {
+     "name": "Dorsal scapular nerve and long thoracic nerve",
+     "where": "in middle scalene, often along the needle path [R6]; the long thoracic nerve is drawn posterolateral of the trunks and deeper; the dorsal scapular nerve lies outside this block in the model",
+     "src": [
+      "R6"
+     ]
+    },
+    {
+     "name": "Phrenic nerve",
+     "where": "on anterior scalene (position player only); paresis 82% in the cohort study",
+     "src": [
+      "R3",
+      "R4"
+     ]
+    }
+   ],
+   "conflicts": [
+    "How many entries and probe positions. Two entries and two probe placements (first report [R1]); one entry, two placements (Hong 2022); one entry, one placement (S-SeTB [R6]). The S-SeTB is drawn because it is the only one whose sites the sources read describe.",
+    "Volumes and order. Cohort study: 7 mL superior, 8 mL middle, 10 mL inferior trunk, order not stated [R3]. S-SeTB: 8 to 10, 8 to 10, then 4 to 5 mL, deepest first [R6].",
+    "Probe wording. 'Parallel to the clavicle' here [R6]; 'coronal-oblique' on supraclavicular.html for the same fossa view.",
+    "Probe site and tilt. The technique paper puts the probe midway between the scalene groove and the fossa, parallel to the clavicle, tilted [R6]. In this model the C8 and T1 roots join over the pleura, behind any plane through the fossa, and only the inferior trunk rests on the first rib lateral to the artery; at the true midpoint the same view needs a much steeper tilt. The probe is drawn a little above the fossa, turned from the clavicle line, its beam tilted down onto the first rib (question for Dr Mohanraj).",
+    "Course of the dorsal scapular artery. The page: between the inferior and middle trunks or between the middle and superior trunks [R6]. A cadaver study: from the subclavian artery most often between the middle and inferior trunks, next between the superior and middle trunks, less often under the plexus or between C8 and T1 [laiho2023]. The commonest is drawn."
+   ],
+   "not_stated": [
+    "Operator side",
+    "Probe marker direction",
+    "Which end of the probe the needle enters (lateral in the player; not stated in R6)",
+    "Whether the needle crosses middle scalene",
+    "Needle angle and any depth",
+    "Probe sites of the two-entry version",
+    "Where the suprascapular nerve leaves the superior trunk in this view",
+    "Which part of the C8 ramus the first injection lies under in this model (see the C8 ventral ramus note)"
+   ],
+   "geometry_gaps": [
+    "Subcutaneous tissue",
+    "Fat of the posterior triangle (between the two fascial layers)",
+    "Prevertebral layer of the deep cervical fascia (constructed)",
+    "Fat round the trunks, inside the sheath (drawn)",
+    "Dorsal scapular artery from the subclavian artery (constructed)",
+    "Omohyoid, inferior belly (source mesh withheld: wrong depth)",
+    "Transverse cervical and suprascapular arteries (source curves held: inside the platysma in the source, over the plexus after the closing up; not yet checked as tubes)",
+    "C8 ventral ramus on the first rib (the model's C8 root runs above the rib; the inferior trunk stands for it)",
+    "T1 transverse process (outside the block)",
+    "Dorsal scapular nerve (the corrected path runs outside the block)",
+    "Middle scalene on the scan face (the source muscle lies behind the face at every probe site that keeps the inferior trunk on the rib)",
+    "Internal intercostal of the first space (constructed)",
+    "Suprapleural membrane (constructed)",
+    "Endothoracic fascia (drawn)",
+    "Variants: middle trunk inside middle scalene; muscular bridge between the middle trunk and the C8 ramus [R6] (not drawn)"
+   ],
+   "definition_id": "selective-trunk",
+   "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
+   "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-09-selective-trunk)",
+   "key_layers": {
+    "superior_trunk": "corrected path of the pack drawn as a closed tube with illustrative fascicles (a golden-yellow epineurium with cream fascicles, darker than the fat round them: a colour choice), at its own crossing of the scan plane (not moved)",
+    "middle_trunk": "corrected path of the pack drawn as a closed tube with illustrative fascicles, at its own crossing of the scan plane (not moved)",
+    "inferior_trunk": "corrected path of the pack drawn as a closed tube with illustrative fascicles; not moved; stands for the C8 ramus in this view",
+    "dsa": "constructed from published anatomy (Lai and Ho 2023): no source object; a tube in the plain artery colour; behind the scan face, between the inferior and middle trunks",
+    "artery": "source centre line and radius of the model, drawn as a tube (the viewer has no vessel material yet); moved out of the rib, pleura and scalenes (recorded)",
+    "vein": "source centre line and radius of the model, drawn as a tube",
+    "prevertebral_fascia": "constructed from published anatomy (Gray's Anatomy 1918, p. 389): one sheath over the trunks and the artery",
+    "investing_fascia": "the real sheet of the source, moved as a whole 6.0 mm towards the skin with the platysma and sternocleidomastoid (layers closed up, recorded), drawn with a thickness so that the needle is seen to cross it",
+    "platysma": "real model geometry (Z-Anatomy), moved as a whole 6.0 mm towards the skin with the investing layer and sternocleidomastoid (layers closed up, recorded)",
+    "scm": "real model geometry (Z-Anatomy), moved as a whole 6.0 mm towards the skin with the investing layer that encloses it and the platysma (layers closed up, recorded)",
+    "sheath": "drawn, illustrative: the fat inside the sheath round the trunks and the artery",
+    "intercostal": "real model geometry (Z-Anatomy, read from the thoracic pack) with its fibre field",
+    "int_intercostal": "internal intercostal of the first space constructed from published anatomy (Gray 1918, p. 403), fibres at right angles to the external; the internal intercostal membrane below the second rib is the model's own sheet",
+    "endothoracic": "drawn, illustrative: loose tissue between the chest wall and the pleura",
+    "suprapleural": "constructed from published anatomy: the suprapleural membrane on the dome of the pleura",
+    "bone": "real model geometry: the first and second ribs, numbered 1 and 2 on the bone",
+    "lung": "real model geometry: the lung surface of the source at the apex, which carries the pleura (labelled 'Lung apex, under the pleural dome'); the parietal pleura itself is not a separate sheet in the source"
+   },
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Platysma",
+     "Investing layer of the deep cervical fascia",
+     "Fat of the posterior triangle",
+     "Prevertebral layer of the deep cervical fascia",
+     "Superior trunk (C5, C6)",
+     "Middle trunk (C7)",
+     "Inferior trunk (C8, T1)",
+     "Subclavian artery",
+     "Dorsal scapular artery (constructed)",
+     "First rib",
+     "External intercostal",
+     "Internal intercostal",
+     "Lung apex, under the pleural dome",
+     "Middle scalene (behind the cut face)",
+     "Step 1: beneath the C8 ramus",
+     "Step 2: middle and superior trunks",
+     "Step 3: above the superior trunk",
+     "Local anaesthetic between the first rib and the C8 ramus",
+     "Local anaesthetic between and around the middle and superior trunks",
+     "Local anaesthetic above the superior trunk",
+     "Probe"
+    ],
+    "numbers_on_bone": [
+     "1",
+     "2"
+    ],
+    "first_six_at_360px": [
+     "Inferior trunk (C8, T1)",
+     "Middle trunk (C7)",
+     "Superior trunk (C5, C6)",
+     "First rib",
+     "Subclavian artery",
+     "Step 1: beneath the C8 ramus"
+    ],
+    "key_only": [
+     "Second rib (2 on the bone)",
+     "Anterior scalene (its lower end on the cut face, by the first rib)",
+     "Posterior scalene",
+     "Sternocleidomastoid (lifted with the investing layer)",
+     "Subclavian vein",
+     "Phrenic nerve (dashed: drawn by NORA2; on the front of the anterior scalene, behind the scan face)",
+     "Suprascapular nerve (corrected path, flagged; leaves the superior trunk in this region)",
+     "Long thoracic nerve (corrected path, flagged; beside the superior trunk)",
+     "C8 and T1 roots (corrected paths, flagged; join behind the scan face)",
+     "Fat round the trunks, inside the sheath (drawn)",
+     "Endothoracic fascia (drawn)",
+     "Suprapleural membrane (constructed from published anatomy)",
+     "Internal intercostal membrane",
+     "Omohyoid, inferior belly: not drawn in this block (the source muscle lies at the depth of the trunks; question for Dr Mohanraj)",
+     "Transverse cervical and suprascapular arteries of the source: held, not drawn (over the plexus after the closing up; not yet checked as tubes; question)",
+     "Dorsal scapular nerve: outside this block in the model"
+    ],
+    "anchors": {
+     "Inferior trunk (C8, T1)": [
+      -4.11,
+      -0.3,
+      -20.94
+     ],
+     "Middle trunk (C7)": [
+      -7.13,
+      -0.3,
+      -18.75
+     ],
+     "Superior trunk (C5, C6)": [
+      -9.97,
+      -0.3,
+      -14.75
+     ],
+     "Middle scalene (behind the cut face)": [
+      2.0,
+      14.3,
+      -20.75
+     ],
+     "Prevertebral layer of the deep cervical fascia": [
+      -18.0,
+      -0.3,
+      -20.4
+     ]
+    },
+    "anchors_note": "fix round, 11 December 2026: the three trunk labels are fixed to the upper part of each trunk's cut stub (1.0, 0.7 and 0.6 mm above the centre of its crossing, 0.3 mm in front of the face), so that the label stays on the trunk both before and after the injections lift it (pool 1 lifts the inferior trunk 2.0 mm, the middle about 1.6 mm, the superior up to 2.0 mm with pool 2); the centre anchor of the first build landed in pool 1 once the trunk rose. The middle scalene label is fixed to the front of the source muscle 14 mm behind the scan face (u 2.0, w -20.8), where it is seen when the fat is turned off; in the full block its leader ends on the face in front of the muscle, as its words say. The prevertebral layer label is fixed to the layer where it drapes posterolaterally from the trunks (u -18, w -20.4), clear of the needles; the viewer's own choice put it at the far deep end of the block."
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the right root of the neck, a little above the clavicle, between the supraclavicular fossa and the scalene groove.",
+     "cite": [
+      "PAGE",
+      "R6"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Subcutaneous tissue (drawn: the source has no fat layer). The source leaves far more depth here than in life; the platysma and the investing layer are lifted 6 mm towards the skin as whole parts (layers closed up, not to scale).",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Platysma",
+     "caption": "Platysma: a thin sheet in the subcutaneous layer, crossed by every needle in this model (lifted with the investing layer, see the key).",
+     "cite": [
+      "PLAN"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Together, Investing layer of the deep cervical fascia and Sternocleidomastoid",
+     "caption": "The investing layer of the deep cervical fascia: the first of the two fascial layers the needle crosses. It splits to enclose the sternocleidomastoid, which reaches into the block.",
+     "cite": [
+      "PAGE",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Fat of the posterior triangle",
+     "caption": "Fat of the posterior triangle, between the two fascial layers (drawn: no mesh in the source). The inferior belly of omohyoid is not drawn here (see the key).",
+     "cite": [
+      "PLAYER",
+      "gray1918a"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Together, Anterior scalene, Middle scalene and Posterior scalene",
+     "caption": "The scalenes: the trunks lie between the anterior and middle scalene muscles, the anterior scalene medial, the middle scalene lateral and beneath them. In this model the anterior scalene reaches the cut face only at its lower end, by the first rib, and the middle scalene lies behind the face (see the key).",
+     "cite": [
+      "PAGE",
+      "R6"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "First rib",
+     "caption": "The first rib (1) is the floor, with the second rib (2) below it. The T1 transverse process lies further back, outside this block.",
+     "cite": [
+      "R6",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Together, External intercostal and Internal intercostal",
+     "caption": "The first intercostal space, between the first and second ribs: the external intercostal (the model's own muscle) and, under it, the internal intercostal (constructed from published anatomy), their fibres at right angles.",
+     "cite": [
+      "gray1918c"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Together, Lung apex, Suprapleural membrane and Endothoracic fascia",
+     "caption": "The apex of the lung under the pleural dome, which lies medially next to the C8 ventral ramus, beside the first rib. Over it, the suprapleural membrane (constructed); between it and the chest wall, the endothoracic fascia (drawn).",
+     "cite": [
+      "R6",
+      "endothoracic"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Together, Subclavian artery, Subclavian vein and Dorsal scapular artery",
+     "caption": "The subclavian artery on the first rib, medial to the C8 ramus, cut across; the vein further medially. Behind the cut face, the dorsal scapular artery (constructed from published anatomy) leaves the subclavian artery and passes between the inferior and middle trunks.",
+     "cite": [
+      "R6",
+      "laiho2023"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Nerves",
+     "caption": "The three trunks between the anterior and middle scalenes, lateral to the artery and above the first rib: the superior trunk (C5, C6) the most superficial, the middle trunk (C7), and the inferior trunk (C8, T1) the deepest, beside the artery and the rib. The suprascapular nerve leaves the superior trunk here. Corrected paths, flagged, each at its own crossing of the cut face.",
+     "cite": [
+      "PAGE",
+      "R6"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Together, Prevertebral layer of the deep cervical fascia and Fat round the trunks",
+     "caption": "The prevertebral layer: the second fascial layer, with the trunks beneath it (constructed from published anatomy as one sheath over the trunks and the artery). Inside it, fat round the trunks.",
+     "cite": [
+      "PAGE",
+      "PLAYER",
+      "gray1918b"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Probe",
+     "caption": "Probe between the scalene groove and the supraclavicular fossa, along the fossa and tilted so that the superior and middle trunks and the C8 ramus are seen together. In this model it lies a little above the fossa (see the key).",
+     "cite": [
+      "R6",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Needle, tip in Subcutaneous tissue",
+     "caption": "Step 1. One skin entry for all three injections, in plane from the posterolateral end of the probe (the page's player; the technique paper does not state the end).",
+     "cite": [
+      "R6",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Needle, tip in Fat of the posterior triangle",
+     "caption": "Through the platysma and the investing layer into the fat of the posterior triangle.",
+     "cite": [
+      "PAGE",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Needle, tip in Fat round the trunks, inside the sheath",
+     "caption": "Through the prevertebral layer into the fat round the trunks, passing beneath the superior and middle trunks.",
+     "cite": [
+      "PAGE",
+      "R6"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Needle at its endpoint",
+     "caption": "Step 1, deepest first: the tip on the first rib, under the posterolateral side of the C8 ramus (here the inferior trunk on the rib, see the key).",
+     "cite": [
+      "R6"
+     ]
+    },
+    {
+     "n": 18,
+     "adds": "Local anaesthetic",
+     "caption": "The first injection lifts the C8 ramus off the rib and pushes the trunks above it towards the surface. Spread and lift shown are illustrative.",
+     "cite": [
+      "R6"
+     ]
+    },
+    {
+     "n": 19,
+     "adds": "Whole block, free turning",
+     "caption": "Turn the block freely. Play runs the three injections from the one entry: step 2 between and around the middle and superior trunks, then step 3 above the superior trunk, towards the suprascapular nerve. Show all needles shows all three.",
+     "cite": [
+      "R6"
+     ]
+    }
+   ],
+   "tour_note": "Each \"adds\" line that names several layers starts with \"Together,\" so that the viewer reads every layer named, not only the first. The viewer's tour follows the default needle (step 1); steps 2 and 3 play after it with Play and show with Show all needles.",
+   "key": [
+    "Solid: real model geometry.",
+    "Nerves: the three trunks are the upper limb pack's corrected paths (flagged), drawn as closed tubes of the pack's radius with illustrative fascicles (a golden-yellow epineurium with cream fascicles, darker than the fat round them: a colour choice), each at its own crossing of the cut face: the superior trunk the most superficial and most lateral, the middle trunk under it, the inferior trunk on the first rib beside the artery. No trunk is moved.",
+    "Layers closed up; not to scale: the source lays the platysma and the investing layer of the deep cervical fascia across the superior trunk here and leaves 12 to 18 mm of subcutaneous tissue over the trunks, more than in life. The platysma, the investing sheet and sternocleidomastoid are moved together, as whole parts, 6 mm towards the skin, so that the trunks lie under the investing layer; their shape and their relations to each other are unchanged. Recorded in the data.",
+    "C8 ventral ramus: in this model the C8 and T1 roots join behind the cut face, over the pleura, and the C8 root runs above the first rib; the inferior trunk, which rests on the rib beside the artery here, stands for the C8 ramus target of step 1. The roots are drawn behind the face (corrected paths, flagged).",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the fat of the posterior triangle, the fat round the trunks inside the sheath, and the endothoracic fascia.",
+    "Constructed from published anatomy: the prevertebral layer, one sheath over the trunks and the subclavian artery (Gray's Anatomy 1918, p. 389); the internal intercostal of the first space (Gray 1918, p. 403); the suprapleural membrane; and the dorsal scapular artery, drawn from the subclavian artery between the inferior and middle trunks, its commonest course from that origin (Lai and Ho 2023, Sci Rep 13: 7803). Dashed: the phrenic nerve, drawn by NORA2.",
+    "Vessels: the subclavian artery and vein are drawn as tubes of their own source radius in a plain red and purple: the viewer has no vessel material yet. The artery centre line was moved out of the first rib at the scan plane (recorded); its source radius is small for an adult.",
+    "Not drawn: the inferior belly of omohyoid (the source muscle crosses the scan plane at the depth of the trunks; in life it bounds the subclavian triangle above, superficial to the plexus: Gray 1918, p. 563); the transverse cervical and suprascapular arteries of the source (inside the source platysma here; after the closing up they lie over the plexus, not yet checked as tubes); the dorsal scapular nerve (outside this block in the model).",
+    "Probe: drawn a little above the fossa, turned from the clavicle line, its beam tilted down onto the first rib, so that the three trunks lie in one plane with the lowest on the rib; nearer the true midpoint the model needs a much steeper tilt (question for Dr Mohanraj).",
+    "Middle scalene: in this model it lies 4 mm and more behind the cut face, beneath and medial to the inferior trunk towards its insertion on the first rib, at every probe site that keeps the lowest trunk on the rib; on the cut face the fat of the posterior triangle and the fat round the trunks fill the place that the muscle takes in life, lateral to and beneath the trunks (question for Dr Mohanraj).",
+    "Fibre lines illustrative; the internal intercostal fibre direction is constructed.",
+    "Inside of cut bone illustrative. 1 and 2 on bone: first and second ribs.",
+    "Spread of local anaesthetic illustrative; no volume is shown.",
+    "Needle paths illustrative: one skin entry, redirected for each step; no depth or angle here is a measurement.",
+    "Needle indentation (the skin dimple, the fat pressed down, each fascia tenting and the pop through the prevertebral layer): specified in the data for this block, not yet drawn: the viewer cannot show it yet."
+   ],
+   "orientation": {
+    "side": "Right root of the neck, between the supraclavicular fossa and the scalene groove, a little above the clavicle",
+    "faces": {
+     "u_plus": "Anteromedial (towards the subclavian vein, the anterior scalene and the midline)",
+     "u_minus": "Posterolateral (towards the shoulder; the needle side)",
+     "v_plus": "Medial, posterior and a little upward (into the root of the neck)",
+     "v_minus": "Lateral and forward (the scan plane looks towards the clavicle)",
+     "w_plus": "Skin",
+     "w_minus": "Deep (the first intercostal space and the pleura)"
+    },
+    "opening_view": "Three-quarter, from in front of and above the cut face: skin on top, the scan-plane face in front with the needle side on the left and the artery side on the right."
+   },
+   "real_vs_drawn": {
+    "real": [
+     "skin surface",
+     "platysma (moved as a whole 6 mm towards the skin)",
+     "sternocleidomastoid (moved as a whole 6 mm towards the skin)",
+     "anterior scalene",
+     "middle scalene",
+     "posterior scalene",
+     "investing layer of the deep cervical fascia (sheet, moved as a whole 6 mm towards the skin)",
+     "first and second ribs (cut by the box)",
+     "pleura (the cupola)",
+     "subclavian artery and vein (source centre lines and radii, drawn as tubes)",
+     "the three trunks, the suprascapular and long thoracic nerves, the C8 and T1 roots (corrected paths of the source, not moved)",
+     "external intercostal muscles (thoracic pack, with fibre field)",
+     "internal intercostal membrane (soft pack)"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous tissue",
+     "fat of the posterior triangle",
+     "prevertebral layer (constructed from published anatomy)",
+     "dorsal scapular artery (constructed from published anatomy)",
+     "the phrenic nerve (dashed)",
+     "nerve tubes and fascicles round the corrected trunk paths",
+     "fibre lines",
+     "needles, probe and deposits",
+     "needle indentation (data only)",
+     "fat round the trunks inside the sheath",
+     "endothoracic fascia",
+     "internal intercostal of the first space (constructed from published anatomy)",
+     "suprapleural membrane (constructed from published anatomy)"
+    ],
+    "left_out": [
+     "omohyoid (source mesh at the wrong depth; question)",
+     "transverse cervical and suprascapular arteries (source curves; over the plexus after the closing up; not yet checked as tubes)",
+     "dorsal scapular nerve (outside the block in the model)",
+     "T1 transverse process (outside the block)",
+     "paraneural sheath of the trunks",
+     "clavicle (outside the box)",
+     "external jugular vein (in the data, not drawn)",
+     "innermost intercostals (often absent in the upper spaces)",
+     "variants of the middle trunk and the muscular bridge [R6]"
+    ]
+   },
+   "constructed": [
+    {
+     "name": "Prevertebral layer of the deep cervical fascia",
+     "tag": "constructed from published anatomy",
+     "description": "A 0.5 mm sheet laid over the real scalenes, first and second ribs and the pleural cupola, tented over the three trunks, the subclavian artery, the suprascapular and long thoracic nerves, the phrenic nerve and the dorsal scapular artery, so that the plexus and the artery lie under one sheath; held under the investing layer.",
+     "sources": [
+      "Gray H. Anatomy of the Human Body, 20th ed. 1918, p. 389 (prevertebral fascia: in front of the scalenes, a sheath for the brachial nerves and the subclavian vessels, continued under the clavicle as the axillary sheath): https://en.wikipedia.org/wiki/Prevertebral_fascia (public-domain text), scan at https://archive.org/details/anatomyofhumanbo1918gray"
+     ]
+    },
+    {
+     "name": "Dorsal scapular artery",
+     "tag": "constructed from published anatomy",
+     "description": "A closed tube of radius 0.9 mm from the third part of the subclavian artery, 8 to 10 mm behind the scan plane, passing between the inferior and middle trunks (0.2 mm clear of each and of the middle scalene), then backwards and laterally beneath the superior trunk over the middle scalene towards the back of the neck. The commonest course of the dorsal scapular artery from the subclavian artery: between the middle and inferior trunks in 18 of 37, between the superior and middle trunks in 13, under the plexus in 5, between C8 and T1 in 1 (Lai and Ho 2023). The page names both courses between the trunks [R6]. Behind the scan plane so that the three needles and pools do not meet it.",
+     "sources": [
+      "Lai K-C, Ho H-C. Origin variations and brachial plexus relationship of the dorsal scapular artery. Sci Rep 2023; 13: 7803, cadaver dissection: https://pmc.ncbi.nlm.nih.gov/articles/PMC10183034/",
+      "page R6 (Shabani 2025): the dorsal scapular artery can lie between the inferior and middle trunks or between the middle and superior trunks, https://doi.org/10.2147/LRA.S524347"
+     ],
+     "variants": "between the superior and middle trunks (13 of 37), under the plexus (5 of 37), between C8 and T1 (1 of 37), and from the transverse cervical artery above the plexus (Lai and Ho 2023): not drawn"
+    },
+    {
+     "name": "Internal intercostal muscle of the first space",
+     "tag": "constructed from published anatomy",
+     "description": "A sheet 1.6 mm thick directly under the deep surface of the real external intercostal, from the lower border of the first rib to the upper border of the second, built slice by slice through the block and joined into one closed solid; its fibres run at right angles to those of the external intercostal. The innermost intercostals are not drawn.",
+     "sources": [
+      "Gray's Anatomy, 20th ed. 1918, p. 403 (the intercostal muscles: the external thicker, from the tubercles to the cartilages; the internal from the sternum back to the angles of the ribs, its fibres at right angles to the external); public domain; https://en.wikipedia.org/wiki/Internal_intercostal_muscles. Not in this page's reference list",
+      "Innermost intercostal muscle: present only in the middle of each space and often absent higher up the rib cage; https://en.wikipedia.org/wiki/Innermost_intercostal_muscle. Not in this page's reference list"
+     ]
+    },
+    {
+     "name": "Suprapleural membrane",
+     "tag": "constructed from published anatomy",
+     "description": "A 0.7 mm sheet laid on the pleura of the source wherever the pleura lies in the block, under the first rib and the first intercostal space; the drawn endothoracic fascia lies between it and the chest wall.",
+     "sources": [
+      "Endothoracic fascia: loose connective tissue with variable fat between the ribs and intercostal spaces and the pleura, firmer over the apex of the lung as the suprapleural membrane, which attaches to the inner border of the first rib and the seventh cervical transverse process; https://en.wikipedia.org/wiki/Endothoracic_fascia and https://en.wikipedia.org/wiki/Suprapleural_membrane. Not in this page's reference list"
+     ]
+    }
+   ]
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-11",
+ "source_ids": {
+  "PAGE": "selective-trunk.html, the page's own text where it carries no reference number",
+  "PLAYER": "the page's existing 3D player and needle player for this block (the lateral needle end, the investing layer, omohyoid, the plexus sheath display sheet); no reference",
+  "PLAN": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-09-selective-trunk): single entry, three needle passes, probe parallel to the clavicle and tilted, between the interscalene groove and the supraclavicular fossa",
+  "R1": "Karmakar MK et al. A A Pract 2020; 14: e01274 (case report, first description), page reference 1, https://doi.org/10.1213/XAA.0000000000001274",
+  "R3": "Sivakumar RK et al. Eur J Anaesthesiol 2022; 39: 801-9 (cohort study), page reference 3, https://doi.org/10.1097/EJA.0000000000001736",
+  "R4": "Songthamwat B et al. Reg Anesth Pain Med 2022; 47: 414-9 (cadaver study), page reference 4, https://doi.org/10.1136/rapm-2022-103630",
+  "R6": "Shabani M, Crespo S, Raingeval X. Local Reg Anesth 2025; 18: 45-55 (single-entry selective trunk block, technique paper), page reference 6, https://doi.org/10.2147/LRA.S524347",
+  "gray1918a": "Gray's Anatomy, 20th ed. 1918, p. 563 (subclavian triangle: the first rib its floor, omohyoid its upper border, the brachial plexus above the artery and in close contact with it); public domain; https://en.wikipedia.org/wiki/Subclavian_triangle. Not in this page's reference list",
+  "gray1918b": "Gray's Anatomy, 20th ed. 1918, p. 389 (prevertebral fascia: a sheath for the brachial nerves and the subclavian vessels); public domain; https://en.wikipedia.org/wiki/Prevertebral_fascia. Not in this page's reference list",
+  "gray1918c": "Gray's Anatomy, 20th ed. 1918, p. 403 (the intercostal muscles: the external thicker, from the tubercles to the cartilages; the internal from the sternum back to the angles of the ribs, its fibres at right angles to the external); public domain; https://en.wikipedia.org/wiki/Internal_intercostal_muscles. Not in this page's reference list",
+  "laiho2023": "Lai K-C, Ho H-C. Sci Rep 2023; 13: 7803, cadaver study of the dorsal scapular artery and the brachial plexus; https://pmc.ncbi.nlm.nih.gov/articles/PMC10183034/. Not in this page's reference list",
+  "won2012": "Won SJ et al. Muscle Nerve 2012; 46: 711-6 (ultrasound cross-sectional areas of the trunks in healthy adults), https://doi.org/10.1002/mus.23503. Not in this page's reference list",
+  "endothoracic": "Endothoracic fascia: loose connective tissue with variable fat between the ribs and intercostal spaces and the pleura, firmer over the apex of the lung as the suprapleural membrane, which attaches to the inner border of the first rib and the seventh cervical transverse process; https://en.wikipedia.org/wiki/Endothoracic_fascia and https://en.wikipedia.org/wiki/Suprapleural_membrane. Not in this page's reference list",
+  "innermost": "Innermost intercostal muscle: present only in the middle of each space and often absent higher up the rib cage; https://en.wikipedia.org/wiki/Innermost_intercostal_muscle. Not in this page's reference list"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
+}

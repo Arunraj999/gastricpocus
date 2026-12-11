@@ -35,12 +35,27 @@
            way it parts its plane. No depth, angle or volume is shown: nothing measured from the model is a fact.
    Body    the still uses the body the manifest names (child: MakeHuman, CC0, about 1 year). The face is kept out of the picture.
    Rules   Local draft. No external requests. One WebGL context per figure, given back when the figure is off screen.
-           No clinical sign-off by an AI: software checking is never clinical validation. */
+           No clinical sign-off by an AI: software checking is never clinical validation.
+
+   LABELS (VER 3, 10 December 2026)
+   Anchor  a label with an anchor goes to that point whenever the point can be seen from the view: the anchor wins over the placer's
+           cost, which then only chooses the column. Anchors come from the definition (labels.anchors: { "<label words>": [u, v, w] or
+           { p: [u, v, w] } }) or else from the manifest (anchors.*.label and .p). Where the anchor cannot be seen the label falls back to
+           its other points, or is not shown.
+   Leaders no two leaders cross, and no leader runs through another label, where exchanging two labels or moving one (in its
+           column, or to the other column) removes it; on a narrow screen the rows keep inside the stage and the inner row stands
+           clear of the outer row's leaders where the width allows.
+   Needles the label of a needle travels with its hub, and is moved off every other label, the leader lines, the still picture,
+           the side word, the compass and the other needle labels, joined to its hub by a leader.
+   Compass the six words are kept inside the stage (never cut at the edge on a narrow screen).
+   Key     a figure line that begins with a layer's name and a colon ("Nerves: ...") replaces the standard words of that layer's row
+           (or labels.key_layers / key_layers: { "<layer id or name>": "words" }); a mixed path layer says "source curves of the model;
+           dashed: drawn by NORA²", never "real model geometry, with drawn tissue round it". */
 import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { muscleFibreMaterial } from './musclefibre.js';
 
-const VER = '2';
+const VER = '3';
 const SITE = new URL('../', import.meta.url);
 const DATA = new URL('media/model3d/cutaway/', SITE);
 const POSTERS = new URL('media/figs/cutaway/', SITE);
@@ -1019,6 +1034,12 @@ function zoneCandidates(C, Z, limit = 9) {
   if (Z.rec.top_is_real_skin) for (const k of bins.values()) { const iu = g.u.indexOf(k.a), jv = clamp(iv + (s.side < 0 ? 3 : -3), 0, g.nv - 1); out.push({ p: new THREE.Vector3(k.a, g.v[jv], top[iu * g.nv + jv] + 0.05), n: new THREE.Vector3(0, 0, 1), d: 1, R: Z, top: true }); }
   return out;
 }
+/* an anchor the definition gives for one label: labels.anchors { "<label words>": [u, v, w] | { p: [u, v, w] } } */
+function defAnchor(A, text) {
+  if (!A || typeof A !== 'object') return null;
+  for (const k of Object.keys(A)) { if (!same(text, k)) continue; const v = A[k], p = Array.isArray(v) ? v : v && v.p; if (Array.isArray(p) && p.length === 3 && p.every(Number.isFinite)) return { p, label: k }; }
+  return null;
+}
 function buildLabels(C) {
   const man = C.man, def = C.def || {}, L = def.labels || {}, labs = [], recs = C.recs;
   let texts = L.picture && L.picture.slice();
@@ -1028,7 +1049,7 @@ function buildLabels(C) {
     const lab = { text, kind: null, layers: new Set(), cands: [], prio: first.includes(norm(text)) ? 1 : 2, on: false };
     const N = C.needles.find(n => same(text, n.label) || same(text, bare(n.label).split(',')[0]));
     const dk = (man.deposits || []).findIndex(d => same(text, d.label) || norm(d.label).startsWith(norm(text)));
-    const anc = Object.values(man.anchors || {}).find(a => a && a.label && same(text, a.label) && a.p);
+    const anc = defAnchor(L.anchors, text) || Object.values(man.anchors || {}).find(a => a && a.label && same(text, a.label) && a.p);
     if (N) { lab.kind = 'needle'; lab.needle = N; }
     else if (norm(text) === 'probe' && C.probe) lab.kind = 'probe';
     else if (dk >= 0) { lab.kind = 'deposit'; lab.dep = dk; }
@@ -1066,7 +1087,7 @@ function refreshCandidates(C) {
       }
     }
     if (lab.kind === 'path') for (const q of lab.paths) for (const run of q.runs || []) if (run.length > 1) { for (const f of [0.5, 0.25, 0.75]) lab.cands.push({ p: run[Math.floor((run.length - 1) * f)].clone(), n: null, w: f === 0.5 ? 0 : 20, ray: true }); }
-    if (lab.fixed) lab.cands.push({ p: lab.fixed.p.clone(), n: s.axis === 'v' && Math.abs(lab.fixed.p.y - s.at) < 0.5 ? new THREE.Vector3(0, s.side || -1, 0) : null, w: -30 });
+    if (lab.fixed) lab.cands.push({ p: lab.fixed.p.clone(), n: s.axis === 'v' && Math.abs(lab.fixed.p.y - s.at) < 0.5 ? new THREE.Vector3(0, s.side || -1, 0) : null, w: -30, fixed: true });
     if (lab.kind === 'deposit') { const d = man.deposits[lab.dep], F = C.fields[lab.dep], cu = d.centre_uv[0], cv = s.axis === 'v' ? s.at + 0.2 * -(s.side || -1) : d.centre_uv[1];
       for (const du of [0, 0.45, -0.45]) { const u = cu + du * d.radius_u, fl = F && sampleField(F.f, F.floor, u, cv); if (fl == null || fl === false) continue; const rf = sampleField(F.f, F.roof, u, cv) + sampleField(F.f, F.lift, u, cv), pu = sampleField(F.f, F.push, u, cv); lab.cands.push({ p: new THREE.Vector3(u, s.at, (fl - pu + rf) / 2), n: new THREE.Vector3(0, s.side || -1, 0), w: du ? 25 : 0 }); } }
   }
@@ -1081,6 +1102,43 @@ const segCross = (a, b, c, d) => (o2(a, b, c) > 0) !== (o2(a, b, d) > 0) && (o2(
 const inRect = (p, r) => p[0] >= r[0] && p[0] <= r[2] && p[1] >= r[1] && p[1] <= r[3];
 const segRect = (a, b, r) => inRect(a, r) || inRect(b, r) || segCross(a, b, [r[0], r[1]], [r[2], r[1]]) || segCross(a, b, [r[2], r[1]], [r[2], r[3]]) || segCross(a, b, [r[2], r[3]], [r[0], r[3]]) || segCross(a, b, [r[0], r[3]], [r[0], r[1]]);
 function distSeg(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1, t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2, 0, 1); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+/* the end of a label's leader on the label itself (a row label: the point of its edge nearest the anchor, so the leader stands upright) */
+const fromOf = (l, A) => { const s = l.pick.side, rx = () => clamp((A || l.pick.A || [l.x + l.w / 2])[0], l.x + Math.min(6, l.w / 2), l.x + l.w - Math.min(6, l.w / 2)); return s === 'l' ? [l.x + l.w, l.y + l.h / 2] : s === 'r' ? [l.x, l.y + l.h / 2] : s === 't' ? [rx(), l.y + l.h] : [rx(), l.y]; };
+/* spec G2, no leaders cross: count the faults of the leader lines (two leaders crossing, a leader through another label, two labels
+   on each other, a label over a needle or its hub), then exchange the places of two labels in one column, move one up or down its
+   column, exchange a label of one column with one of the other, move one label to the other column, or shift one a step up or down,
+   while that lowers the count and adds no leaders over a needle or the probe in all. Nothing moves where there is no fault, so a
+   figure without one keeps its layout. */
+function untangle(C, sides, cols, lay, byAnchor, nd, prb) {
+  const all = () => sides.flatMap(sd => cols[sd]);
+  const tangle = () => { const a = all(), seg = a.map(l => [fromOf(l), l.pick.A]); let n = 0, m2 = 0;
+    for (let i = 0; i < a.length; i++) { const [p, q] = seg[i];
+      for (let j = i + 1; j < a.length; j++) if (segCross(p, q, seg[j][0], seg[j][1])) n += 3;   /* two leaders cross: the worst */
+      for (let j = 0; j < a.length; j++) if (j !== i && segRect(p, q, [a[j].x + 1, a[j].y + 1, a[j].x + a[j].w - 1, a[j].y + a[j].h - 1])) n += 2;   /* a leader through another label */
+      for (let j = i + 1; j < a.length; j++) if (a[i].x < a[j].x + a[j].w - 1 && a[j].x < a[i].x + a[i].w - 1 && a[i].y < a[j].y + a[j].h - 1 && a[j].y < a[i].y + a[i].h - 1) n += 4;   /* two labels on each other */
+      for (const m of nd) { if (segCross(p, q, m.a, m.b)) m2++;   /* leaders over a needle or the probe: never more of them than before */
+        if (segRect(m.a, m.b, [a[i].x, a[i].y, a[i].x + a[i].w, a[i].y + a[i].h])) n += 2; }   /* a label over a needle or its hub */
+      if (prb && a[i].kind !== 'probe' && segRect(p, q, prb)) m2++; }
+    return [n, m2]; };
+  let [cur, cur2] = tangle(); C.tangle = [cur, cur]; if (!cur) return 0;
+  const snap = () => ({ c: Object.fromEntries(sides.map(sd => [sd, cols[sd].slice()])), s: all().map(l => [l, l.pick.side, l.ny || 0]) });
+  const back = S => { for (const sd of sides) cols[sd] = S.c[sd]; for (const [l, sd, ny] of S.s) { l.pick.side = sd; l.ny = ny; } for (const sd of sides) lay(sd); };
+  const attempt = f => { const S = snap(); f(); for (const sd of sides) lay(sd); const [t, t2] = tangle(); if (t < cur && t2 <= cur2) { cur = t; cur2 = t2; return true; } back(S); return false; };
+  for (let round = 0; round < 6 && cur > 0; round++) {
+    let better = false;
+    for (const sd of sides) { const n = cols[sd].length;
+      for (let i = 0; i < n && cur > 0; i++) for (let j = i + 1; j < n && cur > 0; j++) if (attempt(() => { const a = cols[sd]; [a[i], a[j]] = [a[j], a[i]]; })) better = true;   /* exchange two */
+      for (let i = 0; i < n && cur > 0; i++) for (let j = 0; j < n && cur > 0; j++) if (j !== i && Math.abs(j - i) > 1 && attempt(() => { const a = cols[sd], [l] = a.splice(i, 1); a.splice(j, 0, l); })) better = true;   /* move one up or down the column */
+      if (!C.narrow) for (const l of cols[sd].slice()) for (const k of [-1, 1, -2, 2]) { if (cur <= 0) break; if (cols[sd].includes(l) && attempt(() => { l.ny = k * (l.h + 6); })) { better = true; break; } } }   /* shift one a step off its anchor's height (off a needle hub) */
+    if (sides.length === 2 && cur > 0) {
+      const [s0, s1] = sides, move = (l, from, to) => { cols[from] = cols[from].filter(x => x !== l); l.pick.side = to; cols[to] = byAnchor(to, cols[to].concat([l])); };
+      for (const x of cols[s0].slice()) for (const y of cols[s1].slice()) { if (cur <= 0) break; if (cols[s0].includes(x) && cols[s1].includes(y) && attempt(() => { move(x, s0, s1); move(y, s1, s0); })) better = true; }
+      for (const sd of [s0, s1]) for (const x of cols[sd].slice()) { if (cur <= 0) break; if (cols[sd].includes(x) && attempt(() => move(x, sd, sd === s0 ? s1 : s0))) better = true; }
+    }
+    if (!better) break;
+  }
+  C.tangle[1] = cur; return cur;
+}
 function labelVisible(C, lab) {
   if (lab.kind === 'needle') return lab.needle.obj.visible;
   if (lab.kind === 'contrast') return !!(C.contrast && C.contrast.obj.visible);
@@ -1134,52 +1192,96 @@ function updateOverlay(C, full) {
           opts.push({ c, side, cost, A });
         }
       }
-      /* the cheapest choice whose point can be seen: a hidden point falls through to the next one */
-      opts.sort((p, q) => p.cost - q.cost); const seen = new Map(); let tries = 0;
+      /* the cheapest choice whose point can be seen: a hidden point falls through to the next one. The label's own anchor (definition or
+         manifest) comes first whenever it can be seen from this view: it wins over the cost, which then only chooses the column */
+      opts.sort((p, q) => (q.c.fixed ? 1 : 0) - (p.c.fixed ? 1 : 0) || p.cost - q.cost); const seen = new Map(); let tries = 0;
       for (const o of opts) { if (o.c.ray) { if (!seen.has(o.c)) { if (tries++ > 24) break; seen.set(o.c, occluded(C, o.c.p)); } if (seen.get(o.c)) continue; } best = o; break; }
       if (best) { lab.pick = best; count[best.side]++; }
     }
     /* sizes, then places */
     for (const lab of C.labels) { const e = lab.el; e.hidden = !lab.pick; if (!lab.pick) continue; e.style.maxWidth = (lab.pick.side === 'f' ? 190 : colW) + 'px'; e.className = 'cw3d-lab ' + (lab.pick.side === 'f' ? 'r' : lab.pick.side) + (lab.on ? ' on' : ''); }
     for (const lab of C.labels) if (lab.pick) { lab.w = lab.el.offsetWidth; lab.h = lab.el.offsetHeight; }
-    const stack = (side, lo, hi) => { const a = C.labels.filter(l => l.pick && l.pick.side === side).sort((p, q) => p.pick.A[1] - q.pick.A[1]); let y = lo, lim = hi;
-      for (const l of a) { l.y = Math.max(y, l.pick.A[1] - l.h / 2); y = l.y + l.h + 5; }
+    /* a column (or, narrow, a row) is laid out in the order given; the first order is by the height (or across) of the anchors */
+    const byAnchor = (side, a) => a.sort((p, q) => (side === 't' || side === 'b') ? p.pick.A[0] - q.pick.A[0] : p.pick.A[1] - q.pick.A[1]);
+    const stack = (side, lo, hi, a) => { let y = lo, lim = hi;
+      for (const l of a) { l.y = Math.max(y, l.pick.A[1] - l.h / 2 + (l.ny || 0)); y = l.y + l.h + 5; }
       for (let i = a.length - 1; i >= 0; i--) { const l = a[i]; l.y = Math.max(lo, Math.min(l.y, lim - l.h)); lim = l.y - 5; }
       for (const l of a) l.x = side === 'l' ? xl - l.w : xr; };
-    const row = (side) => { const a = C.labels.filter(l => l.pick && l.pick.side === side).sort((p, q) => p.pick.A[0] - q.pick.A[0]), rows = a.length > 3 ? 2 : 1; let off = 0;
+    const row = (side, a) => { const rows = a.length > 3 ? 2 : 1; let off = 0;
+      const hs = [0, 1].slice(0, rows).map(r => a.filter((l, i) => i % rows === r).reduce((m, l) => Math.max(m, l.h), 0)), tot = hs.reduce((m, h) => m + h, 0) + 5 * (rows - 1);
+      const y0 = side === 't' ? Math.max(yt, 4 + tot) : Math.min(yb, H - 4 - tot);   /* the rows stay inside the stage */
       for (let r = 0; r < rows; r++) { const b = a.filter((l, i) => i % rows === r); let x = 4; for (const l of b) { l.x = Math.max(x, l.pick.A[0] - l.w / 2); x = l.x + l.w + 4; } let lim = W - 4; for (let i = b.length - 1; i >= 0; i--) { const l = b[i]; l.x = Math.max(4, Math.min(l.x, lim - l.w)); lim = l.x - 4; }
-        const hr = b.reduce((m, l) => Math.max(m, l.h), 0); for (const l of b) l.y = side === 't' ? yt - off - l.h : yb + off; off += hr + 5; } };
-    if (C.narrow) { row('t'); row('b'); } else { stack('l', 8, H - 8); stack('r', 30, H - 8); }
+        for (const l of b) l.y = side === 't' ? y0 - off - l.h : y0 + off; off += hs[r] + 5; }
+      if (rows === 2) {   /* the leaders of the outer row pass the inner row: keep a corridor clear for each, where the row has room */
+        const inner = a.filter((l, i) => i % 2 === 0), outer = a.filter((l, i) => i % 2 === 1), y0 = Math.min(...inner.map(l => l.y)), y1 = Math.max(...inner.map(l => l.y + l.h)), cor = [];
+        for (const o of outer) { const f = fromOf(o), A = o.pick.A, xa = (yy => f[0] + (A[0] - f[0]) * clamp((yy - f[1]) / ((A[1] - f[1]) || 1), 0, 1)); cor.push([Math.min(xa(y0), xa(y1)) - 4, Math.max(xa(y0), xa(y1)) + 4]); }
+        let x = 4; const pos = [];
+        for (const l of inner) { const want = l.pick.A[0] - l.w / 2; let px = Math.max(x, want);
+          for (let g = 0; g < 6; g++) { const c = cor.find(q => px < q[1] && px + l.w > q[0]); if (!c) break; const before = c[0] - l.w; px = before >= x && Math.abs(before - want) <= Math.abs(c[1] - want) ? before : c[1]; }
+          pos.push(px); x = px + l.w + 4; }
+        if (pos.every((px, i) => px + inner[i].w <= W - 4 && !cor.some(q => px < q[1] && px + inner[i].w > q[0]))) inner.forEach((l, i) => { l.x = pos[i]; });
+      } };
+    const lay = side => C.narrow ? row(side, cols[side]) : stack(side, side === 'l' ? 8 : 30, H - 8, cols[side]);
+    const cols = {}; for (const l of C.labels) l.ny = 0; for (const sd of sides) { cols[sd] = byAnchor(sd, C.labels.filter(l => l.pick && l.pick.side === sd)); lay(sd); }
+    untangle(C, sides, cols, lay, byAnchor, nd, prb);
+    for (const lab of C.labels) if (lab.pick && lab.pick.side !== 'f') lab.el.className = 'cw3d-lab ' + lab.pick.side + (lab.on ? ' on' : '');
     C.shownLabels = C.labels.filter(l => l.pick).map(l => l.text);
     /* numbers on bone */
     for (const nm of C.numbers) { nm.pick = null; if (!on || !nm.R.vis || nm.R.L.state !== 'solid') { nm.el.hidden = true; continue; } for (const c of nm.cands) { if (!facing(c)) continue; if (c.ray && occluded(C, c.p)) continue; nm.pick = c; break; } nm.el.hidden = !nm.pick; if (nm.pick) { nm.w = nm.el.offsetWidth; nm.h = nm.el.offsetHeight; } }
   }
-  /* follow */
-  const fol = [];
+  /* follow: first the labels in the columns (fixed places, the leaders follow their points), then the needle labels, which travel with
+     their hubs and keep clear of everything placed before them */
+  const obst = [], segs = [], hubs = [];
   for (const lab of C.labels) {
     const pk = lab.pick, e = lab.el; if (!pk || !on) { if (!e.hidden) e.hidden = true; continue; }
-    if (pk.side === 'f') {   /* the label of a needle travels with its hub */
-      const N = lab.needle || C.contrast, hub = P(pk.c.p = N.obj.position.clone().addScaledVector(N.dir, N.len + 15 + 9)), tip = P(N.obj.position), dx = hub[0] - tip[0], dy = hub[1] - tip[1], l = Math.hypot(dx, dy) || 1;
-      let cx = hub[0] + dx / l * 30, cy = hub[1] + dy / l * 26; const right = dx >= 0; lab.x = clamp(right ? cx : cx - lab.w, 4, W - lab.w - 4); lab.y = C.narrow ? clamp(cy - lab.h / 2, yt + 4, Math.max(yt + 4, yb - lab.h - 8)) : clamp(cy - lab.h / 2, 4, H - lab.h - 4);
-      /* never over the side word or the compass (fixed furniture in the corners): when the hub sits in a corner, or off screen in a close zoom, move the label to the roomier side of them */
-      const sr = d.stage.getBoundingClientRect();   /* client rects: the compass is an SVG element and has no offsetWidth */
-      for (const f of [d.side, d.comp]) { if (!f || f.hidden) continue; if (f === d.side && !f.textContent) continue; const r = f.getBoundingClientRect(); if (!r.width) continue; const fx = r.left - sr.left - 4, fy = r.top - sr.top - 4, fw = r.width + 8, fh = r.height + 8; if (lab.x < fx + fw && lab.x + lab.w > fx && lab.y < fy + fh && lab.y + lab.h > fy) lab.y = fy + fh / 2 > H / 2 ? clamp(fy - lab.h, 4, H - lab.h - 4) : clamp(fy + fh, 4, H - lab.h - 4); }
-      e.className = 'cw3d-lab ' + (right ? 'r' : 'l') + (lab.on ? ' on' : ''); fol.push(lab);
-      e.hidden = false; e.style.transform = `translate(${lab.x.toFixed(1)}px,${lab.y.toFixed(1)}px)`;
-      const from = [clamp(hub[0], lab.x, lab.x + lab.w), clamp(hub[1], lab.y, lab.y + lab.h)]; if (Math.hypot(from[0] - hub[0], from[1] - hub[1]) > 3) svg += `<line class="ld${lab.on ? ' on' : ''}" x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${hub[0].toFixed(1)}" y2="${hub[1].toFixed(1)}"/>`;
-      continue;
-    }
+    if (pk.side === 'f') { hubs.push(lab); continue; }
     if (!facing(pk.c)) { e.hidden = true; continue; }
-    const A = P(pk.c.p), s = pk.side, from = s === 'l' ? [lab.x + lab.w, lab.y + lab.h / 2] : s === 'r' ? [lab.x, lab.y + lab.h / 2] : s === 't' ? [lab.x + lab.w / 2, lab.y + lab.h] : [lab.x + lab.w / 2, lab.y];
-    e.hidden = false; e.style.transform = `translate(${lab.x.toFixed(1)}px,${lab.y.toFixed(1)}px)`;
+    const A = P(pk.c.p), from = fromOf(lab, A);
+    e.hidden = false; e.style.transform = `translate(${lab.x.toFixed(1)}px,${lab.y.toFixed(1)}px)`; obst.push({ x: lab.x, y: lab.y, w: lab.w, h: lab.h }); segs.push([from, A]);
     svg += `<line class="ld${lab.on ? ' on' : ''}" x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${A[0].toFixed(1)}" y2="${A[1].toFixed(1)}"/><circle class="dot${lab.on ? ' on' : ''}" cx="${A[0].toFixed(1)}" cy="${A[1].toFixed(1)}" r="2.6"/>`;
   }
-  for (const nm of C.numbers) { if (!nm.pick || !on) { if (!nm.el.hidden) nm.el.hidden = true; continue; } if (!facing(nm.pick)) { nm.el.hidden = true; continue; } const A = P(nm.pick.p); nm.el.hidden = false; nm.el.style.transform = `translate(${(A[0] - nm.w / 2).toFixed(1)}px,${(A[1] - nm.h / 2).toFixed(1)}px)`; }
+  for (const nm of C.numbers) { if (!nm.pick || !on) { if (!nm.el.hidden) nm.el.hidden = true; continue; } if (!facing(nm.pick)) { nm.el.hidden = true; continue; } const A = P(nm.pick.p); nm.el.hidden = false; nm.el.style.transform = `translate(${(A[0] - nm.w / 2).toFixed(1)}px,${(A[1] - nm.h / 2).toFixed(1)}px)`; obst.push({ x: A[0] - nm.w / 2, y: A[1] - nm.h / 2, w: nm.w, h: nm.h }); }
+  if (hubs.length) {
+    /* fixed furniture: the still picture, the side word and the compass (client rects: the compass is an SVG element and has no offsetWidth) */
+    if (C.stillRect && !d.still.hidden) obst.push({ x: C.stillRect.x - 4, y: C.stillRect.y - 4, w: C.stillRect.w + 8, h: C.stillRect.h + 8 });
+    const sr = d.stage.getBoundingClientRect();
+    for (const f of [d.side, d.comp]) { if (!f || f.hidden) continue; if (f === d.side && !f.textContent) continue; const r = f.getBoundingClientRect(); if (!r.width) continue; obst.push({ x: r.left - sr.left - 4, y: r.top - sr.top - 4, w: r.width + 8, h: r.height + 8 }); }
+    for (const lab of hubs) {   /* the label of a needle travels with its hub */
+      const e = lab.el, N = lab.needle || C.contrast, hub = P(lab.pick.c.p = N.obj.position.clone().addScaledVector(N.dir, N.len + 15 + 9)), tip = P(N.obj.position), dx = hub[0] - tip[0], dy = hub[1] - tip[1], l = Math.hypot(dx, dy) || 1;
+      const cx = hub[0] + dx / l * 30, cy = hub[1] + dy / l * 26, right0 = dx >= 0;
+      const cX = x => clamp(x, 4, W - lab.w - 4), cY = y => C.narrow ? clamp(y, yt + 4, Math.max(yt + 4, yb - lab.h - 8)) : clamp(y, 4, H - lab.h - 4), at = (right, ox, oy) => [cX((right ? cx : cx - lab.w) + ox), cY(cy - lab.h / 2 + oy)];
+      const clash = (x, y) => { let s = 0; const r = [x, y, x + lab.w, y + lab.h], from = [clamp(hub[0], x, x + lab.w), clamp(hub[1], y, y + lab.h)];
+        for (const o of obst) { const ox = Math.min(x + lab.w, o.x + o.w) - Math.max(x, o.x), oy = Math.min(y + lab.h, o.y + o.h) - Math.max(y, o.y); if (ox > 0.5 && oy > 0.5) s += 5000 + ox * oy * 4; }
+        for (const g of segs) { if (segCross(from, hub, g[0], g[1])) s += 900; if (segRect(g[0], g[1], r)) s += 700; }
+        for (const o of obst) if (Math.hypot(from[0] - hub[0], from[1] - hub[1]) > 3 && segRect(from, hub, [o.x + 1, o.y + 1, o.x + o.w - 1, o.y + o.h - 1])) s += 700;   /* its own leader through another label */
+        for (const m of nd) if (m.N !== N && (segRect(m.a, m.b, r) || segCross(from, hub, m.a, m.b))) s += 400;
+        if (prb) { const ox = Math.min(x + lab.w, prb[2]) - Math.max(x, prb[0]), oy = Math.min(y + lab.h, prb[3]) - Math.max(y, prb[1]); if (ox > 0 && oy > 0) s += ox * oy * 0.5; }   /* rather not over the probe */
+        return s; };
+      let x, y, right = lab.fright == null ? right0 : lab.fright;
+      if (!full && lab.foff) { x = cX(hub[0] + lab.foff[0]); y = cY(hub[1] + lab.foff[1]); }
+      if (full || !lab.foff || clash(x, y) > (lab.fclash || 0) + 300) {   /* where it would cover something, the nearest free place, up the screen first (away from the block) */
+        let best = null; const step = lab.h + 6;
+        search: for (const rt of [right0, !right0]) for (const k of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6]) for (const ox of [0, rt ? 36 : -36, rt ? -36 : 36]) {
+          const q = at(rt, ox, k * step), pen = Math.abs(k) * step * (k > 0 ? 1.4 : 1) + Math.abs(ox) * 1.3 + (rt !== right0 ? 60 : 0), cl = clash(q[0], q[1]), c = pen + cl;
+          if (!best || c < best.c) best = { c, cl, q, rt }; if (best.c === 0) break search; }
+        [x, y] = best.q; right = best.rt; lab.foff = [x - hub[0], y - hub[1]]; lab.fright = right; lab.fclash = best.cl;
+      }
+      lab.x = x; lab.y = y; obst.push({ x, y, w: lab.w, h: lab.h });
+      e.className = 'cw3d-lab ' + (right ? 'r' : 'l') + (lab.on ? ' on' : '');
+      e.hidden = false; e.style.transform = `translate(${lab.x.toFixed(1)}px,${lab.y.toFixed(1)}px)`;
+      const from = [clamp(hub[0], lab.x, lab.x + lab.w), clamp(hub[1], lab.y, lab.y + lab.h)]; if (Math.hypot(from[0] - hub[0], from[1] - hub[1]) > 3) { svg += `<line class="ld${lab.on ? ' on' : ''}" x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${hub[0].toFixed(1)}" y2="${hub[1].toFixed(1)}"/>`; segs.push([from, hub]); }
+    }
+  }
   d.lines.innerHTML = svg;
   /* compass: six words, true in every rotation */
   if (d.comp) { const ax = C.compass, q = new THREE.Quaternion().copy(C.root.quaternion), cr = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), cu = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), cz = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2), R = C.narrow ? 26 : 34; let s = '';
     const ends = ax.map(a => { const v = a.v.clone().applyQuaternion(q); return { a, x: v.dot(cr), y: -v.dot(cu), z: v.dot(cz) }; }).sort((p, q2) => p.z - q2.z);
-    for (const e of ends) { const far = e.z < -0.25 ? ' class="far"' : '', l = Math.hypot(e.x, e.y), k = l < 0.3 ? 0 : 1; if (!k) continue; s += `<line${far} x1="0" y1="0" x2="${(e.x * R).toFixed(1)}" y2="${(e.y * R).toFixed(1)}"/><text${far} x="${(e.x * (R + 6) + e.x / l * 14).toFixed(1)}" y="${(e.y * (R + 6) + e.y / l * 7).toFixed(1)}">${esc(e.a.word)}</text>`; }
+    /* every word stays inside the stage: its centre is moved in by what would be cut off at the edge (in the compass's own units) */
+    if (full || !C.compBox || C.compBox.narrow !== C.narrow) { const r = d.comp.getBoundingClientRect(), sr = d.stage.getBoundingClientRect(); C.compBox = r.width ? { x: r.left - sr.left, y: r.top - sr.top, k: r.width / 128, narrow: C.narrow } : null; }
+    const B = C.compBox, fs = C.narrow ? 9 : 10, tw = word => { const key = fs + ':' + word, m = C.compW || (C.compW = {}); if (m[key] == null) { const t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.textContent = word; d.comp.appendChild(t); let w = 0; try { w = t.getComputedTextLength(); } catch (err) { w = 0; } t.remove(); m[key] = Math.max(w, word.length * fs * 0.62); } return m[key]; };
+    for (const e of ends) { const far = e.z < -0.25 ? ' class="far"' : '', l = Math.hypot(e.x, e.y), k = l < 0.3 ? 0 : 1; if (!k) continue; let tx = e.x * (R + 6) + e.x / l * 14, ty = e.y * (R + 6) + e.y / l * 7;
+      if (B && B.k > 0) { const hw = tw(e.a.word) / 2 + 2, hh = fs * 0.62, x0 = (3 - B.x) / B.k - 64 + hw, x1 = (W - 3 - B.x) / B.k - 64 - hw, y0 = (3 - B.y) / B.k - 64 + hh, y1 = (H - 3 - B.y) / B.k - 64 - hh; if (x0 <= x1) tx = clamp(tx, x0, x1); if (y0 <= y1) ty = clamp(ty, y0, y1); }
+      s += `<line${far} x1="0" y1="0" x2="${(e.x * R).toFixed(1)}" y2="${(e.y * R).toFixed(1)}"/><text${far} x="${tx.toFixed(1)}" y="${ty.toFixed(1)}">${esc(e.a.word)}</text>`; }
     d.comp.innerHTML = s + '<circle r="2.2" fill="currentColor"/>'; }
 }
 
@@ -1390,11 +1492,17 @@ function buildFurniture(C) {
   d.lay.innerHTML = '<span>Layers</span>' + C.layers.map(L => `<button type="button" class="cw3d-b cw3d-chip" data-l="${esc(L.id)}" data-s="solid" title="${esc(L.full || L.name)}"><i style="background:${esc(L.swatch)}"></i>${esc(L.name)}<em></em></button>`).join('');
   /* key: what is real and what is drawn */
   let k = '<li class="h">What is real and what is drawn</li>';
-  for (const L of C.layers) k += `<li><i style="background:${esc(L.swatch)}"${L.real ? '' : ' class="dr"'}></i><span>${esc(L.name)} <em>${L.real && L.drawn ? 'real model geometry, with drawn tissue round it' : L.real ? (L.paths ? 'source curve of the model' : 'real model geometry, cut by the block') : 'drawn, illustrative'}</em></span></li>`;
+  /* the figure's own words for a layer win over the standard words: a key line that begins with the layer's name and a colon
+     ("Nerves: source curves of the model ..."), or labels.key_layers / key_layers { "<layer id or name>": "words" } */
+  const keyLines = (def.key || (man.captions && man.captions.key) || []).map(String), used = new Set(), KL = Object.assign({}, def.key_layers || {}, (def.labels && def.labels.key_layers) || {});
+  const ownWords = L => { const o = KL[L.id] || KL[L.name] || Object.keys(KL).filter(n => same(n, L.name)).map(n => KL[n])[0]; if (o) return String(o);
+    const i = keyLines.findIndex((s, j) => !used.has(j) && s.trim().toLowerCase().startsWith(String(L.name).toLowerCase() + ':')); if (i < 0) return null; used.add(i); return keyLines[i].trim().slice(String(L.name).length + 1).trim(); };
+  for (const L of C.layers) { const own = ownWords(L);
+    k += `<li><i style="background:${esc(L.swatch)}"${L.real ? '' : ' class="dr"'}></i><span>${esc(L.name)} <em>${own ? esc(clean(own)) : L.paths && L.real && L.drawn ? 'source curves of the model; dashed: drawn by NORA²' : L.real && L.drawn ? 'real model geometry, with drawn tissue round it' : L.real ? (L.paths ? 'source curve of the model' : 'real model geometry, cut by the block') : 'drawn, illustrative'}</em></span></li>`; }
   if (C.paths.some(q => q.how === 'dashed')) k += '<li><i class="da"></i><span>Dashed line <em>drawn by NORA², not in the source model</em></span></li>';
   if (C.depLayer.recs.length) k += `<li><i class="dr" style="background:${SWATCH.deposit}"></i><span>Local anaesthetic <em>drawn; spread is illustrative</em></span></li>`;
   k += '<li><i class="dr" style="background:#C9CED6"></i><span>Probe and needle <em>drawn objects, no maker\'s shape</em></span></li>';
-  for (const line of def.key || (man.captions && man.captions.key) || []) k += '<li class="n">' + esc(clean(line)) + '</li>';
+  keyLines.forEach((line, j) => { if (!used.has(j)) k += '<li class="n">' + esc(clean(line)) + '</li>'; });
   d.key.innerHTML = k;
   /* sources and limits */
   const ids = []; for (const s of (C.tour ? C.tour.steps : [])) for (const id of s.cite || []) if (!ids.includes(id)) ids.push(id);
@@ -1416,7 +1524,7 @@ function render(C, now) {
   else if (C.S.sway && C.base && !C.reduce) { const a = Math.sin((now - C.sway0) / 9000 * Math.PI * 2) * 7 * Math.PI / 180, off = C.base.pos.clone().sub(C.base.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), a); cam.position.copy(C.base.target).add(off); moving = true; }
   if (C.S.playing) { const n = C.needles.length, dt = Math.min(64, now - (C.playT || now)); C.playT = now; let x = C.S.x + dt / 7500; if (x >= n) { x = n; C.S.playing = false; syncUI(C); } setTimeline(C, x); moving = true; }
   const changed = ctl.update();
-  if (!(moving || changed || C.dirty)) return;
+  if (!(moving || changed || C.dirty || C.needFull)) return;   /* a label layout still owed (asked for within 130 ms of the last one) is never dropped */
   const dist = cam.position.distanceTo(ctl.target), R = C.base ? C.base.R : 200; cam.near = Math.max(4, dist - R * 2.2); cam.far = dist + R * 2.6; cam.updateProjectionMatrix();
   C.renderer.render(C.scene, cam); C.dirty = false; C.frames = (C.frames || 0) + 1;
   if (changed || moving) C.lastMove = now;

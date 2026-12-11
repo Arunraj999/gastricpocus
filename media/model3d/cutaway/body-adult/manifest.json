@@ -1,0 +1,70 @@
+{
+ "about": "Adult body surface for the STILL picture of the cutaway tissue blocks (the patient with the probe). The site atlas skin (media/model3d/skin2_pos.wasm, skin2_idx.wasm: BodyParts3D-derived adult body surface), cropped to the head, neck, shoulders and upper trunk. No vertex moved. Illustrative body: no measurement, no anatomy claim. Draft for clinical sign-off.",
+ "generated": "2026-12-10",
+ "written_by": "docs/nora2-ai/cutaway/reports/build-ul-cut-01-interscalene.md (worker script make_body_adult.py, scratchpad)",
+ "format": {
+  "note": "Raw little-endian arrays without headers, the layout of media/model3d/child (read by assets/cutaway3d.js loadStill). The .wasm extension follows the site convention for raw binaries; these are not WebAssembly.",
+  "positions": "body_pos.wasm: Float32, 3 per vertex, mm, site frame (+x patient left, +y posterior, +z superior)",
+  "normals": "body_nrm.wasm: Int16 normalised (value / 32767), 3 per vertex; area-weighted vertex normals",
+  "indices": "body_idx.wasm: Uint32, 3 per triangle",
+  "part": "body_part.wasm: Uint8 per vertex, index into parts"
+ },
+ "parts": [
+  "body",
+  "head"
+ ],
+ "part_rule": "head = every vertex at or above z 1488 mm (above the chin of this surface; the engine pushes the head out of the picture, so the face is never shown)",
+ "crop": {
+  "rule": "vertices with z >= 1000 mm and |x| <= 320 mm; a triangle is kept when all three vertices are kept",
+  "vertices": 67300,
+  "triangles": 134088,
+  "source_vertices": 190002,
+  "source_triangles": 380000,
+  "open_boundary_edges": 514,
+  "note": "the crop leaves an open edge at the lower chest and on the arms; it lies outside the still frame of the figure"
+ },
+ "bbox": [
+  [
+   -275.3,
+   -228.2,
+   1000.0
+  ],
+  [
+   272.4,
+   34.2,
+   1641.8
+  ]
+ ],
+ "files": {
+  "positions": "body_pos.wasm",
+  "normals": "body_nrm.wasm",
+  "indices": "body_idx.wasm",
+  "part": "body_part.wasm"
+ },
+ "sha256": {
+  "body_pos.wasm": "1bc95526408f1b7dd49a5942e1faf8749740a18c6a2071850b64f3c47d8bbd56",
+  "body_nrm.wasm": "fe1acdc1671641f87d9d4cbd211bd1afbae4773d30bc897b624beef631338a06",
+  "body_idx.wasm": "5523ff6905d0e62bc447428b21698c6950aa65ba0199cdfb00462c70a6fc455f",
+  "body_part.wasm": "37720b48efb0e311d6efcf7c363d9fec01ca3fc86b0f93457cf659c9283ad8c8"
+ },
+ "bytes": {
+  "body_pos.wasm": 807600,
+  "body_nrm.wasm": 403800,
+  "body_idx.wasm": 1609056,
+  "body_part.wasm": 67300
+ },
+ "source": {
+  "files": [
+   "media/model3d/skin2_pos.wasm",
+   "media/model3d/skin2_idx.wasm"
+  ],
+  "sha256": {
+   "skin2_pos.wasm": "134b8701b84bb794dcd19ff9e5f965a870575b68b48eab33f307049612a07bf1",
+   "skin2_idx.wasm": "3d980eeaa000ccf12b3b61412ec8408ee8936ccdbdd7a92c64ea5af1f721dba2"
+  },
+  "licence": "as the site atlas skin (BodyParts3D-derived body surface, CC BY-SA 2.1 JP; this derivative CC BY-SA 4.0)",
+  "attribution": "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan"
+ },
+ "pose": "anatomical position as in the source surface; the camera of the still is set so that the body reads as lying supine. The head is not turned (the source surface cannot be posed).",
+ "statement": "Software output for review. Adult body surface; not a patient, not a measurement. Not anatomically or clinically validated."
+}
