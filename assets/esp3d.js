@@ -1000,9 +1000,9 @@ export function mountEspScene(el, opts = {}) {
   function pick(e) {
     const r = renderer.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera); ray.far = Infinity;
     const sec = st.block && st.cut && B.ready && A.cut.v >= 1 ? B.P[B.cutPlane].pick : [];
-    const cand = items.filter(it => it.mesh && it.mesh.visible && it.cur.a > 0.5 && (it.kind !== 'skin' || (st.mode === 'layers' && st.layer === 0 && st.skin === 'auto'))).map(it => it.mesh), hits = ray.intersectObjects(cand.concat(sec), false).filter(h => !blockRemoved(h.point));
+    const cand = items.filter(it => it.mesh && it.mesh.visible && it.cur.a > 0.5 && (it.kind !== 'skin' || (st.mode === 'layers' && st.layer === 0 && st.skin === 'auto'))).map(it => it.mesh), hits = ray.intersectObjects(cand.concat(sec), false).filter(h => h.object.userData.own || !blockRemoved(h.point));
     if (!hits.length) { select(null); return; }
-    if (hits[0].object.userData.own) { const id = hits[0].object.userData.own[hits[0].faceIndex]; select(id === 'skin' ? 'skin_r' : id, root.worldToLocal(hits[0].point.clone())); return; }
+    if (hits[0].object.userData.own) { const id = hits[0].object.userData.own[hits[0].faceIndex]; /* the cut face's base fill is tagged skin but is the fat and fascia between structures, which has no card */ if (id === 'skin') { select(null); return; } select(id, root.worldToLocal(hits[0].point.clone())); return; }
     const solid = hits.find(h => h.object.userData.item && h.object.userData.item.cur.g < 0.5), best = solid || hits.find(h => h.object.userData.item), it = best && best.object.userData.item; if (!it) { select(null); return; }
     select(it.id, root.worldToLocal(best.point.clone()));
   }
