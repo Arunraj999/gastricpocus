@@ -833,7 +833,7 @@ const xb = $('.bs3d-ex'); if (xb && ex.built) { xb.hidden = false; xb.innerHTML 
         M.opacity = k === 1 ? 1 : k ? 0.5 : 0.13; M.transparent = k < 1; M.depthWrite = k === 1; M.needsUpdate = true; m.renderOrder = k === 1 ? 0 : 1; it.plxK = k; }
       for (const id in BK) BK[id].it.hidden = !(st.block === id || st.hov === id);
       for (const id in GL) { const gi = GL[id], G = BK[id].b.glass, on = st.block === id || (!st.block && st.hov === id); gi.hidden = st.block ? !!((G.only && st.block !== id) || G.yield === st.block) : !!G.only; gi.meshes[0].material.opacity = on ? 0.42 : st.block || st.level ? 0.08 : 0.2; gi.meshes[1].material.opacity = on ? 1 : st.block || st.level ? 0.35 : 0.9; gi.meshes[0].material.color.set(on ? '#E4F5FF' : '#BFE6FF'); }
-      applyVis();
+      if (B.on) bApply(); applyVis();
     }
     const bar = (name, opts, on) => { const d = mk('div', 'bs3d-bar bs3d-plx'); d.setAttribute('role', 'toolbar'); d.setAttribute('aria-label', name); d.innerHTML = `<span>${name}</span>` + opts.map(([v, l]) => `<button type="button" class="bs3d-b" data-p="${esc(v)}" aria-pressed="${v === ''}">${esc(l)}</button>`).join(''); d.querySelectorAll('button').forEach(x => x.onclick = () => on(x.dataset.p)); return d; };
     const lvBar = bar('Levels', [['', 'All']].concat((P.stages || []).map(s => [s.id, s.label])), v => set({ level: v || null, block: null })), bkBar = bar('Blocks', [['', 'None']].concat((P.blocks || []).map(b => [b.id, b.label])), v => set({ block: v || null, level: null })), panel = mk('div', 'bs3d-plxp');
@@ -850,6 +850,7 @@ const xb = $('.bs3d-ex'); if (xb && ex.built) { xb.hidden = false; xb.innerHTML 
     const byBar = P.trunkColours ? mk('div', 'bs3d-bar bs3d-plx', '<span>Colour by</span><button type="button" class="bs3d-b" data-by="stage" aria-pressed="true">Stage</button><button type="button" class="bs3d-b" data-by="trunk" aria-pressed="false">Trunk of origin</button>') : null; let leg0 = null;
     if (byBar) { byBar.setAttribute('role', 'toolbar'); byBar.setAttribute('aria-label', 'Colour by'); lvBar.before(byBar); byBar.querySelectorAll('button').forEach(x => x.onclick = () => { st.by = x.dataset.by; byBar.querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === x)); const lg = $('.bs3d-leg'); if (leg0 == null) leg0 = lg.innerHTML; lg.innerHTML = st.by === 'trunk' ? (P.trunkLegend || []).map(([l, c]) => `<span><i style="background:${esc(c)}"></i>${esc(l)}</span>`).join('') : leg0; paint(); if (sel) showInfo(sel); }); }
     function set(o) {
+      if (!B.inner) { if (B.on) bEnd(true); else cap.hidden = true; }
       Object.assign(st, o); lvBar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === (st.level || ''))); bkBar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === (st.block || '')));
       const b = cur(); panel.hidden = !b;
       if (b) panel.innerHTML = `<h3>${esc(b.label)} block</h3><dl><dt>Stage</dt><dd>${esc(b.stage)}</dd><dt>Landmark</dt><dd>${esc(b.landmark)}</dd><dt>Covers</dt><dd>${esc(b.covers)}</dd><dt>Commonly misses or spares</dt><dd>${esc(b.misses)}</dd></dl><p class="k">${(P.key || []).map((t, i) => `<span><i class="k${i}"></i>${esc(t)}</span>`).join('')}</p><p class="n">${esc(P.keyNote || '')}${b.page ? ` <a href="${esc(b.page)}">Open the ${esc(b.label.toLowerCase())} block page</a>` : ''}</p>${b.glass && b.glass.cut ? '<p class="n"><button type="button" class="bs3d-b" data-sec>Show the cross-section at this level</button></p>' : ''}`;
@@ -863,7 +864,7 @@ const xb = $('.bs3d-ex'); if (xb && ex.built) { xb.hidden = false; xb.innerHTML 
     function show(id, e, touch) { clearTimeout(tipT); if (st.hov !== id) { st.hov = id; paint(); } if (!id) { tip.hidden = true; return; }
       const r = stage.getBoundingClientRect(); tip.textContent = BK[id].b.tip + (touch ? ' · tap for cover' : ''); tip.dataset.b = id; tip.style.pointerEvents = touch ? 'auto' : 'none'; tip.hidden = false;
       /* a touch tip sits at the foot of the stage, clear of the plexus, so the next tap still reaches another level */ const tx = touch ? (r.width - tip.offsetWidth) / 2 : Math.max(6, Math.min(r.width - tip.offsetWidth - 6, e.clientX - r.left + 14)), ty = touch ? r.height - tip.offsetHeight - 30 : Math.max(6, Math.min(r.height - tip.offsetHeight - 6, e.clientY - r.top + 16)); tip.style.transform = `translate(${tx.toFixed(0)}px,${ty.toFixed(0)}px)`; if (touch) tipT = setTimeout(() => show(null), 5000); }
-    const onMove = e => { if (e.pointerType === 'mouse' && !e.buttons) show(zoneAt(e), e); }, onLeave = e => { if (e.pointerType === 'mouse') show(null); }, onDown = e => { dn = [e.clientX, e.clientY, e.pointerType !== 'mouse' ? zoneAt(e) : null]; /* the level under the finger is read at touch-down: a card that opens on the tap can move the canvas before touch-up */ }, onUp = e => { if (dn && e.pointerType !== 'mouse' && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 6) show(dn[2], e, true); dn = null; };
+    const onMove = e => { if (B.on) return; if (e.pointerType === 'mouse' && !e.buttons) show(zoneAt(e), e); }, onLeave = e => { if (e.pointerType === 'mouse') show(null); }, onDown = e => { dn = [e.clientX, e.clientY, e.pointerType !== 'mouse' ? zoneAt(e) : null]; /* the level under the finger is read at touch-down: a card that opens on the tap can move the canvas before touch-up */ }, onUp = e => { if (B.on) { dn = null; return; } if (dn && e.pointerType !== 'mouse' && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 6) show(dn[2], e, true); dn = null; };
     cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerleave', onLeave); cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointerup', onUp);
     /* the nerve card: where it leaves, its roots, and its skin, muscle and bone or joint supply where the scene gives a cited line */
     function card(it) {
@@ -876,6 +877,7 @@ const xb = $('.bs3d-ex'); if (xb && ex.built) { xb.hidden = false; xb.innerHTML 
       return true;
     }
     function labelOn(L, it, on) {
+      if (B.on) return L.sel ? on : !!(it.s && it.s.stage && B.cur && B.cur.has(it.id) && B.f[it.id] > 0.6 && visibleItem(it) && it.s.prelabel !== 0);
       if (L.sel || sel === it) return on; if (!labelsOn) return false; const b = cur();
       if (it.plxStage) return !b && !st.level && !(byId.sleeve && visibleItem(byId.sleeve)); /* stage names give way to the sheath and septa labels while that layer is on */
       if (it.plxGlass) return !!BK[it.plxGlass].b.glass.cut && st.block === it.plxGlass && secId !== it.plxGlass && visibleItem(it);
@@ -885,8 +887,84 @@ const xb = $('.bs3d-ex'); if (xb && ex.built) { xb.hidden = false; xb.innerHTML 
       if (it.s && it.s.stage) return !!st.level && it.s.stage === st.level && visibleItem(it) && it.s.prelabel !== 0;
       return false;
     }
+    /* "Build it up": the plexus forms piece by piece in slow motion. Each piece grows along its own course from the end that meets its parent
+       (the tube lengthens ring by ring, the leading ring slid between stored points so the growth is smooth); pieces not yet reached are hidden,
+       pieces already built stay. Ids and parents follow the scene cards ("Leaves from"); the growing end is read from the path data. */
+    const BSTEP = [
+      ['root', 'Roots', [['r_c5', [], 0, 2.2], ['r_c6', [], 1.6, 2.2], ['r_c7', [], 3.2, 2.2], ['r_c8', [], 4.8, 2.2], ['r_t1', [], 6.4, 2.2]]],
+      ['trunk', 'Trunks', [['t_sup', ['r_c5', 'r_c6'], 9.2, 3], ['t_mid', ['r_c7'], 10.6, 3], ['t_inf', ['r_c8', 'r_t1'], 12, 3]]],
+      ['adiv', 'Divisions', [['ad_sup', ['t_sup'], 15.8, 2.4], ['pd_sup', ['t_sup'], 15.8, 2.4], ['ad_mid', ['t_mid'], 16.8, 2.4], ['pd_mid', ['t_mid'], 16.8, 2.4], ['ad_inf', ['t_inf'], 17.8, 2.4], ['pd_inf', ['t_inf'], 17.8, 2.4]]],
+      ['cord', 'Cords', [['c_lat', ['ad_sup', 'ad_mid'], 20.8, 2.6], ['c_med', ['ad_inf'], 22, 2.6], ['c_post', ['pd_sup', 'pd_mid', 'pd_inf'], 23.2, 2.6]]],
+      ['terminal', 'Terminal nerves', [['n_mc0', ['c_lat'], 26.4, 1.4], ['n_lrm', ['c_lat'], 26.4, 2], ['n_mc', ['n_mc0'], 27.8, 2.4], ['n_mrm', ['c_med'], 28.6, 2], ['n_uln', ['c_med'], 28.6, 3], ['n_med', ['n_lrm', 'n_mrm'], 30.8, 3], ['n_ax', ['c_post'], 32, 1.6], ['n_rad', ['c_post'], 32, 3.2], ['n_axm', ['n_ax'], 33.6, 1.6], ['n_slbc', ['n_ax'], 33.6, 1.6]]],
+      ['branch', 'Side branches', [['b_dsn', ['r_c5'], 36, 2.2], ['b_c5phr', ['r_c5'], 36, 1.4], ['b_phr', [], 36, 2.6], ['b_ltn', ['r_c5', 'r_c6', 'r_c7'], 36, 2.6], ['b_ssn', ['t_sup'], 38.4, 2], ['b_nsc', ['t_sup'], 38.4, 2], ['b_lpn', ['c_lat'], 40.4, 1.6], ['b_mpn', ['c_med'], 41.4, 1.6], ['b_mcna', ['c_med'], 41.4, 1.8], ['b_mcnf', ['c_med'], 41.4, 1.8], ['b_uss', ['c_post'], 42.8, 1.6], ['b_tdn', ['c_post'], 42.8, 2], ['b_lss', ['c_post'], 42.8, 1.8]]]
+    ].map(([id, name, ps]) => ({ id, name, sg: (P.stages || []).find(x => x.id === id) || {}, ps: ps.filter(p => byId[p[0]] && byId[p[0]].lines).map(([pid, par, t0, d]) => ({ id: pid, it: byId[pid], par, t0, d })) }));
+    BSTEP.forEach(s => { s.s0 = Math.min(...s.ps.map(p => p.t0)); s.s1 = Math.max(...s.ps.map(p => p.t0 + p.d)); });
+    const BT = BSTEP[BSTEP.length - 1].s1 + 0.6, BP = BSTEP.flatMap(s => s.ps), RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const B = { on: false, playing: false, t: 0, step: -1, inner: false, f: {}, raf: 0, last: 0, by0: null, hid0: null, G: new Map() };
+    const clean = t => String(t || '').replace(/\s*\[\d+\]/g, '').trim(), lc = t => /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
+    const ROOTT = {}; for (const p of BSTEP[0].ps) { const m = /on to the (superior|middle|inferior) trunk/.exec((p.it.s.card || {}).note || ''); if (m) ROOTT[p.id] = { superior: 'sup', middle: 'mid', inferior: 'inf' }[m[1]]; }
+    /* the growing end of each stored line: the end nearer the parent pieces; a piece with no parent grows from its first stored point (the proximal end) */
+    for (const p of BP) { const par = p.par.map(i => byId[i]).filter(x => x && x.lines), pp = par.flatMap(x => x.lines.flat());
+      const dmin = q => { let d = 1e9; for (const r of pp) d = Math.min(d, (r[0] - q[0]) ** 2 + (r[1] - q[1]) ** 2 + (r[2] - q[2]) ** 2); return d; };
+      p.dir = p.it.lines.map(l => !pp.length ? 1 : (dmin(l[0]) <= dmin(l[l.length - 1]) ? 1 : -1)); }
+    function gInfo(p, g) {
+      if (B.G.has(g)) return B.G.get(g); const ix = g.index, L = p.it.lines, ns = L.reduce((a, l) => a + l.length - 1, 0), segs = ix ? ix.count / 6 / ns : 0;
+      let G = null; if (ix && Number.isInteger(segs) && g.attributes.position.count === L.reduce((a, l) => a + l.length, 0) * segs) { let i0 = 0, v0 = 0;
+        G = { g, segs, orig: ix.array.slice(), mv: [], f: 1, lines: L.map((l, k) => { const o = { n: l.length, dir: p.dir[k], i0, v0 }; i0 += (l.length - 1) * 6 * segs; v0 += l.length * segs; return o; }) }; }
+      B.G.set(g, G); return G;
+    }
+    function grow(G, f) {
+      if (G.f === f) return; const ix = G.g.index, a = ix.array, PA = G.g.attributes.position, pa = PA.array, seg = 6 * G.segs, len = G.segs * 3; let w = 0;
+      for (const [o, sv] of G.mv) pa.set(sv, o); const mv = G.mv.length; G.mv = []; G.f = f;
+      if (f >= 1) { a.set(G.orig); G.g.setDrawRange(0, Infinity); ix.needsUpdate = true; if (mv) PA.needsUpdate = true; return; }
+      for (const ln of G.lines) { const n = ln.n - 1, k = f * n, full = Math.min(n, Math.floor(k)), fr = k - full;
+        for (let q = 0; q < full; q++) { const s = ln.dir > 0 ? q : n - 1 - q; a.set(G.orig.subarray(ln.i0 + s * seg, ln.i0 + (s + 1) * seg), w); w += seg; }
+        if (full < n && fr > 1e-3) { const s = ln.dir > 0 ? full : n - 1 - full, far = ln.dir > 0 ? s + 1 : s, near = ln.dir > 0 ? s : s + 1, o = (ln.v0 + far * G.segs) * 3, on = (ln.v0 + near * G.segs) * 3;
+          a.set(G.orig.subarray(ln.i0 + s * seg, ln.i0 + (s + 1) * seg), w); w += seg; G.mv.push([o, pa.slice(o, o + len)]); for (let j = 0; j < len; j++) pa[o + j] = pa[on + j] + (pa[o + j] - pa[on + j]) * fr; } }
+      G.g.setDrawRange(0, w); ix.needsUpdate = true; PA.needsUpdate = true;
+    }
+    const bBar = mk('div', 'bs3d-bar bs3d-plx', '<span>Build it up</span><button type="button" class="bs3d-b" data-bb="play" aria-pressed="false">Play</button><button type="button" class="bs3d-b" data-bb="restart">Restart</button><button type="button" class="bs3d-b" data-bb="next">Next step</button><input class="bs3d-plxr" type="range" min="0" max="1000" step="1" value="0" aria-label="Build it up: position">');
+    bBar.setAttribute('role', 'toolbar'); bBar.setAttribute('aria-label', 'Build it up'); bkBar.after(bBar);
+    const cap = mk('p', 'bs3d-plxc'); cap.hidden = true; cap.setAttribute('aria-live', 'polite'); stage.after(cap);
+    if (!document.getElementById('bs3d-plxb-css')) { const c = mk('style'); c.id = 'bs3d-plxb-css'; c.textContent = '.bs3d-plxr{flex:1 1 140px;min-width:90px;accent-color:#FFB000}.bs3d-plxc{margin:8px 12px 0;padding:7px 11px;border-left:3px solid #FFB000;border-radius:4px;background:rgba(255,255,255,.05);color:#E9EEF8;font-size:14px;line-height:1.4}.bs3d-plxc[hidden]{display:none}.bs3d-plxc b{color:#FFD84D;font-weight:600}.bs3d-plxc small{display:block;font-size:12.5px;opacity:.85;margin-top:2px}'; document.head.appendChild(c); }
+    const pBtn = bBar.querySelector('[data-bb="play"]'), rng = bBar.querySelector('input');
+    const byClick = m => { const x = byBar && byBar.querySelector(`[data-by="${m}"]`); if (x && st.by !== m) { B.inner = true; try { x.click(); } finally { B.inner = false; } } };
+    function bApply() { /* called by paint() while building: block markers and glass hidden, the roots in the colour of the trunk they run on to */
+      for (const id in BK) BK[id].it.hidden = true; for (const id in GL) GL[id].hidden = true;
+      for (const p of BP) { p.it.hidden = !(B.f[p.id] > 0); const tk = ROOTT[p.id], M = p.it.meshes[0].material; if (st.by === 'trunk' && tk && P.trunkColours) { M.color.set(P.trunkColours[tk]); if (M.emissive) M.emissive.copy(M.color).multiplyScalar(0.12); } }
+    }
+    function bStart() {
+      if (B.on) return; B.inner = true; try { set({ block: null, level: null }); } finally { B.inner = false; } closeSection(); if (sel) select(null); show(null);
+      B.on = true; B.by0 = st.by; B.hid0 = new Map(BP.map(p => [p.id, p.it.hidden])); byClick('trunk'); cap.hidden = false; B.step = -1; for (const p of BP) B.f[p.id] = -1;
+    }
+    function bUpdate() {
+      let vis = false; for (const p of BP) { const f = Math.max(0, Math.min(1, (B.t - p.t0) / p.d)); if ((B.f[p.id] > 0) !== (f > 0)) vis = true; B.f[p.id] = f;
+        for (const m of p.it.meshes) { const G = gInfo(p, m.geometry); if (G) grow(G, f); else m.visible = f >= 1; } }
+      let i = 0; BSTEP.forEach((s, k) => { if (B.t >= s.s0) i = k; }); const s = BSTEP[i]; B.cur = new Set(s.ps.map(p => p.id));
+      const lead = s.ps.filter(p => B.f[p.id] > 0).pop(), cd = lead && (lead.it.s.card || {});
+      if (i !== B.step || cap.dataset.lead !== (lead ? lead.id : '')) { B.step = i; cap.dataset.lead = lead ? lead.id : '';
+        cap.innerHTML = `<b>${esc(s.name)}.</b> ${esc(clean((s.sg.note || '').split('. ')[0].replace(/\.?$/, '.')))}` + (lead ? `<small>${esc(lead.it.label)}: ${esc(lc(clean(cd.from)))}</small>` : ''); }
+      rng.value = Math.round(B.t / BT * 1000); if (vis) paint(); else lastCam = '';
+    }
+    function bEnd(quiet) {
+      if (!B.on) return; B.playing = false; cancelAnimationFrame(B.raf); B.on = false; B.f = {}; B.step = -1;
+      for (const [g, G] of B.G) if (G) grow(G, 1); for (const p of BP) { p.it.hidden = B.hid0 ? !!B.hid0.get(p.id) : false; for (const m of p.it.meshes) if (!B.G.get(m.geometry)) m.visible = true; }
+      if (B.by0 && st.by !== B.by0) byClick(B.by0); B.by0 = null; pBtn.textContent = 'Play'; pBtn.setAttribute('aria-pressed', 'false'); paint();
+      if (quiet) { cap.hidden = true; rng.value = 0; B.t = 0; } else { cap.innerHTML = '<b>Built up.</b> Roots, trunks, divisions, cords, terminal nerves and side branches.'; rng.value = 1000; }
+    }
+    function bTick(now) { if (!B.playing) return; B.t = Math.min(BT, B.t + Math.min(0.1, (now - B.last) / 1000)); B.last = now; bUpdate(); if (B.t >= BT) { bEnd(false); return; } B.raf = requestAnimationFrame(bTick); }
+    function bPlay() { if (RM) return bNext(); if (!B.on || B.t >= BT) { bStart(); B.t = 0; } B.playing = true; B.last = performance.now(); pBtn.textContent = 'Pause'; pBtn.setAttribute('aria-pressed', 'true'); bUpdate(); cancelAnimationFrame(B.raf); B.raf = requestAnimationFrame(bTick); }
+    function bPause() { B.playing = false; cancelAnimationFrame(B.raf); pBtn.textContent = 'Play'; pBtn.setAttribute('aria-pressed', 'false'); }
+    function bSeek(x) { bStart(); B.t = Math.max(0, Math.min(1, +x || 0)) * BT; bUpdate(); }
+    function bNext() { const was = B.on; bStart(); if (!was) B.t = 0; let k = BSTEP.findIndex(s => B.t < s.s1 - 1e-3); if (k < 0) return bEnd(false); B.t = BSTEP[k].s1; bUpdate(); if (k === BSTEP.length - 1 && !B.playing) { /* last step shown complete; the next press returns to the whole figure */ } }
+    function bRestart() { if (B.playing) { B.t = 0; bUpdate(); } else bEnd(true); }
+    pBtn.onclick = () => B.playing ? bPause() : bPlay(); bBar.querySelector('[data-bb="restart"]').onclick = bRestart; bBar.querySelector('[data-bb="next"]').onclick = bNext;
+    rng.oninput = () => bSeek(rng.value / 1000);
+    const build = { play: bPlay, pause: bPause, seek: bSeek, next: bNext, restart: bRestart, steps: BSTEP.map(s => ({ id: s.id, name: s.name, from: s.s0 / BT, to: s.s1 / BT, ids: s.ps.map(p => p.id) })),
+      get state() { const s = BSTEP[B.step]; return { on: B.on, playing: B.playing, t: B.t / BT, seconds: B.t, total: BT, step: s ? s.id : null, stepIndex: B.step, caption: cap.hidden ? '' : cap.textContent, reduced: RM, grown: Object.assign({}, B.f) }; } };
+    if (byBar) byBar.addEventListener('click', () => { if (B.on && !B.inner) B.by0 = null; }); /* the user's own colour choice during the build is kept at the end */
     paint();
-    return { card, labelOn, set, get state() { return Object.assign({}, st); }, zones: () => zones.map(z => z.userData.plx), dispose() { closeSection(); clearTimeout(tipT); cv.removeEventListener('pointermove', onMove); cv.removeEventListener('pointerleave', onLeave); cv.removeEventListener('pointerdown', onDown); cv.removeEventListener('pointerup', onUp); } };
+    return { card, labelOn, set, build, get state() { return Object.assign({}, st); }, zones: () => zones.map(z => z.userData.plx), dispose() { B.playing = false; cancelAnimationFrame(B.raf); closeSection(); clearTimeout(tipT); cv.removeEventListener('pointermove', onMove); cv.removeEventListener('pointerleave', onLeave); cv.removeEventListener('pointerdown', onDown); cv.removeEventListener('pointerup', onUp); } };
   }
 
   /* ================= block extras (additive, December 2026) =================
