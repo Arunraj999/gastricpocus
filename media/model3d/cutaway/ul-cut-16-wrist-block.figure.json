@@ -1,0 +1,711 @@
+{
+ "about": "Figure words for the cutaway tissue block \"ul-cut-16-wrist-block\", copied from docs/nora2-ai/cutaway/defs-ul-cut-16-wrist-block.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-ul-cut-16-wrist-block.json",
+ "source_sha256_16": "dd2596a2da7bbfd1",
+ "blocks": [
+  {
+   "id": "ul-cut-16-wrist-block",
+   "page": "wrist-block.html",
+   "block": "Wrist block: the median nerve injection above the wrist (one of the three injections)",
+   "population": "adult",
+   "variant": "Median nerve above the wrist: beneath the forearm fascia beside the nerve, proximal to the carpal tunnel [R1]. Show first (the page's player opens on this nerve). This figure is the median injection only; the ulnar and superficial radial injections of the three-nerve block are not shown (a decision for Dr Mohanraj).",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "patient_still": {
+    "position": "Not stated in the sources for the wrist level [DEF]. The plan: supine, forearm supinated, wrist slightly extended [PLAN]. The model cannot be posed: its arm hangs at the side with the forearm close to supinated.",
+    "caption": "Adult model, right wrist; arm at the side, forearm close to supinated. Illustrative.",
+    "probe": {
+     "site": "Front of the lower forearm above the wrist crease, across the tendons of flexor carpi radialis and palmaris longus over the median nerve; distance above the crease not stated by the page's sources",
+     "orientation": "Across the forearm (short axis; the page's player shows a transverse view)",
+     "src": [
+      "PAGE",
+      "PLAYER",
+      "DEF"
+     ]
+    }
+   },
+   "box": {
+    "where": "A shallow slab of the front of the right wrist a little above the crease, cut straight across the forearm under the probe down to the radius and ulna, from flexor carpi ulnaris, the ulnar artery and the ulnar nerve to the radial edge of flexor carpi radialis. The proximal cut face is the scan plane and holds the in-plane needle from the medial (ulnar) end of the probe; the radial artery lies beyond the radial end of the block; skin of the front of the wrist on top; the block runs 8 mm down towards the wrist crease.",
+    "style": "box",
+    "why": "A nerve just under a fascial sheet between tendons: a shallow plane picture with cut tendons round it [DEF]."
+   },
+   "layers": [
+    {
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "the real body surface of the source, resampled; thickness drawn, illustrative; pressed a little under the probe face",
+     "show": "label",
+     "data_name": "body surface (skin_ul_r, site atlas)"
+    },
+    {
+     "name": "Subcutaneous tissue",
+     "kind": "fat",
+     "in_data": false,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "drawn from the skin to the deep fascia; superficial veins and cutaneous nerves run in it (in the data, not drawn)",
+     "show": "label"
+    },
+    {
+     "name": "Deep fascia of the forearm",
+     "kind": "fascia",
+     "in_data": true,
+     "src": [
+      "PLAYER",
+      "PAGE",
+      "gray1918",
+      "pirri2021"
+     ],
+     "note": "the forearm (antebrachial) fascia, only a few millimetres under the skin here [PLAYER]; drawn as a closed layer about 0.7 mm thick [pirri2021] on the source sheet antebrachial_fascia_r, brought onto the tendons where the sheet dips into them; the median nerve lies beneath it [PAGE]",
+     "show": "label",
+     "data_name": "Antebrachial fascia (source sheet)"
+    },
+    {
+     "name": "Palmaris longus",
+     "kind": "tendon",
+     "in_data": true,
+     "src": [
+      "PAGE",
+      "PLAYER"
+     ],
+     "note": "a thin superficial tendon above the nerve [PLAYER], on its ulnar side in this model; in the source the tendon is part of the muscle object",
+     "show": "label",
+     "data_name": "palmaris_longus_muscle_r"
+    },
+    {
+     "name": "Flexor carpi radialis",
+     "kind": "tendon",
+     "in_data": true,
+     "src": [
+      "PAGE",
+      "PLAYER",
+      "R13"
+     ],
+     "note": "the tendon on the radial side of the nerve [PAGE, PLAYER]; part of the muscle object in the source",
+     "show": "label",
+     "data_name": "flexor_carpi_radialis_r"
+    },
+    {
+     "name": "Flexor digitorum superficialis",
+     "kind": "muscle",
+     "in_data": true,
+     "src": [
+      "PAGE",
+      "PLAYER",
+      "gray1918"
+     ],
+     "note": "medial to the nerve [PAGE, PLAYER], and under it: the nerve lies on it [gray1918]; humero-ulnar and radial heads of the source",
+     "show": "label",
+     "data_name": "humero_ulnar_head_of_flexor_digitorum_superficialis_r radial_head_of_flexor_digitorum_superficialis_r"
+    },
+    {
+     "name": "Median nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "src": [
+      "PAGE",
+      "PLAYER",
+      "bae2021",
+      "brill2017"
+     ],
+     "note": "the target, beneath the forearm fascia between flexor carpi radialis and flexor digitorum superficialis, with palmaris longus above it [PAGE]; constructed from published anatomy: a closed tube of the published size at the distal forearm (6.0 mm2 [bae2021]) round the pack's curated centre line, moved in this block into the space under the fascia (the source line runs partly inside the tendons here), holding 19 fascicles (18.6 +/- 3.3, 0.47 mm [brill2017]; layout illustrative)",
+     "show": "label",
+     "data_name": "median_nerve_tube_r median_nerve_tube_r__fascicles"
+    },
+    {
+     "name": "Palmar cutaneous branch of the median nerve",
+     "kind": "nerve",
+     "in_data": false,
+     "src": [
+      "R12",
+      "R13",
+      "PLAYER"
+     ],
+     "note": "constructed from published anatomy: on the radial side of the median nerve, along the ulnar edge of flexor carpi radialis [R13, PLAYER], beneath the fascia; it has usually left the nerve above this level (a mean 4.56 cm above the distal wrist crease [R12]; 4.69 cm above the line between the styloid processes [R13]); radius 0.4 mm (the pack's line), illustrative; the pack's line runs inside flexor digitorum superficialis here and is held, not drawn",
+     "show": "label",
+     "data_name": "palmar_branch_of_median_nerve_tube_constructed_r"
+    },
+    {
+     "name": "Ulnar artery",
+     "kind": "artery",
+     "in_data": true,
+     "src": [
+      "PAGE",
+      "PLAYER"
+     ],
+     "note": "on the ulnar side, beside the ulnar nerve on its radial side [PAGE]; beyond the edge of the player's view [PLAYER]; tube at the source radius round the source centre line, moved a little where it touched a muscle",
+     "show": "label",
+     "data_name": "ulnar_artery_tube_r"
+    },
+    {
+     "name": "Ulnar nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "src": [
+      "PAGE",
+      "bae2021",
+      "brill2017"
+     ],
+     "note": "radial to the flexor carpi ulnaris tendon, beside the ulnar artery [PAGE]; the second nerve of the wrist block, not injected in this figure; constructed from published anatomy: a closed tube of the published size (4.7 mm2 [bae2021]) round the pack's curated centre line, holding 21 fascicles (20.7 +/- 1.4 [brill2017]; layout illustrative)",
+     "show": "label",
+     "data_name": "ulnar_nerve_tube_r ulnar_nerve_tube_r__fascicles"
+    },
+    {
+     "name": "Flexor carpi ulnaris",
+     "kind": "muscle",
+     "in_data": true,
+     "src": [
+      "PAGE"
+     ],
+     "note": "at the ulnar end of the block; the ulnar nerve lies radial to its tendon [PAGE]; humeral and ulnar heads of the source",
+     "show": "label",
+     "data_name": "humeral_head_of_flexor_carpi_ulnaris_r ulnar_head_of_flexor_carpi_ulnaris_r"
+    },
+    {
+     "name": "Flexor digitorum profundus",
+     "kind": "muscle",
+     "in_data": true,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "the deep flexor, beneath the nerve [PLAYER]",
+     "show": "label",
+     "data_name": "flexor_digitorum_profundus_r"
+    },
+    {
+     "name": "Pronator quadratus",
+     "kind": "muscle",
+     "in_data": true,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "on the radius and ulna in the distal forearm [PLAYER]; in this model a few millimetres of drawn loose tissue lie between it and the bones",
+     "show": "label",
+     "data_name": "pronator_quadratus_r"
+    },
+    {
+     "name": "Anterior interosseous nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "src": [
+      "PLAYER",
+      "R30"
+     ],
+     "note": "deep, under pronator quadratus, which it supplies [PLAYER]; it left the median nerve near the elbow [PLAYER, R30], so a block here does not reach it; drawn as a closed tube round the pack's curated line (radius 0.6 mm, no published calibre found; 3 fascicles, illustrative)",
+     "show": "key",
+     "data_name": "anterior_interosseous_nerve_tube_r anterior_interosseous_nerve_tube_r__fascicles"
+    },
+    {
+     "name": "Radius",
+     "kind": "bone",
+     "in_data": true,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "cut by the floor of the block; smoothed in this block (subdivision surface through the coarse source shape, deviation measured)",
+     "show": "label",
+     "data_name": "radius_r"
+    },
+    {
+     "name": "Ulna",
+     "kind": "bone",
+     "in_data": true,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "cut by the floor of the block; smoothed in this block (deviation measured)",
+     "show": "label",
+     "data_name": "ulna_r"
+    },
+    {
+     "name": "Interosseous membrane",
+     "kind": "fascia",
+     "in_data": true,
+     "src": [
+      "gray1918"
+     ],
+     "note": "source sheet between the radius and the ulna, at the floor of the block (real; not named by the page)",
+     "show": "key",
+     "data_name": "interosseous_membrane_of_forearm_r"
+    },
+    {
+     "name": "Extensor muscles of the back of the forearm",
+     "kind": "muscle",
+     "in_data": true,
+     "src": [
+      "gray1918"
+     ],
+     "note": "behind the membrane at the floor of the block (real; not named by the page): extensor indicis; the ulnar head of extensor carpi ulnaris is held back (source fault)",
+     "show": "key",
+     "data_name": "extensor_indicis_r"
+    },
+    {
+     "name": "Fascia and loose tissue under the deep fascia",
+     "kind": "fascia",
+     "in_data": false,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "drawn, pale areolar tissue (not fat): round the median nerve, where the tip lies, and between the tendons; the source model leaves more space here than in life (its flexor tendons are thin)",
+     "show": "key"
+    }
+   ],
+   "target": {
+    "name": "Median nerve above the carpal tunnel",
+    "where": "beneath the forearm fascia, between flexor carpi radialis and flexor digitorum superficialis, with palmaris longus above it",
+    "src": [
+     "PAGE",
+     "PLAYER"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle, beside the median nerve",
+     "approach": "in-plane",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Deep fascia of the forearm",
+      "Fascia and loose tissue under the deep fascia"
+     ],
+     "endpoint": "Beneath the forearm fascia, medial to the nerve, with the tendons on either side (the page's player). In this model the tip lies on the ulnar side of the nerve and a little above its centre, about 0.6 mm from its surface; the entry is 0.5 mm beyond the medial end of the probe, beside the radial edge of palmaris longus. The needle is steep because, in this model, palmaris longus lies over the ulnar side of the nerve and no shallower in-plane line clears it; the entry and the angle are figure choices (no source gives them).",
+     "src": [
+      "PLAYER"
+     ],
+     "from": "medial (ulnar) end of the probe, close to the skin (the page's player: \"In this model\"; no source states the side)"
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic beside the median nerve",
+     "plane": "beneath the forearm fascia beside the median nerve, proximal to the carpal tunnel: a soft pool over the nerve and on its ulnar side, lifting the fascia a little (the player: the fluid spreads round the nerve). Extent illustrative; no volume shown (4 mL of mepivacaine 1.5% on each nerve in one trial [R1]).",
+     "needle": "Needle, beside the median nerve",
+     "src": [
+      "PLAYER",
+      "R1"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "A second part of the nerve (high division)",
+     "where": "beside the main nerve in 7 of 246 hands: both parts need local anaesthetic; not drawn",
+     "src": [
+      "R14"
+     ]
+    },
+    {
+     "name": "The nerve itself",
+     "where": "the landmark technique paper warns of intraneural injection and fascicular injury; a needle at the wrist crease just ulnar to palmaris longus pierced the nerve in 4 of 15 cadaver arms",
+     "src": [
+      "R2",
+      "R28"
+     ]
+    },
+    {
+     "name": "Radial artery",
+     "where": "lateral to the flexor carpi radialis tendon, covered only by the skin and the fascia, about 4 mm under the skin near the radial styloid; beyond the radial end of this block (not drawn)",
+     "src": [
+      "PLAYER",
+      "gray1918",
+      "domagala2021"
+     ]
+    },
+    {
+     "name": "Ulnar artery and nerve",
+     "where": "medial, beyond the edge of the player's view; at the ulnar end of this block",
+     "src": [
+      "PLAYER"
+     ]
+    }
+   ],
+   "conflicts": [
+    "Motor block. 'Little if any motor block' [R2]; the page's own coverage list has the small muscles of the hand covered [DEF].",
+    "Orientation. The page's player shows lateral on the left of the image (as seen from the hand); this block is seen from the elbow, so the radial side is on the right of the scan face. The block keeps the tissue distal of the scan plane because, proximal to it, the model's median nerve sinks into flexor digitorum superficialis."
+   ],
+   "not_stated": [
+    "Patient, arm and hand position at the wrist level",
+    "Probe marker direction",
+    "How far above the wrist crease the probe sits",
+    "Needle angle",
+    "Needle entry point and side in any source (in-plane from the medial side: the player only)",
+    "Probe size"
+   ],
+   "geometry_gaps": [
+    "Subcutaneous tissue (drawn)",
+    "Loose tissue under the deep fascia (drawn, pale; the source flexor tendons are thin)",
+    "Palmar cutaneous branch of the median nerve (pack line inside flexor digitorum superficialis: constructed instead)",
+    "Superficial radial nerve (pack line deep under brachioradialis; its published place, the subcutaneous fat over the radial side, lies beyond the radial end of the block)",
+    "High division of the median nerve (variant; not drawn)",
+    "Ulnar head of extensor carpi ulnaris (source fault: held back)",
+    "Carpal tunnel and flexor retinaculum (distal of the block)"
+   ],
+   "definition_id": "wrist-median",
+   "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
+   "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-16-wrist-block)",
+   "key_layers": {
+    "deep_fascia": "the deep fascia of the forearm (antebrachial fascia, a general investment of the forearm muscles: Gray 1918), drawn as a closed layer about 0.7 mm thick (Pirri 2021) on the source sheet, brought onto the tendons where the sheet dips into them",
+    "deep": "drawn, pale areolar tissue (not fat): round the median nerve, where the tip lies, and between the tendons. The source model leaves more space here than in life.",
+    "median": "constructed from published anatomy round the curated centre line (moved in this block into the space beneath the fascia): epineurium and 19 fascicles",
+    "pcb": "constructed from published anatomy: the palmar cutaneous branch on the radial side of the nerve along the ulnar edge of flexor carpi radialis (Jeong 2019)",
+    "ulnar": "constructed from published anatomy round the curated centre line: epineurium and 21 fascicles",
+    "ain": "constructed round the curated centre line: epineurium and 3 fascicles (illustrative)",
+    "artery": "the ulnar artery: closed tube round the source centre line at its source radius, the line moved a little where it touched a muscle",
+    "ext": "extensor indicis behind the membrane (real; not named by the page); the ulnar head of extensor carpi ulnaris is held back (source fault)",
+    "fat": "drawn, illustrative: the upper 2 mm of the subcutaneous tissue, which also forms the lip left in front of the scan face under the probe",
+    "fat_deep": "drawn, illustrative: the rest of the same subcutaneous tissue, down to the deep fascia (one tissue, drawn in two parts so that only the upper part stays in front of the scan face)",
+    "sheet": "real model geometry: the source antebrachial fascia and interosseous membrane, sheets with no thickness (the deep fascia is drawn on the first)"
+   },
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Deep fascia of the forearm",
+     "Palmaris longus",
+     "Flexor carpi radialis",
+     "Flexor digitorum superficialis",
+     "Median nerve (constructed)",
+     "Palmar cutaneous branch (constructed)",
+     "Ulnar artery",
+     "Ulnar nerve (constructed)",
+     "Flexor carpi ulnaris",
+     "Flexor digitorum profundus",
+     "Pronator quadratus",
+     "Radius",
+     "Ulna",
+     "Needle",
+     "Local anaesthetic beside the median nerve",
+     "Probe"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Median nerve (constructed)",
+     "Palmaris longus",
+     "Flexor carpi radialis",
+     "Flexor digitorum superficialis",
+     "Needle",
+     "Local anaesthetic beside the median nerve"
+    ],
+    "anchors": {
+     "Deep fascia of the forearm": [
+      -3.0,
+      -0.2,
+      -5.68
+     ]
+    },
+    "anchors_note": "box frame, mm: the deep fascia of the forearm is named on the scan face over flexor carpi radialis, radial of the nerve (its outer surface 5.36 mm and its deep side 6.00 mm under the frame origin at u -3), where it lies under the probe and is not hidden by the lip",
+    "needle_label_note": "the picture names the needle \"Needle\" (the part of its full name before the comma, which the viewer accepts); the full name stays in the data",
+    "constructed_note": "fix round, 11 December 2026 (review finding 12): the nerves drawn as tubes constructed from published anatomy carry \"(constructed)\" on the picture, as in the other upper limb blocks; the key and the data give the full tag \"constructed from published anatomy\" and the sources"
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the front of the right wrist, a little above the wrist crease. The model's arm hangs at the side with the forearm close to supinated.",
+     "cite": [
+      "PAGE",
+      "PLAN"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Subcutaneous tissue (drawn), pressed a little under the probe. Superficial veins and cutaneous nerves run in it (in the data, not drawn).",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Deep fascia of the forearm",
+     "caption": "The deep fascia of the forearm, only a few millimetres under the skin here, about 0.7 mm thick (drawn on the source sheet). The median nerve lies beneath it.",
+     "cite": [
+      "PLAYER",
+      "PAGE",
+      "pirri2021"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Palmaris longus",
+     "caption": "Palmaris longus, a thin superficial tendon above the nerve, on its ulnar side in this model.",
+     "cite": [
+      "PAGE",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Flexor carpi radialis",
+     "caption": "The flexor carpi radialis tendon, on the radial side of the nerve.",
+     "cite": [
+      "PAGE",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Flexor digitorum superficialis",
+     "caption": "Flexor digitorum superficialis, medial to the nerve and under it.",
+     "cite": [
+      "PAGE",
+      "PLAYER",
+      "gray1918"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Median nerve",
+     "caption": "The median nerve beneath the forearm fascia, between flexor carpi radialis and flexor digitorum superficialis, with palmaris longus above it; its fascicles in the epineurium (constructed from published anatomy). In 7 of 246 hands it had already divided above the carpal tunnel (not drawn).",
+     "cite": [
+      "PAGE",
+      "R14",
+      "bae2021",
+      "brill2017"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Palmar cutaneous branch of the median nerve",
+     "caption": "The palmar cutaneous branch (constructed from published anatomy), on the radial side of the nerve along the ulnar edge of flexor carpi radialis. It has usually left the nerve above this level.",
+     "cite": [
+      "R12",
+      "R13",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Flexor digitorum profundus",
+     "caption": "Flexor digitorum profundus, the deep flexor, beneath the nerve.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Ulnar artery",
+     "caption": "The ulnar artery at the ulnar end of the block, on the radial side of the ulnar nerve.",
+     "cite": [
+      "PAGE",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Ulnar nerve",
+     "caption": "The ulnar nerve, radial to the flexor carpi ulnaris tendon, beside the ulnar artery: the second nerve of the wrist block (its injection is not shown).",
+     "cite": [
+      "PAGE",
+      "brill2017"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Flexor carpi ulnaris",
+     "caption": "Flexor carpi ulnaris, at the ulnar end of the block.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Pronator quadratus",
+     "caption": "Pronator quadratus, the deep muscle of the distal forearm, which lies on the radius and ulna; in this model it stands a few millimetres off the bones, and the gap is drawn as loose tissue. Too deep for this block.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Anterior interosseous nerve",
+     "caption": "The anterior interosseous nerve, deep, under pronator quadratus. It left the median nerve near the elbow, so a block here does not reach it.",
+     "cite": [
+      "PLAYER",
+      "R30"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Radius",
+     "caption": "The radius, cut by the floor of the block and by its radial end.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Ulna",
+     "caption": "The ulna, cut by the floor of the block.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Fascia and loose tissue under the deep fascia",
+     "caption": "Loose tissue under the deep fascia (drawn, pale), round the nerve and between the tendons. The source model leaves more space here than in life.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 18,
+     "adds": "Probe",
+     "caption": "Probe across the front of the distal forearm, proximal to the carpal tunnel (short axis), drawn short (12 mm) so that it sits on the drawn tissue, with the nerve near its medial end.",
+     "cite": [
+      "PLAYER",
+      "PLAN"
+     ]
+    },
+    {
+     "n": 19,
+     "adds": "Needle, tip in Skin",
+     "caption": "In plane from just beyond the medial (ulnar) end of the probe. Steep in this model: palmaris longus lies over the ulnar side of the nerve, and only a steep line passes between them (the page's player shows a shallower needle).",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 20,
+     "adds": "Needle, tip in Deep fascia of the forearm",
+     "caption": "Through the subcutaneous fat, beside the radial edge of palmaris longus, into the forearm fascia.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 21,
+     "adds": "Needle at its endpoint",
+     "caption": "Through the fascia: the tip lies beneath it, medial to the nerve, with the tendons on either side.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 22,
+     "adds": "Local anaesthetic",
+     "caption": "The fluid spreads beneath the forearm fascia beside the median nerve, over it and on its ulnar side in this picture (the player: round the nerve). One trial used 4 mL of mepivacaine 1.5% on each nerve. Spread shown is illustrative.",
+     "cite": [
+      "PLAYER",
+      "R1"
+     ]
+    },
+    {
+     "n": 23,
+     "adds": "Whole block, free turning",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off. Seen from the elbow, so the ulnar side is on the left.",
+     "cite": []
+    }
+   ],
+   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "key": [
+    "Solid: real model geometry. In this model the flexor tendons at the wrist are parts of their muscle objects.",
+    "Nerves: the median, ulnar and anterior interosseous nerves are the upper limb pack's curated redraws, drawn as tubes of published size with their fascicles (constructed from published anatomy: Bae 2021, Brill 2017; fascicle layout illustrative).",
+    "Moved by NORA²: in this model the median nerve runs partly inside flexor carpi radialis and flexor digitorum superficialis here. It is moved, by up to 2.6 mm in the block, into the space beneath the forearm fascia between them, with palmaris longus on its ulnar side (the page; Gray 1918).",
+    "Palmar cutaneous branch of the median nerve: constructed from published anatomy, on the radial side of the nerve along the ulnar edge of flexor carpi radialis (Jeong 2019).",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the skin pressed a little under the probe.",
+    "Deep fascia of the forearm: drawn on the source sheet, about 0.7 mm thick (Pirri 2021).",
+    "Fascia and loose tissue under the deep fascia: drawn, pale. The source model leaves more space here than in life: its flexor tendons are thin.",
+    "Radial side: the block ends at the radial edge of flexor carpi radialis. Radial of it the model's skin stands 11 to 20 mm off the tissues, which no source describes; the radial artery, lateral to the flexor carpi radialis tendon and covered only by the skin and the fascia (Gray 1918), about 4 mm under the skin near the radial styloid (Domagala 2021), lies beyond the radial end and is not drawn.",
+    "Held back: the ulnar head of extensor carpi ulnaris (source fault: its mesh lies through the ulna, in the flexor compartment).",
+    "Superficial radial nerve: not in this block. At the wrist its branches lie in the subcutaneous fat over the radial side (Abrams 1992; Auerbach 1994), beyond the radial end of the block; the model's line lies deep under brachioradialis (in the data, not drawn).",
+    "Ulnar nerve and artery: shown at the ulnar end of the block; this figure is the median injection only, the ulnar injection of the wrist block is not shown.",
+    "Veins: not drawn (in the data).",
+    "Radius and ulna: smoothed in this block (deviation measured); cut faces show the cortex and the marrow.",
+    "Tendons: flexor carpi radialis, palmaris longus, flexor digitorum superficialis and the humeral head of flexor carpi ulnaris are tendon at this level; their colour and bundle pattern are a visual approximation set in the data (the engine has no tendon material yet).",
+    "Beyond the radial end of the block (not drawn): the radial artery, brachioradialis and flexor pollicis longus."
+   ],
+   "orientation": {
+    "side": "Right wrist, a little above the crease; forearm close to supinated, arm at the side",
+    "faces": {
+     "u_plus": "Radial (lateral: towards the radius and flexor carpi radialis; the radial artery lies beyond the radial end of the block)",
+     "u_minus": "Ulnar (medial: towards the ulna, palmaris longus, the ulnar artery and nerve; the needle side)",
+     "v_plus": "Distal (towards the wrist crease and the hand)",
+     "v_minus": "Proximal (towards the elbow; the scan face)",
+     "w_plus": "Skin (front of the wrist)",
+     "w_minus": "Deep (towards the radius and ulna)"
+    },
+    "opening_view": "Three-quarter, from the elbow end and slightly above: skin on top, the scan-plane face in front with the ulnar side and the needle on the left and the radial side on the right."
+   },
+   "real_vs_drawn": {
+    "real": [
+     "palmaris longus and flexor carpi radialis (tendons at this level, parts of their muscle objects)",
+     "flexor digitorum superficialis (humero-ulnar and radial heads)",
+     "flexor digitorum profundus",
+     "flexor pollicis longus",
+     "flexor carpi ulnaris (humeral and ulnar heads)",
+     "pronator quadratus",
+     "extensor indicis (behind the membrane)",
+     "radius and ulna (cut, smoothed)",
+     "antebrachial fascia and interosseous membrane (source sheets)",
+     "median, ulnar and anterior interosseous nerves (curated centre lines; the median moved into the space beneath the fascia)",
+     "radial and ulnar arteries (source centre lines, seated; tubes at the source radius)",
+     "body surface (skin top)"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous tissue",
+     "deep fascia of the forearm (on the source sheet)",
+     "fascia and loose tissue under the deep fascia (pale)",
+     "nerve tubes and fascicles (constructed from published anatomy)",
+     "palmar cutaneous branch of the median nerve (constructed from published anatomy)",
+     "skin pressed under the probe",
+     "local anaesthetic"
+    ]
+   },
+   "constructed": [
+    {
+     "name": "Palmar cutaneous branch of the median nerve",
+     "tag": "constructed from published anatomy",
+     "description": "A closed tube of radius 0.4 mm (the radius of the pack's line; no published calibre at this level in the sources read) on the radial and superficial side of the median nerve, about 1.7 mm radial and 0.9 mm superficial of its centre line, along the nerve through the block, beneath the deep fascia and clear of the tendons. Illustrative. The pack's curated line runs on the ulnar side of the nerve and deep to it, inside flexor digitorum superficialis, which no source describes; it is held in the data, not drawn.",
+     "sources": [
+      "Bezerra AJ, Carvalho VC, Nucci A. An anatomical study of the palmar cutaneous branch of the median nerve. Surg Radiol Anat 1986;8:183-8 (page reference 12: it left the nerve a mean 4.56 cm above the distal wrist crease in 50 hands), https://doi.org/10.1007/BF02427847",
+      "Jeong YH, Choi JH, Choi HS, Kang S, Yang SN, Yoon JS. Risk assessment of injury to palmar cutaneous branch of the median nerve using high-resolution ultrasound. Ann Rehabil Med 2019;43:458-64 (page reference 13: seen in all 30 volunteers, inside the ulnar edge of the flexor carpi radialis sheath; it left the radial side of the nerve a mean 4.69 cm above the line between the styloid processes), https://doi.org/10.5535/arm.2019.43.4.458",
+      "the page's existing ultrasound player, scan median_wrist (assets/bp/median.js): in-plane from the medial side, proximal to the carpal tunnel; the needle enters at the medial end of the probe, close to the skin ('In this model'); through the dermis, the subcutaneous fat and the forearm (antebrachial) fascia, only a few millimetres under the skin; target beneath the fascia, medial to the nerve, with the tendons on either side; flexor carpi radialis tendon lateral to the nerve, palmaris longus a thin superficial tendon above it, flexor digitorum superficialis medial, flexor pollicis longus deep and lateral, flexor digitorum profundus beneath, pronator quadratus on the radius and ulna; the radial artery lateral to flexor carpi radialis; the ulnar artery and nerve medial, beyond the edge of the view; the fluid spreads beneath the forearm fascia, round the median nerve; the palmar cutaneous branch runs along the ulnar edge of the flexor carpi radialis tendon, inside its sheath, before piercing the fascia between it and palmaris longus",
+      "Gray H. Anatomy of the Human Body, 20th ed. 1918: the antebrachial fascia forms a general investment for the muscles of the forearm; above the wrist the median nerve lies beneath the fascia, between the tendons of flexor carpi radialis and palmaris longus, on flexor digitorum superficialis; the ulnar head of extensor carpi ulnaris arises from the posterior border of the ulna. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray"
+     ]
+    },
+    {
+     "name": "Median, ulnar and anterior interosseous nerves (tubes and fascicles)",
+     "tag": "constructed from published anatomy",
+     "description": "Closed tubes of the published cross-sectional area at the distal forearm (median 6.0 mm2, radius 1.38 mm; ulnar 4.7 mm2, radius 1.22 mm) round the curated centre lines, each holding closed fascicles (median 19, ulnar 21, anterior interosseous 3) in channels of the epineurium; fascicle layout illustrative.",
+     "sources": [
+      "Bae DW, An JY. Cross-sectional area reference values for high-resolution ultrasonography of the upper extremity nerves in healthy Asian adults. Medicine (Baltimore) 2021;100(18):e25812 (its discussion quotes Sugimoto and colleagues: at the distal forearm the median nerve 6.0 +/- 1.3 mm2 and the ulnar nerve 4.7 +/- 1.0 mm2), https://doi.org/10.1097/MD.0000000000025812",
+      "Brill NA, Tyler DJ. Quantification of human upper extremity nerves and fascicular anatomy. Muscle Nerve 2017;56(3):463-71 (cadaver histology: in the forearm the median nerve held 18.6 +/- 3.3 fascicles of 0.47 +/- 0.18 mm and the ulnar nerve 20.7 +/- 1.4 fascicles of 0.38 +/- 0.18 mm), https://doi.org/10.1002/mus.25534"
+     ]
+    }
+   ]
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-11",
+ "source_ids": {
+  "PAGE": "wrist-block.html, the page's own text",
+  "PLAYER": "the page's ultrasound player (median nerve, wrist)",
+  "PLAN": "Upper limb cutaway plan (NORA² working file)",
+  "DEF": "Cutaway definition wrist-median (NORA² working file)",
+  "R1": "Macaire P, et al. Reg Anesth Pain Med 2008;33:363-8 (page reference 1)",
+  "R2": "Kocheta A, Agrawal Y. JBJS Essent Surg Tech 2018;8:e7 (page reference 2)",
+  "R12": "Bezerra AJ, et al. Surg Radiol Anat 1986;8:183-8 (page reference 12)",
+  "R13": "Jeong YH, et al. Ann Rehabil Med 2019;43:458-64 (page reference 13)",
+  "R14": "Lanz U. J Hand Surg Am 1977;2:44-53 (page reference 14)",
+  "R16": "Abrams RA, et al. J Hand Surg Am 1992;17:1037-41 (page reference 16)",
+  "R17": "Auerbach DM, et al. Clin Orthop Relat Res 1994;(308):241-9 (page reference 17)",
+  "R28": "MacLennan A, et al. J Hand Surg Am 2009;34:875-9 (page reference 28)",
+  "R30": "Caetano EB, et al. Rev Bras Ortop 2018;53:575-81 (page reference 30)",
+  "gray1918": "Gray's Anatomy, 20th edition, 1918 (public domain)",
+  "pirri2021": "Pirri C, et al. Diagnostics (Basel) 2021;11:2261",
+  "bae2021": "Bae DW, An JY. Medicine (Baltimore) 2021;100:e25812",
+  "brill2017": "Brill NA, Tyler DJ. Muscle Nerve 2017;56:463-71",
+  "domagala2021": "Domagala and colleagues, Ann Anat 2021 (ultrasound of the radial artery in 96 young adults)"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
+}

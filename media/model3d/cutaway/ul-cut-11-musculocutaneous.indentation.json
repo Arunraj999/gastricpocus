@@ -1,0 +1,982 @@
+{
+ "about": "Needle indentation data for the cutaway tissue block \"ul-cut-11-musculocutaneous\": the skin dimple, the compression of the fat beneath it, and the tenting and pop of each fascial sheet, muscle surface and sheath the needle meets, timed on the needle progress the engine uses (setNeedle t, 0 at the skin, 1 at the endpoint; tip = entry + t (tip - entry)). Written by docs/nora2-ai/cutaway/indent_ul_cut_04.py from the built manifest. Illustrative: every depth, radius and timing is a figure choice; no source measures tissue indentation for this block. Draft for clinical sign-off; software output, not clinical validation.",
+ "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
+ "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
+ "manifest": "ul-cut-11-musculocutaneous.json",
+ "manifest_bin_sha256": "6e532c6bd33f4631f75734948f21008b4366566373208f09b1a552797120daa2",
+ "units": "mm, box frame (u along the probe, v across, w out of the skin)",
+ "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
+ "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+ "never_move": [
+  "bone",
+  "lung",
+  "deposit",
+  "probe"
+ ],
+ "kinds": {
+  "skin": {
+   "depth_mm": 2.0,
+   "radius_mm": 6.0,
+   "decay_mm": 8.0,
+   "spring_back": 0.7,
+   "relax_mm": 3.0,
+   "pop": true,
+   "words": "the skin dimples under the tip, then gives and springs most of the way back"
+  },
+  "fat": {
+   "depth_mm": 1.0,
+   "radius_mm": 5.0,
+   "decay_mm": 3.0,
+   "spring_back": null,
+   "relax_mm": 0.0,
+   "pop": false,
+   "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
+  },
+  "fascia": {
+   "depth_mm": 1.2,
+   "radius_mm": 4.0,
+   "decay_mm": 3.0,
+   "spring_back": 0.7,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+  },
+  "muscle": {
+   "depth_mm": 0.8,
+   "radius_mm": 3.0,
+   "decay_mm": 2.0,
+   "spring_back": 0.7,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the muscle surface tents a little ahead of the tip, then gives"
+  },
+  "sheath": {
+   "depth_mm": 1.5,
+   "radius_mm": 4.0,
+   "decay_mm": 2.0,
+   "spring_back": 0.6,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the sheath tents ahead of the tip, then the tip pops through into the space round the cords. This is the pop at the target: draw it clearly"
+  }
+ },
+ "needles": [
+  {
+   "id": "mcn",
+   "label": "Needle: beside the musculocutaneous nerve",
+   "entry": [
+    -19.7,
+    0.0,
+    -0.946
+   ],
+   "tip": [
+    -19.696,
+    0.0,
+    -39.796
+   ],
+   "length_mm": 38.85,
+   "direction": [
+    0.0001,
+    0.0,
+    -1.0
+   ],
+   "events": [
+    {
+     "at_mm": 0.0,
+     "surface": "Skin",
+     "id": "skin",
+     "kind": "dimple",
+     "layer_kind": "skin",
+     "depth_mm": 2.0,
+     "radius_mm": 6.0,
+     "decay_mm": 8.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 3.0,
+     "target_fascia": false,
+     "words": "the skin dimples under the tip, then gives and springs most of the way back",
+     "point_box": [
+      -19.7,
+      0.0,
+      -0.946
+     ],
+     "layers_moved": [
+      "skin",
+      "fat"
+     ],
+     "t_contact": 0.0,
+     "t_pop": 0.0515,
+     "t_settled": 0.1287,
+     "residual_mm": 0.6,
+     "note": "the skin dimples; the subcutaneous fat under the dimple is compressed (decay_mm)",
+     "interface": "S0",
+     "section_profile_at_peak": [
+      [
+       -31.7,
+       7.201,
+       -31.7,
+       7.201
+      ],
+      [
+       -30.7,
+       6.7,
+       -30.7,
+       6.7
+      ],
+      [
+       -29.7,
+       5.7,
+       -29.7,
+       5.7
+      ],
+      [
+       -28.7,
+       4.7,
+       -28.7,
+       4.7
+      ],
+      [
+       -27.7,
+       3.7,
+       -27.7,
+       3.7
+      ],
+      [
+       -26.7,
+       2.719,
+       -26.7,
+       2.719
+      ],
+      [
+       -25.7,
+       1.819,
+       -25.7,
+       1.819
+      ],
+      [
+       -24.7,
+       1.044,
+       -24.7,
+       0.896
+      ],
+      [
+       -23.7,
+       0.394,
+       -23.7,
+       -0.125
+      ],
+      [
+       -22.7,
+       -0.131,
+       -22.7,
+       -1.131
+      ],
+      [
+       -21.7,
+       -0.531,
+       -21.7,
+       -2.013
+      ],
+      [
+       -20.7,
+       -0.806,
+       -20.7,
+       -2.658
+      ],
+      [
+       -19.7,
+       -0.956,
+       -19.7,
+       -2.956
+      ],
+      [
+       -18.7,
+       -1.0,
+       -18.7,
+       -2.852
+      ],
+      [
+       -17.7,
+       -1.0,
+       -17.7,
+       -2.481
+      ],
+      [
+       -16.7,
+       -1.0,
+       -16.7,
+       -2.0
+      ],
+      [
+       -15.7,
+       -1.0,
+       -15.7,
+       -1.519
+      ],
+      [
+       -14.7,
+       -1.0,
+       -14.7,
+       -1.148
+      ],
+      [
+       -13.7,
+       -1.0,
+       -13.7,
+       -1.0
+      ],
+      [
+       -12.7,
+       -1.0,
+       -12.7,
+       -1.0
+      ],
+      [
+       -11.7,
+       -1.0,
+       -11.7,
+       -1.0
+      ],
+      [
+       -10.7,
+       -1.0,
+       -10.7,
+       -1.0
+      ],
+      [
+       -9.7,
+       -1.0,
+       -9.7,
+       -1.0
+      ],
+      [
+       -8.7,
+       -1.0,
+       -8.7,
+       -1.0
+      ],
+      [
+       -7.7,
+       -1.0,
+       -7.7,
+       -1.0
+      ]
+     ]
+    },
+    {
+     "at_mm": 1.65,
+     "surface": "Subcutaneous tissue",
+     "id": "fat",
+     "kind": "compress",
+     "layer_kind": "fat",
+     "depth_mm": 1.0,
+     "radius_mm": 5.0,
+     "decay_mm": 3.0,
+     "spring_back": null,
+     "pop": false,
+     "relax_mm": 0.0,
+     "target_fascia": false,
+     "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
+     "point_box": [
+      -19.7,
+      0.0,
+      -2.596
+     ],
+     "layers_moved": [
+      "fat",
+      "fat_deep"
+     ],
+     "t_contact": 0.0425,
+     "t_pop": null,
+     "t_settled": null,
+     "residual_mm": 0.0,
+     "note": "drawn subcutaneous tissue (the lip zone and the zone under it, fat and fat_deep): pressed while the tip is in it",
+     "to_mm": 9.7,
+     "t_end": 0.2497
+    },
+    {
+     "at_mm": 9.75,
+     "surface": "Fascia over the armpit (axillary fascia; constructed from published anatomy on the fascia sheets of the source)",
+     "id": "axillary_fascia",
+     "kind": "tent then pop",
+     "layer_kind": "fascia",
+     "depth_mm": 1.2,
+     "radius_mm": 4.0,
+     "decay_mm": 3.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 2.0,
+     "target_fascia": false,
+     "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back",
+     "point_box": [
+      -19.699,
+      0.0,
+      -10.696
+     ],
+     "layers_moved": [
+      "axillary_fascia"
+     ],
+     "t_contact": 0.251,
+     "t_pop": 0.2819,
+     "t_settled": 0.3333,
+     "residual_mm": 0.36,
+     "note": "constructed layer",
+     "interface": "AXF",
+     "interface_match_mm": 0.04,
+     "section_profile_at_peak": [
+      [
+       -27.7,
+       -5.992,
+       -27.699,
+       -5.992
+      ],
+      [
+       -26.7,
+       -6.297,
+       -26.699,
+       -6.297
+      ],
+      [
+       -25.7,
+       -6.653,
+       -25.699,
+       -6.653
+      ],
+      [
+       -24.7,
+       -7.376,
+       -24.699,
+       -7.376
+      ],
+      [
+       -23.7,
+       -7.982,
+       -23.699,
+       -7.982
+      ],
+      [
+       -22.7,
+       -8.641,
+       -22.699,
+       -8.829
+      ],
+      [
+       -21.7,
+       -9.328,
+       -21.699,
+       -9.928
+      ],
+      [
+       -20.7,
+       -10.011,
+       -20.699,
+       -11.023
+      ],
+      [
+       -19.7,
+       -10.654,
+       -19.699,
+       -11.854
+      ],
+      [
+       -18.7,
+       -11.229,
+       -18.699,
+       -12.242
+      ],
+      [
+       -17.7,
+       -11.715,
+       -17.699,
+       -12.315
+      ],
+      [
+       -16.7,
+       -12.103,
+       -16.699,
+       -12.29
+      ],
+      [
+       -15.7,
+       -12.397,
+       -15.699,
+       -12.397
+      ],
+      [
+       -14.7,
+       -12.608,
+       -14.699,
+       -12.608
+      ],
+      [
+       -13.7,
+       -12.749,
+       -13.699,
+       -12.749
+      ],
+      [
+       -12.7,
+       -12.833,
+       -12.699,
+       -12.833
+      ],
+      [
+       -11.7,
+       -12.876,
+       -11.699,
+       -12.876
+      ]
+     ]
+    },
+    {
+     "at_mm": 10.25,
+     "surface": "Fat of the armpit (drawn)",
+     "id": "axfat",
+     "kind": "compress",
+     "layer_kind": "fat",
+     "depth_mm": 1.0,
+     "radius_mm": 5.0,
+     "decay_mm": 3.0,
+     "spring_back": null,
+     "pop": false,
+     "relax_mm": 0.0,
+     "target_fascia": false,
+     "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
+     "point_box": [
+      -19.699,
+      0.0,
+      -11.196
+     ],
+     "layers_moved": [
+      "axfat"
+     ],
+     "t_contact": 0.2638,
+     "t_pop": null,
+     "t_settled": null,
+     "residual_mm": 0.0,
+     "to_mm": 30.15,
+     "t_end": 0.7761,
+     "note": "drawn fat of the armpit (under the fascia over the armpit, over the deep fascia of the arm): pressed ahead of the tip and round the shaft while the tip runs through it"
+    },
+    {
+     "at_mm": 10.4,
+     "surface": "Brachial fascia",
+     "id": "brachial_fascia_r",
+     "kind": "tent then pop",
+     "layer_kind": "fascia",
+     "depth_mm": 1.2,
+     "radius_mm": 4.0,
+     "decay_mm": 3.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 2.0,
+     "target_fascia": false,
+     "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back",
+     "point_box": [
+      -19.699,
+      0.0,
+      -11.346
+     ],
+     "layers_moved": [
+      "brachial_fascia_r"
+     ],
+     "t_contact": 0.2677,
+     "t_pop": 0.2986,
+     "t_settled": 0.3501,
+     "residual_mm": 0.36,
+     "note": "real sheet of the source",
+     "interface": "AXFb",
+     "interface_match_mm": 0.19,
+     "section_profile_at_peak": [
+      [
+       -27.7,
+       -5.992,
+       -27.699,
+       -5.992
+      ],
+      [
+       -26.7,
+       -6.297,
+       -26.699,
+       -6.297
+      ],
+      [
+       -25.7,
+       -6.653,
+       -25.699,
+       -6.653
+      ],
+      [
+       -24.7,
+       -7.377,
+       -24.699,
+       -7.377
+      ],
+      [
+       -23.7,
+       -8.135,
+       -23.699,
+       -8.135
+      ],
+      [
+       -22.7,
+       -9.141,
+       -22.699,
+       -9.329
+      ],
+      [
+       -21.7,
+       -9.828,
+       -21.699,
+       -10.428
+      ],
+      [
+       -20.7,
+       -10.511,
+       -20.699,
+       -11.523
+      ],
+      [
+       -19.7,
+       -11.154,
+       -19.699,
+       -12.354
+      ],
+      [
+       -18.7,
+       -11.729,
+       -18.699,
+       -12.742
+      ],
+      [
+       -17.7,
+       -12.215,
+       -17.699,
+       -12.815
+      ],
+      [
+       -16.7,
+       -12.603,
+       -16.699,
+       -12.79
+      ],
+      [
+       -15.7,
+       -12.897,
+       -15.699,
+       -12.897
+      ],
+      [
+       -14.7,
+       -13.108,
+       -14.699,
+       -13.108
+      ],
+      [
+       -13.7,
+       -13.249,
+       -13.699,
+       -13.249
+      ],
+      [
+       -12.7,
+       -13.333,
+       -12.699,
+       -13.333
+      ],
+      [
+       -11.7,
+       -13.376,
+       -11.699,
+       -13.376
+      ]
+     ]
+    },
+    {
+     "at_mm": 30.2,
+     "surface": "Deep fascia of the arm (constructed from published anatomy: investing the muscles)",
+     "id": "deep_fascia",
+     "kind": "tent then pop",
+     "layer_kind": "fascia",
+     "depth_mm": 1.2,
+     "radius_mm": 4.0,
+     "decay_mm": 3.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 2.0,
+     "target_fascia": false,
+     "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back",
+     "point_box": [
+      -19.697,
+      0.0,
+      -31.146
+     ],
+     "layers_moved": [
+      "deep_fascia"
+     ],
+     "t_contact": 0.7773,
+     "t_pop": 0.8082,
+     "t_settled": 0.8597,
+     "residual_mm": 0.36,
+     "note": "constructed layer",
+     "interface": "DF",
+     "interface_match_mm": 0.0,
+     "section_profile_at_peak": [
+      [
+       -27.7,
+       -6.072,
+       -27.697,
+       -6.072
+      ],
+      [
+       -26.7,
+       -6.304,
+       -26.697,
+       -6.304
+      ],
+      [
+       -25.7,
+       -6.704,
+       -25.697,
+       -6.704
+      ],
+      [
+       -24.7,
+       -7.633,
+       -24.697,
+       -7.633
+      ],
+      [
+       -23.7,
+       -9.167,
+       -23.697,
+       -9.167
+      ],
+      [
+       -22.7,
+       -13.11,
+       -22.697,
+       -13.298
+      ],
+      [
+       -21.7,
+       -17.653,
+       -21.697,
+       -18.253
+      ],
+      [
+       -20.7,
+       -22.199,
+       -20.697,
+       -23.211
+      ],
+      [
+       -19.7,
+       -31.144,
+       -19.697,
+       -32.344
+      ],
+      [
+       -18.7,
+       -30.997,
+       -18.697,
+       -32.01
+      ],
+      [
+       -17.7,
+       -31.398,
+       -17.697,
+       -31.998
+      ],
+      [
+       -16.7,
+       -33.955,
+       -16.697,
+       -34.142
+      ],
+      [
+       -15.7,
+       -37.466,
+       -15.697,
+       -37.466
+      ],
+      [
+       -14.7,
+       -37.017,
+       -14.697,
+       -37.017
+      ],
+      [
+       -13.7,
+       -35.308,
+       -13.697,
+       -35.308
+      ],
+      [
+       -12.7,
+       -31.591,
+       -12.697,
+       -31.591
+      ],
+      [
+       -11.7,
+       -30.815,
+       -11.697,
+       -30.815
+      ]
+     ]
+    },
+    {
+     "at_mm": 30.52,
+     "surface": "Short head of biceps brachii, right",
+     "id": "short_head_of_biceps_brachii_r",
+     "kind": "tent then pop",
+     "layer_kind": "muscle",
+     "depth_mm": 0.8,
+     "radius_mm": 3.0,
+     "decay_mm": 2.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 2.0,
+     "target_fascia": false,
+     "words": "the muscle surface tents a little ahead of the tip, then gives",
+     "point_box": [
+      -19.697,
+      0.0,
+      -31.466
+     ],
+     "layers_moved": [
+      "short_head_of_biceps_brachii_r",
+      "biceps_short"
+     ],
+     "t_contact": 0.7856,
+     "t_pop": 0.8062,
+     "t_settled": 0.8577,
+     "residual_mm": 0.24,
+     "note": "surface of the real muscle (its epimysium)",
+     "interface": "DFb",
+     "interface_match_mm": 0.28,
+     "section_profile_at_peak": [
+      [
+       -25.7,
+       -7.315,
+       -25.697,
+       -7.315
+      ],
+      [
+       -24.7,
+       -8.244,
+       -24.697,
+       -8.244
+      ],
+      [
+       -23.7,
+       -9.777,
+       -23.697,
+       -9.777
+      ],
+      [
+       -22.7,
+       -13.72,
+       -22.697,
+       -13.72
+      ],
+      [
+       -21.7,
+       -18.261,
+       -21.697,
+       -18.469
+      ],
+      [
+       -20.7,
+       -22.805,
+       -20.697,
+       -23.398
+      ],
+      [
+       -19.7,
+       -31.747,
+       -19.697,
+       -32.547
+      ],
+      [
+       -18.7,
+       -31.596,
+       -18.697,
+       -32.189
+      ],
+      [
+       -17.7,
+       -31.993,
+       -17.697,
+       -32.201
+      ],
+      [
+       -16.7,
+       -34.546,
+       -16.697,
+       -34.546
+      ],
+      [
+       -15.7,
+       -38.054,
+       -15.697,
+       -38.054
+      ],
+      [
+       -14.7,
+       -37.603,
+       -14.697,
+       -37.603
+      ],
+      [
+       -13.7,
+       -35.894,
+       -13.697,
+       -35.894
+      ]
+     ]
+    },
+    {
+     "at_mm": 37.91,
+     "surface": "Deep surface of biceps (the fascia on the deep surface of the short head; constructed from published anatomy)",
+     "id": "biceps_short_head_epimysium_constructed_r",
+     "kind": "tent then pop",
+     "layer_kind": "sheath",
+     "depth_mm": 0.6,
+     "radius_mm": 4.0,
+     "decay_mm": 2.0,
+     "spring_back": 0.6,
+     "pop": true,
+     "relax_mm": 0.3,
+     "target_fascia": true,
+     "words": "the fascia on the deep surface of biceps tents ahead of the tip, then the tip pops through into the plane between biceps and coracobrachialis, where the nerve lies. This is the pop at the target: draw it clearly",
+     "point_box": [
+      -19.696,
+      0.0,
+      -38.856
+     ],
+     "layers_moved": [
+      "biceps_short_head_epimysium_constructed_r",
+      "bic_epi",
+      "short_head_of_biceps_brachii_r",
+      "biceps_short",
+      "deep"
+     ],
+     "t_contact": 0.9758,
+     "t_pop": 0.9912,
+     "t_settled": 0.999,
+     "residual_mm": 0.24,
+     "lead_in_mm": 0.94,
+     "interface": "BIC",
+     "section_profile_at_peak": [
+      [
+       -27.7,
+       -38.945,
+       -27.696,
+       -38.945
+      ],
+      [
+       -26.7,
+       -39.556,
+       -26.696,
+       -39.556
+      ],
+      [
+       -25.7,
+       -39.926,
+       -25.696,
+       -39.926
+      ],
+      [
+       -24.7,
+       -40.137,
+       -24.696,
+       -40.137
+      ],
+      [
+       -23.7,
+       -40.214,
+       -23.696,
+       -40.214
+      ],
+      [
+       -22.7,
+       -40.136,
+       -22.696,
+       -40.23
+      ],
+      [
+       -21.7,
+       -39.89,
+       -21.696,
+       -40.19
+      ],
+      [
+       -20.7,
+       -39.55,
+       -20.696,
+       -40.057
+      ],
+      [
+       -19.7,
+       -39.298,
+       -19.696,
+       -39.898
+      ],
+      [
+       -18.7,
+       -38.875,
+       -18.696,
+       -39.381
+      ],
+      [
+       -17.7,
+       -38.338,
+       -17.696,
+       -38.638
+      ],
+      [
+       -16.7,
+       -37.973,
+       -16.696,
+       -38.066
+      ],
+      [
+       -15.7,
+       -38.053,
+       -15.696,
+       -38.053
+      ],
+      [
+       -14.7,
+       -37.603,
+       -14.696,
+       -37.603
+      ],
+      [
+       -13.7,
+       -37.223,
+       -13.696,
+       -37.223
+      ],
+      [
+       -12.7,
+       -36.771,
+       -12.696,
+       -36.771
+      ],
+      [
+       -11.7,
+       -36.53,
+       -11.696,
+       -36.53
+      ]
+     ],
+     "note": "constructed layer (constructed from published anatomy: the fascia on the deep surface of the short head of biceps); the dent has the radius of a sheath; its depth is fitted to the short run left to the tip"
+    }
+   ]
+  }
+ ],
+ "target_marked_by": "docs/nora2-ai/cutaway/indent_target_ul_cut_11.py (fix round 11 December): the target pop is the constructed fascia on the deep surface of the short head of biceps (dent of a sheath, timing fitted so that the pop and the settling fall before the end of the needle travel); the muscle tent and pop at the entry into biceps and the fascia tents of the fascia over the armpit and the deep fascia of the arm are as indent_ul_cut_04.py writes them; the subcutaneous compress covers both subcutaneous zones and the fat of the armpit is pressed too (the nerve lies between biceps and coracobrachialis: musculocutaneous.html); figure choice, illustrative"
+}

@@ -1,0 +1,608 @@
+{
+ "about": "Figure words for the cutaway tissue block \"ul-cut-19-suprascapular-posterior\", copied from docs/nora2-ai/cutaway/defs-ul-cut-19-suprascapular-posterior.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-ul-cut-19-suprascapular-posterior.json",
+ "source_sha256_16": "e5035a76c4a0d310",
+ "blocks": [
+  {
+   "id": "ul-cut-19-suprascapular-posterior",
+   "page": "suprascapular.html",
+   "block": "Suprascapular nerve block",
+   "population": "adult",
+   "variant": "Posterior approach: floor of the supraspinous fossa, beneath the fascia of supraspinatus [R3].",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "patient_still": {
+    "position": "Drawn: sitting, seen from behind. Both positions are described: the description followed on the page has the patient prone with a pillow under the chest [R3]; other studies sit the patient [R39]. The still shows the adult surface as it is: standing in the anatomical position, arm at the side, not posed.",
+    "caption": "Drawn: patient sitting, seen from behind (right shoulder). Both positions are described: prone in the description followed here, sitting in other studies. Probe over the supraspinous fossa, just above the spine of the scapula. Surface not posed. Illustrative.",
+    "probe": {
+     "site": "Over the right supraspinous fossa, just above the spine of the scapula",
+     "orientation": "Parallel to the spine of the scapula, in a coronal plane tilted slightly forwards [R3] (15 degrees drawn; the amount is not stated)",
+     "src": [
+      "R3",
+      "LEAD"
+     ]
+    }
+   },
+   "box": {
+    "where": "A block of the top of the right shoulder over the supraspinous fossa, cut on the plane of the probe down to the bony floor of the fossa. The front face is the scan plane with the in-plane needle from the medial end; the kept tissue lies behind it, as far as the spine of the scapula. Medial is towards the neck, lateral towards the acromion, skin on top. Layers closed up; not to scale.",
+    "style": "stepped",
+    "why": "The teaching point is a stack: trapezius, then supraspinatus, then its fascia, then bone, with the nerve and the artery on the bone under the fascia. At the lateral end each soft layer is cut back further than the one beneath it, down to the floor of the fossa."
+   },
+   "layers": [
+    {
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "site atlas skin (adult body surface)",
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "outer surface from the source, carried down with the layers beneath it (closed up); thickness drawn (1.6 mm, illustrative)",
+     "show": "label"
+    },
+    {
+     "name": "Subcutaneous tissue",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "drawn between the skin and trapezius. Closed up: 3.8 mm under the probe, thinned from the 19.6 mm the source model leaves there (to 19 per cent), so that the nerve lies 35.0 mm under the probe (the page: median 35 mm [R1])",
+     "show": "label"
+    },
+    {
+     "name": "Fascia over trapezius",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "named by the page's player, no reference: drawn as a thin sheet (0.5 mm) on the real surface of trapezius; named in the key only",
+     "show": "key"
+    },
+    {
+     "name": "Trapezius",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "Transverse part of trapezius muscle.r (fibre library)",
+     "number": null,
+     "src": [
+      "R3"
+     ],
+     "note": "the transverse (middle) part covers the fossa in this model; real geometry with its fibre field. Closed up: lowered 6.7 mm under the probe onto supraspinatus (the source leaves 8.6 mm between them there)",
+     "show": "label"
+    },
+    {
+     "name": "Supraspinous fascia (over supraspinatus)",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "gray1918",
+      "PLAYER"
+     ],
+     "note": "constructed from published anatomy [gray1918]: the fascia that covers supraspinatus and completes its compartment; drawn as the thin plane left between trapezius and supraspinatus after closing up; key only",
+     "show": "key"
+    },
+    {
+     "name": "Supraspinatus",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "right supraspinatus",
+     "number": null,
+     "src": [
+      "R3"
+     ],
+     "note": "fills the fossa beneath trapezius; real geometry with its fibre field. Closed up: moved 0.7 mm towards the bone under the probe (the source leaves 0.0 mm beneath it there); a canal 5.0 mm high is left beneath it along the nerve",
+     "show": "label"
+    },
+    {
+     "name": "Fascia of supraspinatus",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "R3",
+      "duparc2010",
+      "alredouan2021"
+     ],
+     "note": "constructed from published anatomy: the fascia over the nerve between the two notches [duparc2010, alredouan2021]; the bright line just above the bone on the scan [R3]; drawn 0.6 mm thick on the deep surface of supraspinatus. The target layer: the needle pops through it",
+     "show": "label"
+    },
+    {
+     "name": "Fat round the nerve beneath the fascia",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "duparc2010",
+      "alredouan2021"
+     ],
+     "note": "constructed from published anatomy: the nerve runs between the bone and the fascia, surrounded by fat [duparc2010], in a canal between the two notches [alredouan2021]; key only",
+     "show": "key"
+    },
+    {
+     "name": "Suprascapular nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "Suprascapular nerve (corrected path of the upper limb pack)",
+     "number": null,
+     "src": [
+      "R3",
+      "aktekin2003"
+     ],
+     "note": "on the bone beneath the fascia; a closed tube 2.2 mm across [aktekin2003] with illustrative fascicles, round the corrected centre line, seated on the floor of the fossa (figure choice); drawn as far as the spinoglenoid notch",
+     "show": "label"
+    },
+    {
+     "name": "Suprascapular artery",
+     "kind": "artery",
+     "in_data": true,
+     "data_name": "Suprascapular artery (corrected path of the upper limb pack)",
+     "number": null,
+     "src": [
+      "R3",
+      "R10",
+      "aktekin2003"
+     ],
+     "note": "beside the nerve beneath the fascia [R3]; a closed tube 2.2 mm across [aktekin2003] round the corrected centre line, seated on the floor of the fossa; medial of the nerve at this level in this model (the side is from the source model, and a second 3D anatomy model agrees; no paper read gives it)",
+     "show": "label"
+    },
+    {
+     "name": "Suprascapular vein",
+     "kind": "vein",
+     "in_data": true,
+     "data_name": "Suprascapular vein (corrected path of the upper limb pack)",
+     "number": null,
+     "src": [
+      "aktekin2003"
+     ],
+     "note": "a closed tube 2.6 mm across [aktekin2003] round the corrected centre line, seated on the floor on the lateral side of the nerve (figure choice: the corrected line of the model runs along the nerve itself); key only",
+     "show": "key"
+    },
+    {
+     "name": "Floor of the supraspinous fossa (scapula)",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "right scapula",
+     "number": null,
+     "src": [
+      "R3"
+     ],
+     "note": "the needle rests on it; the spine of the scapula stands behind the scan plane as the back wall of the block",
+     "show": "label"
+    },
+    {
+     "name": "Suprascapular notch and transverse scapular ligament",
+     "kind": "ligament",
+     "in_data": true,
+     "data_name": "Superior transverse scapular ligament",
+     "number": null,
+     "src": [
+      "PAGE",
+      "R3",
+      "R10"
+     ],
+     "note": "not the target ('do not chase the notch' [R3]) and not in this block: the notch lies in front of the scan plane, outside the kept tissue; named in the key and the caption words only",
+     "show": "key"
+    }
+   ],
+   "target": {
+    "name": "Suprascapular nerve on the floor of the supraspinous fossa",
+    "where": "between the fascia of supraspinatus and the bone, beside the suprascapular artery, between the suprascapular notch and the spinoglenoid notch",
+    "src": [
+     "R3"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle",
+     "approach": "in-plane",
+     "from": "medial end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous fat",
+      "Fascia over trapezius",
+      "Trapezius",
+      "Supraspinatus",
+      "Deep fascia of supraspinatus"
+     ],
+     "endpoint": "Tip through the fascia of supraspinatus, resting on the floor of the fossa [R3], short of the artery. In this block the artery lies medial of the nerve, on the side the needle comes from, as in the source model; the needle stops on the floor before it and crosses neither vessel: the tip stands 2.2 mm from the wall of the artery, 7.6 mm from the nerve and 10.9 mm from the vein (model geometry, not measurements). The local anaesthetic spreads from there beneath the fascia, along the floor, past the artery towards the nerve. In one series the needle travelled a mean 30.6 mm at 38.7 degrees [R38]; here it is drawn 46 mm long, 35 degrees from the perpendicular to the skin.",
+     "src": [
+      "R3",
+      "R38",
+      "PLAYER"
+     ],
+     "role": "default",
+     "through_note": "the builder checks the drawn layers and the real muscles the needle crosses, in order: skin, subcutaneous tissue, the fascia over trapezius, trapezius, the supraspinous fascia, supraspinatus, the fascia of supraspinatus, then the fat round the nerve on the bone",
+     "indentation": {
+      "tag": "illustrative",
+      "status": "specified in the data (the skin dimple, the pressing of the subcutaneous tissue, the tenting and pop of each muscle surface and fascia, the target pop at the fascia of supraspinatus marked); whether it is drawn depends on the viewer version (indentation drawing was being added to assets/cutaway3d.js on 18 December 2026)",
+      "data": "media/model3d/cutaway/ul-cut-19-suprascapular-posterior.indentation.json (written by docs/nora2-ai/cutaway/indent_ul_cut_04.py, the target marked by docs/nora2-ai/cutaway/indent_target_ul_cut_19.py)",
+      "source": "the 10 and 11 December dictum of Dr Mohanraj (needle indentation on every block); depths, radii and spring-back are figure choices",
+      "note": "no source measures tissue indentation for this block"
+     }
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic on the floor of the fossa",
+     "plane": "between the fascia of supraspinatus and the bone, spreading along the floor of the supraspinous fossa round the nerve",
+     "needle": "Needle",
+     "src": [
+      "R3"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Suprascapular artery",
+     "where": "beside the nerve beneath the fascia of supraspinatus [R3]; medial of the nerve at this level in this model",
+     "src": [
+      "R3",
+      "R10"
+     ]
+    },
+    {
+     "name": "Lung and pleura",
+     "where": "reached if the needle is walked into the suprascapular notch (classical technique); the floor of the fossa carries less risk of pneumothorax. Not in this block",
+     "src": [
+      "R3",
+      "R40"
+     ]
+    }
+   ],
+   "conflicts": [
+    "Patient position. Prone with a pillow under the chest [R3]; sitting in other studies [R39]. The still is drawn sitting, seen from behind (lead brief).",
+    "Target. Classical landmark technique: the suprascapular notch [R40, R41]. Ultrasound description followed here: the floor of the fossa, not the notch [R3].",
+    "Depth. Nerve at a median 35 mm in volunteers [R1]; needle depth mean 30.6 mm in patients with adhesive capsulitis [R38]; 'about 3.5 cm' in the page's player (no reference). The source model puts the nerve 48.6 mm under the probe; the block is closed up to 35.0 mm.",
+    "Vessels at the notch. The nerve passes under the superior transverse scapular ligament; the artery and vein usually pass over it, but they vary [yang2012, heins2025, sethy2025]; the notch is not in this block."
+   ],
+   "not_stated": [
+    "Operator side",
+    "Probe marker direction",
+    "Amount of forward tilt of the probe (15 degrees drawn)",
+    "Arm position",
+    "Which part of trapezius is crossed (the transverse part in this model)",
+    "Which side of the nerve the artery lies on in the fossa (medial in this model)",
+    "Needle entry distance and angle",
+    "Height of the space beneath the fascia (5.0 mm drawn)"
+   ],
+   "geometry_gaps": [
+    "Subcutaneous tissue (drawn)",
+    "Fascia over trapezius (drawn; no reference)",
+    "Fascia of supraspinatus and supraspinous fascia (constructed from published anatomy)",
+    "Sensory branches of the suprascapular nerve to the bursa, ligaments and capsule [R9] and the branches to supraspinatus (not drawn)",
+    "The course of the nerve and vessels beyond the spinoglenoid notch (not drawn: the lines of the model run through bone there)"
+   ],
+   "definition_id": "suprascapular-posterior",
+   "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
+   "plan_file": null,
+   "key_layers": {
+    "fat": "constructed thickness: drawn 3.9 mm under the probe (source model 19.3 mm), thinned so that the nerve lies at the published median depth of 35 mm [R1]; no muscle was thinned",
+    "trap_fascia": "drawn: named by the page's player, no reference; a thin sheet on the real surface of trapezius",
+    "ssp_plane": "constructed from published anatomy [gray1918]: the fascia on the surface of supraspinatus, drawn as the thin plane between trapezius and supraspinatus",
+    "ssp_fascia": "constructed from published anatomy [duparc2010, alredouan2021; the page [R3]]: the deep fascia of supraspinatus, a thin sheet on the deep surface of the muscle, over the nerve; the target layer",
+    "canal": "constructed from published anatomy [duparc2010, alredouan2021]: the fat round the nerve and vessels between the fascia and the bone; 5.0 mm high (figure choice)",
+    "nerve": "constructed from published anatomy on the corrected path: a closed tube 2.2 mm across [aktekin2003] with an epineurium and illustrative fascicles, seated on the bone",
+    "artery": "constructed: a closed tube 2.2 mm across [aktekin2003], seated on the bone on its own line, medial of the nerve at this level (the side is the source model's, and a second 3D anatomy model agrees; no paper read states it)",
+    "vein": "constructed: a closed tube 2.6 mm across [aktekin2003], seated on the bone on the lateral side of the nerve (figure choice: the model line runs along the nerve itself)",
+    "deep": "drawn: the tissue beneath the blade of the scapula; subscapularis and infraspinatus stand in it"
+   },
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous fat, drawn thin (constructed: about 4 mm here, about 20 mm in the model)",
+     "Trapezius",
+     "Supraspinatus",
+     "Deep fascia of supraspinatus over the nerve (constructed)",
+     "Suprascapular nerve",
+     "Suprascapular artery",
+     "Suprascapular vein",
+     "Scapula: floor of the supraspinous fossa",
+     "Needle tip: through the fascia, on the floor of the fossa, short of the artery",
+     "Local anaesthetic beneath the fascia, spreading along the floor to the nerve",
+     "Probe"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Suprascapular nerve",
+     "Suprascapular artery",
+     "Suprascapular vein",
+     "Supraspinatus",
+     "Trapezius",
+     "Local anaesthetic beneath the fascia, spreading along the floor to the nerve"
+    ],
+    "key_only": [
+     "Fascia over trapezius (drawn; no reference)",
+     "Fascia on the surface of supraspinatus (constructed)",
+     "Fat round the nerve (constructed)",
+     "Loose tissue round trapezius and round supraspinatus (drawn)",
+     "Infraspinatus",
+     "Subscapularis",
+     "Deltoid",
+     "Bursa of the shoulder",
+     "Capsule of the shoulder joint",
+     "Inferior transverse scapular (spinoglenoid) ligament",
+     "Left out (slivers at the edge of the block or meshes that do not close): glenoid labrum, capsule of the acromioclavicular joint, deltoid fascia"
+    ],
+    "anchors": {},
+    "anchors_note": "The nerve, the artery and the vein keep their scan-face anchors in the geometry.",
+    "first_six_note": "round two: the needle label is not among the six shown on a narrow screen, because the viewer sets it beside the needle shaft, over the block; the tour captions name the needle and its tip"
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin on top of the right shoulder, over the supraspinous fossa, just above the spine of the scapula.",
+     "cite": [
+      "R3",
+      "LEAD"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Subcutaneous fat, drawn thin (constructed): 3.9 mm here; the source model has 19.3 mm. It is thinned so that the nerve lies at the published median depth of 35 mm [R1]. No muscle was thinned.",
+     "cite": [
+      "R1",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Trapezius",
+     "caption": "Trapezius, the first muscle under the probe [R3].",
+     "cite": [
+      "R3"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Supraspinatus",
+     "caption": "Supraspinatus fills the fossa beneath trapezius [R3].",
+     "cite": [
+      "R3",
+      "gray1918"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Fascia of supraspinatus",
+     "caption": "The deep fascia of supraspinatus (constructed from published anatomy): the bright line just above the bone. The nerve lies beneath it [R3].",
+     "cite": [
+      "R3",
+      "duparc2010",
+      "alredouan2021"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Scapula",
+     "caption": "The floor of the supraspinous fossa: a bright concave line with shadow beneath it [R3]. The spine of the scapula stands behind. In front of the scan face the bare floor is left standing, so that the nerve is seen running along it.",
+     "cite": [
+      "R3"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Suprascapular nerve",
+     "caption": "The suprascapular nerve, the target: on the bone beneath the fascia, running along the floor of the fossa towards the spinoglenoid notch [R3].",
+     "cite": [
+      "R3",
+      "aktekin2003"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Suprascapular artery",
+     "caption": "The suprascapular artery beside the nerve; colour Doppler finds it [R3]. Drawn on the medial side of the nerve at this level, the side the needle comes from (the side is the source model's; no paper read states it).",
+     "cite": [
+      "R3",
+      "aktekin2003"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Suprascapular vein",
+     "caption": "The suprascapular vein on the other side of the nerve (constructed from published anatomy; its side is a figure choice).",
+     "cite": [
+      "aktekin2003"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Probe",
+     "caption": "Probe over the supraspinous fossa, parallel to and just above the spine of the scapula, tilted slightly forwards [R3].",
+     "cite": [
+      "R3",
+      "LEAD"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Needle, tip in Trapezius",
+     "caption": "The needle comes in plane from the medial end of the probe, through the skin and into trapezius [R3].",
+     "cite": [
+      "R3"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Needle, tip in Supraspinatus",
+     "caption": "Through supraspinatus towards the floor of the fossa [R3].",
+     "cite": [
+      "R3"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Needle at its endpoint",
+     "caption": "The tip is through the fascia of supraspinatus and rests on the floor of the fossa [R3], short of the artery. Do not chase the notch.",
+     "cite": [
+      "R3"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Local anaesthetic",
+     "caption": "Local anaesthetic spreads beneath the fascia along the floor of the fossa, towards the nerve [R3]. Spread is illustrative.",
+     "cite": [
+      "R3"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Whole block, free turning",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off. Nerve depth set to the published median of 35 mm; layers closed up; subcutaneous fat drawn thinner than the model.",
+     "cite": []
+    }
+   ],
+   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "key": [
+    "Solid: real model geometry.",
+    "Depth set to the published median; layers closed up. The nerve is drawn 35.0 mm under the probe, the published median of 35 mm [R1] (source model 48.4 mm). To reach that depth without thinning any muscle, the subcutaneous fat is drawn 3.9 mm thick under the probe; the source model has 19.3 mm there (constructed thickness). Supraspinatus was moved 1.1 mm, trapezius 6.3 mm and the skin 21.7 mm along the depth axis onto the layer beneath; every move was measured. Muscle thicknesses are as sourced. Other depths in this picture are not measurements.",
+    "Suprascapular nerve, the target: constructed from published anatomy on the corrected path of the model: a tube 2.2 mm across [aktekin2003] with illustrative fascicles, seated on the bone beneath the fascia. It is seen twice: cut on the scan face beside the needle tip, and running along the bare floor of the fossa in front of the scan face.",
+    "Suprascapular artery and vein: tubes 2.2 mm and 2.6 mm across [aktekin2003], seated on the bone beside the nerve. The artery is on its own line, medial of the nerve at this level (5.6 mm centre to centre in this model), on the side the needle comes from; the vein, whose line in the model runs along the nerve itself, is seated on the lateral side (figure choice). No paper read states the side; a second 3D anatomy model, checked on 18 December 2026, shows the artery against the nerve on its spine side and the vein on its other side between the two notches. The floor rises laterally, so the vein lies higher than the nerve. The three are drawn to 7 to 8 mm behind the scan plane, short of the spinoglenoid notch.",
+    "Constructed from published anatomy: the deep fascia of supraspinatus over the nerve (the target layer) and the fat round the nerve beneath it [duparc2010, alredouan2021; the page [R3]]; the fascia on the surface of supraspinatus, beneath trapezius [gray1918]. Where the model lays supraspinatus on the bone along the course of the nerve, the muscle is raised by up to 6.0 mm to leave the canal the sources describe.",
+    "Drawn to sourced relations, illustrative: skin thickness, the fascia over trapezius (the page's player; no reference), loose tissue round the muscles, the tissue beneath the blade of the scapula.",
+    "Not in this block: the suprascapular notch and the superior transverse scapular ligament, which lie in front of the block. There the nerve passes under the ligament and the artery and vein usually pass over it [yang2012, heins2025]. Not drawn: the branches of the nerve to supraspinatus and its articular branches to the acromioclavicular and shoulder joints [R9]. No source read gives their course at this level, and the thin branch curves of the model do not join the seated nerve.",
+    "In front of the scan face the floor of the fossa is left standing for 14 mm with the nerve, the artery and the vein running on it: every soft layer ends on the scan face, so the nerve is seen running along the bone and passing beneath the fascia of supraspinatus.",
+    "Needle, probe and local anaesthetic are drawn objects. The needle crosses skin, fat, trapezius and supraspinatus and neither vessel. Its tip rests on the floor of the fossa beneath the fascia, short of the artery: 2.2 mm from the wall of the artery, 7.6 mm from the nerve and 10.9 mm from the vein (model geometry, not measurements). The local anaesthetic is shown beneath the fascia, along the floor towards the nerve. No volume is shown.",
+    "Patient picture: drawn sitting, seen from behind. Both positions are described: prone in the description followed on the page [R3], sitting in other studies [R39]."
+   ],
+   "orientation": {
+    "side": "Top of the right shoulder, over the supraspinous fossa",
+    "faces": {
+     "u_plus": "Medial (towards the neck; the needle side)",
+     "u_minus": "Lateral (towards the acromion; the stepped end)",
+     "v_plus": "Posterior (towards the spine of the scapula)",
+     "v_minus": "Anterior (towards the suprascapular notch and the clavicle)",
+     "w_plus": "Skin",
+     "w_minus": "Deep (the blade of the scapula)"
+    },
+    "opening_view": "Three-quarter, from in front and slightly above: skin on top, the scan-plane face in front with the needle side (medial) on one side and the stepped lateral end on the other; in front of the scan face the bare floor of the fossa with the nerve running on it; the spine of the scapula is the back wall."
+   },
+   "real_vs_drawn": {
+    "real": [
+     "trapezius (transverse part)",
+     "supraspinatus",
+     "infraspinatus, subscapularis and deltoid (deep and at the edges, key only)",
+     "scapula with its spine and acromion, clavicle (cut by the box)",
+     "bursae, capsule and ligaments of the shoulder (key only)",
+     "suprascapular nerve (corrected centre line of the model, seated on the bone; tube of published size)"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous tissue",
+     "fascia over trapezius",
+     "loose tissue round the muscles",
+     "tissue beneath the scapula",
+     "fibre lines",
+     "needle, probe and deposit",
+     "needle indentation (in the data; the target pop marked)"
+    ],
+    "left_out": [
+     "suprascapular notch and superior transverse scapular ligament (in front of the block)",
+     "branches to supraspinatus and articular branches",
+     "the nerve and vessels beyond 7 to 8 mm behind the scan plane (spinoglenoid notch)",
+     "glenoid labrum (mesh does not close on the block grid)",
+     "slivers of the capsule of the acromioclavicular joint and of the deltoid fascia at the lateral end"
+    ],
+    "constructed": [
+     "deep fascia of supraspinatus over the nerve",
+     "fat round the nerve beneath the fascia",
+     "fascia on the surface of supraspinatus, beneath trapezius",
+     "nerve, artery and vein tubes at published size",
+     "vein seated on the lateral side of the nerve (figure choice: its model line runs along the nerve)",
+     "subcutaneous fat thickness (thinned to set the nerve at the published median depth)"
+    ],
+    "closed_up": [
+     "supraspinatus moved onto the bone, a canal left along the nerve",
+     "trapezius lowered onto supraspinatus",
+     "skin carried down; subcutaneous tissue thinned in proportion"
+    ]
+   },
+   "constructed": [
+    {
+     "name": "Fascia of supraspinatus over the nerve",
+     "tag": "constructed from published anatomy",
+     "description": "A sheet 0.6 mm thick on the deep surface of supraspinatus, carried on beyond the muscle borders from the nearest columns, so that the needle crosses supraspinatus and then this layer before its tip rests on the bone. Thickness is a figure choice.",
+     "sources": [
+      "Duparc F, Coquerel D, Ozeel J, Noyon M, Gerometta A, Michot C. Anatomical basis of the suprascapular nerve entrapment, and clinical relevance of the supraspinatus fascia. Surg Radiol Anat 2010;32:277-84, https://doi.org/10.1007/s00276-010-0631-7 (30 cadaver shoulders: a fascia between the suprascapular and spinoglenoid notches, complete in 29, the lateral extension of the supraspinatus fascia; the nerve runs between the bone and the fascia, surrounded by fat); abstract read on PubMed; not a page reference",
+      "Al-Redouan A, Holding K, Kachlik D. \"Suprascapular canal\": anatomical and topographical description and its clinical implication in entrapment syndrome. Ann Anat 2021;233:151593, https://doi.org/10.1016/j.aanat.2020.151593 (30 limbs: the canal between the two notches under supraspinatus, enclosed by the supraspinatus fascia; on average 13 mm wide and 25 mm between the notches); abstract read on PubMed; not a page reference",
+      "R3 (the page: the bright line just above the bone is the fascia of supraspinatus; the tip passes through it)"
+     ]
+    },
+    {
+     "name": "Fat round the nerve beneath the fascia (the suprascapular canal)",
+     "tag": "constructed from published anatomy",
+     "description": "The space between the constructed fascia and the bone along the course of the nerve, artery and vein between the two notches: 5.0 mm high, full height within 4.5 mm of a centre line and easing to nothing at 7.5 mm. Where the model leaves more room under supraspinatus the muscle was lowered; where the model lays the muscle on the bone along that course it was raised by up to 6.1 mm. Height and width are figure choices (the published canal averaged 13 mm wide; here the three lines lie up to 9 mm apart, so the drawn canal is wider on the scan face).",
+     "sources": [
+      "Duparc F, Coquerel D, Ozeel J, Noyon M, Gerometta A, Michot C. Anatomical basis of the suprascapular nerve entrapment, and clinical relevance of the supraspinatus fascia. Surg Radiol Anat 2010;32:277-84, https://doi.org/10.1007/s00276-010-0631-7 (30 cadaver shoulders: a fascia between the suprascapular and spinoglenoid notches, complete in 29, the lateral extension of the supraspinatus fascia; the nerve runs between the bone and the fascia, surrounded by fat); abstract read on PubMed; not a page reference",
+      "Al-Redouan A, Holding K, Kachlik D. \"Suprascapular canal\": anatomical and topographical description and its clinical implication in entrapment syndrome. Ann Anat 2021;233:151593, https://doi.org/10.1016/j.aanat.2020.151593 (30 limbs: the canal between the two notches under supraspinatus, enclosed by the supraspinatus fascia; on average 13 mm wide and 25 mm between the notches); abstract read on PubMed; not a page reference",
+      "Gray H. Anatomy of the Human Body, 20th ed. 1918, the muscles and fasciae of the shoulder (the supraspinatous fascia completes the osseofibrous case in which supraspinatus lies, thick medially and thinner laterally; supraspinatus arises from the medial two-thirds of the fossa and from that fascia): https://theodora.com/anatomy/the_muscles_and_fasciae_of_the_shoulder.html (public-domain text, read 18 Dec 2026), scan at https://archive.org/details/anatomyofhumanbo1918gray; not a page reference"
+     ]
+    },
+    {
+     "name": "Fascia on the surface of supraspinatus, beneath trapezius",
+     "tag": "constructed from published anatomy",
+     "description": "The thin plane between the deep surface of trapezius and the superficial surface of supraspinatus after closing up (1.0 mm where the two were brought together).",
+     "sources": [
+      "Gray H. Anatomy of the Human Body, 20th ed. 1918, the muscles and fasciae of the shoulder (the supraspinatous fascia completes the osseofibrous case in which supraspinatus lies, thick medially and thinner laterally; supraspinatus arises from the medial two-thirds of the fossa and from that fascia): https://theodora.com/anatomy/the_muscles_and_fasciae_of_the_shoulder.html (public-domain text, read 18 Dec 2026), scan at https://archive.org/details/anatomyofhumanbo1918gray; not a page reference"
+     ]
+    },
+    {
+     "name": "Suprascapular nerve tube",
+     "tag": "constructed from published anatomy (size and fascicles) on the corrected centre line",
+     "description": "A closed tube of radius 1.1 mm round the corrected centre line of the model, seated on the floor of the fossa clear of the bone and the muscle, with six illustrative fascicles (about a third of the cross-section).",
+     "sources": [
+      "Aktekin M, Demiryurek D, Bayramoglu A, Tuccar E. The significance of the neurovascular structures passing through the spinoglenoid notch. Saudi Med J 2003;24(9):933-5, PMID 12973471 (36 cadaver shoulders, external diameters at the spinoglenoid notch: vein 2.6 mm, artery 2.2 mm, nerve 2.2 mm); abstract read on PubMed; the drawn sizes, as in ul-cut-06 and ul-cut-08; not a page reference"
+     ]
+    },
+    {
+     "name": "Suprascapular artery and vein tubes",
+     "tag": "constructed from published anatomy (size) on the corrected centre lines",
+     "description": "Closed tubes of radius 1.1 mm (artery) and 1.3 mm (vein), seated on the floor of the fossa. The artery is on its own centre line, medial of the nerve at this level (5.6 mm centre to centre after seating; 4.7 mm in the source); the vein, whose source line runs along the nerve itself (0.8 mm medial), is seated on the lateral side of the nerve (figure choice). No paper read states the side of the vessels in the fossa; a second 3D anatomy model, checked on 18 December 2026, shows the artery against the nerve on its spine side and the vein on its other side between the two notches. One vein is drawn.",
+     "sources": [
+      "Aktekin M, Demiryurek D, Bayramoglu A, Tuccar E. The significance of the neurovascular structures passing through the spinoglenoid notch. Saudi Med J 2003;24(9):933-5, PMID 12973471 (36 cadaver shoulders, external diameters at the spinoglenoid notch: vein 2.6 mm, artery 2.2 mm, nerve 2.2 mm); abstract read on PubMed; the drawn sizes, as in ul-cut-06 and ul-cut-08; not a page reference",
+      "R3 (the page: the artery beneath the fascia, the nerve beside it)"
+     ]
+    }
+   ]
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-18",
+ "source_ids": {
+  "PAGE": "suprascapular.html, the page's own text where it carries no reference number",
+  "PLAYER": "the page's existing 3D player (fascia over trapezius; the thin plane between trapezius and supraspinatus; 'about 3.5 cm'); no reference",
+  "LEAD": "lead brief of 18 December 2026 for this figure: patient sitting, seen from behind; probe over the right supraspinous fossa, parallel to and just above the spine of the scapula, coronal-oblique, tilted slightly forwards; stepped cut-back; layers closed up inside the block where the source model leaves space that is not there in life; missing structures constructed from published anatomy",
+  "R1": "Siegenthaler A et al. Reg Anesth Pain Med 2012;37:325-8 (volunteers and cadavers; the nerve in the supraspinous fossa at a median depth of 35 mm, identified in 36%), page reference 1, https://doi.org/10.1097/AAP.0b013e3182409168",
+  "R3": "Peng PWH, Wiley MJ, Liang J, Bellingham GA. Can J Anaesth 2010;57:143-8 (case report and cadaver study: the target is the floor of the supraspinous fossa between the two notches; the bright line above the bone is the fascia of supraspinatus), page reference 3, https://doi.org/10.1007/s12630-009-9234-3",
+  "R9": "Laumonerie P et al. J Shoulder Elbow Surg 2019;28:1788-94 (cadaver study: sensory branches of the distal suprascapular nerve), page reference 9",
+  "R10": "Ebraheim NA et al. J Shoulder Elbow Surg 2011;20:e13-7 (cadaver study), page reference 10",
+  "R38": "Bae KH et al. Arch Phys Med Rehabil 2021;102:819-27 (RCT: needle depth mean 30.6 mm at 38.7 degrees for the posterior approach), page reference 38",
+  "R39": "Taskaynatan MA et al. Rheumatol Int 2012;32:2125-8 (observational; patient sitting), page reference 39",
+  "R40": "Dangoisse MJ, Wilson DJ, Glynn CJ. Acta Anaesthesiol Belg 1994;45:49-54 (the notch need not be found: solution on the floor of the supraspinous fossa), page reference 40",
+  "R41": "Meier G et al. Anaesthesist 2002;51:747-53 (modified technique), page reference 41",
+  "duparc2010": "Duparc F, Coquerel D, Ozeel J, Noyon M, Gerometta A, Michot C. Anatomical basis of the suprascapular nerve entrapment, and clinical relevance of the supraspinatus fascia. Surg Radiol Anat 2010;32:277-84, https://doi.org/10.1007/s00276-010-0631-7 (30 cadaver shoulders: a fascia between the suprascapular and spinoglenoid notches, complete in 29, the lateral extension of the supraspinatus fascia; the nerve runs between the bone and the fascia, surrounded by fat); abstract read on PubMed; not a page reference",
+  "alredouan2021": "Al-Redouan A, Holding K, Kachlik D. \"Suprascapular canal\": anatomical and topographical description and its clinical implication in entrapment syndrome. Ann Anat 2021;233:151593, https://doi.org/10.1016/j.aanat.2020.151593 (30 limbs: the canal between the two notches under supraspinatus, enclosed by the supraspinatus fascia; on average 13 mm wide and 25 mm between the notches); abstract read on PubMed; not a page reference",
+  "aktekin2003": "Aktekin M, Demiryurek D, Bayramoglu A, Tuccar E. The significance of the neurovascular structures passing through the spinoglenoid notch. Saudi Med J 2003;24(9):933-5, PMID 12973471 (36 cadaver shoulders, external diameters at the spinoglenoid notch: vein 2.6 mm, artery 2.2 mm, nerve 2.2 mm); abstract read on PubMed; the drawn sizes, as in ul-cut-06 and ul-cut-08; not a page reference",
+  "gray1918": "Gray H. Anatomy of the Human Body, 20th ed. 1918, the muscles and fasciae of the shoulder (the supraspinatous fascia completes the osseofibrous case in which supraspinatus lies, thick medially and thinner laterally; supraspinatus arises from the medial two-thirds of the fossa and from that fascia): https://theodora.com/anatomy/the_muscles_and_fasciae_of_the_shoulder.html (public-domain text, read 18 Dec 2026), scan at https://archive.org/details/anatomyofhumanbo1918gray; not a page reference",
+  "yang2012": "Yang HJ et al. Clin Anat 2012;25:359-65, https://doi.org/10.1002/ca.21248 (103 shoulders: the nerve under the superior transverse scapular ligament in all; all vessels over it in 59.4%, over and under in 29.7%, all under in 10.9%); abstract read on PubMed by the lead (shoulder audit of 18 December 2026); the notch is not in this block",
+  "heins2025": "Heins RJ et al. Surg Radiol Anat 2025;47:125, https://doi.org/10.1007/s00276-025-03635-7 (104 shoulders: the nerve beneath the superior transverse scapular ligament in 99%; the artery and vein vary); abstract read on PubMed; read for the variants only; not a page reference",
+  "sethy2025": "Sethy S et al. Cureus 2025;17(12):e99448, https://doi.org/10.7759/cureus.99448 (the artery above the ligament in 64 of 66 scapular regions, beneath it in 3%); abstract read on PubMed; read for the variants only; not a page reference"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
+}

@@ -1,0 +1,468 @@
+{
+ "about": "Needle indentation data for the cutaway tissue block \"ul-cut-12-intercostobrachial\": the skin dimple, the compression of the fat beneath it, and the tenting and pop of each fascial sheet, muscle surface and sheath the needle meets, timed on the needle progress the engine uses (setNeedle t, 0 at the skin, 1 at the endpoint; tip = entry + t (tip - entry)). Written by docs/nora2-ai/cutaway/indent_ul_cut_04.py from the built manifest. Illustrative: every depth, radius and timing is a figure choice; no source measures tissue indentation for this block. Draft for clinical sign-off; software output, not clinical validation.",
+ "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
+ "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
+ "manifest": "ul-cut-12-intercostobrachial.json",
+ "manifest_bin_sha256": "cff3939fc92144c04559c20d990369b8ac8a829324838afb744a215b440995d1",
+ "units": "mm, box frame (u along the probe, v across, w out of the skin)",
+ "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
+ "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+ "never_move": [
+  "bone",
+  "lung",
+  "deposit",
+  "probe"
+ ],
+ "kinds": {
+  "skin": {
+   "depth_mm": 2.0,
+   "radius_mm": 6.0,
+   "decay_mm": 8.0,
+   "spring_back": 0.7,
+   "relax_mm": 3.0,
+   "pop": true,
+   "words": "the skin dimples under the tip, then gives and springs most of the way back"
+  },
+  "fat": {
+   "depth_mm": 1.0,
+   "radius_mm": 5.0,
+   "decay_mm": 3.0,
+   "spring_back": null,
+   "relax_mm": 0.0,
+   "pop": false,
+   "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
+  },
+  "fascia": {
+   "depth_mm": 1.2,
+   "radius_mm": 4.0,
+   "decay_mm": 3.0,
+   "spring_back": 0.7,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+  },
+  "muscle": {
+   "depth_mm": 0.8,
+   "radius_mm": 3.0,
+   "decay_mm": 2.0,
+   "spring_back": 0.7,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the muscle surface tents a little ahead of the tip, then gives"
+  },
+  "sheath": {
+   "depth_mm": 1.5,
+   "radius_mm": 4.0,
+   "decay_mm": 2.0,
+   "spring_back": 0.6,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the sheath tents ahead of the tip, then the tip pops through into the space round the cords. This is the pop at the target: draw it clearly"
+  }
+ },
+ "needles": [
+  {
+   "id": "icbn",
+   "label": "Needle: on the conjoint tendon beside the intercostobrachial nerve",
+   "entry": [
+    -28.006,
+    0.0,
+    0.196
+   ],
+   "tip": [
+    -17.05,
+    0.0,
+    -9.813
+   ],
+   "length_mm": 14.84,
+   "direction": [
+    0.73829,
+    0.0,
+    -0.67448
+   ],
+   "events": [
+    {
+     "at_mm": 0.0,
+     "surface": "Skin",
+     "id": "skin",
+     "kind": "dimple",
+     "layer_kind": "skin",
+     "depth_mm": 2.0,
+     "radius_mm": 6.0,
+     "decay_mm": 8.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 3.0,
+     "target_fascia": false,
+     "words": "the skin dimples under the tip, then gives and springs most of the way back",
+     "point_box": [
+      -28.006,
+      0.0,
+      0.196
+     ],
+     "layers_moved": [
+      "skin",
+      "fat"
+     ],
+     "t_contact": 0.0,
+     "t_pop": 0.1348,
+     "t_settled": 0.3369,
+     "residual_mm": 0.6,
+     "note": "the skin dimples; the subcutaneous fat under the dimple is compressed (decay_mm)",
+     "interface": "S0",
+     "section_profile_at_peak": [
+      [
+       -40.01,
+       0.032,
+       -40.006,
+       0.032
+      ],
+      [
+       -39.01,
+       0.032,
+       -39.006,
+       0.032
+      ],
+      [
+       -38.01,
+       0.032,
+       -38.006,
+       0.032
+      ],
+      [
+       -37.01,
+       0.032,
+       -37.006,
+       0.032
+      ],
+      [
+       -36.01,
+       0.032,
+       -35.979,
+       0.007
+      ],
+      [
+       -35.01,
+       0.045,
+       -34.86,
+       -0.088
+      ],
+      [
+       -34.01,
+       0.062,
+       -33.67,
+       -0.245
+      ],
+      [
+       -33.01,
+       0.082,
+       -32.435,
+       -0.44
+      ],
+      [
+       -32.01,
+       0.104,
+       -31.181,
+       -0.649
+      ],
+      [
+       -31.01,
+       0.128,
+       -29.937,
+       -0.849
+      ],
+      [
+       -30.01,
+       0.152,
+       -28.728,
+       -1.016
+      ],
+      [
+       -29.01,
+       0.173,
+       -27.584,
+       -1.126
+      ],
+      [
+       -28.01,
+       0.19,
+       -26.529,
+       -1.158
+      ],
+      [
+       -27.01,
+       0.201,
+       -25.582,
+       -1.1
+      ],
+      [
+       -26.01,
+       0.204,
+       -24.721,
+       -0.969
+      ],
+      [
+       -25.01,
+       0.199,
+       -23.921,
+       -0.793
+      ],
+      [
+       -24.01,
+       0.186,
+       -23.154,
+       -0.593
+      ],
+      [
+       -23.01,
+       0.001,
+       -22.352,
+       -0.596
+      ],
+      [
+       -22.01,
+       -0.435,
+       -21.48,
+       -0.916
+      ],
+      [
+       -21.01,
+       -0.748,
+       -20.631,
+       -1.091
+      ],
+      [
+       -20.01,
+       -0.936,
+       -19.792,
+       -1.132
+      ],
+      [
+       -19.01,
+       -1.0,
+       -18.932,
+       -1.067
+      ],
+      [
+       -18.01,
+       -1.0,
+       -18.004,
+       -1.002
+      ],
+      [
+       -17.01,
+       -1.0,
+       -17.006,
+       -1.0
+      ],
+      [
+       -16.01,
+       -1.0,
+       -16.006,
+       -1.0
+      ]
+     ]
+    },
+    {
+     "at_mm": 2.4,
+     "surface": "Subcutaneous fat",
+     "id": "fat",
+     "kind": "compress",
+     "layer_kind": "fat",
+     "depth_mm": 1.0,
+     "radius_mm": 5.0,
+     "decay_mm": 3.0,
+     "spring_back": null,
+     "pop": false,
+     "relax_mm": 0.0,
+     "target_fascia": false,
+     "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
+     "point_box": [
+      -26.234,
+      0.0,
+      -1.423
+     ],
+     "layers_moved": [
+      "fat",
+      "fat_deep"
+     ],
+     "t_contact": 0.1617,
+     "t_pop": null,
+     "t_settled": null,
+     "residual_mm": 0.0,
+     "note": "drawn subcutaneous fat (the lip zone and the zone under it, fat and fat_deep): pressed while the tip is in it",
+     "to_mm": 11.9,
+     "t_end": 0.8019
+    },
+    {
+     "at_mm": 11.95,
+     "surface": "Axillary fascia (constructed from published anatomy)",
+     "id": "axillary_fascia",
+     "kind": "tent then pop",
+     "layer_kind": "sheath",
+     "depth_mm": 1.5,
+     "radius_mm": 4.0,
+     "decay_mm": 2.0,
+     "spring_back": 0.6,
+     "pop": true,
+     "relax_mm": 1.29,
+     "target_fascia": true,
+     "words": "the axillary fascia tents ahead of the tip, then the tip pops through into the plane on the conjoint tendon, where the intercostobrachial nerve lies. This is the pop at the target: draw it clearly",
+     "point_box": [
+      -19.183,
+      0.0,
+      -7.864
+     ],
+     "layers_moved": [
+      "axillary_fascia",
+      "fat_deep",
+      "axfat"
+     ],
+     "t_contact": 0.8053,
+     "t_pop": 0.9063,
+     "t_settled": 0.9933,
+     "residual_mm": 0.6,
+     "note": "constructed layer (constructed from published anatomy: the axillary fascia, the floor of the armpit; Gray 1918; Feigl 2018); the dent has the radius of a sheath; its depth is fitted to the short run left to the tip",
+     "interface": "AXF",
+     "interface_match_mm": 0.01,
+     "section_profile_at_peak": [
+      [
+       -27.18,
+       -6.769,
+       -27.183,
+       -6.769
+      ],
+      [
+       -26.18,
+       -6.774,
+       -26.182,
+       -6.775
+      ],
+      [
+       -25.18,
+       -6.796,
+       -25.083,
+       -6.888
+      ],
+      [
+       -24.18,
+       -6.812,
+       -23.869,
+       -7.099
+      ],
+      [
+       -23.18,
+       -6.966,
+       -22.644,
+       -7.459
+      ],
+      [
+       -22.18,
+       -7.28,
+       -21.462,
+       -7.939
+      ],
+      [
+       -21.18,
+       -7.539,
+       -20.284,
+       -8.36
+      ],
+      [
+       -20.18,
+       -7.735,
+       -19.138,
+       -8.689
+      ],
+      [
+       -19.18,
+       -7.853,
+       -18.076,
+       -8.865
+      ],
+      [
+       -18.18,
+       -7.873,
+       -17.158,
+       -8.81
+      ],
+      [
+       -17.18,
+       -7.797,
+       -16.387,
+       -8.524
+      ],
+      [
+       -16.18,
+       -7.553,
+       -15.734,
+       -7.964
+      ],
+      [
+       -15.18,
+       -7.324,
+       -15.039,
+       -7.455
+      ],
+      [
+       -14.18,
+       -7.462,
+       -14.162,
+       -7.482
+      ],
+      [
+       -13.18,
+       -7.737,
+       -13.183,
+       -7.737
+      ],
+      [
+       -12.18,
+       -7.888,
+       -12.183,
+       -7.888
+      ],
+      [
+       -11.18,
+       -7.962,
+       -11.183,
+       -7.962
+      ]
+     ],
+     "lead_in_mm": 2.89
+    },
+    {
+     "at_mm": 12.75,
+     "surface": "Subfascial axillary space (drawn fat)",
+     "id": "axfat",
+     "kind": "compress",
+     "layer_kind": "fat",
+     "depth_mm": 1.0,
+     "radius_mm": 5.0,
+     "decay_mm": 3.0,
+     "spring_back": null,
+     "pop": false,
+     "relax_mm": 0.0,
+     "target_fascia": false,
+     "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
+     "point_box": [
+      -18.593,
+      0.0,
+      -8.404
+     ],
+     "layers_moved": [
+      "axfat"
+     ],
+     "t_contact": 0.8592,
+     "t_pop": null,
+     "t_settled": null,
+     "residual_mm": 0.0,
+     "to_mm": 14.8,
+     "t_end": 0.9973,
+     "note": "drawn fat under the axillary fascia (the subfascial axillary space), over the conjoint tendon: pressed ahead of the tip and round the shaft while the tip runs through it"
+    }
+   ]
+  }
+ ],
+ "target_marked_by": "docs/nora2-ai/cutaway/indent_target_ul_cut_12.py (11 December): the target pop is the constructed axillary fascia (dent of a sheath, timing fitted so that the pop and the settling fall before the end of the needle travel); the skin dimple is as indent_ul_cut_04.py writes it; the subcutaneous compress covers both subcutaneous zones and the fat under the axillary fascia is pressed too (the nerve lies beneath the axillary fascia on the conjoint tendon: intercostobrachial.html); figure choice, illustrative"
+}

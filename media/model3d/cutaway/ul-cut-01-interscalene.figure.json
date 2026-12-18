@@ -1,0 +1,691 @@
+{
+ "about": "Figure words for the cutaway tissue block \"ul-cut-01-interscalene\", copied from docs/nora2-ai/cutaway/defs-ul-cut-01-interscalene.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-ul-cut-01-interscalene.json",
+ "source_sha256_16": "49360b1d502939df",
+ "blocks": [
+  {
+   "id": "ul-cut-01-interscalene",
+   "page": "interscalene.html",
+   "block": "Interscalene brachial plexus block",
+   "population": "adult",
+   "variant": "Posterior in-plane approach at the cricoid (C6) level, with both sourced endpoints shown as two named needles: inside the sheath between C5 and C6, and outside the sheath 4 mm lateral to it. The only picture needed for this page.",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "patient_still": {
+    "position": "Not stated in the sources read for this block (candidate from a related block, SCUT: semi-lateral, affected side uppermost [sivashanmugam2021]; needs his decision). Shown: an adult body surface read as supine, head not turned (the surface cannot be posed).",
+    "probe": {
+     "site": "Side of the neck at the level of the cricoid cartilage (C6), lateral to the carotid artery, over the interscalene groove behind the lateral border of sternocleidomastoid",
+     "orientation": "Transverse (axial) across the neck",
+     "src": [
+      "R3",
+      "buyukgebiz2025",
+      "PLAYER"
+     ]
+    },
+    "body": "media/model3d/cutaway/body-adult: the site atlas skin (adult body surface), cropped to the head, neck, shoulders and upper trunk; the head is pushed out of the picture",
+    "caption": "Adult (illustrative body surface). Probe at the level of the cricoid cartilage over the interscalene groove; position illustrative."
+   },
+   "box": {
+    "where": "A slab of the right side of the neck at the cricoid (C6) level, running 20 mm caudally (the C5 and C6 roots to the start of the superior trunk) and 48 mm deep, into the body of C6, cut transversely under the probe. The cranial cut face is the scan plane, seen from the head end: the carotid side (anteromedial) on the left, the needle side (posterolateral) on the right, skin on top. The needle enters at the posterolateral end of the probe and crosses the middle scalene to the groove.",
+    "style": "box",
+    "why": "The teaching point is nerve roots in a groove between two muscles under two fascial sheets, with the needle crossing one muscle to reach them. Bone (the C6 transverse process) is only the floor."
+   },
+   "layers": [
+    {
+     "number": 1,
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "body surface (media/model3d skin2)",
+     "show": "label",
+     "note": "surface real (adult model); thickness drawn, illustrative",
+     "src": [
+      "PAGE"
+     ]
+    },
+    {
+     "number": 2,
+     "name": "Subcutaneous tissue",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "show": "label",
+     "note": "drawn between the skin and the investing layer; platysma and the external jugular vein lie in it",
+     "src": [
+      "PLAYER"
+     ]
+    },
+    {
+     "number": 3,
+     "name": "Platysma",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "platysma_r",
+     "show": "label",
+     "note": "thin sheet in the subcutaneous layer; fibre field approximate (ul fibre manifest)",
+     "src": [
+      "PLAYER"
+     ]
+    },
+    {
+     "number": 4,
+     "name": "Investing layer of the deep cervical fascia",
+     "kind": "fascia",
+     "in_data": true,
+     "data_name": "superficial_investing_cervical_fascia_r",
+     "show": "label",
+     "note": "Z-Anatomy sheet (no thickness); the first fascial layer the needle crosses",
+     "src": [
+      "PAGE",
+      "PLAYER"
+     ]
+    },
+    {
+     "number": 5,
+     "name": "Sternocleidomastoid",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "sternocleidomastoid_muscle_r",
+     "show": "label",
+     "note": "anteromedial; the roots lie beneath its lateral edge; not crossed by the needle",
+     "src": [
+      "PAGE",
+      "R25"
+     ]
+    },
+    {
+     "number": 6,
+     "name": "Fat of the posterior triangle",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "show": "label",
+     "note": "drawn as one continuous layer between the investing fascia sheet and the deep muscles; sternocleidomastoid, the strap muscles and the great vessels stand in it. The label is anchored in the fat behind sternocleidomastoid over the middle and posterior scalene (the posterior triangle); the same drawn layer in front of the muscle is the anterior triangle, where the carotid sheath and thyroid of the source are missing",
+     "src": [
+      "PLAYER"
+     ]
+    },
+    {
+     "number": 7,
+     "name": "Prevertebral layer of the deep cervical fascia",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "show": "label",
+     "note": "not in the source: drawn as a thin sheet lying on the scalene muscles, longus colli, levator scapulae and the transverse processes, tented over the roots in the groove; the second fascial layer the needle crosses",
+     "src": [
+      "PAGE",
+      "PLAYER"
+     ]
+    },
+    {
+     "number": 8,
+     "name": "Middle scalene",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "scalenus_medius_muscle_r",
+     "show": "label",
+     "note": "the needle crosses it; fibre direction withheld by the fibre pack (neutral)",
+     "src": [
+      "R25",
+      "R8",
+      "PAGE"
+     ]
+    },
+    {
+     "number": 9,
+     "name": "Anterior scalene",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "scalenus_anterior_muscle_r",
+     "show": "label",
+     "note": "medial wall of the groove",
+     "src": [
+      "R25",
+      "PAGE"
+     ]
+    },
+    {
+     "number": 10,
+     "name": "C5, C6 and C7 roots",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "root_c5__curated_r root_c6__curated_r root_c7__curated_r",
+     "show": "key",
+     "note": "corrected paths of the upper limb pack (moved into the groove between the two scalene meshes; flagged); C6 is one tube: the two fascicles of the stoplight sign [R26] are not in the data",
+     "src": [
+      "R3",
+      "R25",
+      "R26",
+      "PAGE"
+     ]
+    },
+    {
+     "number": 11,
+     "name": "Phrenic nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "phrenic_nerve__constructed_r",
+     "show": "key",
+     "note": "constructed path on the front of anterior scalene (no source object): dashed, drawn by NORA2",
+     "src": [
+      "R12",
+      "R27"
+     ]
+    },
+    {
+     "number": 12,
+     "name": "Dorsal scapular and long thoracic nerves",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "dorsal_scapular_nerve__curated_r long_thoracic_nerve__curated_r",
+     "show": "key",
+     "note": "corrected paths of the upper limb pack. The page says they pass through the middle scalene [R8]; in this model their corrected paths run beside the muscle (deep to it, in the posterior scalene and in the fat), so their course through the middle scalene is not shown",
+     "src": [
+      "R8"
+     ]
+    },
+    {
+     "number": 13,
+     "name": "Transverse processes of C6 and C7",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "vertebra_c6 vertebra_c7",
+     "show": "number",
+     "note": "cut bone: pale rim, trabeculae and marrow are a drawn texture on the true outline; the bodies of C6 and C7 are cut by the box; the C5-C6 disc, T1 and the first rib are slivers at the corners of the box (not numbered)",
+     "src": [
+      "PAGE",
+      "sivashanmugam2021"
+     ]
+    },
+    {
+     "number": 14,
+     "name": "Posterior scalene, levator scapulae, longus colli, longus capitis, omohyoid, sternohyoid, sternothyroid, thyroid cartilage",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "scalenus_posterior_muscle_r levator_scapulae_r longus_colli_muscle_r longus_capitis_muscle_r omohyoid_muscle_r sternohyoid_muscle_r sternothyroid_muscle_r thyroid_cartilage",
+     "show": "key",
+     "note": "context pieces of the set inside the box, named by their source names (the page does not name them)",
+     "src": []
+    },
+    {
+     "number": 15,
+     "name": "External jugular vein, internal jugular vein, common carotid artery, vertebral artery",
+     "kind": "vessel",
+     "in_data": true,
+     "data_name": "external_jugular_vein_r internal_jugular_vein_r right_common_carotid_artery vertebral_artery_r",
+     "show": "key",
+     "note": "in the data, NOT drawn: the engine draws every path as a thin nerve-coloured tube; held until vessels can be drawn in their own colour and radius",
+     "src": [
+      "PLAYER",
+      "PAGE"
+     ]
+    },
+    {
+     "number": 16,
+     "name": "Deep tissue of the neck",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "show": "key",
+     "note": "drawn matrix round the deep pieces down to the floor of the box; thyroid gland, trachea, oesophagus, carotid sheath and sympathetic trunk are not in the source set",
+     "src": []
+    }
+   ],
+   "target": {
+    "name": "C5 and C6 roots in the interscalene groove",
+    "where": "between the anterior scalene and the middle scalene, beneath the prevertebral layer of the deep cervical fascia",
+    "src": [
+     "R3",
+     "R25",
+     "R11",
+     "R1"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle 1: inside the sheath (conventional)",
+     "role": "block",
+     "approach": "in-plane",
+     "from": "the posterolateral end of the probe, 3 mm beyond the footprint (a figure choice), travelling anteromedially",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Investing layer of the deep cervical fascia",
+      "Fat of the posterior triangle",
+      "Prevertebral layer of the deep cervical fascia",
+      "Middle scalene"
+     ],
+     "endpoint": "In the groove between the C5 and C6 roots, inside the sheath [R10 comparator arm]; in the model, at the midpoint between the two corrected roots where they cross the scan plane, in the middle of the groove between the scalene meshes. Never in the gap between the two C6 fascicles, which is inside the nerve [R26].",
+     "src": [
+      "PAGE",
+      "PLAYER",
+      "R8",
+      "R10",
+      "R26",
+      "buyukgebiz2025"
+     ]
+    },
+    {
+     "name": "Needle 2: outside the sheath (extrafascial)",
+     "role": "block",
+     "approach": "in-plane",
+     "from": "the posterolateral end of the probe, 13 mm beyond the footprint (a figure choice, 10 mm further out than needle 1 so that the two needles and their labels read apart), travelling anteromedially a little shallower",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Investing layer of the deep cervical fascia",
+      "Fat of the posterior triangle",
+      "Prevertebral layer of the deep cervical fascia",
+      "Middle scalene"
+     ],
+     "endpoint": "4 mm lateral to the brachial plexus sheath [R10]; in the model, 4 mm posterolateral of the midpoint between the roots, inside the middle scalene (the sheath has no geometry; which tissue the extrafascial tip lies in is not stated by the trial).",
+     "src": [
+      "R10",
+      "R12",
+      "PAGE"
+     ],
+     "note": "In the model this path passes behind the posterior edge of platysma and does not cross it (real geometry)."
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic around C5 and C6, between the anterior and middle scalene",
+     "plane": "the interscalene groove between the roots, bounded by anterior scalene and middle scalene, inside the sheath. Extent illustrative; the sources describe no shape of spread; no volume shown.",
+     "needle": "Needle 1: inside the sheath (conventional)",
+     "src": [
+      "PAGE",
+      "R10",
+      "R11",
+      "R1"
+     ]
+    },
+    {
+     "name": "Local anaesthetic lateral to the sheath, in the middle scalene",
+     "plane": "outside the sheath on its middle scalene side, away from the anterior scalene. Extent illustrative.",
+     "needle": "Needle 2: outside the sheath (extrafascial)",
+     "src": [
+      "R10",
+      "R12"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Phrenic nerve",
+     "where": "on the front of the anterior scalene under the prevertebral layer, a mean 1.8 mm from C5 at the cricoid",
+     "src": [
+      "R27",
+      "R12",
+      "hamada2015"
+     ]
+    },
+    {
+     "name": "Dorsal scapular nerve and long thoracic nerve",
+     "where": "in or on the middle scalene, in the path of the posterior in-plane needle (a nerve seen in 90% of 50 patients)",
+     "src": [
+      "R8"
+     ]
+    },
+    {
+     "name": "C6 root fascicles",
+     "where": "the dark gap between the two C6 fascicles is inside the nerve, not a space between roots",
+     "src": [
+      "R26"
+     ]
+    },
+    {
+     "name": "External jugular vein",
+     "where": "subcutaneous, over the posterior border of sternocleidomastoid",
+     "src": [
+      "PLAYER"
+     ]
+    },
+    {
+     "name": "Internal jugular vein and common carotid artery",
+     "where": "medial, deep to sternocleidomastoid",
+     "src": [
+      "PLAYER"
+     ]
+    },
+    {
+     "name": "Vertebral artery",
+     "where": "deep, in front of the C7 root at the C7 transverse process",
+     "src": [
+      "PAGE",
+      "sivashanmugam2021"
+     ]
+    }
+   ],
+   "conflicts": [
+    "Block level. The groove is felt at the cricoid [R3] and an RCT placed the probe transversely at the cricoid (C6) [buyukgebiz2025]; the page's player shows the block at a low interscalene view at C7 (no reference).",
+    "Needle endpoint. Between C5 and C6 inside the sheath (RCT comparator [R10]; player: beside C5 at the inner edge of middle scalene, no reference) against 4 mm lateral to the sheath (paresis 21% against 90% [R10]; pearl [R10, R12]). Both are drawn and named.",
+    "C5 and C6 at C7. The interscalene player draws separate roots at C7; the SCUT sonogram at C7 says they appear to be combining [sivashanmugam2021]."
+   ],
+   "not_stated": [
+    "Patient position, head rotation and operator side (no source read states them for this block)",
+    "Probe marker direction",
+    "Needle angle to the skin",
+    "Depth of any layer",
+    "Which tissue the extrafascial tip lies in (within middle scalene or between the muscle and the sheath): the trial gives only '4 mm lateral to the sheath' [R10]",
+    "Extent of spread on either side of the roots"
+   ],
+   "geometry_gaps": [
+    "Subcutaneous tissue",
+    "Fat of the posterior triangle (between the two fascial layers)",
+    "Prevertebral layer of the deep cervical fascia",
+    "Brachial plexus (interscalene) sheath",
+    "Split of C6 into two fascicles",
+    "Scalene root variants [R28]",
+    "Vessels are held in the data but not drawn: the engine draws every path as a thin nerve-coloured tube (radius at most 1.1 mm).",
+    "The groove between the scalene meshes is about 2 mm wide at C6: the roots (radius 0.6 to 1.45 mm) just fit, and the pool of local anaesthetic can only be as wide as the groove.",
+    "The still body cannot be posed: head not turned; the position is not stated in the sources.",
+    "The dorsal scapular and long thoracic nerves run beside the middle scalene in the model (corrected paths), not through it as the page describes: that course is not shown.",
+    "The model's superior trunk rises towards the skin caudally; it is drawn only to the point where it leaves the deep compartment under the drawn prevertebral layer (about 3 mm of trunk), the rest held in the data.",
+    "The source lays the platysma up to 9 mm deeper than its investing fascia sheet in places: the drawn boundary of the subcutaneous layer is held under the muscle, and the real sheet is shown where the source has it.",
+    "No deep muscle of the neck other than the scalenes, longus colli and longus capitis is in the library (no splenius, semispinalis or multifidus), so the deep drawn layer under them is featureless."
+   ],
+   "definition_id": "interscalene",
+   "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
+   "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-01-interscalene)",
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Platysma",
+     "Investing layer of the deep cervical fascia",
+     "Sternocleidomastoid",
+     "Fat of the posterior triangle",
+     "Prevertebral layer of the deep cervical fascia",
+     "Anterior scalene",
+     "Middle scalene",
+     "Needle 1: inside the sheath (conventional)",
+     "Needle 2: outside the sheath (extrafascial)",
+     "Local anaesthetic",
+     "Probe",
+     "Thyroid cartilage"
+    ],
+    "numbers_on_bone": [
+     "C6",
+     "C7"
+    ],
+    "first_six_at_360px": [
+     "Anterior scalene",
+     "Middle scalene",
+     "Sternocleidomastoid",
+     "Needle 1: inside the sheath (conventional)",
+     "Local anaesthetic",
+     "Prevertebral layer of the deep cervical fascia"
+    ],
+    "key_only": [
+     "C5, C6 and C7 roots (corrected paths, flagged)",
+     "Phrenic nerve (drawn by NORA2, dashed)",
+     "Dorsal scapular and long thoracic nerves (corrected paths)",
+     "Posterior scalene",
+     "Levator scapulae",
+     "Longus colli",
+     "Longus capitis",
+     "Omohyoid, sternohyoid and sternothyroid",
+     "Intervertebral disc",
+     "Deep tissue of the neck (drawn)",
+     "Vessels are in the data but not drawn (see Limits of the model)",
+     "Investing layer of the deep cervical fascia (drawn thickness)",
+     "Superior trunk (corrected path; held where it leaves the deep compartment)"
+    ]
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the side of the neck at the level of the cricoid cartilage (C6).",
+     "cite": [
+      "R3",
+      "buyukgebiz2025"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Subcutaneous tissue: platysma and the external jugular vein lie in this layer.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Platysma",
+     "caption": "Platysma: a thin sheet in the subcutaneous layer.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Investing layer of the deep cervical fascia",
+     "caption": "The investing layer of the deep cervical fascia: the first fascial layer the needle crosses.",
+     "cite": [
+      "PAGE",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Sternocleidomastoid",
+     "caption": "Sternocleidomastoid: the roots lie beneath its lateral edge.",
+     "cite": [
+      "PAGE",
+      "R25"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Fat of the posterior triangle",
+     "caption": "Fat of the posterior triangle, between the two fascial layers (drawn: no mesh in the source).",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Prevertebral layer of the deep cervical fascia",
+     "caption": "The prevertebral layer: the second fascial layer, lying on the scalene muscles and covering the roots and the phrenic nerve (drawn: not in the source).",
+     "cite": [
+      "PAGE",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Anterior scalene",
+     "caption": "Anterior scalene: the medial wall of the groove.",
+     "cite": [
+      "R25",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Middle scalene",
+     "caption": "Middle scalene: the needle crosses it. The interscalene groove is felt behind the lateral border of sternocleidomastoid at the level of the cricoid cartilage.",
+     "cite": [
+      "R25",
+      "R3",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Nerves",
+     "caption": "The C5, C6 and C7 roots lie stacked between the anterior and middle scalene muscles (corrected paths, flagged). The phrenic nerve runs on the anterior scalene close to the C5 root (dashed: drawn by NORA2). The dorsal scapular and long thoracic nerves pass through the middle scalene; in this model their corrected paths run beside the muscle, so that course is not shown.",
+     "cite": [
+      "PAGE",
+      "R12",
+      "R27",
+      "R8"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Bone",
+     "caption": "C5 and C6 lie in a gutter between an anterior tubercle and a posterior tubercle. C7 has a posterior tubercle only: find C7 first, then count upwards.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Probe",
+     "caption": "Linear probe, transverse, at the level of the cricoid cartilage over the interscalene groove, behind the lateral border of sternocleidomastoid.",
+     "cite": [
+      "R3",
+      "buyukgebiz2025",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Needle, tip in Subcutaneous tissue",
+     "caption": "Needle in plane from the posterolateral end of the probe: tip in the subcutaneous tissue.",
+     "cite": [
+      "R8",
+      "buyukgebiz2025",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Needle, tip in Fat of the posterior triangle",
+     "caption": "Through the investing layer of the deep cervical fascia into the fat of the posterior triangle.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Needle, tip in Middle scalene",
+     "caption": "Through the prevertebral layer and into the middle scalene. Scan the middle scalene for small nerves before you choose the needle path, and pass above or below any you find.",
+     "cite": [
+      "PAGE",
+      "R8"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Needle at its endpoint",
+     "caption": "Needle 1: in the groove between the C5 and C6 roots, inside the sheath. Never in the dark gap between the two C6 fascicles, which is inside the nerve.",
+     "cite": [
+      "R10",
+      "R26",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Local anaesthetic",
+     "caption": "Local anaesthetic placed around the C5 and C6 roots between the anterior and middle scalene muscles. Spread shown is illustrative.",
+     "cite": [
+      "PAGE",
+      "R10"
+     ]
+    },
+    {
+     "n": 18,
+     "adds": "Whole block, free turning",
+     "caption": "Needle 2 (press Show all needles): 20 mL placed 4 mm lateral to the sheath gave hemidiaphragmatic paresis in 21%, against 90% when placed between C5 and C6, with similar analgesia. In the model the tip lies 4 mm posterolateral of the roots, inside the middle scalene; the sheath has no geometry.",
+     "cite": [
+      "R10"
+     ]
+    }
+   ],
+   "key": [
+    "Solid: real model geometry.",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the fat of the posterior triangle, the prevertebral layer, the deep tissue of the neck.",
+    "Nerve paths marked 'corrected path' are the upper limb pack's curated variants: the source curves ran behind the middle scalene and were moved into the groove (flagged, deviation recorded in the data).",
+    "Dashed: drawn by NORA2 (the phrenic nerve has no source object; laid on the superficial surface of the anterior scalene of the model).",
+    "The dorsal scapular and long thoracic nerves pass through the middle scalene in the page; the corrected paths of the model run beside the muscle: their course through it is not shown.",
+    "The superior trunk is drawn from the union of C5 and C6 to the point where the model's path leaves the deep compartment; beyond it the path (which rises towards the skin in this model) is held in the data.",
+    "The investing layer is the real sheet of the source; its 0.4 mm thickness on the cut faces is drawn, and it is held under the platysma where the source lays the muscle a little deeper than the sheet.",
+    "Nerve ends on the cut face are the cut faces of the drawn tubes: every path is cut on the scan plane.",
+    "Fibre lines illustrative; the middle scalene's fibre direction is withheld by the fibre pack.",
+    "Inside of cut bone illustrative.",
+    "Spread of local anaesthetic illustrative.",
+    "Needle path illustrative: no depth or angle here is a measurement.",
+    "Vessels (external and internal jugular veins, common carotid and vertebral arteries) are in the data but not drawn: the engine has no vessel colour or radius yet.",
+    "The brachial plexus sheath is not drawn (no geometry): 'inside' and 'outside the sheath' are the names of the two needles."
+   ],
+   "orientation": {
+    "side": "Right side of the neck",
+    "faces": {
+     "u_plus": "Posterolateral (the needle side)",
+     "u_minus": "Anteromedial (towards the carotid artery)",
+     "v_plus": "Caudal (towards C7)",
+     "v_minus": "Cranial",
+     "w_plus": "Skin",
+     "w_minus": "Deep (towards the vertebral body)"
+    },
+    "opening_view": "Three-quarter, from the head end and slightly above: skin on top, the scan-plane face in front with the carotid side on the left and the needle side on the right."
+   },
+   "real_vs_drawn": {
+    "real": [
+     "skin surface",
+     "platysma",
+     "sternocleidomastoid",
+     "anterior scalene",
+     "middle scalene",
+     "posterior scalene",
+     "levator scapulae",
+     "longus colli",
+     "longus capitis",
+     "omohyoid",
+     "sternohyoid",
+     "sternothyroid",
+     "investing layer of the deep cervical fascia (sheet)",
+     "C6 and C7 vertebrae, the C5-C6 disc, T1 and the first rib (corner slivers), thyroid cartilage (cut by the box)",
+     "pleura (source surface: outside the shortened box, listed by the source record)"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous tissue",
+     "fat of the posterior triangle",
+     "prevertebral layer",
+     "thickness of the investing layer (0.4 mm at the real sheet)",
+     "deep tissue of the neck",
+     "fibre lines",
+     "needles, probe and deposits",
+     "the phrenic nerve (dashed)"
+    ],
+    "left_out": [
+     "vessels (in the data, not drawn)",
+     "brachial plexus sheath",
+     "carotid sheath",
+     "thyroid gland, trachea, oesophagus",
+     "sympathetic trunk, vagus and accessory nerves (in the data, not drawn)",
+     "supraclavicular nerves"
+    ]
+   }
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-10",
+ "source_ids": {
+  "PAGE": "interscalene.html, the page's own text where it carries no reference number",
+  "PLAYER": "the page's existing player (interscalene scene and needle panel): platysma and the external jugular vein in the subcutaneous layer; needle from the lateral edge of the probe; no reference",
+  "R1": "Urmey 1991, page reference 1",
+  "R3": "Winnie 1970, page reference 3",
+  "R8": "Hanson and Auyong 2013, page reference 8",
+  "R10": "Palhais 2016, page reference 10",
+  "R11": "Tran 2017, page reference 11",
+  "R12": "El-Boghdadly 2017, page reference 12",
+  "R16": "Lanz 1983, page reference 16",
+  "R25": "Bowness 2022, page reference 25",
+  "R26": "Franco and Williams 2016, page reference 26",
+  "R27": "Kessler 2008, page reference 27",
+  "R28": "Harry 1997, page reference 28",
+  "buyukgebiz2025": "Buyukgebiz 2025, a verified full-text source in the brief (probe transverse at the cricoid, C6; needle posterolateral to anteromedial); not in this page's reference list",
+  "sivashanmugam2021": "Sivashanmugam 2021 (SCUT study), a verified full-text source in the brief; not in this page's reference list",
+  "hamada2015": "Hamada 2015, a verified source in the brief (phrenic nerve on anterior scalene); not in this page's reference list"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
+}

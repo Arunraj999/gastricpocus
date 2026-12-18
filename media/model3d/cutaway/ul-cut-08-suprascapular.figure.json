@@ -1,0 +1,810 @@
+{
+ "about": "Figure words for the cutaway tissue block \"ul-cut-08-suprascapular\", copied from docs/nora2-ai/cutaway/defs-ul-cut-08-suprascapular.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-ul-cut-08-suprascapular.json",
+ "source_sha256_16": "c09d832a3a468449",
+ "blocks": [
+  {
+   "id": "ul-cut-08-suprascapular",
+   "page": "suprascapular.html",
+   "block": "Suprascapular nerve block, anterior approach (under omohyoid)",
+   "population": "adult",
+   "variant": "Anterior approach: under the inferior belly of omohyoid, lateral to the plexus [R1, R13]. The sub-omohyoid family (larger volumes) uses the same space and is not drawn separately. The posterior approach is a second definition, not drawn here.",
+   "show_first": false,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "patient_still": {
+    "position": "Not stated in the sources read for the definition. The plan says supine or semi-sitting with the head turned to the left; the still shows the adult surface as it is: not posed, head not turned.",
+    "caption": "Adult model, right posterior triangle just above the clavicle. Position not stated in the sources; the head is not turned in this picture. Illustrative.",
+    "probe": {
+     "site": "Posterior triangle of the neck above the clavicle, as for a superior trunk block, then followed laterally to where the nerve lies under the inferior belly of omohyoid",
+     "orientation": "Transverse (axial)",
+     "src": [
+      "R1",
+      "R13"
+     ]
+    }
+   },
+   "box": {
+    "where": "A shallow slab of the right posterior triangle just above the clavicle, lateral to the superior trunk, cut transversely under the probe. The cranial cut face is the scan plane and holds the in-plane needle from the posterolateral end; the superior trunk and the scalenes are medial, omohyoid and the upper trapezius lie over the nerve, skin on top; the block runs down to the clavicle.",
+    "style": "box",
+    "why": "A small nerve under one thin muscle belly, in the same fascial compartment as the plexus and the phrenic nerve: a nerve-in-a-plane picture."
+   },
+   "layers": [
+    {
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "body surface (skin2)",
+     "number": null,
+     "src": [
+      "PLAYER",
+      "gray1918"
+     ],
+     "note": "outer surface over the block constructed from published anatomy (Gray 1918: platysma and the clavicle lie immediately under the skin); the source body surface stood about 25 mm over platysma here. Thickness drawn, illustrative. The still keeps the real body surface",
+     "show": "label"
+    },
+    {
+     "name": "Subcutaneous tissue",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "drawn between the constructed skin and the investing layer; platysma lies in it. About 3.6 mm over platysma beside the probe; under the probe about 17 mm remain, because the model's tissues rise steeply towards the clavicle across the probe's width (a limit of this plane, a question for Dr Mohanraj)",
+     "show": "label"
+    },
+    {
+     "name": "Platysma",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "platysma_r",
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "Z-Anatomy mesh with its fibre field; not named by the definition; the needle crosses it in this model",
+     "show": "label"
+    },
+    {
+     "name": "Investing layer of the deep cervical fascia",
+     "kind": "fascia",
+     "in_data": true,
+     "data_name": "superficial_investing_cervical_fascia_r",
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "the real sheet of the source (no thickness), with a 0.6 mm band drawn under it so that it shows and is named on the cut face; its deep lamina round trapezius is not drawn (not in the source)",
+     "show": "label"
+    },
+    {
+     "name": "Fat of the posterior triangle",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "PLAYER",
+      "gray1918"
+     ],
+     "note": "drawn between the investing layer and the prevertebral layer; omohyoid, the upper trapezius and the suprascapular vessels stand in it",
+     "show": "label"
+    },
+    {
+     "name": "Omohyoid, inferior belly",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "omohyoid_muscle_r",
+     "number": null,
+     "src": [
+      "R1",
+      "R13"
+     ],
+     "note": "Z-Anatomy mesh with its fibre field; the roof of the target: the nerve runs laterally beneath it",
+     "show": "label"
+    },
+    {
+     "name": "Trapezius, upper part",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "upper_trapezius_r",
+     "number": null,
+     "src": [
+      "gray1918"
+     ],
+     "note": "Z-Anatomy mesh with its fibre field, read from the fibre library (not in the cut set); not named by the page or the definition. In this model its anterior edge lies over the nerve at the scan plane and the needle crosses it",
+     "show": "label"
+    },
+    {
+     "name": "Suprascapular nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "suprascapular_nerve__curated_r_0",
+     "number": null,
+     "src": [
+      "R1",
+      "R13"
+     ],
+     "note": "the target; the upper limb pack's corrected path (flagged), held under omohyoid and the upper trapezius by this build; drawn at its published size, 2.2 mm across [aktekin2003]",
+     "show": "label"
+    },
+    {
+     "name": "Superior trunk",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "superior_trunk_of_brachial_plexus__curated_r",
+     "number": null,
+     "src": [
+      "R13",
+      "R52"
+     ],
+     "note": "medial to the nerve, its origin; corrected path (flagged), held under the two muscles by this build; it ends at the scan plane in the model",
+     "show": "label"
+    },
+    {
+     "name": "Prevertebral layer of the deep cervical fascia",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "PLAYER",
+      "gray1918"
+     ],
+     "note": "constructed from published anatomy: over the scalenes and the floor of the triangle, tented over the nerve, the trunk and the phrenic nerve",
+     "show": "label"
+    },
+    {
+     "name": "Phrenic nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "phrenic_nerve__constructed_r",
+     "number": null,
+     "src": [
+      "R16",
+      "R17"
+     ],
+     "note": "constructed path (no source object): dashed, drawn by NORA²",
+     "show": "label"
+    },
+    {
+     "name": "Suprascapular artery",
+     "kind": "artery",
+     "in_data": true,
+     "data_name": "suprascapular_artery_tube_r",
+     "number": null,
+     "src": [
+      "PLAN",
+      "aktekin2003"
+     ],
+     "note": "closed tube of published size round the pack's corrected centre line (flagged)",
+     "show": "label"
+    },
+    {
+     "name": "Suprascapular vein",
+     "kind": "vein",
+     "in_data": true,
+     "data_name": "suprascapular_vein_tube_r",
+     "number": null,
+     "src": [
+      "PLAN",
+      "aktekin2003"
+     ],
+     "note": "closed tube of published size round the pack's corrected centre line (flagged)",
+     "show": "key"
+    },
+    {
+     "name": "Middle scalene",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "scalenus_medius_muscle_r",
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "medial floor; in this model it lies medial of the nerve, not under it",
+     "show": "label"
+    },
+    {
+     "name": "Anterior scalene",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "scalenus_anterior_muscle_r",
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "medial; the phrenic nerve on its front",
+     "show": "key"
+    },
+    {
+     "name": "Posterior scalene",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "scalenus_posterior_muscle_r levator_scapulae_r",
+     "number": null,
+     "src": [
+      "gray1918"
+     ],
+     "note": "the deep floor under the nerve and trapezius",
+     "show": "key"
+    },
+    {
+     "name": "First rib",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "first_rib_r",
+     "number": "1",
+     "src": [
+      "PLAN"
+     ],
+     "note": "cut by the box; medial floor",
+     "show": "key"
+    },
+    {
+     "name": "Clavicle",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "clavicle_r",
+     "number": null,
+     "src": [
+      "PLAN"
+     ],
+     "note": "caudal wall of the block",
+     "show": "label"
+    },
+    {
+     "name": "Pleura and apex of the lung",
+     "kind": "membrane",
+     "in_data": true,
+     "data_name": "pleura",
+     "number": null,
+     "src": [
+      "PLAN"
+     ],
+     "note": "source surface of the cupola, deep and medial",
+     "show": "label"
+    },
+    {
+     "name": "Deep tissue of the neck",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "number": null,
+     "src": [
+      "PLAYER"
+     ],
+     "note": "drawn matrix under the prevertebral layer in which the scalenes, ribs and pleura stand",
+     "show": "key"
+    }
+   ],
+   "target": {
+    "name": "Suprascapular nerve under the inferior belly of omohyoid",
+    "where": "beneath omohyoid, lateral to the superior trunk; the page's player places the tip beneath the fascia, between it and the floor",
+    "src": [
+     "R1",
+     "R13",
+     "PLAYER"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle: beside the suprascapular nerve",
+     "approach": "in-plane",
+     "from": "the posterolateral end of the probe footprint (the page does not state the end; the player brings it from the lateral end so that the tip reaches the nerve before the plexus)",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Platysma",
+      "Investing layer of the deep cervical fascia",
+      "Fat of the posterior triangle",
+      "Trapezius, upper part",
+      "Prevertebral layer of the deep cervical fascia"
+     ],
+     "endpoint": "Beside the nerve under omohyoid [R13], beneath the prevertebral layer (player). In one series the needle travelled a mean 13.4 mm at 19.6 degrees [R38]; in this model the nerve lies much deeper, so the drawn needle is longer and steeper (illustrative).",
+     "src": [
+      "R13",
+      "R38",
+      "PLAYER"
+     ],
+     "role": "block",
+     "through_note": "the definition lists skin, subcutaneous tissue and the investing layer; in the source model the needle also crosses the platysma and the anterior edge of the upper trapezius, and passes beside omohyoid, not through it (the page does not say which)",
+     "indentation": {
+      "tag": "illustrative",
+      "status": "specified in the data (the target pop at the prevertebral layer marked: it pops at about 98 per cent of the travel and settles before the end); NOT drawn: the viewer (assets/cutaway3d.js VER 3) has no indentation. Engine work needed (VER 4).",
+      "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+      "events": [
+       {
+        "at_mm": 0.0,
+        "surface": "Skin",
+        "kind": "dimple",
+        "depth_mm": 2.0,
+        "radius_mm": 6.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 3.0,
+        "words": "the skin dimples under the tip, then gives and springs most of the way back"
+       },
+       {
+        "at_mm": 2.0,
+        "surface": "Subcutaneous tissue",
+        "kind": "compress",
+        "depth_mm": 1.0,
+        "radius_mm": 5.0,
+        "spring_back": null,
+        "pop": false,
+        "relax_mm": 0.0,
+        "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
+       },
+       {
+        "at_mm": 28.29,
+        "surface": "Platysma, right",
+        "kind": "tent then pop",
+        "depth_mm": 0.8,
+        "radius_mm": 3.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "words": "the muscle surface tents a little ahead of the tip, then gives"
+       },
+       {
+        "at_mm": 32.38,
+        "surface": "Superficial investing cervical fascia",
+        "kind": "tent then pop",
+        "depth_mm": 1.2,
+        "radius_mm": 4.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+       },
+       {
+        "at_mm": 32.99,
+        "surface": "Trapezius, upper (descending) part",
+        "kind": "tent then pop",
+        "depth_mm": 0.8,
+        "radius_mm": 3.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "words": "the muscle surface tents a little ahead of the tip, then gives"
+       },
+       {
+        "at_mm": 44.4,
+        "surface": "Prevertebral layer of the deep cervical fascia (constructed; not in the source)",
+        "kind": "tent then pop",
+        "depth_mm": 1.2,
+        "radius_mm": 4.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+       }
+      ],
+      "data": "media/model3d/cutaway/ul-cut-08-suprascapular.indentation.json (with the timing on the needle progress and the cross-section dent of each surface; written by docs/nora2-ai/cutaway/indent_ul_cut_04.py)",
+      "source": "the 10 and 11 December dictum of Dr Mohanraj (needle indentation on every block: the skin dimples, the fat is pressed, each layer tents and then pops); depths, radii and spring-back are figure choices, not measurements",
+      "note": "on this path: the skin dimples and pops, the subcutaneous fat is pressed round the tip, the platysma, the investing layer and the upper trapezius tent and give, and the constructed prevertebral layer tents over the tip and pops beside the nerve (the pop at the target)."
+     }
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic round the nerve under omohyoid",
+     "plane": "beneath the prevertebral layer, round the suprascapular nerve under the inferior belly of omohyoid; a soft pool laid along the nerve that lifts the layer a little. Extent illustrative; no volume shown.",
+     "needle": "Needle: beside the suprascapular nerve",
+     "src": [
+      "R13",
+      "R16",
+      "R17",
+      "PLAYER"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Superior trunk and the rest of the plexus",
+     "where": "medial to the nerve in the same compartment; 5 mL reached the superior trunk in 90% of cadaver injections [R16]; 15 mL blocked the superior trunk as often as an interscalene block [R62]",
+     "src": [
+      "R16",
+      "R62"
+     ]
+    },
+    {
+     "name": "Phrenic nerve",
+     "where": "medial, on anterior scalene, in the same compartment; dye reached it in some cadaver injections [R16, R17]",
+     "src": [
+      "R16",
+      "R17",
+      "R12"
+     ]
+    },
+    {
+     "name": "Suprascapular artery and vein",
+     "where": "cross the triangle superficial to the nerve, under the upper trapezius, towards the clavicle (model)",
+     "src": [
+      "PLAN",
+      "aktekin2003"
+     ]
+    },
+    {
+     "name": "Pleura",
+     "where": "deep and medial, under the first rib (model)",
+     "src": [
+      "PLAN"
+     ]
+    },
+    {
+     "name": "Dorsal scapular nerve and long thoracic nerve",
+     "where": "within middle scalene, deep to the target (player); in the data, not drawn (see the key)",
+     "src": [
+      "PLAYER"
+     ]
+    }
+   ],
+   "conflicts": [
+    "What is blocked. Deltoid and elbow flexion 'usually spared' with small volumes [R16, R17]; 15 mL blocked the superior trunk as often as an interscalene block [R62], and 5 mL reached it in 90% of cadaver injections [R16].",
+    "Distance from the plexus. The page gives 'a mean of 8 mm from the brachial plexus' [R52]; 8 mm in R1 is the depth of the nerve from the skin. In this model the nerve lies a few millimetres from the trunk at the scan plane, where it has just left it.",
+    "Which side of the prevertebral layer. The page's player places the tip beneath the fascia; one pilot study of an 'extra-prevertebral' block places the nerve between the prevertebral layer and the investing layer [hu2024]. Drawn as the player: beneath it."
+   ],
+   "not_stated": [
+    "Patient position, head rotation and operator side",
+    "Probe marker direction",
+    "Which end of the probe the needle enters",
+    "Whether the needle passes through omohyoid or beside it",
+    "Which fascial layers the tip crosses (the layer names come from the player only)",
+    "Shape of the spread",
+    "Whether the needle crosses trapezius"
+   ],
+   "geometry_gaps": [
+    "Subcutaneous tissue (drawn; the skin over the block is constructed from published anatomy; about 17 mm remain under the probe, a limit of this plane)",
+    "Fat of the posterior triangle (drawn)",
+    "Prevertebral layer of the deep cervical fascia (constructed from published anatomy)",
+    "Upper trapezius (source mesh read from the fibre library: the cut set lacks it)",
+    "Long thoracic and dorsal scapular nerves (corrected paths in the data, not drawn: wrong course at this level)",
+    "Middle trunk (in the data, not drawn: runs inside the source omohyoid)",
+    "Serratus anterior, first digitation (left out: its source mesh lies inside the source omohyoid and over the corrected nerve caudal to the face; nothing lies under the nerve at the face between about 40 and 50 mm deep, where the drawn deep tissue fills)"
+   ],
+   "definition_id": "suprascapular-anterior",
+   "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
+   "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-08-suprascapular)",
+   "key_layers": {
+    "prevertebral_fascia": "constructed from published anatomy (Gray 1918, p. 389): one sheet over the floor of the triangle, tented over the nerve, the trunk and the phrenic nerve",
+    "trapezius": "real source mesh (Z-Anatomy) read from the fibre library, with its fibre field",
+    "skin": "constructed from published anatomy over platysma (+3.6 mm) and the clavicle (+4.6 mm) [gray1918]; flat under the probe face",
+    "investing": "the real sheet of the source, with a 0.6 mm band drawn under it (thickness illustrative)",
+    "ss_vessels": "suprascapular artery and vein, one row of their own: closed tubes of published size [aktekin2003] round the pack's corrected centre lines"
+   },
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Platysma",
+     "Investing layer of the deep cervical fascia",
+     "Fat of the posterior triangle",
+     "Omohyoid, inferior belly",
+     "Trapezius, upper part",
+     "Prevertebral layer of the deep cervical fascia",
+     "Suprascapular nerve",
+     "Superior trunk",
+     "Phrenic nerve",
+     "Suprascapular artery",
+     "Middle scalene",
+     "Clavicle",
+     "Pleura and apex of the lung",
+     "Needle: beside the suprascapular nerve",
+     "Local anaesthetic round the nerve under omohyoid",
+     "Probe"
+    ],
+    "numbers_on_bone": [
+     "1",
+     "2"
+    ],
+    "first_six_at_360px": [
+     "Suprascapular nerve",
+     "Omohyoid, inferior belly",
+     "Superior trunk",
+     "Needle: beside the suprascapular nerve",
+     "Local anaesthetic round the nerve under omohyoid",
+     "Prevertebral layer of the deep cervical fascia"
+    ],
+    "key_only": [
+     "Suprascapular vein",
+     "Anterior scalene",
+     "Posterior scalene",
+     "Levator scapulae",
+     "Sternocleidomastoid",
+     "Subclavius",
+     "First rib (1 on the bone)",
+     "Second rib (2 on the bone)",
+     "Deep tissue of the neck (drawn)",
+     "Long thoracic and dorsal scapular nerves: in the data, not drawn (their corrected courses do not lie in middle scalene at this level)",
+     "Middle trunk: in the data, not drawn",
+     "Other vessels (external and internal jugular veins, carotid, transverse cervical, subclavian and vertebral arteries) are in the data but not drawn"
+    ],
+    "anchors": {
+     "Investing layer of the deep cervical fascia": [
+      -12.0,
+      0.0,
+      -27.7
+     ]
+    },
+    "anchors_note": "Fix round 11 December 2026: the investing layer is named at a fixed point of its band on the cut face (box frame, mm), where nothing else is labelled"
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the right posterior triangle just above the clavicle, lateral to the superior trunk.",
+     "cite": [
+      "R1",
+      "R13",
+      "PLAN"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Subcutaneous tissue (drawn). The skin over the block is constructed on the real tissues (the source surface stood about 25 mm too high); under the probe about 17 mm of it remain, a limit of this plane.",
+     "cite": [
+      "PLAYER",
+      "R1"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Platysma",
+     "caption": "Platysma: a thin sheet in the subcutaneous layer.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Investing layer of the deep cervical fascia",
+     "caption": "The investing layer of the deep cervical fascia, the roof of the triangle: the first fascial layer the needle crosses (the real sheet, drawn as a thin band on the cut face).",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Fat of the posterior triangle",
+     "caption": "Fat of the posterior triangle, between the two fascial layers (drawn: no mesh in the source).",
+     "cite": [
+      "PLAYER",
+      "gray1918"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Trapezius, upper part",
+     "caption": "The upper part of trapezius: in this model its front edge reaches over the nerve; the nerve runs towards the shoulder beneath trapezius and omohyoid.",
+     "cite": [
+      "gray1918"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Omohyoid, inferior belly",
+     "caption": "The inferior belly of omohyoid: the nerve runs laterally beneath it.",
+     "cite": [
+      "R1",
+      "R13"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Suprascapular artery and vein",
+     "caption": "The suprascapular artery and vein cross the triangle above the nerve towards the clavicle (corrected paths, drawn at a published size).",
+     "cite": [
+      "PLAN",
+      "aktekin2003"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Middle scalene",
+     "caption": "Middle scalene and the floor of the triangle, medial and deep; the dorsal scapular and long thoracic nerves run in middle scalene (not drawn here).",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Suprascapular nerve",
+     "caption": "The suprascapular nerve, lateral to the superior trunk, under omohyoid. Paths named 'corrected path' are curated variants of the source.",
+     "cite": [
+      "R1",
+      "R13"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Superior trunk",
+     "caption": "The superior trunk, the nerve's origin, lies medial to it in the same compartment.",
+     "cite": [
+      "R13",
+      "R52",
+      "R16"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Phrenic nerve",
+     "caption": "The phrenic nerve, medial on anterior scalene, shares the compartment (dashed: drawn by NORA²).",
+     "cite": [
+      "R16",
+      "R17"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Prevertebral layer of the deep cervical fascia",
+     "caption": "The prevertebral layer, the floor of the triangle: the nerve, the trunk and the phrenic nerve lie under it (constructed from published anatomy).",
+     "cite": [
+      "PLAYER",
+      "gray1918"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Probe",
+     "caption": "Probe transverse in the posterior triangle just above the clavicle, followed laterally from the superior trunk to the nerve under omohyoid.",
+     "cite": [
+      "R1",
+      "R13"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Needle, tip in Skin",
+     "caption": "In plane from the posterolateral end of the probe (the page does not state the end).",
+     "cite": [
+      "R13",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Needle, tip in Fat of the posterior triangle",
+     "caption": "Through the investing layer into the fat of the triangle; in this model the needle also crosses the front edge of trapezius.",
+     "cite": [
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Needle at its endpoint",
+     "caption": "Through the prevertebral layer: the tip lies beside and just deep to the nerve, about 3 mm beneath the layer, under omohyoid. The layer tents ahead of the tip and pops (in the data; not yet drawn by the viewer).",
+     "cite": [
+      "R13",
+      "PLAYER"
+     ]
+    },
+    {
+     "n": 18,
+     "adds": "Local anaesthetic",
+     "caption": "Local anaesthetic beneath the prevertebral layer, wrapping the nerve along a short stretch; the layer bulges a little over it. Spread shown is illustrative; it can reach the superior trunk and the phrenic nerve in the same compartment [R16, R17].",
+     "cite": [
+      "R13",
+      "R16",
+      "R17",
+      "R62"
+     ]
+    },
+    {
+     "n": 19,
+     "adds": "Whole block, free turning",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+     "cite": []
+    }
+   ],
+   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "key": [
+    "Solid: real model geometry.",
+    "Nerves: courses named 'corrected path' are the upper limb pack's curated redraws (flagged). In this block the drawn suprascapular nerve and superior trunk are also held under omohyoid and the upper trapezius of the source (moved deeper only; recorded in the data); the trunk moved most, where its curated path ended above both muscles.",
+    "Dashed: drawn by NORA² (the phrenic nerve has no source object).",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the thickness of the investing layer, the fat of the posterior triangle, the deep tissue of the neck.",
+    "Constructed from published anatomy: the prevertebral layer of the deep cervical fascia, and the skin over the block on platysma and the clavicle (Gray 1918).",
+    "The upper part of trapezius is a real source mesh read from the fibre library (the cut set lacks it); where the source omohyoid and trapezius overlap, the cut face shows omohyoid.",
+    "Suprascapular artery and vein: tubes of published size round the pack's corrected centre lines.",
+    "Fibre lines illustrative. Inside of cut bone illustrative. 1 and 2 on bone: first and second ribs.",
+    "Spread of local anaesthetic illustrative.",
+    "Needle path illustrative: no depth or angle here is a measurement. Needle indentation (the skin dimpling, the layers tenting and popping) is in the data and not yet drawn by the viewer.",
+    "Long thoracic, dorsal scapular and middle trunk paths and the other vessels of the neck are in the data but not drawn.",
+    "Under the probe about 17 mm of drawn subcutaneous tissue remain: in this model the tissues rise steeply towards the clavicle across the probe's width, so the flat probe face cannot reach them at the scan plane (the page gives a median nerve depth of 8 mm in volunteers [R1]).",
+    "Investing layer: its deep lamina round trapezius is not drawn (not in the source)."
+   ],
+   "orientation": {
+    "side": "Right posterior triangle of the neck, just above the clavicle",
+    "faces": {
+     "u_plus": "Posterolateral (the needle side; towards trapezius and the shoulder)",
+     "u_minus": "Anteromedial (towards the superior trunk, the scalenes and the midline)",
+     "v_plus": "Caudal (towards the clavicle)",
+     "v_minus": "Cranial",
+     "w_plus": "Skin",
+     "w_minus": "Deep (the first rib and the pleura)"
+    },
+    "opening_view": "Three-quarter, from the head end and slightly above: skin on top, the scan-plane face in front with the trunk side on the left and the needle side on the right."
+   },
+   "real_vs_drawn": {
+    "real": [
+     "platysma",
+     "omohyoid",
+     "upper trapezius (from the fibre library)",
+     "anterior, middle and posterior scalenes",
+     "investing layer of the deep cervical fascia (sheet; a 0.6 mm band drawn under it)",
+     "clavicle, first and second ribs (cut by the box)",
+     "pleura (source surface)",
+     "suprascapular nerve and superior trunk (corrected paths of the source, held under the two muscles)",
+     "suprascapular artery and vein (corrected centre lines, tubes of published size)"
+    ],
+    "drawn": [
+     "thickness of the investing layer",
+     "skin surface over the block (constructed from published anatomy; the still keeps the real body surface)",
+     "skin thickness",
+     "subcutaneous tissue",
+     "fat of the posterior triangle",
+     "prevertebral layer (constructed from published anatomy)",
+     "deep tissue of the neck",
+     "the phrenic nerve (dashed)",
+     "fibre lines",
+     "needle, probe and deposit",
+     "needle indentation (in the data; the target pop marked; not yet drawn by the viewer)"
+    ],
+    "left_out": [
+     "long thoracic and dorsal scapular nerves (in the data, not drawn)",
+     "middle trunk (in the data, not drawn)",
+     "jugular veins, carotid, transverse cervical, subclavian and vertebral arteries (in the data, not drawn)",
+     "serratus anterior, first digitation (its source mesh lies inside omohyoid and over the corrected nerve caudal to the face: a question)",
+     "levator scapulae and sternocleidomastoid (no piece inside this box)",
+     "deep lamina of the investing layer round trapezius (not in the source)"
+    ]
+   },
+   "constructed": [
+    {
+     "name": "Prevertebral layer of the deep cervical fascia",
+     "tag": "constructed from published anatomy",
+     "description": "A 0.5 mm sheet laid 0.3 mm over the real scalenes, levator scapulae, first rib and pleural cupola, tented 1 mm over the superior trunk, the suprascapular nerve and the phrenic nerve, and held under the investing layer, platysma, omohyoid and the upper trapezius, so that the nerve, the trunk and the phrenic nerve lie under one layer and the two muscles above it.",
+     "sources": [
+      "Gray H. Anatomy of the Human Body, 20th ed. 1918, p. 389 (prevertebral fascia: in front of the prevertebral muscles and the scalenes, forming the floor of the posterior triangle and a sheath for the brachial nerves): https://en.wikipedia.org/wiki/Prevertebral_fascia (public-domain text), scan at https://archive.org/details/anatomyofhumanbo1918gray",
+      "R16, R17 (dye reaching the trunk and the phrenic nerve from this injection: one compartment)",
+      "PLAYER (tip beneath the fascia)"
+     ]
+    },
+    {
+     "name": "Skin over the block",
+     "tag": "constructed from published anatomy",
+     "description": "The drawn skin is the real top of platysma plus 3.6 mm (skin 1.6 mm and 2 mm of subcutaneous tissue) or of the clavicle plus 4.6 mm, the higher of the two, smoothed; under the probe face it is held flat at the highest of those levels over the footprint, easing down round it; never above the source body surface. The source surface stood about 25 mm over platysma and 16 mm over the clavicle here. The still keeps the real body surface.",
+     "sources": [
+      "Gray H. Anatomy of the Human Body, 20th ed. 1918: the platysma in the superficial fascia immediately beneath the skin; the clavicle felt throughout its length, immediately under the skin (Surface anatomy of the upper extremity, p. 1326)",
+      "R1 (median nerve depth 8 mm in volunteers: consistent with a thin cover, not used for a number)"
+     ]
+    }
+   ],
+   "fix_round": "Fix round 11 December 2026: figure words updated with the geometry (constructed skin, investing band, nerve at published size, deeper tip, pool round the nerve, vessels in their own row, rib numbers, plan source wording); report docs/nora2-ai/cutaway/reports/build-ul-cut-08-suprascapular.md"
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-11",
+ "source_ids": {
+  "PAGE": "suprascapular.html, the page's own text where it carries no reference number",
+  "PLAYER": "the page's existing 3D player (the investing layer, the prevertebral layer over middle scalene, middle scalene with the dorsal scapular and long thoracic nerves inside it, the tip beneath the fascia); no reference",
+  "PLAN": "Upper limb cutaway plan, entry for this block: probe transverse in the posterior triangle just above the clavicle, lateral to the superior trunk; needle in plane from the posterolateral end; local anaesthetic under omohyoid round the nerve",
+  "R1": "Siegenthaler A et al. Reg Anesth Pain Med 2012;37:325-8 (original description), page reference 1, https://doi.org/10.1097/AAP.0b013e3182409168",
+  "R12": "Blasco L et al. Pain Med 2020;21:1240-7 (cadaver study), page reference 12, https://doi.org/10.1093/pm/pnz157",
+  "R13": "Rothe C et al. Acta Anaesthesiol Scand 2014;58:1228-32 (volunteer study), page reference 13, https://doi.org/10.1111/aas.12392",
+  "R16": "Sehmbi H et al. Reg Anesth Pain Med 2019;44:561-4 (cadaver dye study), page reference 16, https://doi.org/10.1136/rapm-2018-100075",
+  "R17": "Diwan S et al. Anesth Pain Med (Seoul) 2025;20:175-82 (cadaver dye study), page reference 17, https://doi.org/10.17085/apm.24142",
+  "R38": "Bae KH et al. Arch Phys Med Rehabil 2021;102:819-27 (RCT), page reference 38",
+  "R52": "Chang KV et al. J Ultrasound Med 2015;34:2099-105 (case series), page reference 52",
+  "R62": "Abdallah FW et al. Anesthesiology 2020;132:839-53 (RCT), page reference 62",
+  "gray1918": "Gray H. Anatomy of the Human Body, 20th ed. 1918 (brachial plexus, suprascapular nerve: runs lateralward beneath the trapezius and the omohyoid to the upper border of the scapula): https://wikidoc.org/index.php/Suprascapular_nerve (public-domain text), scan at https://archive.org/details/anatomyofhumanbo1918gray; Gray H. Anatomy of the Human Body, 20th ed. 1918, p. 389 (prevertebral fascia: in front of the prevertebral muscles and the scalenes, forming the floor of the posterior triangle and a sheath for the brachial nerves): https://en.wikipedia.org/wiki/Prevertebral_fascia (public-domain text), scan at https://archive.org/details/anatomyofhumanbo1918gray",
+  "aktekin2003": "Aktekin M et al. Saudi Med J 2003;24(9):933-5, PMID 12973471 (external diameters of the suprascapular artery 2.2 mm and vein 2.6 mm in 36 cadaver shoulders): the drawn vessel size, as in ul-cut-06; not a page reference",
+  "hu2024": "Hu Z et al. J Pain Res 2024 (extra-prevertebral fascial suprascapular nerve block, pilot study), https://pmc.ncbi.nlm.nih.gov/articles/PMC11668314/: places the nerve between the prevertebral fascia and the superficial layer of the deep cervical fascia; read for the conflicts only; not a page reference"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
+}

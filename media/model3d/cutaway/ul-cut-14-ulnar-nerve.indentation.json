@@ -1,0 +1,685 @@
+{
+ "about": "Needle indentation data for the cutaway tissue block \"ul-cut-14-ulnar-nerve\": the skin dimple, the compression of the fat beneath it, and the tenting and pop of each fascial sheet, muscle surface and sheath the needle meets, timed on the needle progress the engine uses (setNeedle t, 0 at the skin, 1 at the endpoint; tip = entry + t (tip - entry)). Written by docs/nora2-ai/cutaway/indent_ul_cut_04.py from the built manifest. Illustrative: every depth, radius and timing is a figure choice; no source measures tissue indentation for this block. Draft for clinical sign-off; software output, not clinical validation.",
+ "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
+ "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
+ "manifest": "ul-cut-14-ulnar-nerve.json",
+ "manifest_bin_sha256": "26b62505b8e83e2a989a1fdadbabdeabedd3656b2b5ece3a1d82959e522f2e48",
+ "units": "mm, box frame (u along the probe, v across, w out of the skin)",
+ "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
+ "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+ "never_move": [
+  "bone",
+  "lung",
+  "deposit",
+  "probe"
+ ],
+ "kinds": {
+  "skin": {
+   "depth_mm": 2.0,
+   "radius_mm": 6.0,
+   "decay_mm": 8.0,
+   "spring_back": 0.7,
+   "relax_mm": 3.0,
+   "pop": true,
+   "words": "the skin dimples under the tip, then gives and springs most of the way back"
+  },
+  "fat": {
+   "depth_mm": 1.0,
+   "radius_mm": 5.0,
+   "decay_mm": 3.0,
+   "spring_back": null,
+   "relax_mm": 0.0,
+   "pop": false,
+   "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
+  },
+  "fascia": {
+   "depth_mm": 1.2,
+   "radius_mm": 4.0,
+   "decay_mm": 3.0,
+   "spring_back": 0.7,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+  },
+  "muscle": {
+   "depth_mm": 0.8,
+   "radius_mm": 3.0,
+   "decay_mm": 2.0,
+   "spring_back": 0.7,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the muscle surface tents a little ahead of the tip, then gives"
+  },
+  "sheath": {
+   "depth_mm": 1.5,
+   "radius_mm": 4.0,
+   "decay_mm": 2.0,
+   "spring_back": 0.6,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the sheath tents ahead of the tip, then the tip pops through into the space round the cords. This is the pop at the target: draw it clearly"
+  }
+ },
+ "needles": [
+  {
+   "id": "uln",
+   "label": "Needle: beside the ulnar nerve",
+   "entry": [
+    -20.482,
+    0.0,
+    -5.972
+   ],
+   "tip": [
+    -6.766,
+    0.0,
+    -15.8
+   ],
+   "length_mm": 16.874,
+   "direction": [
+    0.81287,
+    0.0,
+    -0.58245
+   ],
+   "events": [
+    {
+     "at_mm": 0.0,
+     "surface": "Skin",
+     "id": "skin",
+     "kind": "dimple",
+     "layer_kind": "skin",
+     "depth_mm": 2.0,
+     "radius_mm": 6.0,
+     "decay_mm": 8.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 3.0,
+     "target_fascia": false,
+     "words": "the skin dimples under the tip, then gives and springs most of the way back",
+     "point_box": [
+      -20.482,
+      0.0,
+      -5.972
+     ],
+     "layers_moved": [
+      "skin",
+      "fat"
+     ],
+     "t_contact": 0.0,
+     "t_pop": 0.1185,
+     "t_settled": 0.2963,
+     "residual_mm": 0.6,
+     "note": "the skin dimples; the subcutaneous fat under the dimple is compressed (decay_mm)",
+     "interface": "S0",
+     "section_profile_at_peak": [
+      [
+       -32.48,
+       -12.418,
+       -32.482,
+       -12.418
+      ],
+      [
+       -31.48,
+       -12.418,
+       -31.482,
+       -12.418
+      ],
+      [
+       -30.48,
+       -12.418,
+       -30.482,
+       -12.418
+      ],
+      [
+       -29.48,
+       -12.418,
+       -29.482,
+       -12.418
+      ],
+      [
+       -28.48,
+       -12.418,
+       -28.482,
+       -12.418
+      ],
+      [
+       -27.48,
+       -11.87,
+       -27.482,
+       -11.87
+      ],
+      [
+       -26.48,
+       -10.832,
+       -26.482,
+       -10.832
+      ],
+      [
+       -25.48,
+       -9.857,
+       -25.482,
+       -9.857
+      ],
+      [
+       -24.48,
+       -8.968,
+       -24.304,
+       -9.096
+      ],
+      [
+       -23.48,
+       -8.142,
+       -22.875,
+       -8.577
+      ],
+      [
+       -22.48,
+       -7.367,
+       -21.389,
+       -8.15
+      ],
+      [
+       -21.48,
+       -6.645,
+       -20.007,
+       -7.701
+      ],
+      [
+       -20.48,
+       -5.947,
+       -18.856,
+       -7.112
+      ],
+      [
+       -19.48,
+       -5.283,
+       -18.011,
+       -6.337
+      ],
+      [
+       -18.48,
+       -4.655,
+       -17.365,
+       -5.455
+      ],
+      [
+       -17.48,
+       -4.036,
+       -16.799,
+       -4.525
+      ],
+      [
+       -16.48,
+       -3.431,
+       -16.195,
+       -3.636
+      ],
+      [
+       -15.48,
+       -2.92,
+       -15.435,
+       -2.954
+      ],
+      [
+       -14.48,
+       -2.509,
+       -14.482,
+       -2.509
+      ],
+      [
+       -13.48,
+       -2.113,
+       -13.482,
+       -2.113
+      ],
+      [
+       -12.48,
+       -1.737,
+       -12.482,
+       -1.737
+      ],
+      [
+       -11.48,
+       -1.489,
+       -11.482,
+       -1.489
+      ],
+      [
+       -10.48,
+       -1.46,
+       -10.482,
+       -1.46
+      ],
+      [
+       -9.48,
+       -1.5,
+       -9.482,
+       -1.5
+      ],
+      [
+       -8.48,
+       -1.5,
+       -8.482,
+       -1.5
+      ]
+     ]
+    },
+    {
+     "at_mm": 1.25,
+     "surface": "Subcutaneous tissue",
+     "id": "fat",
+     "kind": "compress",
+     "layer_kind": "fat",
+     "depth_mm": 1.0,
+     "radius_mm": 5.0,
+     "decay_mm": 3.0,
+     "spring_back": null,
+     "pop": false,
+     "relax_mm": 0.0,
+     "target_fascia": false,
+     "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
+     "point_box": [
+      -19.466,
+      0.0,
+      -6.7
+     ],
+     "layers_moved": [
+      "fat",
+      "fat_deep"
+     ],
+     "t_contact": 0.0741,
+     "t_pop": null,
+     "t_settled": null,
+     "residual_mm": 0.0,
+     "note": "drawn subcutaneous tissue (the lip zone and the zone under it, fat and fat_deep): pressed while the tip is in it",
+     "to_mm": 6.3,
+     "t_end": 0.3734
+    },
+    {
+     "at_mm": 5.72,
+     "surface": "Antebrachial fascia",
+     "id": "antebrachial_fascia_r",
+     "kind": "tent then pop",
+     "layer_kind": "fascia",
+     "depth_mm": 1.2,
+     "radius_mm": 4.0,
+     "decay_mm": 3.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 2.0,
+     "target_fascia": false,
+     "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back",
+     "point_box": [
+      -15.832,
+      0.0,
+      -9.304
+     ],
+     "layers_moved": [
+      "antebrachial_fascia_r"
+     ],
+     "t_contact": 0.339,
+     "t_pop": 0.4101,
+     "t_settled": 0.5286,
+     "residual_mm": 0.36,
+     "note": "real sheet of the source",
+     "interface": "AF",
+     "interface_match_mm": 0.89,
+     "section_profile_at_peak": [
+      [
+       -23.83,
+       -22.867,
+       -23.832,
+       -22.867
+      ],
+      [
+       -22.83,
+       -22.347,
+       -22.832,
+       -22.347
+      ],
+      [
+       -21.83,
+       -21.829,
+       -21.832,
+       -21.829
+      ],
+      [
+       -20.83,
+       -21.356,
+       -20.832,
+       -21.356
+      ],
+      [
+       -19.83,
+       -19.887,
+       -19.832,
+       -19.887
+      ],
+      [
+       -18.83,
+       -17.763,
+       -18.832,
+       -17.763
+      ],
+      [
+       -17.83,
+       -15.386,
+       -17.832,
+       -15.386
+      ],
+      [
+       -16.83,
+       -12.802,
+       -16.778,
+       -12.841
+      ],
+      [
+       -15.83,
+       -10.195,
+       -14.941,
+       -10.834
+      ],
+      [
+       -14.83,
+       -8.945,
+       -13.976,
+       -9.559
+      ],
+      [
+       -13.83,
+       -7.303,
+       -13.619,
+       -7.456
+      ],
+      [
+       -12.83,
+       -6.627,
+       -12.831,
+       -6.628
+      ],
+      [
+       -11.83,
+       -6.215,
+       -11.832,
+       -6.215
+      ],
+      [
+       -10.83,
+       -5.444,
+       -10.832,
+       -5.444
+      ],
+      [
+       -9.83,
+       -4.351,
+       -9.832,
+       -4.351
+      ],
+      [
+       -8.83,
+       -3.75,
+       -8.832,
+       -3.75
+      ],
+      [
+       -7.83,
+       -3.268,
+       -7.832,
+       -3.268
+      ]
+     ]
+    },
+    {
+     "at_mm": 6.95,
+     "surface": "Ulnar head of flexor carpi ulnaris, right",
+     "id": "ulnar_head_of_flexor_carpi_ulnaris_r",
+     "kind": "tent then pop",
+     "layer_kind": "muscle",
+     "depth_mm": 0.8,
+     "radius_mm": 3.0,
+     "decay_mm": 2.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 2.0,
+     "target_fascia": false,
+     "words": "the muscle surface tents a little ahead of the tip, then gives",
+     "point_box": [
+      -14.833,
+      0.0,
+      -10.02
+     ],
+     "layers_moved": [
+      "ulnar_head_of_flexor_carpi_ulnaris_r",
+      "fcu"
+     ],
+     "t_contact": 0.4119,
+     "t_pop": 0.4593,
+     "t_settled": 0.5778,
+     "residual_mm": 0.24,
+     "note": "surface of the real muscle (its epimysium)",
+     "interface": "AFb",
+     "interface_match_mm": 0.02,
+     "section_profile_at_peak": [
+      [
+       -20.83,
+       -22.403,
+       -20.833,
+       -22.403
+      ],
+      [
+       -19.83,
+       -20.552,
+       -19.833,
+       -20.552
+      ],
+      [
+       -18.83,
+       -18.427,
+       -18.833,
+       -18.427
+      ],
+      [
+       -17.83,
+       -16.05,
+       -17.833,
+       -16.05
+      ],
+      [
+       -16.83,
+       -13.532,
+       -16.833,
+       -13.532
+      ],
+      [
+       -15.83,
+       -11.247,
+       -15.534,
+       -11.461
+      ],
+      [
+       -14.83,
+       -9.998,
+       -14.183,
+       -10.463
+      ],
+      [
+       -13.83,
+       -8.354,
+       -13.646,
+       -8.488
+      ],
+      [
+       -12.83,
+       -7.703,
+       -12.833,
+       -7.703
+      ],
+      [
+       -11.83,
+       -7.435,
+       -11.833,
+       -7.435
+      ],
+      [
+       -10.83,
+       -6.72,
+       -10.833,
+       -6.72
+      ],
+      [
+       -9.83,
+       -5.401,
+       -9.833,
+       -5.401
+      ],
+      [
+       -8.83,
+       -4.8,
+       -8.833,
+       -4.8
+      ]
+     ]
+    },
+    {
+     "at_mm": 11.06,
+     "surface": "Fascia under flexor carpi ulnaris (the fascia on the deep surface of flexor carpi ulnaris; constructed from published anatomy)",
+     "id": "fcu_epimysium_constructed_r",
+     "kind": "tent then pop",
+     "layer_kind": "sheath",
+     "depth_mm": 1.5,
+     "radius_mm": 4.0,
+     "decay_mm": 2.0,
+     "spring_back": 0.6,
+     "pop": true,
+     "relax_mm": 2.0,
+     "target_fascia": true,
+     "words": "the fascia on the deep surface of flexor carpi ulnaris tents ahead of the tip, then the tip pops through into the plane under the muscle, where the ulnar nerve lies. This is the pop at the target: draw it clearly",
+     "point_box": [
+      -11.492,
+      0.0,
+      -12.414
+     ],
+     "layers_moved": [
+      "fcu_epimysium_constructed_r",
+      "fcu_epi",
+      "ulnar_head_of_flexor_carpi_ulnaris_r",
+      "humeral_head_of_flexor_carpi_ulnaris_r",
+      "fcu",
+      "deep"
+     ],
+     "t_contact": 0.6554,
+     "t_pop": 0.7443,
+     "t_settled": 0.8629,
+     "residual_mm": 0.6,
+     "lead_in_mm": 5.81,
+     "interface": "FCUb",
+     "section_profile_at_peak": [
+      [
+       -19.49,
+       -20.397,
+       -19.492,
+       -20.397
+      ],
+      [
+       -18.49,
+       -20.043,
+       -18.492,
+       -20.043
+      ],
+      [
+       -17.49,
+       -19.336,
+       -17.492,
+       -19.336
+      ],
+      [
+       -16.49,
+       -19.644,
+       -16.492,
+       -19.644
+      ],
+      [
+       -15.49,
+       -21.01,
+       -15.492,
+       -21.01
+      ],
+      [
+       -14.49,
+       -20.97,
+       -14.492,
+       -20.97
+      ],
+      [
+       -13.49,
+       -19.755,
+       -13.492,
+       -19.755
+      ],
+      [
+       -12.49,
+       -16.766,
+       -12.492,
+       -16.766
+      ],
+      [
+       -11.49,
+       -13.381,
+       -10.395,
+       -14.166
+      ],
+      [
+       -10.49,
+       -11.952,
+       -9.449,
+       -12.7
+      ],
+      [
+       -9.49,
+       -12.014,
+       -8.654,
+       -12.614
+      ],
+      [
+       -8.49,
+       -12.412,
+       -7.768,
+       -12.93
+      ],
+      [
+       -7.49,
+       -12.754,
+       -6.906,
+       -13.173
+      ],
+      [
+       -6.49,
+       -12.931,
+       -6.102,
+       -13.21
+      ],
+      [
+       -5.49,
+       -13.156,
+       -5.263,
+       -13.321
+      ],
+      [
+       -4.49,
+       -13.395,
+       -4.387,
+       -13.47
+      ],
+      [
+       -3.49,
+       -13.5,
+       -3.481,
+       -13.508
+      ]
+     ],
+     "note": "constructed layer (constructed from published anatomy: the fascia on the deep surface of flexor carpi ulnaris); the dent has the radius of a sheath; its depth is fitted to the short run left to the tip"
+    }
+   ]
+  }
+ ],
+ "target_marked_by": "docs/nora2-ai/cutaway/indent_target_ul_cut_14.py (11 December): the target pop is the constructed fascia on the deep surface of flexor carpi ulnaris (dent of a sheath, timing fitted so that the pop and the settling fall before the end of the needle travel); the muscle tent and pop at the entry into flexor carpi ulnaris and the fascia tent of the deep fascia of the forearm are as indent_ul_cut_04.py writes them; the subcutaneous compress covers both subcutaneous zones (the nerve lies in the plane under flexor carpi ulnaris: ulnar-nerve.html, player ulnar_forearm); figure choice, illustrative"
+}

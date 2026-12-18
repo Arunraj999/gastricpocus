@@ -18,6 +18,8 @@
           def        optional figure words for this block: an object, or the address of a JSON file holding one definition or a list
                      of them (the shape of docs/nora2-ai/cutaway/defs-*.json: labels, tour captions, key lines, orientation words).
                      A manifest may carry the same object under "figure". Without it the engine writes plain words from the manifest.
+          indentation optional: false (no needle indentation), or the data itself, or the address of an indentation file; left out,
+                     the manifest's "indentation" is used, else <block>.indentation.json is asked for once (see INDENTATION below)
           view, needle (0..1), deposit (0..1), probe, beam, needleMarks, labDraft (passed through; nothing is un-held by this module)
    returns { ready, setView, setStyle, setLayer, setLabels, setNeedle, setDeposit, setProbe, setBeam, play, setTourStep, tourSteps,
              getState, dispose }  and fires a bubbling event "nora-cutaway-tour" on el at every guided step.
@@ -50,12 +52,39 @@
    Compass the six words are kept inside the stage (never cut at the edge on a narrow screen).
    Key     a figure line that begins with a layer's name and a colon ("Nerves: ...") replaces the standard words of that layer's row
            (or labels.key_layers / key_layers: { "<layer id or name>": "words" }); a mixed path layer says "source curves of the model;
-           dashed: drawn by NORA²", never "real model geometry, with drawn tissue round it". */
+           dashed: drawn by NORA²", never "real model geometry, with drawn tissue round it".
+
+   INDENTATION (VER 4, 18 December 2026)
+   Rule    on every block the needle indents the skin and the fat, and each fascial layer and muscle surface tents ahead of the tip
+           and then gives (the pop), on the surfaces and on the cut face alike (Dr Mohanraj, 10 and 11 December 2026).
+   Data    <block>.indentation.json beside the manifest (written by docs/nora2-ai/cutaway/indent_*.py). For each needle: the surfaces
+           it meets, with at_mm (where along the needle), depth_mm and t_pop (how far the surface is pushed before it gives),
+           radius_mm and decay_mm (how wide and how deep the push reaches), residual_mm over relax_mm of further advance (what is
+           left after the pop; or over settles_after_stop_s where the pop falls at the end of the travel), layers_moved, interface,
+           and the runs where fat or loose tissue is pressed (kind "compress", at_mm to to_mm). never_move lists what stays still.
+   Found   opts.indentation, else the manifest's "indentation" (false: none; a file name beside the manifest; or the data itself),
+           else ONE quiet request for <block>.indentation.json (a block without the file answers 404 once and is drawn exactly as
+           in VER 3; nothing is logged by this module). Data written for another build of the block (manifest_bin_sha256, needle
+           paths) is not drawn; getState().indentation says why.
+   Drawn   one smooth displacement field for all soft tissue, summed in the vertex shader from at most 16 kernels (section 1b).
+           While the needle moves only those few uniforms change: no mesh is rebuilt. Once, at load, the triangles round each
+           needle are made finer (so that a dent has vertices to bend) and each vertex gets a hold (0 at bone, lung, cord, vessels,
+           nerves, whatever never_move lists and under the probe's face; 1 from 1.75 mm away). Outer surfaces, cut faces and the
+           drawn insides of the cut faces move together, because all are moved by the same field from their place at rest.
+           Under the probe (the strip of skin and fat kept in front of the cut) the tissue moves as its point in the scan plane
+           moves, so the front of that strip shows the same dent as the cut face behind it (indentStrip).
+   Timing  as the data's timeline_rule, with what the picture needs added: a surface is met where it is DRAWN (where the mesh lies
+           0.3 mm or more off the data's at_mm, the drawn place is used and getState().indentation.notes says so); it is never
+           behind the sharp point of the bevel before its pop; a push never folds the tissue ahead of it; the pressed fat is a
+           swelling that travels with the tip. While
+           the needle plays or glides between tour steps it slows where a surface tents, so the tent and the pop can be seen.
+   Limits  ILLUSTRATIVE. Depths, widths and timing are figure choices of the data, not measurements; no tissue mechanics is solved.
+           Software checking of this is never clinical validation. */
 import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { muscleFibreMaterial } from './musclefibre.js';
 
-const VER = '3';
+const VER = '4';
 const SITE = new URL('../', import.meta.url);
 const DATA = new URL('media/model3d/cutaway/', SITE);
 const POSTERS = new URL('media/figs/cutaway/', SITE);
@@ -116,6 +145,365 @@ function partShift(F, dep, u, v, w) {
   if (w >= r) return li * (1 - ss((w - r) / dep.parting.decay_up_mm));
   if (w <= fl) return -pu * (1 - ss((fl - w) / dep.parting.decay_down_mm));
   return w - fl > r - w ? li : -pu;
+}
+
+/* ====================================================================================================================
+   1b. NEEDLE INDENTATION (VER 4): the data of <block>.indentation.json, the one displacement field it makes, and the
+       work done once at load (finer triangles round each needle, the hold near bone). The shader side is in section 3.
+   ==================================================================================================================== */
+const IND_MAX = 16, NEEDLE_R = 0.62, NEEDLE_BEVEL = 1.35, IND_REACH = 1.75, IND_REACH_SOFT = 0.9;
+const sm = (a, b, x) => (b <= a ? (x < a ? 0 : 1) : ss((x - a) / (b - a)));
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit3 = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+/* a file that may not be there: asked for once, by GET, and remembered; a missing file is no error */
+const getQuiet = u => once('q:' + u, () => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null));
+/* where the data comes from: opts.indentation (false: none; an object; an address), else the manifest's "indentation" (false or
+   null: none; an object; a file name beside the manifest), else <block>.indentation.json beside the manifest, asked for once */
+function indentFetch(C) {
+  const o = C.opts.indentation, m = C.man.indentation;
+  if (o === false || (o == null && (m === false || m === null))) return Promise.resolve(null);
+  const src = o != null && o !== true ? o : m;
+  if (src && typeof src === 'object') return Promise.resolve(src);
+  return getQuiet(typeof src === 'string' ? new URL(src, src === o ? document.baseURI : DATA).href : new URL(C.opts.block + '.indentation.json', DATA).href);
+}
+/* squared distances: point to segment, segment to segment, point to triangle (t: nine numbers at o) */
+function ptSeg2(x, y, z, ax, ay, az, bx, by, bz) {
+  const dx = bx - ax, dy = by - ay, dz = bz - az, l2 = dx * dx + dy * dy + dz * dz, t = l2 > 1e-12 ? clamp(((x - ax) * dx + (y - ay) * dy + (z - az) * dz) / l2, 0, 1) : 0, cx = ax + dx * t - x, cy = ay + dy * t - y, cz = az + dz * t - z;
+  return cx * cx + cy * cy + cz * cz;
+}
+function segSeg2(p1x, p1y, p1z, q1x, q1y, q1z, p2x, p2y, p2z, q2x, q2y, q2z) {
+  const d1x = q1x - p1x, d1y = q1y - p1y, d1z = q1z - p1z, d2x = q2x - p2x, d2y = q2y - p2y, d2z = q2z - p2z, rx = p1x - p2x, ry = p1y - p2y, rz = p1z - p2z;
+  const a = d1x * d1x + d1y * d1y + d1z * d1z, e = d2x * d2x + d2y * d2y + d2z * d2z, f = d2x * rx + d2y * ry + d2z * rz; let s = 0, t = 0;
+  if (a > 1e-12 || e > 1e-12) {
+    if (a <= 1e-12) t = clamp(f / e, 0, 1);
+    else { const c = d1x * rx + d1y * ry + d1z * rz;
+      if (e <= 1e-12) s = clamp(-c / a, 0, 1);
+      else { const b = d1x * d2x + d1y * d2y + d1z * d2z, den = a * e - b * b; s = den > 1e-12 ? clamp((b * f - c * e) / den, 0, 1) : 0; t = (b * s + f) / e;
+        if (t < 0) { t = 0; s = clamp(-c / a, 0, 1); } else if (t > 1) { t = 1; s = clamp((b - c) / a, 0, 1); } } }
+  }
+  const cx = rx + d1x * s - d2x * t, cy = ry + d1y * s - d2y * t, cz = rz + d1z * s - d2z * t; return cx * cx + cy * cy + cz * cz;
+}
+function ptTri2(px, py, pz, t, o) {
+  const ax = t[o], ay = t[o + 1], az = t[o + 2], abx = t[o + 3] - ax, aby = t[o + 4] - ay, abz = t[o + 5] - az, acx = t[o + 6] - ax, acy = t[o + 7] - ay, acz = t[o + 8] - az, apx = px - ax, apy = py - ay, apz = pz - az;
+  const d1 = abx * apx + aby * apy + abz * apz, d2 = acx * apx + acy * apy + acz * apz; let u = 0, v = 0;
+  if (!(d1 <= 0 && d2 <= 0)) {
+    const bpx = apx - abx, bpy = apy - aby, bpz = apz - abz, d3 = abx * bpx + aby * bpy + abz * bpz, d4 = acx * bpx + acy * bpy + acz * bpz;
+    if (d3 >= 0 && d4 <= d3) u = 1;
+    else { const vc = d1 * d4 - d3 * d2;
+      if (vc <= 0 && d1 >= 0 && d3 <= 0) u = d1 / (d1 - d3 || 1);
+      else { const cpx = apx - acx, cpy = apy - acy, cpz = apz - acz, d5 = abx * cpx + aby * cpy + abz * cpz, d6 = acx * cpx + acy * cpy + acz * cpz;
+        if (d6 >= 0 && d5 <= d6) v = 1;
+        else { const vb = d5 * d2 - d1 * d6;
+          if (vb <= 0 && d2 >= 0 && d6 <= 0) v = d2 / (d2 - d6 || 1);
+          else { const va = d3 * d6 - d5 * d4;
+            if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { v = (d4 - d3) / ((d4 - d3) + (d5 - d6) || 1); u = 1 - v; }
+            else { const den = 1 / (va + vb + vc || 1); u = vb * den; v = vc * den; } } } } }
+  }
+  const cx = abx * u + acx * v - apx, cy = aby * u + acy * v - apy, cz = abz * u + acz * v - apz; return cx * cx + cy * cy + cz * cz;
+}
+/* one kernel of the field: K = { P (a point on the needle), m (depth gradient: h = (p - P) . m is the distance past the dented
+   surface, measured along the needle), d (needle direction), a (mm), iR, iDa, iDb (1 / radius, 1 / reach ahead, 1 / reach behind) }.
+   The shader (VS_IND) does the same sum; this copy times the tents and serves the checks. */
+function indentF(K, x, y, z) {
+  const qx = x - K.Px, qy = y - K.Py, qz = z - K.Pz, ax = qx * K.dx + qy * K.dy + qz * K.dz, r = Math.hypot(qx - ax * K.dx, qy - ax * K.dy, qz - ax * K.dz) * K.iR; if (r >= 1) return 0;
+  const h = qx * K.mx + qy * K.my + qz * K.mz, ta = clamp(h * K.iDa, 0, 1), tb = clamp(-h * K.iDb, 0, 1); if (ta >= 1 || tb >= 1) return 0;
+  return K.a * (1 - r * r * (3 - 2 * r)) * (1 - ta * ta * (3 - 2 * ta)) * (1 - tb * tb * (3 - 2 * tb));
+}
+/* the outward normal of the surface an event names, where the needle meets it: from the mesh itself (two rays beside the needle,
+   since the needle lies in the cut plane), averaged over the dent; else from the stack interface the event names; else none */
+function indentNormal(C, recs, ev, S, dir) {
+  const ids = new Set(ev.moved); let list = recs.filter(R => R.list !== 'deposits' && ids.has(R.id)); if (!list.length) list = recs.filter(R => R.list !== 'deposits' && ids.has(String(R.rec.group)));
+  let ox = cross3(dir, [0, 0, 1]); if (dot3(ox, ox) < 1e-6) ox = [0, 1, 0]; ox = unit3(ox); const sum = [0, 0, 0], BACK = 4, WIN = 2.5, WINF = 4.5; let offS = 0, offN = 0; ev.off = null;
+  for (const off of [0.4, -0.4]) {
+    const O = [S[0] + ox[0] * off - dir[0] * BACK, S[1] + ox[1] * off - dir[1] * BACK, S[2] + ox[2] * off - dir[2] * BACK]; let best = null, near = null;
+    for (const R of list) { const pos = R.m.pos, idx = R.m.idx;
+      for (const gr of R.m.groups) { const lip = gr.surf === 'cut' && /^lip/.test(String(gr.face || '')); if (gr.surf === 'edge' || (gr.surf === 'cut' && !lip)) continue;   /* the wall of the probe's lip is skin too: it tells where the layer is met, not how it lies */
+        for (let i = gr.start; i < gr.start + gr.count; i += 3) {
+          const a = idx[i] * 3, b = idx[i + 1] * 3, c = idx[i + 2] * 3, e1 = [pos[b] - pos[a], pos[b + 1] - pos[a + 1], pos[b + 2] - pos[a + 2]], e2 = [pos[c] - pos[a], pos[c + 1] - pos[a + 1], pos[c + 2] - pos[a + 2]];
+          const pv = cross3(dir, e2), det = dot3(e1, pv); if (Math.abs(det) < 1e-9) continue;
+          const tv = [O[0] - pos[a], O[1] - pos[a + 1], O[2] - pos[a + 2]], u = dot3(tv, pv) / det; if (u < -1e-4 || u > 1.0001) continue;
+          const qv = cross3(tv, e1), v = dot3(dir, qv) / det; if (v < -1e-4 || u + v > 1.0001) continue;
+          const t = dot3(e2, qv) / det, o = t - BACK, dt = Math.abs(o); if (o < -WIN || o > WINF) continue;
+          if (near === null || dt < Math.abs(near)) near = o; if (lip || (best && dt >= best.dt)) continue;
+          best = { dt, off: o, n: unit3(cross3(e1, e2)), H: [O[0] + dir[0] * t, O[1] + dir[1] * t, O[2] + dir[2] * t], R };
+        } } }
+    if (near !== null) { offS += near; offN++; } if (!best) continue;
+    if (dot3(best.n, dir) > 0) best.n = best.n.map(x => -x);
+    const rho2 = Math.pow(Math.max(1.5, 0.8 * ev.rad), 2), pos = best.R.m.pos, idx = best.R.m.idx, H = best.H, acc = [0, 0, 0];
+    for (const gr of best.R.m.groups) { if (gr.surf === 'cut' || gr.surf === 'edge') continue;
+      for (let i = gr.start; i < gr.start + gr.count; i += 3) {
+        const a = idx[i] * 3, b = idx[i + 1] * 3, c = idx[i + 2] * 3, cx = (pos[a] + pos[b] + pos[c]) / 3 - H[0], cy = (pos[a + 1] + pos[b + 1] + pos[c + 1]) / 3 - H[1], cz = (pos[a + 2] + pos[b + 2] + pos[c + 2]) / 3 - H[2]; if (cx * cx + cy * cy + cz * cz > rho2) continue;
+        let n = cross3([pos[b] - pos[a], pos[b + 1] - pos[a + 1], pos[b + 2] - pos[a + 2]], [pos[c] - pos[a], pos[c + 1] - pos[a + 1], pos[c + 2] - pos[a + 2]]); const l = Math.hypot(n[0], n[1], n[2]); if (l < 1e-9) continue;
+        let k = dot3(n, best.n) / l; if (best.R.rec.sheet && k < 0) { n = n.map(x => -x); k = -k; } if (k < 0.3) continue;
+        acc[0] += n[0]; acc[1] += n[1]; acc[2] += n[2];
+      } }
+    const u = dot3(acc, acc) > 1e-12 ? unit3(acc) : best.n; sum[0] += u[0]; sum[1] += u[1]; sum[2] += u[2];
+  }
+  if (offN) ev.off = offS / offN;
+  if (dot3(sum, sum) > 1e-9) return unit3(sum);
+  const I = C.man.interfaces, sf = I && I.surfaces && ev.iface && I.surfaces[ev.iface];
+  if (sf && I.grid) {   /* the stack interface the event names: its slope at the needle */
+    const g = I.grid, F = new Float32Array(C.buf.slice(sf.offset, sf.offset + g.nu * g.nv * 4));
+    const ix = (A, x) => { x = clamp(x, A[0], A[A.length - 1]); let i = 0; while (i < A.length - 2 && A[i + 1] < x) i++; return [i, (x - A[i]) / ((A[i + 1] - A[i]) || 1)]; };
+    const at = (u, v) => { const [i, a] = ix(g.u, u), [j, b] = ix(g.v, v), f = (p, q) => F[p * g.nv + q]; return f(i, j) * (1 - a) * (1 - b) + f(i + 1, j) * a * (1 - b) + f(i, j + 1) * (1 - a) * b + f(i + 1, j + 1) * a * b; };
+    const n = unit3([-(at(S[0] + 1, S[1]) - at(S[0] - 1, S[1])) / 2, -(at(S[0], S[1] + 1) - at(S[0], S[1] - 1)) / 2, 1]); return dot3(n, dir) > 0 ? n.map(x => -x) : n;
+  }
+  return null;
+}
+/* finer triangles round the needles, made once. An edge is halved when it is longer than its zone allows and passes within the
+   zone's radius of the needle (a long edge a little further out); the choice depends on the two end points only, so every triangle that shares the edge splits it at
+   the same point and no crack can open (cut faces stay joined to their rims). New vertices take the mean of every attribute of
+   their two parents, so the picture at rest is the picture as before. */
+/* The strip of skin and fat that is kept under the probe in front of the cut (its lip walls), and all tissue under the probe's
+   face down to the bottom of that strip: it moves as its own point in the scan plane moves (the dent is drawn right across the
+   probe's width there, fading out over 3 mm beyond the face and over 3 mm below the strip). Without this the reader, who looks
+   straight at the cut, would see the front of the strip stand still while the cut face 5 mm behind it dents: a step at the
+   probe's edge and a gap under the strip. Only where the cut is the scan plane of the box frame and every needle lies in it.
+   Returns the shift along v for a place (0 away from the probe), or null. */
+function indentStrip(C, recs, needles) {
+  const P = C.man.probe, scan = ((C.man.box && C.man.box.cuts) || []).find(c => c.id === 'scan') || { axis: 'v', at: 0 };
+  if (!P || !P.centre || !P.long_axis || !P.normal || !(P.length_mm > 0) || scan.axis === 'u') return null;
+  const x = unit3(P.long_axis), z = unit3(P.normal); if (Math.abs(x[0]) < 0.999 || Math.abs(z[2]) < 0.999) return null;
+  const at = +scan.at || 0; if (needles.some(N => Math.abs(N.dir[1]) > 0.02 || Math.abs(N.E[1] - at) > 0.3)) return null;
+  const c = P.centre, hl = P.length_mm / 2, hw = (P.width_mm || 10) / 2;
+  /* how deep the strip goes: the lowest point of its lip walls under the probe itself (beyond the probe's ends the same walls follow the skin wherever it slopes to) */
+  let low = Infinity; for (const R of recs) { if (R.list === 'deposits') continue; const pos = R.m.pos, idx = R.m.idx; for (const gr of R.m.groups) if (gr.surf === 'cut' && /^lip/.test(String(gr.face || ''))) for (let i = gr.start; i < gr.start + gr.count; i++) { const v = idx[i] * 3; if (Math.abs(pos[v] - c[0]) <= hl + 0.5 && Math.abs(pos[v + 1] - c[1]) <= hw + 0.5 && pos[v + 2] < low) low = pos[v + 2]; } }
+  const deep = c[2] - low; if (!(deep > 0.5 && deep < 40)) return null;
+  const sh = (px, py, pz) => { const dx = Math.abs(px - c[0]) - hl, dy = Math.abs(py - c[1]) - hw; if (dx >= 3 || dy >= 3) return 0; const dz = c[2] - pz; if (dz >= deep + 3.5) return 0;
+    return (1 - sm(0, 3, Math.hypot(Math.max(dx, 0), Math.max(dy, 0)))) * (1 - sm(deep + 0.5, deep + 3.5, dz)) * (py - at); };
+  sh.lo = Math.min(at, c[1] - hw - 3); sh.hi = Math.max(at, c[1] + hw + 3); sh.deep = deep; return sh;
+}
+function indentRefine(R, zones, zb, sh) {
+  const g = R.geo, m = R.m, n0 = R.n; let P = g.attributes.position.array, cap = n0, n = n0;
+  let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9; for (let i = 0; i < n0 * 3; i += 3) { const x = P[i], y = P[i + 1], z = P[i + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+  if (x1 < zb[0] || x0 > zb[3] || y1 < zb[1] || y0 > zb[4] || z1 < zb[2] || z0 > zb[5]) return [0, 0];
+  const par = [], mid = new Map(), minL2 = zones.reduce((s, z) => Math.min(s, z.L2), 1e9), LIMIT = n0 + 600000;
+  const edge = (a, b) => {
+    const lo = a < b ? a : b, hi = a < b ? b : a, key = lo * 4194304 + hi; let v = mid.get(key); if (v !== undefined) return v; v = -1;
+    const ax = P[lo * 3], ay = P[lo * 3 + 1], az = P[lo * 3 + 2], bx = P[hi * 3], by = P[hi * 3 + 1], bz = P[hi * 3 + 2], l2 = (bx - ax) * (bx - ax) + (by - ay) * (by - ay) + (bz - az) * (bz - az);
+    const e = l2 > minL2 ? 0.3 * Math.sqrt(l2) : 0;   /* a long edge is halved a little further out as well: a large triangle with the needle inside it always has such an edge (the sum of its squared sides is at least 4 x root 3 x its area), and the triangles grade out */
+    if (l2 > minL2 && n < LIMIT && !(Math.max(ax, bx) < zb[0] - e || Math.min(ax, bx) > zb[3] + e || Math.max(ay, by) < zb[1] - e || Math.min(ay, by) > zb[4] + e || Math.max(az, bz) < zb[2] - e || Math.min(az, bz) > zb[5] + e)) {
+      const ya = sh ? ay - sh(ax, ay, az) : ay, yb = sh ? by - sh(bx, by, bz) : by;   /* where the field is taken for the two ends (indentStrip) */
+      for (const z of zones) { if (l2 <= z.L2) continue; const ha = (ax - z.Px) * z.mx + (ya - z.Py) * z.my + (az - z.Pz) * z.mz, hb = (bx - z.Px) * z.mx + (yb - z.Py) * z.my + (bz - z.Pz) * z.mz, eh = e * z.ml;
+        if ((ha < z.h0 - eh && hb < z.h0 - eh) || (ha > z.h1 + eh && hb > z.h1 + eh) || segSeg2(ax, ya, az, bx, yb, bz, z.ax, z.ay, z.az, z.bx, z.by, z.bz) >= (z.r + e) * (z.r + e)) continue;
+        if (n >= cap) { cap = Math.ceil(cap * 1.6) + 64; const q = new Float32Array(cap * 3); q.set(P.subarray(0, n * 3)); P = q; }
+        P[n * 3] = (ax + bx) / 2; P[n * 3 + 1] = (ay + by) / 2; P[n * 3 + 2] = (az + bz) / 2; par.push(lo, hi); v = n++; break; }
+    }
+    mid.set(key, v); return v;
+  };
+  const d2 = (a, b) => { const x = P[a * 3] - P[b * 3], y = P[a * 3 + 1] - P[b * 3 + 1], z = P[a * 3 + 2] - P[b * 3 + 2]; return x * x + y * y + z * z; };
+  const grs = m.groups.slice().sort((p, q) => p.start - q.start), T = [], t0 = m.idx.length / 3;
+  for (const gr of grs) {
+    const done = []; let work = Array.from(m.idx.subarray(gr.start, gr.start + gr.count));
+    for (let pass = 0; pass < 12 && work.length; pass++) { const next = [];
+      for (let i = 0; i < work.length; i += 3) {
+        const a = work[i], b = work[i + 1], c = work[i + 2];
+        if (!pass) {   /* a triangle well away from every needle is passed on at once (none of its edges could be halved) */
+          const X0 = Math.min(P[a * 3], P[b * 3], P[c * 3]), X1 = Math.max(P[a * 3], P[b * 3], P[c * 3]), Y0 = Math.min(P[a * 3 + 1], P[b * 3 + 1], P[c * 3 + 1]), Y1 = Math.max(P[a * 3 + 1], P[b * 3 + 1], P[c * 3 + 1]), Z0 = Math.min(P[a * 3 + 2], P[b * 3 + 2], P[c * 3 + 2]), Z1 = Math.max(P[a * 3 + 2], P[b * 3 + 2], P[c * 3 + 2]), dg = 0.3 * Math.hypot(X1 - X0, Y1 - Y0, Z1 - Z0);
+          if (X1 < zb[0] - dg || X0 > zb[3] + dg || Y1 < zb[1] - dg || Y0 > zb[4] + dg || Z1 < zb[2] - dg || Z0 > zb[5] + dg) { done.push(a, b, c); continue; } }
+        const ab = edge(a, b), bc = edge(b, c), ca = edge(c, a), k = (ab >= 0) + (bc >= 0) + (ca >= 0);
+        if (!k) done.push(a, b, c);
+        else if (k === 3) next.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca);
+        else if (k === 1) { if (ab >= 0) next.push(a, ab, c, ab, b, c); else if (bc >= 0) next.push(a, b, bc, a, bc, c); else next.push(a, b, ca, ca, b, c); }
+        else if (ca < 0) { next.push(ab, b, bc); if (d2(a, bc) <= d2(ab, c)) next.push(a, ab, bc, a, bc, c); else next.push(a, ab, c, ab, bc, c); }
+        else if (ab < 0) { next.push(ca, bc, c); if (d2(a, bc) <= d2(b, ca)) next.push(a, b, bc, a, bc, ca); else next.push(a, b, ca, b, bc, ca); }
+        else { next.push(a, ab, ca); if (d2(ab, c) <= d2(b, ca)) next.push(ab, b, c, ab, c, ca); else next.push(ab, b, ca, b, c, ca); }
+      }
+      work = next; }
+    for (let i = 0; i < work.length; i++) done.push(work[i]);
+    T.push(done);
+  }
+  if (n === n0) return [0, 0];
+  const grown = (A, k, unit) => { const B = new A.constructor(n * k), fl = A instanceof Float32Array; B.set(A.subarray(0, n0 * k));
+    for (let v = n0; v < n; v++) { const a = par[(v - n0) * 2] * k, b = par[(v - n0) * 2 + 1] * k, o = v * k; for (let j = 0; j < k; j++) { const x = (B[a + j] + B[b + j]) / 2; B[o + j] = fl ? x : Math.round(x); }
+      if (unit) { const l = Math.hypot(B[o], B[o + 1], B[o + 2]); if (l > 1e-6) { B[o] /= l; B[o + 1] /= l; B[o + 2] /= l; } } }
+    return B; };
+  for (const name of Object.keys(g.attributes)) { const at = g.attributes[name]; let B;
+    if (name === 'position') { B = new Float32Array(n * 3); B.set(P.subarray(0, n * 3)); } else B = grown(at.array, at.itemSize, name === 'normal');
+    g.setAttribute(name, new THREE.BufferAttribute(B, at.itemSize, at.normalized)); if (name === 'aFa') R.fa = B; }
+  if (!g.attributes.aFa && R.fa) R.fa = grown(R.fa, 2, false);
+  let tot = 0; for (const t of T) tot += t.length; const I = n > 65535 ? new Uint32Array(tot) : new m.idx.constructor(tot); let o = 0;
+  grs.forEach((gr, i) => { I.set(T[i], o); gr.start = o; gr.count = T[i].length; o += T[i].length; gr.vs = new Set(T[i]); });
+  g.setIndex(new THREE.BufferAttribute(I, 1)); m.idx = I; m.pos = g.attributes.position.array; R.n = n;
+  return [n - n0, tot / 3 - t0];
+}
+/* the hold: every vertex of a soft part inside a needle zone gets a weight, 0 on a part that never moves, rising to 1 at
+   IND_REACH mm from bone, lung, cord and whatever the data lists, at IND_REACH_SOFT mm from a vessel or a nerve (a mesh or a
+   drawn tube), and from the edge of the probe's face inwards; outside the zones it is 0 and the shader skips the vertex.
+   Returns the same weight for any point (to report an event whose own surface is held). */
+function indentHold(C, recs, zones, zb, rigid, sh) {
+  const CELL = 2, tris = [], trad = [], tsph = [], tsoft = [], gx = Math.floor(zb[0] / CELL), gy = Math.floor(zb[1] / CELL), gz = Math.floor(zb[2] / CELL), nx = Math.floor(zb[3] / CELL) - gx + 1, ny = Math.floor(zb[4] / CELL) - gy + 1, nz = Math.floor(zb[5] / CELL) - gz + 1;
+  const grid = new Array(nx * ny * nz), cell = (x, y, z) => { const i = Math.floor(x / CELL) - gx, j = Math.floor(y / CELL) - gy, k = Math.floor(z / CELL) - gz; return i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz ? -1 : i + nx * (j + ny * k); };
+  const zbox = zones.map(z => [Math.min(z.ax, z.bx) - z.r, sh ? Math.min(Math.min(z.ay, z.by) - z.r, sh.lo) : Math.min(z.ay, z.by) - z.r, Math.min(z.az, z.bz) - z.r, Math.max(z.ax, z.bx) + z.r, sh ? Math.max(Math.max(z.ay, z.by) + z.r, sh.hi) : Math.max(z.ay, z.by) + z.r, Math.max(z.az, z.bz) + z.r]), HC = CELL * 0.8661;
+  const add = (ax, ay, az, bx, by, bz, cx, cy, cz, r, soft) => { const R = (soft ? IND_REACH_SOFT : IND_REACH) + r;
+    const x0 = Math.min(ax, bx, cx) - R, x1 = Math.max(ax, bx, cx) + R, y0 = Math.min(ay, by, cy) - R, y1 = Math.max(ay, by, cy) + R, z0 = Math.min(az, bz, cz) - R, z1 = Math.max(az, bz, cz) + R;
+    if (x1 < zb[0] || x0 > zb[3] || y1 < zb[1] || y0 > zb[4] || z1 < zb[2] || z0 > zb[5] || !zbox.some(q => x1 >= q[0] && x0 <= q[3] && y1 >= q[1] && y0 <= q[4] && z1 >= q[2] && z0 <= q[5])) return;
+    const t = trad.length, o = tris.length, mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3, mz = (az + bz + cz) / 3; tris.push(ax, ay, az, bx, by, bz, cx, cy, cz); trad.push(r); tsoft.push(soft ? 1 : 0);
+    tsph.push(mx, my, mz, Math.sqrt(Math.max((ax - mx) * (ax - mx) + (ay - my) * (ay - my) + (az - mz) * (az - mz), (bx - mx) * (bx - mx) + (by - my) * (by - my) + (bz - mz) * (bz - mz), (cx - mx) * (cx - mx) + (cy - my) * (cy - my) + (cz - mz) * (cz - mz))));   /* its bounding sphere: most candidates are turned away by it */
+    const i0 = Math.max(0, Math.floor(x0 / CELL) - gx), i1 = Math.min(nx - 1, Math.floor(x1 / CELL) - gx), j0 = Math.max(0, Math.floor(y0 / CELL) - gy), j1 = Math.min(ny - 1, Math.floor(y1 / CELL) - gy), k0 = Math.max(0, Math.floor(z0 / CELL) - gz), k1 = Math.min(nz - 1, Math.floor(z1 / CELL) - gz);
+    const big = (i1 - i0 + 1) * (j1 - j0 + 1) * (k1 - k0 + 1) > 27, lim = (R + HC) * (R + HC);   /* a large triangle is entered only in the cells it comes near */
+    for (let p = i0; p <= i1; p++) for (let q = j0; q <= j1; q++) for (let s = k0; s <= k1; s++) {
+      if (big && ptTri2((p + gx + 0.5) * CELL, (q + gy + 0.5) * CELL, (s + gz + 0.5) * CELL, tris, o) > lim) continue;
+      const kk = p + nx * (q + ny * s); (grid[kk] || (grid[kk] = [])).push(t); } };
+  for (const R of recs) { if (R.ind || R.list === 'deposits') continue; const pos = R.m.pos, idx = R.m.idx, soft = !rigid(R);
+    for (let i = 0; i + 2 < idx.length; i += 3) { const a = idx[i] * 3, b = idx[i + 1] * 3, c = idx[i + 2] * 3; add(pos[a], pos[a + 1], pos[a + 2], pos[b], pos[b + 1], pos[b + 2], pos[c], pos[c + 1], pos[c + 2], 0, soft); } }
+  /* the nerve and vessel paths of the source (drawn as tubes): each run is held as a line with the tube's radius */
+  for (const p of C.man.paths || []) { if (!/^(solid|dashed)/.test(p.draw || '') || !(p.points > 1)) continue;
+    const f = new Float32Array(C.buf.slice(p.offset, p.offset + p.points * 16)); let rr = 0; for (let i = 0; i < p.points; i++) rr += f[i * 4 + 3]; rr = clamp(rr / p.points || 0.6, 0.45, 1.1);
+    for (let i = 0; i + 1 < p.points; i++) { const a = i * 4, b = a + 4; add(f[a], f[a + 1], f[a + 2], f[b], f[b + 1], f[b + 2], f[b], f[b + 1], f[b + 2], rr, true); } }
+  /* the probe rests on the skin: the skin under its face keeps to it, except the last 3 mm at its edge, which a needle beside the probe pulls down */
+  const P = C.man.probe, pr = P && P.centre && P.long_axis && P.normal && P.length_mm ? { c: P.centre, x: unit3(P.long_axis), z: unit3(P.normal), hl: P.length_mm / 2, hw: (P.width_mm || 10) / 2 } : null; if (pr) pr.y = cross3(pr.z, pr.x);
+  const probeHold = (x, y, z) => { if (!pr) return 1; const q = [x - pr.c[0], y - pr.c[1], z - pr.c[2]], dx = Math.abs(dot3(q, pr.x)) - pr.hl, dy = Math.abs(dot3(q, pr.y)) - pr.hw, out = Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0), fi = sm(-3, 0, out), fd = sm(1.5, 5, -dot3(q, pr.z)); return fi + fd - fi * fd; };
+  const holdAt = (x, y, z) => { let dR = IND_REACH, dS = IND_REACH_SOFT; const kk = cell(x, y, z), l = kk < 0 ? null : grid[kk];
+    if (l) for (let i = 0; i < l.length; i++) { const t = l[i], soft = tsoft[t], r = trad[t], lim = (soft ? dS : dR) + r, o = t * 4, ex = x - tsph[o], ey = y - tsph[o + 1], ez = z - tsph[o + 2], far = lim + tsph[o + 3]; if (ex * ex + ey * ey + ez * ez >= far * far) continue;
+      const q = ptTri2(x, y, z, tris, t * 9); if (q < lim * lim) { const d = Math.max(0, Math.sqrt(q) - r); if (soft) dS = d; else dR = d; if (d <= 0.25) break; } }
+    return sm(0.25, IND_REACH, dR) * sm(0.25, IND_REACH_SOFT, dS) * probeHold(x, sh ? y - sh(x, y, z) : y, z); };
+  for (const R of recs) { if (!R.ind) continue; const pos = R.m.pos, n = R.n, H = new Uint8Array(n), V = new Float32Array(n); let any = false;
+    for (let v = 0; v < n; v++) { const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2]; if (x < zb[0] || x > zb[3] || y < zb[1] || y > zb[4] || z < zb[2] || z > zb[5]) continue; let inz = false;
+      const dv = sh ? sh(x, y, z) : 0, yp = y - dv;
+      for (const zn of zones) { const h = (x - zn.Px) * zn.mx + (yp - zn.Py) * zn.my + (z - zn.Pz) * zn.mz; if (h >= zn.h0 && h <= zn.h1 && ptSeg2(x, yp, z, zn.ax, zn.ay, zn.az, zn.bx, zn.by, zn.bz) < zn.R2) { inz = true; break; } }
+      if (!inz) continue; const h = Math.round(255 * holdAt(x, y, z)); if (h) { H[v] = h; V[v] = dv; any = true; } }
+    if (any) { R.geo.setAttribute('aHold', new THREE.BufferAttribute(H, 1, true)); R.geo.setAttribute('aIndV', new THREE.BufferAttribute(V, 1)); } else R.ind = false; }
+  return holdAt;
+}
+/* read the data against the built block: which parts may move, the events of each needle (the surface each one dents, its tilt
+   to the needle, how far the bevel leads the needle's axis there), the zones to refine. Called from buildBlock, before the
+   materials are made. Nothing here names a block. */
+function indentBuild(C, recs) {
+  const d = C.indData, man = C.man, t0 = performance.now(); C.ind = null; if (!d || !Array.isArray(d.needles)) { C.indNote = d ? 'the indentation data holds no needles' : (C.opts.indentation === false || man.indentation === false || man.indentation === null ? 'switched off (opts.indentation or the manifest)' : 'no indentation data for this block'); return; }
+  if (d.manifest_bin_sha256 && man.bin && man.bin.sha256 && d.manifest_bin_sha256 !== man.bin.sha256) { C.indNote = 'the indentation data was written for another build of this block: not drawn'; console.warn('cutaway3d: ' + C.opts.block + ': ' + C.indNote); return; }
+  const never = new Set((d.never_move || []).map(String)), named = new Set(), notes = [], HOLD = { nerve: 1, artery: 1, vein: 1, vessel: 1, bone: 1, vertebra: 1, rib: 1, cartilage: 1, disc: 1, lung: 1, cord: 1 };
+  for (const n of d.needles) for (const e of n.events || []) for (const id of e.layers_moved || []) named.add(String(id));
+  /* a part moves unless it is bone, lung, cord, vessel or nerve, or the data's never_move names it (its id, group, kind or layer);
+     a part an event names by its own id among layers_moved always moves */
+  const listed = R => [R.id, R.rec.group, R.rec.cut_group, R.rec.kind, R.T, R.gid].some(t => t != null && never.has(String(t)));
+  const movable = R => R.list !== 'deposits' && (named.has(R.id) || !(listed(R) || HOLD[R.rec.kind] || HOLD[R.T]));
+  const rigid = R => listed(R) || !/^(nerve|artery|vein|vessel)$/.test(R.rec.kind || '');   /* what holds the tissue round it firmly */
+  const wAx = unit3(man.probe && man.probe.normal ? man.probe.normal : [0, 0, 1]), mn = new Map((man.needles || []).filter(n => !(n.checks && n.checks.passes === false)).map(n => [n.id, n])), needles = [], zones = [];
+  /* a zone: where one kernel can ever reach. Round the needle between a and b (radius r), and between two planes: h0 <= (p - P) . m <= h1 */
+  const zone = (a, b, r, L, P, m, h0, h1) => zones.push({ ax: a[0], ay: a[1], az: a[2], bx: b[0], by: b[1], bz: b[2], R2: r * r, r, L2: L * L, Px: P[0], Py: P[1], Pz: P[2], mx: m[0], my: m[1], mz: m[2], ml: Math.hypot(m[0], m[1], m[2]), h0, h1 });
+  for (const dn of d.needles) {
+    const n = mn.get(dn.id); if (!n) { notes.push('needle ' + dn.id + ': not a needle the block shows'); continue; }
+    const E = n.entry, T = n.tip, L = Math.hypot(T[0] - E[0], T[1] - E[1], T[2] - E[2]); if (!(L > 0.5)) continue;
+    if (!dn.entry || !dn.tip || [0, 1, 2].some(k => Math.abs(E[k] - dn.entry[k]) > 0.06 || Math.abs(T[k] - dn.tip[k]) > 0.06)) { notes.push('needle ' + dn.id + ': its path in the indentation data is not the path of the block: not drawn'); continue; }
+    const dir = [(T[0] - E[0]) / L, (T[1] - E[1]) / L, (T[2] - E[2]) / L], Ld = +dn.length_mm > 0 ? +dn.length_mm : L, at3 = s => [E[0] + dir[0] * s, E[1] + dir[1] * s, E[2] + dir[2] * s];
+    /* the needle's own frame, as buildProps turns it: the sharp point of the bevel lies at y = -r */
+    const hub = [-dir[0], -dir[1], -dir[2]]; let nx = cross3(wAx, hub); if (dot3(nx, nx) < 1e-6) nx = [0, 1, 0]; nx = unit3(nx); const ny = cross3(hub, nx);
+    const pops = [], press = [];
+    for (const e of dn.events || []) {
+      const at = +e.at_mm, depth = +e.depth_mm, rad = +e.radius_mm, decay = Math.max(+e.decay_mm || 1, 0.5); if (!(depth > 0) || !(rad > 0.3) || !Number.isFinite(at)) continue;
+      if (/compress/i.test(e.kind || '') || (e.to_mm != null && e.pop === false && e.t_pop == null)) { press.push({ id: String(e.id), at, to: e.to_mm != null ? +e.to_mm : L, depth, rad, decay, a: 0 }); continue; }
+      let sPop = e.t_pop != null ? +e.t_pop * Ld : (e.pop === false ? Infinity : at + depth); if (Math.abs(sPop - (at + depth)) < 0.03) sPop = at + depth;
+      const relax = +e.relax_mm > 0 ? +e.relax_mm : (e.t_settled != null && e.t_pop != null ? Math.max(0, (+e.t_settled - +e.t_pop) * Ld) : 0);
+      pops.push({ id: String(e.id), kind: String(e.kind || ''), at, depth, rad, decay, sPop, relax, settle: +e.settles_after_stop_s > 0 ? +e.settles_after_stop_s : 0, target: !!e.target_fascia, held: e.pop === false && e.t_pop != null,
+        res: e.residual_mm != null ? +e.residual_mm : depth * (1 - (e.spring_back == null ? 0.7 : +e.spring_back)), surfAt: e.surface_at_mm != null ? +e.surface_at_mm : at, given: e.surface_at_mm != null, dataAt: at, moved: (e.layers_moved || []).map(String), iface: e.interface, a: 0, tot: 0, k: 0, t0: 0, lastS: null, da: decay, hold: 1 });
+    }
+    for (const p of pops) if (p.held) p.follow = pops.find(q => q !== p && Math.abs(q.sPop - p.sPop) < 0.05) || null;
+    /* how each surface lies to the needle, and where it is drawn: a surface that is drawn 0.3 mm or more off the data's at_mm is
+       met where it is drawn (else the tissue would give way before the tip has reached it, or after it has gone through); a pop
+       is never put so late that its spring-back has no travel left */
+    for (const p of pops) { p.nr = indentNormal(C, recs, p, at3(p.surfAt), dir);
+      if (p.off == null || p.given || Math.abs(p.off) < 0.3) continue;
+      const sh = p.off > 0 ? Math.min(p.off, Math.max(0, L - p.relax - (p.sPop < Infinity ? p.sPop : p.at))) : p.off; if (Math.abs(sh) < 0.05) continue;
+      p.at += sh; if (p.sPop < Infinity) p.sPop += sh;
+      notes.push('needle ' + dn.id + ', ' + p.id + ': drawn ' + Math.abs(p.off).toFixed(2) + ' mm ' + (p.off > 0 ? 'further along' : 'earlier on') + ' the needle than at_mm ' + p.dataAt + ' of the data; the surface is met at ' + p.at.toFixed(2) + ' mm'); }
+    for (const p of pops) if (p.held && p.follow) p.sPop = p.follow.sPop;
+    pops.sort((p, q) => p.at - q.at); const deps = (man.deposits || []).map((dd, k) => (dd.needle === n.id ? k : -1)).filter(k => k >= 0);
+    pops.forEach((p, i) => {
+      p.P = at3(p.at); let nr = p.nr, nd = nr ? dot3(nr, dir) : 0; p.fromMesh = !!nr; p.nr = null;
+      if (nr && nd > 0) { nr = nr.map(x => -x); nd = -nd; } if (!nr || nd > -0.15) { nr = hub.slice(); nd = -1; }
+      const mp = [nr[0] / nd - dir[0], nr[1] / nd - dir[1], nr[2] / nd - dir[2]]; let tl = Math.hypot(mp[0], mp[1], mp[2]); if (tl > 2.5) { mp[0] *= 2.5 / tl; mp[1] *= 2.5 / tl; mp[2] *= 2.5 / tl; tl = 2.5; }
+      p.m = [dir[0] + mp[0], dir[1] + mp[1], dir[2] + mp[2]]; p.tilt = tl;
+      let lead = 0; for (let s = 0; s < 14; s++) { const th = s / 14 * Math.PI * 2, cx = Math.cos(th) * NEEDLE_R, cy = Math.sin(th) * NEEDLE_R; lead = Math.max(lead, cx * dot3(nx, p.m) + cy * dot3(ny, p.m) - (1 + Math.sin(th)) * NEEDLE_BEVEL); }
+      p.lead = Math.min(lead, 1.5); p.wr0 = 1 - ss(NEEDLE_R / p.rad); p.dPop = Math.max(0.05, Math.min(p.depth, p.sPop - p.at)); p.dMax = (p.dPop + p.lead) / p.wr0; p.res = Math.min(p.res, p.dMax);
+      p.gapN = i + 1 < pops.length ? pops[i + 1].at - p.at : Infinity; p.gapP = i ? p.at - pops[i - 1].at : 3; p.db = Math.max(0.25, Math.min(p.decay, p.gapP));   /* behind the first surface there is only air: 3 mm takes in a skin that curves */
+      p.deps = deps.filter(k => { const dd = man.deposits[k], F = C.fields[k]; if (!F || !dd.centre_uv) return false; const fl = sampleField(F.f, F.floor, p.P[0], p.P[1]); if (fl === null) return false;
+        return Math.hypot((p.P[0] - dd.centre_uv[0]) / (dd.radius_u * 1.3), (p.P[1] - dd.centre_uv[1]) / (dd.radius_v * 1.3)) < 1 && p.P[2] > fl - 6 && p.P[2] < sampleField(F.f, F.roof, p.P[0], p.P[1]) + 6; });
+      const daMax = Math.max(Math.min(p.decay, p.gapN), 2 * p.dMax, 0.3);
+      zone(at3(p.at - p.db - p.rad * tl - 0.4), at3(p.at + daMax + p.rad * tl + 0.4), p.rad + 0.25, clamp(p.rad / 4.5, 0.55, 1.1), p.P, p.m, -p.db - 0.3, daMax + 0.3);
+    });
+    for (const pr of press) {   /* the swelling round the tip never reaches past the surface behind it or the surface ahead of it */
+      let sa = -Infinity, sb = Infinity; for (const p of pops) { if (p.at <= pr.at) sa = Math.max(sa, p.at); if (p.at > Math.min(pr.to, L) + 0.8) sb = Math.min(sb, p.at); }
+      const h0 = Math.max(pr.at - 6.5, sa - 0.5), h1 = Math.min(Math.min(pr.to, L) + 0.8 + pr.decay, sb) + 0.3; zone(at3(h0), at3(h1), pr.rad + 0.25, clamp(pr.rad / 3, 0.8, 1.6), E, dir, h0, h1); }
+    if (pops.length || press.length) needles.push({ id: n.id, E, dir, L, pops, press, deps, eng: null });
+  }
+  if (!needles.length) { C.indNote = notes.join('; ') || 'no needle of the indentation data is a needle of the block'; return; }
+  const zb = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const z of zones) for (let k = 0; k < 3; k++) { const a = [z.ax, z.ay, z.az][k], b = [z.bx, z.by, z.bz][k]; zb[k] = Math.min(zb[k], a - z.r, b - z.r); zb[k + 3] = Math.max(zb[k + 3], a + z.r, b + z.r); }
+  const sh = indentStrip(C, recs, needles); if (sh) { zb[1] = Math.min(zb[1], sh.lo); zb[4] = Math.max(zb[4], sh.hi); }
+  const t1 = performance.now(); let addV = 0, addT = 0; for (const R of recs) { R.ind = movable(R); if (R.ind) { const r = indentRefine(R, zones, zb, sh); addV += r[0]; addT += r[1]; } }
+  const t2 = performance.now(), holdAt = indentHold(C, recs, zones, zb, rigid, sh);
+  for (const N of needles) for (const p of N.pops) { p.hold = +holdAt(p.P[0], p.P[1], p.P[2]).toFixed(3); if (p.hold < 0.98) notes.push('needle ' + N.id + ', ' + p.id + ': the surface lies close to a part that never moves, so its tent is held back (' + p.hold + ' of the push is drawn there)'); }
+  const S = C.G.shared; S.uIndN = { value: 0 }; S.uIndA = { value: new Float32Array(IND_MAX * 4) }; S.uIndB = { value: new Float32Array(IND_MAX * 4) }; S.uIndC = { value: new Float32Array(IND_MAX * 4) }; S.uIndD = { value: new Float32Array(IND_MAX) };
+  C.ind = { needles, zones, notes, addV, addT, holdAt, strip: sh, ms: [t1 - t0, t2 - t1, performance.now() - t2].map(Math.round), uN: S.uIndN, uA: S.uIndA.value, uB: S.uIndB.value, uC: S.uIndC.value, uD: S.uIndD.value, act: [], anim: false,
+    moved: (x, y, z) => { const o = [0, 0, 0]; if (sh) y -= sh(x, y, z); for (const K of C.ind.act) { const f = indentF(K, x, y, z); o[0] += K.dx * f; o[1] += K.dy * f; o[2] += K.dz * f; } return o; } };
+}
+/* the field for the needles as they stand now (their progress t, shown or not, how far their local anaesthetic has spread).
+   Timeline rule of the data, with four things added so that the picture holds together (all in the report):
+   1 one field for all soft tissue (so no layer parts from its neighbour), clipped at the next and the last surface of the needle;
+   2 before its pop a surface is never behind the needle's sharp point: the bevel leads the axis by "lead", so the tent starts
+     that much sooner and is that much deeper;
+   3 no fold: the reach ahead is at least twice the push; a surface pushed by the one above it tents only by what is left;
+   4 the pressed fat is a moving swelling round the tip, between the surfaces on either side of it. */
+function indentUpdate(C, now) {
+  const I = C.ind; if (!I) return false; if (now == null) now = performance.now();
+  const act = I.act; act.length = 0; let anim = false;
+  const kern = (N, P, m, a, iR, iDa, iDb) => act.push({ N, Px: P[0], Py: P[1], Pz: P[2], mx: m[0], my: m[1], mz: m[2], dx: N.dir[0], dy: N.dir[1], dz: N.dir[2], a, iR, iDa, iDb, o: act.length });
+  for (const N of I.needles) {
+    const q = N.eng, on = !!(q && q.on && q.obj.visible), s = on ? q.t * N.L : -1e3, dir = N.dir; let gmax = 0; if (on) for (const k of N.deps) gmax = Math.max(gmax, C.depAmt[k] || 0);
+    for (const p of N.pops) {
+      if (s < p.sPop) { p.k = 0; p.t0 = 0; }
+      else { let k = p.relax > 1e-3 ? sm(0, p.relax, s - p.sPop) : (p.settle ? 0 : 1);
+        if (p.settle) { if (!p.t0) p.t0 = (C.reduce || !C.live || p.lastS == null || p.lastS < p.sPop - 3) ? -1 : now; const kt = p.t0 < 0 ? 1 : ease(clamp((now - p.t0) / (p.settle * 1000), 0, 1)); if (kt < 1) anim = true; k = Math.max(k, kt); }
+        p.k = k; }
+      p.lastS = s;
+    }
+    for (let i = 0; i < N.pops.length; i++) { const p = N.pops[i]; let c = 0, T = 0;
+      if (p.follow && s >= p.sPop) p.k = p.follow.k;
+      for (let j = 0; j < i; j++) { const o = N.pops[j]; if (o.a > 1e-5) c += o.a * (1 - ss((p.at - o.at) / o.da)); }
+      for (const K of act) if (K.N !== N) c += indentF(K, p.P[0], p.P[1], p.P[2]) * (K.dx * dir[0] + K.dy * dir[1] + K.dz * dir[2]);
+      if (on) { T = s < p.sPop ? clamp((s - p.at + p.lead) / p.wr0, 0, p.dMax) : p.res + (p.dMax - p.res) * (1 - p.k); let g = 0; for (const k of p.deps) g = Math.max(g, C.depAmt[k] || 0); T *= 1 - sm(0, 0.45, g); }
+      p.a = Math.max(0, T - c); p.tot = Math.max(T, c, 0); p.da = Math.max(Math.min(p.decay, p.gapN), 2 * p.a, 0.3);
+      if (p.a > 1e-4) kern(N, p.P, p.m, p.a, 1 / p.rad, 1 / p.da, 1 / p.db);
+    }
+    if (!on) { for (const pr of N.press) pr.a = 0; continue; }
+    /* the tip's place in the tissue at rest: the point that the tents have carried to the tip */
+    let lo = s, hi = s; for (const p of N.pops) lo -= p.a;
+    for (let it = 0; it < 16 && hi - lo > 1e-5; it++) { const x = (lo + hi) / 2; let S = x; for (const p of N.pops) if (p.a > 1e-5) { const h = x - p.at; S += p.a * (h >= 0 ? 1 - ss(h / p.da) : 1 - ss(-h / p.db)); } if (S > s) hi = x; else lo = x; }
+    const sr = (lo + hi) / 2, fade = 1 - sm(0, 0.45, gmax);
+    for (const pr of N.press) {
+      let A = pr.depth * sm(0, 1.2, sr - pr.at) * (1 - sm(pr.to, pr.to + 0.8, sr)) * fade; pr.a = 0; if (A < 1e-4) continue;
+      let sa = -Infinity, sb = Infinity; for (const p of N.pops) { if (p.at <= sr) sa = Math.max(sa, p.at); else sb = Math.min(sb, p.at); }
+      const la = Math.min(pr.decay, sb - sr), lb = Math.min(6, sr - sa); A = Math.min(A * sm(0, 2, lb), la / 4); if (A < 1e-4) continue; pr.a = A;
+      kern(N, [N.E[0] + dir[0] * sr, N.E[1] + dir[1] * sr, N.E[2] + dir[2] * sr], dir, A, 1 / pr.rad, 1 / Math.max(la, 0.05), 1 / Math.max(lb, 0.3));
+    }
+  }
+  if (act.length > IND_MAX) { act.sort((a, b) => b.a - a.a); act.length = IND_MAX; act.sort((a, b) => a.o - b.o); }
+  const A = I.uA, B = I.uB, Cu = I.uC, D = I.uD;
+  act.forEach((K, i) => { A[i * 4] = K.Px; A[i * 4 + 1] = K.Py; A[i * 4 + 2] = K.Pz; A[i * 4 + 3] = K.a; B[i * 4] = K.mx; B[i * 4 + 1] = K.my; B[i * 4 + 2] = K.mz; B[i * 4 + 3] = K.iR; Cu[i * 4] = K.dx; Cu[i * 4 + 1] = K.dy; Cu[i * 4 + 2] = K.dz; Cu[i * 4 + 3] = K.iDa; D[i] = K.iDb; });
+  I.uN.value = act.length; I.anim = anim; C.dirty = true; return anim;
+}
+/* how fast the needle may go (mm a second) with its tip s mm in, so that a tent can be seen before it gives: slow while a
+   surface tents, a little slow while it springs back, else the speed asked for */
+function indentSpeed(n, s, base) {
+  let v = base;
+  for (const p of n.pops) { if (s > p.at - p.lead - 0.05 && s < p.at + p.dPop) v = Math.min(v, 2.2); else if (s >= p.sPop && s < p.sPop + p.relax) v = Math.min(v, 5); }
+  return v;
+}
+/* the same as a share of the timeline's own pace at x (1: as without indentation); the end of the travel is held a little where a
+   surface gives there, so that the pop can be read before the local anaesthetic comes */
+function indentRate(C, x) {
+  const I = C.ind, n = C.needles.length; if (!I || !n) return 1;
+  const i = clamp(Math.floor(x), 0, n - 1), s = x - i, N = C.needles[i], q = I.needles.find(k => k.eng === N); if (!q) return 1;
+  if (s >= T_NEEDLE) return s < T_DEP && q.pops.some(p => p.settle) ? 0.45 : 1;
+  const base = N.len / (T_NEEDLE * 7.5); return indentSpeed(q, s / T_NEEDLE * N.len, base) / base;
+}
+/* for getState(): what is drawn now (mm along each needle) */
+function indentState(C) {
+  const I = C.ind, r = (x, k = 3) => (Number.isFinite(x) ? +x.toFixed(k) : null); if (!I) return { drawn: false, why: C.indNote || 'no indentation data for this block' };
+  return { drawn: true, kernels: I.act.length, addedVertices: I.addV, addedTriangles: I.addT, underProbe: I.strip ? 'the tissue under the probe, to ' + r(I.strip.deep, 1) + ' mm below its face, moves as its point in the scan plane moves' : 'as everywhere', notes: I.notes,
+    needles: I.needles.map(N => { const on = !!(N.eng && N.eng.on), s = on ? N.eng.t * N.L : null;
+      return { id: N.id, tip_mm: r(s, 2), surfaces: N.pops.map(p => ({ id: p.id, at_mm: r(p.at, 2), data_at_mm: p.dataAt, pop_mm: r(p.sPop, 2), moved_mm: r(p.tot), own_mm: r(p.a), popped: on && s >= p.sPop, back: r(p.k), tilt: r(p.tilt, 2), lead_mm: r(p.lead, 2), normal: p.fromMesh ? 'mesh' : 'needle', hold: p.hold, mesh_off_mm: r(p.off, 2) })), pressed: N.press.map(q => ({ id: q.id, mm: r(q.a) })) }; }) };
 }
 
 /* ====================================================================================================================
@@ -209,6 +597,36 @@ attribute vec2 aCn; varying vec2 vCn;
 attribute float aRest; uniform float uGrow; uniform vec4 uDepC; varying float vThick;
 #endif
 `;
+/* needle indentation (section 1b): the sum of the kernels at the vertex's place at rest, times its hold; the normal is turned by
+   the same field (n' = n - g (d.n) / (1 + d.g) for a push along d with gradient g), so a dent is lit as a dent */
+const VS_IND_PARS = `
+#ifdef CW_IND
+attribute float aHold; attribute float aIndV; uniform int uIndN; uniform vec4 uIndA[16]; uniform vec4 uIndB[16]; uniform vec4 uIndC[16]; uniform float uIndD[16];
+vec3 cwIndent(vec3 p,float hold,inout vec3 nrm){
+  vec3 disp=vec3(0.0),G=vec3(0.0),dc=vec3(0.0);
+  for(int i=0;i<16;i++){ if(i>=uIndN)break;
+    vec4 A=uIndA[i],B=uIndB[i],D=uIndC[i]; vec3 d=D.xyz,q=p-A.xyz,rv=q-dot(q,d)*d; float rho=length(rv)*B.w; if(rho>=1.0)continue;
+    float h=dot(q,B.xyz),ib=uIndD[i],ta=clamp(h*D.w,0.0,1.0),tb=clamp(-h*ib,0.0,1.0); if(ta>=1.0||tb>=1.0)continue;
+    float am=A.w*hold,wr=1.0-rho*rho*(3.0-2.0*rho),wa=1.0-ta*ta*(3.0-2.0*ta),wb=1.0-tb*tb*(3.0-2.0*tb);
+    float dh=h>0.0?-6.0*ta*(1.0-ta)*D.w*wb:6.0*tb*(1.0-tb)*ib*wa;
+    if(dot(d,dc)<0.9999){ nrm-=G*(dot(dc,nrm)/max(0.25,1.0+dot(dc,G))); G=vec3(0.0); dc=d; }
+    disp+=d*(am*wr*wa*wb); G+=am*(wr*dh*B.xyz-6.0*(1.0-rho)*B.w*B.w*wa*wb*rv);
+  }
+  nrm-=G*(dot(dc,nrm)/max(0.25,1.0+dot(dc,G)));
+  return disp;
+}
+#endif
+`;
+const VS_IND_NRM = `
+#ifdef CW_IND
+vec3 cwInd=vec3(0.0); if(aHold>0.0)cwInd=cwIndent(vec3(position.x,position.y-aIndV,position.z),aHold,objectNormal);
+#endif
+`;
+const VS_IND_POS = `
+#ifdef CW_IND
+transformed+=cwInd;
+#endif
+`;
 const VS_MAIN = `
 vBx=position; vNb=normal; vExt=aExt;
 #ifdef CW_PART
@@ -229,7 +647,7 @@ vCn=aCn;
 #ifdef CW_DEP
 { float cwf=cwFront(uGrow,length((position.xy-uDepC.xy)*uDepC.zw)); transformed.z=aRest+(position.z-aRest)*cwf; vThick=abs(position.z-aRest)*cwf; }
 #endif
-`;
+` + VS_IND_POS;
 const FS_PARS = `
 varying vec3 vBx; varying vec3 vNb; varying vec4 vExt;
 uniform float uGhost,uGhostOp,uDim,uFade,uLit; uniform vec3 uGhostCol;
@@ -423,7 +841,7 @@ function tissue(kind, G, L, o = {}) {
   m.defines = Object.assign({}, m.defines, defs); m.userData.U = U; m.userData.cw = kind;
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>' + VS_PARS).replace('#include <begin_vertex>', '#include <begin_vertex>' + VS_MAIN);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>' + VS_PARS + VS_IND_PARS).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>' + VS_IND_NRM).replace('#include <begin_vertex>', '#include <begin_vertex>' + VS_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + FS_PARS)
       .replace('#include <color_fragment>', '#include <color_fragment>\n{' + FS_KIND[kind] + '\n diffuseColor.rgb=col; }')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=cwRough;')
@@ -444,14 +862,15 @@ function muscleOuter(rec, G, L, R) {
   const dirn = rec.fibre && rec.fibre.status === 'directional';
   const m = muscleFibreMaterial({ key: rec.id, status: dirn ? 'directional' : 'neutral', seed: seedVec(rec.id).x, colour: rec.colour || '#B4574C', strict_ok: true }, { colour: rec.colour || '#B4574C', quality: G.narrow ? 'low' : 'high', contrast: 1.05 });
   const inner = m.onBeforeCompile, key0 = m.customProgramCacheKey ? m.customProgramCacheKey() : '', U = Object.assign({}, G.shared, L.u, { uLit: R ? R.uLit : { value: 0 }, uFade: R ? R.uFade : { value: 1 } });
-  m.defines = Object.assign({}, m.defines, { CW_PART: 1 }); m.userData.U = U; m.userData.cw = 'MUSOUT';
+  m.defines = Object.assign({}, m.defines, { CW_PART: 1 }, R && R.ind ? { CW_IND: 1 } : {}); m.userData.U = U; m.userData.cw = 'MUSOUT';
   m.onBeforeCompile = (sh, r) => {
     inner(sh, r); Object.assign(sh.uniforms, U);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aPart; attribute vec3 aPartDn; uniform vec3 uPartAmt;\nfloat cwFront(float s,float dn){return s*smoothstep(0.0,1.0,clamp((s*1.9-dn)/0.9,0.0,1.0));}')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.z+=aPart.x*cwFront(uPartAmt.x,aPartDn.x)+aPart.y*cwFront(uPartAmt.y,aPartDn.y)+aPart.z*cwFront(uPartAmt.z,aPartDn.z);');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aPart; attribute vec3 aPartDn; uniform vec3 uPartAmt;\nfloat cwFront(float s,float dn){return s*smoothstep(0.0,1.0,clamp((s*1.9-dn)/0.9,0.0,1.0));}' + VS_IND_PARS)
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>' + VS_IND_NRM)
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.z+=aPart.x*cwFront(uPartAmt.x,aPartDn.x)+aPart.y*cwFront(uPartAmt.y,aPartDn.y)+aPart.z*cwFront(uPartAmt.z,aPartDn.z);' + VS_IND_POS);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uGhost,uGhostOp,uDim,uFade,uLit; uniform vec3 uGhostCol;').replace('#include <dithering_fragment>', '#include <dithering_fragment>' + FS_END);
   };
-  m.customProgramCacheKey = () => 'cw' + VER + ':mo:' + key0;
+  m.customProgramCacheKey = () => 'cw' + VER + ':mo:' + (R && R.ind ? 'i:' : '') + key0;
   return m;
 }
 
@@ -649,7 +1068,7 @@ function tissueOf(rec, list) {
 }
 const tone = (hex, k) => { const c = col(hex), w = k > 0 ? 1 : 0; return c.lerp(new THREE.Color(w, w, w), Math.abs(k)); };
 function materialsFor(R, G, L) {
-  const rec = R.rec, soft = R.soft ? { CW_PART: 1 } : {}, uni = { uLit: R.uLit, uFade: R.uFade }, sh = R.shown, base = { seed: rec.id, uni, shown: sh };
+  const rec = R.rec, soft = Object.assign(R.soft ? { CW_PART: 1 } : {}, R.ind ? { CW_IND: 1 } : {}), uni = { uLit: R.uLit, uFade: R.uFade }, sh = R.shown, base = { seed: rec.id, uni, shown: sh };
   const T = (kind, o) => tissue(kind, G, L, Object.assign({}, base, o, { defs: Object.assign({}, soft, o.defs || {}) }));
   switch (R.T) {
     case 'skin': { const top = T('SKINTOP', { c: ['#E3B9A0', '#DDA391'] }), cut = T('SKINCUT', { c: ['#D8A48E', '#E39A90', '#F0C4B2'], defs: { CW_ZONE: 1 } }); return [top, cut, cut]; }
@@ -739,6 +1158,8 @@ function buildBlock(C) {
       if (at || R.T === 'muscle' || R.T === 'bone' || R.T === 'disc' || R.T === 'lung') { R.geo.setAttribute('aFa', new THREE.BufferAttribute(R.fa, 2)); R.geo.setAttribute('aAt', new THREE.BufferAttribute(at || new Float32Array(R.n * 2), 2)); }
     }
   }
+  /* needle indentation: which parts move, finer triangles round the needles, the hold near what never moves (before the materials are made) */
+  indentBuild(C, recs);
   /* layers: the stack first (layer_order), then every other group that holds something */
   const gname = new Map((man.groups || []).map(g => [g.id, g])), order = (man.layer_order || []).concat((man.groups || []).map(g => g.id)), layers = [], byId = new Map();
   for (const id of order) {
@@ -1409,6 +1830,7 @@ function setTimeline(C, x, keep) {
   if (lit) { const R = C.recById.get(lit.id); if (R) R.uLit.value = Math.max(R.uLit.value, 0.42); const lab = C.labels.find(l => (l.kind === 'rec' && l.recs.some(r => r.id === lit.id)) || same(l.text, lit.label)); if (lab) lab.on = true; }
   C.S.ncap = capt; if (C.dom.ncap) C.dom.ncap.innerHTML = esc(capt) + (small ? ' <small>' + esc(small) + '</small>' : '');
   if (C.dom.rng && !keep) C.dom.rng.value = String(Math.round(x / n * 1000));
+  if (!C.gliding) C.glide = null; indentUpdate(C);
   C.needFull = true; C.dirty = true;
 }
 function setStyle(C, name, ms) {
@@ -1436,7 +1858,12 @@ function applyTour(C, i, ms) {
   if (d.still.classList.contains('hl') !== !!st.intro) { d.still.classList.toggle('hl', !!st.intro); C.stillMove = performance.now() + (C.reduce ? 60 : 700); }
   for (const R of C.recs) R.planeLit = st.plane && R.rec.between ? 0.75 : 0;
   syncVis(C, ms);
-  setTimeline(C, st.nt < 0 ? 0 : st.g > 0 ? T_DEP + (1 - T_DEP) * (st.g >= 1 ? 1 : 0.5 * st.g + 0.12) : st.nt * T_NEEDLE);
+  const xT = st.nt < 0 ? 0 : st.g > 0 ? T_DEP + (1 - T_DEP) * (st.g >= 1 ? 1 : 0.5 * st.g + 0.12) : st.nt * T_NEEDLE;
+  if (C.ind && ms && !C.reduce && C.live && prev >= 0 && prev < i && st.nt > 0 && !(st.g > 0) && C.S.x < xT - 1e-4 && C.S.x <= T_NEEDLE) {
+    /* with indentation the needle is not put at the step's place at once: it goes there, so each surface on the way is seen to tent and give (in 2.6 s at most) */
+    let ms0 = 0; for (let x = C.S.x; x < xT; x += 0.002) ms0 += 0.002 * 7500 / indentRate(C, x);
+    setTimeline(C, C.S.x); C.glide = { to: xT, k: Math.max(1.5, ms0 / 2600), t: 0 };
+  } else setTimeline(C, xT);
   if (C.contrast) C.contrast.obj.visible = !!st.contrast;
   const lightIds = st.light || [];
   for (const lab of C.labels) { if (lab.kind === 'contrast') lab.on = !!st.contrast; else if (lightIds.length && ((lab.kind === 'probe' && lightIds.includes('probe')) || (lab.kind === 'deposit' && lightIds.includes('deposit')) || (lab.layers.size && [...lab.layers].some(id => lightIds.includes(id)) && (!st.words || st.words.split(/\s+and\s+|,\s*/).some(w => same(w.replace(/^the\s+/i, ''), lab.text) || hasWords(normA(lab.text), normA(w)) || hasWords(normA(w), normA(lab.text))))))) lab.on = true; }
@@ -1522,7 +1949,9 @@ function render(C, now) {
     ctl.target.copy(t.a.target).lerp(t.b.target, k); cam.position.copy(ctl.target).addScaledVector(dir, dist); C.off = { x: t.a.ox + (t.b.ox - t.a.ox) * k, y: t.a.oy + (t.b.oy - t.a.oy) * k }; cam.setViewOffset(C.W, C.H, C.off.x, C.off.y, C.W, C.H); moving = true;
     if (k >= 1) { C.camTween = null; applyPose(C, t.b); C.needFull = true; C.sway0 = now; } }
   else if (C.S.sway && C.base && !C.reduce) { const a = Math.sin((now - C.sway0) / 9000 * Math.PI * 2) * 7 * Math.PI / 180, off = C.base.pos.clone().sub(C.base.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), a); cam.position.copy(C.base.target).add(off); moving = true; }
-  if (C.S.playing) { const n = C.needles.length, dt = Math.min(64, now - (C.playT || now)); C.playT = now; let x = C.S.x + dt / 7500; if (x >= n) { x = n; C.S.playing = false; syncUI(C); } setTimeline(C, x); moving = true; }
+  if (C.S.playing) { const n = C.needles.length, dt = Math.min(64, now - (C.playT || now)); C.playT = now; let x = C.S.x + dt / 7500 * indentRate(C, C.S.x); if (x >= n) { x = n; C.S.playing = false; syncUI(C); } setTimeline(C, x); moving = true; }
+  else if (C.glide) { const g = C.glide, dt = Math.min(64, now - (g.t || now)); g.t = now; const x = Math.min(g.to, C.S.x + dt / 7500 * indentRate(C, C.S.x) * g.k); C.gliding = true; setTimeline(C, x); C.gliding = false; if (x >= g.to) C.glide = null; moving = true; }   /* the needle glides from one tour step to the next */
+  if (C.ind && C.ind.anim) { indentUpdate(C, now); moving = true; }   /* a surface that gave as the needle stopped is still springing back */
   const changed = ctl.update();
   if (!(moving || changed || C.dirty || C.needFull)) return;   /* a label layout still owed (asked for within 130 ms of the last one) is never dropped */
   const dist = cam.position.distanceTo(ctl.target), R = C.base ? C.base.R : 200; cam.near = Math.max(4, dist - R * 2.2); cam.far = dist + R * 2.6; cam.updateProjectionMatrix();
@@ -1592,7 +2021,8 @@ function sleep(C, off) {
 }
 async function start(C) {
   const o = C.opts, d = C.dom; if (!o.block) throw new Error('cutaway3d: opts.block is required');
-  const man = C.man = await getJSON(new URL(o.block + '.json', DATA).href); C.buf = await getBuf(new URL(man.bin.file, DATA).href); await loadDef(C); if (C.dead) return null;
+  const man = C.man = await getJSON(new URL(o.block + '.json', DATA).href), indP = Promise.resolve().then(() => indentFetch(C)).catch(() => null);
+  C.buf = await getBuf(new URL(man.bin.file, DATA).href); await loadDef(C); C.indData = await indP; if (C.dead) return null;
   measure(C);
   if (!initGL(C)) {   /* no WebGL2: the poster of the default view, with the same words */
     C.needles = []; C.paths = []; C.layers = []; C.skipped = []; C.depLayer = { recs: [] }; C.layerById = new Map(); buildFurniture(C); d.load.hidden = true; d.still.hidden = true; d.views.hidden = d.lay.hidden = d.ndl.hidden = true;
@@ -1602,6 +2032,7 @@ async function start(C) {
   buildBlock(C);
   const dflt = Object.keys(man.presets).find(k => man.presets[k].default) || (man.presets.box ? 'box' : Object.keys(man.presets)[0]), style = man.presets[o.style] ? o.style : dflt;
   C.preset = style; C.shape = presetShape(C, style); buildProps(C); applyPreset(C, style); clipPaths(C);
+  if (C.ind) for (const q of C.ind.needles) q.eng = C.needles.find(N => N.id === q.id) || null;
   C.depAmt = (man.deposits || []).map(() => 0);
   C.upBox = upOf(C); C.root.quaternion.setFromUnitVectors(C.upBox.clone().normalize(), new THREE.Vector3(0, 1, 0)); C.root.updateMatrixWorld(true);
   C.caption = captionOf(C); buildLabels(C); buildContrast(C); refreshCandidates(C); buildTour(C); buildFurniture(C);
@@ -1628,7 +2059,7 @@ function getState(C) {
   for (const N of C.needles || []) out.needle[N.id] = { t: +N.t.toFixed(3), shown: N.obj.visible }; (C.man && C.man.deposits || []).forEach((dd, k) => { out.deposit[dd.id] = +((C.depAmt || [])[k] || 0).toFixed(3); });
   for (const L of C.layers || []) out.layers[L.id] = L.state;
   out.tour = { step: S.tour, of: C.tour ? C.tour.steps.length : 0 }; out.needleCaption = S.ncap || ''; out.labelsShown = C.shownLabels || []; out.unplaced = C.unplaced; out.needlesNotShown = (C.skipped || []).map(n => n.id);
-  out.contextLost = !!C.lost || !!C.released; out.frames = C.frames || 0; out.tourWarnings = C.tourWarnings || []; out.atlas = C.G.atlas ? { w: C.G.atlas.W, h: C.G.atlas.H, pxPerMm: +C.G.atlas.ppm.toFixed(2) } : null;
+  out.indentation = indentState(C); out.contextLost = !!C.lost || !!C.released; out.frames = C.frames || 0; out.tourWarnings = C.tourWarnings || []; out.atlas = C.G.atlas ? { w: C.G.atlas.W, h: C.G.atlas.H, pxPerMm: +C.G.atlas.ppm.toFixed(2) } : null;
   return out;
 }
 export function mountCutaway(el, opts = {}) {

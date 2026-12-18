@@ -1,0 +1,582 @@
+{
+ "about": "Needle indentation data for the cutaway tissue block \"ul-cut-16-wrist-block\": the skin dimple, the compression of the fat beneath it, and the tenting and pop of each fascial sheet, muscle surface and sheath the needle meets, timed on the needle progress the engine uses (setNeedle t, 0 at the skin, 1 at the endpoint; tip = entry + t (tip - entry)). Written by docs/nora2-ai/cutaway/indent_ul_cut_04.py from the built manifest. Illustrative: every depth, radius and timing is a figure choice; no source measures tissue indentation for this block. Draft for clinical sign-off; software output, not clinical validation.",
+ "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
+ "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
+ "manifest": "ul-cut-16-wrist-block.json",
+ "manifest_bin_sha256": "103b168bdce2126a669019959f11e1dc0d3f7eac824b5c74566b33164abdb2f9",
+ "units": "mm, box frame (u along the probe, v across, w out of the skin)",
+ "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
+ "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+ "never_move": [
+  "bone",
+  "lung",
+  "deposit",
+  "probe"
+ ],
+ "kinds": {
+  "skin": {
+   "depth_mm": 2.0,
+   "radius_mm": 6.0,
+   "decay_mm": 8.0,
+   "spring_back": 0.7,
+   "relax_mm": 3.0,
+   "pop": true,
+   "words": "the skin dimples under the tip, then gives and springs most of the way back"
+  },
+  "fat": {
+   "depth_mm": 1.0,
+   "radius_mm": 5.0,
+   "decay_mm": 3.0,
+   "spring_back": null,
+   "relax_mm": 0.0,
+   "pop": false,
+   "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
+  },
+  "fascia": {
+   "depth_mm": 1.2,
+   "radius_mm": 4.0,
+   "decay_mm": 3.0,
+   "spring_back": 0.7,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+  },
+  "muscle": {
+   "depth_mm": 0.8,
+   "radius_mm": 3.0,
+   "decay_mm": 2.0,
+   "spring_back": 0.7,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the muscle surface tents a little ahead of the tip, then gives"
+  },
+  "sheath": {
+   "depth_mm": 1.5,
+   "radius_mm": 4.0,
+   "decay_mm": 2.0,
+   "spring_back": 0.6,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the sheath tents ahead of the tip, then the tip pops through into the space round the cords. This is the pop at the target: draw it clearly"
+  }
+ },
+ "needles": [
+  {
+   "id": "med",
+   "label": "Needle, beside the median nerve",
+   "entry": [
+    -6.5,
+    0.0,
+    -0.944
+   ],
+   "tip": [
+    -6.32,
+    0.0,
+    -6.091
+   ],
+   "length_mm": 5.15,
+   "direction": [
+    0.03495,
+    0.0,
+    -0.99939
+   ],
+   "events": [
+    {
+     "at_mm": 0.0,
+     "surface": "Skin",
+     "id": "skin",
+     "kind": "dimple",
+     "layer_kind": "skin",
+     "depth_mm": 2.0,
+     "radius_mm": 6.0,
+     "decay_mm": 8.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 3.0,
+     "target_fascia": false,
+     "words": "the skin dimples under the tip, then gives and springs most of the way back",
+     "point_box": [
+      -6.5,
+      0.0,
+      -0.944
+     ],
+     "layers_moved": [
+      "skin",
+      "fat"
+     ],
+     "t_contact": 0.0,
+     "t_pop": 0.3883,
+     "t_settled": 0.9708,
+     "residual_mm": 0.6,
+     "note": "the skin dimples; the subcutaneous fat under the dimple is compressed (decay_mm)",
+     "interface": "S0",
+     "section_profile_at_peak": [
+      [
+       -18.5,
+       -4.467,
+       -18.5,
+       -4.467
+      ],
+      [
+       -17.5,
+       -4.033,
+       -17.5,
+       -4.033
+      ],
+      [
+       -16.5,
+       -3.628,
+       -16.5,
+       -3.628
+      ],
+      [
+       -15.5,
+       -3.257,
+       -15.5,
+       -3.257
+      ],
+      [
+       -14.5,
+       -2.899,
+       -14.5,
+       -2.899
+      ],
+      [
+       -13.5,
+       -2.549,
+       -13.5,
+       -2.549
+      ],
+      [
+       -12.5,
+       -2.229,
+       -12.5,
+       -2.229
+      ],
+      [
+       -11.5,
+       -1.942,
+       -11.495,
+       -2.081
+      ],
+      [
+       -10.5,
+       -1.664,
+       -10.482,
+       -2.172
+      ],
+      [
+       -9.5,
+       -1.405,
+       -9.465,
+       -2.397
+      ],
+      [
+       -8.5,
+       -1.178,
+       -8.448,
+       -2.656
+      ],
+      [
+       -7.5,
+       -0.987,
+       -7.435,
+       -2.837
+      ],
+      [
+       -6.5,
+       -0.95,
+       -6.43,
+       -2.949
+      ],
+      [
+       -5.5,
+       -1.0,
+       -5.435,
+       -2.851
+      ],
+      [
+       -4.5,
+       -1.0,
+       -4.448,
+       -2.482
+      ],
+      [
+       -3.5,
+       -1.0,
+       -3.465,
+       -2.001
+      ],
+      [
+       -2.5,
+       -1.0,
+       -2.482,
+       -1.52
+      ],
+      [
+       -1.5,
+       -1.0,
+       -1.495,
+       -1.149
+      ],
+      [
+       -0.5,
+       -1.0,
+       -0.5,
+       -1.0
+      ],
+      [
+       0.5,
+       -1.0,
+       0.5,
+       -1.0
+      ],
+      [
+       1.5,
+       -1.0,
+       1.5,
+       -1.0
+      ],
+      [
+       2.5,
+       -1.0,
+       2.5,
+       -1.0
+      ],
+      [
+       3.5,
+       -1.0,
+       3.5,
+       -1.0
+      ],
+      [
+       4.5,
+       -1.0,
+       4.5,
+       -1.0
+      ],
+      [
+       5.5,
+       -1.0,
+       5.5,
+       -1.0
+      ]
+     ]
+    },
+    {
+     "at_mm": 1.25,
+     "surface": "Subcutaneous tissue",
+     "id": "fat",
+     "kind": "compress",
+     "layer_kind": "fat",
+     "depth_mm": 1.0,
+     "radius_mm": 5.0,
+     "decay_mm": 3.0,
+     "spring_back": null,
+     "pop": false,
+     "relax_mm": 0.0,
+     "target_fascia": false,
+     "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
+     "point_box": [
+      -6.456,
+      0.0,
+      -2.193
+     ],
+     "layers_moved": [
+      "fat",
+      "fat_deep"
+     ],
+     "t_contact": 0.2427,
+     "t_pop": null,
+     "t_settled": null,
+     "residual_mm": 0.0,
+     "note": "drawn subcutaneous tissue (the lip zone and the zone under it, fat and fat_deep): pressed while the tip is in it",
+     "to_mm": 3.5,
+     "t_end": 0.6796
+    },
+    {
+     "at_mm": 2.08,
+     "surface": "Antebrachial fascia, outer surface",
+     "id": "antebrachial_fascia_r",
+     "kind": "tent, held to the target pop",
+     "layer_kind": "fascia",
+     "depth_mm": 1.2,
+     "radius_mm": 4.0,
+     "decay_mm": 3.0,
+     "spring_back": 0.7,
+     "pop": false,
+     "relax_mm": 2.0,
+     "target_fascia": false,
+     "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back",
+     "point_box": [
+      -6.427,
+      0.0,
+      -3.023
+     ],
+     "layers_moved": [
+      "antebrachial_fascia_r",
+      "deep_fascia"
+     ],
+     "t_contact": 0.4039,
+     "t_pop": 0.8301,
+     "t_settled": 1.0,
+     "residual_mm": 0.36,
+     "note": "the outer surface of the forearm fascia (the source sheet and the drawn deep fascia laid on it): the needle meets it at a slant where the fascia curves down beside the nerve and runs inside it for about 2.2 mm; the fascia pops once, at its deep side (the target event)",
+     "interface": "LIP",
+     "interface_match_mm": 0.07,
+     "section_profile_at_peak": [
+      [
+       -14.43,
+       -4.873,
+       -14.427,
+       -4.873
+      ],
+      [
+       -13.43,
+       -4.524,
+       -13.427,
+       -4.524
+      ],
+      [
+       -12.43,
+       -4.208,
+       -12.427,
+       -4.208
+      ],
+      [
+       -11.43,
+       -3.921,
+       -11.427,
+       -3.921
+      ],
+      [
+       -10.43,
+       -3.644,
+       -10.427,
+       -3.644
+      ],
+      [
+       -9.43,
+       -3.387,
+       -9.421,
+       -3.571
+      ],
+      [
+       -8.43,
+       -3.163,
+       -8.406,
+       -3.761
+      ],
+      [
+       -7.43,
+       -2.974,
+       -7.392,
+       -3.987
+      ],
+      [
+       -6.43,
+       -2.957,
+       -6.385,
+       -4.157
+      ],
+      [
+       -5.43,
+       -3.0,
+       -5.392,
+       -4.012
+      ],
+      [
+       -4.43,
+       -3.0,
+       -4.406,
+       -3.6
+      ],
+      [
+       -3.43,
+       -3.0,
+       -3.42,
+       -3.188
+      ],
+      [
+       -2.43,
+       -3.0,
+       -2.427,
+       -3.0
+      ],
+      [
+       -1.43,
+       -3.0,
+       -1.427,
+       -3.0
+      ],
+      [
+       -0.43,
+       -3.0,
+       -0.427,
+       -3.0
+      ],
+      [
+       0.57,
+       -3.0,
+       0.573,
+       -3.0
+      ],
+      [
+       1.57,
+       -3.0,
+       1.573,
+       -3.0
+      ]
+     ],
+     "timing_rule": "the outer surface tents ahead of the tip as in the shared rule (a = tip_s - at_mm, to at most depth_mm), and is held there while the tip runs inside the fascia; it is released with the target pop at the deep side (t_pop of the target event) and springs back with it"
+    },
+    {
+     "at_mm": 3.68,
+     "surface_at_mm": 4.28,
+     "surface": "Deep side of the forearm fascia (the target fascia)",
+     "id": "antebrachial_fascia_r__deep_side",
+     "kind": "tent then pop",
+     "layer_kind": "target fascia",
+     "depth_mm": 0.6,
+     "radius_mm": 3.0,
+     "decay_mm": 2.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 0.0,
+     "target_fascia": true,
+     "words": "the deep side of the forearm fascia bulges ahead of the tip, then the tip pops through into the space beneath the fascia, medial to the median nerve. This is the pop at the target: draw it clearly",
+     "point_box": [
+      -6.351,
+      0.0,
+      -5.216
+     ],
+     "layers_moved": [
+      "antebrachial_fascia_r",
+      "deep_fascia"
+     ],
+     "t_contact": 0.7136,
+     "t_pop": 0.8301,
+     "t_settled": 1.0,
+     "settles_after_stop_s": 0.35,
+     "residual_mm": 0.18,
+     "lead_in_mm": 0.88,
+     "interface": "FASb",
+     "section_profile_at_peak": [
+      [
+       -12.35,
+       -6.233,
+       -12.351,
+       -6.233
+      ],
+      [
+       -11.35,
+       -5.611,
+       -11.351,
+       -5.611
+      ],
+      [
+       -10.35,
+       -4.94,
+       -10.351,
+       -4.94
+      ],
+      [
+       -9.35,
+       -4.566,
+       -9.351,
+       -4.566
+      ],
+      [
+       -8.35,
+       -4.454,
+       -8.345,
+       -4.617
+      ],
+      [
+       -7.35,
+       -4.399,
+       -7.335,
+       -4.851
+      ],
+      [
+       -6.35,
+       -5.205,
+       -6.33,
+       -5.804
+      ],
+      [
+       -5.35,
+       -4.971,
+       -5.335,
+       -5.413
+      ],
+      [
+       -4.35,
+       -4.617,
+       -4.345,
+       -4.767
+      ],
+      [
+       -3.35,
+       -4.811,
+       -3.351,
+       -4.811
+      ],
+      [
+       -2.35,
+       -4.967,
+       -2.351,
+       -4.967
+      ],
+      [
+       -1.35,
+       -5.359,
+       -1.351,
+       -5.359
+      ],
+      [
+       -0.35,
+       -5.708,
+       -0.351,
+       -5.708
+      ]
+     ],
+     "timing": "end of travel",
+     "timing_rule": "the tip comes to rest 0.88 mm past the deep side of the forearm fascia (the median nerve lies 0.7 mm from the tip), so the tent is timed over the last 0.6 mm of travel before that surface (a = tip_s - at_mm: the deep side bulges ahead of the tip into the space beside the nerve), the pop falls as the tip reaches the surface (t_pop) and the spring-back plays over settles_after_stop_s after the needle stops; an engine should hold the end of the travel long enough for the pop to read",
+     "note": "the deep side of the drawn deep fascia (stack interface FASb) where the needle leaves it; dent of a fascia, depth kept to 0.6 mm because the median nerve lies 0.7 mm from the tip"
+    },
+    {
+     "at_mm": 4.3,
+     "surface": "Fascia and loose tissue under the deep fascia (drawn). The source model leaves more space here than in life.",
+     "id": "deep",
+     "kind": "compress",
+     "layer_kind": "fat",
+     "depth_mm": 0.3,
+     "radius_mm": 5.0,
+     "decay_mm": 3.0,
+     "spring_back": null,
+     "pop": false,
+     "relax_mm": 0.0,
+     "target_fascia": false,
+     "words": "the loose tissue beneath the fascia is pressed ahead of the tip while the tip comes to rest in it, beside the nerve",
+     "point_box": [
+      -6.35,
+      0.0,
+      -5.241
+     ],
+     "layers_moved": [
+      "deep"
+     ],
+     "t_contact": 0.835,
+     "t_pop": null,
+     "t_settled": null,
+     "residual_mm": 0.0,
+     "to_mm": 5.15,
+     "t_end": 1.0,
+     "note": "drawn loose tissue under the deep fascia (a run of 0.85 mm along the needle, where the tip comes to rest): pressed while the tip is in it; depth kept to 0.3 mm because the median nerve lies 0.7 mm from the tip"
+    }
+   ]
+  }
+ ],
+ "target_marked_by": "docs/nora2-ai/cutaway/indent_target_ul_cut_16.py (11 December 2026): the target pop is the deep side of the forearm fascia, where the tip enters the space beneath the fascia beside the median nerve (timing: end of travel, the spring-back after the needle stops); the outer surface of the fascia (with the drawn deep fascia on it) tents as the tip meets it and is held until the target pop, so the fascia pops once; the subcutaneous compress covers both subcutaneous zones and the loose tissue under the fascia is pressed where the tip comes to rest; figure choice, illustrative"
+}
