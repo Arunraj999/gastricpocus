@@ -2,7 +2,7 @@
    One engine; each block supplies its own scene in DATA. Original schematic drawings, not to scale. */
 (function () {
   "use strict";
-  var VER = 102;   /* v101 (v100 re-tagged at publish, 10 Dec 2026): virtual nerve stimulator with named motor responses (stim records, see docs/nora2-ai/blockplayer/stim-format.md) */
+  var VER = 103;   /* v101 (v100 re-tagged at publish, 10 Dec 2026): virtual nerve stimulator with named motor responses (stim records, see docs/nora2-ai/blockplayer/stim-format.md) */
   window.NORA_BLOCKPLAYER_VER = VER;
   var MM = 0.0952; /* 105 px = 1 cm */
   /* lower-case a leading ordinary word only, so "C5 root" and "EJV" keep their capitals */
@@ -105,7 +105,8 @@
         { id: "ssn", t: "nerve", n: "Suprascapular nerve", l: "SSN", k: "circle", cx: 429, cy: 169, r: 6, lx: 452, ly: 156, m: "Supraspinatus and infraspinatus", s: "Shoulder abducts and turns outwards", sup: ["ssn", "hl=supraspinatus%7Cinfraspinatus&hv=-0.35,0.3,-0.9&hg=1", "Supraspinatus and infraspinatus, in red, seen from behind."], x: "A small dark circle beside the lateral border of the trunk. Slide down and it moves away and runs laterally under omohyoid; slide back up and it comes in to join the trunk. Scan back and forth until you have seen it join: the block level is where it lies alongside the trunk.", c: 1 },
         { id: "mt", t: "nerve", n: "C7 root, becoming the middle trunk", l: "C7", k: "circle", cx: 357, cy: 252, r: 14, lx: 357, ly: 256, m: "Triceps", s: "Elbow extends", mv: "elbowext", sup: ["c7", "hr=C7", "Muscles whose main root is C7, in red: triceps, latissimus dorsi, the finger extensors and flexor carpi radialis among them."], x: "Deeper, still between the scalene muscles. It is not the target of this block." },
         { id: "phr", t: "nerve", n: "Phrenic nerve", l: "Phr", k: "circle", cx: 262, cy: 144, r: 4.5, lx: 240, ly: 166, wrong: 1, avoid: 1, m: "The diaphragm on that side", s: "Hiccup-like twitch of the diaphragm: the tip is far too medial, on the anterior scalene", wn: "Withdraw to the lateral side of the trunk.", x: "On the front of the anterior scalene, under the prevertebral fascia. At the cricoid cartilage it lay a mean of 1.8 mm from C5, and it moved about 3 mm further from the plexus for every centimetre down the neck. That widening gap is the reason for blocking at the trunk.", c: 4 },
-        { id: "tca", t: "artery", n: "Transverse cervical artery", l: "TCA", k: "circle", cx: 398, cy: 126, r: 6, lx: 374, ly: 122, avoid: 1, rec: "strong", x: "May cross superficial to the plexus at this level. Lighten the probe pressure and use colour Doppler before the needle goes in.", c: 1 },
+        { id: "tca", t: "artery", n: "Transverse cervical artery", l: "TCA", k: "circle", cx: 398, cy: 126, r: 6, lx: 424, ly: 136, avoid: 1, rec: "strong", x: "May cross superficial to the plexus at this level. Lighten the probe pressure and use colour Doppler before the needle goes in.", c: 1 },
+        { id: "scn", t: "nerve", sens: 1, n: "Supraclavicular nerves", l: "SCN", k: "duo", a: [371, 95, 4.5], b: [436, 91, 4.5], cx: 371, cy: 95, r: 4.5, lx: 372, ly: 82, rec: "weak", m: "The skin over the clavicle, the top of the shoulder and the upper chest", s: "No twitch: these nerves are sensory", x: "Small dark dots between the investing and prevertebral layers, at or just lateral to the tapering edge of sternocleidomastoid; little or no muscle covers them here. At C7 they form one cluster; once the trunk has formed they divide into branches over the middle scalene. Higher in the neck the same branches still lie beneath sternocleidomastoid. The trunk injection does not reach them: they need a shallow second injection.", c: 38 },
         { id: "dsn", t: "nerve", n: "Dorsal scapular nerve", l: "DSN", k: "circle", cx: 486, cy: 240, r: 5, lx: 512, ly: 238, wrong: 1, avoid: 1, bright: 1, m: "Levator scapulae, rhomboid major and rhomboid minor", s: "The scapula lifts and draws towards the spine: the tip is inside the middle scalene, too deep", sup: ["dsn", "hl=rhomboid%7Clevator%20scapulae&hv=-0.35,0.3,-0.9&hg=1", "Rhomboid major, rhomboid minor and levator scapulae, in red, seen from behind through trapezius."], x: "Runs through the middle scalene. At the interscalene level a nerve was visible in or on the muscle in 90% of 50 patients. This approach stays on the surface of the muscle and does not cross it.", c: 23 },
         { id: "ltn", t: "nerve", n: "Long thoracic nerve", l: "LTN", k: "circle", cx: 526, cy: 290, r: 5, lx: 552, ly: 292, wrong: 1, avoid: 1, bright: 1, m: "Serratus anterior", s: "The chest wall twitches and the scapula is drawn forwards: the tip is inside the middle scalene, too deep", sup: ["ltn", "hl=serratus%20anterior&hv=-0.95,0.12,0.3&hg=1", "Serratus anterior, in red, seen from the side. Injury leaves a winged scapula."], x: "Also runs through the middle scalene. It lies below the needle path of this approach.", c: 23 }
       ],
@@ -113,15 +114,15 @@
       zones: {
         air: ["Above the skin", "The needle has not entered yet. Insert it at the lateral edge of the probe, in plane."],
         subcut: ["Skin and subcutaneous tissue", "Platysma is a thin sheet in this layer. Find the external jugular vein before you start."],
-        tri: ["Posterior triangle, between the two fascial layers", "Fat and loose tissue under the investing layer, with omohyoid and the supraclavicular nerves. An injection here does not reach the trunk."],
+        tri: ["Posterior triangle, between the two fascial layers", "Fat and loose tissue under the investing layer, with omohyoid and the supraclavicular nerves. An injection here numbs the skin over the top of the shoulder. It does not reach the trunk."],
         groove: ["Under the prevertebral fascia, on the middle scalene", "The plane between the fascia and the surface of the muscle, beside the trunk. This is the plane the local anaesthetic should open."],
         deep: ["Deep to the scalene muscles", "Too deep. Withdraw to the surface of the middle scalene."]
       },
       zoneNote: { scm: ["", "Too medial and superficial for this approach. "], omo: ["", "Too superficial: this muscle lies above the prevertebral fascia. "], asm: ["warn", "Too medial: you have passed the trunk and are heading for the phrenic nerve. Withdraw. "], msm: ["warn", "Too deep: the tip has entered the muscle beneath the trunk. Withdraw until it lies on the surface. "] },
       wrongNote: "Withdraw until the tip lies on the surface of the middle scalene, then continue towards the lateral border of the trunk.",
       variants: [
-        { n: "Superior trunk: block here", t: "C5 and C6 have joined into one structure with a bright border, lying on the middle scalene just under the prevertebral fascia. The suprascapular nerve lies alongside its lateral border, just before it leaves. Scan up and down until you have seen the nerve come in and join the trunk: this is the block level." },
-        { n: "Too high: roots still separate", t: "C5 and the two bundles of C6 are still separate dark circles. This is the interscalene level, where the phrenic nerve lies closest to the plexus. Slide the probe down the neck until the circles merge.", set: { st: { hide: 1 }, ssn: { hide: 1 }, c5: { hide: 0 }, c6: { hide: 0 }, phr: { cx: 318, cy: 141, lx: 300, ly: 164 } } },
+        { n: "Superior trunk: block here", t: "C5 and C6 have joined into one structure with a bright border, lying on the middle scalene just under the prevertebral fascia. The suprascapular nerve lies alongside its lateral border, just before it leaves. Scan up and down until you have seen the nerve come in and join the trunk: this is the block level. The supraclavicular nerves show as small dots between the two fascial layers, lateral to sternocleidomastoid; just above this level they gather into one cluster at its edge.", c: 38 },
+        { n: "Too high: roots still separate", t: "C5 and the two bundles of C6 are still separate dark circles. This is the interscalene level, where the phrenic nerve lies closest to the plexus. Slide the probe down the neck until the circles merge. Up here the supraclavicular nerves lie closer under sternocleidomastoid; they move out laterally as the probe slides down.", c: 38, set: { st: { hide: 1 }, ssn: { hide: 1 }, c5: { hide: 0 }, c6: { hide: 0 }, phr: { cx: 318, cy: 141, lx: 300, ly: 164 }, scn: { a: [337, 109, 5], b: [350, 104, 5], cx: 344, cy: 106, lx: 336, ly: 128 } } },
         { n: "Too low: suprascapular nerve has left", t: "The small dark circle has moved away from the lateral side of the trunk and runs laterally under omohyoid: the suprascapular nerve. A small volume placed at or below this level may miss it. Slide back up until it lies alongside the trunk again.", set: { ssn: { cx: 462, cy: 158, lx: 488, ly: 154 }, st: { a: [378, 174, 11.5], b: [400, 174, 11.5], sheath: [389, 174, 27, 16], cx: 389, cy: 174 } } }
       ], varRef: 1,
       targetNote: "This is the target: under the prevertebral fascia, on the surface of the middle scalene, beside the lateral border of the trunk.",
@@ -131,7 +132,8 @@
       inj: {
         skin: "A skin wheal only. The trunk lies two fascial layers deeper.",
         refuse: "In a study at the interscalene roots, opening injection pressure reached 15 psi or more in 35 of 36 injections with the needle touching a root; 1 mm away it stayed below 15 psi.",
-        tri: "The fluid spreads between the investing and prevertebral layers, where the supraclavicular nerves run. The original description placed 5 mL at this depth on purpose, to numb the skin over the shoulder. It does not reach the trunk.", triZ: ["scm", "omo"],
+        tri: "<b>The second injection.</b> The fluid spreads between the investing and prevertebral layers, where the supraclavicular nerves run: it numbs the skin over the clavicle and the top of the shoulder. The original description added 5 mL superficial to the middle scalene for that purpose; a selective block used 3 mL beside the nerves. It does not reach the trunk, which needs its own injection beneath the prevertebral layer.", triOk: 1, triZ: ["scm", "omo"],
+        triM: "The fluid swells inside the muscle. Withdraw until the tip lies between the two fascial layers for the supraclavicular nerves, or advance beneath the prevertebral layer for the trunk.",
         z: { msm: ["The fluid swells inside the middle scalene, deep to the trunk. Withdraw until the tip lies on the surface of the muscle.", 22, 15], asm: ["The fluid swells inside the anterior scalene, next to the phrenic nerve. Withdraw to the lateral side of the trunk.", 20, 15] },
         deep: "Too deep. Withdraw to the surface of the middle scalene.",
         medial: [364, "The fluid is on the medial side of the trunk, the side nearer the phrenic nerve. The published technique places the tip at the lateral border."],
@@ -148,6 +150,9 @@
         { to: "L+7", say: "Advance a millimetre. The twitch returns at 0.5 mA: the tip is close.", hold: 2400 },
         { say: "Down to 0.2 mA. No twitch: the tip is not inside the trunk.", ma: 0.2, hold: 2800 },
         { say: "Inject against low pressure. The fluid lifts the fascia and surrounds the trunk.", inject: 1, hold: 3800 },
+        { to: 12, say: "The skin over the top of the shoulder is still not covered: the supraclavicular nerves run in a different plane. Withdraw the needle to the subcutaneous tissue.", hold: 2200 },
+        { xy: [404, 95], say: "Re-advance flat, between the two fascial layers, towards the edge of sternocleidomastoid. The supraclavicular nerves lie here as small dots, dividing into branches at this level. Higher in the neck they are still under the muscle.", hold: 3200 },
+        { say: "Inject 3 mL, the volume used in the study of this selective block. The fluid opens the plane between the two fascial layers and reaches the nerves to the skin over the clavicle and the top of the shoulder.", inject: 1, vol: 3, hold: 4200 },
         { say: "Finding the right level is the skill in this block. Open Probe level, above the image, to see the view when the probe is too high or too low.", flash: 1, hold: 5200 },
         { say: "Now try it yourself: drag the needle, change the current, and see what happens off target.", hold: 3200 }
       ]
@@ -667,7 +672,7 @@
       '<label class="bp-stimcur"><input type="range" class="bp-ma2" min="0.1" max="2" step="0.1" value="1" aria-label="Stimulating current in milliamps"' + (B.noStim || NONE ? ' disabled' : '') + '><output class="bp-ma2o" aria-live="off">1.0 mA</output></label>' +
       '<button data-x="lens" aria-pressed="false">Anatomy lens</button>' + (B.no3d || B.child ? '' : '<button data-x="3d" aria-pressed="false">3D probe view</button>') + '<button data-x="sound" aria-pressed="true">Sound</button></div>' +
       (B.alts ? '<div class="bp-var bp-alt"><span>' + esc(B.altLabel || "Approach") + '</span>' + B.alts.map(function (q) { return '<button data-alt="' + q[0] + '" aria-pressed="' + (q[0] === el.getAttribute("data-block")) + '">' + esc(q[1]) + "</button>"; }).join("") + "</div>" : "") +
-      (B.variants ? '<div class="bp-var"><span>' + esc(B.varLabel || "Variations") + '</span>' + B.variants.map(function (v, i) { return '<button data-var="' + i + '" aria-pressed="' + (i === VI) + '">' + esc(v.n) + (v.f ? " <b>" + v.f + "</b>" : "") + "</button>"; }).join("") + '<p class="bp-varn">' + esc(VV.t) + cite(B.varRef) + "</p></div>" : "") +
+      (B.variants ? '<div class="bp-var"><span>' + esc(B.varLabel || "Variations") + '</span>' + B.variants.map(function (v, i) { return '<button data-var="' + i + '" aria-pressed="' + (i === VI) + '">' + esc(v.n) + (v.f ? " <b>" + v.f + "</b>" : "") + "</button>"; }).join("") + '<p class="bp-varn">' + esc(VV.t) + cite(B.varRef) + (VV.c ? cite(VV.c) : "") + "</p></div>" : "") +
       '<div class="bp-main"><div class="bp-stage">' + svg + '<p class="bp-hint">Drag anywhere on the image to steer the needle tip. Arrow keys also work: left and right advance and withdraw, up and down change the angle. Each fascia resists the tip, tents, then gives with a pop.</p></div>' +
       '<div class="bp-side"><div class="bp-card bp-where" aria-live="polite"></div>' +
       '<div class="bp-card bp-stim"><h4>Nerve stimulator <label class="bp-sw"' + (B.noStim || NONE ? ' style="display:none"' : '') + '><input type="checkbox" class="bp-on"> on</label></h4><div class="bp-cur"' + (B.noStim || NONE ? ' style="display:none"' : '') + '><button data-c="-0.1" aria-label="Reduce current">−</button><output>1.0 mA</output><button data-c="0.1" aria-label="Increase current">+</button><input type="range" min="0.1" max="2" step="0.1" value="1" class="bp-ma" aria-label="Stimulating current in milliamps"><small>2 Hz · ' + PULSE + ' ms</small></div><div class="bp-resp" aria-live="polite"></div></div>' +
@@ -730,7 +735,7 @@
     /* lowest current that makes this nerve answer with the tip where it is. Teaching model: the current rises with the square of the distance.
        v99 (no record): 0.3 mA at contact, 0.04 mA per mm², which reaches the 2 mA top of the range at 6.5 mm. A stim record may set its own
        threshold_mA, slope and limit_mm; at or beyond the limit there is no response at any current. Inside the nerve: 0.2 mA (the warning current). */
-    function thr(s) { var d = gap(s, S.tip[0], S.tip[1]), R = stimRec(s); if (d <= 0) return 0.2; var mm = d * MM; if (!R) return 0.3 + 0.04 * mm * mm;
+    function thr(s) { if (s.sens) return Infinity; var d = gap(s, S.tip[0], S.tip[1]), R = stimRec(s); if (d <= 0) return 0.2; var mm = d * MM; if (!R) return 0.3 + 0.04 * mm * mm;
       var t0 = R.threshold_mA != null ? +R.threshold_mA : 0.3, k = R.slope != null ? +R.slope : 0.04, lim = R.limit_mm != null ? +R.limit_mm : Math.sqrt(Math.max(0, (2 - t0) / k));
       return mm >= lim ? Infinity : t0 + k * mm * mm; }
     function startMa() { if (HAS_STIM && !S.maSet) S.ma = START_MA; }
@@ -815,14 +820,14 @@
       r.innerHTML = h;
     }
     function inject(vol, ms) {
-      var t = S.tip, z = where(t[0], t[1]), s = byId[z], o = $(".bp-injr"), good = 0, msg, shape = null;
+      var t = S.tip, z = where(t[0], t[1]), s = byId[z], o = $(".bp-injr"), good = 0, msg, shape = null, triOk = 0, keep = 0;
       var near = B.shapes.filter(function (k) { return k.t === "nerve" && gap(k, t[0], t[1]) <= 2; })[0];
       if (near) S.injTry = { t: performance.now(), id: near.id };
       if (near) msg = "<b>Injection refused.</b> The tip is against or inside the " + lc(near.n) + ". " + (I.refuse || "With the needle touching a root, opening injection pressure reached 15 psi or more in 35 of 36 injections; 1 mm away it stayed below 15 psi.") + cite(B.refs.press);
       else if (s && (s.t === "artery" || s.t === "vein")) msg = "<b>Intravascular.</b> Aspirate, withdraw and reposition. Do not inject.";
       else if (s && s.t === "bone") msg = s.hit ? "<b>Do not inject.</b> " + s.hit[1] : "<b>No flow.</b> The tip is on bone.";
       else if (z === "subcut" || z === "air") { msg = I.skin; shape = [t[0], t[1] + 4, 20, 7]; }
-      else if (z === "tri" || (I.triZ || []).indexOf(z) > -1) { msg = I.tri; shape = [t[0] - 8, t[1] + 2, 46, 11]; }
+      else if (z === "tri" || (I.triZ || []).indexOf(z) > -1) { msg = z !== "tri" && I.triM ? I.triM : I.tri; shape = [t[0] - 8, t[1] + 2, 46, 11]; triOk = I.triOk && z === "tri" ? 1 : 0; keep = triOk && el.classList.contains("blocked"); }
       else if (I.z[z] && !(z === I.ex && Math.hypot(t[0] - B.target[0], t[1] - B.target[1]) * MM <= 2.2)) { msg = I.z[z][0]; shape = [t[0], t[1], I.z[z][1], I.z[z][2]]; }
       else if (z === "deep") { msg = I.deep; shape = [t[0], t[1], 16, 10]; }
       else if (I.medial && t[0] < I.medial[0]) { msg = I.medial[1]; shape = [t[0], t[1], 20, 13]; }
@@ -831,9 +836,9 @@
         msg = "<b>Good spread.</b> " + (ex ? I.good.ex : I.good["in"]) + " " + I.tail + cite(B.refs.where) + ' <a href="#coverage">See what the block covers</a>.'; }
       var inN = near && gap(near, t[0], t[1]) <= 0, psi = near ? (inN ? 32 : 19) : s && s.t === "bone" ? 30 : s && (s.t === "artery" || s.t === "vein") ? 2 : s && s.t === "muscle" ? 7 : 4;
       $(".bp-psi").innerHTML = gauge(psi, near ? (inN ? "tip inside the nerve: do not inject" : "needle against the nerve: stop and withdraw slightly") : s && s.t === "bone" ? "no flow with the tip on bone" : s && (s.t === "artery" || s.t === "vein") ? "low pressure does not exclude an intravascular tip" : "the needle tip is not against a nerve");
-      o.className = "bp-injr " + (good ? "good" : shape ? "warn" : "bad"); o.innerHTML = "<p>" + msg + "</p>";
-      if (shape) { LA.at(t, z); if (vol) LA.ramp(vol, ms || 700); el.classList.toggle("blocked", !!good); }
-      if (SV && good && SV.replay) SV.replay(); else svU(); return !!shape;
+      o.className = "bp-injr " + (good || triOk ? "good" : shape ? "warn" : "bad"); o.innerHTML = "<p>" + msg + "</p>";
+      if (shape) { LA.at(t, z); if (vol) LA.ramp(vol, ms || 700); el.classList.toggle("blocked", !!good || !!keep); }
+      if (SV && (good || keep) && SV.replay) SV.replay(); else svU(); return !!shape;
     }
     function gauge(v, t) { var a = function (p) { var q = Math.PI * (1 - Math.min(40, p) / 40); return [60 + 46 * Math.cos(q), 56 - 46 * Math.sin(q)]; }, p15 = a(15), p40 = a(40), n = a(v), bad = v >= 15;
       return '<svg class="bp-gauge" viewBox="0 0 120 64" role="img" aria-label="Opening injection pressure about ' + v + ' psi"><path d="M14 56A46 46 0 0 1 ' + p15[0].toFixed(1) + " " + p15[1].toFixed(1) + '" class="ok"/><path d="M' + p15[0].toFixed(1) + " " + p15[1].toFixed(1) + "A46 46 0 0 1 " + p40[0].toFixed(1) + " " + p40[1].toFixed(1) + '" class="hi"/>' +
@@ -873,12 +878,13 @@
         return res; }
       function cellsFor(v) { return Math.round(14 * Math.pow(v, 0.8) / (C * MM * C * MM)); }   /* area on the section, mm2, for v mL */
       function dot(g, c) { var e = document.createElementNS(NS, "circle"), i = c % NX, j = (c - i) / NX; e.setAttribute("cx", i * C + C / 2); e.setAttribute("cy", Y0 + j * C + C / 2); e.setAttribute("r", C * 0.8); g.appendChild(e); }
-      function render() { sites.forEach(function (s) { var n = Math.min(s.o.length, cellsFor(s.v)); for (var k = s.n; k < n; k++) { dot(gU, s.o[k]); dot(gA, s.o[k]); } s.n = Math.max(s.n, n); }); out.textContent = (Math.round(total * 10) / 10) + " mL"; svU(); }
+      if (!document.getElementById("bp-la-css")) { var stl = document.createElement("style"); stl.id = "bp-la-css"; stl.textContent = ".bp.has-la .bp-us .fas:not(.hit){stroke:rgba(232,236,244,.85);stroke-width:1.5px}"; document.head.appendChild(stl); }   /* fluid on one side of a fascia does not hide it: the layer stays a bright line between two pools */
+      function render() { el.classList.toggle("has-la", total > 0); sites.forEach(function (s) { var n = Math.min(s.o.length, cellsFor(s.v)); for (var k = s.n; k < n; k++) { dot(gU, s.o[k]); dot(gA, s.o[k]); } s.n = Math.max(s.n, n); }); out.textContent = (Math.round(total * 10) / 10) + " mL"; svU(); }
       var api = {
         at: function (t, z) { var c = sites[sites.length - 1]; if (!c || c.z !== z || Math.hypot(t[0] - c.t[0], t[1] - c.t[1]) > 3) sites.push({ t: [t[0], t[1]], z: z, o: order(t, z), v: 0, n: 0 }); },
         add: function (v) { var c = sites[sites.length - 1]; if (!c || v <= 0) return; v = Math.min(v, 40 - total); if (v <= 0) return; c.v += v; total += v; render(); },
         ramp: function (v, ms) { var t0 = performance.now(), doneV = 0; (function g(now) { var k = Math.max(0, Math.min(1, (now - t0) / ms)), want = v * (1 - Math.pow(1 - k, 2)); if (want > doneV) { api.add(want - doneV); doneV = want; } if (k < 1) requestAnimationFrame(g); })(t0); },
-        clear: function () { sites = []; total = 0; gU.innerHTML = ""; gA.innerHTML = ""; out.textContent = "0 mL"; },
+        clear: function () { sites = []; total = 0; gU.innerHTML = ""; gA.innerHTML = ""; out.textContent = "0 mL"; el.classList.remove("has-la"); },
         inval: function () { lab = null; bar = null; },
         cells: function () { var o = []; sites.forEach(function (s) { for (var k = 0; k < s.n; k++) { var c = s.o[k], i = c % NX; o.push([i * C + C / 2, Y0 + (c - i) / NX * C + C / 2]); } }); return o; },
         vol: function () { return total; }
@@ -959,10 +965,12 @@
       var cuts = {}; (function () { var pi = false, pp = false, pz = null; for (var s = 4; s <= L; s += 1) { var x = e[0] + ux * s, y = e[1] + uy * s, ai = y >= fy.inv(x), ap = y >= fy.pre(x) && fy.pre(x) < 900, z = where(x, y); if (ai && !pi && cuts.inv == null) cuts.inv = s; if (ap && !pp && cuts.pre == null) cuts.pre = s; if (z !== pz && cuts[z] == null) cuts[z] = s; pi = ai; pp = ap; pz = z; } })();
       var F = function (k) { return B.fascia.filter(function (q) { return q.id === k; })[0]; };
       var pos2 = function (v) { if (v == null || typeof v === "number") return v; var m = /^([A-Za-z0-9]+)([+-]\d+)?$/.exec(v), base = m[1] === "L" ? L : (cuts[m[1]] == null ? L * 0.5 : cuts[m[1]]); return base + (m[2] ? +m[2] : 0); };
-      var steps = B.steps.map(function (q) { var f = q.fas ? F(q.fas) : null; return { to: pos2(q.to), hold: q.hold, say: f ? (q.pre ? q.pre + f.n.toLowerCase() : f.n) + ". " + f.t : q.say,
+      var steps = B.steps.map(function (q) { var f = q.fas ? F(q.fas) : null; return { to: pos2(q.to), xy: q.xy, hold: q.hold, say: f ? (q.pre ? q.pre + f.n.toLowerCase() : f.n) + ". " + f.t : q.say,
         fn: (q.on != null || q.ma || q.inject || q.flash) ? function () { if (q.on != null) S.on = !!q.on; if (q.ma) S.ma = q.ma; if (q.inject) { S.on = false; draw(); inject(q.vol || 10, 3200); } if (q.flash) { var vb = $(".bp-var"); if (vb) vb.classList.add("flash"); } } : null }; });
       var i = 0, pos = 0;
       (function next() { if (!S.play) return; if (i >= steps.length) { stop(); return; } var st = steps[i++]; cap.textContent = st.say; cap.classList.add("on"); if (st.fn) { st.fn(); draw(); }
+        if (st.xy) { var p0 = [S.tip[0], S.tip[1]], dx = st.xy[0] - p0[0], dy = st.xy[1] - p0[1], tx = performance.now(), dux = Math.hypot(dx, dy) * 26 + 1;
+          (function mx(now) { if (!S.play) return; var k = Math.max(0, Math.min(1, (now - tx) / dux)), nt = [p0[0] + dx * k, p0[1] + dy * k]; passFx(S.tip, nt); setTip(nt[0], nt[1]); if (k < 1) requestAnimationFrame(mx); else setTimeout(next, st.hold || 1500); })(tx); return; }
         var from = pos, to = st.to == null ? pos : st.to, t0 = performance.now(), dur = Math.abs(to - from) * 26 + 1;
         (function mv(now) { if (!S.play) return; var k = Math.max(0, Math.min(1, (now - t0) / dur)); pos = from + (to - from) * k; if (to !== from) at(pos); if (k < 1) requestAnimationFrame(mv); else setTimeout(next, st.hold || 1500); })(t0); })();
     }
@@ -1147,11 +1155,17 @@
       function onStage(i) { stage = i; if (last.indexOf("cover") !== 0) return; var C = B.cover || {}, sk = C.nerves ? "Skin · cutaneous nerves" : "Skin · dermatomes";
         var T = [[sk, C.nerves ? "The skin coloured by the cutaneous nerve that supplies it: covered (full colour), partly covered (pale) or spared (skin colour)." : "The skin coloured by dermatome: covered (full colour), partly covered (pale) or spared (skin colour)."], [sk, "Peeling the skin away from the block site…"], ["Muscle · myotomes", C.groups && !C.groups.length ? "No muscle is blocked: this block reaches skin nerves only. The muscles are shown as ghosts." : "Muscles that will be weak, tinted. The other muscles fade to ghosts."], ["Muscle · myotomes", "Lifting the muscles away, superficial layers first…"], ["Bone · osteotomes", Object.keys(C.bones || {}).some(function (k) { return C.bones[k] === "yes" || C.bones[k] === "part"; }) ? "Bone covered by the block in amber; partly covered in pale yellow." : "No bone is covered by this block. The bones are shown for orientation."]][i] || ["", ""];
         var SG = C.stages && (C.stages[i] || ((i === 1 || i === 3) && C.stages[i - 1] ? [C.stages[i - 1][0], null] : null)); if (SG) T = [SG[0] || T[0], SG[1] || T[1]]; cap("Block complete", "good", T[0], T[1]); }
-      function cover(spec, st0) { var C = B.cover; if (!C) return spec;
+      function covC(st0) { var C = B.cover, X = C && C.plus, o = C; if (!X || !st0 || !st0.reach) return C;
+        Object.keys(X).forEach(function (id) { if (!st0.reach.some(function (q) { return q.id === id; })) return; var p = X[id], n = {}, k; for (k in o) n[k] = o[k];
+          if (p.derm) { n.derm = {}; for (k in o.derm) n.derm[k] = o.derm[k]; for (k in p.derm) n.derm[k] = p.derm[k]; }
+          if (p.dermL) n.dermL = (o.dermL || []).map(function (r, i) { return p.dermL[i] || r; });
+          if (p.level) n.level = p.level; o = n; });
+        return o; }
+      function cover(spec, st0) { var C = covC(st0); if (!C) return spec;
         var gs = C.groups; if (!gs) { var y = [], p = []; Object.keys(C.derm || {}).forEach(function (r) { if (/^(C[5-8]|T1)$/.test(r)) (C.derm[r] === "yes" ? y : C.derm[r] === "part" ? p : []).push(r); }); gs = []; if (y.length) gs.push({ root: y, k: 5, not: EXC }); if (p.length) gs.push({ root: p, k: 6, not: EXC }); }
         spec.kind = "cover"; spec.ghost = false; spec.view = C.view || { body: "limb" }; spec.groups = gs;
         spec.cover = { seq: true, derm: C.derm, nerves: C.nerves, bones: C.bones, peel: C.peel, bilat: C.bilat, cut: C.cut, hold: { derm: 1.2, myo: 7.4, osteo: 13 }[covTab] }; spec.run = run; return spec; }
-      function covBody(st0) { var C = B.cover, CI = C.cites || {}, sk = C.skinTitle || (C.nerves ? "Cutaneous nerves" : "Dermatomes"), tabs = [["seq", "Replay"], ["derm", C.nerves ? "Skin" : "Dermatomes"], ["myo", "Myotomes"], ["osteo", "Osteotomes"], ["ops", "Operations"]]; if (FIG || KID) tabs = tabs.slice(1);
+      function covBody(st0) { var C = covC(st0), CI = C.cites || {}, sk = C.skinTitle || (C.nerves ? "Cutaneous nerves" : "Dermatomes"), tabs = [["seq", "Replay"], ["derm", C.nerves ? "Skin" : "Dermatomes"], ["myo", "Myotomes"], ["osteo", "Osteotomes"], ["ops", "Operations"]]; if (FIG || KID) tabs = tabs.slice(1);
         var chip = function (v) { return v === "yes" ? '<span class="chip sy">Covered</span>' : v === "part" ? '<span class="chip sp">Variable</span>' : '<span class="chip sn">Usually spared</span>'; };
         var h = '<div class="bp-svtabs" role="tablist">' + tabs.map(function (q) { return '<button data-sv="' + q[0] + '" aria-pressed="' + (covTab === q[0]) + '">' + q[1] + "</button>"; }).join("") + "</div>";
         if (C.level) h += '<p class="bp-coach"><b>' + esc(C.level[0]) + "</b> " + esc(C.level[1]) + (C.level[2] ? cite(C.level[2]) : "") + "</p>";
