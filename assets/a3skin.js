@@ -1,7 +1,7 @@
 /* NORA² 3D skin: dermatome borders worked out per pixel (no vertex colouring), one clean line between territories.
    Cutaneous-nerve territories use the same idea (territoryField below), so their borders are smooth curves too. */
 import * as THREE from './vendor/three.module.min.js';
-const BASE='media/model3d/', VER='?v=65';
+const BASE='media/model3d/', VER='?v=91';
 async function buf(n,T){const r=await fetch(BASE+n+VER);return new T(await r.arrayBuffer());}
 
 /* ---------- territory fields (also used by lab/surface-pilot/coverage.js) ----------
@@ -45,6 +45,57 @@ export function territoryField(n,deg,adj,lab0,it=10){
     let t=L;L=L2;L2=t;t=W;W=W2;W2=t;}
   const win=Uint8Array.from(lab),mg=new Float32Array(n).fill(1);
   for(let i=0;i<nb;i++){let a=0;for(let k=1;k<K;k++)if(W[i*K+k]>W[i*K+a])a=k;let b2=0;for(let k=0;k<K;k++)if(k!==a&&W[i*K+k]>b2)b2=W[i*K+k];win[bv[i]]=L[i*K+a];mg[bv[i]]=W[i*K+a]-b2;}
+  const w=(v,l)=>{const i=bi[v];if(i<0)return lab[v]===l?1:0;for(let k=0;k<K;k++)if(L[i*K+k]===l&&W[i*K+k]>0)return W[i*K+k];return 0;};
+  return {n,lab,win,mg,bi,L,W,K,w,band:nb};}
+/* The same field, measured on the skin instead of counted in mesh steps (18 Dec 2026). territoryField spreads each label by a
+   fixed number of vertex-to-vertex steps, so the border it draws follows the mesh: where the triangles are large (chest, abdomen,
+   back: edges up to 11 mm) the line steps from vertex to vertex and wanders by several millimetres. Here each vertex near a border
+   carries, for each label round it, the share of the skin area within reach: weight exp(-d²/2σ²) × the area the vertex stands
+   for, d = straight-line distance, gathered breadth-first over the mesh out to 2.5σ (so nothing crosses a gap between two limbs or
+   fingers). σ = 7 mm; 3.5 mm on the hands, fingers, feet and toes, where the territories are narrow and the mesh is fine; more
+   (0.55 × the longest edge at the vertex, to 15 mm) at the few long triangles. The
+   shares vary smoothly across the skin whatever the triangles look like, so the line the shader draws where two shares are equal
+   is a smooth curve. A band or strip keeps its full width when it is wider than about 2.3σ. Returns the same object as
+   territoryField. */
+export function territoryFieldGeo(n,deg,adj,pos,idx,att,lab0,o={}){
+  const SG=o.sigma??7,SF=o.fine??3.5,SX=o.max??15,K=4,lab=Uint8Array.from(lab0);
+  {let q=[];for(let v=0;v<n;v++)if(lab[v])for(let j=deg[v];j<deg[v+1];j++)if(!lab[adj[j]]){q.push(v);break;}   /* unlabelled: nearest label */
+   while(q.length){const nq=[];for(const v of q)for(let j=deg[v];j<deg[v+1];j++){const u=adj[j];if(!lab[u]){lab[u]=lab[v];nq.push(u);}}q=nq;}}
+  const ar=new Float32Array(n);for(let t=0;t<idx.length;t+=3){const a=idx[t]*3,b=idx[t+1]*3,c=idx[t+2]*3,ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2],vx=pos[c]-pos[a],vy=pos[c+1]-pos[a+1],vz=pos[c+2]-pos[a+2],
+    A=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/6;ar[idx[t]]+=A;ar[idx[t+1]]+=A;ar[idx[t+2]]+=A;}
+  const sgv=new Float32Array(n);for(let v=0;v<n;v++){const r=att[v*4+1]&15;let e=0;for(let j=deg[v];j<deg[v+1];j++){const u=adj[j],d=Math.hypot(pos[u*3]-pos[v*3],pos[u*3+1]-pos[v*3+1],pos[u*3+2]-pos[v*3+2]);if(d>e)e=d;}
+    sgv[v]=Math.min(SX,Math.max((r===5||r===6||r>=9)?SF:SG,0.55*e));}   /* a few triangles are far longer than the rest (edges to 26 mm beside the spine): there σ follows the edge, or the line would cut the corner inside the triangle */
+  /* the band: vertices within 2σ (along the mesh) of a border */
+  const D=new Float32Array(n).fill(1e9),bi=new Int32Array(n).fill(-1);let nb=0;{let q=[];
+   for(let v=0;v<n;v++)for(let j=deg[v];j<deg[v+1];j++)if(lab[adj[j]]!==lab[v]){D[v]=0;q.push(v);break;}
+   while(q.length){const nq=[];for(const v of q){if(bi[v]<0)bi[v]=nb++;for(let j=deg[v];j<deg[v+1];j++){const u=adj[j],d=D[v]+Math.hypot(pos[u*3]-pos[v*3],pos[u*3+1]-pos[v*3+1],pos[u*3+2]-pos[v*3+2]);if(d<D[u]&&d<=2*sgv[u]){const first=D[u]>=1e9;D[u]=d;if(first)nq.push(u);}}}q=nq;}}
+  /* Trunk bands (o.frac, from skin2_lab.wasm: where each vertex of the stack C4, T2 to T12 sits inside its band, 1 = upper
+     border to 255 = lower border). The borders of the stack are fitted curves, so the share between a band and its neighbour is
+     not estimated from the mesh: each vertex carries, for its own band and the band above and below, 1 - (distance from that
+     band's middle, in band heights) / 2. These are straight ramps of the place in the band, equal on the border, which the
+     shader's interpolation turns into the fitted curve, also across the few triangles that are far longer than the rest
+     (their corners join the band here). The stack's outer edge keeps the measured shares. */
+  const fr=o.frac||null,SQ=[3,9,10,11,12,13,14,15,16,17,18,19],OR=new Int8Array(256).fill(-1);SQ.forEach((l,i)=>OR[l]=i);
+  if(fr)for(let t=0;t<idx.length;t+=3){const a=idx[t],b=idx[t+1],c=idx[t+2];if(!fr[a]&&!fr[b]&&!fr[c])continue;if(bi[a]>=0&&bi[b]>=0&&bi[c]>=0)continue;
+    const e2=(u,v)=>{const x=pos[u*3]-pos[v*3],y=pos[u*3+1]-pos[v*3+1],z=pos[u*3+2]-pos[v*3+2];return x*x+y*y+z*z;};
+    if(lab[a]===lab[b]&&lab[b]===lab[c]&&Math.max(e2(a,b),e2(b,c),e2(c,a))<144)continue;
+    if(bi[a]<0)bi[a]=nb++;if(bi[b]<0)bi[b]=nb++;if(bi[c]<0)bi[c]=nb++;}
+  const bv=new Uint32Array(nb);for(let v=0;v<n;v++)if(bi[v]>=0)bv[bi[v]]=v;
+  const M2=new Float32Array(nb).fill(-1);   /* a stack vertex well inside its band: its triangle needs no border treatment (fieldTri) */
+  const L=new Uint8Array(nb*K),W=new Float32Array(nb*K),st=new Int32Array(n).fill(-1),buf=new Int32Array(n),acc=new Float64Array(256),sl=new Uint8Array(256),EX=new Float32Array(257);
+  for(let i=0;i<=256;i++)EX[i]=Math.exp(-(i/256)*3.125);   /* R = 2.5σ: d²/2σ² runs from 0 to 3.125 */
+  for(let i=0;i<nb;i++){const v=bv[i],sg=sgv[v],R2=6.25*sg*sg,px=pos[v*3],py=pos[v*3+1],pz=pos[v*3+2];let h=0,t=1,ns=0;buf[0]=v;st[v]=v;
+    while(h<t){const u=buf[h++],dx=pos[u*3]-px,dy=pos[u*3+1]-py,dz=pos[u*3+2]-pz,l=lab[u];if(acc[l]===0)sl[ns++]=l;acc[l]+=ar[u]*EX[((dx*dx+dy*dy+dz*dz)/R2*256)|0]+1e-12;
+      for(let j=deg[u];j<deg[u+1];j++){const q=adj[j];if(st[q]===v)continue;const ex=pos[q*3]-px,ey=pos[q*3+1]-py,ez=pos[q*3+2]-pz;if(ex*ex+ey*ey+ez*ez>R2)continue;st[q]=v;buf[t++]=q;}}
+    let tot=0;for(let k=0;k<K;k++){let bk=-1;for(let r=0;r<ns;r++)if(acc[sl[r]]>0&&(bk<0||acc[sl[r]]>acc[sl[bk]]))bk=r;
+      if(bk<0){L[i*K+k]=0;W[i*K+k]=0;continue;}L[i*K+k]=sl[bk];W[i*K+k]=acc[sl[bk]];tot+=acc[sl[bk]];acc[sl[bk]]=0;}
+    for(let r=0;r<ns;r++)acc[sl[r]]=0;for(let k=0;k<K;k++)W[i*K+k]/=tot||1;
+    if(fr&&fr[v]&&OR[lab[v]]>=0){let S=0;for(let k=0;k<K;k++)if(W[i*K+k]>0&&OR[L[i*K+k]]>=0){S+=W[i*K+k];W[i*K+k]=0;L[i*K+k]=0;}
+      if(S>0){const kk=OR[lab[v]],f=(fr[v]-1)/254,po=1-Math.abs(f-0.5)/2,g=S<0.98?S/po:S;   /* beside the stack's outer edge the band keeps exactly its measured share */
+        const put=(l,w)=>{let m=0;for(let k=0;k<K;k++){if(W[i*K+k]<=0){m=k;break;}if(W[i*K+k]<W[i*K+m])m=k;}if(W[i*K+m]<w){L[i*K+m]=l;W[i*K+m]=w;}};
+        put(lab[v],g*po);if(kk>0)put(SQ[kk-1],g*(0.75-f/2));if(kk<SQ.length-1)put(SQ[kk+1],g*(0.25+f/2));if(S>=0.98)M2[i]=2*Math.min(f,1-f);}}}
+  const win=Uint8Array.from(lab),mg=new Float32Array(n).fill(1);
+  for(let i=0;i<nb;i++){let a=0;for(let k=1;k<K;k++)if(W[i*K+k]>W[i*K+a])a=k;let b2=0;for(let k=0;k<K;k++)if(k!==a&&W[i*K+k]>b2)b2=W[i*K+k];win[bv[i]]=L[i*K+a];mg[bv[i]]=Math.max(W[i*K+a]-b2,L[i*K+a]===lab[bv[i]]?M2[i]:-1);}
   const w=(v,l)=>{const i=bi[v];if(i<0)return lab[v]===l?1:0;for(let k=0;k<K;k++)if(L[i*K+k]===l&&W[i*K+k]>0)return W[i*K+k];return 0;};
   return {n,lab,win,mg,bi,L,W,K,w,band:nb};}
 /* one triangle: null when the same label wins clearly at all three corners (the triangle is one colour); otherwise the three
@@ -215,17 +266,23 @@ function xPairs(n,deg,adj,lab,X){const P=new Uint8Array(n*2);let any=false;for(l
 export async function createSkin(root,opt={}){
   /* class index of the evidence-based map's 'variable / overlapping' zone ('X', appended to model.json DN by anatomy3d.js) */
   const XC=opt.xCls??30;
-  const [pos,idx,att0]=await Promise.all([buf('skin2_pos.wasm',Float32Array),buf('skin2_idx.wasm',Uint32Array),buf('skin2_att.wasm',Uint8Array)]);
+  const [pos,idx,att0,PRE0]=await Promise.all([buf('skin2_pos.wasm',Float32Array),buf('skin2_idx.wasm',Uint32Array),buf('skin2_att.wasm',Uint8Array),buf('skin2_lab.wasm',Uint8Array).catch(()=>null)]);
   const nB=pos.length/3;
+  /* territory labels with clean borders, worked out once offline (docs/nora2-ai/skin/skin_borders.mjs: the repairs below, then the
+     and each border of the stack of trunk bands fitted as one smooth curve): nerve, derm std, derm eb labels, then for std and eb the place of each vertex inside its trunk band, one byte per
+     vertex each. Used only when the file is there and has the right length; otherwise the repairs run here as before. */
+  const PRE=PRE0&&PRE0.length===5*nB?PRE0:null;
   const {deg,adj}=meshAdj(nB,idx);
   /* cutaneous-nerve label per vertex, cleaned for display (territoryField above): stray trunk patches on the limbs cleared and
      refilled, specks removed, borders smoothed. att is a display copy whose nerve byte is the cleaned label, so a click names
      the territory that is painted there. */
   const GR=neutralGroin(pos,nB,deg,adj,att0,idx);
-  const lab0=new Uint8Array(nB);for(let i=0;i<nB;i++)lab0[i]=att0[i*4];strayTrunk(nB,deg,adj,att0,lab0);
-  for(let v=0;v<nB;v++)if(GR.G[v])lab0[v]=lab0[GR.gnr[v]];nerveOverrides(pos,nB,att0,lab0);
-  const NR=roundLabels(nB,deg,adj,pos,lab0,{sigma:10});   /* corners rounded (σ 10 mm), see roundLabels */
-  const NF=territoryField(nB,deg,adj,lab0,8),NVS=NF.win;
+  const lab0=new Uint8Array(nB);let NR;
+  if(PRE){lab0.set(PRE.subarray(0,nB));NR={precomputed:true};}
+  else{for(let i=0;i<nB;i++)lab0[i]=att0[i*4];strayTrunk(nB,deg,adj,att0,lab0);
+    for(let v=0;v<nB;v++)if(GR.G[v])lab0[v]=lab0[GR.gnr[v]];nerveOverrides(pos,nB,att0,lab0);
+    NR=roundLabels(nB,deg,adj,pos,lab0,{sigma:10});}   /* corners rounded (σ 10 mm), see roundLabels */
+  const NF=territoryFieldGeo(nB,deg,adj,pos,idx,att0,lab0),NVS=NF.win;
   const att=Uint8Array.from(att0);for(let i=0;i<nB;i++)att[i*4]=NVS[i];
   /* triangles that a nerve border crosses: their three labels and corner weights (0-1, kept as floats: 8-bit weights left gaps in the line), worked out once for both dermatome maps */
   const nT=idx.length/3,ntr=new Int32Array(nT).fill(-1),NBL=[],NBW=[];
@@ -277,12 +334,17 @@ export async function createSkin(root,opt={}){
       if((uHide.x>0.004&&(vOl.x>0.5||(!gl_FrontFacing&&vOl.z>0.5)))||(uHide.y>0.004&&(vOl.y>0.5||(!gl_FrontFacing&&vOl.w>0.5))))discard;
       /* dermatomes: per pixel the root whose smoothed field is largest (vW: weights of the triangle's three candidate roots vCls) */
       vec3 q_w=vW; vec3 q_c=floor(vCls+0.5);
-      float q_c1=q_c.x,q_c2=q_c.y,q_wa=q_w.x,q_wb=max(q_w.y,q_w.z);if(q_w.z>q_w.y)q_c2=q_c.z;
-      if(q_w.y>q_wa&&q_w.y>=q_w.z){q_c1=q_c.y;q_wa=q_w.y;q_wb=max(q_w.x,q_w.z);q_c2=q_w.x>=q_w.z?q_c.x:q_c.z;}
-      else if(q_w.z>q_wa&&q_w.z>q_w.y){q_c1=q_c.z;q_wa=q_w.z;q_wb=max(q_w.x,q_w.y);q_c2=q_w.x>=q_w.y?q_c.x:q_c.y;}
-      /* distance to the border in pixels from a signed difference (lower class minus higher), which stays linear across the border: the
-         unsigned top-minus-second difference folds there and its screen derivative collapses, which broke the line into dashes */
-      float q_d=q_wa-q_wb,q_sd=q_c1<q_c2?q_d:-q_d,q_e=q_d/max(length(vec2(dFdx(q_sd),dFdy(q_sd))),1e-6);
+      /* screen gradient of each of the three weights: each is linear over its triangle, so these are exact everywhere, also where the
+         winner or the runner-up changes. (Taking the derivative of top-minus-second itself failed twice: unsigned it folds at the
+         border and the line broke into dashes; signed by class order it jumps where the RUNNER-UP changes inside a territory, which
+         drew stray dashed lines there, e.g. at mid-height of a trunk band wherever a triangle was taller than the band.) */
+      vec2 q_Gx=vec2(dFdx(q_w.x),dFdy(q_w.x)),q_Gy=vec2(dFdx(q_w.y),dFdy(q_w.y)),q_Gz=vec2(dFdx(q_w.z),dFdy(q_w.z));
+      vec3 q_nv=vNw;vec2 q_Nx=vec2(dFdx(q_nv.x),dFdy(q_nv.x)),q_Ny=vec2(dFdx(q_nv.y),dFdy(q_nv.y)),q_Nz=vec2(dFdx(q_nv.z),dFdy(q_nv.z));
+      float q_c1=q_c.x,q_c2=q_c.y,q_wa=q_w.x,q_wb=max(q_w.y,q_w.z);vec2 q_Ga=q_Gx,q_Gb=q_Gy;if(q_w.z>q_w.y){q_c2=q_c.z;q_Gb=q_Gz;}
+      if(q_w.y>q_wa&&q_w.y>=q_w.z){q_c1=q_c.y;q_wa=q_w.y;q_wb=max(q_w.x,q_w.z);q_Ga=q_Gy;if(q_w.x>=q_w.z){q_c2=q_c.x;q_Gb=q_Gx;}else{q_c2=q_c.z;q_Gb=q_Gz;}}
+      else if(q_w.z>q_wa&&q_w.z>q_w.y){q_c1=q_c.z;q_wa=q_w.z;q_wb=max(q_w.x,q_w.y);q_Ga=q_Gz;if(q_w.x>=q_w.y){q_c2=q_c.x;q_Gb=q_Gx;}else{q_c2=q_c.y;q_Gb=q_Gy;}}
+      /* distance to the border between the winner and the runner-up, in pixels: their difference over the length of its gradient */
+      float q_d=q_wa-q_wb,q_e=q_d/max(length(q_Ga-q_Gb),1e-6);
       /* 'variable / overlapping' zone: fine diagonal hatching in the colours of its two neighbouring roots (11 mm period, antialiased,
          averaging out when the stripes would be finer than about 3 px) */
       float q_hx=(vQp.x-vQp.z)*0.09,q_hw=fwidth(q_hx)*1.2,q_hs=mix(smoothstep(0.5-q_hw,0.5+q_hw,abs(fract(q_hx)-0.5)*2.0),0.5,smoothstep(0.3,0.6,q_hw));
@@ -295,10 +357,10 @@ export async function createSkin(root,opt={}){
       float q_ln=(1.0-smoothstep(uLine-0.5,uLine+0.5,q_e))*(1.0-q_same);if(uOne>0.5)q_ln*=(uOne<1.5?(1.0-smoothstep(-18.0,-6.0,vSx)):1.0)*step(0.03,distance(q_m1,q_m2));
       q_col=mix(q_col,uLineCol,q_ln*uLineA);
       if(uNm>0.5){/* cutaneous nerves: the label with the largest smoothed field wins per pixel; the same thin line where the colour changes */
-        vec3 q_v=vNw,q_a=vN1,q_b=vN2,q_l=floor(vNl+0.5);float q_va=q_v.x,q_la=q_l.x,q_lb=q_l.y;if(q_v.z>q_v.y){q_b=vN3;q_lb=q_l.z;}float q_vb=max(q_v.y,q_v.z);
-        if(q_v.y>q_va&&q_v.y>=q_v.z){q_a=vN2;q_la=q_l.y;q_va=q_v.y;q_vb=max(q_v.x,q_v.z);if(q_v.x>=q_v.z){q_b=vN1;q_lb=q_l.x;}else{q_b=vN3;q_lb=q_l.z;}}
-        else if(q_v.z>q_va&&q_v.z>q_v.y){q_a=vN3;q_la=q_l.z;q_va=q_v.z;q_vb=max(q_v.x,q_v.y);if(q_v.x>=q_v.y){q_b=vN1;q_lb=q_l.x;}else{q_b=vN2;q_lb=q_l.y;}}
-        float q_nd=q_va-q_vb,q_ns=q_la<q_lb?q_nd:-q_nd,q_ne=q_nd/max(length(vec2(dFdx(q_ns),dFdy(q_ns))),1e-6);
+        vec3 q_v=q_nv,q_a=vN1,q_b=vN2;float q_va=q_v.x;vec2 q_Na=q_Nx,q_Nb=q_Ny;if(q_v.z>q_v.y){q_b=vN3;q_Nb=q_Nz;}float q_vb=max(q_v.y,q_v.z);
+        if(q_v.y>q_va&&q_v.y>=q_v.z){q_a=vN2;q_Na=q_Ny;q_va=q_v.y;q_vb=max(q_v.x,q_v.z);if(q_v.x>=q_v.z){q_b=vN1;q_Nb=q_Nx;}else{q_b=vN3;q_Nb=q_Nz;}}
+        else if(q_v.z>q_va&&q_v.z>q_v.y){q_a=vN3;q_Na=q_Nz;q_va=q_v.z;q_vb=max(q_v.x,q_v.y);if(q_v.x>=q_v.y){q_b=vN1;q_Nb=q_Nx;}else{q_b=vN2;q_Nb=q_Ny;}}
+        float q_nd=q_va-q_vb,q_ne=q_nd/max(length(q_Na-q_Nb),1e-6);
         q_col=mix(mix(q_a,q_b,0.5),q_a,clamp(q_ne,0.0,1.0));
         q_col=mix(q_col,uLineCol,(1.0-smoothstep(uLine-0.5,uLine+0.5,q_ne))*step(0.03,distance(q_a,q_b))*uLineA);}
       if(uOne>0.5&&uOne<1.5&&vSx>-1.0)q_col=uSkinN;
@@ -319,8 +381,10 @@ export async function createSkin(root,opt={}){
     /* display copy of the root labels: the neutral groin takes them from its edge (gnr), islands under 100 vertices are refilled from the
        skin around them, then the same smoothed field as the nerves (precomputed border triangles of the source are no longer used:
        their outlines were jagged near the groin and drew a heavy line) */
-    const top=Uint8Array.from(top0);for(let v=0;v<nB;v++)if(GR.G[v])top[v]=top0[GR.gnr[v]];
-    const isl=clearIslands(nB,deg,adj,top,100),rnd=roundLabels(nB,deg,adj,pos,top,{sigma:10}),DF=territoryField(nB,deg,adj,top,10),DV=DF.win,XP=xPairs(nB,deg,adj,DV,XC);
+    const pk=PRE?(name==='std'?1:name==='eb'?2:0):0;let top,isl=0,rnd={precomputed:true};
+    if(pk)top=PRE.slice(pk*nB,(pk+1)*nB);
+    else{top=Uint8Array.from(top0);for(let v=0;v<nB;v++)if(GR.G[v])top[v]=top0[GR.gnr[v]];isl=clearIslands(nB,deg,adj,top,100);rnd=roundLabels(nB,deg,adj,pos,top,{sigma:10});}
+    const DF=territoryFieldGeo(nB,deg,adj,pos,idx,att0,top,pk?{frac:PRE.subarray((pk+2)*nB,(pk+3)*nB)}:{}),DV=DF.win,XP=xPairs(nB,deg,adj,DV,XC);
     const dtr=new Int32Array(nT).fill(-1),DBL=[],DBW=[];
     for(let t=0;t<nT;t++){const r=fieldTri(DF,idx[t*3],idx[t*3+1],idx[t*3+2]);if(!r)continue;dtr[t]=DBL.length/3;DBL.push(...r.l);for(const x of r.w)DBW.push(Math.min(1,Math.max(0,x)));}
     /* triangles with their own three corners: dermatome-border triangles (DBL, DBW) and nerve-border triangles (NBL, NBW) */
