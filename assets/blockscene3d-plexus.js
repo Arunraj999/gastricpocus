@@ -935,19 +935,28 @@ const xb = $('.bs3d-ex'); if (xb && ex.built) { xb.hidden = false; xb.innerHTML 
     }
     function bStart() {
       if (B.on) return; B.inner = true; try { set({ block: null, level: null }); } finally { B.inner = false; } closeSection(); if (sel) select(null); show(null);
-      B.on = true; B.by0 = st.by; B.hid0 = new Map(BP.map(p => [p.id, p.it.hidden])); byClick('trunk'); cap.hidden = false; B.step = -1; for (const p of BP) B.f[p.id] = -1;
+      B.on = true; B.cam0 = camera && controls ? { t: controls.target.clone(), r: camera.position.distanceTo(controls.target) } : null; B.camK = -1; B.by0 = st.by; B.hid0 = new Map(BP.map(p => [p.id, p.it.hidden])); byClick('trunk'); cap.hidden = false; B.step = -1; for (const p of BP) B.f[p.id] = -1;
     }
     function bUpdate() {
       let vis = false; for (const p of BP) { const f = Math.max(0, Math.min(1, (B.t - p.t0) / p.d)); if ((B.f[p.id] > 0) !== (f > 0)) vis = true; B.f[p.id] = f;
         for (const m of p.it.meshes) { const G = gInfo(p, m.geometry); if (G) grow(G, f); else m.visible = f >= 1; } }
       let i = 0; BSTEP.forEach((s, k) => { if (B.t >= s.s0) i = k; }); const s = BSTEP[i]; B.cur = new Set(s.ps.map(p => p.id));
       const lead = s.ps.filter(p => B.f[p.id] > 0).pop(), cd = lead && (lead.it.s.card || {});
-      if (i !== B.step || cap.dataset.lead !== (lead ? lead.id : '')) { B.step = i; cap.dataset.lead = lead ? lead.id : '';
+      const ck = i <= 2 ? 0 : i === 3 ? 1 : 2; if (ck !== B.camK) { B.camK = ck; bCam(ck); }
+    if (i !== B.step || cap.dataset.lead !== (lead ? lead.id : '')) { B.step = i; cap.dataset.lead = lead ? lead.id : '';
         cap.innerHTML = `<b>${esc(s.name)}.</b> ${esc(clean((s.sg.note || '').split('. ')[0].replace(/\.?$/, '.')))}` + (lead ? `<small>${esc(lead.it.label)}: ${esc(lc(clean(cd.from)))}</small>` : ''); }
       rng.value = Math.round(B.t / BT * 1000); if (vis) paint(); else lastCam = '';
     }
+    function bCam(ck) {   /* the camera moves in while the roots, trunks and divisions grow, steps back for the cords, then returns to where the viewer had it; the viewer's own direction is kept */
+      if (!B.cam0 || !camera || !controls) return; let t1 = B.cam0.t, r1 = B.cam0.r;
+      if (ck < 2) { const bx = new THREE.Box3(); BSTEP.forEach((s, k) => { if (k <= (ck ? 3 : 2)) for (const p of s.ps) for (const m of p.it.meshes) bx.expandByObject(m); }); if (bx.isEmpty()) return;
+        const sp = bx.getBoundingSphere(new THREE.Sphere()), tv = Math.tan(camera.fov * Math.PI / 360), hf = Math.min(Math.atan(tv), Math.atan(tv * camera.aspect)); t1 = sp.center; r1 = Math.min(B.cam0.r, sp.radius / Math.sin(hf) * 1.3); }
+      const t0 = controls.target.clone(), o0 = camera.position.clone().sub(t0), r0 = o0.length(); o0.normalize();
+      if (RM) { anim = null; controls.target.copy(t1); camera.position.copy(t1).addScaledVector(o0, r1); controls.update(); lastCam = ''; return; }
+      anim = { t0, t1: t1.clone(), o0, qq: new THREE.Quaternion(), r0, r1, start: performance.now(), dur: 1100 };
+    }
     function bEnd(quiet) {
-      if (!B.on) return; B.playing = false; cancelAnimationFrame(B.raf); B.on = false; B.f = {}; B.step = -1;
+      if (!B.on) return; if (B.cam0 && B.camK !== 2) bCam(2); B.cam0 = null; B.camK = -1; B.playing = false; cancelAnimationFrame(B.raf); B.on = false; B.f = {}; B.step = -1;
       for (const [g, G] of B.G) if (G) grow(G, 1); for (const p of BP) { p.it.hidden = B.hid0 ? !!B.hid0.get(p.id) : false; for (const m of p.it.meshes) if (!B.G.get(m.geometry)) m.visible = true; }
       if (B.by0 && st.by !== B.by0) byClick(B.by0); B.by0 = null; pBtn.textContent = 'Play'; pBtn.setAttribute('aria-pressed', 'false'); paint();
       if (quiet) { cap.hidden = true; rng.value = 0; B.t = 0; } else { cap.innerHTML = '<b>Built up.</b> Roots, trunks, divisions, cords, terminal nerves and side branches.'; rng.value = 1000; }
