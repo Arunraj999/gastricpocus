@@ -26,7 +26,7 @@
       palsy: "Weak serratus anterior: the medial border of the scapula lifts off the chest wall (medial winging), most obvious when pushing against a wall." }
   },
   sv: { region: "Right shoulder and arm", view: { body: "shoulder" },
-    level: ["Why the trunk", "C5 and C6 have joined and the suprascapular nerve has not yet left, so one injection reaches the nerves that carry most of the supply to the shoulder joint.", 1] },
+    level: ["Why the trunk", "C5 and C6 have joined and the suprascapular nerve still lies alongside the trunk, so one injection reaches the nerves that carry most of the supply to the shoulder joint.", 1] },
   cover: {
     derm: { C3: "no", C4: "no", C5: "yes", C6: "yes", C7: "part" },
     dermL: [["C3–4", "Top of the shoulder and clavicle: supraclavicular nerves, which need their own injection", "no"], ["C5", "Outer upper arm", "yes"], ["C6", "Outer forearm and thumb", "yes"],
@@ -38,7 +38,7 @@
     bones: { "right scapula": "yes", "right humerus": "yes", "right clavicle": "part" },
     view: { body: "limb" },
     peel: { c: [-150, -60, 1250], r: 760 },
-    level: ["Why this level", "The trunk is blocked where C5 and C6 have joined and the suprascapular nerve has not yet left, so the nerve to the back of the shoulder joint is included. The supraclavicular nerves are not: the skin over the top of the shoulder needs its own injection.", 1],
+    level: ["Why this level", "The trunk is blocked where C5 and C6 have joined and the suprascapular nerve still lies alongside the trunk, so the nerve to the back of the shoulder joint is included. The supraclavicular nerves are not: the skin over the top of the shoulder needs its own injection.", 1],
     cites: { derm: [1, 29], myo: [33, 7, 8], osteo: [21, 15, 37] },
     note: "Draft awaiting clinical sign-off (6 December 2026). The 3D second screen for this block, including these dermatome, myotome and osteotome views, follows the sources cited and has not yet been reviewed. The model colours whole bones: a pale bone means part of it is covered."
   }
