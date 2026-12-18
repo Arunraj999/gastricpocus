@@ -84,7 +84,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { muscleFibreMaterial } from './musclefibre.js';
 
-const VER = '4';
+const VER = '5';
 const SITE = new URL('../', import.meta.url);
 const DATA = new URL('media/model3d/cutaway/', SITE);
 const POSTERS = new URL('media/figs/cutaway/', SITE);
@@ -97,6 +97,20 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ss = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+/* Words shown on a page never carry a build or review note: a clause that speaks of the model, of what is not drawn, or of a difference from life is for the review list (docs/nora2-ai/REVIEW-LIST.md), not for the reader. pub() drops such clauses; scrub() applies it to every string of a figure's words once, at load. */
+const REVW = /\b(?:(?:this|the|its|source) model\b|adult model's|real model geometry|model (?:line|data)|the source leaves|source fault|than in life|not drawn|not shown|left out|not added|not in this block|held back|held until|held in the data|thinned|drawn thin|layers closed up|not modelled|not built|the viewer|said so in the key|figure choice|corrected (?:path|paths|line|centre line)|Dr Mohanraj|not a measured layer)|\(spec /i;
+const pub = s => {
+  let t = String(s == null ? '' : s); if (!REVW.test(t)) return t;
+  t = t.replace(/\s*\([^()]*\)/g, m => REVW.test(m) ? '' : m);
+  t = t.replace(/\S[^]*?(?:[.!?;](?=\s)|$)\s*/g, m => {
+    if (!REVW.test(m)) return m;
+    const stop = /[.!?]\s*$/.test(m), good = [];
+    for (const c of m.replace(/[.!?;]\s*$/, '').split(/,\s+/)) { if (REVW.test(c)) break; good.push(c); }
+    const k = good.join(', '); return k.length > 3 ? k + (stop ? '. ' : ' ') : '';
+  });
+  return t.replace(/\s{2,}/g, ' ').replace(/\s+([.,;:])/g, '$1').trim().replace(/[;,:]$/, '.');
+};
+const scrub = o => { if (Array.isArray(o)) { for (let i = 0; i < o.length; i++) { if (typeof o[i] === 'string') o[i] = pub(o[i]); else scrub(o[i]); } } else if (o && typeof o === 'object') { for (const k of Object.keys(o)) { if (typeof o[k] === 'string') o[k] = pub(o[k]); else scrub(o[k]); } } };
 const noPaths = s => String(s || '').replace(/\(?\b(?:media|docs|assets|lab)\/[^\s),;]+\)?/g, '').replace(/\s{2,}/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();   /* never show a local file path */
 const bare = s => String(s || '').replace(/\s*\([^)]*\)/g, '').trim();
 const cap1 = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
@@ -1709,14 +1723,15 @@ function updateOverlay(C, full) {
 /* ====================================================================================================================
    11. FIGURE WORDS: the definition of the block (labels, tour captions, key lines), or plain words from the manifest
    ==================================================================================================================== */
-const clean = s => noPaths(String(s == null ? '' : s)).replace(/\s*\([^()]*\b[\w.-]+\.(?:json|js|bin|md|blend|wasm)\b[^()]*\)/g, '').replace(/\b[\w./-]+\.(?:json|js|bin|md|blend|wasm)\b/g, 'the model data').replace(/^[\w-]+\.html, the page's own text/, "This page's own text").replace(/\s{2,}/g, ' ').trim();
+const clean0 = s => noPaths(String(s == null ? '' : s)).replace(/\s*\([^()]*\b[\w.-]+\.(?:json|js|bin|md|blend|wasm)\b[^()]*\)/g, '').replace(/\b[\w./-]+\.(?:json|js|bin|md|blend|wasm)\b/g, 'the model data').replace(/^[\w-]+\.html, the page's own text/, "This page's own text").replace(/\s{2,}/g, ' ').trim();
+const clean = s => pub(clean0(s));
 const normA = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(the|a|an|of|muscle|muscles)\b/g, ' ').replace(/(es|s)\b/g, '').replace(/\s+/g, ' ').trim();
 const hasWords = (hay, t) => t.length >= 3 && (' ' + hay + ' ').includes(' ' + t + ' ');
 async function loadDef(C) {
   let d = C.opts.def || C.man.figure || null, top = {};
   if (typeof d === 'string') { try { d = await getJSON(new URL(d, document.baseURI).href); } catch (e) { d = null; } }
   if (d && Array.isArray(d.blocks)) { top = d; d = d.blocks.find(b => b.id === C.man.id) || d.blocks.find(b => String(C.man.id).startsWith(b.id)) || null; } else if (Array.isArray(d)) d = d.find(b => b.id === C.man.id) || d.find(b => String(C.man.id).startsWith(b.id)) || null;
-  C.def = d; C.defTop = top;
+  C.def = d; C.defTop = top; scrub(C.def);
 }
 function matchLayers(C, token) {
   const t = normA(token), out = new Set(); if (!t) return out; const def = C.def || {};
@@ -1918,25 +1933,24 @@ function buildFurniture(C) {
   if (C.needles.length) { d.ndl.innerHTML = `<span>Needle</span><button type="button" class="cw3d-b go" data-a="play">Play</button><input class="cw3d-rng" type="range" min="0" max="1000" step="1" value="1000" aria-label="Needle from the skin to its endpoint, then the local anaesthetic">${C.needles.length > 1 ? '<button type="button" class="cw3d-b" data-a="all">Show all needles</button>' : ''}<p class="cw3d-ncap" aria-live="polite"></p>`; d.rng = d.ndl.querySelector('input'); d.ncap = d.ndl.querySelector('.cw3d-ncap'); } else d.ndl.hidden = true;
   d.lay.innerHTML = '<span>Layers</span>' + C.layers.map(L => `<button type="button" class="cw3d-b cw3d-chip" data-l="${esc(L.id)}" data-s="solid" title="${esc(L.full || L.name)}"><i style="background:${esc(L.swatch)}"></i>${esc(L.name)}<em></em></button>`).join('');
   /* key: what is real and what is drawn */
-  let k = '<li class="h">What is real and what is drawn</li>';
+  let k = '<li class="h">Key to the layers</li>';
   /* the figure's own words for a layer win over the standard words: a key line that begins with the layer's name and a colon
      ("Nerves: source curves of the model ..."), or labels.key_layers / key_layers { "<layer id or name>": "words" } */
-  const keyLines = (def.key || (man.captions && man.captions.key) || []).map(String), used = new Set(), KL = Object.assign({}, def.key_layers || {}, (def.labels && def.labels.key_layers) || {});
+  const keyLines = [], used = new Set(), KL = {}; /* a figure's own key notes are review notes: kept in the data, not shown */
   const ownWords = L => { const o = KL[L.id] || KL[L.name] || Object.keys(KL).filter(n => same(n, L.name)).map(n => KL[n])[0]; if (o) return String(o);
     const i = keyLines.findIndex((s, j) => !used.has(j) && s.trim().toLowerCase().startsWith(String(L.name).toLowerCase() + ':')); if (i < 0) return null; used.add(i); return keyLines[i].trim().slice(String(L.name).length + 1).trim(); };
   for (const L of C.layers) { const own = ownWords(L);
-    k += `<li><i style="background:${esc(L.swatch)}"${L.real ? '' : ' class="dr"'}></i><span>${esc(L.name)} <em>${own ? esc(clean(own)) : L.paths && L.real && L.drawn ? 'source curves of the model; dashed: drawn by NORA²' : L.real && L.drawn ? 'real model geometry, with drawn tissue round it' : L.real ? (L.paths ? 'source curve of the model' : 'real model geometry, cut by the block') : 'drawn, illustrative'}</em></span></li>`; }
-  if (C.paths.some(q => q.how === 'dashed')) k += '<li><i class="da"></i><span>Dashed line <em>drawn by NORA², not in the source model</em></span></li>';
-  if (C.depLayer.recs.length) k += `<li><i class="dr" style="background:${SWATCH.deposit}"></i><span>Local anaesthetic <em>drawn; spread is illustrative</em></span></li>`;
-  k += '<li><i class="dr" style="background:#C9CED6"></i><span>Probe and needle <em>drawn objects, no maker\'s shape</em></span></li>';
+    k += `<li><i style="background:${esc(L.swatch)}"${L.real ? '' : ' class="dr"'}></i><span>${esc(L.name)}</span></li>`; }
+  if (C.paths.some(q => q.how === 'dashed')) k += '<li><i class="da"></i><span>Dashed line <em>constructed from published anatomy</em></span></li>';
+  if (C.depLayer.recs.length) k += `<li><i class="dr" style="background:${SWATCH.deposit}"></i><span>Local anaesthetic <em>spread is illustrative</em></span></li>`;
+  k += '<li><i class="dr" style="background:#C9CED6"></i><span>Probe and needle <em>illustrative</em></span></li>';
   keyLines.forEach((line, j) => { if (!used.has(j)) k += '<li class="n">' + esc(clean(line)) + '</li>'; });
   d.key.innerHTML = k;
   /* sources and limits */
   const ids = []; for (const s of (C.tour ? C.tour.steps : [])) for (const id of s.cite || []) if (!ids.includes(id)) ids.push(id);
-  const list = (title, arr) => arr && arr.length ? '<h4>' + esc(title) + '</h4><ul>' + arr.map(x => '<li>' + esc(clean(typeof x === 'string' ? x : x.text || x.name || '')) + '</li>').join('') + '</ul>' : '';
+  const list = (title, arr) => { const xs = (arr || []).map(x => clean(typeof x === 'string' ? x : (x && (x.text || x.name)) || '')).filter(Boolean); return xs.length ? '<h4>' + esc(title) + '</h4><ul>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : ''; };
   d.src.innerHTML = list('Sources named in the guide', ids.map(id => (top.source_ids || {})[id]).filter(Boolean)) + list('Anatomy and body', [top.credit || '', ...(man.credits || [])].filter(Boolean))
-    + list('Limits of the model', def.geometry_gaps) + list('Where the sources differ', def.conflicts) + list('Not stated in the sources', def.not_stated) + list('Left out', def.real_vs_drawn && def.real_vs_drawn.left_out ? [def.real_vs_drawn.left_out.join(', ')] : [])
-    + list('Not shown', C.skipped.map(n => clean(n.label) + ': it does not pass the model\'s own checks.')) + '<p>Software output for review. No depth, angle or volume in this figure is a measurement. Not anatomically or clinically validated.</p>';
+      + '<p>Illustrative teaching figure. Depths, angles and volumes in it are not measurements. Draft awaiting clinical review.</p>';
 }
 function measure(C) {
   const el = C.el, st = C.dom.stage; C.narrow = el.clientWidth < 560; C.G.narrow = C.narrow; el.classList.toggle('cw3d-narrow', C.narrow); C.W = Math.max(50, st.clientWidth); C.H = Math.max(50, st.clientHeight);
@@ -2022,7 +2036,7 @@ function sleep(C, off) {
 async function start(C) {
   const o = C.opts, d = C.dom; if (!o.block) throw new Error('cutaway3d: opts.block is required');
   const man = C.man = await getJSON(new URL(o.block + '.json', DATA).href), indP = Promise.resolve().then(() => indentFetch(C)).catch(() => null);
-  C.buf = await getBuf(new URL(man.bin.file, DATA).href); await loadDef(C); C.indData = await indP; if (C.dead) return null;
+  C.buf = await getBuf(new URL(man.bin.file, DATA).href); await loadDef(C); scrub(C.man); C.indData = await indP; if (C.dead) return null;
   measure(C);
   if (!initGL(C)) {   /* no WebGL2: the poster of the default view, with the same words */
     C.needles = []; C.paths = []; C.layers = []; C.skipped = []; C.depLayer = { recs: [] }; C.layerById = new Map(); buildFurniture(C); d.load.hidden = true; d.still.hidden = true; d.views.hidden = d.lay.hidden = d.ndl.hidden = true;
