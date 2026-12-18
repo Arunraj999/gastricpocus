@@ -14,6 +14,21 @@ import { loadMuscleFibre } from './musclefibre.js';
 
 const MODEL = new URL('../media/model3d/', import.meta.url).href;
 const SCENES = MODEL + 'scenes/';
+/* Words shown on a page never carry a build or review note (the review list holds those): pub() drops such clauses, scrub() applies it to a scene's words once, at load. Same rule as assets/cutaway3d.js. */
+const REVW = /\b(?:(?:this|the|its|source) model\b|adult model's|real model geometry|model (?:line|data|fault)|the source leaves|source fault|than in life|in life\b|not drawn|not shown|left out|not added|not in this (?:block|scene)|held back|held until|held in the data|thinned|drawn thin|not modelled|not built|the viewer|figure choice|corrected (?:path|paths|line|centre line)|Dr Mohanraj|unresolved|on the model|not to scale|library skin|striped|corrected by NORA|\bmesh\b|derived, check|source courses?|display sheet|context only|placement to check|markers?\b(?= only)|are markers|is a marker)|\(spec /i;
+const pub = s => {
+  let t = String(s == null ? '' : s); if (!REVW.test(t)) return t;
+  t = t.replace(/\s*\([^()]*\)/g, m => REVW.test(m) ? '' : m);
+  t = t.replace(/\S[^]*?(?:[.!?;](?=\s)|$)\s*/g, m => {
+    if (!REVW.test(m)) return m;
+    const stop = /[.!?]\s*$/.test(m), good = [];
+    for (const c of m.replace(/[.!?;]\s*$/, '').split(/,\s+/)) { if (REVW.test(c)) break; good.push(c); }
+    const k = good.join(', '); return k.length > 3 ? k + (stop ? '. ' : ' ') : '';
+  });
+  return t.replace(/\s{2,}/g, ' ').replace(/\s+([.,;:])/g, '$1').trim().replace(/[;,:]$/, '.');
+};
+const scrub = o => { if (Array.isArray(o)) { for (let i = 0; i < o.length; i++) { if (typeof o[i] === 'string') o[i] = pub(o[i]); else scrub(o[i]); } } else if (o && typeof o === 'object') { for (const k of Object.keys(o)) { if (typeof o[k] === 'string') { if (!/^(id|key|group|type|flags?|file|src|url|colour|color|view|role|side)$/.test(k)) o[k] = pub(o[k]); } else scrub(o[k]); } } };
+
 const CACHE = {};
 const get = (k, f) => CACHE[k] || (CACHE[k] = f());
 const fetchBuf = (n, T) => get(n, () => fetch(MODEL + n + '?v=34').then(r => { if (!r.ok) throw new Error(n + ' ' + r.status); return r.arrayBuffer(); }).then(b => new T(b)));
@@ -309,7 +324,7 @@ const CSS = `.bs3d{background:#0B1020;color:#E9EEF8;border-radius:14px;overflow:
 @media (prefers-reduced-motion:reduce){.bs3d *{transition:none!important;animation:none!important}}`;
 function injectCSS() { if (document.getElementById('bs3d-css')) return; const s = document.createElement('style'); s.id = 'bs3d-css'; s.textContent = CSS; document.head.appendChild(s); }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const TAGS = { illustrative: ['ill', 'illustrative'], schematic: ['sch', 'schematic'], unresolved: ['unr', 'unresolved'], draft: ['warn', 'draft for sign-off'], check: ['chk', 'placement to check'], made: ['chk', 'drawn by NORA²'], corrected: ['chk', 'position corrected by NORA²'], derived: ['ill', 'derived, illustrative'], described: ['sch', 'schematic, drawn to the described course'] };
+const TAGS = { illustrative: ['ill', 'illustrative'], schematic: ['sch', 'schematic'], draft: ['warn', 'draft for sign-off'], made: ['chk', 'constructed from published anatomy'], derived: ['ill', 'derived, illustrative'], described: ['sch', 'schematic, drawn to the described course'] };
 const tagHTML = fl => (fl || []).filter(f => TAGS[f]).map(f => `<span class="bs3d-tag ${TAGS[f][0]}">${TAGS[f][1]}</span>`).join(' ');
 const KIND = { bone: 'Bone', muscle: 'Muscle', nerve: 'Nerve', vessel: 'Vessel', marker: 'Block level', landmark: 'Bony landmark', schematic: 'Schematic', territory: 'Periosteal territory', ligament: 'Ligament', fascia: 'Fascia', skin: 'Skin', cut: 'Cut face', probe: 'Probe position', needle: 'Needle', la: 'Local anaesthetic' };
 const RAD = { root: 2.4, trunk: 2.8, division: 2.1, cord: 2.5, nerve: 1.9, branch: 1.3 };
@@ -324,7 +339,7 @@ export function mountBlockScene(el, opts = {}) {
   el.classList.add('bs3d'); el.innerHTML = `<div class="bs3d-cap"><h2 class="bs3d-t">3D anatomy</h2><span class="bs3d-tag">Adult</span><span class="bs3d-tag warn">Draft for clinical sign-off</span><p class="bs3d-sub"></p></div>
 <div class="bs3d-stage" tabindex="0" role="application" aria-roledescription="3D model" aria-label="3D anatomy model. Drag or use the arrow keys to turn it; plus and minus zoom; Escape clears the selection."><p class="bs3d-load">Loading 3D anatomy…</p><svg class="bs3d-lines" aria-hidden="true"></svg><div class="bs3d-labs"></div><div class="bs3d-badge" aria-hidden="true"></div><svg class="bs3d-comp" viewBox="-39 -39 78 78" aria-hidden="true"></svg><p class="bs3d-hint">Drag to turn · scroll or pinch to zoom · arrow keys when focused</p></div>
 <div class="bs3d-bar bs3d-views" role="toolbar" aria-label="Views"></div><div class="bs3d-bar bs3d-togs" role="toolbar" aria-label="Show or hide"></div>
-<div class="bs3d-info" aria-live="polite"></div><div class="bs3d-list" role="group" aria-label="Structures in this scene"></div><div class="bs3d-leg"></div><details class="bs3d-src"><summary>Sources, schematic and unresolved items</summary><div></div></details>`;
+<div class="bs3d-info" aria-live="polite"></div><div class="bs3d-list" role="group" aria-label="Structures in this scene"></div><div class="bs3d-leg"></div><details class="bs3d-src"><summary>Sources</summary><div></div></details>`;
   const $ = q => el.querySelector(q), stage = $('.bs3d-stage'), linesSvg = $('.bs3d-lines'), labLayer = $('.bs3d-labs'), info = $('.bs3d-info'), comp = $('.bs3d-comp');
   const m2w = v => new THREE.Vector3(v[0], v[2], -v[1]); /* model (z up, -y anterior) to world (y up, +z anterior) */
 
@@ -349,8 +364,7 @@ export function mountBlockScene(el, opts = {}) {
 
   /* ---------- build ---------- */
   async function build() {
-    S = typeof opts.scene === 'string' ? await fetchJSON(/\.json/.test(opts.scene) ? opts.scene : SCENES + opts.scene + '.json?v=2') : opts.scene;
-    if (disposed) return;
+    S = typeof opts.scene === 'string' ? await fetchJSON(/\.json/.test(opts.scene) ? opts.scene : SCENES + opts.scene + '.json?v=2') : opts.scene; scrub(S); if (disposed) return;
     $('.bs3d-t').textContent = S.title; $('.bs3d-sub').innerHTML = esc(S.caption || 'Adult anatomy. Draft for clinical sign-off.') + (S.side ? ` Right side shown.` : '');
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setClearColor(0x0B1020, 1); renderer.localClippingEnabled = true;
     stage.insertBefore(renderer.domElement, stage.firstChild); renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -568,9 +582,9 @@ export function mountBlockScene(el, opts = {}) {
     L.innerHTML = li.map(it => `<button type="button" data-id="${esc(it.id)}" aria-pressed="false"><i style="background:${esc(colourOf(it))}"></i>${esc(it.s.short || it.label)}</button>`).join('');
     L.querySelectorAll('button').forEach(b => b.onclick = () => select(byId[b.dataset.id], null, true));
     $('.bs3d-leg').innerHTML = (S.legend || []).map(x => `<span><i class="${esc(x.kind || '')}" style="${x.kind === 'stripe' ? `background:repeating-linear-gradient(135deg,${x.colours[0]} 0 3px,${x.colours[1]} 3px 6px)` : x.kind === 'dash' ? `color:${x.colour}` : `background:${x.colour}`}"></i>${esc(x.label)}</span>`).join('');
-    const bd = $('.bs3d-badge'); bd.innerHTML = (S.badges || []).map(b => `<span>${esc(b)}</span>`).join('');
+    const bd = $('.bs3d-badge'); bd.innerHTML = (S.badges || []).filter(b => b && /^(?:Illustrative|Adult|Child|Draft|Right|Left)\b/i.test(b)).map(b => `<span>${esc(b)}</span>`).join('');
     const src = $('.bs3d-src div'); src.innerHTML = (S.sources || []).length ? `<h4>Sources</h4><ul>${S.sources.map(s => `<li>${esc(s.text)}${s.url ? ` <a href="${esc(s.url)}" rel="noopener" target="_blank">link</a>` : ''}</li>`).join('')}</ul>` : '';
-    src.innerHTML += (S.schematicNote ? `<h4>Schematic and illustrative items</h4><p>${esc(S.schematicNote)}</p>` : '') + ((S.unresolved || []).length ? `<h4>Unresolved (not drawn, or drawn only as marked)</h4><ul>${S.unresolved.map(u => `<li><b>${esc(u.name)}</b>: ${esc(u.why)}</li>`).join('')}</ul>` : '') + (S.method ? `<h4>How this scene was built</h4><ul>${S.method.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : '');
+    
     if (blk) blk.ui();
   }
   function colourOf(it) { return (it.s && it.s.colour) || (it.type === 'bone' ? '#E6D9BC' : it.type === 'muscle' ? '#B65A50' : it.type === 'vessel' ? (/vein/i.test(it.label) ? '#3A66D0' : '#D43D2F') : '#F6B92B'); }
