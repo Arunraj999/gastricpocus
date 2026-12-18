@@ -195,7 +195,8 @@ window.NORA = {
   ],
   /* GUIDES: pages that compare or choose between blocks. Listed with the blocks of their region, not counted as blocks. */
   guides: [
-    { name: "Phrenic-sparing blocks for shoulder surgery", region: "upper", page: "phrenic-sparing.html", also: "diaphragm sparing hemidiaphragmatic paresis shoulder respiratory COPD" }
+    { name: "Upper limb anatomy: introduction (brachial plexus in 3D)", region: "upper", page: "plexus-anatomy.html", also: "introduction relevant anatomy brachial plexus roots trunks divisions cords branches levels blocks sheath septa cross-section" },
+      { name: "Phrenic-sparing blocks for shoulder surgery", region: "upper", page: "phrenic-sparing.html", also: "diaphragm sparing hemidiaphragmatic paresis shoulder respiratory COPD" }
   ],
   blocks: [
     { name: "Interscalene brachial plexus block", region: "upper", page: "interscalene.html", also: "ISB shoulder" },
