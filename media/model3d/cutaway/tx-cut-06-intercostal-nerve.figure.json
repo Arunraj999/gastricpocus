@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"tx-cut-06-intercostal-nerve\", copied from docs/nora2-ai/cutaway/defs-tx-cut-06-intercostal-nerve.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-06-intercostal-nerve.json",
- "source_sha256_16": "fc5cd236e1f15b77",
+ "source_sha256_16": "628229e56b20f2e7",
  "blocks": [
   {
    "id": "tx-cut-06-intercostal-nerve",
@@ -202,7 +202,7 @@
     {
      "n": 10,
      "adds": "Eighth posterior intercostal vein",
-     "caption": "In the costal groove the usual order from above down is vein, artery, nerve.",
+     "caption": "The vein and artery lie in the costal groove under the rib above. The usual order from above down is vein, artery, nerve.",
      "cite": [
       "PAGE",
       "CA"
@@ -239,7 +239,7 @@
     {
      "n": 14,
      "adds": "Pleura and lung",
-     "caption": "Beneath them the pleura, which slides with breathing. At 7 cm from the midline the back of the rib lay a mean 8 mm from the pleura.",
+     "caption": "Beneath them the pleura, which slides with breathing. In the cited study, at 7 cm from the midline, the back of the rib lay a mean 8 mm from the pleura; the distance varies between people, so keep the pleura in view.",
      "cite": [
       "PAGE",
       "R2"
@@ -248,7 +248,7 @@
     {
      "n": 15,
      "adds": "Needle, in plane from caudal",
-     "caption": "Needle in plane from the caudal end of the probe, through the back muscles and the external and internal intercostal muscles, to the plane just below the rib above. Keep the tip in view.",
+     "caption": "Needle in plane, through the back muscles and the external and internal intercostal muscles, to the plane just below the rib above. Keep the tip in view.",
      "cite": [
       "R12",
       "R30",
@@ -268,8 +268,8 @@
    "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
    "key": [
     "Solid: real model geometry (Z-Anatomy).",
-    "Constructed from published anatomy (dashed): the seventh and eighth intercostal nerves, posterior intercostal arteries and veins, and the collateral branch of the eighth nerve, as in the page's rotating 3D scene, seated deep to the internal intercostal muscle and membrane and superficial to the innermost intercostal muscle.",
-    "Constructed from published anatomy: one slip of subcostalis.",
+    "Constructed from published anatomy (dashed): the seventh and eighth intercostal nerves, posterior intercostal arteries and veins, and the collateral branch of the eighth nerve, as in the page's rotating 3D scene, seated deep to the internal intercostal muscle and membrane and superficial to the innermost intercostal muscle; the vessels lie in the costal groove under the rib above.",
+    "Constructed from published anatomy: one slip of subcostalis; the deep part of the external intercostal muscle and the outer part of the internal intercostal muscle, so that the two meet as one layer between the ribs.",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the fascia between the muscles, the plane between the internal and innermost intercostal muscles, the endothoracic fascia, the local anaesthetic."
    ],
    "orientation": {
@@ -301,6 +301,14 @@
      "sources": [
       "CA"
      ]
+    },
+    {
+     "name": "Deep part of the external and outer part of the internal intercostal muscle",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "CA",
+      "Y19"
+     ]
     }
    ]
   }
@@ -315,6 +323,7 @@
   "R8": "Moore DC, et al. Anesth Analg 1980;59:815-25 (page reference 8)",
   "R12": "Paraskeuopoulos T, et al. Clin Anat 2010;23:840-7 (page reference 12)",
   "R30": "Zengin M, et al. BMC Anesthesiol 2025;25:122 (page reference 30)",
+  "Y19": "Yoshida R, et al. J Phys Ther Sci 2019;31:340-3 (doi 10.1589/jpts.31.340)",
   "CA": "Complete Anatomy (Elsevier), read 19 Dec 2026 for relations only (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19-thorax.md, tx-intercostal)"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP)."
