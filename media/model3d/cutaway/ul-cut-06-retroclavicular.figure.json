@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"ul-cut-06-retroclavicular\", copied from docs/nora2-ai/cutaway/defs-ul-cut-06-retroclavicular.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-06-retroclavicular.json",
- "source_sha256_16": "b77a0a57a3ddefa3",
+ "source_sha256_16": "597d5e96e545b93c",
  "blocks": [
   {
    "id": "ul-cut-06-retroclavicular",
@@ -25,7 +25,7 @@
     }
    },
    "box": {
-    "where": "A block of the right shoulder cut in the plane of the probe. The probe lies just below the clavicle, medial of the coracoid process, over pectoralis minor, the axillary artery and the cords; it is turned 25.0 degrees from the parasagittal, its cephalad end towards the midline. The block runs from below the clavicle (probe) back beneath and behind the clavicle to the needle entry, down to the chest wall. The scan face holds the whole needle path, including the stretch beneath the clavicle; the clavicle is cut across, the axilla is caudad, the skin on top; the block runs medially from the scan face.",
+    "where": "A block of the right shoulder cut in the plane of the probe. The probe lies just below the clavicle, medial of the coracoid process, over pectoralis minor, the axillary artery and the cords; it lies parasagittal [r8]. The block runs from below the clavicle (probe) back beneath and behind the clavicle to the needle entry, down to the chest wall. The scan face holds the whole needle path, including the stretch beneath the clavicle; the clavicle is cut across, the axilla is caudad, the skin on top; the block runs medially from the scan face.",
     "style": "box",
     "why": "The teaching point is the route: in behind the clavicle, beneath the bone, to the back of the artery. One cut face shows the bone, the blind stretch of the path and the cords together."
    },
@@ -202,7 +202,7 @@
       "Lee2026"
      ],
      "data_file": "media/model3d/ul/paths_ul_r.variants.json",
-     "note": "round tubes of published size (artery 2.2 mm, vein 2.6 mm across [Aktekin2003, Lee2026]) on the corrected source paths; the needle passes 0.5 mm from the vein here",
+     "note": "round tubes of published size (artery 2.2 mm, vein 2.6 mm across [Aktekin2003, Lee2026]) on the corrected source paths",
      "show": "label"
     },
     {
@@ -282,7 +282,7 @@
       "karmakar2021",
       "R18"
      ],
-     "note": "constructed from published anatomy: the sheath round the axillary artery, the vein and the cords, 0.4 mm thick, 1.4 mm off the tubes (figure choices); the needle pierces it from its cephalad end beneath the clavicle and ends inside it",
+     "note": "constructed from published anatomy: the sheath round the axillary artery, the vein and the cords, 0.4 mm thick, 1.4 mm off the tubes (figure choices)",
      "show": "label"
     },
     {
@@ -394,7 +394,7 @@
     {
      "name": "Needle: from behind the clavicle to behind the axillary artery",
      "approach": "in-plane, strictly parallel to the probe [r6]",
-     "from": "cephalad of the probe, behind the clavicle (the page: the supraclavicular fossa immediately behind the clavicle, in front of the edge of trapezius [r8]; here about 34 mm behind the back of the clavicle, through the front of trapezius [r11])",
+     "from": "cephalad of the probe, behind the clavicle (the page: the supraclavicular fossa immediately behind the clavicle, in front of the edge of trapezius [r8]; trapezius crossed in a cadaver study [r11])",
      "through": [
       "Skin",
       "Subcutaneous tissue",
@@ -403,7 +403,7 @@
       "Paraneural sheath (constructed)",
       "Subparaneural space (constructed)"
      ],
-     "through_note": "the page lists the skin and the subcutaneous tissue and gives trapezius [r11] and subclavius [r8] as disputed. Here the needle crosses the upper part of trapezius (as in the cadaver study [r11]), passes 0.4 mm beneath the clavicle and lateral of subclavius (which lies 8 mm or more medial of the needle plane here) without crossing them, crosses the conoid part of the coracoclavicular ligament beneath the clavicle (not described in the sources; question), and pierces the paraneural sheath at its cephalad end. The needle lies parallel to the probe face (0 degrees in the figure; the page: a mean 7.8 degrees [r6]).",
+     "through_note": "the page lists the skin and the subcutaneous tissue and gives trapezius [r11] and subclavius [r8] as disputed; the needle is passed beneath the clavicle to the back of the artery, beside the posterior cord [r1, r6, r8]",
      "endpoint": "Behind the axillary artery, cephalad of straight behind it, inside the constructed paraneural sheath, beside the posterior cord (0.8 mm surface to surface) and beneath the lateral cord [r1, r6, r8]. The tip and the line were chosen by a search recorded in the build report.",
      "src": [
       "r6",
@@ -429,7 +429,7 @@
         "words": "the skin dimples under the tip, then gives and springs most of the way back"
        },
        {
-        "at_mm": 1.25,
+        "at_mm": 0.85,
         "surface": "Subcutaneous tissue",
         "kind": "compress",
         "depth_mm": 1.0,
@@ -440,8 +440,8 @@
         "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
        },
        {
-        "at_mm": 8.06,
-        "surface": "Trapezius, upper (descending) part",
+        "at_mm": 2.39,
+        "surface": "Platysma",
         "kind": "tent then pop",
         "depth_mm": 0.8,
         "radius_mm": 3.0,
@@ -451,7 +451,29 @@
         "words": "the muscle surface tents a little ahead of the tip, then gives"
        },
        {
-        "at_mm": 71.25,
+        "at_mm": 9.11,
+        "surface": "Clavicular part of deltoid muscle, right",
+        "kind": "tent then pop",
+        "depth_mm": 0.8,
+        "radius_mm": 3.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "words": "the muscle surface tents a little ahead of the tip, then gives"
+       },
+       {
+        "at_mm": 24.1,
+        "surface": "Fascia beneath pectoralis minor (constructed from published anatomy)",
+        "kind": "tent then pop",
+        "depth_mm": 1.2,
+        "radius_mm": 4.0,
+        "spring_back": 0.7,
+        "pop": true,
+        "relax_mm": 2.0,
+        "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+       },
+       {
+        "at_mm": 45.45,
         "surface": "Paraneural sheath (constructed from published anatomy)",
         "kind": "tent then pop",
         "depth_mm": 1.5,
@@ -483,7 +505,7 @@
    "danger": [
     {
      "name": "Suprascapular nerve, artery and vein",
-     "where": "in the blind stretch of the path behind the clavicle; here the shaft passes 0.5 mm from the surface of the suprascapular vein and 1.2 mm from the artery, both drawn at their published size",
+     "where": "in the blind stretch of the path behind the clavicle, close to the suprascapular vessels",
      "src": [
       "r11",
       "r12"
@@ -506,7 +528,7 @@
     },
     {
      "name": "Clavicle",
-     "where": "a clavicle that is low or bowed can block the path (anatomical variation) [r17]; here the shaft passes 0.4 mm beneath it",
+     "where": "a clavicle that is low or bowed can block the path (anatomical variation) [r17]",
      "src": [
       "r17",
       "r8"
@@ -514,12 +536,12 @@
     }
    ],
    "conflicts": [
-    "Entry point. The page: immediately behind the clavicle, in front of trapezius [r8]. Here the clavicle reaches nearly to the depth of the artery along the beam, so a straight in-plane line beneath it rises little; with the skin constructed from published thickness the drawn needle enters about 34 mm behind the back of the clavicle, through the front of trapezius (question 1).",
-    "Muscle crossed by the needle. Trapezius, the only muscle crossed in all six cadavers [r11]; subclavius only, at the entry point used in one trial [r8]. Here the needle crosses trapezius.",
-    "Probe plane. The page gives the probe as parasagittal (sagittal [r8]). Here no straight in-plane line from behind the clavicle reaches the artery in the parasagittal plane under pectoralis minor: the coracoid process and the trapezoid and conoid ligaments lie across it. The probe is turned 25.0 degrees, its cephalad end towards the midline (question 2).",
+    "Entry point. The page: immediately behind the clavicle, in front of trapezius [r8]; a cadaver study: through trapezius [r11].",
+    "Muscle crossed by the needle. Trapezius, the only muscle crossed in all six cadavers [r11]; subclavius only, at the entry point used in one trial [r8].",
+    "Probe plane. The page gives the probe as parasagittal (sagittal [r8]); the figure follows it.",
     "One injection or two. Single injection behind the artery [r6, r7]; one trial injected at the lateral cord, then between the posterior cord and the artery [r8]. One is drawn.",
     "Probe plane wording. Sagittal here [r8]; parasagittal on infraclavicular.html for the same site.",
-    "Coracoclavicular ligament. At every clear line found, the shaft crosses the conoid ligament beneath the clavicle; the sources do not describe it (question 8)."
+    "Coracoclavicular ligament. The conoid and trapezoid ligaments run from the coracoid process to the under surface of the clavicle, beside the path behind the clavicle [CA19]."
    ],
    "not_stated": [
     "Operator side",
@@ -527,7 +549,7 @@
     "Which part of trapezius lies behind the entry point",
     "Which rib lies beneath the vessels",
     "Reference for the usual cord arrangement",
-    "How far behind the clavicle the needle enters (here about 34 mm)"
+    "How far behind the clavicle the needle enters"
    ],
    "geometry_gaps": [
     "Subcutaneous tissue (drawn)",
@@ -634,7 +656,7 @@
     {
      "n": 3,
      "adds": "Muscles behind the clavicle, trapezius, platysma, omohyoid and supraspinatus",
-     "caption": "Trapezius. In a cadaver study it was the only muscle the needle crossed [r11]; one trial entered in front of its edge [r8]. Here its upper part covers the top and back of the clavicle, so the needle crosses it. Platysma lies in the subcutaneous tissue in front of it; omohyoid and supraspinatus lie deeper, behind the clavicle.",
+     "caption": "Trapezius. In a cadaver study it was the only muscle the needle crossed [r11]; one trial entered in front of its edge [r8]. Platysma lies in the subcutaneous tissue in front of it.",
      "cite": [
       "r11",
       "r8",
@@ -662,7 +684,7 @@
     {
      "n": 6,
      "adds": "Muscles under the probe, pectoralis major, deltoid and the cephalic vein",
-     "caption": "Pectoralis major and the clavicular part of deltoid lie under the probe, over pectoralis minor; the cephalic vein runs in the groove between them, and the lateral pectoral nerve lies on the deep surface of pectoralis major.",
+     "caption": "Pectoralis major lies under the probe over pectoralis minor and the artery; the clavicular deltoid lies cephalad, and the cephalic vein runs in the groove between them; the lateral pectoral nerve lies on the deep surface of pectoralis major.",
      "cite": [
       "r1",
       "r6",
@@ -764,7 +786,7 @@
     {
      "n": 17,
      "adds": "Probe",
-     "caption": "Probe just below the clavicle, medial to the coracoid process, over pectoralis minor. Here it is turned 25.0 degrees from the parasagittal (the page: parasagittal), so that the needle can pass beneath the clavicle in plane.",
+     "caption": "Probe just below the clavicle, medial to the coracoid process, parasagittal, over pectoralis major and minor.",
      "cite": [
       "r8"
      ]
@@ -772,7 +794,7 @@
     {
      "n": 18,
      "adds": "Needle, tip in Subcutaneous tissue",
-     "caption": "In plane, parallel to the probe, from behind the clavicle. Here the entry lies about 34 mm behind the back of the clavicle (the page: immediately behind it).",
+     "caption": "In plane, parallel to the probe, from behind the clavicle (the page: immediately behind it).",
      "cite": [
       "r6",
       "r8",
@@ -835,7 +857,7 @@
     "Inside of cut bone illustrative. The ribs are not numbered: no source names them.",
     "Spread of local anaesthetic illustrative: a pool behind the artery and the cords that lifts them whole.",
     "Needle path illustrative: no depth or angle here is a measurement.",
-    "Figure choices: the probe is turned 25.0 degrees from the parasagittal, and the needle enters about 34 mm behind the back of the clavicle (the page: immediately behind it, in front of trapezius [r8]). Here the clavicle reaches nearly to the depth of the artery along the beam. The shaft crosses the conoid ligament beneath the clavicle. For Dr Mohanraj.",
+    "Figure choices: the probe is parasagittal, square to a beam 30 degrees cephalad of straight posterior, over pectoralis major and minor [r8; Klaastad 2004].",
     "The figure's body is upright with the arm by the side and the head not turned; the page: supine, head of the bed up 30 degrees, head turned away [r8, r3]."
    ],
    "orientation": {
@@ -926,7 +948,8 @@
   "radkowski2006": "Radkowski CA et al. Clin Orthop Relat Res 2006, doi 10.1097/01.blo.0000181146.78434.da (cephalic vein in the deltopectoral groove)",
   "macchi2007": "Macchi V et al. Clin Anat 2007, doi 10.1002/ca.20328 (lateral pectoral nerve with the thoraco-acromial vessels on the deep surface of pectoralis major)",
   "prakash2014": "Prakash KG et al. J Clin Diagn Res 2014, doi 10.7860/JCDR/2014/8631.4545 (pectoral nerves and the thoraco-acromial artery)",
-  "versyck2019": "Versyck B et al. Clin Anat 2019, doi 10.1002/ca.23333 (pectoral branch of the thoraco-acromial artery between pectoralis major and minor)"
+  "versyck2019": "Versyck B et al. Clin Anat 2019, doi 10.1002/ca.23333 (pectoral branch of the thoraco-acromial artery between pectoralis major and minor)",
+  "klaastad2004": "Klaastad O et al. Anesth Analg 2004;98:252-6, PMID 14693630, doi 10.1213/01.ANE.0000094337.75996.AE (lateral sagittal infraclavicular approach)"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
 }
