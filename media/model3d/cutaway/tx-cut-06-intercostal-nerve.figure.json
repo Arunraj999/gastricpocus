@@ -12,7 +12,7 @@
    "variant": "The conventional block at the angle of the rib (the page's rotating 3D scene: probe across the seventh to ninth ribs, needle to just below the eighth rib).",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure. Awaiting clinical review.",
    "patient_still": {
     "position": "Prone, sitting or lateral, with the side to be blocked uppermost.",
     "caption": "Adult model, right side of the back. Illustrative.",
@@ -230,7 +230,7 @@
     {
      "n": 13,
      "adds": "Collateral branch of the eighth intercostal nerve",
-     "caption": "A collateral branch runs forwards along the upper border of the rib below. Sources differ on where it arises: near the angle of the rib (the page) or near the origin of the nerve (Complete Anatomy).",
+     "caption": "A collateral branch runs forwards along the upper border of the rib below. Sources differ on where it arises: near the angle of the rib (the page) or near the origin of the nerve (other anatomical accounts).",
      "cite": [
       "PAGE",
       "CA"
