@@ -1,0 +1,350 @@
+{
+ "about": "Figure words for the cutaway tissue block \"tx-cut-04-pecs\", copied from docs/nora2-ai/cutaway/defs-tx-cut-04-pecs.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-tx-cut-04-pecs.json",
+ "source_sha256_16": "9b9d5c9c11362dcf",
+ "blocks": [
+  {
+   "id": "tx-cut-04-pecs",
+   "page": "pecs.html",
+   "block": "Interpectoral and pectoserratus plane blocks (PECS II): probe towards the anterior axillary line over the fourth rib",
+   "population": "adult",
+   "variant": "One picture with both injections: the interpectoral and the pectoserratus plane.",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "patient_still": {
+    "position": "Supine with the arm abducted [2, 39].",
+    "caption": "Adult model, right front of the chest. Illustrative.",
+    "probe": {
+     "site": "Moved laterally from below the clavicle towards the anterior axillary line, over the fourth rib",
+     "orientation": "Across the chest, medial to lateral",
+     "src": [
+      "R39",
+      "R9"
+     ]
+    }
+   },
+   "box": {
+    "where": "A block of the right front of the chest under the probe, cut along the line of the probe. The cut face holds both in-plane needles; skin on top, pectoralis major, pectoralis minor, serratus anterior on the ribs, the pleura and lung beneath.",
+    "style": "box",
+    "why": "Two planes one above the other: between the two pectoral muscles, and between pectoralis minor and serratus anterior."
+   },
+   "target": {
+    "name": "Interpectoral and pectoserratus planes",
+    "where": "between pectoralis major and pectoralis minor; between pectoralis minor and serratus anterior over the fourth rib",
+    "src": [
+     "R3",
+     "R9"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle A: interpectoral plane",
+     "approach": "in plane, lateral to medial [39]",
+     "from": "the lateral end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Pectoral fascia",
+      "Pectoralis major"
+     ],
+     "endpoint": "Between pectoralis major and pectoralis minor [3, 9].",
+     "src": [
+      "R39",
+      "R9"
+     ]
+    },
+    {
+     "name": "Needle B: pectoserratus plane",
+     "approach": "in plane, lateral to medial [39]",
+     "from": "the lateral end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Pectoral fascia",
+      "Pectoralis major",
+      "Pectoralis minor"
+     ],
+     "endpoint": "Between pectoralis minor and serratus anterior over the fourth rib [9].",
+     "src": [
+      "R9"
+     ]
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic in the interpectoral plane",
+     "plane": "between pectoralis major and pectoralis minor",
+     "needle": "Needle A: interpectoral plane",
+     "src": [
+      "R3",
+      "R9"
+     ]
+    },
+    {
+     "name": "Local anaesthetic in the pectoserratus plane",
+     "plane": "between pectoralis minor and serratus anterior",
+     "needle": "Needle B: pectoserratus plane",
+     "src": [
+      "R3",
+      "R9"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Pectoral branch of the thoraco-acromial artery",
+     "where": "in the interpectoral plane; find it before you inject",
+     "src": [
+      "R9"
+     ]
+    },
+    {
+     "name": "Pleura",
+     "where": "beneath the rib and the intercostal muscles",
+     "src": [
+      "PAGE",
+      "R9"
+     ]
+    }
+   ],
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Pectoral fascia",
+     "Pectoralis major",
+     "Interpectoral plane",
+     "Pectoralis minor",
+     "Clavipectoral fascia",
+     "Pectoserratus plane",
+     "Serratus anterior",
+     "Third rib",
+     "Fourth rib",
+     "Fifth rib",
+     "External intercostal muscle",
+     "Pleura and lung",
+     "Lateral pectoral nerve",
+     "Medial pectoral nerve",
+     "Pectoral branch of the thoraco-acromial artery",
+     "Lateral thoracic artery",
+     "Needle A: interpectoral plane",
+     "Needle B: pectoserratus plane",
+     "Local anaesthetic in the interpectoral plane",
+     "Local anaesthetic in the pectoserratus plane",
+     "Probe"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Pectoralis major",
+     "Pectoralis minor",
+     "Serratus anterior",
+     "Fourth rib",
+     "Needle A: interpectoral plane",
+     "Local anaesthetic in the interpectoral plane"
+    ]
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the right front of the chest. The probe has moved laterally from below the clavicle towards the anterior axillary line, over the fourth rib.",
+     "cite": [
+      "PAGE",
+      "R39"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Skin and fat, the first layers under the probe.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Pectoral fascia",
+     "caption": "The pectoral fascia covers pectoralis major.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Pectoralis major",
+     "caption": "Pectoralis major: the large superficial muscle of the front of the chest.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Lateral pectoral nerve",
+     "caption": "The lateral pectoral nerve reaches the deep surface of pectoralis major and supplies its upper part.",
+     "cite": [
+      "PAGE",
+      "CA"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Pectoral branch of the thoraco-acromial artery",
+     "caption": "The pectoral branch of the thoraco-acromial artery runs in the plane between the two pectoral muscles: find it before you inject.",
+     "cite": [
+      "R9"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Interpectoral plane",
+     "caption": "The interpectoral plane lies between pectoralis major and pectoralis minor.",
+     "cite": [
+      "R3"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Pectoralis minor",
+     "caption": "Pectoralis minor lies beneath pectoralis major, running from the upper ribs to the coracoid process. The medial pectoral nerve passes through it.",
+     "cite": [
+      "PAGE",
+      "R4"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Clavipectoral fascia",
+     "caption": "The clavipectoral fascia splits round pectoralis minor.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Pectoserratus plane",
+     "caption": "The pectoserratus plane lies between pectoralis minor and serratus anterior.",
+     "cite": [
+      "R3"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Serratus anterior",
+     "caption": "Serratus anterior lies on the outer surface of the ribs on the side of the chest, beneath and lateral to pectoralis minor.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Lateral thoracic artery",
+     "caption": "The lateral thoracic artery runs down deep to pectoralis major, along the lateral border of pectoralis minor.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Fourth rib",
+     "caption": "In the block view pectoralis major, pectoralis minor and rib 4 are the core structures.",
+     "cite": [
+      "R9"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "External intercostal muscle",
+     "caption": "Between the ribs: the intercostal muscles.",
+     "cite": [
+      "R9"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Pleura and lung",
+     "caption": "The pleura lies deeper, beneath the rib and the intercostal muscles.",
+     "cite": [
+      "PAGE",
+      "R9"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Needle A: interpectoral plane",
+     "caption": "Needle A, in plane from lateral to medial: through the skin, the fat and pectoralis major into the plane beneath it.",
+     "cite": [
+      "R39",
+      "R9"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Local anaesthetic in the interpectoral plane",
+     "caption": "Local anaesthetic separates pectoralis major from pectoralis minor.",
+     "cite": [
+      "R9"
+     ]
+    },
+    {
+     "n": 18,
+     "adds": "Needle B: pectoserratus plane",
+     "caption": "Needle B continues through pectoralis minor to the plane on serratus anterior, with a rib under the tip and the pleura deeper.",
+     "cite": [
+      "R9"
+     ]
+    },
+    {
+     "n": 19,
+     "adds": "Local anaesthetic in the pectoserratus plane",
+     "caption": "Local anaesthetic opens the plane between pectoralis minor and serratus anterior. If a muscle swells instead, the tip is in muscle: stop and reposition.",
+     "cite": [
+      "PAGE"
+     ]
+    }
+   ],
+   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "key": [
+    "Solid: real model geometry (Z-Anatomy).",
+    "Re-seated by NORA² (constructed from published anatomy): the lateral pectoral nerve on the deep surface of pectoralis major; the pectoral branch of the thoraco-acromial artery between pectoralis major and pectoralis minor; the lateral thoracic artery deep to pectoralis major, lateral to pectoralis minor; the intercostal nerves on the inner side of the intercostal spaces.",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the pectoral and clavipectoral fascia, the loose tissue of the two planes, the local anaesthetic."
+   ],
+   "orientation": {
+    "side": "Right front of the chest",
+    "faces": {
+     "u_plus": "Lateral (towards the armpit; both needles enter here)",
+     "u_minus": "Medial (towards the sternum)",
+     "v_plus": "Caudal",
+     "v_minus": "Cranial (the scan face)",
+     "w_plus": "Skin",
+     "w_minus": "Deep (the lung)"
+    },
+    "opening_view": "Three-quarter from in front and slightly above: skin on top, the scan face in front; both needles enter from the lateral end."
+   },
+   "constructed": [
+    {
+     "name": "Re-seated nerves and vessels in the pectoral planes",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "CA",
+      "R9",
+      "PAGE"
+     ]
+    }
+   ]
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-19",
+ "source_ids": {
+  "PAGE": "pecs.html, the page's own text",
+  "R2": "Blanco R, et al. Rev Esp Anestesiol Reanim 2012;59:470-5 (page reference 2)",
+  "R3": "El-Boghdadly K, et al. Reg Anesth Pain Med 2021;46:571-80 (page reference 3)",
+  "R4": "Porzionato A, et al. Clin Anat 2012;25:559-75 (page reference 4)",
+  "R9": "Ashken T, et al. Reg Anesth Pain Med 2022;47:762-72 (page reference 9)",
+  "R39": "Zheng T, et al. (page reference 39)",
+  "CA": "Complete Anatomy (Elsevier), read 19 December 2026 for facts only (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19-thorax.md, tx-pecs and tx-serratus)"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP)."
+}
