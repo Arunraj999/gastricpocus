@@ -1,8 +1,8 @@
 {
- "about": "Figure words for the cutaway tissue block \"tx-cut-03-serratus-anterior\", copied from docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the cutaway tissue block \"tx-cut-03-serratus-anterior\", copied from docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft figure. Awaiting clinical review. Software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json",
- "source_sha256_16": "535d5042cf82f004",
+ "source_sha256_16": "2db1c788498d4b57",
  "blocks": [
   {
    "id": "tx-cut-03-serratus-anterior",
@@ -117,6 +117,8 @@
      "Fifth rib",
      "Sixth rib",
      "External intercostal muscle",
+     "Internal intercostal muscle",
+     "Innermost intercostal muscle",
      "Pleura and lung",
      "Long thoracic nerve",
      "Thoracodorsal artery",
@@ -193,13 +195,27 @@
     {
      "n": 7,
      "adds": "External intercostal muscle",
-     "caption": "Between the ribs: the external, internal and innermost intercostal muscles.",
+     "caption": "Between the ribs: the external intercostal muscle, the outermost of the three layers.",
      "cite": [
       "PAGE"
      ]
     },
     {
-     "n": 8,
+     "adds": "Internal intercostal muscle",
+     "caption": "Deep to it, the internal intercostal muscle.",
+     "cite": [
+      "PAGE"
+     ],
+     "n": 8
+    },
+    {
+     "adds": "Innermost intercostal muscle",
+     "caption": "The innermost intercostal muscle, the inner layer. The intercostal nerve and vessels run on the inner side of the space, beneath the rib above, between the internal and innermost layers.",
+     "cite": [],
+     "n": 9
+    },
+    {
+     "n": 10,
      "adds": "Pleura and lung",
      "caption": "The pleura and the lung lie just beneath the rib and the intercostal muscles.",
      "cite": [
@@ -207,7 +223,7 @@
      ]
     },
     {
-     "n": 9,
+     "n": 11,
      "adds": "Long thoracic nerve",
      "caption": "The long thoracic nerve runs down on the outer surface of serratus anterior.",
      "cite": [
@@ -215,7 +231,7 @@
      ]
     },
     {
-     "n": 10,
+     "n": 12,
      "adds": "Thoracodorsal artery",
      "caption": "The thoracodorsal nerve and vessels run nearby to latissimus dorsi, towards the back of the axilla. Look for the artery with colour Doppler.",
      "cite": [
@@ -224,7 +240,7 @@
      ]
     },
     {
-     "n": 11,
+     "n": 13,
      "adds": "Lateral cutaneous branch",
      "caption": "The lateral cutaneous branches of the intercostal nerves are described as coming out through the intercostal muscles and serratus anterior near the mid-axillary line; other anatomical accounts place their emergence just in front of serratus anterior. They divide into anterior and posterior branches: the main target of the block.",
      "cite": [
@@ -233,7 +249,7 @@
      ]
     },
     {
-     "n": 12,
+     "n": 14,
      "adds": "Superficial serratus plane",
      "caption": "The superficial plane lies on the outer surface of serratus anterior; behind the mid-axillary line it separates serratus anterior from latissimus dorsi.",
      "cite": [
@@ -242,7 +258,7 @@
      ]
     },
     {
-     "n": 13,
+     "n": 15,
      "adds": "Needle A: superficial serratus plane",
      "caption": "Needle A, in plane: through the skin and fat to the outer surface of serratus anterior.",
      "cite": [
@@ -250,7 +266,7 @@
      ]
     },
     {
-     "n": 14,
+     "n": 16,
      "adds": "Local anaesthetic in the superficial serratus plane",
      "caption": "Local anaesthetic opens the superficial plane over serratus anterior. A superficial injection can reach the long thoracic and thoracodorsal nerves.",
      "cite": [
@@ -259,7 +275,7 @@
      ]
     },
     {
-     "n": 15,
+     "n": 17,
      "adds": "Deep serratus plane",
      "caption": "The deep plane lies between serratus anterior and the ribs and external intercostal muscles.",
      "cite": [
@@ -268,7 +284,7 @@
      ]
     },
     {
-     "n": 16,
+     "n": 18,
      "adds": "Needle B: deep serratus plane",
      "caption": "Needle B, in plane: through serratus anterior to the rib, the rib as the backstop.",
      "cite": [
@@ -276,7 +292,7 @@
      ]
     },
     {
-     "n": 17,
+     "n": 19,
      "adds": "Local anaesthetic in the deep serratus plane",
      "caption": "Local anaesthetic lifts serratus anterior off the rib in the deep plane.",
      "cite": [
@@ -287,8 +303,8 @@
    "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
    "key": [
     "Solid: real model geometry (Z-Anatomy).",
-    "Constructed from published anatomy: the long thoracic nerve and the lateral thoracic artery on the outer surface of serratus anterior; the thoracodorsal nerve and artery on the deep surface of latissimus dorsi; the intercostal nerves on the inner side of the intercostal spaces.",
-    "Constructed from published anatomy: the lateral cutaneous branches of the fourth and fifth intercostal nerves, passing through the intercostal muscles and serratus anterior (other anatomical accounts place their emergence just in front of the muscle) and dividing into anterior and posterior branches (dashed).",
+    "Constructed from published anatomy: the long thoracic nerve and the lateral thoracic artery on the outer surface of serratus anterior; the thoracodorsal nerve on the deep surface of latissimus dorsi and the thoracodorsal artery between latissimus dorsi and serratus anterior; the intercostal nerves on the inner side of the intercostal spaces, between the internal and innermost intercostal muscles.",
+    "Constructed from published anatomy: the lateral cutaneous branch of the fifth intercostal nerve, passing through the intercostal muscles and serratus anterior (other anatomical accounts place their emergence just in front of the muscle) and dividing into anterior and posterior branches (dashed).",
     "Constructed from published anatomy: the skin of the side of the chest.",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, deep fascia, the loose tissue of the two planes, the local anaesthetic."
    ],
