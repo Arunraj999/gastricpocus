@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"tx-cut-01-erector-spinae\", from docs/nora2-ai/cutaway/defs-tx-cut-01-erector-spinae.json. Illustrative. Draft figure. Awaiting clinical review.",
  "written_by": "make_figure_tx_cut_01.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-01-erector-spinae.json",
- "source_sha256_16": "229226410f107afa",
+ "source_sha256_16": "d48f792b14f315d7",
  "blocks": [
   {
    "id": "tx-cut-01-erector-spinae",
@@ -47,6 +47,13 @@
      "Local anaesthetic deep to erector spinae, on the transverse process",
      "Probe"
     ],
+    "anchors": {
+     "Transverse process": [
+      4.879,
+      0.0,
+      -44.906
+     ]
+    },
     "numbers_on_bone": [
      "T3",
      "T4",
@@ -203,8 +210,8 @@
    ],
    "key": [
     "Solid: real model geometry.",
-    "Constructed from published anatomy: the muscle depth between the fat and the bone, shared by trapezius, rhomboid major and erector spinae in the proportions measured at T4 (Nairn 2017); erector spinae reaches the bone line between the processes.",
-    "Constructed from published anatomy: the intertransversarii and intertransverse ligament between the processes, the superior costotransverse ligament (from the lower border of each process to the upper border of the rib below), the paravertebral fat and the endothoracic fascia (Ardon 2020; Bonvicini 2021).",
+    "Constructed from published anatomy: the muscle depth between the fat and the bone, shared by trapezius, rhomboid major and erector spinae in the proportions 4 : 5 : 8 measured at T4 (Nairn 2017); erector spinae reaches the bone line between the processes.",
+    "Constructed from published anatomy: the intertransversarii and intertransverse ligament between the processes, the superior costotransverse ligament (from the lower border of each process to the upper border of the rib below), the fat and loose tissue of the paravertebral space and the endothoracic fascia (Ardon 2020; Bonvicini 2021).",
     "Dashed: nerves constructed from published anatomy: the dorsal rami of T4 and T5 with their medial branches (Chua 1995) and lateral branches (Complete Anatomy).",
     "Skin, fat and fascia: drawn, illustrative.",
     "Fibre lines and the inside of cut bone: illustrative.",

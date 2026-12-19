@@ -3,7 +3,7 @@
  "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
  "engine_status": "Drawn by assets/cutaway3d.js (VER 4 and later): the skin, fat and each layer tent ahead of the tip and then give.",
  "manifest": "tx-cut-01-erector-spinae.json",
- "manifest_bin_sha256": "385f08cbbfc4d9db58c82e4c56faa2de5ac0e697aa0324a6baf94f2ad370e0e4",
+ "manifest_bin_sha256": "1714ae9e98d552e9ab546ebdb2596d01aed6c845c5fdaca6bc2bdefb78f6e779",
  "units": "mm, box frame (u along the probe, v across, w out of the skin)",
  "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
  "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
@@ -405,7 +405,7 @@
      ]
     },
     {
-     "at_mm": 31.21,
+     "at_mm": 26.88,
      "surface": "Rhomboid major, right",
      "id": "rhomboid_major_r",
      "kind": "tent then pop",
@@ -419,24 +419,24 @@
      "target_fascia": false,
      "words": "the muscle surface tents a little ahead of the tip, then gives",
      "point_box": [
-      -18.886,
+      -21.972,
       0.0,
-      -21.623
+      -18.585
      ],
      "layers_moved": [
       "rhomboid_major_r",
       "L2"
      ],
-     "t_contact": 0.5356,
-     "t_pop": 0.5494,
-     "t_settled": 0.5837,
+     "t_contact": 0.4613,
+     "t_pop": 0.4751,
+     "t_settled": 0.5094,
      "residual_mm": 0.24,
      "note": "surface of the real muscle (its epimysium)",
      "interface": null,
      "section_profile_note": "no stack interface within 1.5 mm of this surface on the scan face: the engine should take the profile from the mesh itself"
     },
     {
-     "at_mm": 49.0,
+     "at_mm": 45.23,
      "surface": "Longissimus cervicis, right",
      "id": "longissimus_cervicis_r",
      "kind": "tent then pop",
@@ -450,17 +450,17 @@
      "target_fascia": false,
      "words": "the muscle surface tents a little ahead of the tip, then gives",
      "point_box": [
-      -6.208,
+      -8.895,
       0.0,
-      -34.103
+      -31.458
      ],
      "layers_moved": [
       "longissimus_cervicis_r",
       "L3"
      ],
-     "t_contact": 0.841,
-     "t_pop": 0.8547,
-     "t_settled": 0.889,
+     "t_contact": 0.7763,
+     "t_pop": 0.79,
+     "t_settled": 0.8243,
      "residual_mm": 0.24,
      "note": "surface of the real muscle (its epimysium)",
      "interface": null,
