@@ -404,7 +404,7 @@ function indentBuild(C, recs) {
     const dir = [(T[0] - E[0]) / L, (T[1] - E[1]) / L, (T[2] - E[2]) / L], Ld = +dn.length_mm > 0 ? +dn.length_mm : L, at3 = s => [E[0] + dir[0] * s, E[1] + dir[1] * s, E[2] + dir[2] * s];
     /* the needle's own frame, as buildProps turns it: the sharp point of the bevel lies at y = -r */
     const hub = [-dir[0], -dir[1], -dir[2]]; let nx = cross3(wAx, hub); if (dot3(nx, nx) < 1e-6) nx = [0, 1, 0]; nx = unit3(nx); const ny = cross3(hub, nx);
-    const pops = [], press = [];
+    const pops = [], press = [], NR = +n.shaft_radius_mm > 0 ? +n.shaft_radius_mm : NEEDLE_R;   /* a needle may state its own shaft radius (22G = 0.36 mm) */
     for (const e of dn.events || []) {
       const at = +e.at_mm, depth = +e.depth_mm, rad = +e.radius_mm, decay = Math.max(+e.decay_mm || 1, 0.5); if (!(depth > 0) || !(rad > 0.3) || !Number.isFinite(at)) continue;
       if (/compress/i.test(e.kind || '') || (e.to_mm != null && e.pop === false && e.t_pop == null)) { press.push({ id: String(e.id), at, to: e.to_mm != null ? +e.to_mm : L, depth, rad, decay, a: 0 }); continue; }
@@ -429,8 +429,8 @@ function indentBuild(C, recs) {
       if (nr && nd > 0) { nr = nr.map(x => -x); nd = -nd; } if (!nr || nd > -0.15) { nr = hub.slice(); nd = -1; }
       const mp = [nr[0] / nd - dir[0], nr[1] / nd - dir[1], nr[2] / nd - dir[2]]; let tl = Math.hypot(mp[0], mp[1], mp[2]); if (tl > 2.5) { mp[0] *= 2.5 / tl; mp[1] *= 2.5 / tl; mp[2] *= 2.5 / tl; tl = 2.5; }
       p.m = [dir[0] + mp[0], dir[1] + mp[1], dir[2] + mp[2]]; p.tilt = tl;
-      let lead = 0; for (let s = 0; s < 14; s++) { const th = s / 14 * Math.PI * 2, cx = Math.cos(th) * NEEDLE_R, cy = Math.sin(th) * NEEDLE_R; lead = Math.max(lead, cx * dot3(nx, p.m) + cy * dot3(ny, p.m) - (1 + Math.sin(th)) * NEEDLE_BEVEL); }
-      p.lead = Math.min(lead, 1.5); p.wr0 = 1 - ss(NEEDLE_R / p.rad); p.dPop = Math.max(0.05, Math.min(p.depth, p.sPop - p.at)); p.dMax = (p.dPop + p.lead) / p.wr0; p.res = Math.min(p.res, p.dMax);
+      let lead = 0; for (let s = 0; s < 14; s++) { const th = s / 14 * Math.PI * 2, cx = Math.cos(th) * NR, cy = Math.sin(th) * NR; lead = Math.max(lead, cx * dot3(nx, p.m) + cy * dot3(ny, p.m) - (1 + Math.sin(th)) * NEEDLE_BEVEL); }
+      p.lead = Math.min(lead, 1.5); p.wr0 = 1 - ss(NR / p.rad); p.dPop = Math.max(0.05, Math.min(p.depth, p.sPop - p.at)); p.dMax = (p.dPop + p.lead) / p.wr0; p.res = Math.min(p.res, p.dMax);
       p.gapN = i + 1 < pops.length ? pops[i + 1].at - p.at : Infinity; p.gapP = i ? p.at - pops[i - 1].at : 3; p.db = Math.max(0.25, Math.min(p.decay, p.gapP));   /* behind the first surface there is only air: 3 mm takes in a skin that curves */
       p.deps = deps.filter(k => { const dd = man.deposits[k], F = C.fields[k]; if (!F || !dd.centre_uv) return false; const fl = sampleField(F.f, F.floor, p.P[0], p.P[1]); if (fl === null) return false;
         return Math.hypot((p.P[0] - dd.centre_uv[0]) / (dd.radius_u * 1.3), (p.P[1] - dd.centre_uv[1]) / (dd.radius_v * 1.3)) < 1 && p.P[2] > fl - 6 && p.P[2] < sampleField(F.f, F.roof, p.P[0], p.P[1]) + 6; });
@@ -1249,7 +1249,7 @@ function buildProps(C) {
   C.skipped = [];
   for (const n of man.needles || []) {
     if (n.checks && n.checks.passes === false) { C.skipped.push(n); continue; }
-    const N = make(n, V3(n.tip), {}); N.stops = (n.passes_through || []).map(p => ({ id: p.id, label: p.label || p.name, show: p.show, from: p.from_mm / N.len, to: Math.min(1, p.to_mm / N.len), real: !!p.real, group: p.group })); place(N, 0); C.needles.push(N);
+    const N = make(n, V3(n.tip), +n.shaft_radius_mm > 0 ? { r: +n.shaft_radius_mm } : {}); N.stops = (n.passes_through || []).map(p => ({ id: p.id, label: p.label || p.name, show: p.show, from: p.from_mm / N.len, to: Math.min(1, p.to_mm / N.len), real: !!p.real, group: p.group })); place(N, 0); C.needles.push(N);
     N.deps = (man.deposits || []).map((d, k) => (d.needle === n.id ? k : -1)).filter(k => k >= 0);
   }
   /* nerve and vessel paths of the source: solid where they pass their tests, dashed where NORA2 constructed them, else left out */

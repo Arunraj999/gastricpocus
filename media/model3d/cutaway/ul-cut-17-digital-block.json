@@ -2,7 +2,7 @@
  "name": "Digital block, traditional dorsal approach (two injections, one on each side of the finger): the base of the right middle finger, cut square to its length, tissue block",
  "id": "ul-cut-17-digital-block",
  "version": 1,
- "generated": "2026-12-11",
+ "generated": "2026-12-19",
  "status": "Draft for clinical sign-off. Software output for review; not clinical validation. Adult anatomy model; illustrative; not to scale.",
  "language": "en-GB",
  "page": "digital-block.html",
@@ -12,16 +12,16 @@
   "child_page": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft for clinical sign-off.",
   "adult_page": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
   "key": [
-   "Real (adult model, cut by the block): the proximal phalanx, the extensor, lumbrical and flexor tendons and the flexor tendon sheath; the ulnar palmar digital nerve and artery and the dorsal digital nerves are tubes round the curated centre lines of the model.",
-   "Constructed from published anatomy: the outline of the finger (skin and subcutaneous tissue), the radial palmar digital nerve and artery, Grayson's ligaments.",
+   "Real (adult model, cut by the block): the proximal phalanx, the extensor, lumbrical and flexor tendons and the synovial flexor tendon sheath; the ulnar palmar digital nerve and artery, the dorsal digital nerves, the ulnar palmar digital vein and the dorsal digital veins are tubes round centre lines of the adult model.",
+   "Constructed from published anatomy: the outline of the finger (skin and subcutaneous tissue), the radial palmar digital nerve, artery and vein, the dorsal digital arteries (re-seated in the subcutaneous tissue), the fibrous flexor sheath, Grayson's ligaments.",
    "Drawn (illustrative): skin thickness, subcutaneous tissue, the needles, the local anaesthetic.",
    "Fibre lines on the tendons are illustrative."
   ]
  },
  "bin": {
   "file": "ul-cut-17-digital-block.bin",
-  "bytes": 535524,
-  "sha256": "caffa78988bde5334d087e0061776ea90f84f7cd82f645a56b011f41e0628720",
+  "bytes": 1333584,
+  "sha256": "208a78c82d5001ec8d773a363e7c6337b17e93593839c7bf7bde2a62a551ea71",
   "layout": "see docs/nora2-ai/cutaway/FORMAT.md; little-endian; every array starts on a 4-byte boundary at the byte offset given"
  },
  "frame": {
@@ -50,8 +50,8 @@
   ],
   "rows": "e_u, e_v, e_w",
   "site_frame": "+x patient left, +y posterior, +z superior (mm)",
-  "plain_words": "v: the long axis of the proximal phalanx of the middle finger (first principal axis of its source mesh), pointing proximally (towards the knuckle); origin on that axis 16 mm distal of the landmark at the base of the phalanx; w: dorsal (out of the back of the finger), square to v; u = v x w points to the radial side (checked: the index finger phalanx lies at +u). The cut face v = 0 is the distal face of the block; the kept tissue runs 10 mm proximally, ending 6 mm distal of the landmark, clear of the metacarpophalangeal joint capsule, its collateral ligaments and the interossei, which begin 12 mm proximal of the cut in this model.",
-  "rule": "v: the long axis of the proximal phalanx of the middle finger (first principal axis of its source mesh), pointing proximally (towards the knuckle); origin on that axis 16 mm distal of the landmark at the base of the phalanx; w: dorsal (out of the back of the finger), square to v; u = v x w points to the radial side (checked: the index finger phalanx lies at +u). The cut face v = 0 is the distal face of the block; the kept tissue runs 10 mm proximally, ending 6 mm distal of the landmark, clear of the metacarpophalangeal joint capsule, its collateral ligaments and the interossei, which begin 12 mm proximal of the cut in this model.",
+  "plain_words": "v: the long axis of the proximal phalanx of the middle finger (first principal axis of its source mesh), pointing proximally (towards the knuckle); origin on that axis 16 mm distal of the landmark at the base of the phalanx; w: dorsal (out of the back of the finger), square to v; u = v x w points to the radial side (checked: the index finger phalanx lies at +u). The cut face v = 0 is the distal face of the block; the kept tissue runs 10 mm proximally, ending 6 mm distal of the landmark, clear of the metacarpophalangeal joint capsule, its collateral ligaments and the interossei, which begin 12 mm proximal of the cut.",
+  "rule": "v: the long axis of the proximal phalanx of the middle finger (first principal axis of its source mesh), pointing proximally (towards the knuckle); origin on that axis 16 mm distal of the landmark at the base of the phalanx; w: dorsal (out of the back of the finger), square to v; u = v x w points to the radial side (checked: the index finger phalanx lies at +u). The cut face v = 0 is the distal face of the block; the kept tissue runs 10 mm proximally, ending 6 mm distal of the landmark, clear of the metacarpophalangeal joint capsule, its collateral ligaments and the interossei, which begin 12 mm proximal of the cut.",
   "level": "the level (16 mm distal of the base landmark, the proximal part of the proximal phalanx, at the finger web) and the 10 mm length are figure choices",
   "directions": {
    "u": {
@@ -172,6 +172,16 @@
    "label": "Dorsal digital nerve"
   },
   {
+   "id": "dart",
+   "name": "Dorsal digital arteries",
+   "label": "Dorsal digital artery"
+  },
+  {
+   "id": "dvein",
+   "name": "Dorsal digital veins",
+   "label": "Dorsal digital vein"
+  },
+  {
    "id": "ext",
    "name": "Extensor tendon (extensor digitorum, the central part of the extensor mechanism)",
    "label": "Extensor tendon"
@@ -202,6 +212,16 @@
    "label": "Grayson's ligament"
   },
   {
+   "id": "pvein",
+   "name": "Palmar digital veins",
+   "label": "Palmar digital vein"
+  },
+  {
+   "id": "fsheath",
+   "name": "Fibrous flexor tendon sheath (constructed from published anatomy)",
+   "label": "Fibrous flexor sheath"
+  },
+  {
    "id": "sheath",
    "name": "Flexor tendon sheath",
    "label": "Flexor tendon sheath"
@@ -226,12 +246,16 @@
   "skin",
   "fat_d",
   "dnerve",
+  "dart",
+  "dvein",
   "ext",
   "lumb",
   "bone",
   "pnerve",
   "part",
   "grayson",
+  "pvein",
+  "fsheath",
   "sheath",
   "fds",
   "fdp",
@@ -266,7 +290,7 @@
    "p": [
     0.0,
     -0.2,
-    9.22
+    9.224
    ],
    "label": "Skin",
    "rule": "the middle of the skin of the back of the finger on the cut face, over the extensor tendon"
@@ -275,7 +299,7 @@
    "p": [
     -3.6,
     -0.2,
-    6.469
+    6.689
    ],
    "label": "Subcutaneous tissue, back of the finger",
    "rule": "between the skin and the phalanx, ulnar of the extensor tendon, on the cut face"
@@ -295,7 +319,7 @@
     -0.25,
     6.493
    ],
-   "label": "Dorsal digital nerve",
+   "label": "Dorsal digital nerve (superficial radial nerve)",
    "path": "dorsal_digital_branches_ofadial_nerve__curated_r",
    "rule": "the cut stub of the drawn tube on the cut face, 0.25 mm in front of it"
   },
@@ -342,7 +366,7 @@
   },
   {
    "file": "media/model3d/ul/paths_ul_r.variants.json",
-   "sha256": "1201f21048f93b6f794594c9c7664c333576d0c7452680765ee9ee53c38fe943"
+   "sha256": "f65478c8ea62d3a10190e0c7b130618665ddb7e1cf804a9615ec2790b7a5c0c5"
   },
   {
    "file": "media/model3d/ul/checks_ul.json",
@@ -358,8 +382,8 @@
   }
  ],
  "totals": {
-  "triangles": 39452,
-  "pieces": 14,
+  "triangles": 111622,
+  "pieces": 21,
   "zones": 3,
   "deposits": 4
  },
@@ -391,11 +415,11 @@
     "bone_before_endpoint": [],
     "pleura_or_peritoneum_crossed": [],
     "clearances_mm": {
-     "bone_tendons_sheath_ligament_mm": 0.64,
-     "palmar_artery_mm": 0.77,
-     "dorsal_nerve_mm": 0.52,
-     "palmar_nerve_shaft_mm": 2.06,
-     "note": "shaft drawn with radius 0.62 mm; clearances are from the drawn shaft surface, in the cut face"
+     "bone_tendons_sheath_ligament_mm": 0.15,
+     "palmar_artery_mm": 0.57,
+     "dorsal_nerve_mm": 3.86,
+     "palmar_nerve_shaft_mm": 2.4,
+     "note": "shaft drawn with radius 0.36 mm; clearances are from the drawn shaft surface, in the cut face"
     },
     "passes": true
    },
@@ -413,11 +437,11 @@
     "bone_before_endpoint": [],
     "pleura_or_peritoneum_crossed": [],
     "clearances_mm": {
-     "bone_tendons_sheath_ligament_mm": 0.84,
-     "palmar_artery_mm": 0.85,
-     "dorsal_nerve_mm": 0.46,
-     "palmar_nerve_shaft_mm": 2.06,
-     "note": "shaft drawn with radius 0.62 mm; clearances are from the drawn shaft surface, in the cut face"
+     "bone_tendons_sheath_ligament_mm": 0.15,
+     "palmar_artery_mm": 0.58,
+     "dorsal_nerve_mm": 2.69,
+     "palmar_nerve_shaft_mm": 2.45,
+     "note": "shaft drawn with radius 0.36 mm; clearances are from the drawn shaft surface, in the cut face"
     },
     "passes": true
    }
@@ -429,28 +453,28 @@
   },
   "deposit_in_its_plane": {
    "dorsal_radial": {
-    "samples": 585,
-    "share_in_subcutaneous_tissue": 0.938,
-    "share_in_skin": 0.062,
+    "samples": 1970,
+    "share_in_subcutaneous_tissue": 0.967,
+    "share_in_skin": 0.033,
     "share_in_real_deep_pieces": 0.0,
     "note": "grid samples every 0.25 mm (u, w) and 0.5 mm (v) inside the deposit; the drawn nerve and artery tubes lie inside the pool by design and are not counted"
    },
    "palmar_radial": {
-    "samples": 870,
+    "samples": 840,
     "share_in_subcutaneous_tissue": 1.0,
     "share_in_skin": 0.0,
     "share_in_real_deep_pieces": 0.0,
     "note": "grid samples every 0.25 mm (u, w) and 0.5 mm (v) inside the deposit; the drawn nerve and artery tubes lie inside the pool by design and are not counted"
    },
    "dorsal_ulnar": {
-    "samples": 722,
-    "share_in_subcutaneous_tissue": 0.971,
-    "share_in_skin": 0.029,
+    "samples": 1936,
+    "share_in_subcutaneous_tissue": 0.988,
+    "share_in_skin": 0.012,
     "share_in_real_deep_pieces": 0.0,
     "note": "grid samples every 0.25 mm (u, w) and 0.5 mm (v) inside the deposit; the drawn nerve and artery tubes lie inside the pool by design and are not counted"
    },
    "palmar_ulnar": {
-    "samples": 902,
+    "samples": 845,
     "share_in_subcutaneous_tissue": 1.0,
     "share_in_skin": 0.0,
     "share_in_real_deep_pieces": 0.0,
@@ -467,20 +491,20 @@
    "palmar_radial": [
     0.83,
     0.92,
-    0.58,
+    0.5,
     0.25
    ],
    "dorsal_ulnar": [
     0.75,
     0.75,
-    0.83,
-    0.92
+    0.75,
+    0.75
    ],
    "palmar_ulnar": [
     0.83,
     0.92,
     0.5,
-    0.33
+    0.25
    ]
   },
   "left_right": {
@@ -492,19 +516,362 @@
    "dorsal_is_plus_w": true,
    "thumb_metacarpal_u": 33.1
   },
+  "audit_corrections_2026_12_19": {
+   "reseat": {
+    "dorsal_digital_artery_radial_r": {
+     "max_move_mm": 1.805,
+     "mean_move_mm": 1.177
+    },
+    "dorsal_digital_artery_ulnar_r": {
+     "max_move_mm": 1.825,
+     "mean_move_mm": 1.707
+    },
+    "dorsal_digital_vein_radial_r": {
+     "max_move_mm": 3.518,
+     "mean_move_mm": 0.871
+    },
+    "dorsal_digital_vein_ulnar_r": {
+     "max_move_mm": 0.007,
+     "mean_move_mm": 0.002
+    },
+    "palmar_digital_vein_ulnar_r": {
+     "max_move_mm": 0.008,
+     "mean_move_mm": 0.001
+    },
+    "palmar_digital_vein_radial_r": {
+     "max_move_mm": 0.263,
+     "mean_move_mm": 0.004,
+     "note": "after mirroring"
+    }
+   },
+   "pulley_arc": [
+    {
+     "v": -1.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.36,
+       -2.43
+      ],
+      [
+       -0.27,
+       -2.42
+      ]
+     ],
+     "corners": [
+      [
+       -2.17,
+       -1.17
+      ],
+      [
+       1.6,
+       -0.95
+      ]
+     ]
+    },
+    {
+     "v": 0.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.36,
+       -2.67
+      ],
+      [
+       -0.28,
+       -2.66
+      ]
+     ],
+     "corners": [
+      [
+       -2.15,
+       -1.39
+      ],
+      [
+       1.62,
+       -1.09
+      ]
+     ]
+    },
+    {
+     "v": 1.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.36,
+       -2.92
+      ],
+      [
+       -0.29,
+       -2.91
+      ]
+     ],
+     "corners": [
+      [
+       -2.14,
+       -1.61
+      ],
+      [
+       1.63,
+       -1.22
+      ]
+     ]
+    },
+    {
+     "v": 2.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.37,
+       -3.13
+      ],
+      [
+       -0.3,
+       -3.13
+      ]
+     ],
+     "corners": [
+      [
+       -2.14,
+       -1.8
+      ],
+      [
+       1.64,
+       -1.36
+      ]
+     ]
+    },
+    {
+     "v": 3.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.38,
+       -3.37
+      ],
+      [
+       -0.31,
+       -3.37
+      ]
+     ],
+     "corners": [
+      [
+       -2.13,
+       -1.94
+      ],
+      [
+       1.64,
+       -1.67
+      ]
+     ]
+    },
+    {
+     "v": 4.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.39,
+       -3.65
+      ],
+      [
+       -0.32,
+       -3.65
+      ]
+     ],
+     "corners": [
+      [
+       -2.14,
+       -2.13
+      ],
+      [
+       1.64,
+       -2.03
+      ]
+     ]
+    },
+    {
+     "v": 5.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.4,
+       -3.91
+      ],
+      [
+       -0.33,
+       -3.9
+      ]
+     ],
+     "corners": [
+      [
+       -2.14,
+       -2.5
+      ],
+      [
+       1.63,
+       -2.4
+      ]
+     ]
+    },
+    {
+     "v": 6.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.41,
+       -4.17
+      ],
+      [
+       -0.34,
+       -4.17
+      ]
+     ],
+     "corners": [
+      [
+       -2.14,
+       -2.87
+      ],
+      [
+       1.63,
+       -2.77
+      ]
+     ]
+    },
+    {
+     "v": 7.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.42,
+       -4.46
+      ],
+      [
+       -0.35,
+       -4.45
+      ]
+     ],
+     "corners": [
+      [
+       -2.15,
+       -3.24
+      ],
+      [
+       1.63,
+       -3.29
+      ]
+     ]
+    },
+    {
+     "v": 8.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.42,
+       -4.76
+      ],
+      [
+       -0.35,
+       -4.74
+      ]
+     ],
+     "corners": [
+      [
+       -2.15,
+       -3.68
+      ],
+      [
+       1.62,
+       -3.85
+      ]
+     ]
+    },
+    {
+     "v": 9.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.43,
+       -5.07
+      ],
+      [
+       -0.36,
+       -5.05
+      ]
+     ],
+     "corners": [
+      [
+       -2.16,
+       -4.22
+      ],
+      [
+       1.61,
+       -4.41
+      ]
+     ]
+    },
+    {
+     "v": 10.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.44,
+       -5.39
+      ],
+      [
+       -0.37,
+       -5.37
+      ]
+     ],
+     "corners": [
+      [
+       -2.17,
+       -4.77
+      ],
+      [
+       1.61,
+       -4.94
+      ]
+     ]
+    },
+    {
+     "v": 11.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.44,
+       -5.73
+      ],
+      [
+       -0.37,
+       -5.71
+      ]
+     ],
+     "corners": [
+      [
+       -2.17,
+       -5.35
+      ],
+      [
+       1.6,
+       -5.46
+      ]
+     ]
+    }
+   ]
+  },
   "palmar_nerve_depth_under_skin": {
    "palmar_digital_nerve_ulnar_r": {
     "centre_depth_under_skin_mm_at_v_0_5_10": [
      3.11,
      3.08,
-     2.69
+     2.7
     ]
    },
    "palmar_digital_nerve_radial_r": {
     "centre_depth_under_skin_mm_at_v_0_5_10": [
      3.1,
      2.78,
-     2.68
+     2.69
     ]
    },
    "dorsal_digital_nerve_radial_r": {
@@ -516,9 +883,9 @@
    },
    "dorsal_digital_nerve_ulnar_r": {
     "centre_depth_under_skin_mm_at_v_0_5_10": [
-     2.47,
-     2.32,
-     2.24
+     3.1,
+     2.75,
+     2.43
     ]
    }
   },
@@ -536,7 +903,13 @@
     "palmar_digital_nerve_ulnar_r": 0,
     "palmar_digital_artery_ulnar_r": 0,
     "palmar_digital_nerve_radial_r": 0,
-    "palmar_digital_artery_radial_r": 0
+    "palmar_digital_artery_radial_r": 0,
+    "dorsal_digital_artery_radial_r": 0,
+    "dorsal_digital_artery_ulnar_r": 0,
+    "dorsal_digital_vein_radial_r": 0,
+    "dorsal_digital_vein_ulnar_r": 0,
+    "palmar_digital_vein_ulnar_r": 0,
+    "palmar_digital_vein_radial_r": 0
    },
    "note": "every third vertex of each piece tested against the inner surface of the skin on its slice; 0 means enclosed"
   },
@@ -564,11 +937,35 @@
    "palmar_digital_artery_radial_r": {
     "min_gap_mm": 1.61,
     "nearest": "proximal_phalanx_of_third_finger_of_hand_r"
+   },
+   "dorsal_digital_artery_radial_r": {
+    "min_gap_mm": 0.32,
+    "nearest": "proximal_phalanx_of_third_finger_of_hand_r"
+   },
+   "dorsal_digital_artery_ulnar_r": {
+    "min_gap_mm": 0.41,
+    "nearest": "proximal_phalanx_of_third_finger_of_hand_r"
+   },
+   "dorsal_digital_vein_radial_r": {
+    "min_gap_mm": 0.2,
+    "nearest": "lumbrical_muscles_of_hand_r"
+   },
+   "dorsal_digital_vein_ulnar_r": {
+    "min_gap_mm": 1.86,
+    "nearest": "proximal_phalanx_of_third_finger_of_hand_r"
+   },
+   "palmar_digital_vein_ulnar_r": {
+    "min_gap_mm": 1.28,
+    "nearest": "proximal_phalanx_of_third_finger_of_hand_r"
+   },
+   "palmar_digital_vein_radial_r": {
+    "min_gap_mm": 0.82,
+    "nearest": "proximal_phalanx_of_third_finger_of_hand_r"
    }
   },
   "grayson_gap_to_nerve_mm": {
-   "graysons_ligament_ulnar_constructed_r": 0.397,
-   "graysons_ligament_radial_constructed_r": 0.396
+   "graysons_ligament_ulnar_constructed_r": 0.344,
+   "graysons_ligament_radial_constructed_r": 0.345
   },
   "quantisation_max_mm": 0.00017,
   "welded_after_quantisation": {
@@ -728,6 +1125,97 @@
     "opposed_on_cut_or_cap": 1,
     "largest_opposed_cut_mm2": 3e-06
    },
+   "dorsal_digital_artery_radial_r": {
+    "welded_vertices": 591,
+    "parts": 1,
+    "triangles_kept": 1178,
+    "boundary_edges": 0,
+    "edges_used_more_than_twice": 0,
+    "same_winding_pairs": 0,
+    "faces_with_all_three_normals_opposed": 6,
+    "largest_opposed_mm2": 0.007008,
+    "opposed_on_outer_surface": 5,
+    "opposed_on_cut_or_cap": 1,
+    "largest_opposed_cut_mm2": 4e-06
+   },
+   "dorsal_digital_artery_ulnar_r": {
+    "welded_vertices": 600,
+    "parts": 1,
+    "triangles_kept": 1196,
+    "boundary_edges": 0,
+    "edges_used_more_than_twice": 0,
+    "same_winding_pairs": 0,
+    "faces_with_all_three_normals_opposed": 1,
+    "largest_opposed_mm2": 0.0,
+    "opposed_on_outer_surface": 0,
+    "opposed_on_cut_or_cap": 1,
+    "largest_opposed_cut_mm2": 0.0
+   },
+   "dorsal_digital_vein_radial_r": {
+    "welded_vertices": 597,
+    "parts": 1,
+    "triangles_kept": 1190,
+    "boundary_edges": 0,
+    "edges_used_more_than_twice": 0,
+    "same_winding_pairs": 0,
+    "faces_with_all_three_normals_opposed": 10,
+    "largest_opposed_mm2": 0.047708,
+    "opposed_on_outer_surface": 10,
+    "opposed_on_cut_or_cap": 0,
+    "largest_opposed_cut_mm2": 0.0
+   },
+   "dorsal_digital_vein_ulnar_r": {
+    "welded_vertices": 600,
+    "parts": 1,
+    "triangles_kept": 1196,
+    "boundary_edges": 0,
+    "edges_used_more_than_twice": 0,
+    "same_winding_pairs": 0,
+    "faces_with_all_three_normals_opposed": 0,
+    "largest_opposed_mm2": 0.0,
+    "opposed_on_outer_surface": 0,
+    "opposed_on_cut_or_cap": 0,
+    "largest_opposed_cut_mm2": 0.0
+   },
+   "palmar_digital_vein_ulnar_r": {
+    "welded_vertices": 587,
+    "parts": 1,
+    "triangles_kept": 1170,
+    "boundary_edges": 0,
+    "edges_used_more_than_twice": 0,
+    "same_winding_pairs": 0,
+    "faces_with_all_three_normals_opposed": 1,
+    "largest_opposed_mm2": 6e-06,
+    "opposed_on_outer_surface": 0,
+    "opposed_on_cut_or_cap": 1,
+    "largest_opposed_cut_mm2": 6e-06
+   },
+   "palmar_digital_vein_radial_r": {
+    "welded_vertices": 585,
+    "parts": 1,
+    "triangles_kept": 1166,
+    "boundary_edges": 0,
+    "edges_used_more_than_twice": 0,
+    "same_winding_pairs": 0,
+    "faces_with_all_three_normals_opposed": 0,
+    "largest_opposed_mm2": 0.0,
+    "opposed_on_outer_surface": 0,
+    "opposed_on_cut_or_cap": 0,
+    "largest_opposed_cut_mm2": 0.0
+   },
+   "fibrous_flexor_sheath_constructed_r": {
+    "welded_vertices": 29439,
+    "parts": 1,
+    "triangles_kept": 58874,
+    "boundary_edges": 0,
+    "edges_used_more_than_twice": 0,
+    "same_winding_pairs": 0,
+    "faces_with_all_three_normals_opposed": 5,
+    "largest_opposed_mm2": 6.3e-05,
+    "opposed_on_outer_surface": 0,
+    "opposed_on_cut_or_cap": 5,
+    "largest_opposed_cut_mm2": 6.3e-05
+   },
    "graysons_ligament_ulnar_constructed_r": {
     "welded_vertices": 672,
     "parts": 1,
@@ -748,9 +1236,9 @@
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 3,
-    "faces_with_all_three_normals_opposed": 3,
-    "largest_opposed_mm2": 0.001354,
-    "opposed_on_outer_surface": 3,
+    "faces_with_all_three_normals_opposed": 0,
+    "largest_opposed_mm2": 0.0,
+    "opposed_on_outer_surface": 0,
     "opposed_on_cut_or_cap": 0,
     "largest_opposed_cut_mm2": 0.0
    },
@@ -761,29 +1249,29 @@
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
-    "faces_with_all_three_normals_opposed": 7,
-    "largest_opposed_mm2": 0.000521,
+    "faces_with_all_three_normals_opposed": 6,
+    "largest_opposed_mm2": 0.000254,
     "opposed_on_outer_surface": 0,
-    "opposed_on_cut_or_cap": 7,
-    "largest_opposed_cut_mm2": 0.000521
+    "opposed_on_cut_or_cap": 6,
+    "largest_opposed_cut_mm2": 0.000254
    },
    "fat_d": {
-    "welded_vertices": 1709,
+    "welded_vertices": 1706,
     "parts": 1,
-    "triangles_kept": 3414,
+    "triangles_kept": 3408,
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
-    "faces_with_all_three_normals_opposed": 4,
-    "largest_opposed_mm2": 5.3e-05,
+    "faces_with_all_three_normals_opposed": 2,
+    "largest_opposed_mm2": 4.3e-05,
     "opposed_on_outer_surface": 0,
-    "opposed_on_cut_or_cap": 4,
-    "largest_opposed_cut_mm2": 5.3e-05
+    "opposed_on_cut_or_cap": 2,
+    "largest_opposed_cut_mm2": 4.3e-05
    },
    "fat_p": {
-    "welded_vertices": 1514,
+    "welded_vertices": 1513,
     "parts": 1,
-    "triangles_kept": 3024,
+    "triangles_kept": 3022,
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
@@ -794,22 +1282,35 @@
     "largest_opposed_cut_mm2": 0.0
    },
    "dorsal_radial": {
-    "welded_vertices": 1214,
+    "welded_vertices": 1204,
     "parts": 1,
-    "triangles_kept": 2428,
+    "triangles_kept": 2408,
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
-    "faces_with_all_three_normals_opposed": 5,
-    "largest_opposed_mm2": 0.004254,
-    "opposed_on_outer_surface": 4,
-    "opposed_on_cut_or_cap": 1,
-    "largest_opposed_cut_mm2": 0.00029
+    "faces_with_all_three_normals_opposed": 9,
+    "largest_opposed_mm2": 0.222602,
+    "opposed_on_outer_surface": 5,
+    "opposed_on_cut_or_cap": 4,
+    "largest_opposed_cut_mm2": 0.222602
    },
    "palmar_radial": {
-    "welded_vertices": 1364,
+    "welded_vertices": 1572,
     "parts": 1,
-    "triangles_kept": 2724,
+    "triangles_kept": 3144,
+    "boundary_edges": 0,
+    "edges_used_more_than_twice": 0,
+    "same_winding_pairs": 0,
+    "faces_with_all_three_normals_opposed": 1,
+    "largest_opposed_mm2": 3e-06,
+    "opposed_on_outer_surface": 0,
+    "opposed_on_cut_or_cap": 1,
+    "largest_opposed_cut_mm2": 3e-06
+   },
+   "dorsal_ulnar": {
+    "welded_vertices": 1760,
+    "parts": 1,
+    "triangles_kept": 3528,
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
@@ -819,29 +1320,16 @@
     "opposed_on_cut_or_cap": 0,
     "largest_opposed_cut_mm2": 0.0
    },
-   "dorsal_ulnar": {
-    "welded_vertices": 1227,
-    "parts": 1,
-    "triangles_kept": 2454,
-    "boundary_edges": 0,
-    "edges_used_more_than_twice": 0,
-    "same_winding_pairs": 0,
-    "faces_with_all_three_normals_opposed": 2,
-    "largest_opposed_mm2": 0.019626,
-    "opposed_on_outer_surface": 1,
-    "opposed_on_cut_or_cap": 1,
-    "largest_opposed_cut_mm2": 0.019626
-   },
    "palmar_ulnar": {
-    "welded_vertices": 1342,
+    "welded_vertices": 1553,
     "parts": 1,
-    "triangles_kept": 2680,
+    "triangles_kept": 3106,
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
-    "faces_with_all_three_normals_opposed": 1,
-    "largest_opposed_mm2": 0.0,
-    "opposed_on_outer_surface": 0,
+    "faces_with_all_three_normals_opposed": 3,
+    "largest_opposed_mm2": 1e-06,
+    "opposed_on_outer_surface": 2,
     "opposed_on_cut_or_cap": 1,
     "largest_opposed_cut_mm2": 0.0
    }
@@ -849,7 +1337,19 @@
   "clip_report": {
    "cap_notes": [
     {
-     "mesh": "grayson",
+     "mesh": "pulley",
+     "plane": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "notes": [
+      "1 clockwise loop(s) outside every outer loop: left unfilled"
+     ]
+    },
+    {
+     "mesh": "pulley",
      "plane": [
       0.0,
       -1.0,
@@ -857,7 +1357,7 @@
       -10.0
      ],
      "notes": [
-      "island fill 2.2854 mm2 against outline 2.2217 mm2"
+      "1 clockwise loop(s) outside every outer loop: left unfilled"
      ]
     },
     {
@@ -869,7 +1369,19 @@
       -10.0
      ],
      "notes": [
-      "island fill 2.5044 mm2 against outline 2.4314 mm2"
+      "island fill 2.1860 mm2 against outline 2.1561 mm2"
+     ]
+    },
+    {
+     "mesh": "grayson",
+     "plane": [
+      0.0,
+      -1.0,
+      0.0,
+      -10.0
+     ],
+     "notes": [
+      "island fill 2.4719 mm2 against outline 2.3988 mm2"
      ]
     }
    ],
@@ -882,8 +1394,8 @@
       0.0,
       -10.0
      ],
-     "cap_mm2": 2.285,
-     "outline_mm2": 2.222
+     "cap_mm2": 2.186,
+     "outline_mm2": 2.156
     },
     {
      "mesh": "grayson",
@@ -893,8 +1405,8 @@
       0.0,
       -10.0
      ],
-     "cap_mm2": 2.504,
-     "outline_mm2": 2.431
+     "cap_mm2": 2.472,
+     "outline_mm2": 2.399
     }
    ]
   },
@@ -915,7 +1427,7 @@
  "still": {
   "status": "Data for the still picture of the patient. A rendered picture of an illustrative adult body surface; no measurement; no patient. Draft for clinical sign-off.",
   "body": {
-   "label": "Adult model, right hand, back of the hand towards the viewer; two needles at the sides of the base of the middle finger. Illustrative: the model's hand surface is not the hand of the finger skeleton used for the block.",
+   "label": "Adult model, right hand, back of the hand towards the viewer; two needles at the sides of the base of the middle finger. Illustrative.",
    "source": "media/model3d/cutaway/body-adult-arm-r (site atlas skin, BodyParts3D-derived)",
    "age": "adult",
    "frame": "rendered picture"
@@ -940,6 +1452,7 @@
    "id": "radial",
    "label": "Step 1: radial side of the finger",
    "default": true,
+   "shaft_radius_mm": 0.36,
    "source": "the page and its definition (digital-traditional-dorsal): from the back of the finger at the side of its base, first a little under the dorsal skin for the dorsal digital nerve, then advanced beside the phalanx towards the palm to lie near the palmar digital nerve; the same on the other side [page ref 2]",
    "tags": [
     "drawn object",
@@ -947,35 +1460,35 @@
    ],
    "contrast": [],
    "entry": [
-    9.697,
+    10.429,
     0.0,
-    7.317
+    2.831
    ],
    "tip": [
-    5.509,
+    6.122,
     0.0,
-    -2.089
+    -1.953
    ],
    "hub_direction": [
-    0.40674,
+    0.66913,
     0.0,
-    0.91355
+    0.74314
    ],
    "polyline": [
     [
-     15.798,
+     20.466,
      0.0,
-     21.021
+     13.978
     ],
     [
-     9.697,
+     10.429,
      0.0,
-     7.317
+     2.831
     ],
     [
-     5.509,
+     6.122,
      0.0,
-     -2.089
+     -1.953
     ]
    ],
    "polyline_note": "hub end (15 mm outside the skin), skin entry, tip; box frame, mm",
@@ -984,7 +1497,7 @@
     "max_abs_v": 0.0
    },
    "endpoint": {
-    "rule": "The tip lies in the cut face in the subcutaneous tissue at the radial side of the finger, beside the flexor sheath, 0.75 mm off the surface of the palmar digital nerve on its dorsal and medial side (away from the artery, which lies dorsolateral to the nerve). Entry on the skin of the radial side of the back of the finger; the needle runs palmarward beside the phalanx, 24 degrees from the dorsal-palmar axis, clear of the bone, the tendons, the artery and the dorsal digital nerve (clearances in checks). The angle, entry and depth are figure choices: no source states them.",
+    "rule": "The tip lies in the cut face in the subcutaneous tissue at the radial side of the finger, beside the flexor sheath, 0.75 mm off the surface of the palmar digital nerve on its dorsal and medial side (away from the artery, which lies dorsolateral to the nerve). Entry on the skin of the radial side of the back of the finger; the needle runs palmarward beside the phalanx, 42 degrees from the dorsal-palmar axis, clear of the bone, the tendons, the artery and the dorsal digital nerve (clearances in checks). The angle, entry and depth are figure choices: no source states them.",
     "label": "beside the palmar digital nerve, in the subcutaneous tissue at the side of the finger",
     "path": "palmar_digital_nerve_radial_r"
    },
@@ -998,7 +1511,7 @@
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
      "from_mm": 0.0,
-     "to_mm": 1.36,
+     "to_mm": 1.53,
      "group": "skin"
     },
     {
@@ -1009,8 +1522,8 @@
      "real": false,
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
-     "from_mm": 1.36,
-     "to_mm": 6.92,
+     "from_mm": 1.53,
+     "to_mm": 2.47,
      "group": "fat_d"
     },
     {
@@ -1021,8 +1534,8 @@
      "real": false,
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
-     "from_mm": 6.92,
-     "to_mm": 10.3,
+     "from_mm": 2.47,
+     "to_mm": 6.44,
      "group": "fat_p"
     }
    ],
@@ -1034,23 +1547,23 @@
      "kind": "skin",
      "real": false,
      "enters_mm": 0.0,
-     "leaves_mm": 1.36
+     "leaves_mm": 1.53
     },
     {
      "id": "fat_d",
      "name": "Subcutaneous tissue of the back of the finger",
      "kind": "fat",
      "real": false,
-     "enters_mm": 1.36,
-     "leaves_mm": 6.92
+     "enters_mm": 1.53,
+     "leaves_mm": 2.47
     },
     {
      "id": "fat_p",
      "name": "Palmar subcutaneous fat",
      "kind": "fat",
      "real": false,
-     "enters_mm": 6.92,
-     "leaves_mm": 10.3
+     "enters_mm": 2.47,
+     "leaves_mm": 6.44
     }
    ],
    "checks": {
@@ -1067,18 +1580,18 @@
     "bone_before_endpoint": [],
     "pleura_or_peritoneum_crossed": [],
     "clearances_mm": {
-     "bone_tendons_sheath_ligament_mm": 0.64,
-     "palmar_artery_mm": 0.77,
-     "dorsal_nerve_mm": 0.52,
-     "palmar_nerve_shaft_mm": 2.06,
-     "note": "shaft drawn with radius 0.62 mm; clearances are from the drawn shaft surface, in the cut face"
+     "bone_tendons_sheath_ligament_mm": 0.15,
+     "palmar_artery_mm": 0.57,
+     "dorsal_nerve_mm": 3.86,
+     "palmar_nerve_shaft_mm": 2.4,
+     "note": "shaft drawn with radius 0.36 mm; clearances are from the drawn shaft surface, in the cut face"
     },
     "passes": true
    },
    "qa": {
-    "length_skin_to_tip_mm": 10.3,
-    "angle_from_dorsal_palmar_axis_deg": 24.0,
-    "tip_bearing_from_nerve_deg": 65.0,
+    "length_skin_to_tip_mm": 6.44,
+    "angle_from_dorsal_palmar_axis_deg": 42.0,
+    "tip_bearing_from_nerve_deg": 90.0,
     "note": "Model geometry for internal checking only. Not a clinical number. Never shown on screen."
    }
   },
@@ -1086,6 +1599,7 @@
    "id": "ulnar",
    "label": "Step 2: ulnar side of the finger",
    "default": false,
+   "shaft_radius_mm": 0.36,
    "source": "the page and its definition (digital-traditional-dorsal): from the back of the finger at the side of its base, first a little under the dorsal skin for the dorsal digital nerve, then advanced beside the phalanx towards the palm to lie near the palmar digital nerve; the same on the other side [page ref 2]",
    "tags": [
     "drawn object",
@@ -1093,35 +1607,35 @@
    ],
    "contrast": [],
    "entry": [
-    -8.211,
+    -9.789,
     0.0,
-    3.933
+    1.452
    ],
    "tip": [
-    -5.998,
+    -6.723,
     0.0,
-    -2.147
+    -1.953
    ],
    "hub_direction": [
-    -0.34202,
+    -0.66913,
     0.0,
-    0.93969
+    0.74314
    ],
    "polyline": [
     [
-     -13.342,
+     -19.826,
      0.0,
-     18.028
+     12.599
     ],
     [
-     -8.211,
+     -9.789,
      0.0,
-     3.933
+     1.452
     ],
     [
-     -5.998,
+     -6.723,
      0.0,
-     -2.147
+     -1.953
     ]
    ],
    "polyline_note": "hub end (15 mm outside the skin), skin entry, tip; box frame, mm",
@@ -1130,7 +1644,7 @@
     "max_abs_v": 0.0
    },
    "endpoint": {
-    "rule": "The tip lies in the cut face in the subcutaneous tissue at the ulnar side of the finger, beside the flexor sheath, 0.75 mm off the surface of the palmar digital nerve on its dorsal and medial side (away from the artery, which lies dorsolateral to the nerve). Entry on the skin of the ulnar side of the back of the finger; the needle runs palmarward beside the phalanx, 20 degrees from the dorsal-palmar axis, clear of the bone, the tendons, the artery and the dorsal digital nerve (clearances in checks). The angle, entry and depth are figure choices: no source states them.",
+    "rule": "The tip lies in the cut face in the subcutaneous tissue at the ulnar side of the finger, beside the flexor sheath, 0.75 mm off the surface of the palmar digital nerve on its dorsal and medial side (away from the artery, which lies dorsolateral to the nerve). Entry on the skin of the ulnar side of the back of the finger; the needle runs palmarward beside the phalanx, 42 degrees from the dorsal-palmar axis, clear of the bone, the tendons, the artery and the dorsal digital nerve (clearances in checks). The angle, entry and depth are figure choices: no source states them.",
     "label": "beside the palmar digital nerve, in the subcutaneous tissue at the side of the finger",
     "path": "palmar_digital_nerve_ulnar_r"
    },
@@ -1144,7 +1658,7 @@
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
      "from_mm": 0.0,
-     "to_mm": 1.11,
+     "to_mm": 1.14,
      "group": "skin"
     },
     {
@@ -1155,8 +1669,8 @@
      "real": false,
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
-     "from_mm": 1.11,
-     "to_mm": 3.12,
+     "from_mm": 1.14,
+     "to_mm": 0.61,
      "group": "fat_d"
     },
     {
@@ -1167,8 +1681,8 @@
      "real": false,
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
-     "from_mm": 3.12,
-     "to_mm": 6.47,
+     "from_mm": 0.61,
+     "to_mm": 4.58,
      "group": "fat_p"
     }
    ],
@@ -1180,23 +1694,23 @@
      "kind": "skin",
      "real": false,
      "enters_mm": 0.0,
-     "leaves_mm": 1.11
+     "leaves_mm": 1.14
     },
     {
      "id": "fat_d",
      "name": "Subcutaneous tissue of the back of the finger",
      "kind": "fat",
      "real": false,
-     "enters_mm": 1.11,
-     "leaves_mm": 3.12
+     "enters_mm": 1.14,
+     "leaves_mm": 0.61
     },
     {
      "id": "fat_p",
      "name": "Palmar subcutaneous fat",
      "kind": "fat",
      "real": false,
-     "enters_mm": 3.12,
-     "leaves_mm": 6.47
+     "enters_mm": 0.61,
+     "leaves_mm": 4.58
     }
    ],
    "checks": {
@@ -1213,18 +1727,18 @@
     "bone_before_endpoint": [],
     "pleura_or_peritoneum_crossed": [],
     "clearances_mm": {
-     "bone_tendons_sheath_ligament_mm": 0.84,
-     "palmar_artery_mm": 0.85,
-     "dorsal_nerve_mm": 0.46,
-     "palmar_nerve_shaft_mm": 2.06,
-     "note": "shaft drawn with radius 0.62 mm; clearances are from the drawn shaft surface, in the cut face"
+     "bone_tendons_sheath_ligament_mm": 0.15,
+     "palmar_artery_mm": 0.58,
+     "dorsal_nerve_mm": 2.69,
+     "palmar_nerve_shaft_mm": 2.45,
+     "note": "shaft drawn with radius 0.36 mm; clearances are from the drawn shaft surface, in the cut face"
     },
     "passes": true
    },
    "qa": {
-    "length_skin_to_tip_mm": 6.47,
-    "angle_from_dorsal_palmar_axis_deg": 20.0,
-    "tip_bearing_from_nerve_deg": 60.0,
+    "length_skin_to_tip_mm": 4.58,
+    "angle_from_dorsal_palmar_axis_deg": 42.0,
+    "tip_bearing_from_nerve_deg": 90.0,
     "note": "Model geometry for internal checking only. Not a clinical number. Never shown on screen."
    }
   }
@@ -1253,19 +1767,19 @@
    "real": false,
    "tag": "drawn to sourced relations, illustrative (the spread of local anaesthetic is illustrative)",
    "centre_uv": [
-    8.383,
+    9.065,
     0.0
    ],
-   "radius_u": 2.0,
+   "radius_u": 3.5333157010548835,
    "radius_v": 4.0,
-   "thickness": 2.6,
+   "thickness": 7.07,
    "lift_share": null,
    "rule": "fills its compartment",
-   "note": "a pool round the dorsal digital nerve, at most 4.0 by 4.0 by 2.6 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and the skin; half of it lies distal of the cut face and is not drawn. It raises the skin by up to 0.6 mm over its middle (a bleb). Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
+   "note": "a pool round the dorsal digital nerve, at most 7.1 by 4.0 by 7.1 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and the skin; the block holds the half proximal of the cut face. It raises the skin by up to 0.6 mm over its middle (a bleb). Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
    "floor_rule": "roof and floor: the top and bottom of the pool in each column (vertical rays); lift up to 0.60 mm over the pool (the skin bleb); push 0",
    "volume_mm3_note": "model geometry only, never shown",
    "stats": {
-    "volume_mm3": 17.32,
+    "volume_mm3": 58.21,
     "tip_inside_pool": null,
     "nerve_wrapped_share_at_v_0_1_2_3": [
      0.75,
@@ -1274,84 +1788,84 @@
      0.75
     ],
     "in_plane": {
-     "samples": 585,
-     "share_in_subcutaneous_tissue": 0.938,
-     "share_in_skin": 0.062,
+     "samples": 1970,
+     "share_in_subcutaneous_tissue": 0.967,
+     "share_in_skin": 0.033,
      "share_in_real_deep_pieces": 0.0,
      "note": "grid samples every 0.25 mm (u, w) and 0.5 mm (v) inside the deposit; the drawn nerve and artery tubes lie inside the pool by design and are not counted"
     },
     "max_lift_mm": 0.6,
     "centre_box": [
-     8.383,
+     9.065,
      0.0,
-     6.196
+     4.662
     ]
    },
    "closed": true,
    "field": {
-    "u0": 5.383,
+    "u0": 4.532,
     "v0": 0.0,
     "step": 0.25,
-    "nu": 25,
+    "nu": 38,
     "nv": 21,
     "order": "row-major: index = iu * nv + iv; float32",
-    "floor": 374124,
-    "roof": 376224,
-    "lift": 378324,
-    "push": 380424,
-    "top": 382524,
-    "bottom": 384624
+    "floor": 1135664,
+    "roof": 1138856,
+    "lift": 1142048,
+    "push": 1145240,
+    "top": 1148432,
+    "bottom": 1151624
    },
    "mesh": {
-    "vertices": 1375,
-    "triangles": 2430,
+    "vertices": 1368,
+    "triangles": 2408,
     "q_min": [
-     6.38969,
+     5.53178,
      0.0,
-     4.88518
+     1.16818
     ],
-    "q_step": 6.0782833103730874e-05,
-    "quant_error_mm": 3e-05,
+    "q_step": 0.00011017826766931442,
+    "quant_error_mm": 6e-05,
     "zero_area_before_quantisation": 0,
     "degenerate_after_quantisation": 0,
-    "slivers_collapsed_on_the_grid": 2,
-    "collapsed_area_mm2": 6e-06,
-    "largest_collapsed_mm2": 4e-06,
-    "min_triangle_area_after_quantisation_mm2": 0.0,
+    "slivers_collapsed_on_the_grid": 0,
+    "collapsed_area_mm2": 0.0,
+    "largest_collapsed_mm2": 0.0,
+    "min_triangle_area_after_quantisation_mm2": 2.455e-06,
     "welded": {
-     "welded_vertices": 1214,
+     "welded_vertices": 1204,
      "parts": 1,
-     "triangles_kept": 2428,
+     "triangles_kept": 2408,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
-     "faces_with_all_three_normals_opposed": 5,
-     "largest_opposed_mm2": 0.004254,
-     "opposed_on_outer_surface": 4,
-     "opposed_on_cut_or_cap": 1,
-     "largest_opposed_cut_mm2": 0.00029
+     "faces_with_all_three_normals_opposed": 9,
+     "largest_opposed_mm2": 0.222602,
+     "opposed_on_outer_surface": 5,
+     "opposed_on_cut_or_cap": 4,
+     "largest_opposed_cut_mm2": 0.222602
     },
-    "pos": 341664,
+    "pos": 1103432,
     "index_type": "u16",
-    "idx": 349916,
-    "nrm": 364496,
+    "idx": 1111640,
+    "nrm": 1126088,
     "groups": [
      [
       0,
-      6810,
+      6732,
       0,
       "outer",
       null
      ],
      [
-      6810,
-      480,
+      6732,
+      492,
       0,
       "cut",
       "v0"
      ]
     ],
-    "rest": 368624
+    "rest": 1130192
    },
    "parting": {
     "rule": "To part the plane, move the vertices of the soft tissue. Above the pocket (w >= roof): w += lift(u,v) * s, s = 1 - smoothstep(0, 1, (w - roof(u,v)) / decay_up). Below it (w <= floor): w -= push(u,v) * s2. Bone, tendons, sheath, ligaments, nerves and arteries never move (the pool forms round them).",
@@ -1394,7 +1908,7 @@
    "real": false,
    "tag": "drawn to sourced relations, illustrative (the spread of local anaesthetic is illustrative)",
    "centre_uv": [
-    5.815,
+    6.122,
     0.0
    ],
    "radius_u": 1.9,
@@ -1402,20 +1916,20 @@
    "thickness": 3.8,
    "lift_share": null,
    "rule": "fills its compartment",
-   "note": "a pool round the palmar digital nerve and artery, at most 3.8 by 4.5 by 3.8 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and Grayson's ligament and the skin; half of it lies distal of the cut face and is not drawn. Nothing is pushed. Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
+   "note": "a pool round the palmar digital nerve and artery, at most 3.8 by 4.5 by 3.8 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and Grayson's ligament and the skin; the block holds the half proximal of the cut face. Nothing is pushed. Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
    "floor_rule": "roof and floor: the top and bottom of the pool in each column (vertical rays); lift 0; push 0",
    "volume_mm3_note": "model geometry only, never shown",
    "stats": {
-    "volume_mm3": 25.88,
+    "volume_mm3": 24.97,
     "tip_inside_pool": true,
     "nerve_wrapped_share_at_v_0_1_2_3": [
      0.83,
      0.92,
-     0.58,
+     0.5,
      0.25
     ],
     "in_plane": {
-     "samples": 870,
+     "samples": 840,
      "share_in_subcutaneous_tissue": 1.0,
      "share_in_skin": 0.0,
      "share_in_real_deep_pieces": 0.0,
@@ -1423,76 +1937,76 @@
     },
     "max_lift_mm": 0.0,
     "centre_box": [
-     5.815,
+     6.122,
      0.0,
-     -2.746
+     -2.678
     ]
    },
    "closed": true,
    "field": {
-    "u0": 2.915,
+    "u0": 3.222,
     "v0": 0.0,
     "step": 0.25,
     "nu": 25,
     "nv": 23,
     "order": "row-major: index = iu * nv + iv; float32",
-    "floor": 423272,
-    "roof": 425572,
-    "lift": 427872,
-    "push": 430172,
-    "top": 432472,
-    "bottom": 434772
+    "floor": 1196968,
+    "roof": 1199268,
+    "lift": 1201568,
+    "push": 1203868,
+    "top": 1206168,
+    "bottom": 1208468
    },
    "mesh": {
-    "vertices": 1554,
-    "triangles": 2724,
+    "vertices": 1791,
+    "triangles": 3144,
     "q_min": [
-     3.90624,
+     4.21264,
      0.0,
-     -4.61367
+     -4.5449
     ],
     "q_step": 6.86655985351339e-05,
     "quant_error_mm": 3e-05,
-    "zero_area_before_quantisation": 0,
+    "zero_area_before_quantisation": 2,
     "degenerate_after_quantisation": 0,
     "slivers_collapsed_on_the_grid": 0,
     "collapsed_area_mm2": 0.0,
     "largest_collapsed_mm2": 0.0,
-    "min_triangle_area_after_quantisation_mm2": 1.413e-06,
+    "min_triangle_area_after_quantisation_mm2": 2.7e-08,
     "welded": {
-     "welded_vertices": 1364,
+     "welded_vertices": 1572,
      "parts": 1,
-     "triangles_kept": 2724,
+     "triangles_kept": 3144,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
-     "faces_with_all_three_normals_opposed": 0,
-     "largest_opposed_mm2": 0.0,
+     "faces_with_all_three_normals_opposed": 1,
+     "largest_opposed_mm2": 3e-06,
      "opposed_on_outer_surface": 0,
-     "opposed_on_cut_or_cap": 0,
-     "largest_opposed_cut_mm2": 0.0
+     "opposed_on_cut_or_cap": 1,
+     "largest_opposed_cut_mm2": 3e-06
     },
-    "pos": 386724,
+    "pos": 1154816,
     "index_type": "u16",
-    "idx": 396048,
-    "nrm": 412392,
+    "idx": 1165564,
+    "nrm": 1184428,
     "groups": [
      [
       0,
-      7608,
+      8775,
       0,
       "outer",
       null
      ],
      [
-      7608,
-      564,
+      8775,
+      657,
       0,
       "cut",
       "v0"
      ]
     ],
-    "rest": 417056
+    "rest": 1189804
    },
    "parting": {
     "rule": "To part the plane, move the vertices of the soft tissue. Above the pocket (w >= roof): w += lift(u,v) * s, s = 1 - smoothstep(0, 1, (w - roof(u,v)) / decay_up). Below it (w <= floor): w -= push(u,v) * s2. Bone, tendons, sheath, ligaments, nerves and arteries never move (the pool forms round them).",
@@ -1535,105 +2049,105 @@
    "real": false,
    "tag": "drawn to sourced relations, illustrative (the spread of local anaesthetic is illustrative)",
    "centre_uv": [
-    -6.852,
+    -7.446,
     0.0
    ],
-   "radius_u": 2.0,
+   "radius_u": 2.950801806455984,
    "radius_v": 4.0,
-   "thickness": 2.6,
+   "thickness": 5.9,
    "lift_share": null,
    "rule": "fills its compartment",
-   "note": "a pool round the dorsal digital nerve, at most 4.0 by 4.0 by 2.6 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and the skin; half of it lies distal of the cut face and is not drawn. It raises the skin by up to 0.6 mm over its middle (a bleb). Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
+   "note": "a pool round the dorsal digital nerve, at most 5.9 by 4.0 by 5.9 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and the skin; the block holds the half proximal of the cut face. It raises the skin by up to 0.6 mm over its middle (a bleb). Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
    "floor_rule": "roof and floor: the top and bottom of the pool in each column (vertical rays); lift up to 0.60 mm over the pool (the skin bleb); push 0",
    "volume_mm3_note": "model geometry only, never shown",
    "stats": {
-    "volume_mm3": 21.28,
+    "volume_mm3": 56.49,
     "tip_inside_pool": null,
     "nerve_wrapped_share_at_v_0_1_2_3": [
      0.75,
      0.75,
-     0.83,
-     0.92
+     0.75,
+     0.75
     ],
     "in_plane": {
-     "samples": 722,
-     "share_in_subcutaneous_tissue": 0.971,
-     "share_in_skin": 0.029,
+     "samples": 1936,
+     "share_in_subcutaneous_tissue": 0.988,
+     "share_in_skin": 0.012,
      "share_in_real_deep_pieces": 0.0,
      "note": "grid samples every 0.25 mm (u, w) and 0.5 mm (v) inside the deposit; the drawn nerve and artery tubes lie inside the pool by design and are not counted"
     },
     "max_lift_mm": 0.6,
     "centre_box": [
-     -6.852,
+     -7.446,
      0.0,
-     2.284
+     1.392
     ]
    },
    "closed": true,
    "field": {
-    "u0": -9.852,
+    "u0": -11.397,
     "v0": 0.0,
     "step": 0.25,
-    "nu": 25,
+    "nu": 33,
     "nv": 21,
     "order": "row-major: index = iu * nv + iv; float32",
-    "floor": 469832,
-    "roof": 471932,
-    "lift": 474032,
-    "push": 476132,
-    "top": 478232,
-    "bottom": 480332
+    "floor": 1258144,
+    "roof": 1260916,
+    "lift": 1263688,
+    "push": 1266460,
+    "top": 1269232,
+    "bottom": 1272004
    },
    "mesh": {
-    "vertices": 1387,
-    "triangles": 2454,
+    "vertices": 2016,
+    "triangles": 3528,
     "q_min": [
-     -8.40202,
+     -9.26427,
      0.0,
-     0.97302
+     -1.56416
     ],
-    "q_step": 5.94072632234084e-05,
-    "quant_error_mm": 3e-05,
-    "zero_area_before_quantisation": 0,
+    "q_step": 9.90739709737011e-05,
+    "quant_error_mm": 5e-05,
+    "zero_area_before_quantisation": 1,
     "degenerate_after_quantisation": 0,
     "slivers_collapsed_on_the_grid": 0,
     "collapsed_area_mm2": 0.0,
     "largest_collapsed_mm2": 0.0,
-    "min_triangle_area_after_quantisation_mm2": 9.32e-07,
+    "min_triangle_area_after_quantisation_mm2": 1.1e-08,
     "welded": {
-     "welded_vertices": 1227,
+     "welded_vertices": 1760,
      "parts": 1,
-     "triangles_kept": 2454,
+     "triangles_kept": 3528,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
-     "faces_with_all_three_normals_opposed": 2,
-     "largest_opposed_mm2": 0.019626,
-     "opposed_on_outer_surface": 1,
-     "opposed_on_cut_or_cap": 1,
-     "largest_opposed_cut_mm2": 0.019626
+     "faces_with_all_three_normals_opposed": 0,
+     "largest_opposed_mm2": 0.0,
+     "opposed_on_outer_surface": 0,
+     "opposed_on_cut_or_cap": 0,
+     "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 437072,
+    "pos": 1210768,
     "index_type": "u16",
-    "idx": 445396,
-    "nrm": 460120,
+    "idx": 1222864,
+    "nrm": 1244032,
     "groups": [
      [
       0,
-      6882,
+      9804,
       0,
       "outer",
       null
      ],
      [
-      6882,
-      480,
+      9804,
+      780,
       0,
       "cut",
       "v0"
      ]
     ],
-    "rest": 464284
+    "rest": 1250080
    },
    "parting": {
     "rule": "To part the plane, move the vertices of the soft tissue. Above the pocket (w >= roof): w += lift(u,v) * s, s = 1 - smoothstep(0, 1, (w - roof(u,v)) / decay_up). Below it (w <= floor): w -= push(u,v) * s2. Bone, tendons, sheath, ligaments, nerves and arteries never move (the pool forms round them).",
@@ -1676,7 +2190,7 @@
    "real": false,
    "tag": "drawn to sourced relations, illustrative (the spread of local anaesthetic is illustrative)",
    "centre_uv": [
-    -6.361,
+    -6.723,
     0.0
    ],
    "radius_u": 1.9,
@@ -1684,20 +2198,20 @@
    "thickness": 3.8,
    "lift_share": null,
    "rule": "fills its compartment",
-   "note": "a pool round the palmar digital nerve and artery, at most 3.8 by 4.5 by 3.8 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and Grayson's ligament and the skin; half of it lies distal of the cut face and is not drawn. Nothing is pushed. Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
+   "note": "a pool round the palmar digital nerve and artery, at most 3.8 by 4.5 by 3.8 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and Grayson's ligament and the skin; the block holds the half proximal of the cut face. Nothing is pushed. Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
    "floor_rule": "roof and floor: the top and bottom of the pool in each column (vertical rays); lift 0; push 0",
    "volume_mm3_note": "model geometry only, never shown",
    "stats": {
-    "volume_mm3": 26.49,
+    "volume_mm3": 25.22,
     "tip_inside_pool": true,
     "nerve_wrapped_share_at_v_0_1_2_3": [
      0.83,
      0.92,
      0.5,
-     0.33
+     0.25
     ],
     "in_plane": {
-     "samples": 902,
+     "samples": 845,
      "share_in_subcutaneous_tissue": 1.0,
      "share_in_skin": 0.0,
      "share_in_real_deep_pieces": 0.0,
@@ -1705,76 +2219,76 @@
     },
     "max_lift_mm": 0.0,
     "centre_box": [
-     -6.361,
+     -6.723,
      0.0,
-     -2.775
+     -2.678
     ]
    },
    "closed": true,
    "field": {
-    "u0": -9.261,
+    "u0": -9.623,
     "v0": 0.0,
     "step": 0.25,
     "nu": 25,
     "nv": 23,
     "order": "row-major: index = iu * nv + iv; float32",
-    "floor": 518492,
-    "roof": 520792,
-    "lift": 523092,
-    "push": 525392,
-    "top": 527692,
-    "bottom": 529992
+    "floor": 1316552,
+    "roof": 1318852,
+    "lift": 1321152,
+    "push": 1323452,
+    "top": 1325752,
+    "bottom": 1328052
    },
    "mesh": {
-    "vertices": 1536,
-    "triangles": 2682,
+    "vertices": 1778,
+    "triangles": 3110,
     "q_min": [
-     -8.23671,
+     -8.63254,
      0.0,
-     -4.63924
+     -4.54436
     ],
     "q_step": 6.86655985351339e-05,
     "quant_error_mm": 3e-05,
-    "zero_area_before_quantisation": 1,
+    "zero_area_before_quantisation": 0,
     "degenerate_after_quantisation": 0,
-    "slivers_collapsed_on_the_grid": 2,
-    "collapsed_area_mm2": 0.0,
-    "largest_collapsed_mm2": 0.0,
+    "slivers_collapsed_on_the_grid": 4,
+    "collapsed_area_mm2": 4e-06,
+    "largest_collapsed_mm2": 3e-06,
     "min_triangle_area_after_quantisation_mm2": 0.0,
     "welded": {
-     "welded_vertices": 1342,
+     "welded_vertices": 1553,
      "parts": 1,
-     "triangles_kept": 2680,
+     "triangles_kept": 3106,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
-     "faces_with_all_three_normals_opposed": 1,
-     "largest_opposed_mm2": 0.0,
-     "opposed_on_outer_surface": 0,
+     "faces_with_all_three_normals_opposed": 3,
+     "largest_opposed_mm2": 1e-06,
+     "opposed_on_outer_surface": 2,
      "opposed_on_cut_or_cap": 1,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 482432,
+    "pos": 1274776,
     "index_type": "u16",
-    "idx": 491648,
-    "nrm": 507740,
+    "idx": 1285444,
+    "nrm": 1304104,
     "groups": [
      [
       0,
-      7473,
+      8661,
       0,
       "outer",
       null
      ],
      [
-      7473,
-      573,
+      8661,
+      669,
       0,
       "cut",
       "v0"
      ]
     ],
-    "rest": 512348
+    "rest": 1309440
    },
    "parting": {
     "rule": "To part the plane, move the vertices of the soft tissue. Above the pocket (w >= roof): w += lift(u,v) * s, s = 1 - smoothstep(0, 1, (w - roof(u,v)) / decay_up). Below it (w <= floor): w -= push(u,v) * s2. Bone, tendons, sheath, ligaments, nerves and arteries never move (the pool forms round them).",
@@ -1805,11 +2319,11 @@
    "tests_pass": false,
    "failed_tests": [
     "B: nerve centre line inside a vessel lumen",
-    "superseded: the curated variant dorsal_digital_branches_ofadial_nerve__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant dorsal_digital_branches_ofadial_nerve__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 1,
-   "offset": 532292,
+   "offset": 1330352,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1822,11 +2336,11 @@
    "tests_pass": false,
    "failed_tests": [
     "B: nerve centre line inside a vessel lumen",
-    "superseded: the curated variant dorsal_digital_branches_ofadial_nerve__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant dorsal_digital_branches_ofadial_nerve__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 2,
-   "offset": 532308,
+   "offset": 1330368,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1839,11 +2353,11 @@
    "tests_pass": false,
    "failed_tests": [
     "B: nerve centre line inside a vessel lumen",
-    "superseded: the curated variant dorsal_digital_branches_ofadial_nerve__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant dorsal_digital_branches_ofadial_nerve__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 4,
-   "offset": 532340,
+   "offset": 1330400,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1856,11 +2370,11 @@
    "tests_pass": false,
    "failed_tests": [
     "B: nerve centre line inside a vessel lumen",
-    "superseded: the curated variant dorsal_digital_branches_ofadial_nerve__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant dorsal_digital_branches_ofadial_nerve__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 2,
-   "offset": 532404,
+   "offset": 1330464,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1874,11 +2388,11 @@
    "failed_tests": [
     "A: centre line inside bone (distal_phalanx_of_second_finger_of_hand_r, 3.0 mm)",
     "B: nerve centre line inside a vessel lumen",
-    "superseded: the curated variant proper_palmar_digital_branches_of_median_nerve__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant proper_palmar_digital_branches_of_median_nerve__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 2,
-   "offset": 532436,
+   "offset": 1330496,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1892,11 +2406,11 @@
    "failed_tests": [
     "A: centre line inside bone (distal_phalanx_of_second_finger_of_hand_r, 3.0 mm)",
     "B: nerve centre line inside a vessel lumen",
-    "superseded: the curated variant proper_palmar_digital_branches_of_median_nerve__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant proper_palmar_digital_branches_of_median_nerve__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 6,
-   "offset": 532468,
+   "offset": 1330528,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1910,11 +2424,11 @@
    "failed_tests": [
     "A: centre line inside bone (distal_phalanx_of_second_finger_of_hand_r, 3.0 mm)",
     "B: nerve centre line inside a vessel lumen",
-    "superseded: the curated variant proper_palmar_digital_branches_of_median_nerve__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant proper_palmar_digital_branches_of_median_nerve__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 3,
-   "offset": 532564,
+   "offset": 1330624,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1928,11 +2442,11 @@
    "failed_tests": [
     "A: centre line inside bone (distal_phalanx_of_second_finger_of_hand_r, 3.0 mm)",
     "B: nerve centre line inside a vessel lumen",
-    "superseded: the curated variant proper_palmar_digital_branches_of_median_nerve__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant proper_palmar_digital_branches_of_median_nerve__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 3,
-   "offset": 532612,
+   "offset": 1330672,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1946,9 +2460,9 @@
    "failed_tests": [
     "A: centre line inside bone (proximal_phalanx_of_third_finger_of_hand_r, 322.5 mm)"
    ],
-   "draw": "not drawn: not named by the page or the plan for this figure; held in the data",
+   "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 2,
-   "offset": 532660,
+   "offset": 1330720,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1962,9 +2476,9 @@
    "failed_tests": [
     "A: centre line inside bone (proximal_phalanx_of_third_finger_of_hand_r, 322.5 mm)"
    ],
-   "draw": "not drawn: not named by the page or the plan for this figure; held in the data",
+   "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 2,
-   "offset": 532692,
+   "offset": 1330752,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1978,9 +2492,9 @@
    "failed_tests": [
     "A: centre line inside bone (distal_phalanx_of_first_finger_of_hand_r, 78.0 mm)"
    ],
-   "draw": "not drawn: not named by the page or the plan for this figure; held in the data",
+   "draw": "withheld: not named by the page or the plan for this figure; held in the data",
    "points": 2,
-   "offset": 532724,
+   "offset": 1330784,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -1994,9 +2508,9 @@
    "failed_tests": [
     "A: centre line inside bone (distal_phalanx_of_first_finger_of_hand_r, 78.0 mm)"
    ],
-   "draw": "not drawn: not named by the page or the plan for this figure; held in the data",
+   "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 2,
-   "offset": 532756,
+   "offset": 1330816,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2010,9 +2524,9 @@
    "failed_tests": [
     "A: centre line inside bone (distal_phalanx_of_first_finger_of_hand_r, 78.0 mm)"
    ],
-   "draw": "not drawn: not named by the page or the plan for this figure; held in the data",
+   "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 5,
-   "offset": 532788,
+   "offset": 1330848,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2026,9 +2540,9 @@
    "failed_tests": [
     "A: centre line inside bone (distal_phalanx_of_first_finger_of_hand_r, 78.0 mm)"
    ],
-   "draw": "not drawn: not named by the page or the plan for this figure; held in the data",
+   "draw": "withheld: not named by the page or the plan for this figure; held in the data",
    "points": 1,
-   "offset": 532868,
+   "offset": 1330928,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2042,9 +2556,9 @@
    "failed_tests": [
     "A: centre line inside bone (proximal_phalanx_of_second_finger_of_hand_r, 60.0 mm)"
    ],
-   "draw": "not drawn: not named by the page or the plan for this figure; held in the data",
+   "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 3,
-   "offset": 532884,
+   "offset": 1330944,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2058,9 +2572,9 @@
    "failed_tests": [
     "A: centre line inside bone (proximal_phalanx_of_second_finger_of_hand_r, 60.0 mm)"
    ],
-   "draw": "not drawn: not named by the page or the plan for this figure; held in the data",
+   "draw": "withheld: not named by the page or the plan for this figure; held in the data",
    "points": 3,
-   "offset": 532932,
+   "offset": 1330992,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2074,9 +2588,9 @@
    "failed_tests": [
     "A: centre line inside bone (proximal_phalanx_of_second_finger_of_hand_r, 60.0 mm)"
    ],
-   "draw": "not drawn: not named by the page or the plan for this figure; held in the data",
+   "draw": "withheld: not named by the page or the plan for this figure; held in the data",
    "points": 6,
-   "offset": 532980,
+   "offset": 1331040,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2090,9 +2604,9 @@
    "failed_tests": [
     "A: centre line inside bone (proximal_phalanx_of_second_finger_of_hand_r, 60.0 mm)"
    ],
-   "draw": "not drawn: not named by the page or the plan for this figure; held in the data",
+   "draw": "withheld: not named by the page or the plan for this figure; held in the data",
    "points": 3,
-   "offset": 533076,
+   "offset": 1331136,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2105,11 +2619,11 @@
    "tests_pass": false,
    "failed_tests": [
     "A: centre line inside bone (second_metacarpal_bone_r, 4.5 mm)",
-    "superseded: the curated variant proper_palmar_digital_arteries__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant proper_palmar_digital_arteries__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 7,
-   "offset": 533124,
+   "offset": 1331184,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2122,11 +2636,11 @@
    "tests_pass": false,
    "failed_tests": [
     "A: centre line inside bone (second_metacarpal_bone_r, 4.5 mm)",
-    "superseded: the curated variant proper_palmar_digital_arteries__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant proper_palmar_digital_arteries__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 3,
-   "offset": 533236,
+   "offset": 1331296,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2139,11 +2653,11 @@
    "tests_pass": false,
    "failed_tests": [
     "A: centre line inside bone (second_metacarpal_bone_r, 4.5 mm)",
-    "superseded: the curated variant proper_palmar_digital_arteries__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant proper_palmar_digital_arteries__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 2,
-   "offset": 533284,
+   "offset": 1331344,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2156,11 +2670,11 @@
    "tests_pass": false,
    "failed_tests": [
     "A: centre line inside bone (second_metacarpal_bone_r, 4.5 mm)",
-    "superseded: the curated variant proper_palmar_digital_arteries__curated_r is drawn instead (the source curve is held, not drawn)"
+    "superseded: the curated variant proper_palmar_digital_arteries__curated_r is drawn instead (the source curve is held, withheld)"
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 2,
-   "offset": 533316,
+   "offset": 1331376,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2174,7 +2688,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 9,
-   "offset": 533348,
+   "offset": 1331408,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2188,7 +2702,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 7,
-   "offset": 533492,
+   "offset": 1331552,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2202,7 +2716,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 10,
-   "offset": 533604,
+   "offset": 1331664,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2216,7 +2730,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 9,
-   "offset": 533764,
+   "offset": 1331824,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2230,7 +2744,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 6,
-   "offset": 533908,
+   "offset": 1331968,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2244,7 +2758,7 @@
    "failed_tests": [],
    "draw": "withheld: on the radial side of the finger this curve places the artery palmar to the nerve; the radial palmar nerve and artery are constructed instead (mirror of the ulnar pair)",
    "points": 9,
-   "offset": 534004,
+   "offset": 1332064,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2258,7 +2772,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 7,
-   "offset": 534148,
+   "offset": 1332208,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2272,7 +2786,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 8,
-   "offset": 534260,
+   "offset": 1332320,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2288,7 +2802,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 21,
-   "offset": 534388,
+   "offset": 1332448,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2304,7 +2818,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 16,
-   "offset": 534724,
+   "offset": 1332784,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2320,7 +2834,7 @@
    ],
    "draw": "withheld: on the radial side of the finger this curve places the artery palmar to the nerve; the radial palmar nerve and artery are constructed instead (mirror of the ulnar pair)",
    "points": 18,
-   "offset": 534980,
+   "offset": 1333040,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2336,7 +2850,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 16,
-   "offset": 535268,
+   "offset": 1333328,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   }
@@ -3082,8 +3596,8 @@
   },
   {
    "id": "dorsal_digital_nerve_radial_r",
-   "name": "Dorsal digital nerve, radial side of the finger (a dorsal digital branch of the superficial radial nerve)",
-   "label": "Dorsal digital nerve",
+   "name": "Dorsal digital nerve, radial side of the finger: a dorsal digital branch of the superficial radial nerve, which supplies the back of the proximal and middle phalanges of the lateral three digits",
+   "label": "Dorsal digital nerve (superficial radial nerve)",
    "show": "label",
    "origin": "real",
    "cut_group": "dnerve",
@@ -3101,9 +3615,12 @@
     "file": "media/model3d/ul/paths_ul_r.variants.json",
     "fma": null,
     "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
-    "triangles_in_source": 0
+    "triangles_in_source": 0,
+    "sources": [
+     "Complete Anatomy (Elsevier), entry Dorsal digital branches of radial nerve (right), read 19 December 2026: dorsal skin of the proximal and middle phalanges of the lateral three digits"
+    ]
    },
-   "modifications": "closed tube of radius 0.35 mm (illustrative calibre) round the pack's curated centre line dorsal_digital_branches_ofadial_nerve__curated_r (spline 3), unchanged apart from resampling every 0.4 mm and light smoothing (3 passes, ends held); cut exactly by the planes v = 0 and v = 10",
+   "modifications": "closed tube of radius 0.35 mm (illustrative calibre) round the pack's curated centre line dorsal_digital_branches_ofadial_nerve__curated_r (spline 3), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); cut exactly by the planes v = 0 and v = 10",
    "moved_w_mm": 0.0,
    "cut_fill": null,
    "colour": "#D8AC45",
@@ -3194,8 +3711,8 @@
   },
   {
    "id": "dorsal_digital_nerve_ulnar_r",
-   "name": "Dorsal digital nerve, ulnar side of the finger (in this model also a branch of the superficial radial nerve; it may come from the dorsal branch of the ulnar nerve)",
-   "label": "Dorsal digital nerve",
+   "name": "Dorsal digital nerve, ulnar side of the finger: usually from the dorsal branch of the ulnar nerve, which supplies the back of the medial two and a half fingers; the superficial radial nerve may supply it instead",
+   "label": "Dorsal digital nerve (usually dorsal branch of the ulnar nerve)",
    "show": "label",
    "origin": "real",
    "cut_group": "dnerve",
@@ -3213,9 +3730,12 @@
     "file": "media/model3d/ul/paths_ul_r.variants.json",
     "fma": null,
     "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
-    "triangles_in_source": 0
+    "triangles_in_source": 0,
+    "sources": [
+     "Complete Anatomy (Elsevier), entry Dorsal digital branches of ulnar nerve (right), read 19 December 2026: dorsal digital nerves to the medial two and a half fingers, including (if present) the adjacent sides of the ring and middle fingers"
+    ]
    },
-   "modifications": "closed tube of radius 0.35 mm (illustrative calibre) round the pack's curated centre line dorsal_digital_branches_ofadial_nerve__curated_r (spline 4), unchanged apart from resampling every 0.4 mm and light smoothing (3 passes, ends held); cut exactly by the planes v = 0 and v = 10",
+   "modifications": "closed tube of radius 0.35 mm (illustrative calibre) round the pack's curated centre line dorsal_digital_branches_ofadial_nerve__curated_r (spline 4), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); cut exactly by the planes v = 0 and v = 10",
    "moved_w_mm": 0.0,
    "cut_fill": null,
    "colour": "#D8AC45",
@@ -3327,7 +3847,7 @@
     "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
     "triangles_in_source": 0
    },
-   "modifications": "closed tube of radius 0.70 mm (illustrative calibre) round the pack's curated centre line proper_palmar_digital_branches_of_median_nerve__curated_r (spline 5), unchanged apart from resampling every 0.4 mm and light smoothing (3 passes, ends held); cut exactly by the planes v = 0 and v = 10",
+   "modifications": "closed tube of radius 0.70 mm (illustrative calibre) round the pack's curated centre line proper_palmar_digital_branches_of_median_nerve__curated_r (spline 5), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); cut exactly by the planes v = 0 and v = 10",
    "moved_w_mm": 0.0,
    "cut_fill": null,
    "colour": "#D8AC45",
@@ -3439,7 +3959,7 @@
     "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
     "triangles_in_source": 0
    },
-   "modifications": "closed tube of radius 0.53 mm (the pack's radius) round the pack's curated centre line proper_palmar_digital_arteries__curated_r (spline 4), unchanged apart from resampling every 0.4 mm and light smoothing (3 passes, ends held); cut exactly by the planes v = 0 and v = 10",
+   "modifications": "closed tube of radius 0.53 mm (the pack's radius) round the pack's curated centre line proper_palmar_digital_arteries__curated_r (spline 4), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); cut exactly by the planes v = 0 and v = 10",
    "moved_w_mm": 0.0,
    "cut_fill": null,
    "colour": "#B23A33",
@@ -3753,6 +4273,1125 @@
    }
   },
   {
+   "id": "dorsal_digital_artery_radial_r",
+   "name": "Dorsal digital artery, radial side of the finger (subcutaneous, on the dorsolateral side of the proximal phalanx)",
+   "label": "Dorsal digital artery",
+   "show": "label",
+   "origin": "constructed",
+   "cut_group": "dart",
+   "kind": "artery",
+   "group": "dart",
+   "real": false,
+   "sheet": false,
+   "evidence_class": "constructed from published anatomy (adult)",
+   "number": null,
+   "layer": 3,
+   "side": "r",
+   "source": {
+    "object": "curve: dorsal_digital_arteries_of_hand_r spline 3",
+    "dataset": "Z-Anatomy Startup.blend (BodyParts3D-derived), source curve of the NORA2 upper limb pack",
+    "file": "media/model3d/ul/sets/forearm_hand.paths.json",
+    "fma": null,
+    "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+    "triangles_in_source": 0,
+    "sources": [
+     "Ardouin L, et al. Surg Radiol Anat 2010;32:719-23, PMID 20461513, doi 10.1007/s00276-010-0676-7: the dorsal proper digital artery is subcutaneous on the dorso-lateral side of the proximal phalanx, mean diameter 0.4 mm"
+    ]
+   },
+   "modifications": "closed tube of radius 0.20 mm (the pack's radius) round the pack's source curve dorsal_digital_arteries_of_hand_r (spline 3), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); re-seated (constructed from published anatomy) out of the solids it entered, by the least move that clears every solid and tube by 0.15 mm: at most 1.80 mm; cut exactly by the planes v = 0 and v = 10",
+   "moved_w_mm": 0.0,
+   "cut_fill": null,
+   "colour": "#B23A33",
+   "fibre": null,
+   "closed": true,
+   "open_edges": 0,
+   "volume_mm3": 1.41,
+   "parts": [
+    {
+     "u": [
+      -13,
+      13
+     ],
+     "v": [
+      0,
+      10
+     ]
+    }
+   ],
+   "outlines": [],
+   "anchor_cut": [
+    5.435,
+    0.0,
+    2.43
+   ],
+   "anchor_surface": null,
+   "flags": [
+    "constructed from published anatomy",
+    "tube made by this build"
+   ],
+   "mesh": {
+    "vertices": 675,
+    "triangles": 1180,
+    "q_min": [
+     5.18808,
+     0.0,
+     0.50953
+    ],
+    "q_step": 0.00015259021896696422,
+    "quant_error_mm": 8e-05,
+    "zero_area_before_quantisation": 0,
+    "degenerate_after_quantisation": 0,
+    "slivers_collapsed_on_the_grid": 2,
+    "collapsed_area_mm2": 0.0,
+    "largest_collapsed_mm2": 0.0,
+    "min_triangle_area_after_quantisation_mm2": 0.0,
+    "welded": {
+     "welded_vertices": 591,
+     "parts": 1,
+     "triangles_kept": 1178,
+     "boundary_edges": 0,
+     "edges_used_more_than_twice": 0,
+     "same_winding_pairs": 0,
+     "faces_with_all_three_normals_opposed": 6,
+     "largest_opposed_mm2": 0.007008,
+     "opposed_on_outer_surface": 5,
+     "opposed_on_cut_or_cap": 1,
+     "largest_opposed_cut_mm2": 4e-06
+    },
+    "pos": 106936,
+    "index_type": "u16",
+    "idx": 110988,
+    "nrm": 118068,
+    "groups": [
+     [
+      0,
+      3306,
+      0,
+      "outer",
+      null
+     ],
+     [
+      3306,
+      120,
+      0,
+      "cut",
+      "v0"
+     ],
+     [
+      3426,
+      114,
+      0,
+      "cut",
+      "v1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dorsal_digital_artery_ulnar_r",
+   "name": "Dorsal digital artery, ulnar side of the finger (subcutaneous, on the dorsolateral side of the proximal phalanx)",
+   "label": "Dorsal digital artery",
+   "show": "label",
+   "origin": "constructed",
+   "cut_group": "dart",
+   "kind": "artery",
+   "group": "dart",
+   "real": false,
+   "sheet": false,
+   "evidence_class": "constructed from published anatomy (adult)",
+   "number": null,
+   "layer": 3,
+   "side": "r",
+   "source": {
+    "object": "curve: dorsal_digital_arteries_of_hand_r spline 4",
+    "dataset": "Z-Anatomy Startup.blend (BodyParts3D-derived), source curve of the NORA2 upper limb pack",
+    "file": "media/model3d/ul/sets/forearm_hand.paths.json",
+    "fma": null,
+    "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+    "triangles_in_source": 0,
+    "sources": [
+     "Ardouin L, et al. Surg Radiol Anat 2010;32:719-23, PMID 20461513, doi 10.1007/s00276-010-0676-7: the dorsal proper digital artery is subcutaneous on the dorso-lateral side of the proximal phalanx, mean diameter 0.4 mm"
+    ]
+   },
+   "modifications": "closed tube of radius 0.20 mm (the pack's radius) round the pack's source curve dorsal_digital_arteries_of_hand_r (spline 4), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); re-seated (constructed from published anatomy) out of the solids it entered, by the least move that clears every solid and tube by 0.15 mm: at most 1.82 mm; cut exactly by the planes v = 0 and v = 10",
+   "moved_w_mm": 0.0,
+   "cut_fill": null,
+   "colour": "#B23A33",
+   "fibre": null,
+   "closed": true,
+   "open_edges": 0,
+   "volume_mm3": 1.26,
+   "parts": [
+    {
+     "u": [
+      -13,
+      13
+     ],
+     "v": [
+      0,
+      10
+     ]
+    }
+   ],
+   "outlines": [],
+   "anchor_cut": [
+    -5.731,
+    0.0,
+    1.442
+   ],
+   "anchor_surface": null,
+   "flags": [
+    "constructed from published anatomy",
+    "tube made by this build"
+   ],
+   "mesh": {
+    "vertices": 680,
+    "triangles": 1196,
+    "q_min": [
+     -6.67226,
+     0.0,
+     1.1505
+    ],
+    "q_step": 0.00015259021896696422,
+    "quant_error_mm": 8e-05,
+    "zero_area_before_quantisation": 0,
+    "degenerate_after_quantisation": 0,
+    "slivers_collapsed_on_the_grid": 0,
+    "collapsed_area_mm2": 0.0,
+    "largest_collapsed_mm2": 0.0,
+    "min_triangle_area_after_quantisation_mm2": 5.8e-08,
+    "welded": {
+     "welded_vertices": 600,
+     "parts": 1,
+     "triangles_kept": 1196,
+     "boundary_edges": 0,
+     "edges_used_more_than_twice": 0,
+     "same_winding_pairs": 0,
+     "faces_with_all_three_normals_opposed": 1,
+     "largest_opposed_mm2": 0.0,
+     "opposed_on_outer_surface": 0,
+     "opposed_on_cut_or_cap": 1,
+     "largest_opposed_cut_mm2": 0.0
+    },
+    "pos": 120096,
+    "index_type": "u16",
+    "idx": 124176,
+    "nrm": 131352,
+    "groups": [
+     [
+      0,
+      3360,
+      0,
+      "outer",
+      null
+     ],
+     [
+      3360,
+      114,
+      0,
+      "cut",
+      "v0"
+     ],
+     [
+      3474,
+      114,
+      0,
+      "cut",
+      "v1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dorsal_digital_vein_radial_r",
+   "name": "Dorsal digital vein, radial side of the finger (subcutaneous, back of the finger)",
+   "label": "Dorsal digital vein",
+   "show": "label",
+   "origin": "constructed",
+   "cut_group": "dvein",
+   "kind": "vein",
+   "group": "dvein",
+   "real": false,
+   "sheet": false,
+   "evidence_class": "constructed from published anatomy (adult)",
+   "number": null,
+   "layer": 3,
+   "side": "r",
+   "source": {
+    "object": "curve: dorsal_digital_veins_of_hand_r spline 4",
+    "dataset": "Z-Anatomy Startup.blend (BodyParts3D-derived), source curve of the NORA2 upper limb pack",
+    "file": "media/model3d/ul/sets/forearm_hand.paths.json",
+    "fma": null,
+    "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+    "triangles_in_source": 0,
+    "sources": [
+     "Lucas GL. J Hand Surg Am 1984;9:448-50, PMID 6725907, doi 10.1016/s0363-5023(84)80242-7: venous arcades on the dorsal and palmar surfaces of the digit; the palmar veins are smaller and do not consistently run with the artery and nerve"
+    ]
+   },
+   "modifications": "closed tube of radius 0.47 mm (the pack's radius) round the pack's source curve dorsal_digital_veins_of_hand_r (spline 4), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); re-seated (constructed from published anatomy) out of the solids it entered, by the least move that clears every solid and tube by 0.15 mm: at most 3.52 mm; cut exactly by the planes v = 0 and v = 10",
+   "moved_w_mm": 0.0,
+   "cut_fill": null,
+   "colour": "#3F5F9E",
+   "fibre": null,
+   "closed": true,
+   "open_edges": 0,
+   "volume_mm3": 11.04,
+   "parts": [
+    {
+     "u": [
+      -13,
+      13
+     ],
+     "v": [
+      0,
+      10
+     ]
+    }
+   ],
+   "outlines": [],
+   "anchor_cut": [
+    6.092,
+    0.0,
+    1.88
+   ],
+   "anchor_surface": null,
+   "flags": [
+    "constructed from published anatomy",
+    "tube made by this build"
+   ],
+   "mesh": {
+    "vertices": 683,
+    "triangles": 1190,
+    "q_min": [
+     5.62015,
+     0.0,
+     1.41097
+    ],
+    "q_step": 0.00015259021896696422,
+    "quant_error_mm": 8e-05,
+    "zero_area_before_quantisation": 0,
+    "degenerate_after_quantisation": 0,
+    "slivers_collapsed_on_the_grid": 0,
+    "collapsed_area_mm2": 0.0,
+    "largest_collapsed_mm2": 0.0,
+    "min_triangle_area_after_quantisation_mm2": 8.336e-06,
+    "welded": {
+     "welded_vertices": 597,
+     "parts": 1,
+     "triangles_kept": 1190,
+     "boundary_edges": 0,
+     "edges_used_more_than_twice": 0,
+     "same_winding_pairs": 0,
+     "faces_with_all_three_normals_opposed": 10,
+     "largest_opposed_mm2": 0.047708,
+     "opposed_on_outer_surface": 10,
+     "opposed_on_cut_or_cap": 0,
+     "largest_opposed_cut_mm2": 0.0
+    },
+    "pos": 133392,
+    "index_type": "u16",
+    "idx": 137492,
+    "nrm": 144632,
+    "groups": [
+     [
+      0,
+      3324,
+      0,
+      "outer",
+      null
+     ],
+     [
+      3324,
+      120,
+      0,
+      "cut",
+      "v0"
+     ],
+     [
+      3444,
+      126,
+      0,
+      "cut",
+      "v1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dorsal_digital_vein_ulnar_r",
+   "name": "Dorsal digital vein, ulnar side of the finger (subcutaneous, back of the finger)",
+   "label": "Dorsal digital vein",
+   "show": "label",
+   "origin": "constructed",
+   "cut_group": "dvein",
+   "kind": "vein",
+   "group": "dvein",
+   "real": false,
+   "sheet": false,
+   "evidence_class": "constructed from published anatomy (adult)",
+   "number": null,
+   "layer": 3,
+   "side": "r",
+   "source": {
+    "object": "curve: dorsal_digital_veins_of_hand_r spline 5",
+    "dataset": "Z-Anatomy Startup.blend (BodyParts3D-derived), source curve of the NORA2 upper limb pack",
+    "file": "media/model3d/ul/sets/forearm_hand.paths.json",
+    "fma": null,
+    "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+    "triangles_in_source": 0,
+    "sources": [
+     "Lucas GL. J Hand Surg Am 1984;9:448-50, PMID 6725907, doi 10.1016/s0363-5023(84)80242-7"
+    ]
+   },
+   "modifications": "closed tube of radius 0.43 mm (the pack's radius) round the pack's source curve dorsal_digital_veins_of_hand_r (spline 5), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); re-seated (constructed from published anatomy) out of the solids it entered, by the least move that clears every solid and tube by 0.15 mm: at most 0.01 mm; cut exactly by the planes v = 0 and v = 10",
+   "moved_w_mm": 0.0,
+   "cut_fill": null,
+   "colour": "#3F5F9E",
+   "fibre": null,
+   "closed": true,
+   "open_edges": 0,
+   "volume_mm3": 5.92,
+   "parts": [
+    {
+     "u": [
+      -13,
+      13
+     ],
+     "v": [
+      0,
+      10
+     ]
+    }
+   ],
+   "outlines": [],
+   "anchor_cut": [
+    -5.835,
+    0.0,
+    4.727
+   ],
+   "anchor_surface": null,
+   "flags": [
+    "constructed from published anatomy",
+    "tube made by this build"
+   ],
+   "mesh": {
+    "vertices": 680,
+    "triangles": 1196,
+    "q_min": [
+     -7.7503,
+     0.0,
+     3.21687
+    ],
+    "q_step": 0.00015259021896696422,
+    "quant_error_mm": 8e-05,
+    "zero_area_before_quantisation": 0,
+    "degenerate_after_quantisation": 0,
+    "slivers_collapsed_on_the_grid": 0,
+    "collapsed_area_mm2": 0.0,
+    "largest_collapsed_mm2": 0.0,
+    "min_triangle_area_after_quantisation_mm2": 1.665e-06,
+    "welded": {
+     "welded_vertices": 600,
+     "parts": 1,
+     "triangles_kept": 1196,
+     "boundary_edges": 0,
+     "edges_used_more_than_twice": 0,
+     "same_winding_pairs": 0,
+     "faces_with_all_three_normals_opposed": 0,
+     "largest_opposed_mm2": 0.0,
+     "opposed_on_outer_surface": 0,
+     "opposed_on_cut_or_cap": 0,
+     "largest_opposed_cut_mm2": 0.0
+    },
+    "pos": 146684,
+    "index_type": "u16",
+    "idx": 150764,
+    "nrm": 157940,
+    "groups": [
+     [
+      0,
+      3360,
+      0,
+      "outer",
+      null
+     ],
+     [
+      3360,
+      114,
+      0,
+      "cut",
+      "v0"
+     ],
+     [
+      3474,
+      114,
+      0,
+      "cut",
+      "v1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "palmar_digital_vein_ulnar_r",
+   "name": "Palmar digital vein, ulnar side of the finger (subcutaneous; smaller than the dorsal veins)",
+   "label": "Palmar digital vein",
+   "show": "label",
+   "origin": "constructed",
+   "cut_group": "pvein",
+   "kind": "vein",
+   "group": "pvein",
+   "real": false,
+   "sheet": false,
+   "evidence_class": "constructed from published anatomy (adult)",
+   "number": null,
+   "layer": 3,
+   "side": "r",
+   "source": {
+    "object": "curve: palmar_digital_veins_r spline 9",
+    "dataset": "Z-Anatomy Startup.blend (BodyParts3D-derived), source curve of the NORA2 upper limb pack",
+    "file": "media/model3d/ul/sets/forearm_hand.paths.json",
+    "fma": null,
+    "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+    "triangles_in_source": 0,
+    "sources": [
+     "Lucas GL. J Hand Surg Am 1984;9:448-50, PMID 6725907, doi 10.1016/s0363-5023(84)80242-7"
+    ]
+   },
+   "modifications": "closed tube of radius 0.35 mm (the pack's radius) round the pack's source curve palmar_digital_veins_r (spline 9), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); re-seated (constructed from published anatomy) out of the solids it entered, by the least move that clears every solid and tube by 0.15 mm: at most 0.01 mm; cut exactly by the planes v = 0 and v = 10",
+   "moved_w_mm": 0.0,
+   "cut_fill": null,
+   "colour": "#3F5F9E",
+   "fibre": null,
+   "closed": true,
+   "open_edges": 0,
+   "volume_mm3": 3.86,
+   "parts": [
+    {
+     "u": [
+      -13,
+      13
+     ],
+     "v": [
+      0,
+      10
+     ]
+    }
+   ],
+   "outlines": [],
+   "anchor_cut": [
+    -6.78,
+    0.0,
+    -0.602
+   ],
+   "anchor_surface": null,
+   "flags": [
+    "constructed from published anatomy",
+    "tube made by this build"
+   ],
+   "mesh": {
+    "vertices": 669,
+    "triangles": 1170,
+    "q_min": [
+     -8.69706,
+     0.0,
+     -2.06995
+    ],
+    "q_step": 0.00015259021896696422,
+    "quant_error_mm": 8e-05,
+    "zero_area_before_quantisation": 0,
+    "degenerate_after_quantisation": 0,
+    "slivers_collapsed_on_the_grid": 0,
+    "collapsed_area_mm2": 0.0,
+    "largest_collapsed_mm2": 0.0,
+    "min_triangle_area_after_quantisation_mm2": 5.798e-06,
+    "welded": {
+     "welded_vertices": 587,
+     "parts": 1,
+     "triangles_kept": 1170,
+     "boundary_edges": 0,
+     "edges_used_more_than_twice": 0,
+     "same_winding_pairs": 0,
+     "faces_with_all_three_normals_opposed": 1,
+     "largest_opposed_mm2": 6e-06,
+     "opposed_on_outer_surface": 0,
+     "opposed_on_cut_or_cap": 1,
+     "largest_opposed_cut_mm2": 6e-06
+    },
+    "pos": 159980,
+    "index_type": "u16",
+    "idx": 163996,
+    "nrm": 171016,
+    "groups": [
+     [
+      0,
+      3276,
+      0,
+      "outer",
+      null
+     ],
+     [
+      3276,
+      114,
+      0,
+      "cut",
+      "v0"
+     ],
+     [
+      3390,
+      120,
+      0,
+      "cut",
+      "v1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "palmar_digital_vein_radial_r",
+   "name": "Palmar digital vein, radial side of the finger (constructed from published anatomy; subcutaneous)",
+   "label": "Palmar digital vein",
+   "show": "label",
+   "origin": "constructed",
+   "cut_group": "pvein",
+   "kind": "vein",
+   "group": "pvein",
+   "real": false,
+   "sheet": false,
+   "evidence_class": "constructed from published anatomy (adult)",
+   "number": null,
+   "layer": 3,
+   "side": "r",
+   "source": {
+    "object": "curve: mirror of palmar_digital_vein_ulnar_r",
+    "dataset": "none: constructed from published anatomy",
+    "file": "media/model3d/ul/paths_ul_r.variants.json",
+    "fma": null,
+    "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+    "triangles_in_source": 0,
+    "sources": [
+     "Lucas GL. J Hand Surg Am 1984;9:448-50, PMID 6725907, doi 10.1016/s0363-5023(84)80242-7 (mirror of the ulnar vein, as for the radial palmar nerve and artery)"
+    ]
+   },
+   "modifications": "closed tube of radius 0.35 mm (the pack's radius) round mirror of palmar_digital_vein_ulnar_r about the mid-plane of the finger; then moved at most 0.26 mm to clear every solid and tube by 0.15 mm; cut exactly by the planes v = 0 and v = 10",
+   "moved_w_mm": 0.0,
+   "cut_fill": null,
+   "colour": "#3F5F9E",
+   "fibre": null,
+   "closed": true,
+   "open_edges": 0,
+   "volume_mm3": 3.88,
+   "parts": [
+    {
+     "u": [
+      -13,
+      13
+     ],
+     "v": [
+      0,
+      10
+     ]
+    }
+   ],
+   "outlines": [],
+   "anchor_cut": [
+    6.178,
+    0.0,
+    -0.602
+   ],
+   "anchor_surface": null,
+   "flags": [
+    "constructed from published anatomy",
+    "tube made by this build"
+   ],
+   "mesh": {
+    "vertices": 667,
+    "triangles": 1166,
+    "q_min": [
+     5.82706,
+     0.0,
+     -2.06995
+    ],
+    "q_step": 0.00015259021896696422,
+    "quant_error_mm": 8e-05,
+    "zero_area_before_quantisation": 0,
+    "degenerate_after_quantisation": 0,
+    "slivers_collapsed_on_the_grid": 0,
+    "collapsed_area_mm2": 0.0,
+    "largest_collapsed_mm2": 0.0,
+    "min_triangle_area_after_quantisation_mm2": 5.59e-07,
+    "welded": {
+     "welded_vertices": 585,
+     "parts": 1,
+     "triangles_kept": 1166,
+     "boundary_edges": 0,
+     "edges_used_more_than_twice": 0,
+     "same_winding_pairs": 0,
+     "faces_with_all_three_normals_opposed": 0,
+     "largest_opposed_mm2": 0.0,
+     "opposed_on_outer_surface": 0,
+     "opposed_on_cut_or_cap": 0,
+     "largest_opposed_cut_mm2": 0.0
+    },
+    "pos": 173024,
+    "index_type": "u16",
+    "idx": 177028,
+    "nrm": 184024,
+    "groups": [
+     [
+      0,
+      3264,
+      0,
+      "outer",
+      null
+     ],
+     [
+      3264,
+      114,
+      0,
+      "cut",
+      "v0"
+     ],
+     [
+      3378,
+      120,
+      0,
+      "cut",
+      "v1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fibrous_flexor_sheath_constructed_r",
+   "name": "Fibrous flexor tendon sheath (constructed from published anatomy): the annular part of the fibro-osseous tunnel over the synovial sheath, attached to the palmar margins of the proximal phalanx",
+   "label": "Fibrous flexor sheath (constructed)",
+   "show": "label",
+   "origin": "constructed",
+   "cut_group": "fsheath",
+   "kind": "ligament",
+   "group": "fsheath",
+   "real": false,
+   "sheet": false,
+   "evidence_class": "constructed from published anatomy (adult)",
+   "number": null,
+   "layer": 1,
+   "side": "r",
+   "source": {
+    "object": null,
+    "dataset": "none: constructed from published anatomy",
+    "file": null,
+    "fma": null,
+    "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+    "triangles_in_source": 0,
+    "sources": [
+     "Complete Anatomy (Elsevier), entry Fibrous sheaths of digits of hand (right), read 19 December 2026: osseoaponeurotic tunnels from the palmar fascia to the distal phalanx, annular and cruciform parts, over the synovial sheaths",
+     "Doyle JR. Anatomy of the finger flexor tendon sheath and pulley system. J Hand Surg Am 1988;13:473-84, PMID 3418049, doi 10.1016/s0363-5023(88)80082-0"
+    ]
+   },
+   "modifications": "constructed: on each slice the tissue from 0.06 mm outside the synovial sheath of the source to 0.5 mm beyond it (the convex outline of the synovial sheath and of the palmar rim of the proximal phalanx beside it), stopped 0.02 mm short of the phalanx, along the whole block: the annular fibrous sheath over the palmar side and the sides of the synovial sheath, attached to the palmar surface of the phalanx straight dorsal of the sides of the synovial sheath, with the tunnel floor between the synovial sheath and the bone",
+   "moved_w_mm": 0.0,
+   "cut_fill": null,
+   "colour": "#CFC6B6",
+   "fibre": null,
+   "closed": true,
+   "open_edges": 0,
+   "volume_mm3": 112.635,
+   "parts": [
+    {
+     "u": [
+      -13,
+      13
+     ],
+     "v": [
+      0,
+      10
+     ]
+    }
+   ],
+   "outlines": [],
+   "anchor_cut": [
+    -0.2,
+    -0.0,
+    -4.549
+   ],
+   "anchor_surface": null,
+   "flags": [
+    "constructed from published anatomy"
+   ],
+   "arc_per_slice": [
+    {
+     "v": -1.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.36,
+       -2.43
+      ],
+      [
+       -0.27,
+       -2.42
+      ]
+     ],
+     "corners": [
+      [
+       -2.17,
+       -1.17
+      ],
+      [
+       1.6,
+       -0.95
+      ]
+     ]
+    },
+    {
+     "v": 0.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.36,
+       -2.67
+      ],
+      [
+       -0.28,
+       -2.66
+      ]
+     ],
+     "corners": [
+      [
+       -2.15,
+       -1.39
+      ],
+      [
+       1.62,
+       -1.09
+      ]
+     ]
+    },
+    {
+     "v": 1.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.36,
+       -2.92
+      ],
+      [
+       -0.29,
+       -2.91
+      ]
+     ],
+     "corners": [
+      [
+       -2.14,
+       -1.61
+      ],
+      [
+       1.63,
+       -1.22
+      ]
+     ]
+    },
+    {
+     "v": 2.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.37,
+       -3.13
+      ],
+      [
+       -0.3,
+       -3.13
+      ]
+     ],
+     "corners": [
+      [
+       -2.14,
+       -1.8
+      ],
+      [
+       1.64,
+       -1.36
+      ]
+     ]
+    },
+    {
+     "v": 3.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.38,
+       -3.37
+      ],
+      [
+       -0.31,
+       -3.37
+      ]
+     ],
+     "corners": [
+      [
+       -2.13,
+       -1.94
+      ],
+      [
+       1.64,
+       -1.67
+      ]
+     ]
+    },
+    {
+     "v": 4.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.39,
+       -3.65
+      ],
+      [
+       -0.32,
+       -3.65
+      ]
+     ],
+     "corners": [
+      [
+       -2.14,
+       -2.13
+      ],
+      [
+       1.64,
+       -2.03
+      ]
+     ]
+    },
+    {
+     "v": 5.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.4,
+       -3.91
+      ],
+      [
+       -0.33,
+       -3.9
+      ]
+     ],
+     "corners": [
+      [
+       -2.14,
+       -2.5
+      ],
+      [
+       1.63,
+       -2.4
+      ]
+     ]
+    },
+    {
+     "v": 6.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.41,
+       -4.17
+      ],
+      [
+       -0.34,
+       -4.17
+      ]
+     ],
+     "corners": [
+      [
+       -2.14,
+       -2.87
+      ],
+      [
+       1.63,
+       -2.77
+      ]
+     ]
+    },
+    {
+     "v": 7.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.42,
+       -4.46
+      ],
+      [
+       -0.35,
+       -4.45
+      ]
+     ],
+     "corners": [
+      [
+       -2.15,
+       -3.24
+      ],
+      [
+       1.63,
+       -3.29
+      ]
+     ]
+    },
+    {
+     "v": 8.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.42,
+       -4.76
+      ],
+      [
+       -0.35,
+       -4.74
+      ]
+     ],
+     "corners": [
+      [
+       -2.15,
+       -3.68
+      ],
+      [
+       1.62,
+       -3.85
+      ]
+     ]
+    },
+    {
+     "v": 9.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.43,
+       -5.07
+      ],
+      [
+       -0.36,
+       -5.05
+      ]
+     ],
+     "corners": [
+      [
+       -2.16,
+       -4.22
+      ],
+      [
+       1.61,
+       -4.41
+      ]
+     ]
+    },
+    {
+     "v": 10.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.44,
+       -5.39
+      ],
+      [
+       -0.37,
+       -5.37
+      ]
+     ],
+     "corners": [
+      [
+       -2.17,
+       -4.77
+      ],
+      [
+       1.61,
+       -4.94
+      ]
+     ]
+    },
+    {
+     "v": 11.0,
+     "arc_deg": 360.0,
+     "ends": [
+      [
+       -0.44,
+       -5.73
+      ],
+      [
+       -0.37,
+       -5.71
+      ]
+     ],
+     "corners": [
+      [
+       -2.17,
+       -5.35
+      ],
+      [
+       1.6,
+       -5.46
+      ]
+     ]
+    }
+   ],
+   "mesh": {
+    "vertices": 33746,
+    "triangles": 63180,
+    "q_min": [
+     -2.62645,
+     0.0,
+     -9.87669
+    ],
+    "q_step": 0.00015259022201876739,
+    "quant_error_mm": 8e-05,
+    "zero_area_before_quantisation": 1436,
+    "degenerate_after_quantisation": 0,
+    "slivers_collapsed_on_the_grid": 2870,
+    "collapsed_area_mm2": 7e-06,
+    "largest_collapsed_mm2": 0.0,
+    "min_triangle_area_after_quantisation_mm2": 0.0,
+    "welded": {
+     "welded_vertices": 29439,
+     "parts": 1,
+     "triangles_kept": 58874,
+     "boundary_edges": 0,
+     "edges_used_more_than_twice": 0,
+     "same_winding_pairs": 0,
+     "faces_with_all_three_normals_opposed": 5,
+     "largest_opposed_mm2": 6.3e-05,
+     "opposed_on_outer_surface": 0,
+     "opposed_on_cut_or_cap": 5,
+     "largest_opposed_cut_mm2": 6.3e-05
+    },
+    "pos": 186028,
+    "index_type": "u16",
+    "idx": 388504,
+    "nrm": 767584,
+    "groups": [
+     [
+      0,
+      185244,
+      0,
+      "outer",
+      null
+     ],
+     [
+      185244,
+      2148,
+      0,
+      "cut",
+      "v0"
+     ],
+     [
+      187392,
+      2148,
+      0,
+      "cut",
+      "v1"
+     ]
+    ]
+   }
+  },
+  {
    "id": "graysons_ligament_ulnar_constructed_r",
    "name": "Grayson's ligament (constructed from published anatomy): a thin sheet on the palm side of the nerve and artery, from the edge of the flexor sheath to the dermis, ulnar side",
    "label": "Grayson's ligament (constructed)",
@@ -3775,14 +5414,14 @@
     "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
     "triangles_in_source": 0
    },
-   "modifications": "constructed: a sheet 0.3 mm thick, from the palmolateral edge of the flexor sheath, arching palmar to the palmar digital nerve (gap 0.40 mm at its closest) to the skin of the side of the finger, along the whole block; drawn continuous (Zwanenburg 2019 describes a continuous sheet-like structure in the proximal part of the finger; de-Ary-Pires 2007)",
+   "modifications": "constructed: a sheet 0.3 mm thick, from the palmolateral edge of the fibrous flexor sheath, arching palmar to the palmar digital nerve (0.34 mm from it at its closest) to the skin of the side of the finger, along the whole block; drawn continuous (Zwanenburg 2019 describes a continuous sheet-like structure in the proximal part of the finger; de-Ary-Pires 2007)",
    "moved_w_mm": 0.0,
    "cut_fill": null,
    "colour": "#E7E1D6",
    "fibre": null,
    "closed": true,
    "open_edges": 0,
-   "volume_mm3": 21.416,
+   "volume_mm3": 20.598,
    "parts": [
     {
      "u": [
@@ -3797,9 +5436,9 @@
    ],
    "outlines": [],
    "anchor_cut": [
-    -5.925,
+    -5.978,
     -0.0,
-    -5.03
+    -5.088
    ],
    "anchor_surface": null,
    "flags": [
@@ -3809,9 +5448,9 @@
     "vertices": 864,
     "triangles": 1532,
     "q_min": [
-     -8.60578,
+     -8.54268,
      0.0,
-     -9.06989
+     -9.51048
     ],
     "q_step": 0.00015259022201876798,
     "quant_error_mm": 8e-05,
@@ -3834,10 +5473,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 106936,
+    "pos": 868824,
     "index_type": "u16",
-    "idx": 112120,
-    "nrm": 121312,
+    "idx": 874008,
+    "nrm": 883200,
     "groups": [
      [
       0,
@@ -3886,14 +5525,14 @@
     "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
     "triangles_in_source": 0
    },
-   "modifications": "constructed: a sheet 0.3 mm thick, from the palmolateral edge of the flexor sheath, arching palmar to the palmar digital nerve (gap 0.40 mm at its closest) to the skin of the side of the finger, along the whole block; drawn continuous (Zwanenburg 2019 describes a continuous sheet-like structure in the proximal part of the finger; de-Ary-Pires 2007)",
+   "modifications": "constructed: a sheet 0.3 mm thick, from the palmolateral edge of the fibrous flexor sheath, arching palmar to the palmar digital nerve (0.34 mm from it at its closest) to the skin of the side of the finger, along the whole block; drawn continuous (Zwanenburg 2019 describes a continuous sheet-like structure in the proximal part of the finger; de-Ary-Pires 2007)",
    "moved_w_mm": 0.0,
    "cut_fill": null,
    "colour": "#E7E1D6",
    "fibre": null,
    "closed": true,
    "open_edges": 0,
-   "volume_mm3": 20.765,
+   "volume_mm3": 19.7,
    "parts": [
     {
      "u": [
@@ -3908,9 +5547,9 @@
    ],
    "outlines": [],
    "anchor_cut": [
-    5.366,
+    5.431,
     -0.0,
-    -4.995
+    -5.041
    ],
    "anchor_surface": null,
    "flags": [
@@ -3920,9 +5559,9 @@
     "vertices": 864,
     "triangles": 1532,
     "q_min": [
-     0.48349,
+     0.72056,
      0.0,
-     -9.34072
+     -9.82607
     ],
     "q_step": 0.00015259022201876798,
     "quant_error_mm": 8e-05,
@@ -3939,16 +5578,16 @@
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 3,
-     "faces_with_all_three_normals_opposed": 3,
-     "largest_opposed_mm2": 0.001354,
-     "opposed_on_outer_surface": 3,
+     "faces_with_all_three_normals_opposed": 0,
+     "largest_opposed_mm2": 0.0,
+     "opposed_on_outer_surface": 0,
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 123904,
+    "pos": 885792,
     "index_type": "u16",
-    "idx": 129088,
-    "nrm": 138280,
+    "idx": 890976,
+    "nrm": 900168,
     "groups": [
      [
       0,
@@ -4001,7 +5640,7 @@
    "real": false,
    "tag": "constructed from published anatomy (outline) and drawn to sourced relations, illustrative",
    "evidence_class": "illustrative layer round real adult deep contents",
-   "note": "constructed outline; thickness 0.8 mm on the back (Ruaro 2018), 1.0 mm at the sides and 1.2 mm on the palm (figure choices); the site body surface does not fit the finger skeleton here and is not used",
+   "note": "constructed outline round the real deep contents; thickness 0.8 mm on the back (Ruaro 2018), 1.0 mm at the sides and 1.2 mm on the palm (figure choices)",
    "top_interface": null,
    "bottom_interface": null,
    "closed": true,
@@ -4012,18 +5651,18 @@
     "vertices": 6480,
     "triangles": 11040,
     "q_min": [
-     -10.94408,
+     -11.0366,
      0.01,
      -11.85782
     ],
-    "q_step": 0.0003368895950447463,
+    "q_step": 0.00034212259114714246,
     "quant_error_mm": 0.00017,
     "zero_area_before_quantisation": 0,
     "degenerate_after_quantisation": 0,
     "slivers_collapsed_on_the_grid": 0,
     "collapsed_area_mm2": 0.0,
     "largest_collapsed_mm2": 0.0,
-    "min_triangle_area_after_quantisation_mm2": 2.8033e-05,
+    "min_triangle_area_after_quantisation_mm2": 2.399e-06,
     "welded": {
      "welded_vertices": 5520,
      "parts": 1,
@@ -4031,16 +5670,16 @@
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
-     "faces_with_all_three_normals_opposed": 7,
-     "largest_opposed_mm2": 0.000521,
+     "faces_with_all_three_normals_opposed": 6,
+     "largest_opposed_mm2": 0.000254,
      "opposed_on_outer_surface": 0,
-     "opposed_on_cut_or_cap": 7,
-     "largest_opposed_cut_mm2": 0.000521
+     "opposed_on_cut_or_cap": 6,
+     "largest_opposed_cut_mm2": 0.000254
     },
-    "pos": 140872,
+    "pos": 902760,
     "index_type": "u16",
-    "idx": 179752,
-    "nrm": 245992,
+    "idx": 941640,
+    "nrm": 1007880,
     "groups": [
      [
       0,
@@ -4106,38 +5745,38 @@
    "wall_recess_mm": 0.01,
    "anchor_surface": null,
    "mesh": {
-    "vertices": 2197,
-    "triangles": 3414,
+    "vertices": 2193,
+    "triangles": 3410,
     "q_min": [
-     -9.64363,
+     -9.8217,
      0.01,
      1.0
     ],
-    "q_step": 0.00030273944135013315,
+    "q_step": 0.0003091360776653501,
     "quant_error_mm": 0.00015,
     "zero_area_before_quantisation": 0,
     "degenerate_after_quantisation": 0,
-    "slivers_collapsed_on_the_grid": 0,
-    "collapsed_area_mm2": 0.0,
-    "largest_collapsed_mm2": 0.0,
-    "min_triangle_area_after_quantisation_mm2": 2.392e-06,
+    "slivers_collapsed_on_the_grid": 2,
+    "collapsed_area_mm2": 2e-06,
+    "largest_collapsed_mm2": 1e-06,
+    "min_triangle_area_after_quantisation_mm2": 0.0,
     "welded": {
-     "welded_vertices": 1709,
+     "welded_vertices": 1706,
      "parts": 1,
-     "triangles_kept": 3414,
+     "triangles_kept": 3408,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
-     "faces_with_all_three_normals_opposed": 4,
-     "largest_opposed_mm2": 5.3e-05,
+     "faces_with_all_three_normals_opposed": 2,
+     "largest_opposed_mm2": 4.3e-05,
      "opposed_on_outer_surface": 0,
-     "opposed_on_cut_or_cap": 4,
-     "largest_opposed_cut_mm2": 5.3e-05
+     "opposed_on_cut_or_cap": 2,
+     "largest_opposed_cut_mm2": 4.3e-05
     },
-    "pos": 265432,
+    "pos": 1027320,
     "index_type": "u16",
-    "idx": 278616,
-    "nrm": 299100,
+    "idx": 1040480,
+    "nrm": 1060940,
     "groups": [
      [
       0,
@@ -4148,20 +5787,20 @@
      ],
      [
       726,
-      444,
+      438,
       0,
       "cut",
       "v1"
      ],
      [
-      1170,
-      690,
+      1164,
+      684,
       0,
       "edge",
       null
      ],
      [
-      1860,
+      1848,
       8382,
       0,
       "top",
@@ -4203,25 +5842,25 @@
    "wall_recess_mm": 0.01,
    "anchor_surface": null,
    "mesh": {
-    "vertices": 1979,
-    "triangles": 3026,
+    "vertices": 1975,
+    "triangles": 3022,
     "q_min": [
-     -9.92815,
+     -10.01777,
      0.01,
      -10.65974
     ],
-    "q_step": 0.00030519774796997014,
-    "quant_error_mm": 0.00015,
+    "q_step": 0.00031023136895088124,
+    "quant_error_mm": 0.00016,
     "zero_area_before_quantisation": 0,
     "degenerate_after_quantisation": 0,
-    "slivers_collapsed_on_the_grid": 2,
-    "collapsed_area_mm2": 5.5e-05,
-    "largest_collapsed_mm2": 5.4e-05,
-    "min_triangle_area_after_quantisation_mm2": 0.0,
+    "slivers_collapsed_on_the_grid": 0,
+    "collapsed_area_mm2": 0.0,
+    "largest_collapsed_mm2": 0.0,
+    "min_triangle_area_after_quantisation_mm2": 9.143e-06,
     "welded": {
-     "welded_vertices": 1514,
+     "welded_vertices": 1513,
      "parts": 1,
-     "triangles_kept": 3024,
+     "triangles_kept": 3022,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
@@ -4231,10 +5870,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 305692,
+    "pos": 1067520,
     "index_type": "u16",
-    "idx": 317568,
-    "nrm": 335724,
+    "idx": 1079372,
+    "nrm": 1097504,
     "groups": [
      [
       0,
@@ -4245,20 +5884,20 @@
      ],
      [
       642,
-      456,
+      450,
       0,
       "cut",
       "v1"
      ],
      [
-      1098,
-      690,
+      1092,
+      684,
       0,
       "edge",
       null
      ],
      [
-      1788,
+      1776,
       7290,
       0,
       "top",
@@ -4294,7 +5933,7 @@
  "figure": {
   "about": "Figure words for this block, copied at build time from docs/nora2-ai/cutaway/defs-ul-cut-17-digital-block.json. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
   "source": "docs/nora2-ai/cutaway/defs-ul-cut-17-digital-block.json",
-  "source_sha256_16": "ad4367edf4d7014b",
+  "source_sha256_16": "a1e77c4b3a90b675",
   "blocks": [
    {
     "id": "ul-cut-17-digital-block",
@@ -4306,7 +5945,7 @@
     "buildable": true,
     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
     "patient_still": {
-     "position": "Not stated in the sources [DEF]. The model is not posed: its arm hangs at the side with the forearm close to supinated.",
+     "position": "Not stated in the sources [DEF]. The picture shows the right hand from the back.",
      "caption": "Adult model, right hand seen from the back; needles at the sides of the base of the middle finger. Illustrative.",
      "needles": {
       "site": "Skin entry on the back of the finger at the side of its base, into the web space, on each side [DEF]",
@@ -4330,7 +5969,7 @@
        "PAGE",
        "ruaro2018"
       ],
-      "note": "constructed outline of the finger (the model's body surface does not fit the finger skeleton here); 0.8 mm on the back (dermis 0.7 mm [ruaro2018]), 1.0 mm at the sides, 1.2 mm on the palm (figure choices)",
+      "note": "constructed outline of the finger round the real deep contents; 0.8 mm on the back (dermis 0.7 mm [ruaro2018]), 1.0 mm at the sides, 1.2 mm on the palm (figure choices)",
       "show": "label",
       "data_name": "skin"
      },
@@ -4351,11 +5990,24 @@
       "in_data": true,
       "src": [
        "PAGE",
-       "R16"
+       "R16",
+       "CA"
       ],
-      "note": "one on each side of the back of the finger: tubes of radius 0.35 mm (illustrative) round the pack's curated centre lines (dorsal digital branches of the superficial radial nerve in this model; the ulnar side of the middle finger may be supplied by the dorsal branch of the ulnar nerve [PAGE, R16])",
+      "note": "one on each side of the back of the finger: tubes of radius 0.35 mm (illustrative) round curated centre lines of the adult model; the radial one from the superficial radial nerve, the ulnar one usually from the dorsal branch of the ulnar nerve (the superficial radial nerve may supply it instead) [CA, PAGE, R16]",
       "show": "label",
       "data_name": "dorsal_digital_nerve_radial_r dorsal_digital_nerve_ulnar_r"
+     },
+     {
+      "name": "Dorsal digital artery and vein",
+      "kind": "vessel",
+      "in_data": true,
+      "src": [
+       "ardouin2010",
+       "lucas1984"
+      ],
+      "note": "subcutaneous on the back and dorsolateral side of the proximal phalanx: the dorsal digital arteries (radius 0.2 mm, diameter 0.4 mm [ardouin2010]) re-seated from the source curves into the subcutaneous tissue (constructed from published anatomy); the dorsal digital veins round source curves of the adult model, the radial one re-seated over the lumbrical tendon [lucas1984]",
+      "show": "label",
+      "data_name": "dorsal_digital_artery_radial_r dorsal_digital_artery_ulnar_r dorsal_digital_vein_radial_r dorsal_digital_vein_ulnar_r"
      },
      {
       "name": "Extensor mechanism",
@@ -4368,17 +6020,6 @@
       "note": "the extensor digitorum tendon over the back of the phalanx (its central part), with the second lumbrical tendon joining it on the radial side; real geometry, tendon look",
       "show": "label",
       "data_name": "extensor_digitorum_r lumbrical_muscles_of_hand_r"
-     },
-     {
-      "name": "Cleland's ligaments",
-      "kind": "ligament",
-      "in_data": false,
-      "src": [
-       "R18",
-       "R19"
-      ],
-      "note": "NOT DRAWN: fibrous bands dorsal to each neurovascular bundle, from the side of the phalanx and the joints to the skin; the sources read place them mainly at the joints and along the proximal phalanx, and their presence at this level was not settled (question for Dr Mohanraj)",
-      "show": "key"
      },
      {
       "name": "Proximal phalanx",
@@ -4399,9 +6040,11 @@
       "src": [
        "PAGE",
        "R16",
-       "guillemin2024"
+       "R17",
+       "guillemin2024",
+       "CA"
       ],
-      "note": "beside the flexor sheath, palmar to the artery, about 3 mm under the skin (2.5 to 3.5 mm on the phalanges [guillemin2024]); ulnar side: tube of radius 0.7 mm (illustrative) round the pack's curated centre line; radial side: constructed from published anatomy (mirror of the ulnar side), because the pack places the radial artery palmar to the nerve",
+      "note": "beside the flexor sheath, palmar and nearer the sheath than the artery [gray1918], about 3 mm under the skin (2.5 to 3.5 mm on the phalanges [guillemin2024]); ulnar side: tube of radius 0.7 mm (illustrative) round a curated centre line; radial side: constructed from published anatomy (mirror of the ulnar side). Each gives a dorsal branch to the skin over the back of the middle and distal phalanges [CA, R17]",
       "show": "label",
       "data_name": "palmar_digital_nerve_ulnar_r palmar_digital_nerve_radial_r"
      },
@@ -4414,7 +6057,7 @@
        "R17",
        "gray1918"
       ],
-      "note": "with the nerve beside the sheath, dorsal to it [gray1918]; ulnar side: tube at the pack's radius round its curated centre line; radial side constructed (mirror)",
+      "note": "with the nerve beside the sheath, dorsal and lateral to it [gray1918]; ulnar side: tube round a curated centre line; radial side constructed (mirror)",
       "show": "label",
       "data_name": "palmar_digital_artery_ulnar_r palmar_digital_artery_radial_r"
      },
@@ -4431,6 +6074,18 @@
       "data_name": "graysons_ligament_radial_constructed_r graysons_ligament_ulnar_constructed_r"
      },
      {
+      "name": "Fibrous flexor sheath",
+      "kind": "ligament",
+      "in_data": false,
+      "src": [
+       "CA",
+       "doyle1988"
+      ],
+      "note": "constructed from published anatomy: the fibrous (annular) part of the fibro-osseous tunnel over the synovial sheath and the flexor tendons, attached to the palmar surface of the proximal phalanx; thickness 0.4 mm (figure choice)",
+      "show": "label",
+      "data_name": "fibrous_flexor_sheath_constructed_r"
+     },
+     {
       "name": "Flexor tendon sheath",
       "kind": "sheath",
       "in_data": true,
@@ -4438,7 +6093,7 @@
        "R5",
        "R14"
       ],
-      "note": "the source's synovial sheath of the digit round the flexor tendons; the fibrous (annular) part over it is not a separate object in the source",
+      "note": "the synovial sheath of the flexor tendons (real geometry), inside the fibrous flexor sheath",
       "show": "label",
       "data_name": "synovial_sheaths_of_digits_of_hand_r"
      },
@@ -4453,6 +6108,17 @@
       "note": "flexor digitorum superficialis (palmar) and profundus (next to the bone) tendons to the middle finger; real geometry, tendon look",
       "show": "label",
       "data_name": "humero_ulnar_head_of_flexor_digitorum_superficialis_r flexor_digitorum_profundus_r"
+     },
+     {
+      "name": "Palmar digital vein",
+      "kind": "vein",
+      "in_data": true,
+      "src": [
+       "lucas1984"
+      ],
+      "note": "small subcutaneous veins at the sides of the finger, smaller than the dorsal veins and not consistently with the nerve and artery [lucas1984]; ulnar side round a source curve of the adult model (radius 0.35 mm, illustrative); radial side constructed (mirror)",
+      "show": "label",
+      "data_name": "palmar_digital_vein_ulnar_r palmar_digital_vein_radial_r"
      },
      {
       "name": "Palmar subcutaneous fat",
@@ -4487,7 +6153,7 @@
        "Skin of the back of the finger",
        "Subcutaneous tissue of the back of the finger"
       ],
-      "endpoint": "First a little under the dorsal skin for the dorsal digital nerve, then advanced beside the phalanx towards the palm to lie near the palmar digital nerve (the usual description; the trials define the block only as a dorsal injection into each web space) [R2]. In this model the tip lies in the subcutaneous tissue at the side of the finger, 0.75 mm from the nerve on its dorsal and medial side; entry, angle and depth are figure choices.",
+      "endpoint": "First a little under the dorsal skin for the dorsal digital nerve, then advanced beside the phalanx towards the palm to lie near the palmar digital nerve (the usual description; the trials define the block only as a dorsal injection into each web space) [R2]. The tip lies in the subcutaneous tissue at the side of the finger, 0.75 mm from the nerve on its dorsal and medial side; entry, angle and depth are figure choices.",
       "src": [
        "R2",
        "DEF"
@@ -4529,7 +6195,7 @@
     "danger": [
      {
       "name": "Palmar digital artery",
-      "where": "runs with the palmar nerve at the side of the sheath: aspirate and inject slowly",
+      "where": "runs with the palmar nerve at the side of the sheath, and small digital veins lie beside the path of the needle: aspirate and inject slowly",
       "src": [
        "R17",
        "PAGE"
@@ -4547,11 +6213,6 @@
      "Depths",
      "How the volume is split between the dorsal and palmar deposits"
     ],
-    "geometry_gaps": [
-     "The model's body surface does not fit the finger skeleton here: the finger's skin and subcutaneous tissue are constructed.",
-     "The model's radial palmar digital artery runs palmar to the nerve: the radial pair is constructed as a mirror of the ulnar pair.",
-     "No source object for Cleland's or Grayson's ligaments, the annular pulleys, the interosseous parts of the extensor mechanism or the dorsal branch of the palmar digital nerve."
-    ],
     "definition_id": "digital-traditional-dorsal",
     "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
     "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json",
@@ -4562,21 +6223,29 @@
      "dnerve": "tubes round the curated centre lines (radius 0.35 mm, illustrative)",
      "pnerve": "ulnar side: tube round the curated centre line (radius 0.7 mm, illustrative); radial side constructed (mirror)",
      "part": "ulnar side: tube at the pack's radius; radial side constructed (mirror)",
-     "grayson": "constructed from published anatomy"
+     "grayson": "constructed from published anatomy",
+     "dvessel": "dorsal digital arteries constructed (re-seated in the subcutaneous tissue); dorsal digital veins round source curves",
+     "pvein": "ulnar side round a source curve; radial side constructed (mirror)",
+     "fsheath": "constructed from published anatomy"
     },
     "labels": {
      "picture": [
       "Skin",
       "Subcutaneous tissue, back of the finger",
-      "Dorsal digital nerve",
+      "Dorsal digital nerve (superficial radial nerve)",
+      "Dorsal digital nerve (usually dorsal branch of the ulnar nerve)",
+      "Dorsal digital artery",
+      "Dorsal digital vein",
       "Extensor tendon",
       "Lumbrical tendon",
       "Proximal phalanx",
+      "Fibrous flexor sheath (constructed)",
       "Flexor tendon sheath",
       "Flexor digitorum superficialis tendon",
       "Flexor digitorum profundus tendon",
       "Palmar digital nerve",
       "Palmar digital artery",
+      "Palmar digital vein",
       "Grayson's ligament (constructed)",
       "Palmar subcutaneous fat",
       "Step 1: radial side of the finger",
@@ -4593,7 +6262,7 @@
       "Step 1: radial side of the finger",
       "Local anaesthetic round the palmar digital nerve"
      ],
-     "constructed_note": "the radial palmar nerve and artery are constructed (key, data and tour say so); the picture names each structure once, as for a pair; Grayson's ligament carries \"(constructed)\" on the picture"
+     "constructed_note": "the radial palmar nerve, artery and vein, the dorsal digital arteries, the fibrous flexor sheath and Grayson's ligament are constructed (key, data and tour say so)"
     },
     "tour": [
      {
@@ -4617,14 +6286,24 @@
      {
       "n": 3,
       "adds": "Dorsal digital nerve",
-      "caption": "A small dorsal digital nerve on each side of the back of the finger, from the superficial radial nerve or the dorsal branch of the ulnar nerve. It supplies the back of the finger near its base.",
+      "caption": "A small dorsal digital nerve on each side of the back of the finger: on the radial side from the superficial radial nerve; on the ulnar side of the middle finger usually from the dorsal branch of the ulnar nerve, which supplies the back of the medial two and a half fingers. They supply the back of the finger over the proximal and middle phalanges.",
       "cite": [
        "PAGE",
-       "R16"
+       "R16",
+       "CA"
       ]
      },
      {
       "n": 4,
+      "adds": "Dorsal digital artery and Dorsal digital vein",
+      "caption": "With them, under the skin of the back of the finger, small dorsal digital arteries on the dorsolateral sides of the phalanx (constructed from published anatomy) and the larger dorsal digital veins.",
+      "cite": [
+       "ardouin2010",
+       "lucas1984"
+      ]
+     },
+     {
+      "n": 5,
       "adds": "Extensor mechanism",
       "caption": "The extensor tendon over the back of the phalanx, the central part of the extensor mechanism; the lumbrical tendon joins it on the radial side.",
       "cite": [
@@ -4633,7 +6312,7 @@
       ]
      },
      {
-      "n": 5,
+      "n": 6,
       "adds": "Proximal phalanx",
       "caption": "The base of the proximal phalanx, cut. The needle passes beside it, not into it.",
       "cite": [
@@ -4642,16 +6321,18 @@
       ]
      },
      {
-      "n": 6,
+      "n": 7,
       "adds": "Flexor tendon sheath",
-      "caption": "The flexor tendon sheath on the palm side of the bone.",
+      "caption": "The flexor tendon sheath on the palm side of the bone: the synovial sheath, wrapped in the fibrous flexor sheath (constructed from published anatomy), a fibro-osseous tunnel attached to the palmar surface of the phalanx.",
       "cite": [
        "R5",
-       "R14"
+       "R14",
+       "CA",
+       "doyle1988"
       ]
      },
      {
-      "n": 7,
+      "n": 8,
       "adds": "Long flexor tendons",
       "caption": "Inside it the two long flexor tendons: flexor digitorum superficialis on the palm side and flexor digitorum profundus next to the bone.",
       "cite": [
@@ -4660,27 +6341,37 @@
       ]
      },
      {
-      "n": 8,
+      "n": 9,
       "adds": "Palmar neurovascular bundle",
-      "caption": "On each side the palmar digital nerve runs with the palmar digital artery beside the flexor sheath, the nerve palmar to the artery. Here the nerves lie about 3 mm under the skin. The radial pair is constructed from published anatomy.",
+      "caption": "On each side the palmar digital nerve runs with the palmar digital artery beside the flexor sheath, the nerve palmar to the artery and nearer the sheath. Here the nerves lie about 3 mm under the skin. Each palmar digital nerve also sends a dorsal branch to the skin over the back of the middle and distal phalanges. The radial pair is constructed from published anatomy.",
       "cite": [
        "PAGE",
        "R16",
+       "R17",
        "gray1918",
-       "guillemin2024"
+       "guillemin2024",
+       "CA"
       ]
      },
      {
-      "n": 9,
+      "n": 10,
       "adds": "Grayson's ligament",
-      "caption": "Grayson's ligament (constructed): a thin sheet from the flexor sheath to the skin, palmar to the nerve and artery. Cleland's ligaments, on the back of the bundle, are not drawn.",
+      "caption": "Grayson's ligament (constructed): a thin sheet from the flexor sheath to the skin, palmar to the nerve and artery.",
       "cite": [
        "R18",
        "R20"
       ]
      },
      {
-      "n": 10,
+      "n": 11,
+      "adds": "Palmar digital vein",
+      "caption": "Small palmar digital veins in the subcutaneous tissue at the sides of the finger, smaller than the dorsal veins; their course does not consistently follow the nerve and artery. The radial one is constructed from published anatomy.",
+      "cite": [
+       "lucas1984"
+      ]
+     },
+     {
+      "n": 12,
       "adds": "Palmar subcutaneous fat",
       "caption": "The subcutaneous fat of the palm side, round the palmar nerves and arteries.",
       "cite": [
@@ -4689,7 +6380,7 @@
       ]
      },
      {
-      "n": 11,
+      "n": 13,
       "adds": "Needle, tip in Skin of the back of the finger",
       "caption": "Step 1, the radial side: the needle enters the skin at the side of the back of the finger, at its base, into the web space.",
       "cite": [
@@ -4698,7 +6389,7 @@
       ]
      },
      {
-      "n": 12,
+      "n": 14,
       "adds": "Needle, tip in Subcutaneous tissue of the back of the finger",
       "caption": "First a little local anaesthetic just under the dorsal skin, for the dorsal digital nerve.",
       "cite": [
@@ -4707,9 +6398,9 @@
       ]
      },
      {
-      "n": 13,
+      "n": 15,
       "adds": "Needle at its endpoint",
-      "caption": "Then the needle is advanced beside the phalanx towards the palm, to lie beside the palmar digital nerve. Aspirate and inject slowly: the palmar digital artery runs with the nerve.",
+      "caption": "Then the needle is advanced beside the phalanx towards the palm, to lie beside the palmar digital nerve. Aspirate and inject slowly: the palmar digital artery runs with the nerve, and small veins lie close to the path.",
       "cite": [
        "R2",
        "PAGE",
@@ -4717,7 +6408,7 @@
       ]
      },
      {
-      "n": 14,
+      "n": 16,
       "adds": "Local anaesthetic",
       "caption": "Local anaesthetic under the dorsal skin round the dorsal digital nerve, and round the palmar digital nerve and artery beside the sheath. Spread is illustrative; no volume is shown.",
       "cite": [
@@ -4726,7 +6417,7 @@
       ]
      },
      {
-      "n": 15,
+      "n": 17,
       "adds": "Whole block, free turning",
       "caption": "Step 2 repeats this on the ulnar side of the finger; its needle shows when the guide is closed. The trials define the block only as a dorsal injection into each web space.",
       "cite": [
@@ -4735,12 +6426,12 @@
       ]
      }
     ],
-    "tour_note": "The engine's guided tour follows the first needle (Step 1, the radial side) and its local anaesthetic; Step 2, on the ulnar side, shows with the whole block when the guide is closed. Step words are matched by the engine against the labels and names: \"Extensor mechanism\" brings in the extensor and lumbrical tendons, \"Long flexor tendons\" both flexor tendons, \"Palmar neurovascular bundle\" the palmar nerves and arteries of both sides.",
+    "tour_note": "The engine's guided tour follows the first needle (Step 1, the radial side) and its local anaesthetic; Step 2, on the ulnar side, shows with the whole block when the guide is closed. Step words are matched by the engine against the labels and names: \"Extensor mechanism\" brings in the extensor and lumbrical tendons, \"Long flexor tendons\" both flexor tendons, \"Palmar neurovascular bundle\" the palmar nerves and arteries of both sides. \"Dorsal digital artery and Dorsal digital vein\" brings in the dorsal vessels; \"Flexor tendon sheath\" brings in the synovial and the fibrous sheath.",
     "key": [
-     "Real (adult model, cut by the block): the proximal phalanx, the extensor and lumbrical tendons, the flexor tendon sheath and the two flexor tendons. The ulnar palmar digital nerve and artery and both dorsal digital nerves are tubes round the model's curated centre lines (nerve sizes illustrative).",
-     "Constructed from published anatomy: the outline of the finger (skin and subcutaneous tissue), with the palmar nerves about 3 mm under the skin (Guillemin 2024); the radial palmar digital nerve and artery (mirror of the ulnar pair; the model places that artery palmar to the nerve); Grayson's ligaments (de-Ary-Pires 2007, Zwanenburg 2019).",
-     "Not drawn: Cleland's ligaments, the fibrous (annular) flexor sheath, the interosseous parts of the extensor mechanism, the dorsal branch of the palmar digital nerve, the dorsal digital arteries and the veins.",
-     "Drawn (illustrative): skin thickness, subcutaneous tissue, the needles, the local anaesthetic. The needles are drawn thicker than a fine needle so that they can be seen.",
+     "Real (adult model, cut by the block): the proximal phalanx, the extensor and lumbrical tendons, the synovial flexor tendon sheath and the two flexor tendons. The ulnar palmar digital nerve, artery and vein, both dorsal digital nerves and the dorsal digital veins are tubes round centre lines of the adult model (sizes illustrative).",
+     "Constructed from published anatomy: the outline of the finger (skin and subcutaneous tissue), with the palmar nerves about 3 mm under the skin (Guillemin 2024); the radial palmar digital nerve, artery and vein (mirror of the ulnar side); the dorsal digital arteries, seated in the subcutaneous tissue (Ardouin 2010); the radial dorsal digital vein, seated over the lumbrical tendon (Lucas 1984); the fibrous flexor sheath (Doyle 1988); Grayson's ligaments (de-Ary-Pires 2007, Zwanenburg 2019).",
+     "Each palmar digital nerve gives a dorsal branch to the skin over the back of the middle and distal phalanges (Complete Anatomy; Wolf-Mandroux 2020).",
+     "Drawn (illustrative): skin thickness, subcutaneous tissue, the needles (a 22 gauge shaft), the local anaesthetic.",
      "Tendon fibre lines are illustrative."
     ],
     "orientation": {
@@ -4759,13 +6450,16 @@
      "real": [
       "proximal phalanx (cut)",
       "extensor digitorum tendon and second lumbrical tendon (tendon look)",
-      "flexor tendon sheath (synovial sheath of the source)",
+      "synovial flexor tendon sheath",
       "flexor digitorum superficialis and profundus tendons (tendon look)",
-      "ulnar palmar digital nerve and artery, both dorsal digital nerves (tubes round the curated centre lines)"
+      "ulnar palmar digital nerve, artery and vein, both dorsal digital nerves, the ulnar dorsal digital vein (tubes round centre lines of the adult model)"
      ],
      "constructed": [
       "outline of the finger: skin and subcutaneous tissue",
-      "radial palmar digital nerve and artery",
+      "radial palmar digital nerve, artery and vein",
+      "dorsal digital arteries (re-seated)",
+      "radial dorsal digital vein (re-seated)",
+      "fibrous flexor sheath",
       "Grayson's ligaments"
      ],
      "drawn": [
@@ -4774,16 +6468,15 @@
       "skin thickness"
      ],
      "held": [
-      "the source's radial palmar digital nerve and artery curves (relation reversed)",
-      "dorsal fascia of the hand and palmar aponeurosis sheets (hand-wide in the source)",
-      "dorsal digital arteries and veins, palmar digital veins (not named by the definition; the radial dorsal vein runs into the lumbrical tendon in this model)"
+      "the source's radial palmar digital nerve and artery curves",
+      "dorsal fascia of the hand and palmar aponeurosis sheets (hand-wide in the source)"
      ]
     },
     "constructed": [
      {
       "name": "Outline of the finger (skin and subcutaneous tissue)",
       "tag": "constructed from published anatomy",
-      "description": "The model's body surface does not fit the finger skeleton at this level (it lies 12 mm or more from the bones), so the skin is built round the real deep contents: their convex outline, widened by 2.0 mm over the back, 2.2 mm at the sides and 2.8 mm over the palm, rounded; skin 0.8 mm on the back, 1.0 at the sides, 1.2 on the palm. The margins put the palmar digital nerves 2.7 to 3.1 mm under the skin.",
+      "description": "The skin is built round the real deep contents: their convex outline, widened by 2.0 mm over the back, 2.2 mm at the sides and 2.8 mm over the palm, rounded; skin 0.8 mm on the back, 1.0 at the sides, 1.2 on the palm. The margins put the palmar digital nerves 2.7 to 3.1 mm under the skin.",
       "sources": [
        "Guillemin PC, et al. Diagnostics (Basel) 2024;14:1230, doi 10.3390/diagnostics14121230 (digital nerves 2.5 to 3.5 mm under the skin on the phalanges)",
        "Ruaro B, et al. Microvasc Res 2018;115:28-33, doi 10.1016/j.mvr.2017.08.004 (dermis on the back of the middle finger, median 0.7 mm)"
@@ -4792,7 +6485,7 @@
      {
       "name": "Palmar digital nerve and artery, radial side",
       "tag": "constructed from published anatomy",
-      "description": "The ulnar pair mirrored about the mid-plane of the finger. The model's own radial pair is held: its artery runs palmar to the nerve, whereas the nerve lies palmar (superficial) to the artery, both beside the flexor sheath.",
+      "description": "The ulnar pair mirrored about the mid-plane of the finger. The nerve lies palmar (superficial) to the artery and nearer the sheath, both beside the flexor sheath.",
       "sources": [
        "Gray H. Anatomy of the Human Body, 1918 (digital nerves superficial to the arteries)",
        "Bas H, Kleinert JM. J Hand Surg Am 1999;24:1171-84 (page reference 16)",
@@ -4806,6 +6499,39 @@
       "sources": [
        "de-Ary-Pires B, et al. Clin Anat 2007;20:68-76, doi 10.1002/ca.20241",
        "Zwanenburg RL, et al. J Hand Surg Am 2019;44:341.e1-6, doi 10.1016/j.jhsa.2018.07.002"
+      ]
+     },
+     {
+      "name": "Fibrous flexor sheath",
+      "tag": "constructed from published anatomy",
+      "description": "On each slice the tissue from 0.06 mm outside the synovial sheath and the two flexor tendons to 0.46 mm beyond them, wrapping their palmar side and sides and running to the palmar surface of the proximal phalanx straight dorsal of the sides of the synovial sheath, stopped 0.06 mm short of the bone; it fills the tunnel floor between the synovial sheath and the bone. Thickness illustrative.",
+      "sources": [
+       "Complete Anatomy (Elsevier), Fibrous sheaths of digits of hand, read 19 December 2026",
+       "Doyle JR. J Hand Surg Am 1988;13:473-84, PMID 3418049, doi 10.1016/s0363-5023(88)80082-0"
+      ]
+     },
+     {
+      "name": "Dorsal digital arteries",
+      "tag": "constructed from published anatomy",
+      "description": "The adult model's dorsal digital artery curves, re-seated by the least move (1.8 mm at most) that brings them out of the proximal phalanx into the subcutaneous tissue on its dorsolateral side, 0.15 mm clear of every solid and tube; radius 0.2 mm.",
+      "sources": [
+       "Ardouin L, et al. Surg Radiol Anat 2010;32:719-23, PMID 20461513, doi 10.1007/s00276-010-0676-7"
+      ]
+     },
+     {
+      "name": "Radial dorsal digital vein",
+      "tag": "constructed from published anatomy",
+      "description": "The adult model's vein curve, re-seated by the least move that brings it out of the lumbrical tendon into the subcutaneous tissue over it (3.5 mm at most, at the proximal face of the block, where it runs obliquely across the back of the finger).",
+      "sources": [
+       "Lucas GL. J Hand Surg Am 1984;9:448-50, PMID 6725907, doi 10.1016/s0363-5023(84)80242-7"
+      ]
+     },
+     {
+      "name": "Palmar digital vein, radial side",
+      "tag": "constructed from published anatomy",
+      "description": "The ulnar palmar digital vein mirrored about the mid-plane of the finger, as for the radial palmar nerve and artery, then moved at most 0.26 mm to clear the other structures.",
+      "sources": [
+       "Lucas GL. J Hand Surg Am 1984;9:448-50, PMID 6725907, doi 10.1016/s0363-5023(84)80242-7"
       ]
      }
     ]
@@ -4821,17 +6547,21 @@
    "R7": "Low CK, et al. J Hand Surg Am 1997;22:897-900 (page reference 7)",
    "R14": "Sarhadi NS, Shaw-Dunn J. J Hand Surg Br 1998;23:490-3 (page reference 14)",
    "R16": "Bas H, Kleinert JM. J Hand Surg Am 1999;24:1171-84 (page reference 16)",
-   "R17": "Wolf-Mandroux A, et al. Hand Surg Rehabil 2020;39:431-6 (page reference 17)",
+   "R17": "Wolf-Mandroux A, et al. Hand Surg Rehabil 2020;39:431-6 (page reference 17), PMID 32408007, doi 10.1016/j.hansur.2020.03.008",
    "R18": "de-Ary-Pires B, et al. Clin Anat 2007;20:68-76 (page reference 18)",
    "R19": "Zwanenburg RL, et al. J Hand Surg Eur Vol 2014;39:482-90 (page reference 19)",
    "R20": "Zwanenburg RL, et al. J Hand Surg Am 2019;44:341.e1-6 (page reference 20)",
    "guillemin2024": "Guillemin PC, et al. Diagnostics (Basel) 2024;14:1230, doi 10.3390/diagnostics14121230",
    "ruaro2018": "Ruaro B, et al. Microvasc Res 2018;115:28-33, doi 10.1016/j.mvr.2017.08.004",
    "gray1918": "Gray H. Anatomy of the Human Body, 20th edition, 1918 (public domain)",
-   "MODEL": "Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP): the NORA2 upper limb pack"
+   "MODEL": "Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP): the NORA2 upper limb pack",
+   "CA": "Complete Anatomy (Elsevier), entries read 19 December 2026 (reference for facts only)",
+   "doyle1988": "Doyle JR. J Hand Surg Am 1988;13:473-84, PMID 3418049, doi 10.1016/s0363-5023(88)80082-0",
+   "ardouin2010": "Ardouin L, et al. Surg Radiol Anat 2010;32:719-23, PMID 20461513, doi 10.1007/s00276-010-0676-7",
+   "lucas1984": "Lucas GL. J Hand Surg Am 1984;9:448-50, PMID 6725907, doi 10.1016/s0363-5023(84)80242-7"
   },
   "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult hand surface for the still picture: the site atlas skin (BodyParts3D-derived).",
   "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
-  "written": "2026-12-11"
+  "written": "2026-12-19"
  }
 }

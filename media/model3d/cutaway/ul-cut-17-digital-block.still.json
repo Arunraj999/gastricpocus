@@ -1,0 +1,29 @@
+{
+ "box": [
+  0.3981,
+  0.4922,
+  0.2052,
+  0.2122
+ ],
+ "image": "media/figs/cutaway/ul-cut-17-digital-block-still.jpg",
+ "web_level_mm_from_landmark_along_the_finger": 37.6,
+ "fingertip_mm": 88.6,
+ "finger_centre_site": [
+  -272.8,
+  -156.379,
+  696.385
+ ],
+ "entries_site": [
+  [
+   -281.341,
+   -151.536,
+   694.581
+  ],
+  [
+   -264.483,
+   -152.864,
+   692.58
+  ]
+ ],
+ "note": "box: x, y, width, height as fractions of the picture (top-left origin); the base of the middle finger of the body surface"
+}
