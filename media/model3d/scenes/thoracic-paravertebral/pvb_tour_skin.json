@@ -1,0 +1,41 @@
+{
+ "format": "nora2-skin-region-1",
+ "generated": "2026-12-11 03:29",
+ "caption": "Illustrative. Adult anatomy model. Draft for clinical sign-off.",
+ "frame": "site model frame, millimetres: +x = patient's left (right side is x < -0.6), -y = anterior, +z = superior",
+ "what": "Site atlas adult skin (media/model3d/tr/skin_tr) cropped for the thoracic paravertebral guided tour: the whole back of the trunk and neck (vertex attribute region = trunk or neck; the arms left out), behind y = -70 mm and above z = 1040 mm, plus a 12 mm band each side of each probe plane through the whole body, so that each plane cuts the skin at the back and at the front. A see-through outline only.",
+ "source": "media/model3d/tr/skin_tr.json / .bin (mesh skin_tr)",
+ "region": {
+  "planes": {
+   "b": "|x + 32.57| <= 12 mm, z above 1150",
+   "c": "|z - 1290| <= 12 mm, trunk and neck"
+  },
+  "rule": "vertex kept when inside the back region or a plane band; triangle kept when all three vertices are kept; nothing moved"
+ },
+ "changes": {
+  "cropped": "14969 of 88902 vertices kept; 28921 of 176271 triangles",
+  "vertices_moved": 0,
+  "max_deviation_mm": 0.0
+ },
+ "licence": "CC BY-SA 2.1 Japan (BodyParts3D 4.0); this derivative CC BY-SA 4.0 with the BodyParts3D credit kept",
+ "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan",
+ "vert_count": 14969,
+ "tri_count": 28921,
+ "pos_offset": 0,
+ "idx_offset": 179628,
+ "idx_type": "u32",
+ "bytes": 526680,
+ "bbox": [
+  [
+   -184.72,
+   -226.81,
+   1040.02
+  ],
+  [
+   182.62,
+   34.16,
+   1420.0
+  ]
+ ],
+ "sha256": "dd8013f81d503bb426d46bbbd18bdce2d7f2e5236dc383ef9fdf740e18aad8d2"
+}

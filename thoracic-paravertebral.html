@@ -42,6 +42,14 @@
 <p><span class="chip rev">Advanced</span></p>
 <p>The target is deep, and bleeding there cannot be stopped by pressure.<a class="cite" href="#ref-9">9</a> Just 1.5 cm beyond the transverse process, the needle tip can already lie close to the pleura.<a class="cite" href="#ref-1">1</a> With landmark techniques the block failed in 6.1% and 10.7% of adults in two prospective series.<a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-10">10</a> In a breast surgery trial, ultrasound raised the success rate from 72% to 94%.<a class="cite" href="#ref-7">7</a> It is not one of the seven blocks proposed as core skills for every anaesthetist; the chest wall block in that set is the erector spinae plane block.<a class="cite" href="#ref-11">11</a></p></section>
 <section id="anatomy"><h2>Anatomy</h2>
+<!--NORA-SCENE3D:start--><figure class="scene3d-fig" style="margin:12px 0 18px"><div class="scene3d" id="scene3d" data-scene="thoracic-paravertebral" style="min-height:420px"></div><figcaption class="scene3d-figcap" style="font-size:13.5px;color:var(--mute);line-height:1.5;margin:8px 2px 0"><b>Draft figure. Awaiting clinical review.</b> Drag to turn. The guided tour builds the back from the skin to the space, then shows the probe, a true section in the probe plane, the needle passing each layer (each layer tents ahead of the tip, then gives), the injection and the spread. Structures that neither source model holds are constructed from published anatomy and tagged; dashed nerve paths are drawn by NORA² from published descriptions.</figcaption></figure><script type="module">
+/* NORA-SCENE3D: block-specific rotating 3D, local draft. Loads when it nears the screen; if it cannot load it is simply left out. */
+const host = document.getElementById('scene3d');
+const sec = host.closest('section'), slot = sec && sec.querySelector('.slot[data-figslot="scene3d"]');   /* round 2: the "in preparation" slot goes once the model is ready (as on the ESP page) */
+const start = () => import('./assets/blockscene3d.js?v=8').then(m => { const sc = m.mountBlockScene(host, { scene: host.dataset.scene }); window.__scene3d = sc; return sc.ready.then(() => { host.dataset.ready = '1'; if (slot) slot.hidden = true; }); })
+  .catch(e => { console.warn('scene3d', e); host.hidden = true; host.dataset.ready = 'error'; });
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '600px' }); io.observe(host); } else start();
+</script><!--NORA-SCENE3D:end-->
 <div class="slot" data-figslot="scene3d">Rotating 3D anatomy for this block: in preparation.</div>
 <ul>
 <li><b>A wedge beside the spine.</b> The thoracic paravertebral space is wedge-shaped. Its base lies against the side of the vertebral body and the intervertebral foramen, and its apex opens into the intercostal space.<a class="cite" href="#ref-1">1</a></li>
