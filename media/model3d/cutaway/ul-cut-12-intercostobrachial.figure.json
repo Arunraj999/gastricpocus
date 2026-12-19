@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"ul-cut-12-intercostobrachial\", copied from docs/nora2-ai/cutaway/defs-ul-cut-12-intercostobrachial.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-12-intercostobrachial.json",
- "source_sha256_16": "9df05a212dbb6359",
+ "source_sha256_16": "4ede12fd8e7a1a89",
  "blocks": [
   {
    "id": "ul-cut-12-intercostobrachial",
@@ -14,7 +14,7 @@
    "buildable": true,
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
    "patient_still": {
-    "position": "Supine, with the shoulder abducted to expose the axilla [R18]. The model cannot be posed: its arm hangs at the side and its armpit is closed.",
+    "position": "Supine, with the shoulder abducted to expose the axilla [R18]. The still shows the probe on the inner arm just below the armpit.",
     "caption": "Adult model, right arm at the side (not abducted as for the block): the armpit is closed, so the probe is drawn on the front of the inner arm just below it. Illustrative.",
     "probe": {
      "site": "Across the axilla, caudal to the axillary artery, over teres major and latissimus dorsi; the artery at the cephalad end of the view [R11; R18]",
@@ -38,7 +38,7 @@
      "src": [
       "PAGE"
      ],
-     "note": "constructed from published anatomy: the model's armpit is closed; the skin of the floor of the armpit is drawn (see constructed); thickness drawn; pressed under the probe face",
+     "note": "constructed from published anatomy: the skin of the floor of the armpit (see constructed); thickness drawn; pressed under the probe face",
      "show": "label"
     },
     {
@@ -118,13 +118,26 @@
      "name": "Axillary vein",
      "kind": "vein",
      "in_data": true,
-     "data_name": "basilic_vein_r, axillary_vein_r (joined)",
+     "data_name": "axillary_vein_r (re-seated: axillary_vein__reseated_r)",
      "src": [
-      "PAGE",
+      "silva2014",
+      "FLAT",
+      "PAGE"
+     ],
+     "note": "medial (nearer the skin) and caudal of the artery, the ulnar nerve beside it [silva2014; FLAT]; constructed from published anatomy (re-seated to this relation, at its source size); close to the artery: run colour Doppler over the path",
+     "show": "label"
+    },
+    {
+     "name": "Basilic vein",
+     "kind": "vein",
+     "in_data": true,
+     "data_name": "basilic_vein_r (re-seated: basilic_vein__reseated_r)",
+     "src": [
+      "FLAT",
       "gray1918"
      ],
-     "note": "close to the artery: run colour Doppler over the path",
-     "show": "label"
+     "note": "distal to the scan plane, where it continues as the axillary vein; on the same side of the artery; constructed from published anatomy (re-seated with the axillary vein, at its source size)",
+     "show": "key"
     },
     {
      "name": "Median nerve",
@@ -154,25 +167,50 @@
      "name": "Medial cutaneous nerve of the arm",
      "kind": "nerve",
      "in_data": true,
-     "data_name": "medial_brachial_cutaneous_nerve_r",
+     "data_name": "medial_brachial_cutaneous_nerve_r (re-seated: medial_brachial_cutaneous_nerve__reseated_r)",
      "src": [
+      "CA",
       "R18",
-      "gray1918",
-      "DEF"
+      "gray1918"
      ],
-     "note": "in the data, not drawn: the source curve fails its relation tests (its centre line runs inside a vessel lumen) and the pack has no corrected path; it lies deep beside the vessels here. On ultrasound it is described in the subcutaneous layer medial to the bundle [R18]. The drawn intercostobrachial nerve joins it below the block [gray1918]",
-     "show": "key"
+     "note": "medial to the axillary vein (nearer the skin), in the subcutaneous layer [CA; R18]; it receives the communication of the intercostobrachial nerve below the block [CA]; constructed from published anatomy, dashed",
+     "show": "label"
+    },
+    {
+     "name": "Radial nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "radial_nerve_r (re-seated: radial_nerve__reseated_r)",
+     "src": [
+      "silva2014",
+      "CA"
+     ],
+     "note": "behind the artery (caudal in this view), about 3 mm from its wall, towards the conjoint tendon, which it meets distally [silva2014; CA]; constructed from published anatomy, dashed",
+     "show": "label"
+    },
+    {
+     "name": "Musculocutaneous nerve",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "musculocutaneous_nerve__curated_r (re-seated: musculocutaneous_nerve__reseated_r)",
+     "src": [
+      "CA",
+      "silva2014"
+     ],
+     "note": "within coracobrachialis, which it pierces, deep to the artery about 9 mm from it [CA; silva2014]; constructed from published anatomy, dashed",
+     "show": "label"
     },
     {
      "name": "Medial cutaneous nerve of the forearm",
      "kind": "nerve",
      "in_data": true,
-     "data_name": "medial_antebrachial_cutaneous_nerve__curated_r",
+     "data_name": "medial_antebrachial_cutaneous_nerve_r (re-seated: medial_antebrachial_cutaneous_nerve__reseated_r)",
      "src": [
-      "PLAN",
+      "CA",
+      "gray1918",
       "R22"
      ],
-     "note": "beside the vessels; isolated needle injury after axillary plexus block [R22]; corrected path",
+     "note": "medial to the artery (nearer the skin) beside the axillary vein, under the axillary fascia [CA; gray1918]; isolated needle injury after axillary plexus block [R22]; constructed from published anatomy, dashed",
      "show": "label"
     },
     {
@@ -236,7 +274,7 @@
       "Axillary fascia",
       "Fat under the axillary fascia"
      ],
-     "endpoint": "Tip on the anterior surface of the conjoint tendon, beneath the axillary fascia, beside the nerve, about 3 cm caudal to the centre of the artery [R11; R12]. In this model the tendon rises towards the skin caudal to the target, so the drawn needle enters 9 mm beyond the probe and meets the tendon at about 42 degrees to the probe face; with the arm abducted the tendon lies flatter.",
+     "endpoint": "Tip on the anterior surface of the conjoint tendon, beneath the axillary fascia, beside the nerve, about 3 cm caudal to the centre of the artery [R11; R12]. Here the tendon rises towards the skin caudal to the target, so the drawn needle enters 9 mm beyond the probe and meets the tendon at about 42 degrees to the probe face; with the arm abducted the tendon lies flatter.",
      "src": [
       "PAGE",
       "R11",
@@ -266,16 +304,26 @@
     },
     {
      "name": "Medial cutaneous nerve of the forearm",
-     "where": "beside the vessels; isolated needle injury reported after axillary plexus block",
+     "where": "medial to the artery beside the vein; isolated needle injury reported after axillary plexus block",
      "src": [
       "R22"
+     ]
+    },
+    {
+     "name": "Radial nerve",
+     "where": "behind the artery, towards the conjoint tendon: stay caudal of the vessels and plexus",
+     "src": [
+      "silva2014",
+      "CA"
      ]
     }
    ],
    "conflicts": [
     "Layer of the nerve. Beneath the axillary fascia in the subfascial axillary space in 46 cadavers [R12] and in the page's player (drawn here). Subcutaneous over teres major and latissimus dorsi, diving under the deep fascia medially [R18]; superficial to the deep fascia beside the artery in one trial (page reference 7).",
     "Site on the floor of the axilla. On the anterior surface of the conjoint tendon about 3 cm caudal to the artery [R11] (drawn at 30 mm), or on latissimus dorsi 3 to 4 cm caudal to it [R3].",
-    "Medial cutaneous nerve of the arm. In the subcutaneous layer medial to the bundle on ultrasound [R18]; beside the artery down to the middle of the arm in Gray 1918; the source curve lies deep beside the vessels here and fails its relation tests (held in the data, not drawn)."
+    "Medial cutaneous nerve of the arm. In the subcutaneous layer medial to the bundle on ultrasound [R18]; first behind, then medial to the axillary vein [CA]; beside the artery down to the middle of the arm in Gray 1918. Drawn medial to the vein in the subcutaneous layer.",
+    "Radial nerve. Posteromedial to the artery about 3 mm from it on ultrasound [silva2014]; on the conjoint tendon behind the artery in the page's figures. Drawn behind the artery about 3 mm from its wall, reaching the tendon distally.",
+    "Axillary vein and ulnar nerve. Silva 2014 places the ulnar nerve lateral to or deep to the vein; drawn with the vein caudal of the artery and the ulnar nerve beside it, nearer the skin over the artery."
    ],
    "not_stated": [
     "Operator side",
@@ -287,22 +335,25 @@
    ],
    "geometry_gaps": [
     "Intercostobrachial nerve (constructed from published anatomy)",
-    "Skin of the floor of the armpit (constructed: the model's armpit is closed)",
+    "Skin of the floor of the armpit (constructed)",
     "Axillary fascia (constructed)",
     "Subcutaneous fat and the fat under the axillary fascia (drawn)",
-    "Conjoint tendon as a separate object (the two muscles are shown)"
+    "Conjoint tendon as a separate object (the two muscles are shown)",
+    "Axillary and basilic veins re-seated (constructed from published anatomy)",
+    "Radial nerve, medial cutaneous nerves of the arm and forearm re-seated (constructed from published anatomy)"
    ],
    "definition_id": "intercostobrachial-distal",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
    "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-12-intercostobrachial; the planned substitute medial-cutaneous-forearm-midarm for the parts the source holds)",
    "key_layers": {
-    "skin": "the skin of the floor of the armpit: constructed from published anatomy (the model's armpit is closed); thickness drawn",
+    "skin": "the skin of the floor of the armpit: constructed from published anatomy; thickness drawn",
     "fat": "drawn: the subcutaneous fat from the skin to the axillary fascia",
     "fat_deep": "drawn: the subcutaneous fat from the skin to the axillary fascia",
     "axillary_fascia": "constructed from published anatomy (Gray 1918; R12): 0.5 mm thick, 7 mm under the skin and over the vessels and nerves",
     "axfat": "drawn: the fat under the axillary fascia (the subfascial axillary space [R12]), round the vessels, the nerves and the intercostobrachial nerve on the tendon",
     "artery": "closed tube round the source centre line at its source radius (the source names it the brachial artery)",
-    "vein": "closed tube round the source centre lines of the basilic vein and its continuation, the axillary vein, joined end to end"
+    "vein": "closed tube at the source radius round the axillary vein, re-seated medial and caudal of the artery (constructed from published anatomy: Silva 2014; the page figure)",
+    "basilic": "closed tube at the source radius round the basilic vein, the distal continuation of the axillary vein, on the same side of the artery (constructed from published anatomy)"
    },
    "labels": {
     "picture": [
@@ -321,6 +372,9 @@
      "Median nerve",
      "Ulnar nerve",
      "Medial cutaneous nerve of the forearm",
+     "Radial nerve",
+     "Musculocutaneous nerve",
+     "Medial cutaneous nerve of the arm",
      "Needle: on the conjoint tendon beside the intercostobrachial nerve",
      "Local anaesthetic between the axillary fascia and the conjoint tendon",
      "Probe"
@@ -339,7 +393,7 @@
     {
      "n": 1,
      "adds": "Skin",
-     "caption": "Skin of the floor of the right armpit where it meets the arm, with the shoulder abducted for the block. The model's armpit is closed, so this skin is drawn (constructed from published anatomy).",
+     "caption": "Skin of the floor of the right armpit where it meets the arm, with the shoulder abducted for the block (constructed from published anatomy).",
      "cite": [
       "PAGE",
       "R18"
@@ -424,8 +478,10 @@
     {
      "n": 11,
      "adds": "Axillary vein",
-     "caption": "The axillary vein lies close to the artery: run colour Doppler over the path.",
+     "caption": "The axillary vein lies medial to the artery, nearer the skin, on its caudal side: run colour Doppler over the path.",
      "cite": [
+      "silva2014",
+      "FLAT",
       "PAGE"
      ]
     },
@@ -449,13 +505,41 @@
     {
      "n": 14,
      "adds": "Medial cutaneous nerve of the forearm",
-     "caption": "The medial cutaneous nerve of the forearm: injured by the needle in two case reports.",
+     "caption": "The medial cutaneous nerve of the forearm, medial to the artery beside the vein: injured by the needle in two case reports.",
      "cite": [
+      "CA",
       "R22"
      ]
     },
     {
-     "n": 15,
+     "adds": "Radial nerve",
+     "caption": "The radial nerve, behind the artery, towards the conjoint tendon (dashed: constructed from published anatomy).",
+     "cite": [
+      "silva2014",
+      "CA"
+     ],
+     "n": 15
+    },
+    {
+     "adds": "Musculocutaneous nerve",
+     "caption": "The musculocutaneous nerve, within coracobrachialis deep to the artery (dashed: constructed from published anatomy).",
+     "cite": [
+      "CA",
+      "silva2014"
+     ],
+     "n": 16
+    },
+    {
+     "adds": "Medial cutaneous nerve of the arm",
+     "caption": "The medial cutaneous nerve of the arm, medial to the vein under the skin: the intercostobrachial nerve joins it lower in the arm (dashed: constructed from published anatomy).",
+     "cite": [
+      "CA",
+      "R18"
+     ],
+     "n": 17
+    },
+    {
+     "n": 18,
      "adds": "Intercostobrachial nerve",
      "caption": "The intercostobrachial nerve, from T2, on the conjoint tendon under the axillary fascia, about 3 cm caudal to the artery (dashed: constructed from published anatomy).",
      "cite": [
@@ -466,7 +550,7 @@
      ]
     },
     {
-     "n": 16,
+     "n": 19,
      "adds": "Probe",
      "caption": "Probe across the axilla, caudal to the axillary artery: the artery at the cephalad end of the view.",
      "cite": [
@@ -475,7 +559,7 @@
      ]
     },
     {
-     "n": 17,
+     "n": 20,
      "adds": "Needle, tip in Skin",
      "caption": "In plane from the caudal end of the probe (the page's player). The skin dimples under the tip, then gives.",
      "cite": [
@@ -483,7 +567,7 @@
      ]
     },
     {
-     "n": 18,
+     "n": 21,
      "adds": "Needle, tip in Subcutaneous fat",
      "caption": "Through the subcutaneous fat, pressed ahead of the tip.",
      "cite": [
@@ -491,7 +575,7 @@
      ]
     },
     {
-     "n": 19,
+     "n": 22,
      "adds": "Needle, tip in Axillary fascia",
      "caption": "At the axillary fascia: the fascia tents ahead of the tip, then gives with a pop.",
      "cite": [
@@ -500,16 +584,16 @@
      ]
     },
     {
-     "n": 20,
+     "n": 23,
      "adds": "Needle at its endpoint",
-     "caption": "The tip lies under the axillary fascia on the anterior surface of the conjoint tendon, beside the nerve. The dimpling and pop of each layer are in the data; the viewer does not yet draw them.",
+     "caption": "The tip lies under the axillary fascia on the anterior surface of the conjoint tendon, beside the nerve.",
      "cite": [
       "R11",
       "R12"
      ]
     },
     {
-     "n": 21,
+     "n": 24,
      "adds": "Local anaesthetic",
      "caption": "Local anaesthetic between the axillary fascia and the conjoint tendon, round the nerve: the plane opens along the tendon. Estimated 3.94 mL effective in 95% in one study. Spread shown is illustrative.",
      "cite": [
@@ -517,7 +601,7 @@
      ]
     },
     {
-     "n": 22,
+     "n": 25,
      "adds": "Whole block, free turning",
      "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
      "cite": []
@@ -527,15 +611,15 @@
    "key": [
     "Solid: real model geometry.",
     "Dashed: drawn by NORA². The intercostobrachial nerve is not in the source model: constructed from published anatomy (Gray 1918; Henry 2017; Samerchua 2020; Thallaj 2015; Chen 2026; Feigl 2018).",
-    "Constructed from published anatomy: the skin of the floor of the armpit and the axillary fascia. The model's arm hangs at the side and its armpit is closed.",
+    "Constructed from published anatomy: the skin of the floor of the armpit and the axillary fascia, as with the shoulder abducted.",
     "Drawn, illustrative: skin thickness, the subcutaneous fat and the fat under the axillary fascia.",
-    "Nerves: the median and ulnar nerves and the medial cutaneous nerve of the forearm are the upper limb pack's curated redraws (flagged 'corrected path'); the median and ulnar nerves at published sizes (Bae 2021).",
-    "Medial cutaneous nerve of the arm: in the data, not drawn (its source curve runs inside a vessel lumen; no corrected path). The drawn intercostobrachial nerve joins it below the block.",
-    "Held out of this block: serratus anterior, subscapularis, the scapula, the pleura and a source sheet named clavipectoral fascia, which the closed armpit brings near the drawn skin; the thoracodorsal and long thoracic nerves are in the data, not drawn (not named by the page; with the arm abducted they lie on the walls of the armpit, not in its floor).",
+    "Nerves: the median and ulnar nerves are the upper limb pack's curated redraws (flagged 'corrected path') at published sizes (Bae 2021).",
+    "Dashed, constructed from published anatomy (Silva 2014; Complete Anatomy; Chang 2018; Gray 1918): the radial nerve behind the artery, the musculocutaneous nerve within coracobrachialis, the medial cutaneous nerve of the forearm medial to the artery beside the vein, and the medial cutaneous nerve of the arm medial to the vein under the skin; the axillary vein and its continuation, the basilic vein, are re-seated medial and caudal of the artery at their source size.",
+    "Not part of this block: serratus anterior, subscapularis, the scapula and the pleura lie on the walls of the armpit with the shoulder abducted; the thoracodorsal and long thoracic nerves run on those walls.",
     "Spread of local anaesthetic: illustrative; no volume shown."
    ],
    "orientation": {
-    "side": "Floor of the right armpit where it meets the arm; the model's arm at the side",
+    "side": "Floor of the right armpit where it meets the arm",
     "faces": {
      "u_plus": "Cephalad: vessels, coracobrachialis and biceps (with the arm abducted)",
      "u_minus": "Caudal: tendon, the back fold of the armpit (teres major, latissimus dorsi and triceps); the needle side",
@@ -554,9 +638,9 @@
      "biceps (short and long heads)",
      "deltoid and pectoralis major (edges)",
      "humerus (cut)",
-     "axillary artery and vein (source centre lines, tubes at source radius)",
-     "median and ulnar nerves and the medial cutaneous nerve of the forearm (corrected paths)",
-     "the bursa under teres major and a fragment of the brachial fascia (sheets)"
+     "the bursa under teres major and a fragment of the brachial fascia (sheets)",
+     "axillary artery (source centre line, tube at source radius)",
+     "median and ulnar nerves (corrected paths)"
     ],
     "drawn": [
      "skin of the floor of the armpit (constructed)",
@@ -566,14 +650,16 @@
      "fat under the axillary fascia",
      "intercostobrachial nerve (constructed)",
      "skin pressed under the probe",
-     "local anaesthetic"
+     "local anaesthetic",
+     "axillary vein and basilic vein (re-seated to their published relation, tubes at source radius)",
+     "radial and musculocutaneous nerves, medial cutaneous nerves of the arm and forearm (re-seated to their published relations, dashed)"
     ]
    },
    "constructed": [
     {
      "name": "Intercostobrachial nerve",
      "tag": "constructed from published anatomy",
-     "description": "Not in the source model. Drawn dashed (drawn by NORA2) at 2.3 mm across [R9]: from the model's second intercostal nerve where it lies furthest out on the chest wall (under the second rib), out through the chest wall and serratus anterior, across the fat of the armpit behind the axillary vein, onto the front of teres major and latissimus dorsi (the conjoint tendon) 30 mm caudal to the centre of the axillary artery, 0.5 mm off the tendon and under the axillary fascia, then down the back of the inner arm to join the model's curve of the medial cutaneous nerve of the arm below the block (the communication). The commonest arrangement is drawn: from T2 alone, one trunk, under the fascia. Variants: also from T1 or T3 in 34.6% [R3]; divided in 42.2% [R1]; described in the subcutaneous layer over the tendon in one ultrasound review [R18].",
+     "description": "Not in the source model. Drawn dashed (drawn by NORA2) at 2.3 mm across [R9]: from the second intercostal nerve where it lies furthest out on the chest wall (under the second rib), out through the chest wall and serratus anterior, across the fat of the armpit behind the axillary vein, onto the front of teres major and latissimus dorsi (the conjoint tendon) 30 mm caudal to the centre of the axillary artery, 0.5 mm off the tendon and under the axillary fascia, then down the back of the inner arm to join the medial cutaneous nerve of the arm below the block (the communication). The commonest arrangement is drawn: from T2 alone, one trunk, under the fascia. Variants: also from T1 or T3 in 34.6% [R3]; divided in 42.2% [R1]; described in the subcutaneous layer over the tendon in one ultrasound review [R18].",
      "sources": [
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the intercostobrachial nerve, the lateral cutaneous branch of the second intercostal nerve, pierces the external intercostal and serratus anterior, crosses the axilla to the medial side of the arm and joins with a filament of the medial brachial cutaneous nerve, then pierces the fascia; the axillary fascia forms the floor of the axilla, continuous with the fascia over pectoralis major, over latissimus dorsi and of the arm; the medial brachial cutaneous nerve descends along the medial side of the brachial artery to the middle of the arm and there pierces the deep fascia; the basilic vein continues as the axillary vein at the lower border of teres major. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray",
       "Henry BM, Graves MJ, Pekala JR, et al. Cureus 2017;9:e1101 (meta-analysis, 1,567 axillae: present in 98.4%, mainly from T2, 90.6%; single trunk 47.0%, divided 42.2%; communicated with the brachial plexus 41.3%), page reference 1, https://doi.org/10.7759/cureus.1101",
@@ -589,7 +675,7 @@
     {
      "name": "Skin of the floor of the armpit",
      "tag": "constructed from published anatomy",
-     "description": "The model's arm hangs at the side and its armpit is closed: there is no skin over this tissue in the model. The skin is drawn at the level of the probe face, about 10 mm over the nerve (about 9 mm deep [R9] under the skin pressed by the probe), and is raised wherever a muscle, a vessel or a nerve would lie less than 6 mm under it (a figure choice): caudal to the probe it rises over teres major as the back fold of the armpit.",
+     "description": "The skin is drawn at the level of the probe face, about 10 mm over the nerve (about 9 mm deep [R9] under the skin pressed by the probe), and is raised wherever a muscle, a vessel or a nerve would lie less than 6 mm under it (a figure choice): caudal to the probe it rises over teres major as the back fold of the armpit.",
      "sources": [
       "Thallaj AK, Al Harbi MK, Alzahrani TA, et al. Saudi Med J 2015;36:1241-4 (28 volunteers: a hyperechoic oval 2.3 mm across, about 9 mm deep; 1 mL blocked it), page reference 9, https://doi.org/10.15537/smj.2015.10.11758",
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the intercostobrachial nerve, the lateral cutaneous branch of the second intercostal nerve, pierces the external intercostal and serratus anterior, crosses the axilla to the medial side of the arm and joins with a filament of the medial brachial cutaneous nerve, then pierces the fascia; the axillary fascia forms the floor of the axilla, continuous with the fascia over pectoralis major, over latissimus dorsi and of the arm; the medial brachial cutaneous nerve descends along the medial side of the brachial artery to the middle of the arm and there pierces the deep fascia; the basilic vein continues as the axillary vein at the lower border of teres major. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray",
@@ -605,6 +691,51 @@
       "Feigl G, Aichner E, Mattersberger C, et al. Br J Anaesth 2018;121:883-9 (46 cadavers: the nerve in the subfascial axillary space, under the axillary fascia), page reference 12, https://doi.org/10.1016/j.bja.2018.06.006",
       "Chen W, Yu G, Cai H, et al. J Clin Anesth 2026;108:112081 (beneath the axillary fascia on the anterior surface of the conjoint tendon about 3 cm caudal to the centre of the axillary artery; estimated EV95 3.94 mL of ropivacaine 0.5%), page reference 11, https://doi.org/10.1016/j.jclinane.2025.112081",
       "the page's existing ultrasound player: the distal approach, the nerve under the axillary fascia on the conjoint tendon, the needle from the caudal end of the probe"
+     ]
+    },
+    {
+     "name": "Axillary vein and basilic vein (re-seated)",
+     "tag": "constructed from published anatomy",
+     "description": "The vein is drawn at its source size, re-seated medial (nearer the skin) and caudal of the axillary artery, the ulnar nerve beside it: its centre 6.2 mm caudal and 2.1 mm nearer the skin than the centre of the artery, about 1.2 mm from the arterial wall. Distal to the scan plane it continues as the basilic vein on the same side of the artery.",
+     "sources": [
+      "Silva MG, Sala-Blanch X, Marin R, et al. Rev Esp Anestesiol Reanim 2014 (axillary level, 50 volunteers: median anterolateral about 2 mm from the artery; ulnar anteromedial about 4 mm, lateral to or deep to the vein; radial posteromedial about 3 mm; musculocutaneous posterolateral about 9 mm), PMID 24161518, https://doi.org/10.1016/j.redar.2013.07.009",
+      "the page's own ultrasound figure (bp/icbn.js): the vein caudad of the artery; the medial cutaneous nerves of the arm and forearm and the basilic vein in the distal view"
+     ]
+    },
+    {
+     "name": "Radial nerve (re-seated)",
+     "tag": "constructed from published anatomy",
+     "description": "Behind the axillary artery (caudal in this view) towards the conjoint tendon, about 3 mm from the arterial wall at the scan plane; distally it reaches the front of the tendon. Dashed, 1.9 mm across (source size).",
+     "sources": [
+      "Silva MG, Sala-Blanch X, Marin R, et al. Rev Esp Anestesiol Reanim 2014 (axillary level, 50 volunteers: median anterolateral about 2 mm from the artery; ulnar anteromedial about 4 mm, lateral to or deep to the vein; radial posteromedial about 3 mm; musculocutaneous posterolateral about 9 mm), PMID 24161518, https://doi.org/10.1016/j.redar.2013.07.009",
+      "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. Reference for facts only; nothing copied."
+     ]
+    },
+    {
+     "name": "Medial cutaneous nerve of the forearm (re-seated)",
+     "tag": "constructed from published anatomy",
+     "description": "Medial to the axillary artery (nearer the skin) beside the axillary vein, under the axillary fascia. Dashed, 1.2 mm across.",
+     "sources": [
+      "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. Reference for facts only; nothing copied.",
+      "Gray H. Anatomy of the Human Body, 20th ed. 1918 (public domain): the medial antebrachial cutaneous nerve descends on the medial side of the brachial artery and pierces the deep fascia with the basilic vein about the middle of the arm"
+     ]
+    },
+    {
+     "name": "Medial cutaneous nerve of the arm (re-seated)",
+     "tag": "constructed from published anatomy",
+     "description": "Medial to the axillary vein (nearer the skin), in the subcutaneous layer; lower in the arm it receives the communicating branch of the intercostobrachial nerve. Dashed, about 1 mm across.",
+     "sources": [
+      "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. Reference for facts only; nothing copied.",
+      "Chang KV, Mezian K, Nanka O, et al. J Clin Med 2018;7:457 (ultrasound review: course of the nerve; described in the subcutaneous layer over teres major and latissimus dorsi; the medial cutaneous nerve of the arm in the subcutaneous layer medial to the bundle; the shoulder abducted), page reference 18, https://doi.org/10.3390/jcm7110457"
+     ]
+    },
+    {
+     "name": "Musculocutaneous nerve (re-seated)",
+     "tag": "constructed from published anatomy",
+     "description": "Within coracobrachialis, which it pierces, deep and a little cephalad of the axillary artery, about 9 mm from its centre, joined above to the drawn origin from the lateral cord. Dashed, 1.9 mm across.",
+     "sources": [
+      "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. The musculocutaneous nerve leaves the lateral cord at the lower border of pectoralis minor, lateral to the artery, and pierces coracobrachialis. Reference for facts only; nothing copied.",
+      "Silva MG, Sala-Blanch X, Marin R, et al. Rev Esp Anestesiol Reanim 2014 (axillary level, 50 volunteers: median anterolateral about 2 mm from the artery; ulnar anteromedial about 4 mm, lateral to or deep to the vein; radial posteromedial about 3 mm; musculocutaneous posterolateral about 9 mm), PMID 24161518, https://doi.org/10.1016/j.redar.2013.07.009"
      ]
     }
    ]
@@ -626,7 +757,10 @@
   "R18": "Chang KV, Mezian K, Nanka O, et al. J Clin Med 2018;7:457 (ultrasound review: course of the nerve; described in the subcutaneous layer over teres major and latissimus dorsi; the medial cutaneous nerve of the arm in the subcutaneous layer medial to the bundle; the shoulder abducted), page reference 18, https://doi.org/10.3390/jcm7110457",
   "R22": "Jung MJ, Byun HY, Lee CH, et al. Ann Rehabil Med 2013;37:913-8 (medial cutaneous nerve of the forearm injured by the needle in two patients), page reference 22, https://doi.org/10.5535/arm.2013.37.6.913",
   "gray1918": "Gray H. Anatomy of the Human Body, 20th ed. 1918: the intercostobrachial nerve, the lateral cutaneous branch of the second intercostal nerve, pierces the external intercostal and serratus anterior, crosses the axilla to the medial side of the arm and joins with a filament of the medial brachial cutaneous nerve, then pierces the fascia; the axillary fascia forms the floor of the axilla, continuous with the fascia over pectoralis major, over latissimus dorsi and of the arm; the medial brachial cutaneous nerve descends along the medial side of the brachial artery to the middle of the arm and there pierces the deep fascia; the basilic vein continues as the axillary vein at the lower border of teres major. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray",
-  "bae2021": "Bae DW, An JY. Medicine (Baltimore) 2021;100(18):e25812 (107 adults: median 9.88, ulnar 6.94 mm2 at the axilla), https://doi.org/10.1097/MD.0000000000025812"
+  "bae2021": "Bae DW, An JY. Medicine (Baltimore) 2021;100(18):e25812 (107 adults: median 9.88, ulnar 6.94 mm2 at the axilla), https://doi.org/10.1097/MD.0000000000025812",
+  "silva2014": "Silva MG, Sala-Blanch X, Marin R, et al. Rev Esp Anestesiol Reanim 2014 (axillary level, 50 volunteers: median anterolateral about 2 mm from the artery; ulnar anteromedial about 4 mm, lateral to or deep to the vein; radial posteromedial about 3 mm; musculocutaneous posterolateral about 9 mm), PMID 24161518, https://doi.org/10.1016/j.redar.2013.07.009",
+  "CA": "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. The musculocutaneous nerve leaves the lateral cord at the lower border of pectoralis minor, lateral to the artery, and pierces coracobrachialis. Reference for facts only; nothing copied.",
+  "FLAT": "the page's own ultrasound figure (bp/icbn.js): the vein caudad of the artery; the medial cutaneous nerves of the arm and forearm and the basilic vein in the distal view"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived). Constructed structures: NORA², from the published anatomy cited."
 }

@@ -3,7 +3,7 @@
  "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
  "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
  "manifest": "ul-cut-12-intercostobrachial.json",
- "manifest_bin_sha256": "cff3939fc92144c04559c20d990369b8ac8a829324838afb744a215b440995d1",
+ "manifest_bin_sha256": "1d02dd797d34e8a3da247c0f082e61f04b16d0f72f1e5538d8a866005d538924",
  "units": "mm, box frame (u along the probe, v across, w out of the skin)",
  "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
  "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
@@ -215,51 +215,51 @@
       ],
       [
        -23.01,
-       0.001,
-       -22.352,
-       -0.596
+       0.005,
+       -22.353,
+       -0.592
       ],
       [
        -22.01,
-       -0.435,
+       -0.431,
        -21.48,
-       -0.916
+       -0.911
       ],
       [
        -21.01,
-       -0.748,
-       -20.631,
-       -1.091
+       -0.745,
+       -20.632,
+       -1.086
       ],
       [
        -20.01,
-       -0.936,
+       -0.933,
        -19.792,
-       -1.132
+       -1.128
       ],
       [
        -19.01,
-       -1.0,
-       -18.932,
-       -1.067
+       -0.996,
+       -18.933,
+       -1.063
       ],
       [
        -18.01,
-       -1.0,
+       -0.996,
        -18.004,
-       -1.002
+       -0.998
       ],
       [
        -17.01,
-       -1.0,
+       -0.996,
        -17.006,
-       -1.0
+       -0.996
       ],
       [
        -16.01,
-       -1.0,
+       -0.996,
        -16.006,
-       -1.0
+       -0.996
       ]
      ]
     },
@@ -352,51 +352,51 @@
       ],
       [
        -23.18,
-       -6.966,
-       -22.644,
-       -7.459
+       -6.963,
+       -22.643,
+       -7.457
       ],
       [
        -22.18,
-       -7.28,
+       -7.278,
        -21.462,
-       -7.939
+       -7.937
       ],
       [
        -21.18,
-       -7.539,
-       -20.284,
-       -8.36
+       -7.536,
+       -20.283,
+       -8.358
       ],
       [
        -20.18,
-       -7.735,
+       -7.732,
        -19.138,
-       -8.689
+       -8.686
       ],
       [
        -19.18,
-       -7.853,
+       -7.85,
        -18.076,
-       -8.865
+       -8.861
       ],
       [
        -18.18,
-       -7.873,
+       -7.87,
        -17.158,
-       -8.81
+       -8.807
       ],
       [
        -17.18,
-       -7.797,
-       -16.387,
-       -8.524
+       -7.795,
+       -16.388,
+       -8.521
       ],
       [
        -16.18,
        -7.553,
        -15.734,
-       -7.964
+       -7.963
       ],
       [
        -15.18,
@@ -412,27 +412,27 @@
       ],
       [
        -13.18,
-       -7.737,
+       -7.736,
        -13.183,
-       -7.737
+       -7.736
       ],
       [
        -12.18,
-       -7.888,
+       -7.885,
        -12.183,
-       -7.888
+       -7.885
       ],
       [
        -11.18,
-       -7.962,
+       -7.958,
        -11.183,
-       -7.962
+       -7.958
       ]
      ],
      "lead_in_mm": 2.89
     },
     {
-     "at_mm": 12.75,
+     "at_mm": 12.7,
      "surface": "Subfascial axillary space (drawn fat)",
      "id": "axfat",
      "kind": "compress",
@@ -446,14 +446,14 @@
      "target_fascia": false,
      "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
      "point_box": [
-      -18.593,
+      -18.63,
       0.0,
-      -8.404
+      -8.37
      ],
      "layers_moved": [
       "axfat"
      ],
-     "t_contact": 0.8592,
+     "t_contact": 0.8558,
      "t_pop": null,
      "t_settled": null,
      "residual_mm": 0.0,
