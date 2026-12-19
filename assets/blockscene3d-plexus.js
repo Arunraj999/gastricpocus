@@ -575,7 +575,7 @@ export function mountBlockScene(el, opts = {}) {
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(l.r || 2.6, 20, 14), new THREE.MeshStandardMaterial({ color: l.colour || '#5EEAD4', emissive: new THREE.Color(l.colour || '#5EEAD4').multiplyScalar(0.35), roughness: 0.4 }));
     mesh.position.copy(v.p); mesh.renderOrder = 3; root.add(mesh);
     const it = { s: l, id: l.id, type: 'landmark', role: 'landmark', label: l.label, meshes: [mesh], pick: [mesh], group: l.group || 'landmarks', flags: l.flags || [], anchor: { p: v.p, n: v.n }, vertex: v.i };
-    mesh.userData.item = it; items.push(it); byId[it.id] = it; addLabel(it, l.prelabel || 1, l.short || l.label, (l.flags || []).includes('check') ? 'check placement' : '');
+    mesh.userData.item = it; items.push(it); byId[it.id] = it; addLabel(it, l.prelabel || 1, l.short || l.label, (l.flags || []).includes('check') ? 'schematic' : '');
   }
   function addSchematic(sc) {
     const pt = ref => { if (Array.isArray(ref) && typeof ref[0] === 'number') return new THREE.Vector3(...ref); const it = byId[ref]; return it ? it.anchor.p.clone().addScaledVector(it.anchor.n || new THREE.Vector3(), sc.lift || 3) : null; };
