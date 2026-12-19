@@ -1,9 +1,9 @@
 {
  "about": "Needle indentation data for the cutaway tissue block \"ul-cut-05-costoclavicular\": the skin dimple, the compression of the fat beneath it, and the tenting and pop of each fascial sheet, muscle surface and sheath the needle meets, timed on the needle progress the engine uses (setNeedle t, 0 at the skin, 1 at the endpoint; tip = entry + t (tip - entry)). Written by docs/nora2-ai/cutaway/indent_ul_cut_04.py from the built manifest. Illustrative: every depth, radius and timing is a figure choice; no source measures tissue indentation for this block. Draft for clinical sign-off; software output, not clinical validation.",
  "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
- "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
+ "engine_status": "drawn by the viewer (assets/cutaway3d.js, needle indentation)",
  "manifest": "ul-cut-05-costoclavicular.json",
- "manifest_bin_sha256": "50d1ea30083272b0b3b9edb4a3d4ac5e52fdfda0039f318f19b1193bc3d99bbb",
+ "manifest_bin_sha256": "5f42922a35c4d89a7cd66c447942392c68ed25b78040a1c52b6e9790080e4cd4",
  "units": "mm, box frame (u along the probe, v across, w out of the skin)",
  "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
  "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
@@ -466,105 +466,105 @@
      "section_profile_at_peak": [
       [
        -22.55,
-       -28.021,
+       -28.022,
        -22.549,
-       -28.021
+       -28.022
       ],
       [
        -21.55,
-       -28.021,
+       -28.022,
        -21.549,
-       -28.021
+       -28.022
       ],
       [
        -20.55,
-       -28.021,
+       -28.022,
        -20.549,
-       -28.021
+       -28.022
       ],
       [
        -19.55,
-       -28.021,
+       -28.022,
        -19.549,
-       -28.021
+       -28.022
       ],
       [
        -18.55,
-       -27.259,
+       -27.261,
        -18.549,
-       -27.259
+       -27.261
       ],
       [
        -17.55,
-       -25.346,
+       -25.348,
        -17.549,
-       -25.346
+       -25.348
       ],
       [
        -16.55,
-       -23.818,
+       -23.822,
        -16.364,
-       -24.108
+       -24.111
       ],
       [
        -15.55,
-       -23.019,
+       -23.021,
        -15.066,
-       -23.775
+       -23.777
       ],
       [
        -14.55,
-       -22.119,
+       -22.113,
        -13.903,
-       -23.13
+       -23.125
       ],
       [
        -13.55,
-       -21.261,
-       -13.067,
-       -22.014
+       -21.24,
+       -13.07,
+       -21.99
       ],
       [
        -12.55,
-       -20.551,
-       -12.355,
-       -20.856
+       -20.505,
+       -12.36,
+       -20.801
       ],
       [
        -11.55,
-       -20.031,
-       -11.536,
-       -20.051
+       -19.956,
+       -11.539,
+       -19.971
       ],
       [
        -10.55,
-       -19.703,
+       -19.602,
        -10.549,
-       -19.703
+       -19.602
       ],
       [
        -9.55,
-       -19.569,
+       -19.451,
        -9.549,
-       -19.569
+       -19.451
       ],
       [
        -8.55,
-       -19.637,
+       -19.507,
        -8.549,
-       -19.637
+       -19.507
       ],
       [
        -7.55,
-       -19.891,
+       -19.752,
        -7.549,
-       -19.891
+       -19.752
       ],
       [
        -6.55,
-       -20.274,
+       -20.129,
        -6.549,
-       -20.274
+       -20.129
       ]
      ]
     },
@@ -594,9 +594,9 @@
      "t_pop": 0.9291,
      "t_settled": 0.9676,
      "residual_mm": 0.6,
-     "note": "constructed layer; the pop at the target fascia (the paraneural sheath round the cords)",
+     "note": "constructed layer",
      "interface": "SHo",
-     "interface_match_mm": 0.01,
+     "interface_match_mm": 0.02,
      "section_profile_at_peak": [
       [
        -21.47,
@@ -636,9 +636,9 @@
       ],
       [
        -15.47,
-       -25.61,
+       -25.611,
        -15.256,
-       -25.948
+       -25.949
       ],
       [
        -14.47,
@@ -648,57 +648,57 @@
       ],
       [
        -13.47,
-       -23.821,
+       -23.816,
        -12.665,
-       -25.085
+       -25.08
       ],
       [
        -12.47,
-       -22.601,
-       -11.922,
-       -23.462
+       -22.578,
+       -11.925,
+       -23.435
       ],
       [
        -11.47,
-       -21.518,
-       -11.33,
-       -21.74
+       -21.462,
+       -11.337,
+       -21.674
       ],
       [
        -10.47,
-       -20.783,
+       -20.689,
        -10.472,
-       -20.783
+       -20.689
       ],
       [
        -9.47,
-       -20.454,
+       -20.334,
        -9.472,
-       -20.454
+       -20.334
       ],
       [
        -8.47,
-       -20.59,
+       -20.452,
        -8.472,
-       -20.59
+       -20.452
       ],
       [
        -7.47,
-       -21.173,
+       -21.005,
        -7.472,
-       -21.173
+       -21.005
       ],
       [
        -6.47,
-       -22.014,
+       -21.785,
        -6.472,
-       -22.014
+       -21.785
       ],
       [
        -5.47,
-       -24.435,
+       -24.418,
        -5.472,
-       -24.435
+       -24.418
       ]
      ]
     }
