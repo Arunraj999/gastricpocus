@@ -1,8 +1,8 @@
 {
- "about": "Figure words for the cutaway tissue block \"tx-cut-02-tpvb\", copied from docs/nora2-ai/cutaway/defs-tx-cut-02-tpvb.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the cutaway tissue block \"tx-cut-02-tpvb\", copied from docs/nora2-ai/cutaway/defs-tx-cut-02-tpvb.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft figure. Awaiting clinical review; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-02-tpvb.json",
- "source_sha256_16": "5455665d7647a69d",
+ "source_sha256_16": "de8d4587e3bb1c68",
  "blocks": [
   {
    "id": "tx-cut-02-tpvb",
@@ -93,17 +93,42 @@
      "show": "label"
     },
     {
+     "name": "Intertransversarii and intertransverse ligament",
+     "kind": "muscle",
+     "in_data": false,
+     "data_name": "itt",
+     "src": [
+      "CA",
+      "bonvicini2021"
+     ],
+     "note": "constructed from published anatomy",
+     "show": "key"
+    },
+    {
      "name": "Superior costotransverse ligament",
      "kind": "ligament",
      "in_data": true,
      "data_name": "sctl_t4t5_r sctl_t5t6_r sctl_t6t7_r",
      "src": [
       "R1",
+      "CA",
       "ibrahim2005",
       "bouman2017"
      ],
-     "note": "constructed from published anatomy",
+     "note": "constructed from published anatomy; anterior layer",
      "show": "label"
+    },
+    {
+     "name": "Superior costotransverse ligament, posterior layer",
+     "kind": "ligament",
+     "in_data": true,
+     "data_name": "sctl_t4t5_post_r sctl_t5t6_post_r sctl_t6t7_post_r",
+     "src": [
+      "CA",
+      "ardon2020"
+     ],
+     "note": "constructed from published anatomy",
+     "show": "key"
     },
     {
      "name": "Paravertebral space",
@@ -169,10 +194,12 @@
       "Trapezius",
       "Rhomboid major",
       "Erector spinae",
+      "Intertransversarii and intertransverse ligament",
+      "Superior costotransverse ligament, posterior layer",
       "Superior costotransverse ligament",
       "Paravertebral space"
      ],
-     "endpoint": "Tip just through the superior costotransverse ligament, in the caudal part of the space, short of the pleura, away from the neurovascular bundle under the rib above [R1]. Entry point and angle are the model's choices; no source gives them.",
+     "endpoint": "Tip just through the superior costotransverse ligament, in the caudal part of the space, short of the pleura, away from the neurovascular bundle under the rib above [R1]. Entry point and angle are illustrative.",
      "src": [
       "R1"
      ]
@@ -255,7 +282,14 @@
      "Needle: through the superior costotransverse ligament",
      "Local anaesthetic in the paravertebral space"
     ],
-    "anchors": {}
+    "anchors": {
+     "Superior costotransverse ligament": [
+      5.0,
+      0.0,
+      -49.3
+     ]
+    },
+    "anchors_note": "correction round 3, 19 Dec 2026: the label is fixed to the cut face of the T5/T6 ligament (anterior layer) the needle crosses, 4 mm cranial to the crossing (box frame, mm)"
    },
    "tour": [
     {
@@ -309,7 +343,7 @@
     {
      "n": 7,
      "adds": "Superior costotransverse ligament",
-     "caption": "The superior costotransverse ligament, from the neck of the rib to the lower border of the transverse process above: the back wall of the space (constructed from published anatomy). Laterally it blends with the internal intercostal membrane.",
+     "caption": "The superior costotransverse ligament, from the neck of the rib to the lower border of the transverse process above: the back wall of the space (constructed from published anatomy). It has two layers: the anterior layer blends laterally with the internal intercostal membrane, the posterior layer with the external intercostal muscle.",
      "cite": [
       "R1",
       "CA",
@@ -415,15 +449,33 @@
    "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
    "key": [
     "Solid: real model geometry.",
-    "Constructed from published anatomy: the superior costotransverse ligaments, the endothoracic fascia, the posterior intercostal arteries and veins, the rami communicantes and the sixth intercostal nerve (dashed).",
+    "Constructed from published anatomy: the muscle depth between the fat and the bone (trapezius, rhomboid major, erector spinae), the tissue between the transverse processes, the superior costotransverse ligaments (anterior and posterior layers), the endothoracic fascia, the posterior intercostal arteries and veins, the rami communicantes and the sixth intercostal nerve (dashed).",
     "The local anaesthetic is illustrative."
    ],
    "constructed": [
     {
+     "name": "Muscle depth: trapezius, rhomboid major, erector spinae",
+     "tag": "constructed from published anatomy",
+     "description": "The depth between the fat and the bone shared trapezius 4 : rhomboid major 5 : erector spinae 8, erector spinae reaching the transverse processes.",
+     "sources": [
+      "nairn2017"
+     ]
+    },
+    {
+     "name": "Intertransversarii and intertransverse ligament",
+     "tag": "constructed from published anatomy",
+     "description": "Between the transverse processes, from the processes to the superior costotransverse ligament.",
+     "sources": [
+      "CA",
+      "bonvicini2021"
+     ]
+    },
+    {
      "name": "Superior costotransverse ligament",
      "tag": "constructed from published anatomy",
-     "description": "From the neck of each rib to the lower border of the transverse process above (Complete Anatomy), the back wall of the paravertebral space; read unchanged from the page's rotating 3D scene.",
+     "description": "From the neck of each rib to the lower border of the transverse process above (Complete Anatomy), the back wall of the paravertebral space, in two layers; the same pieces as the page's rotating 3D scene.",
      "sources": [
+      "CA",
       "ibrahim2005",
       "bouman2017",
       "karmakar2001"
@@ -468,7 +520,10 @@
   "ibrahim2005": "Ibrahim AF, Darwish HH. Clin Anat 2005;18:340-5",
   "groen1987": "Groen GJ, et al. Anat Embryol 1987;176:401-11",
   "vanaclocha2020": "Vanaclocha V, et al. Br J Neurosurg 2020;34:362-9",
-  "gray1918": "Gray's Anatomy, 20th edition, 1918 (public domain)"
+  "gray1918": "Gray's Anatomy, 20th edition, 1918 (public domain)",
+  "nairn2017": "Nairn BC. From structure to function: a characterization of the upper-thoracic erector spinae. PhD dissertation, York University, 2017",
+  "bonvicini2021": "Bonvicini D, et al. J Anesth 2021;35:102-11",
+  "ardon2020": "Ardon AE, et al. Korean J Anesthesiol 2020;73:394-400 (page reference 1)"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
 }

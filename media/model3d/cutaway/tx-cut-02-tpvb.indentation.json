@@ -3,7 +3,7 @@
  "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
  "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
  "manifest": "tx-cut-02-tpvb.json",
- "manifest_bin_sha256": "a3ea97f53dd9b8ddafaae7ed7e722e3709ac171f0efa896992baf2b65d12ecdd",
+ "manifest_bin_sha256": "c9c8c700456398b796320b6ec8145acf1f1cd7ded128f856dcc959c14c80f5ea",
  "units": "mm, box frame (u along the probe, v across, w out of the skin)",
  "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
  "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
@@ -432,88 +432,8 @@
      "t_settled": 0.4546,
      "residual_mm": 0.24,
      "note": "surface of the real muscle (its epimysium)",
-     "interface": "I2t",
-     "interface_match_mm": 0.35,
-     "section_profile_at_peak": [
-      [
-       -18.23,
-       -22.054,
-       -18.225,
-       -22.054
-      ],
-      [
-       -17.23,
-       -22.002,
-       -17.225,
-       -22.002
-      ],
-      [
-       -16.23,
-       -21.965,
-       -16.225,
-       -21.965
-      ],
-      [
-       -15.22,
-       -22.007,
-       -15.222,
-       -22.013
-      ],
-      [
-       -14.22,
-       -22.071,
-       -14.134,
-       -22.278
-      ],
-      [
-       -13.22,
-       -22.104,
-       -12.992,
-       -22.63
-      ],
-      [
-       -12.22,
-       -22.126,
-       -11.903,
-       -22.853
-      ],
-      [
-       -11.22,
-       -22.11,
-       -10.955,
-       -22.72
-      ],
-      [
-       -10.22,
-       -22.083,
-       -10.096,
-       -22.375
-      ],
-      [
-       -9.22,
-       -22.13,
-       -9.209,
-       -22.166
-      ],
-      [
-       -8.22,
-       -22.199,
-       -8.225,
-       -22.199
-      ],
-      [
-       -7.22,
-       -22.273,
-       -7.225,
-       -22.273
-      ],
-      [
-       -6.22,
-       -22.35,
-       -6.225,
-       -22.35
-      ]
-     ]
+     "interface": null,
+     "section_profile_note": "no stack interface within 1.5 mm of this surface on the scan face: the engine should take the profile from the mesh itself"
     },
     {
      "at_mm": 38.71,
@@ -543,88 +463,8 @@
      "t_settled": 0.7009,
      "residual_mm": 0.24,
      "note": "surface of the real muscle (its epimysium)",
-     "interface": "I3t",
-     "interface_match_mm": 0.28,
-     "section_profile_at_peak": [
-      [
-       -12.31,
-       -35.121,
-       -12.312,
-       -35.121
-      ],
-      [
-       -11.31,
-       -35.622,
-       -11.312,
-       -35.622
-      ],
-      [
-       -10.31,
-       -36.348,
-       -10.312,
-       -36.348
-      ],
-      [
-       -9.31,
-       -36.338,
-       -9.312,
-       -36.338
-      ],
-      [
-       -8.31,
-       -35.994,
-       -8.253,
-       -36.126
-      ],
-      [
-       -7.31,
-       -35.684,
-       -7.094,
-       -36.177
-      ],
-      [
-       -6.31,
-       -35.39,
-       -5.989,
-       -36.119
-      ],
-      [
-       -5.31,
-       -35.062,
-       -5.063,
-       -35.625
-      ],
-      [
-       -4.31,
-       -34.717,
-       -4.226,
-       -34.911
-      ],
-      [
-       -3.31,
-       -34.526,
-       -3.312,
-       -34.526
-      ],
-      [
-       -2.31,
-       -34.404,
-       -2.312,
-       -34.404
-      ],
-      [
-       -1.31,
-       -34.305,
-       -1.312,
-       -34.305
-      ],
-      [
-       -0.31,
-       -34.217,
-       -0.312,
-       -34.217
-      ]
-     ]
+     "interface": null,
+     "section_profile_note": "no stack interface within 1.5 mm of this surface on the scan face: the engine should take the profile from the mesh itself"
     },
     {
      "at_mm": 42.21,
@@ -659,7 +499,7 @@
     },
     {
      "at_mm": 56.59,
-     "surface": "Superior costotransverse ligament, T5/T6 (constructed from published anatomy)",
+     "surface": "Superior costotransverse ligament, T5/T6, anterior layer (constructed from published anatomy)",
      "id": "sctl_t5t6_r",
      "kind": "tent then pop",
      "layer_kind": "sheath",
@@ -786,9 +626,9 @@
       ],
       [
        8.93,
-       -49.278,
+       -49.212,
        8.934,
-       -49.278
+       -49.212
       ]
      ],
      "note": "constructed layer (constructed from published anatomy: the superior costotransverse ligament, from the page's rotating 3D scene); the dent has the radius of a sheath; its depth is fitted to the short run left to the tip"
