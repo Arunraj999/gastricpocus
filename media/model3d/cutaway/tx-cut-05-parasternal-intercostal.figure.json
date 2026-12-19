@@ -12,7 +12,7 @@
    "variant": "One picture with the superficial and the deep injection as alternatives.",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure. Awaiting clinical review.",
    "patient_still": {
     "position": "The patient lies on their back [PAGE].",
     "caption": "Adult model, front of the chest, right side. Illustrative.",
@@ -333,7 +333,7 @@
    "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
    "key": [
     "Solid: real model geometry (Z-Anatomy).",
-    "Re-seated by NORA² (constructed from published anatomy): transversus thoracis and the parietal pleura, set behind the internal thoracic vessels, as in the rotating 3D scene of this page.",
+    "Constructed from published anatomy: transversus thoracis and the parietal pleura behind the internal thoracic vessels, as in the rotating 3D scene of this page.",
     "Constructed from published anatomy: the internal thoracic artery and its two veins (closed tubes), the anterior parts of the intercostal nerves with their anterior cutaneous branches and the perforating branches of the artery (dashed).",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the pectoral fascia, the loose tissue of the two planes, the endothoracic fascia, the local anaesthetic."
    ],
