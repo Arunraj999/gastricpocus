@@ -15,9 +15,9 @@
   "1": "Trapezius (three parts) and latissimus dorsi. At T5 only the ascending part of trapezius lies over the transverse process.",
   "2": "Rhomboid major and minor, levator scapulae. At T5 only rhomboid major; it is absent below about T7.",
   "3": "Serratus posterior superior and inferior, splenius. At T5 only a thin medial sheet of splenius cervicis; none is labelled on the scan.",
-  "4": "Erector spinae: spinalis, longissimus, iliocostalis from medial to lateral. Longissimus lies on the transverse process tips. The source meshes of the three columns are thin ribbons that do not fill the groove beside the spine (ribs show between them); in life the muscle fills it. Nothing has been thickened or moved to hide that.",
+  "4": "Erector spinae: spinalis, longissimus, iliocostalis from medial to lateral. Longissimus lies on the transverse process tips. On the cut, muscle beyond the outlines is constructed from published anatomy and tagged.",
   "5": "Two places. Groove: semispinalis, multifidus, rotatores (not erector spinae). Floor between and beside the processes: levatores costarum and external intercostal muscles.",
-  "6": "Bone and beyond: vertebrae, ribs, scapula ghost, pleura. Superior costotransverse ligament, dorsal rami and endothoracic fascia are not in the data."
+  "6": "Bone and beyond: vertebrae, ribs, scapula ghost, pleura. On the cuts the superior costotransverse ligament, the endothoracic fascia, the paravertebral fat, the intercostal vessels and the contents of the vertebral canal are constructed from published anatomy and tagged. The dorsal rami are drawn as dashed paths by NORA² (nerve step)."
  },
  "layers_at_t5": [
   {
@@ -283,7 +283,7 @@
    "insertion": "Transverse processes of the upper two or three cervical vertebrae.",
    "innervation": "Posterior (dorsal) rami of lower cervical nerves.",
    "action": "Extends the neck and turns it to the same side.",
-   "block": "At T2 to T5 a thin sheet between rhomboid and erector spinae near the midline. Block descriptions do not name it.",
+   "block": "At T2 to T5 it lies between rhomboid and erector spinae near the midline. Block descriptions do not name it.",
    "grade": "standard anatomy text, needs his check",
    "sources": [
     "Gray's Anatomy",
@@ -532,7 +532,7 @@
    "column": null,
    "origin": "Tips of the transverse processes of C7 to T11.",
    "insertion": "Outer surface of the rib below, between tubercle and angle; the lower four also reach the second rib below.",
-   "innervation": "Texts differ: lateral branches of the posterior (dorsal) rami, or intercostal nerves. Unresolved.",
+   "innervation": "Texts differ: lateral branches of the posterior (dorsal) rami, or intercostal nerves.",
    "action": "Raise the ribs weakly; help bend and turn the column.",
    "block": "Arise from the transverse process tip and lie in the floor of the plane between adjacent processes.",
    "grade": "standard anatomy text, needs his check",
@@ -1371,8 +1371,8 @@
   {
    "id": "lig_sup_costotransverse",
    "name": "Superior costotransverse ligament",
-   "reason": "In neither data set. Runs from the neck of the rib below to the transverse process above. Not drawn; if ever constructed it is a schematic sheet tagged 'drawn by NORA²'.",
-   "grade": "unresolved"
+   "reason": "In neither data set. Runs from the neck of the rib below to the transverse process above. Constructed from published anatomy on the long-axis cut, a band 1.6 mm thick (a drawing value), and tagged; in life it has two layers with gaps between them (Bonvicini 2021) and forms only part of the back wall of the paravertebral space (Cho 2021). Not drawn in the 3D view.",
+   "grade": "constructed from published anatomy"
   },
   {
    "id": "lig_intertransverse",
@@ -1383,8 +1383,8 @@
   {
    "id": "lig_lateral_costotransverse",
    "name": "Lateral costotransverse ligament",
-   "reason": "No mesh by this name. Joins the transverse process tip to the rib tubercle. Not drawn.",
-   "grade": "unresolved"
+   "reason": "No mesh by this name. Joins the transverse process tip to the rib tubercle. On the cuts the tissue between each transverse process and its rib is drawn as costotransverse ligament, constructed from published anatomy, without its lateral part drawn separately. Not drawn in the 3D view.",
+   "grade": "constructed from published anatomy"
   },
   {
    "id": "intertransversarii_thoracis",
@@ -1401,14 +1401,14 @@
   {
    "id": "endothoracic_fascia",
    "name": "Endothoracic fascia",
-   "reason": "No mesh. Lies between the parietal pleura and the superior costotransverse ligament. Not drawn.",
-   "grade": "unresolved"
+   "reason": "No mesh. Lies between the parietal pleura and the superior costotransverse ligament. Constructed from published anatomy on both cuts as one thin line with the parietal pleura on the lung (its thickness a drawing value). Whether it divides the space in two is debated (Ardon 2020), so no division is drawn. Not drawn in the 3D view.",
+   "grade": "constructed from published anatomy"
   },
   {
    "id": "paravertebral_space",
    "name": "Thoracic paravertebral space",
-   "reason": "A space, not an object. Shown by a label in the cut view only, between the processes and deep to the plane.",
-   "grade": "unresolved"
+   "reason": "A space, not an object. On the cuts its fat is constructed from published anatomy between the superior costotransverse ligament and the pleura, with the intercostal nerve and the posterior intercostal artery and vein on the long axis (Ardon 2020; Cho 2021). Its width on the cut follows the model's bone and lung, not a measurement. Not drawn in the 3D view.",
+   "grade": "constructed from published anatomy"
   },
   {
    "id": "levatores_longi",
@@ -1425,7 +1425,7 @@
   {
    "id": "intercostal_nerve_paths",
    "name": "Intercostal nerve paths in Z-Anatomy",
-   "reason": "Source splines lie too high in the space and have no cutaneous branches. Use only as flagged, dashed paths.",
+   "reason": "Source splines lie too high in the space and have no cutaneous branches. Use only as flagged, dashed paths. On the long-axis cut the nerve is shown in cross-section where the atlas path crosses the plane and passed our checks; elsewhere it is constructed in the paravertebral fat and drawn as a dashed ring.",
    "grade": "unresolved"
   },
   {
@@ -1449,8 +1449,8 @@
   {
    "id": "muscle_fill",
    "name": "Muscle bulk between skin and bone",
-   "reason": "The source muscle meshes are thin ribbons: along the scan line they fill well under half of the depth from skin to bone, and ribs show between the erector spinae columns. The pale fill on the cut stands for the space the model does not fill; in life muscle fills most of it. Nothing is thickened, moved or added to close the gap. The site-atlas copies of the same BodyParts3D meshes were tried as substitutes and are the same geometry (build note).",
-   "grade": "unresolved"
+   "reason": "The source muscle meshes are thin ribbons: along the scan line they fill well under half of the depth from skin to bone, and ribs show between the erector spinae columns in the 3D view. On the cut the depth they leave empty is constructed from published anatomy (Dr Mohanraj's addendum, 10 Dec 2026): each source outline is kept as a thin pale line and the same muscle is built beyond it, tagged, with its sources in the panel. The source meshes are not thickened or moved, and the 3D view still shows them as they are. The site-atlas copies of the same BodyParts3D meshes were tried as substitutes and are the same geometry (build note).",
+   "grade": "constructed from published anatomy"
   },
   {
    "id": "patient_position",
@@ -1478,7 +1478,8 @@
   "erector_spinae": "Third muscle: erector spinae. Here it is longissimus, which lies on the transverse process.",
   "contact": "The tip meets the curved corner of the transverse process, not its flat top (Dr Mohanraj, expert opinion).",
   "inject": "A small test injection should lift erector spinae off the transverse processes. The spread shown is illustrative.",
-  "spread": "The fluid tracks up and down beneath the muscle, beyond the level injected. Its extent here is illustrative."
+  "spread": "The fluid tracks up and down beneath the muscle, beyond the level injected. Its extent here is illustrative.",
+  "splenius_from_cranial": "From the cranial end the needle also crosses splenius cervicis before erector spinae."
  },
  "steps_meta": {
   "skin": {
@@ -1526,16 +1527,16 @@
   "tp_t4": "T4 transverse process.",
   "tp_t5": "T5 transverse process: the target in this scene.",
   "tp_t6": "T6 transverse process.",
-  "long_axis": "Long axis: probe parasagittal over the transverse processes. Needle in plane, from either end. On this cut the source muscle meshes are thin ribbons: in life muscle fills most of the depth from skin to the transverse process, so the pale fill overstates the fat and fascia. The bone in front of each transverse process is the rib at its costotransverse joint.",
-  "short_axis": "Short axis: probe across the spine at one transverse process. The source muscle meshes are thin ribbons: in life muscle fills most of this depth, so the pale fill overstates the fat and fascia. The needle drawn in plane from the lateral end is not a technique described on this page; it is shown for the pleura relation only (unresolved).",
+  "long_axis": "Long axis: probe parasagittal over the transverse processes. Needle in plane, from either end. On the cut each muscle outline shows as a thin pale line, and the same muscle beyond that line is constructed from published anatomy. The bone in front of each transverse process is the rib at its costotransverse joint. Deep to the bone line, the superior costotransverse ligament, the paravertebral fat with the intercostal nerve and vessels, and the endothoracic fascia are constructed from published anatomy and tagged; the lung surface, the parietal and visceral pleura, is from the model.",
+  "short_axis": "Short axis: probe across the spine at one transverse process. On the cut each muscle outline shows as a thin pale line, and the same muscle beyond that line is constructed from published anatomy. Deep to the bone, the costotransverse ligament, the paravertebral fat, the endothoracic fascia and the vertebral canal with its contents are constructed from published anatomy and tagged; the lung beside and deep to the process is from the model. The paravertebral fat ends where the pleura passes from the lung onto the vertebral body; on the left, at the back of the aorta. In front of the body lies the posterior mediastinum, also constructed from published anatomy: the descending aorta against the left anterolateral side of the vertebral body, the azygos vein on the right (at this level it begins to arch forward over the right main bronchus, so the cut runs along the start of the arch), the oesophagus in front of the body with the thoracic duct behind it, in mediastinal fat. In front of the oesophagus the section fades out. The needle drawn in plane from the lateral end is not a technique described on this page; it is shown for the pleura relation only.",
   "corner": "Endpoint: the curved corner of the transverse process, not its flat top (Dr Mohanraj, expert opinion).",
   "flat_top": "On the flat top the tip can slide and may lift only the muscle's covering (Dr Mohanraj, expert opinion).",
   "pleura": "Pleura lies just deep to the plane, between and beside the transverse processes. Keep the needle tip in view.",
-  "between_processes": "Between the processes: levatores costarum, ligament and fat. Deeper: the paravertebral space and pleura.",
-  "sctl_absent": "Superior costotransverse ligament: not in our anatomy data, so not drawn.",
+  "between_processes": "Between the processes: levatores costarum, then the superior costotransverse ligament. Deeper: the paravertebral space (fat with the intercostal nerve and vessels), the endothoracic fascia and the pleura.",
+  "sctl": "Superior costotransverse ligament: on the long-axis cut it is constructed from published anatomy, a band from the lower border of each transverse process to the upper border of the neck of the rib below, with the paravertebral space in front of it. In life it has two layers with gaps (Bonvicini 2021) and forms only part of the back wall of the space (Cho 2021).",
   "evidence": "Reported spread reaches the dorsal rami consistently; the ventral rami and paravertebral space variably, and studies disagree.",
   "evidence_children": "In children, spread has been studied only in a few neonatal cadavers. This model is adult anatomy.",
-  "ventral_unresolved": "Whether the block reaches the ventral rami is unresolved.",
+  "ventral_unresolved": "Whether the block reaches the ventral rami is uncertain: studies disagree.",
   "no_coverage_map": "No area of numbness is shown: sources do not agree on one."
  },
  "tour": [
@@ -1605,7 +1606,7 @@
   {
    "id": "between_processes",
    "caption": "Between the processes lie small muscles, ligament and fat; just deeper, the paravertebral space and pleura.",
-   "shows": "Adds: levatores costarum between adjacent processes and the pleura sheet deep to them, both named. A note says the superior costotransverse ligament is not in our data.",
+   "shows": "Adds: levatores costarum between adjacent processes, the superior costotransverse ligament deep to them and the pleura, each named; the ligament and the paravertebral space in front of it (fat, the intercostal nerve and vessels) are constructed from published anatomy and tagged.",
    "grade": "sourced",
    "cite": "Kim 2022; Nielsen 2019; Aksu 2025"
   },
@@ -1661,14 +1662,14 @@
   {
    "id": "short_axis",
    "caption": "Short axis: turn the probe across the spine at T5. The needle drawn from the lateral end is not a technique described on this page; it is shown for the relation of the process to the pleura.",
-   "shows": "The long-axis plane fades. Adds: the probe turned transverse and a second scan plane through the spinous process, lamina and T5 transverse process. The lateral-to-medial needle is how the page player draws it, not a technique the page describes; unresolved (spec question 6).",
+   "shows": "First the needle, fluid and nerves are taken away and the long-axis cut closes; then the probe turns transverse and the short-axis cut opens through the spinous process, lamina and T5 transverse process, with the lung beside and deep to it and, in front of the vertebral body, the posterior mediastinum (aorta, azygos vein, oesophagus, thoracic duct and fat, constructed from published anatomy; the airway and heart in front of it not drawn); then the needle goes in from the lateral end to the curved corner. The lateral-to-medial needle is how the page player draws it, not a technique the page describes; unresolved (spec question 6).",
    "grade": "unresolved",
    "cite": "Aksu 2019; Aksu 2025"
   },
   {
    "id": "pleura",
    "caption": "Pleura lies just lateral and deeper. Do not slide past the corner; keep the tip in view.",
-   "shows": "Adds: the pleura sheet tinted as a warning beside and deep to the transverse process tip, with the caution label. This ends the tour.",
+   "shows": "Adds: the lung surface (parietal and visceral pleura, drawn as one line) tinted as a warning beside and deep to the transverse process tip, with the caution label. The posterior mediastinum stays as in the step before. This ends the tour.",
    "grade": "sourced",
    "cite": "Aksu 2025; Aksu 2019; Choi 2019"
   }

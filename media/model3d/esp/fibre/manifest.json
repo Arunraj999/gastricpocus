@@ -1,0 +1,5904 @@
+{
+ "version": 1,
+ "generated": "2026-12-06",
+ "units": "millimetre",
+ "frame": "NORA site model frame: +x patient left, -y anterior, +z superior (millimetres)",
+ "za_to_site": {
+  "formula": "p_site_mm = scale * (1000 * p_zanatomy_m) + t",
+  "scale": 0.9685,
+  "R": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ],
+  "t": [
+   -0.6,
+   -97.9,
+   -13.4
+  ]
+ },
+ "source": {
+  "dataset": "Z-Anatomy Startup.blend",
+  "licence": "CC BY-SA 4.0 (Z-Anatomy), built on BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan",
+  "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+  "derivative_licence": "CC BY-SA 4.0",
+  "blend_sha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd"
+ },
+ "statement": "Software output for review. Geometry: Z-Anatomy meshes (BodyParts3D-derived), ADULT, at source resolution. The fibre lines follow the sculpted relief of the source meshes and are ILLUSTRATIVE: they are not measured fascicles, pennation or intramuscular tendons, and no attachment is assumed. Tendon and aponeurosis areas are the source's own \"Tendon\" material. Nothing here is anatomically validated; that needs review by a qualified human expert. There is no paediatric muscle geometry: these meshes must not be scaled and presented as a child.",
+ "encoding": "<key>.bin, little-endian: pos u16x3 (p = q_min + q * q_step, site mm), pi u16x3 (same grid; streamline foot-point coordinate), fib i8x3 (/127, unit tangent fibre direction), ten u8 (/255 tendon weight), lc u8 (log2 c = v/255*10-5), att u8 (0 none, 1 origin footprint, 2 insertion footprint), pad to 4, idx u16 or u32 triangles",
+ "evidence": {
+  "za": {
+   "ref": "Z-Anatomy, the libre 3D atlas of anatomy (Startup.blend), CC BY-SA 4.0; built on BodyParts3D (DBCLS, CC BY-SA 2.1 JP)",
+   "checked": "geometry, material slots and attachment patches read from the blend, 6 Dec 2026"
+  }
+ },
+ "muscles": {
+  "trapezius_desc_r": {
+   "key": "trapezius_desc_r",
+   "file": "trapezius_desc_r.bin",
+   "side": "r",
+   "q_min": [
+    -127.62311706347553,
+    -98.28606136444009,
+    1357.4844907123324
+   ],
+   "q_step": 0.0023539988178142564,
+   "bbox": [
+    [
+     -127.6,
+     -98.27,
+     1357.5
+    ],
+    [
+     3.25,
+     -9.07,
+     1511.73
+    ]
+   ],
+   "seed": 1.0,
+   "bytes": 68940,
+   "offsets": {
+    "pos": 0,
+    "pi": 13788,
+    "fib": 27576,
+    "ten": 34470,
+    "lc": 36768,
+    "att": 39066,
+    "idx": 41364
+   },
+   "index_type": "u16",
+   "sha256": "59d0ec0ff5e012861ccf1b38f01fe21b2d0bc52727eb3be8609e140e673fde09",
+   "name": "Trapezius, descending (upper) part",
+   "canonical": "trapezius_desc",
+   "za_objects": [
+    "Ascending part of trapezius muscle.r"
+   ],
+   "fma": {
+    "Descending part of right trapezius": "FMA33586"
+   },
+   "group": "back",
+   "layer": 1,
+   "column": null,
+   "vertices": 2298,
+   "triangles": 4596,
+   "source_vertices": 2298,
+   "colour": "#B4574C",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Ascending part of trapezius muscle.er": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 125,
+     "muscle_area_mm2": 436.4,
+     "patch_area_mm2": 109.2,
+     "patch_centroid_mm": [
+      -19.1,
+      -23.1,
+      1509.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Ascending part of trapezius muscle.or": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 161,
+     "muscle_area_mm2": 873.9,
+     "patch_area_mm2": 422.1,
+     "patch_centroid_mm": [
+      -100.8,
+      -73.3,
+      1361.8
+     ],
+     "source_label": "origin (\".o\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.278
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.4 micrometres, largest rounding 1.2 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.4,
+    "align_deg_p95": 10.73,
+    "kink_deg_p50": 1.21,
+    "kink_deg_p90": 7.19,
+    "kink_share_over_15deg": 0.051
+   }
+  },
+  "trapezius_desc_l": {
+   "key": "trapezius_desc_l",
+   "file": "trapezius_desc_l.bin",
+   "side": "l",
+   "q_min": [
+    -4.46545979071993,
+    -98.28606136444009,
+    1357.4844907123324
+   ],
+   "q_step": 0.0023539988178142564,
+   "bbox": [
+    [
+     -4.45,
+     -98.27,
+     1357.5
+    ],
+    [
+     126.4,
+     -9.07,
+     1511.73
+    ]
+   ],
+   "seed": 8.31,
+   "bytes": 68940,
+   "offsets": {
+    "pos": 0,
+    "pi": 13788,
+    "fib": 27576,
+    "ten": 34470,
+    "lc": 36768,
+    "att": 39066,
+    "idx": 41364
+   },
+   "index_type": "u16",
+   "sha256": "19d3790b4d68ee50120b196d56d70558d491b63a5731c208ca37de041f3fc242",
+   "name": "Trapezius, descending (upper) part",
+   "canonical": "trapezius_desc",
+   "za_objects": [
+    "Ascending part of trapezius muscle.l"
+   ],
+   "fma": {
+    "Descending part of left trapezius": "FMA33587"
+   },
+   "group": "back",
+   "layer": 1,
+   "column": null,
+   "vertices": 2298,
+   "triangles": 4596,
+   "source_vertices": 2298,
+   "colour": "#B4574C",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Ascending part of trapezius muscle.er": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 125,
+     "muscle_area_mm2": 436.4,
+     "patch_area_mm2": 109.2,
+     "patch_centroid_mm": [
+      -19.1,
+      -23.1,
+      1509.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Ascending part of trapezius muscle.or": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 161,
+     "muscle_area_mm2": 873.9,
+     "patch_area_mm2": 422.1,
+     "patch_centroid_mm": [
+      -100.8,
+      -73.3,
+      1361.8
+     ],
+     "source_label": "origin (\".o\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.278
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.4 micrometres, largest rounding 1.2 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.4,
+    "align_deg_p95": 10.73,
+    "kink_deg_p50": 1.21,
+    "kink_deg_p90": 7.19,
+    "kink_share_over_15deg": 0.051
+   },
+   "mirror": "exact mirror image of trapezius_desc_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 4.0e-12 mm"
+  },
+  "trapezius_trans_r": {
+   "key": "trapezius_trans_r",
+   "file": "trapezius_trans_r.bin",
+   "side": "r",
+   "q_min": [
+    -162.89208073672,
+    -66.80263238023431,
+    1313.0832948502457
+   ],
+   "q_step": 0.002546600078715235,
+   "bbox": [
+    [
+     -162.87,
+     -66.78,
+     1313.1
+    ],
+    [
+     3.98,
+     10.8,
+     1391.72
+    ]
+   ],
+   "seed": 15.62,
+   "bytes": 44844,
+   "offsets": {
+    "pos": 0,
+    "pi": 8964,
+    "fib": 17928,
+    "ten": 22410,
+    "lc": 23904,
+    "att": 25398,
+    "idx": 26892
+   },
+   "index_type": "u16",
+   "sha256": "30af52ed343f68ccfe816d7620ef660bd6affd000029698ca6ecb2ca88545d54",
+   "name": "Trapezius, transverse (middle) part",
+   "canonical": "trapezius_trans",
+   "za_objects": [
+    "Transverse part of trapezius muscle.r"
+   ],
+   "fma": {
+    "Transverse part of right trapezius": "FMA33584"
+   },
+   "group": "back",
+   "layer": 1,
+   "column": null,
+   "vertices": 1494,
+   "triangles": 2992,
+   "source_vertices": 1494,
+   "colour": "#B4574C",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Transverse part of trapezius muscle.or": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.04,
+     "vertices": 97,
+     "muscle_area_mm2": 733.0,
+     "patch_area_mm2": 420.5,
+     "patch_centroid_mm": [
+      -157.1,
+      -46.7,
+      1354.0
+     ],
+     "source_label": "origin (\".o\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.44
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.5 micrometres, largest rounding 1.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.68,
+    "align_deg_p95": 11.72,
+    "kink_deg_p50": 0.99,
+    "kink_deg_p90": 6.77,
+    "kink_share_over_15deg": 0.047
+   }
+  },
+  "trapezius_trans_l": {
+   "key": "trapezius_trans_l",
+   "file": "trapezius_trans_l.bin",
+   "side": "l",
+   "q_min": [
+    -5.199355421882902,
+    -66.80263238023431,
+    1313.0832948502457
+   ],
+   "q_step": 0.002546600078715235,
+   "bbox": [
+    [
+     -5.18,
+     -66.78,
+     1313.1
+    ],
+    [
+     161.67,
+     10.8,
+     1391.72
+    ]
+   ],
+   "seed": 22.93,
+   "bytes": 44844,
+   "offsets": {
+    "pos": 0,
+    "pi": 8964,
+    "fib": 17928,
+    "ten": 22410,
+    "lc": 23904,
+    "att": 25398,
+    "idx": 26892
+   },
+   "index_type": "u16",
+   "sha256": "223b5bef188a92f54b2199a1b6af931957462cabebb7287a13ecc39a2aa1a420",
+   "name": "Trapezius, transverse (middle) part",
+   "canonical": "trapezius_trans",
+   "za_objects": [
+    "Transverse part of trapezius muscle.l"
+   ],
+   "fma": {
+    "Transverse part of left trapezius": "FMA33585"
+   },
+   "group": "back",
+   "layer": 1,
+   "column": null,
+   "vertices": 1494,
+   "triangles": 2992,
+   "source_vertices": 1494,
+   "colour": "#B4574C",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Transverse part of trapezius muscle.or": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.04,
+     "vertices": 97,
+     "muscle_area_mm2": 733.0,
+     "patch_area_mm2": 420.5,
+     "patch_centroid_mm": [
+      -157.1,
+      -46.7,
+      1354.0
+     ],
+     "source_label": "origin (\".o\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.44
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.5 micrometres, largest rounding 1.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.68,
+    "align_deg_p95": 11.72,
+    "kink_deg_p50": 0.99,
+    "kink_deg_p90": 6.77,
+    "kink_share_over_15deg": 0.047
+   },
+   "mirror": "exact mirror image of trapezius_trans_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 4.9e-12 mm"
+  },
+  "trapezius_asc_r": {
+   "key": "trapezius_asc_r",
+   "file": "trapezius_asc_r.bin",
+   "side": "r",
+   "q_min": [
+    -133.58015728159435,
+    -30.990405138093355,
+    1071.37668731162
+   ],
+   "q_step": 0.004348819568197046,
+   "bbox": [
+    [
+     -133.56,
+     -30.97,
+     1071.4
+    ],
+    [
+     0.84,
+     28.13,
+     1356.36
+    ]
+   ],
+   "seed": 30.24,
+   "bytes": 101328,
+   "offsets": {
+    "pos": 0,
+    "pi": 20256,
+    "fib": 40512,
+    "ten": 50640,
+    "lc": 54016,
+    "att": 57392,
+    "idx": 60768
+   },
+   "index_type": "u16",
+   "sha256": "aaaa0b53ed555a19bd9f88a7a457c2df10702882cb138f49ecae39e5bd2f71c6",
+   "name": "Trapezius, ascending (lower) part",
+   "canonical": "trapezius_asc",
+   "za_objects": [
+    "Descending part of trapezius muscle.r"
+   ],
+   "fma": {
+    "Ascending part of right trapezius": "FMA33581"
+   },
+   "group": "back",
+   "layer": 1,
+   "column": null,
+   "vertices": 3376,
+   "triangles": 6760,
+   "source_vertices": 3376,
+   "colour": "#B4574C",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Descending part of trapezius muscle.or": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 78,
+     "muscle_area_mm2": 769.7,
+     "patch_area_mm2": 368.9,
+     "patch_centroid_mm": [
+      -104.6,
+      -13.4,
+      1331.0
+     ],
+     "source_label": "origin (\".o\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.217
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 4.3 micrometres, largest rounding 2.2 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 4.31,
+    "align_deg_p95": 15.89,
+    "kink_deg_p50": 0.87,
+    "kink_deg_p90": 5.13,
+    "kink_share_over_15deg": 0.04
+   }
+  },
+  "trapezius_asc_l": {
+   "key": "trapezius_asc_l",
+   "file": "trapezius_asc_l.bin",
+   "side": "l",
+   "q_min": [
+    -2.0647776962001174,
+    -30.990405138093355,
+    1071.37668731162
+   ],
+   "q_step": 0.004348819568197046,
+   "bbox": [
+    [
+     -2.04,
+     -30.97,
+     1071.4
+    ],
+    [
+     132.36,
+     28.13,
+     1356.36
+    ]
+   ],
+   "seed": 37.55,
+   "bytes": 101328,
+   "offsets": {
+    "pos": 0,
+    "pi": 20256,
+    "fib": 40512,
+    "ten": 50640,
+    "lc": 54016,
+    "att": 57392,
+    "idx": 60768
+   },
+   "index_type": "u16",
+   "sha256": "62a6648ea2e3622a94841e9bd9c7c5dc3a6bf4870e8987c5731b082c8f95324f",
+   "name": "Trapezius, ascending (lower) part",
+   "canonical": "trapezius_asc",
+   "za_objects": [
+    "Descending part of trapezius muscle.l"
+   ],
+   "fma": {
+    "Ascending part of left trapezius": "FMA33583"
+   },
+   "group": "back",
+   "layer": 1,
+   "column": null,
+   "vertices": 3376,
+   "triangles": 6760,
+   "source_vertices": 3376,
+   "colour": "#B4574C",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Descending part of trapezius muscle.or": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 78,
+     "muscle_area_mm2": 769.7,
+     "patch_area_mm2": 368.9,
+     "patch_centroid_mm": [
+      -104.6,
+      -13.4,
+      1331.0
+     ],
+     "source_label": "origin (\".o\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.217
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 4.3 micrometres, largest rounding 2.2 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 4.31,
+    "align_deg_p95": 15.89,
+    "kink_deg_p50": 0.87,
+    "kink_deg_p90": 5.13,
+    "kink_share_over_15deg": 0.04
+   },
+   "mirror": "exact mirror image of trapezius_asc_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 4.1e-12 mm"
+  },
+  "latissimus_r": {
+   "key": "latissimus_r",
+   "file": "latissimus_r.bin",
+   "side": "r",
+   "q_min": [
+    -179.43231899795407,
+    -80.22792020932894,
+    888.7470575130651
+   ],
+   "q_step": 0.006065921830009768,
+   "bbox": [
+    [
+     -179.41,
+     -80.21,
+     888.77
+    ],
+    [
+     1.57,
+     18.29,
+     1286.26
+    ]
+   ],
+   "seed": 44.86,
+   "bytes": 323808,
+   "offsets": {
+    "pos": 0,
+    "pi": 64776,
+    "fib": 129552,
+    "ten": 161940,
+    "lc": 172736,
+    "att": 183532,
+    "idx": 194328
+   },
+   "index_type": "u16",
+   "sha256": "fda28bbbd44bd16fcbcb14129eb3ad2758eca7dc185301725e4c398857540117",
+   "name": "Latissimus dorsi",
+   "canonical": "latissimus",
+   "za_objects": [
+    "Latissimus dorsi muscle.r"
+   ],
+   "fma": {
+    "Right latissimus dorsi": null
+   },
+   "group": "back",
+   "layer": 1,
+   "column": null,
+   "vertices": 10796,
+   "triangles": 21580,
+   "source_vertices": 10796,
+   "colour": "#B4574C",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Latissimus dorsi muscle.or": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 192,
+     "muscle_area_mm2": 940.6,
+     "patch_area_mm2": 542.4,
+     "patch_centroid_mm": [
+      -53.5,
+      -32.2,
+      933.7
+     ],
+     "source_label": "origin (\".o\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.15
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 6.1 micrometres, largest rounding 3.0 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.84,
+    "align_deg_p95": 8.82,
+    "kink_deg_p50": 0.61,
+    "kink_deg_p90": 3.05,
+    "kink_share_over_15deg": 0.016
+   }
+  },
+  "latissimus_l": {
+   "key": "latissimus_l",
+   "file": "latissimus_l.bin",
+   "side": "l",
+   "q_min": [
+    -2.7866371835077213,
+    -80.22792020932894,
+    888.7470575130651
+   ],
+   "q_step": 0.006065921830009768,
+   "bbox": [
+    [
+     -2.77,
+     -80.21,
+     888.77
+    ],
+    [
+     178.21,
+     18.29,
+     1286.26
+    ]
+   ],
+   "seed": 52.17,
+   "bytes": 323808,
+   "offsets": {
+    "pos": 0,
+    "pi": 64776,
+    "fib": 129552,
+    "ten": 161940,
+    "lc": 172736,
+    "att": 183532,
+    "idx": 194328
+   },
+   "index_type": "u16",
+   "sha256": "ac4af828a1de2c1764b6c9dc9130ad3e8347fd98dbb04570447dd84cda143f03",
+   "name": "Latissimus dorsi",
+   "canonical": "latissimus",
+   "za_objects": [
+    "Latissimus dorsi muscle.l"
+   ],
+   "fma": {
+    "Left latissimus dorsi": null
+   },
+   "group": "back",
+   "layer": 1,
+   "column": null,
+   "vertices": 10796,
+   "triangles": 21580,
+   "source_vertices": 10796,
+   "colour": "#B4574C",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Latissimus dorsi muscle.or": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 192,
+     "muscle_area_mm2": 940.6,
+     "patch_area_mm2": 542.4,
+     "patch_centroid_mm": [
+      -53.5,
+      -32.2,
+      933.7
+     ],
+     "source_label": "origin (\".o\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.15
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 6.1 micrometres, largest rounding 3.0 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.84,
+    "align_deg_p95": 8.82,
+    "kink_deg_p50": 0.61,
+    "kink_deg_p90": 3.05,
+    "kink_share_over_15deg": 0.016
+   },
+   "mirror": "exact mirror image of latissimus_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 6.5e-12 mm"
+  },
+  "rhomboid_major_r": {
+   "key": "rhomboid_major_r",
+   "file": "rhomboid_major_r.bin",
+   "side": "r",
+   "q_min": [
+    -85.3771252363297,
+    -18.103475960545413,
+    1206.1519090278377
+   ],
+   "q_step": 0.0026617557049682474,
+   "bbox": [
+    [
+     -85.36,
+     -18.08,
+     1206.17
+    ],
+    [
+     0.38,
+     11.88,
+     1380.57
+    ]
+   ],
+   "seed": 59.48,
+   "bytes": 72036,
+   "offsets": {
+    "pos": 0,
+    "pi": 14412,
+    "fib": 28824,
+    "ten": 36030,
+    "lc": 38432,
+    "att": 40834,
+    "idx": 43236
+   },
+   "index_type": "u16",
+   "sha256": "553d66e0a5599e5f1b698c1c2c38bba21d5f0a06164e01550647690b295d2743",
+   "name": "Rhomboid major",
+   "canonical": "rhomboid_major",
+   "za_objects": [
+    "Rhomboid major muscle.r"
+   ],
+   "fma": {
+    "Right rhomboid major": "FMA13381"
+   },
+   "group": "back",
+   "layer": 2,
+   "column": null,
+   "vertices": 2402,
+   "triangles": 4800,
+   "source_vertices": 2402,
+   "colour": "#B25549",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Rhomboid major muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 368,
+     "muscle_area_mm2": 1023.1,
+     "patch_area_mm2": 641.1,
+     "patch_centroid_mm": [
+      -69.0,
+      6.6,
+      1251.9
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.179
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.7 micrometres, largest rounding 1.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.3,
+    "align_deg_p95": 11.16,
+    "kink_deg_p50": 0.63,
+    "kink_deg_p90": 4.84,
+    "kink_share_over_15deg": 0.038
+   }
+  },
+  "rhomboid_major_l": {
+   "key": "rhomboid_major_l",
+   "file": "rhomboid_major_l.bin",
+   "side": "l",
+   "q_min": [
+    -1.6037705476556374,
+    -18.103475960545413,
+    1206.1519090278377
+   ],
+   "q_step": 0.0026617557049682474,
+   "bbox": [
+    [
+     -1.58,
+     -18.08,
+     1206.17
+    ],
+    [
+     84.16,
+     11.88,
+     1380.57
+    ]
+   ],
+   "seed": 66.79,
+   "bytes": 72036,
+   "offsets": {
+    "pos": 0,
+    "pi": 14412,
+    "fib": 28824,
+    "ten": 36030,
+    "lc": 38432,
+    "att": 40834,
+    "idx": 43236
+   },
+   "index_type": "u16",
+   "sha256": "b7dfb034ef05b8b8d2132a6b7f3ee87e24e2404b68e8e0e416930b4d01d89b4c",
+   "name": "Rhomboid major",
+   "canonical": "rhomboid_major",
+   "za_objects": [
+    "Rhomboid major muscle.l"
+   ],
+   "fma": {
+    "Left rhomboid major": "FMA13382"
+   },
+   "group": "back",
+   "layer": 2,
+   "column": null,
+   "vertices": 2402,
+   "triangles": 4800,
+   "source_vertices": 2402,
+   "colour": "#B25549",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Rhomboid major muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 368,
+     "muscle_area_mm2": 1023.1,
+     "patch_area_mm2": 641.1,
+     "patch_centroid_mm": [
+      -69.0,
+      6.6,
+      1251.9
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.179
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.7 micrometres, largest rounding 1.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.3,
+    "align_deg_p95": 11.16,
+    "kink_deg_p50": 0.63,
+    "kink_deg_p90": 4.84,
+    "kink_share_over_15deg": 0.038
+   },
+   "mirror": "exact mirror image of rhomboid_major_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 3.2e-12 mm"
+  },
+  "rhomboid_minor_r": {
+   "key": "rhomboid_minor_r",
+   "file": "rhomboid_minor_r.bin",
+   "side": "r",
+   "q_min": [
+    -62.8541758799413,
+    -32.292896417877024,
+    1303.3976787296915
+   ],
+   "q_step": 0.001494360101108174,
+   "bbox": [
+    [
+     -62.83,
+     -32.27,
+     1303.42
+    ],
+    [
+     0.48,
+     1.29,
+     1401.31
+    ]
+   ],
+   "seed": 74.1,
+   "bytes": 22412,
+   "offsets": {
+    "pos": 0,
+    "pi": 4482,
+    "fib": 8964,
+    "ten": 11205,
+    "lc": 11952,
+    "att": 12699,
+    "idx": 13448
+   },
+   "index_type": "u16",
+   "sha256": "d266065c48972f292f3ea22b75b6fe59b98456d0db2cc7c789736686cc90470e",
+   "name": "Rhomboid minor",
+   "canonical": "rhomboid_minor",
+   "za_objects": [
+    "Rhomboid minor muscle.r"
+   ],
+   "fma": {
+    "Right rhomboid minor": "FMA13383"
+   },
+   "group": "back",
+   "layer": 2,
+   "column": null,
+   "vertices": 747,
+   "triangles": 1494,
+   "source_vertices": 747,
+   "colour": "#B25549",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Rhomboid minor muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 95,
+     "muscle_area_mm2": 231.3,
+     "patch_area_mm2": 154.4,
+     "patch_centroid_mm": [
+      -61.2,
+      -2.5,
+      1317.3
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.185
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 1.5 micrometres, largest rounding 0.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.65,
+    "align_deg_p95": 10.58,
+    "kink_deg_p50": 0.81,
+    "kink_deg_p90": 5.52,
+    "kink_share_over_15deg": 0.038
+   }
+  },
+  "rhomboid_minor_l": {
+   "key": "rhomboid_minor_l",
+   "file": "rhomboid_minor_l.bin",
+   "side": "l",
+   "q_min": [
+    -1.6985290762819845,
+    -32.292896417877024,
+    1303.3976787296915
+   ],
+   "q_step": 0.001494360101108174,
+   "bbox": [
+    [
+     -1.68,
+     -32.27,
+     1303.42
+    ],
+    [
+     61.63,
+     1.29,
+     1401.31
+    ]
+   ],
+   "seed": 81.41,
+   "bytes": 22412,
+   "offsets": {
+    "pos": 0,
+    "pi": 4482,
+    "fib": 8964,
+    "ten": 11205,
+    "lc": 11952,
+    "att": 12699,
+    "idx": 13448
+   },
+   "index_type": "u16",
+   "sha256": "6a66541e4d941c545f6954c89fc228195dfc448071f286015d8d793c02f35d85",
+   "name": "Rhomboid minor",
+   "canonical": "rhomboid_minor",
+   "za_objects": [
+    "Rhomboid minor muscle.l"
+   ],
+   "fma": {
+    "Left rhomboid minor": "FMA13384"
+   },
+   "group": "back",
+   "layer": 2,
+   "column": null,
+   "vertices": 747,
+   "triangles": 1494,
+   "source_vertices": 747,
+   "colour": "#B25549",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Rhomboid minor muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 95,
+     "muscle_area_mm2": 231.3,
+     "patch_area_mm2": 154.4,
+     "patch_centroid_mm": [
+      -61.2,
+      -2.5,
+      1317.3
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.185
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 1.5 micrometres, largest rounding 0.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.65,
+    "align_deg_p95": 10.58,
+    "kink_deg_p50": 0.81,
+    "kink_deg_p90": 5.52,
+    "kink_share_over_15deg": 0.038
+   },
+   "mirror": "exact mirror image of rhomboid_minor_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 2.0e-12 mm"
+  },
+  "levator_scapulae_r": {
+   "key": "levator_scapulae_r",
+   "file": "levator_scapulae_r.bin",
+   "side": "r",
+   "q_min": [
+    -84.57470058420384,
+    -88.76491961034445,
+    1329.4627392336326
+   ],
+   "q_step": 0.0022597312519608203,
+   "bbox": [
+    [
+     -84.55,
+     -88.74,
+     1329.48
+    ],
+    [
+     -25.04,
+     -5.58,
+     1477.53
+    ]
+   ],
+   "seed": 88.72,
+   "bytes": 46268,
+   "offsets": {
+    "pos": 0,
+    "pi": 9258,
+    "fib": 18516,
+    "ten": 23145,
+    "lc": 24688,
+    "att": 26231,
+    "idx": 27776
+   },
+   "index_type": "u16",
+   "sha256": "8ba97e9bc5653282dd1d7b6112667752a18526d68ba39a9b03be065177c9e43a",
+   "name": "Levator scapulae",
+   "canonical": "levator_scapulae",
+   "za_objects": [
+    "Levator scapulae.r"
+   ],
+   "fma": {
+    "Right levator scapulae": "FMA32540"
+   },
+   "group": "back",
+   "layer": 2,
+   "column": null,
+   "vertices": 1543,
+   "triangles": 3082,
+   "source_vertices": 1543,
+   "colour": "#B25549",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Levator scapulae.or": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 29,
+     "muscle_area_mm2": 29.4,
+     "patch_area_mm2": 6.0,
+     "patch_centroid_mm": [
+      -39.7,
+      -84.6,
+      1475.9
+     ],
+     "source_label": "origin (\".o\")"
+    },
+    "Levator scapulae.o1r": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 3.0,
+     "min_mm": 0.11,
+     "vertices": 32,
+     "muscle_area_mm2": 28.8,
+     "patch_area_mm2": 3.6,
+     "patch_centroid_mm": [
+      -25.4,
+      -84.2,
+      1459.1
+     ],
+     "source_label": "origin (\".o\")"
+    },
+    "Levator scapulae.o2r": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 26,
+     "muscle_area_mm2": 33.0,
+     "patch_area_mm2": 9.8,
+     "patch_centroid_mm": [
+      -27.1,
+      -86.7,
+      1444.6
+     ],
+     "source_label": "origin (\".o\")"
+    },
+    "Levator scapulae.o3r": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.04,
+     "vertices": 46,
+     "muscle_area_mm2": 57.5,
+     "patch_area_mm2": 13.6,
+     "patch_centroid_mm": [
+      -27.5,
+      -87.1,
+      1431.7
+     ],
+     "source_label": "origin (\".o\")"
+    },
+    "Levator scapulae.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 163,
+     "muscle_area_mm2": 331.5,
+     "patch_area_mm2": 194.1,
+     "patch_centroid_mm": [
+      -74.6,
+      -17.8,
+      1344.9
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.257
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.3 micrometres, largest rounding 1.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.48,
+    "align_deg_p95": 11.41,
+    "kink_deg_p50": 0.79,
+    "kink_deg_p90": 5.25,
+    "kink_share_over_15deg": 0.041
+   }
+  },
+  "levator_scapulae_l": {
+   "key": "levator_scapulae_l",
+   "file": "levator_scapulae_l.bin",
+   "side": "l",
+   "q_min": [
+    23.823773806533655,
+    -88.76491961034445,
+    1329.4627392336326
+   ],
+   "q_step": 0.0022597312519608203,
+   "bbox": [
+    [
+     23.84,
+     -88.74,
+     1329.48
+    ],
+    [
+     83.35,
+     -5.58,
+     1477.53
+    ]
+   ],
+   "seed": 96.03,
+   "bytes": 46268,
+   "offsets": {
+    "pos": 0,
+    "pi": 9258,
+    "fib": 18516,
+    "ten": 23145,
+    "lc": 24688,
+    "att": 26231,
+    "idx": 27776
+   },
+   "index_type": "u16",
+   "sha256": "c762b8408332f375852219b51e8f135fec5ee03f0aaa340546b6933252437f1b",
+   "name": "Levator scapulae",
+   "canonical": "levator_scapulae",
+   "za_objects": [
+    "Levator scapulae.l"
+   ],
+   "fma": {
+    "Left levator scapulae": "FMA32541"
+   },
+   "group": "back",
+   "layer": 2,
+   "column": null,
+   "vertices": 1543,
+   "triangles": 3082,
+   "source_vertices": 1543,
+   "colour": "#B25549",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Levator scapulae.or": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 29,
+     "muscle_area_mm2": 29.4,
+     "patch_area_mm2": 6.0,
+     "patch_centroid_mm": [
+      -39.7,
+      -84.6,
+      1475.9
+     ],
+     "source_label": "origin (\".o\")"
+    },
+    "Levator scapulae.o1r": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 3.0,
+     "min_mm": 0.11,
+     "vertices": 32,
+     "muscle_area_mm2": 28.8,
+     "patch_area_mm2": 3.6,
+     "patch_centroid_mm": [
+      -25.4,
+      -84.2,
+      1459.1
+     ],
+     "source_label": "origin (\".o\")"
+    },
+    "Levator scapulae.o2r": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 26,
+     "muscle_area_mm2": 33.0,
+     "patch_area_mm2": 9.8,
+     "patch_centroid_mm": [
+      -27.1,
+      -86.7,
+      1444.6
+     ],
+     "source_label": "origin (\".o\")"
+    },
+    "Levator scapulae.o3r": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.04,
+     "vertices": 46,
+     "muscle_area_mm2": 57.5,
+     "patch_area_mm2": 13.6,
+     "patch_centroid_mm": [
+      -27.5,
+      -87.1,
+      1431.7
+     ],
+     "source_label": "origin (\".o\")"
+    },
+    "Levator scapulae.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 163,
+     "muscle_area_mm2": 331.5,
+     "patch_area_mm2": 194.1,
+     "patch_centroid_mm": [
+      -74.6,
+      -17.8,
+      1344.9
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.257
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.3 micrometres, largest rounding 1.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.48,
+    "align_deg_p95": 11.41,
+    "kink_deg_p50": 0.79,
+    "kink_deg_p90": 5.25,
+    "kink_share_over_15deg": 0.041
+   },
+   "mirror": "exact mirror image of levator_scapulae_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 2.2e-12 mm"
+  },
+  "serratus_post_sup_r": {
+   "key": "serratus_post_sup_r",
+   "file": "serratus_post_sup_r.bin",
+   "side": "r",
+   "q_min": [
+    -101.30471317105227,
+    -71.42832186680253,
+    1282.5863652037524
+   ],
+   "q_step": 0.0018589197420229846,
+   "bbox": [
+    [
+     -101.28,
+     -71.41,
+     1282.61
+    ],
+    [
+     0.86,
+     -7.1,
+     1404.39
+    ]
+   ],
+   "seed": 103.34,
+   "bytes": 82772,
+   "offsets": {
+    "pos": 0,
+    "pi": 16554,
+    "fib": 33108,
+    "ten": 41385,
+    "lc": 44144,
+    "att": 46903,
+    "idx": 49664
+   },
+   "index_type": "u16",
+   "sha256": "6f88b028c0aaa849d3b86f17bac9b3690440728528401f6036d6c8778ca97997",
+   "name": "Serratus posterior superior",
+   "canonical": "serratus_post_sup",
+   "za_objects": [
+    "Serratus posterior superior muscle.r"
+   ],
+   "fma": {
+    "Right serratus posterior superior": "FMA13403"
+   },
+   "group": "back",
+   "layer": 3,
+   "column": null,
+   "vertices": 2759,
+   "triangles": 5518,
+   "source_vertices": 2759,
+   "colour": "#AE5348",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Serratus posterior superior muscle.el": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 95,
+     "muscle_area_mm2": 244.0,
+     "patch_area_mm2": 108.1,
+     "patch_centroid_mm": [
+      -69.7,
+      -64.5,
+      1364.0
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior superior muscle.e1l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 83,
+     "muscle_area_mm2": 417.6,
+     "patch_area_mm2": 193.7,
+     "patch_centroid_mm": [
+      -80.9,
+      -44.3,
+      1343.0
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior superior muscle.e2l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 122,
+     "muscle_area_mm2": 503.2,
+     "patch_area_mm2": 325.3,
+     "patch_centroid_mm": [
+      -90.3,
+      -35.2,
+      1313.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior superior muscle.e3l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 102,
+     "muscle_area_mm2": 390.1,
+     "patch_area_mm2": 263.5,
+     "patch_centroid_mm": [
+      -90.3,
+      -21.4,
+      1289.3
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.133
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 1.9 micrometres, largest rounding 0.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.05,
+    "align_deg_p95": 9.84,
+    "kink_deg_p50": 0.84,
+    "kink_deg_p90": 4.83,
+    "kink_share_over_15deg": 0.027
+   }
+  },
+  "serratus_post_sup_l": {
+   "key": "serratus_post_sup_l",
+   "file": "serratus_post_sup_l.bin",
+   "side": "l",
+   "q_min": [
+    -2.0761721243731768,
+    -71.42832186680253,
+    1282.5863652037524
+   ],
+   "q_step": 0.0018589197420229846,
+   "bbox": [
+    [
+     -2.06,
+     -71.41,
+     1282.61
+    ],
+    [
+     100.08,
+     -7.1,
+     1404.39
+    ]
+   ],
+   "seed": 110.65,
+   "bytes": 82772,
+   "offsets": {
+    "pos": 0,
+    "pi": 16554,
+    "fib": 33108,
+    "ten": 41385,
+    "lc": 44144,
+    "att": 46903,
+    "idx": 49664
+   },
+   "index_type": "u16",
+   "sha256": "2af4f21c7ff607feb5e71a5d0fa6b30ec37b5865f0c47df3bf62897255c48b9f",
+   "name": "Serratus posterior superior",
+   "canonical": "serratus_post_sup",
+   "za_objects": [
+    "Serratus posterior superior muscle.l"
+   ],
+   "fma": {
+    "Left serratus posterior superior": "FMA13404"
+   },
+   "group": "back",
+   "layer": 3,
+   "column": null,
+   "vertices": 2759,
+   "triangles": 5518,
+   "source_vertices": 2759,
+   "colour": "#AE5348",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Serratus posterior superior muscle.el": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 95,
+     "muscle_area_mm2": 244.0,
+     "patch_area_mm2": 108.1,
+     "patch_centroid_mm": [
+      -69.7,
+      -64.5,
+      1364.0
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior superior muscle.e1l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 83,
+     "muscle_area_mm2": 417.6,
+     "patch_area_mm2": 193.7,
+     "patch_centroid_mm": [
+      -80.9,
+      -44.3,
+      1343.0
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior superior muscle.e2l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 122,
+     "muscle_area_mm2": 503.2,
+     "patch_area_mm2": 325.3,
+     "patch_centroid_mm": [
+      -90.3,
+      -35.2,
+      1313.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior superior muscle.e3l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 102,
+     "muscle_area_mm2": 390.1,
+     "patch_area_mm2": 263.5,
+     "patch_centroid_mm": [
+      -90.3,
+      -21.4,
+      1289.3
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.133
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 1.9 micrometres, largest rounding 0.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.05,
+    "align_deg_p95": 9.84,
+    "kink_deg_p50": 0.84,
+    "kink_deg_p90": 4.83,
+    "kink_share_over_15deg": 0.027
+   },
+   "mirror": "exact mirror image of serratus_post_sup_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 3.1e-12 mm"
+  },
+  "serratus_post_inf_r": {
+   "key": "serratus_post_inf_r",
+   "file": "serratus_post_inf_r.bin",
+   "side": "r",
+   "q_min": [
+    -108.21673172328661,
+    -42.063261713413745,
+    976.0148522105295
+   ],
+   "q_step": 0.002640032616897296,
+   "bbox": [
+    [
+     -108.2,
+     -42.04,
+     976.03
+    ],
+    [
+     1.9,
+     -6.09,
+     1149.01
+    ]
+   ],
+   "seed": 117.96,
+   "bytes": 134228,
+   "offsets": {
+    "pos": 0,
+    "pi": 26826,
+    "fib": 53652,
+    "ten": 67065,
+    "lc": 71536,
+    "att": 76007,
+    "idx": 80480
+   },
+   "index_type": "u16",
+   "sha256": "d9b78165edb4eb1564fb6ef6b825bcc61ac83f4fb854b1e75c4f91469888d6bc",
+   "name": "Serratus posterior inferior",
+   "canonical": "serratus_post_inf",
+   "za_objects": [
+    "Serratus posterior inferior muscle.r"
+   ],
+   "fma": {
+    "Right serratus posterior inferior": "FMA13405"
+   },
+   "group": "back",
+   "layer": 3,
+   "column": null,
+   "vertices": 4471,
+   "triangles": 8958,
+   "source_vertices": 4471,
+   "colour": "#AE5348",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Serratus posterior inferior muscle.el": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 111,
+     "muscle_area_mm2": 327.5,
+     "patch_area_mm2": 164.1,
+     "patch_centroid_mm": [
+      -101.0,
+      -27.7,
+      1138.2
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior inferior muscle.e1l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 103,
+     "muscle_area_mm2": 332.1,
+     "patch_area_mm2": 184.9,
+     "patch_centroid_mm": [
+      -93.4,
+      -31.4,
+      1102.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior inferior muscle.e2l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 71,
+     "muscle_area_mm2": 255.5,
+     "patch_area_mm2": 104.8,
+     "patch_centroid_mm": [
+      -85.2,
+      -36.4,
+      1071.7
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior inferior muscle.e3l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 51,
+     "muscle_area_mm2": 132.4,
+     "patch_area_mm2": 59.8,
+     "patch_centroid_mm": [
+      -70.1,
+      -38.7,
+      1042.9
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.302
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.6 micrometres, largest rounding 1.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.5,
+    "align_deg_p95": 8.03,
+    "kink_deg_p50": 0.69,
+    "kink_deg_p90": 4.64,
+    "kink_share_over_15deg": 0.029
+   }
+  },
+  "serratus_post_inf_l": {
+   "key": "serratus_post_inf_l",
+   "file": "serratus_post_inf_l.bin",
+   "side": "l",
+   "q_min": [
+    -3.124903694627968,
+    -42.063261713413745,
+    976.0148522105295
+   ],
+   "q_step": 0.002640032616897296,
+   "bbox": [
+    [
+     -3.1,
+     -42.04,
+     976.03
+    ],
+    [
+     107.0,
+     -6.09,
+     1149.01
+    ]
+   ],
+   "seed": 125.27,
+   "bytes": 134228,
+   "offsets": {
+    "pos": 0,
+    "pi": 26826,
+    "fib": 53652,
+    "ten": 67065,
+    "lc": 71536,
+    "att": 76007,
+    "idx": 80480
+   },
+   "index_type": "u16",
+   "sha256": "f7b4083997c2df3f70ef44ec5429708c3b102d11b75b1153ec6cd707dd9b5e82",
+   "name": "Serratus posterior inferior",
+   "canonical": "serratus_post_inf",
+   "za_objects": [
+    "Serratus posterior inferior muscle.l"
+   ],
+   "fma": {
+    "Left serratus posterior inferior": "FMA13406"
+   },
+   "group": "back",
+   "layer": 3,
+   "column": null,
+   "vertices": 4471,
+   "triangles": 8958,
+   "source_vertices": 4471,
+   "colour": "#AE5348",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Serratus posterior inferior muscle.el": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 111,
+     "muscle_area_mm2": 327.5,
+     "patch_area_mm2": 164.1,
+     "patch_centroid_mm": [
+      -101.0,
+      -27.7,
+      1138.2
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior inferior muscle.e1l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 103,
+     "muscle_area_mm2": 332.1,
+     "patch_area_mm2": 184.9,
+     "patch_centroid_mm": [
+      -93.4,
+      -31.4,
+      1102.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior inferior muscle.e2l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 71,
+     "muscle_area_mm2": 255.5,
+     "patch_area_mm2": 104.8,
+     "patch_centroid_mm": [
+      -85.2,
+      -36.4,
+      1071.7
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Serratus posterior inferior muscle.e3l": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 51,
+     "muscle_area_mm2": 132.4,
+     "patch_area_mm2": 59.8,
+     "patch_centroid_mm": [
+      -70.1,
+      -38.7,
+      1042.9
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.302
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.6 micrometres, largest rounding 1.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.5,
+    "align_deg_p95": 8.03,
+    "kink_deg_p50": 0.69,
+    "kink_deg_p90": 4.64,
+    "kink_share_over_15deg": 0.029
+   },
+   "mirror": "exact mirror image of serratus_post_inf_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 3.6e-12 mm"
+  },
+  "splenius_cervicis_r": {
+   "key": "splenius_cervicis_r",
+   "file": "splenius_cervicis_r.bin",
+   "side": "r",
+   "q_min": [
+    -41.90705436689578,
+    -86.16214528411474,
+    1231.467190324711
+   ],
+   "q_step": 0.003807190168568158,
+   "bbox": [
+    [
+     -41.89,
+     -86.14,
+     1231.49
+    ],
+    [
+     0.45,
+     3.2,
+     1480.95
+    ]
+   ],
+   "seed": 132.58,
+   "bytes": 64712,
+   "offsets": {
+    "pos": 0,
+    "pi": 12942,
+    "fib": 25884,
+    "ten": 32355,
+    "lc": 34512,
+    "att": 36669,
+    "idx": 38828
+   },
+   "index_type": "u16",
+   "sha256": "e77c9f4e35c20afa5fde0095e8fcf5b0c99b21fd25914e7acd92f8444bbbb0b3",
+   "name": "Splenius cervicis",
+   "canonical": "splenius_cervicis",
+   "za_objects": [
+    "Splenius colli muscle.r"
+   ],
+   "fma": {
+    "Right splenius cervicis": "FMA22726"
+   },
+   "group": "back",
+   "layer": 3,
+   "column": null,
+   "vertices": 2157,
+   "triangles": 4314,
+   "source_vertices": 2158,
+   "colour": "#AE5348",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Splenius colli muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.09,
+     "vertices": 10,
+     "muscle_area_mm2": 21.8,
+     "patch_area_mm2": 2.6,
+     "patch_centroid_mm": [
+      -26.2,
+      -84.7,
+      1458.0
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Splenius colli muscle.e1r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.33,
+     "vertices": 10,
+     "muscle_area_mm2": 51.2,
+     "patch_area_mm2": 13.9,
+     "patch_centroid_mm": [
+      -37.5,
+      -84.1,
+      1475.9
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 1 loose vertices removed; positions on a 16-bit grid (step 3.8 micrometres, largest rounding 1.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.01,
+    "align_deg_p95": 10.39,
+    "kink_deg_p50": 0.74,
+    "kink_deg_p90": 4.61,
+    "kink_share_over_15deg": 0.034
+   }
+  },
+  "splenius_cervicis_l": {
+   "key": "splenius_cervicis_l",
+   "file": "splenius_cervicis_l.bin",
+   "side": "l",
+   "q_min": [
+    -1.67013962725441,
+    -86.16214528411474,
+    1231.467190324711
+   ],
+   "q_step": 0.003807190168568158,
+   "bbox": [
+    [
+     -1.65,
+     -86.14,
+     1231.49
+    ],
+    [
+     40.69,
+     3.2,
+     1480.95
+    ]
+   ],
+   "seed": 139.89,
+   "bytes": 64712,
+   "offsets": {
+    "pos": 0,
+    "pi": 12942,
+    "fib": 25884,
+    "ten": 32355,
+    "lc": 34512,
+    "att": 36669,
+    "idx": 38828
+   },
+   "index_type": "u16",
+   "sha256": "e67a18e51afe85b7d832c2c950998acb53e4183824709671bc21816500544ecc",
+   "name": "Splenius cervicis",
+   "canonical": "splenius_cervicis",
+   "za_objects": [
+    "Splenius colli muscle.l"
+   ],
+   "fma": {
+    "Left splenius cervicis": "FMA22727"
+   },
+   "group": "back",
+   "layer": 3,
+   "column": null,
+   "vertices": 2157,
+   "triangles": 4314,
+   "source_vertices": 2158,
+   "colour": "#AE5348",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Splenius colli muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.09,
+     "vertices": 10,
+     "muscle_area_mm2": 21.8,
+     "patch_area_mm2": 2.6,
+     "patch_centroid_mm": [
+      -26.2,
+      -84.7,
+      1458.0
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Splenius colli muscle.e1r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.33,
+     "vertices": 10,
+     "muscle_area_mm2": 51.2,
+     "patch_area_mm2": 13.9,
+     "patch_centroid_mm": [
+      -37.5,
+      -84.1,
+      1475.9
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 1 loose vertices removed; positions on a 16-bit grid (step 3.8 micrometres, largest rounding 1.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.01,
+    "align_deg_p95": 10.39,
+    "kink_deg_p50": 0.74,
+    "kink_deg_p90": 4.61,
+    "kink_share_over_15deg": 0.034
+   },
+   "mirror": "exact mirror image of splenius_cervicis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.2e-04 mm"
+  },
+  "splenius_capitis_r": {
+   "key": "splenius_capitis_r",
+   "file": "splenius_capitis_r.bin",
+   "side": "r",
+   "q_min": [
+    -59.3312573731982,
+    -79.56278021289447,
+    1301.5969760824687
+   ],
+   "q_step": 0.0031874759072267785,
+   "bbox": [
+    [
+     -59.31,
+     -79.54,
+     1301.62
+    ],
+    [
+     0.1,
+     2.11,
+     1510.47
+    ]
+   ],
+   "seed": 147.2,
+   "bytes": 78896,
+   "offsets": {
+    "pos": 0,
+    "pi": 15774,
+    "fib": 31548,
+    "ten": 39435,
+    "lc": 42064,
+    "att": 44693,
+    "idx": 47324
+   },
+   "index_type": "u16",
+   "sha256": "975b897d39a325eb41b77df54627c4b292e4dc1598e33ecd9c0296bf1bed5d86",
+   "name": "Splenius capitis",
+   "canonical": "splenius_capitis",
+   "za_objects": [
+    "Splenius capitis muscle.r"
+   ],
+   "fma": {
+    "Right splenius capitis": "FMA22728"
+   },
+   "group": "back",
+   "layer": 3,
+   "column": null,
+   "vertices": 2629,
+   "triangles": 5262,
+   "source_vertices": 2629,
+   "colour": "#AE5348",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.231
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 3.2 micrometres, largest rounding 1.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.47,
+    "align_deg_p95": 7.46,
+    "kink_deg_p50": 0.51,
+    "kink_deg_p90": 3.24,
+    "kink_share_over_15deg": 0.018
+   }
+  },
+  "splenius_capitis_l": {
+   "key": "splenius_capitis_l",
+   "file": "splenius_capitis_l.bin",
+   "side": "l",
+   "q_min": [
+    -1.318313344845607,
+    -79.56278021289447,
+    1301.5969760824687
+   ],
+   "q_step": 0.0031874759072267785,
+   "bbox": [
+    [
+     -1.3,
+     -79.54,
+     1301.62
+    ],
+    [
+     58.11,
+     2.11,
+     1510.47
+    ]
+   ],
+   "seed": 154.51,
+   "bytes": 78896,
+   "offsets": {
+    "pos": 0,
+    "pi": 15774,
+    "fib": 31548,
+    "ten": 39435,
+    "lc": 42064,
+    "att": 44693,
+    "idx": 47324
+   },
+   "index_type": "u16",
+   "sha256": "b66ba7d45651179d694626052103aa61b0f61ef837b823d2c9def00616081c18",
+   "name": "Splenius capitis",
+   "canonical": "splenius_capitis",
+   "za_objects": [
+    "Splenius capitis muscle.l"
+   ],
+   "fma": {
+    "Left splenius capitis": "FMA22729"
+   },
+   "group": "back",
+   "layer": 3,
+   "column": null,
+   "vertices": 2629,
+   "triangles": 5262,
+   "source_vertices": 2629,
+   "colour": "#AE5348",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.231
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 3.2 micrometres, largest rounding 1.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.47,
+    "align_deg_p95": 7.46,
+    "kink_deg_p50": 0.51,
+    "kink_deg_p90": 3.24,
+    "kink_share_over_15deg": 0.018
+   },
+   "mirror": "exact mirror image of splenius_capitis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.2e-04 mm"
+  },
+  "spinalis_thoracis_r": {
+   "key": "spinalis_thoracis_r",
+   "file": "spinalis_thoracis_r.bin",
+   "side": "r",
+   "q_min": [
+    -11.938605093803442,
+    -46.241254965674464,
+    987.5668247122682
+   ],
+   "q_step": 0.005579241636244804,
+   "bbox": [
+    [
+     -11.92,
+     -46.22,
+     987.59
+    ],
+    [
+     0.33,
+     1.65,
+     1353.18
+    ]
+   ],
+   "seed": 161.82,
+   "bytes": 83016,
+   "offsets": {
+    "pos": 0,
+    "pi": 16608,
+    "fib": 33216,
+    "ten": 41520,
+    "lc": 44288,
+    "att": 47056,
+    "idx": 49824
+   },
+   "index_type": "u16",
+   "sha256": "2204ed26cc6acf7f79151d79c21759b6593723a8de7eb7b2d3c7c3394cb9c3bd",
+   "name": "Spinalis thoracis",
+   "canonical": "spinalis_thoracis",
+   "za_objects": [
+    "Spinalis thoracis muscle.r"
+   ],
+   "fma": {
+    "Right spinalis thoracis": "FMA22779"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "spinalis",
+   "vertices": 2768,
+   "triangles": 5532,
+   "source_vertices": 2768,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 5.6 micrometres, largest rounding 2.8 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.9,
+    "align_deg_p95": 18.53,
+    "kink_deg_p50": 0.96,
+    "kink_deg_p90": 12.66,
+    "kink_share_over_15deg": 0.085
+   }
+  },
+  "spinalis_thoracis_l": {
+   "key": "spinalis_thoracis_l",
+   "file": "spinalis_thoracis_l.bin",
+   "side": "l",
+   "q_min": [
+    -1.5537160576015805,
+    -46.241254965674464,
+    987.5668247122682
+   ],
+   "q_step": 0.005579241636244804,
+   "bbox": [
+    [
+     -1.53,
+     -46.22,
+     987.59
+    ],
+    [
+     10.72,
+     1.65,
+     1353.18
+    ]
+   ],
+   "seed": 169.13,
+   "bytes": 83016,
+   "offsets": {
+    "pos": 0,
+    "pi": 16608,
+    "fib": 33216,
+    "ten": 41520,
+    "lc": 44288,
+    "att": 47056,
+    "idx": 49824
+   },
+   "index_type": "u16",
+   "sha256": "45d16cfc1eddfc5e5618f9de317f084a553a86ec1506e0ddbfdc666868243ff3",
+   "name": "Spinalis thoracis",
+   "canonical": "spinalis_thoracis",
+   "za_objects": [
+    "Spinalis thoracis muscle.l"
+   ],
+   "fma": {
+    "Left spinalis thoracis": "FMA22780"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "spinalis",
+   "vertices": 2768,
+   "triangles": 5532,
+   "source_vertices": 2768,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 5.6 micrometres, largest rounding 2.8 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.9,
+    "align_deg_p95": 18.53,
+    "kink_deg_p50": 0.96,
+    "kink_deg_p90": 12.66,
+    "kink_share_over_15deg": 0.085
+   },
+   "mirror": "exact mirror image of spinalis_thoracis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.8e-06 mm"
+  },
+  "spinalis_cervicis_r": {
+   "key": "spinalis_cervicis_r",
+   "file": "spinalis_cervicis_r.bin",
+   "side": "r",
+   "q_min": [
+    -9.547480168801766,
+    -55.355712642774726,
+    1348.9228994811242
+   ],
+   "q_step": 0.001563682781442735,
+   "bbox": [
+    [
+     -9.53,
+     -55.34,
+     1348.94
+    ],
+    [
+     -1.86,
+     -12.9,
+     1451.38
+    ]
+   ],
+   "seed": 176.44,
+   "bytes": 8940,
+   "offsets": {
+    "pos": 0,
+    "pi": 1788,
+    "fib": 3576,
+    "ten": 4470,
+    "lc": 4768,
+    "att": 5066,
+    "idx": 5364
+   },
+   "index_type": "u16",
+   "sha256": "9dd204b40af97197ec8c3dde8a2477c1da49a5e9867221fe9634130469283df9",
+   "name": "Spinalis cervicis",
+   "canonical": "spinalis_cervicis",
+   "za_objects": [
+    "Spinalis colli muscle.r"
+   ],
+   "fma": {
+    "Right spinalis cervicis": null
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "spinalis",
+   "vertices": 298,
+   "triangles": 596,
+   "source_vertices": 298,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 1.6 micrometres, largest rounding 0.8 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.6,
+    "align_deg_p95": 36.72,
+    "kink_deg_p50": 3.16,
+    "kink_deg_p90": 31.0,
+    "kink_share_over_15deg": 0.171
+   }
+  },
+  "spinalis_cervicis_l": {
+   "key": "spinalis_cervicis_l",
+   "file": "spinalis_cervicis_l.bin",
+   "side": "l",
+   "q_min": [
+    0.6355065897983414,
+    -55.355712642774726,
+    1348.9228994811242
+   ],
+   "q_step": 0.001563682781442735,
+   "bbox": [
+    [
+     0.66,
+     -55.34,
+     1348.94
+    ],
+    [
+     8.33,
+     -12.9,
+     1451.38
+    ]
+   ],
+   "seed": 183.75,
+   "bytes": 8940,
+   "offsets": {
+    "pos": 0,
+    "pi": 1788,
+    "fib": 3576,
+    "ten": 4470,
+    "lc": 4768,
+    "att": 5066,
+    "idx": 5364
+   },
+   "index_type": "u16",
+   "sha256": "a5aad53c51181d10997eeda6fceb3cc852c3fe1601460c9cf54964b8a8f1ad5c",
+   "name": "Spinalis cervicis",
+   "canonical": "spinalis_cervicis",
+   "za_objects": [
+    "Spinalis colli muscle.l"
+   ],
+   "fma": {
+    "Left spinalis cervicis": null
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "spinalis",
+   "vertices": 298,
+   "triangles": 596,
+   "source_vertices": 298,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 1.6 micrometres, largest rounding 0.8 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.6,
+    "align_deg_p95": 36.72,
+    "kink_deg_p50": 3.16,
+    "kink_deg_p90": 31.0,
+    "kink_share_over_15deg": 0.171
+   },
+   "mirror": "exact mirror image of spinalis_cervicis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.8e-06 mm"
+  },
+  "longissimus_thoracis_r": {
+   "key": "longissimus_thoracis_r",
+   "file": "longissimus_thoracis_r.bin",
+   "side": "r",
+   "q_min": [
+    -68.82318271901129,
+    -70.79117346850215,
+    859.0293189139655
+   ],
+   "q_step": 0.008102618625073709,
+   "bbox": [
+    [
+     -68.8,
+     -70.77,
+     859.05
+    ],
+    [
+     1.01,
+     0.65,
+     1390.01
+    ]
+   ],
+   "seed": 191.06,
+   "bytes": 144636,
+   "offsets": {
+    "pos": 0,
+    "pi": 28908,
+    "fib": 57816,
+    "ten": 72270,
+    "lc": 77088,
+    "att": 81906,
+    "idx": 86724
+   },
+   "index_type": "u16",
+   "sha256": "25b39b265e227a6d9542a406602d2d264e0f71e17c7136e80f53d3d67a09e255",
+   "name": "Longissimus thoracis",
+   "canonical": "longissimus_thoracis",
+   "za_objects": [
+    "Longissimus thoracis muscle.r"
+   ],
+   "fma": {
+    "Right longissimus thoracis": "FMA22751"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "longissimus",
+   "vertices": 4818,
+   "triangles": 9652,
+   "source_vertices": 4818,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Longissimus thoracis muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 26,
+     "muscle_area_mm2": 116.3,
+     "patch_area_mm2": 52.8,
+     "patch_centroid_mm": [
+      -1.8,
+      -36.3,
+      984.9
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e1r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 40,
+     "muscle_area_mm2": 137.3,
+     "patch_area_mm2": 62.9,
+     "patch_centroid_mm": [
+      -13.8,
+      -47.0,
+      1024.9
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e2r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 44,
+     "muscle_area_mm2": 197.6,
+     "patch_area_mm2": 107.6,
+     "patch_centroid_mm": [
+      -14.9,
+      -43.0,
+      1054.8
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e3r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.07,
+     "vertices": 9,
+     "muscle_area_mm2": 46.9,
+     "patch_area_mm2": 41.0,
+     "patch_centroid_mm": [
+      -20.5,
+      -38.9,
+      1098.5
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e4r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 24,
+     "muscle_area_mm2": 86.8,
+     "patch_area_mm2": 36.1,
+     "patch_centroid_mm": [
+      -43.8,
+      -24.9,
+      1111.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e5r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 23,
+     "muscle_area_mm2": 69.6,
+     "patch_area_mm2": 32.5,
+     "patch_centroid_mm": [
+      -24.5,
+      -35.2,
+      1127.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e6r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 30,
+     "muscle_area_mm2": 74.0,
+     "patch_area_mm2": 43.8,
+     "patch_centroid_mm": [
+      -54.2,
+      -19.1,
+      1137.7
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e7r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.19,
+     "vertices": 17,
+     "muscle_area_mm2": 72.1,
+     "patch_area_mm2": 71.2,
+     "patch_centroid_mm": [
+      -31.2,
+      -25.0,
+      1151.6
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e8r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.07,
+     "vertices": 26,
+     "muscle_area_mm2": 112.7,
+     "patch_area_mm2": 34.2,
+     "patch_centroid_mm": [
+      -57.6,
+      -10.6,
+      1170.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e9r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.03,
+     "vertices": 16,
+     "muscle_area_mm2": 36.5,
+     "patch_area_mm2": 42.0,
+     "patch_centroid_mm": [
+      -31.1,
+      -16.8,
+      1179.9
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e10r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.1,
+     "vertices": 41,
+     "muscle_area_mm2": 129.6,
+     "patch_area_mm2": 34.2,
+     "patch_centroid_mm": [
+      -60.2,
+      -8.1,
+      1200.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e11r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.09,
+     "vertices": 23,
+     "muscle_area_mm2": 81.4,
+     "patch_area_mm2": 36.8,
+     "patch_centroid_mm": [
+      -32.5,
+      -16.5,
+      1209.0
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e12r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.39,
+     "vertices": 18,
+     "muscle_area_mm2": 48.0,
+     "patch_area_mm2": 24.8,
+     "patch_centroid_mm": [
+      -65.3,
+      -6.9,
+      1230.7
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e13r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.18,
+     "vertices": 22,
+     "muscle_area_mm2": 75.8,
+     "patch_area_mm2": 40.0,
+     "patch_centroid_mm": [
+      -34.7,
+      -14.2,
+      1241.5
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e14r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 32,
+     "muscle_area_mm2": 159.0,
+     "patch_area_mm2": 34.1,
+     "patch_centroid_mm": [
+      -65.5,
+      -5.6,
+      1264.6
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e15r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.26,
+     "vertices": 28,
+     "muscle_area_mm2": 105.4,
+     "patch_area_mm2": 28.3,
+     "patch_centroid_mm": [
+      -35.0,
+      -11.5,
+      1272.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e16r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.38,
+     "vertices": 10,
+     "muscle_area_mm2": 27.9,
+     "patch_area_mm2": 31.0,
+     "patch_centroid_mm": [
+      -61.5,
+      -18.3,
+      1295.2
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e17r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.1,
+     "vertices": 13,
+     "muscle_area_mm2": 25.8,
+     "patch_area_mm2": 23.9,
+     "patch_centroid_mm": [
+      -36.0,
+      -19.7,
+      1299.1
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e18r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.07,
+     "vertices": 35,
+     "muscle_area_mm2": 109.8,
+     "patch_area_mm2": 45.5,
+     "patch_centroid_mm": [
+      -56.3,
+      -26.3,
+      1327.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e19r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.08,
+     "vertices": 12,
+     "muscle_area_mm2": 47.6,
+     "patch_area_mm2": 26.6,
+     "patch_centroid_mm": [
+      -34.0,
+      -26.6,
+      1326.6
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e20r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.04,
+     "vertices": 16,
+     "muscle_area_mm2": 39.4,
+     "patch_area_mm2": 20.7,
+     "patch_centroid_mm": [
+      -52.2,
+      -39.5,
+      1350.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e21r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.51,
+     "vertices": 23,
+     "muscle_area_mm2": 63.1,
+     "patch_area_mm2": 29.4,
+     "patch_centroid_mm": [
+      -32.9,
+      -35.7,
+      1349.2
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e22r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.07,
+     "vertices": 20,
+     "muscle_area_mm2": 31.7,
+     "patch_area_mm2": 11.0,
+     "patch_centroid_mm": [
+      -50.7,
+      -55.8,
+      1370.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e23r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 21,
+     "muscle_area_mm2": 33.7,
+     "patch_area_mm2": 21.4,
+     "patch_centroid_mm": [
+      -36.2,
+      -49.4,
+      1372.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e24r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.06,
+     "vertices": 25,
+     "muscle_area_mm2": 51.7,
+     "patch_area_mm2": 12.6,
+     "patch_centroid_mm": [
+      -43.1,
+      -68.9,
+      1381.6
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e25r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.03,
+     "vertices": 24,
+     "muscle_area_mm2": 34.0,
+     "patch_area_mm2": 14.6,
+     "patch_centroid_mm": [
+      -37.5,
+      -61.7,
+      1388.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e26r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 27,
+     "muscle_area_mm2": 60.1,
+     "patch_area_mm2": 25.9,
+     "patch_centroid_mm": [
+      -37.0,
+      -41.9,
+      1083.0
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 8.1 micrometres, largest rounding 4.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 3.1,
+    "align_deg_p95": 23.12,
+    "kink_deg_p50": 1.19,
+    "kink_deg_p90": 12.34,
+    "kink_share_over_15deg": 0.084
+   }
+  },
+  "longissimus_thoracis_l": {
+   "key": "longissimus_thoracis_l",
+   "file": "longissimus_thoracis_l.bin",
+   "side": "l",
+   "q_min": [
+    -2.2321888546434834,
+    -70.79117346850215,
+    859.0293189139655
+   ],
+   "q_step": 0.008102618625073709,
+   "bbox": [
+    [
+     -2.21,
+     -70.77,
+     859.05
+    ],
+    [
+     67.6,
+     0.65,
+     1390.01
+    ]
+   ],
+   "seed": 198.37,
+   "bytes": 144636,
+   "offsets": {
+    "pos": 0,
+    "pi": 28908,
+    "fib": 57816,
+    "ten": 72270,
+    "lc": 77088,
+    "att": 81906,
+    "idx": 86724
+   },
+   "index_type": "u16",
+   "sha256": "9273a9af85e2e68a7fb36eb117e03ecfbcf7cbe9612f184f85c8254ae14c9438",
+   "name": "Longissimus thoracis",
+   "canonical": "longissimus_thoracis",
+   "za_objects": [
+    "Longissimus thoracis muscle.l"
+   ],
+   "fma": {
+    "Left longissimus thoracis": "FMA22753"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "longissimus",
+   "vertices": 4818,
+   "triangles": 9652,
+   "source_vertices": 4818,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Longissimus thoracis muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 26,
+     "muscle_area_mm2": 116.3,
+     "patch_area_mm2": 52.8,
+     "patch_centroid_mm": [
+      -1.8,
+      -36.3,
+      984.9
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e1r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 40,
+     "muscle_area_mm2": 137.3,
+     "patch_area_mm2": 62.9,
+     "patch_centroid_mm": [
+      -13.8,
+      -47.0,
+      1024.9
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e2r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 44,
+     "muscle_area_mm2": 197.6,
+     "patch_area_mm2": 107.6,
+     "patch_centroid_mm": [
+      -14.9,
+      -43.0,
+      1054.8
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e3r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.07,
+     "vertices": 9,
+     "muscle_area_mm2": 46.9,
+     "patch_area_mm2": 41.0,
+     "patch_centroid_mm": [
+      -20.5,
+      -38.9,
+      1098.5
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e4r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 24,
+     "muscle_area_mm2": 86.8,
+     "patch_area_mm2": 36.1,
+     "patch_centroid_mm": [
+      -43.8,
+      -24.9,
+      1111.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e5r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 23,
+     "muscle_area_mm2": 69.6,
+     "patch_area_mm2": 32.5,
+     "patch_centroid_mm": [
+      -24.5,
+      -35.2,
+      1127.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e6r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 30,
+     "muscle_area_mm2": 74.0,
+     "patch_area_mm2": 43.8,
+     "patch_centroid_mm": [
+      -54.2,
+      -19.1,
+      1137.7
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e7r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.19,
+     "vertices": 17,
+     "muscle_area_mm2": 72.1,
+     "patch_area_mm2": 71.2,
+     "patch_centroid_mm": [
+      -31.2,
+      -25.0,
+      1151.6
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e8r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.07,
+     "vertices": 26,
+     "muscle_area_mm2": 112.7,
+     "patch_area_mm2": 34.2,
+     "patch_centroid_mm": [
+      -57.6,
+      -10.6,
+      1170.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e9r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.03,
+     "vertices": 16,
+     "muscle_area_mm2": 36.5,
+     "patch_area_mm2": 42.0,
+     "patch_centroid_mm": [
+      -31.1,
+      -16.8,
+      1179.9
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e10r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.1,
+     "vertices": 41,
+     "muscle_area_mm2": 129.6,
+     "patch_area_mm2": 34.2,
+     "patch_centroid_mm": [
+      -60.2,
+      -8.1,
+      1200.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e11r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.09,
+     "vertices": 23,
+     "muscle_area_mm2": 81.4,
+     "patch_area_mm2": 36.8,
+     "patch_centroid_mm": [
+      -32.5,
+      -16.5,
+      1209.0
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e12r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.39,
+     "vertices": 18,
+     "muscle_area_mm2": 48.0,
+     "patch_area_mm2": 24.8,
+     "patch_centroid_mm": [
+      -65.3,
+      -6.9,
+      1230.7
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e13r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.18,
+     "vertices": 22,
+     "muscle_area_mm2": 75.8,
+     "patch_area_mm2": 40.0,
+     "patch_centroid_mm": [
+      -34.7,
+      -14.2,
+      1241.5
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e14r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 32,
+     "muscle_area_mm2": 159.0,
+     "patch_area_mm2": 34.1,
+     "patch_centroid_mm": [
+      -65.5,
+      -5.6,
+      1264.6
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e15r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.26,
+     "vertices": 28,
+     "muscle_area_mm2": 105.4,
+     "patch_area_mm2": 28.3,
+     "patch_centroid_mm": [
+      -35.0,
+      -11.5,
+      1272.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e16r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.38,
+     "vertices": 10,
+     "muscle_area_mm2": 27.9,
+     "patch_area_mm2": 31.0,
+     "patch_centroid_mm": [
+      -61.5,
+      -18.3,
+      1295.2
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e17r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.1,
+     "vertices": 13,
+     "muscle_area_mm2": 25.8,
+     "patch_area_mm2": 23.9,
+     "patch_centroid_mm": [
+      -36.0,
+      -19.7,
+      1299.1
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e18r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.07,
+     "vertices": 35,
+     "muscle_area_mm2": 109.8,
+     "patch_area_mm2": 45.5,
+     "patch_centroid_mm": [
+      -56.3,
+      -26.3,
+      1327.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e19r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.08,
+     "vertices": 12,
+     "muscle_area_mm2": 47.6,
+     "patch_area_mm2": 26.6,
+     "patch_centroid_mm": [
+      -34.0,
+      -26.6,
+      1326.6
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e20r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.04,
+     "vertices": 16,
+     "muscle_area_mm2": 39.4,
+     "patch_area_mm2": 20.7,
+     "patch_centroid_mm": [
+      -52.2,
+      -39.5,
+      1350.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e21r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.51,
+     "vertices": 23,
+     "muscle_area_mm2": 63.1,
+     "patch_area_mm2": 29.4,
+     "patch_centroid_mm": [
+      -32.9,
+      -35.7,
+      1349.2
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e22r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.07,
+     "vertices": 20,
+     "muscle_area_mm2": 31.7,
+     "patch_area_mm2": 11.0,
+     "patch_centroid_mm": [
+      -50.7,
+      -55.8,
+      1370.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e23r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 21,
+     "muscle_area_mm2": 33.7,
+     "patch_area_mm2": 21.4,
+     "patch_centroid_mm": [
+      -36.2,
+      -49.4,
+      1372.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e24r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.06,
+     "vertices": 25,
+     "muscle_area_mm2": 51.7,
+     "patch_area_mm2": 12.6,
+     "patch_centroid_mm": [
+      -43.1,
+      -68.9,
+      1381.6
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e25r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.03,
+     "vertices": 24,
+     "muscle_area_mm2": 34.0,
+     "patch_area_mm2": 14.6,
+     "patch_centroid_mm": [
+      -37.5,
+      -61.7,
+      1388.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Longissimus thoracis muscle.e26r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 27,
+     "muscle_area_mm2": 60.1,
+     "patch_area_mm2": 25.9,
+     "patch_centroid_mm": [
+      -37.0,
+      -41.9,
+      1083.0
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 8.1 micrometres, largest rounding 4.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 3.1,
+    "align_deg_p95": 23.12,
+    "kink_deg_p50": 1.19,
+    "kink_deg_p90": 12.34,
+    "kink_share_over_15deg": 0.084
+   },
+   "mirror": "exact mirror image of longissimus_thoracis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 7.2e-06 mm"
+  },
+  "longissimus_cervicis_r": {
+   "key": "longissimus_cervicis_r",
+   "file": "longissimus_cervicis_r.bin",
+   "side": "r",
+   "q_min": [
+    -41.519983395055675,
+    -87.08298982122938,
+    1274.8278317828738
+   ],
+   "q_step": 0.002800221700689994,
+   "bbox": [
+    [
+     -41.5,
+     -87.06,
+     1274.85
+    ],
+    [
+     -22.97,
+     -8.38,
+     1458.32
+    ]
+   ],
+   "seed": 205.68,
+   "bytes": 27428,
+   "offsets": {
+    "pos": 0,
+    "pi": 5490,
+    "fib": 10980,
+    "ten": 13725,
+    "lc": 14640,
+    "att": 15555,
+    "idx": 16472
+   },
+   "index_type": "u16",
+   "sha256": "eeb5ff0ae8e04d3991febfe4ece7a027278f410f888914b393fb321d46259287",
+   "name": "Longissimus cervicis",
+   "canonical": "longissimus_cervicis",
+   "za_objects": [
+    "Longissimus colli muscle.r"
+   ],
+   "fma": {
+    "Right longissimus cervicis": "FMA22757"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "longissimus",
+   "vertices": 915,
+   "triangles": 1826,
+   "source_vertices": 915,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.8 micrometres, largest rounding 1.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.94,
+    "align_deg_p95": 14.07,
+    "kink_deg_p50": 1.33,
+    "kink_deg_p90": 11.45,
+    "kink_share_over_15deg": 0.081
+   }
+  },
+  "longissimus_cervicis_l": {
+   "key": "longissimus_cervicis_l",
+   "file": "longissimus_cervicis_l.bin",
+   "side": "l",
+   "q_min": [
+    21.750301056728187,
+    -87.08298982122938,
+    1274.8278317828738
+   ],
+   "q_step": 0.002800221700689994,
+   "bbox": [
+    [
+     21.77,
+     -87.06,
+     1274.85
+    ],
+    [
+     40.3,
+     -8.38,
+     1458.32
+    ]
+   ],
+   "seed": 212.99,
+   "bytes": 27428,
+   "offsets": {
+    "pos": 0,
+    "pi": 5490,
+    "fib": 10980,
+    "ten": 13725,
+    "lc": 14640,
+    "att": 15555,
+    "idx": 16472
+   },
+   "index_type": "u16",
+   "sha256": "623d0e55470d6565e7f7f934fb9d624662937bc4fce3d3df780c4ca8423200e2",
+   "name": "Longissimus cervicis",
+   "canonical": "longissimus_cervicis",
+   "za_objects": [
+    "Longissimus colli muscle.l"
+   ],
+   "fma": {
+    "Left longissimus cervicis": "FMA22758"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "longissimus",
+   "vertices": 915,
+   "triangles": 1826,
+   "source_vertices": 915,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.8 micrometres, largest rounding 1.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.94,
+    "align_deg_p95": 14.07,
+    "kink_deg_p50": 1.33,
+    "kink_deg_p90": 11.45,
+    "kink_share_over_15deg": 0.081
+   },
+   "mirror": "exact mirror image of longissimus_cervicis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 7.2e-06 mm"
+  },
+  "longissimus_capitis_r": {
+   "key": "longissimus_capitis_r",
+   "file": "longissimus_capitis_r.bin",
+   "side": "r",
+   "q_min": [
+    -59.153128242004115,
+    -83.14013479324466,
+    1354.9262482906204
+   ],
+   "q_step": 0.0023238176099382338,
+   "bbox": [
+    [
+     -59.13,
+     -83.12,
+     1354.95
+    ],
+    [
+     -24.99,
+     -32.55,
+     1507.2
+    ]
+   ],
+   "seed": 220.3,
+   "bytes": 23508,
+   "offsets": {
+    "pos": 0,
+    "pi": 4692,
+    "fib": 9384,
+    "ten": 11730,
+    "lc": 12512,
+    "att": 13294,
+    "idx": 14076
+   },
+   "index_type": "u16",
+   "sha256": "3cf62373cae536811e3ce8a0dada946fa6d789e241f61b377da2bb2414c4eaf8",
+   "name": "Longissimus capitis",
+   "canonical": "longissimus_capitis",
+   "za_objects": [
+    "Longissimus capitis muscle.r"
+   ],
+   "fma": {
+    "Right longissimus capitis": "FMA22754"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "longissimus",
+   "vertices": 782,
+   "triangles": 1572,
+   "source_vertices": 785,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 2 duplicated and 0 collapsed triangles removed, 3 loose vertices removed; positions on a 16-bit grid (step 2.3 micrometres, largest rounding 1.2 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.45,
+    "align_deg_p95": 13.53,
+    "kink_deg_p50": 1.65,
+    "kink_deg_p90": 11.0,
+    "kink_share_over_15deg": 0.071
+   }
+  },
+  "longissimus_capitis_l": {
+   "key": "longissimus_capitis_l",
+   "file": "longissimus_capitis_l.bin",
+   "side": "l",
+   "q_min": [
+    23.770564816538684,
+    -83.14013479324466,
+    1354.9262482906204
+   ],
+   "q_step": 0.0023238176099382338,
+   "bbox": [
+    [
+     23.79,
+     -83.12,
+     1354.95
+    ],
+    [
+     57.93,
+     -32.55,
+     1507.2
+    ]
+   ],
+   "seed": 227.61,
+   "bytes": 23508,
+   "offsets": {
+    "pos": 0,
+    "pi": 4692,
+    "fib": 9384,
+    "ten": 11730,
+    "lc": 12512,
+    "att": 13294,
+    "idx": 14076
+   },
+   "index_type": "u16",
+   "sha256": "b3535773ff28c17d527a6457a09fbc8200cbd33e225a6b40cf76ed7708cdc77b",
+   "name": "Longissimus capitis",
+   "canonical": "longissimus_capitis",
+   "za_objects": [
+    "Longissimus capitis muscle.l"
+   ],
+   "fma": {
+    "Left longissimus capitis": "FMA22756"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "longissimus",
+   "vertices": 782,
+   "triangles": 1572,
+   "source_vertices": 785,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 2 duplicated and 0 collapsed triangles removed, 3 loose vertices removed; positions on a 16-bit grid (step 2.3 micrometres, largest rounding 1.2 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.45,
+    "align_deg_p95": 13.53,
+    "kink_deg_p50": 1.65,
+    "kink_deg_p90": 11.0,
+    "kink_share_over_15deg": 0.071
+   },
+   "mirror": "exact mirror image of longissimus_capitis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 7.2e-06 mm"
+  },
+  "iliocostalis_thoracis_r": {
+   "key": "iliocostalis_thoracis_r",
+   "file": "iliocostalis_thoracis_r.bin",
+   "side": "r",
+   "q_min": [
+    -91.13760407592682,
+    -75.39370234297249,
+    1074.6669484811189
+   ],
+   "q_step": 0.004677366273137157,
+   "bbox": [
+    [
+     -91.12,
+     -75.37,
+     1074.69
+    ],
+    [
+     -38.16,
+     1.67,
+     1381.18
+    ]
+   ],
+   "seed": 234.92,
+   "bytes": 86616,
+   "offsets": {
+    "pos": 0,
+    "pi": 17328,
+    "fib": 34656,
+    "ten": 43320,
+    "lc": 46208,
+    "att": 49096,
+    "idx": 51984
+   },
+   "index_type": "u16",
+   "sha256": "66647e949dabadb5a68859a6e5ee71c48fa61329873506c4b2908fcc38abaa84",
+   "name": "Iliocostalis thoracis",
+   "canonical": "iliocostalis_thoracis",
+   "za_objects": [
+    "Iliocostalis thoracis muscle.r"
+   ],
+   "fma": {
+    "Right iliocostalis thoracis": "FMA22742"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "iliocostalis",
+   "vertices": 2888,
+   "triangles": 5772,
+   "source_vertices": 2888,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 4.7 micrometres, largest rounding 2.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.77,
+    "align_deg_p95": 9.84,
+    "kink_deg_p50": 0.72,
+    "kink_deg_p90": 5.28,
+    "kink_share_over_15deg": 0.04
+   }
+  },
+  "iliocostalis_thoracis_l": {
+   "key": "iliocostalis_thoracis_l",
+   "file": "iliocostalis_thoracis_l.bin",
+   "side": "l",
+   "q_min": [
+    36.944210137844145,
+    -75.39370234297249,
+    1074.6669484811189
+   ],
+   "q_step": 0.004677366273137157,
+   "bbox": [
+    [
+     36.96,
+     -75.37,
+     1074.69
+    ],
+    [
+     89.92,
+     1.67,
+     1381.18
+    ]
+   ],
+   "seed": 242.23,
+   "bytes": 86616,
+   "offsets": {
+    "pos": 0,
+    "pi": 17328,
+    "fib": 34656,
+    "ten": 43320,
+    "lc": 46208,
+    "att": 49096,
+    "idx": 51984
+   },
+   "index_type": "u16",
+   "sha256": "a3f58ed16af2f3f2b8ce3309d13a014dae5330d226d39b059a5616eeb925c71e",
+   "name": "Iliocostalis thoracis",
+   "canonical": "iliocostalis_thoracis",
+   "za_objects": [
+    "Iliocostalis thoracis muscle.l"
+   ],
+   "fma": {
+    "Left iliocostalis thoracis": "FMA22743"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "iliocostalis",
+   "vertices": 2888,
+   "triangles": 5772,
+   "source_vertices": 2888,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 4.7 micrometres, largest rounding 2.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.77,
+    "align_deg_p95": 9.84,
+    "kink_deg_p50": 0.72,
+    "kink_deg_p90": 5.28,
+    "kink_share_over_15deg": 0.04
+   },
+   "mirror": "exact mirror image of iliocostalis_thoracis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.3e-04 mm"
+  },
+  "iliocostalis_cervicis_r": {
+   "key": "iliocostalis_cervicis_r",
+   "file": "iliocostalis_cervicis_r.bin",
+   "side": "r",
+   "q_min": [
+    -73.20349323655533,
+    -88.23668177572816,
+    1260.680746979863
+   ],
+   "q_step": 0.0026074375245883487,
+   "bbox": [
+    [
+     -73.18,
+     -88.22,
+     1260.7
+    ],
+    [
+     -24.32,
+     -4.01,
+     1431.54
+    ]
+   ],
+   "seed": 249.54,
+   "bytes": 30788,
+   "offsets": {
+    "pos": 0,
+    "pi": 6162,
+    "fib": 12324,
+    "ten": 15405,
+    "lc": 16432,
+    "att": 17459,
+    "idx": 18488
+   },
+   "index_type": "u16",
+   "sha256": "9909f9b4d9dac29ae6d229c9b7bc78646ca11963674f697294b65b4dd259e307",
+   "name": "Iliocostalis cervicis",
+   "canonical": "iliocostalis_cervicis",
+   "za_objects": [
+    "Iliocostalis colli muscle.r"
+   ],
+   "fma": {
+    "Right iliocostalis cervicis": "FMA22744"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "iliocostalis",
+   "vertices": 1027,
+   "triangles": 2050,
+   "source_vertices": 1027,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Iliocostalis colli muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 30,
+     "muscle_area_mm2": 49.7,
+     "patch_area_mm2": 12.3,
+     "patch_centroid_mm": [
+      -26.6,
+      -86.7,
+      1429.8
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.6 micrometres, largest rounding 1.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.9,
+    "align_deg_p95": 12.84,
+    "kink_deg_p50": 0.93,
+    "kink_deg_p90": 9.02,
+    "kink_share_over_15deg": 0.061
+   }
+  },
+  "iliocostalis_cervicis_l": {
+   "key": "iliocostalis_cervicis_l",
+   "file": "iliocostalis_cervicis_l.bin",
+   "side": "l",
+   "q_min": [
+    23.103752519136314,
+    -88.23668177572816,
+    1260.680746979863
+   ],
+   "q_step": 0.0026074375245883487,
+   "bbox": [
+    [
+     23.12,
+     -88.22,
+     1260.7
+    ],
+    [
+     71.98,
+     -4.01,
+     1431.54
+    ]
+   ],
+   "seed": 256.85,
+   "bytes": 30788,
+   "offsets": {
+    "pos": 0,
+    "pi": 6162,
+    "fib": 12324,
+    "ten": 15405,
+    "lc": 16432,
+    "att": 17459,
+    "idx": 18488
+   },
+   "index_type": "u16",
+   "sha256": "089a98c5333d422bec96f510605150098ab8d66b7965a4242b8b028a0c56f66c",
+   "name": "Iliocostalis cervicis",
+   "canonical": "iliocostalis_cervicis",
+   "za_objects": [
+    "Iliocostalis colli muscle"
+   ],
+   "fma": {
+    "Left iliocostalis cervicis": "FMA22745"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "iliocostalis",
+   "vertices": 1027,
+   "triangles": 2050,
+   "source_vertices": 1027,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Iliocostalis colli muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 30,
+     "muscle_area_mm2": 49.7,
+     "patch_area_mm2": 12.3,
+     "patch_centroid_mm": [
+      -26.6,
+      -86.7,
+      1429.8
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.6 micrometres, largest rounding 1.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.9,
+    "align_deg_p95": 12.84,
+    "kink_deg_p50": 0.93,
+    "kink_deg_p90": 9.02,
+    "kink_share_over_15deg": 0.061
+   },
+   "mirror": "exact mirror image of iliocostalis_cervicis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.3e-04 mm"
+  },
+  "iliocostalis_lumborum_r": {
+   "key": "iliocostalis_lumborum_r",
+   "file": "iliocostalis_lumborum_r.bin",
+   "side": "r",
+   "q_min": [
+    -101.95823680766078,
+    -51.94350993642356,
+    842.3903035399127
+   ],
+   "q_step": 0.005768466700892215,
+   "bbox": [
+    [
+     -101.94,
+     -51.92,
+     842.41
+    ],
+    [
+     -10.36,
+     -5.91,
+     1220.41
+    ]
+   ],
+   "seed": 264.16,
+   "bytes": 150572,
+   "offsets": {
+    "pos": 0,
+    "pi": 30114,
+    "fib": 60228,
+    "ten": 75285,
+    "lc": 80304,
+    "att": 85323,
+    "idx": 90344
+   },
+   "index_type": "u16",
+   "sha256": "01ea8ecc07677fca220b7bef769611722cef55d0e329a9c69066b7dbb2e1ad20",
+   "name": "Iliocostalis lumborum",
+   "canonical": "iliocostalis_lumborum",
+   "za_objects": [
+    "Iliocostalis lumborum muscle.r"
+   ],
+   "fma": {
+    "Right iliocostalis lumborum": "FMA22740"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "iliocostalis",
+   "vertices": 5019,
+   "triangles": 10038,
+   "source_vertices": 5019,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Erector spinae.or": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 159,
+     "muscle_area_mm2": 758.7,
+     "patch_area_mm2": 255.8,
+     "patch_centroid_mm": [
+      -46.0,
+      -31.9,
+      924.0
+     ],
+     "source_label": "origin (\".o\")"
+    }
+   },
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 5.8 micrometres, largest rounding 2.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.91,
+    "align_deg_p95": 10.05,
+    "kink_deg_p50": 0.71,
+    "kink_deg_p90": 5.68,
+    "kink_share_over_15deg": 0.04
+   }
+  },
+  "iliocostalis_lumborum_l": {
+   "key": "iliocostalis_lumborum_l",
+   "file": "iliocostalis_lumborum_l.bin",
+   "side": "l",
+   "q_min": [
+    9.137088476819512,
+    -51.94350993642356,
+    842.3903035399127
+   ],
+   "q_step": 0.005768466700892215,
+   "bbox": [
+    [
+     9.16,
+     -51.92,
+     842.41
+    ],
+    [
+     100.74,
+     -5.91,
+     1220.41
+    ]
+   ],
+   "seed": 271.47,
+   "bytes": 150572,
+   "offsets": {
+    "pos": 0,
+    "pi": 30114,
+    "fib": 60228,
+    "ten": 75285,
+    "lc": 80304,
+    "att": 85323,
+    "idx": 90344
+   },
+   "index_type": "u16",
+   "sha256": "47ffdbd782aac6d9a3e549cbd7074ffefbaa64f47e739dd14e97e28b66eeef4a",
+   "name": "Iliocostalis lumborum",
+   "canonical": "iliocostalis_lumborum",
+   "za_objects": [
+    "Iliocostalis lumborum muscle.l"
+   ],
+   "fma": {
+    "Left iliocostalis lumborum": "FMA22741"
+   },
+   "group": "back",
+   "layer": 4,
+   "column": "iliocostalis",
+   "vertices": 5019,
+   "triangles": 10038,
+   "source_vertices": 5019,
+   "colour": "#B8564A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Erector spinae.or": {
+     "role": "origin",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 159,
+     "muscle_area_mm2": 758.7,
+     "patch_area_mm2": 255.8,
+     "patch_centroid_mm": [
+      -46.0,
+      -31.9,
+      924.0
+     ],
+     "source_label": "origin (\".o\")"
+    }
+   },
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 5.8 micrometres, largest rounding 2.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.91,
+    "align_deg_p95": 10.05,
+    "kink_deg_p50": 0.71,
+    "kink_deg_p90": 5.68,
+    "kink_share_over_15deg": 0.04
+   },
+   "mirror": "exact mirror image of iliocostalis_lumborum_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.4e-04 mm"
+  },
+  "semispinalis_thoracis_r": {
+   "key": "semispinalis_thoracis_r",
+   "file": "semispinalis_thoracis_r.bin",
+   "side": "r",
+   "q_min": [
+    -33.67947117715993,
+    -41.41898865433096,
+    1099.9464393113337
+   ],
+   "q_step": 0.0041581691633140365,
+   "bbox": [
+    [
+     -33.66,
+     -41.4,
+     1099.97
+    ],
+    [
+     0.62,
+     -1.84,
+     1372.43
+    ]
+   ],
+   "seed": 278.78,
+   "bytes": 74384,
+   "offsets": {
+    "pos": 0,
+    "pi": 14850,
+    "fib": 29700,
+    "ten": 37125,
+    "lc": 39600,
+    "att": 42075,
+    "idx": 44552
+   },
+   "index_type": "u16",
+   "sha256": "24a0039fc7f5244e7bb8461173a82af2ca32c6b8484bfdd5e33ce1160576a177",
+   "name": "Semispinalis thoracis",
+   "canonical": "semispinalis_thoracis",
+   "za_objects": [
+    "Semispinalis thoracis muscle.r"
+   ],
+   "fma": {
+    "Right semispinalis thoracis": "FMA22872"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 2475,
+   "triangles": 4972,
+   "source_vertices": 2475,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 4.2 micrometres, largest rounding 2.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.42,
+    "align_deg_p95": 10.04,
+    "kink_deg_p50": 0.65,
+    "kink_deg_p90": 5.67,
+    "kink_share_over_15deg": 0.046
+   }
+  },
+  "semispinalis_thoracis_l": {
+   "key": "semispinalis_thoracis_l",
+   "file": "semispinalis_thoracis_l.bin",
+   "side": "l",
+   "q_min": [
+    -1.8353901617260417,
+    -41.41898865433096,
+    1099.9464393113337
+   ],
+   "q_step": 0.0041581691633140365,
+   "bbox": [
+    [
+     -1.82,
+     -41.4,
+     1099.97
+    ],
+    [
+     32.46,
+     -1.84,
+     1372.43
+    ]
+   ],
+   "seed": 286.09,
+   "bytes": 74384,
+   "offsets": {
+    "pos": 0,
+    "pi": 14850,
+    "fib": 29700,
+    "ten": 37125,
+    "lc": 39600,
+    "att": 42075,
+    "idx": 44552
+   },
+   "index_type": "u16",
+   "sha256": "3240158e8cc575fffc287f840881445a0e9c08c617af73a0609ce87524ffa63a",
+   "name": "Semispinalis thoracis",
+   "canonical": "semispinalis_thoracis",
+   "za_objects": [
+    "Semispinalis thoracis muscle.l"
+   ],
+   "fma": {
+    "Left semispinalis thoracis": "FMA22873"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 2475,
+   "triangles": 4972,
+   "source_vertices": 2475,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 4.2 micrometres, largest rounding 2.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.42,
+    "align_deg_p95": 10.04,
+    "kink_deg_p50": 0.65,
+    "kink_deg_p90": 5.67,
+    "kink_share_over_15deg": 0.046
+   },
+   "mirror": "exact mirror image of semispinalis_thoracis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.3e-04 mm"
+  },
+  "semispinalis_cervicis_r": {
+   "key": "semispinalis_cervicis_r",
+   "file": "semispinalis_cervicis_r.bin",
+   "side": "r",
+   "q_min": [
+    -33.60471940009556,
+    -67.87633152104002,
+    1304.3608233241534
+   ],
+   "q_step": 0.00210591678078067,
+   "bbox": [
+    [
+     -33.58,
+     -67.86,
+     1304.38
+    ],
+    [
+     -0.7,
+     -16.81,
+     1442.35
+    ]
+   ],
+   "seed": 293.4,
+   "bytes": 38760,
+   "offsets": {
+    "pos": 0,
+    "pi": 7752,
+    "fib": 15504,
+    "ten": 19380,
+    "lc": 20672,
+    "att": 21964,
+    "idx": 23256
+   },
+   "index_type": "u16",
+   "sha256": "9bfe623c5066fdef019cef6e737272f1fc35f86e99868850bd60a2774a94a96f",
+   "name": "Semispinalis cervicis",
+   "canonical": "semispinalis_cervicis",
+   "za_objects": [
+    "Semispinalis colli muscle.r"
+   ],
+   "fma": {
+    "Right semispinalis cervicis": "FMA22874"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 1292,
+   "triangles": 2584,
+   "source_vertices": 1292,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.1 micrometres, largest rounding 1.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.41,
+    "align_deg_p95": 15.38,
+    "kink_deg_p50": 1.16,
+    "kink_deg_p90": 10.43,
+    "kink_share_over_15deg": 0.075
+   }
+  },
+  "semispinalis_cervicis_l": {
+   "key": "semispinalis_cervicis_l",
+   "file": "semispinalis_cervicis_l.bin",
+   "side": "l",
+   "q_min": [
+    -0.5220899173188888,
+    -67.87633152104002,
+    1304.3608233241534
+   ],
+   "q_step": 0.00210591678078067,
+   "bbox": [
+    [
+     -0.5,
+     -67.86,
+     1304.38
+    ],
+    [
+     32.38,
+     -16.81,
+     1442.35
+    ]
+   ],
+   "seed": 300.71,
+   "bytes": 38760,
+   "offsets": {
+    "pos": 0,
+    "pi": 7752,
+    "fib": 15504,
+    "ten": 19380,
+    "lc": 20672,
+    "att": 21964,
+    "idx": 23256
+   },
+   "index_type": "u16",
+   "sha256": "02e5a0dd720b5ce9d0827a6c198fd3b1f01ee324a4689d2c73403eb50b41560b",
+   "name": "Semispinalis cervicis",
+   "canonical": "semispinalis_cervicis",
+   "za_objects": [
+    "Semispinalis colli muscle.l"
+   ],
+   "fma": {
+    "Left semispinalis cervicis": "FMA22875"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 1292,
+   "triangles": 2584,
+   "source_vertices": 1292,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 2.1 micrometres, largest rounding 1.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.41,
+    "align_deg_p95": 15.38,
+    "kink_deg_p50": 1.16,
+    "kink_deg_p90": 10.43,
+    "kink_share_over_15deg": 0.075
+   },
+   "mirror": "exact mirror image of semispinalis_cervicis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.2e-04 mm"
+  },
+  "semispinalis_capitis_r": {
+   "key": "semispinalis_capitis_r",
+   "file": "semispinalis_capitis_r.bin",
+   "side": "r",
+   "q_min": [
+    -43.535552661388266,
+    -73.9596707247068,
+    1389.9897746105105
+   ],
+   "q_step": 0.0018346115525189812,
+   "bbox": [
+    [
+     -43.52,
+     -73.94,
+     1390.01
+    ],
+    [
+     -3.32,
+     -21.02,
+     1510.2
+    ]
+   ],
+   "seed": 308.02,
+   "bytes": 38312,
+   "offsets": {
+    "pos": 0,
+    "pi": 7650,
+    "fib": 15300,
+    "ten": 19125,
+    "lc": 20400,
+    "att": 21675,
+    "idx": 22952
+   },
+   "index_type": "u16",
+   "sha256": "aeac884b7053001c49475ef892f56829a6778455f60a220059ac9e3760be95a9",
+   "name": "Semispinalis capitis",
+   "canonical": "semispinalis_capitis",
+   "za_objects": [
+    "Spinalis capitis muscle.r"
+   ],
+   "fma": {
+    "Right semispinalis capitis": "FMA22876"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 1275,
+   "triangles": 2560,
+   "source_vertices": 1275,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Spinalis capitis muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 240,
+     "muscle_area_mm2": 477.8,
+     "patch_area_mm2": 100.2,
+     "patch_centroid_mm": [
+      -21.6,
+      -27.2,
+      1507.2
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.139
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 1.8 micrometres, largest rounding 0.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.52,
+    "align_deg_p95": 5.91,
+    "kink_deg_p50": 0.75,
+    "kink_deg_p90": 3.81,
+    "kink_share_over_15deg": 0.022
+   }
+  },
+  "semispinalis_capitis_l": {
+   "key": "semispinalis_capitis_l",
+   "file": "semispinalis_capitis_l.bin",
+   "side": "l",
+   "q_min": [
+    2.1049196877771803,
+    -73.9596707247068,
+    1389.9897746105105
+   ],
+   "q_step": 0.0018346115525189812,
+   "bbox": [
+    [
+     2.12,
+     -73.94,
+     1390.01
+    ],
+    [
+     42.32,
+     -21.02,
+     1510.2
+    ]
+   ],
+   "seed": 315.33,
+   "bytes": 38312,
+   "offsets": {
+    "pos": 0,
+    "pi": 7650,
+    "fib": 15300,
+    "ten": 19125,
+    "lc": 20400,
+    "att": 21675,
+    "idx": 22952
+   },
+   "index_type": "u16",
+   "sha256": "076659a644e16b67d24e36134addc00aeb0c6818940108ec46d628c2a7fa9151",
+   "name": "Semispinalis capitis",
+   "canonical": "semispinalis_capitis",
+   "za_objects": [
+    "Spinalis capitis muscle.l"
+   ],
+   "fma": {
+    "Left semispinalis capitis": "FMA22877"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 1275,
+   "triangles": 2560,
+   "source_vertices": 1275,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Spinalis capitis muscle.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 240,
+     "muscle_area_mm2": 477.8,
+     "patch_area_mm2": 100.2,
+     "patch_centroid_mm": [
+      -21.6,
+      -27.2,
+      1507.2
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": {
+    "source": "Z-Anatomy material slot \"Tendon\" (per polygon)",
+    "area_share": 0.139
+   },
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 1.8 micrometres, largest rounding 0.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 1.52,
+    "align_deg_p95": 5.91,
+    "kink_deg_p50": 0.75,
+    "kink_deg_p90": 3.81,
+    "kink_share_over_15deg": 0.022
+   },
+   "mirror": "exact mirror image of semispinalis_capitis_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.4e-12 mm"
+  },
+  "multifidus_r": {
+   "key": "multifidus_r",
+   "file": "multifidus_r.bin",
+   "side": "r",
+   "q_min": [
+    -37.988311395068266,
+    -69.81883530427514,
+    843.6939072404075
+   ],
+   "q_step": 0.00939109845097693,
+   "bbox": [
+    [
+     -37.97,
+     -69.8,
+     843.71
+    ],
+    [
+     -1.0,
+     -5.38,
+     1459.12
+    ]
+   ],
+   "seed": 322.64,
+   "bytes": 97680,
+   "offsets": {
+    "pos": 0,
+    "pi": 19524,
+    "fib": 39048,
+    "ten": 48810,
+    "lc": 52064,
+    "att": 55318,
+    "idx": 58572
+   },
+   "index_type": "u16",
+   "sha256": "c9abada0c2060b4516d8fa1d1b3803370d3ff600119087e0065a852aaae9929a",
+   "name": "Multifidus",
+   "canonical": "multifidus",
+   "za_objects": [
+    "Rotatores.r"
+   ],
+   "fma": {
+    "Right multifidus": null
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 3254,
+   "triangles": 6518,
+   "source_vertices": 3254,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 9.4 micrometres, largest rounding 4.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.05,
+    "align_deg_p95": 16.06,
+    "kink_deg_p50": 1.52,
+    "kink_deg_p90": 13.43,
+    "kink_share_over_15deg": 0.09
+   }
+  },
+  "multifidus_l": {
+   "key": "multifidus_l",
+   "file": "multifidus_l.bin",
+   "side": "l",
+   "q_min": [
+    -0.22006723483837518,
+    -69.81883530427514,
+    843.6939072404075
+   ],
+   "q_step": 0.00939109845097693,
+   "bbox": [
+    [
+     -0.2,
+     -69.8,
+     843.71
+    ],
+    [
+     36.77,
+     -5.38,
+     1459.12
+    ]
+   ],
+   "seed": 329.95,
+   "bytes": 97680,
+   "offsets": {
+    "pos": 0,
+    "pi": 19524,
+    "fib": 39048,
+    "ten": 48810,
+    "lc": 52064,
+    "att": 55318,
+    "idx": 58572
+   },
+   "index_type": "u16",
+   "sha256": "f5e3e51b95584b7d25462511f3a276d500846f75d41f18696fccd4c67ac87965",
+   "name": "Multifidus",
+   "canonical": "multifidus",
+   "za_objects": [
+    "Rotatores.l"
+   ],
+   "fma": {
+    "Left multifidus": null
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 3254,
+   "triangles": 6518,
+   "source_vertices": 3254,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 9.4 micrometres, largest rounding 4.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.05,
+    "align_deg_p95": 16.06,
+    "kink_deg_p50": 1.52,
+    "kink_deg_p90": 13.43,
+    "kink_share_over_15deg": 0.09
+   },
+   "mirror": "exact mirror image of multifidus_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 7.3e-12 mm"
+  },
+  "rotatores_r": {
+   "key": "rotatores_r",
+   "file": "rotatores_r.bin",
+   "side": "r",
+   "q_min": [
+    -45.257065899349584,
+    -74.67979478733939,
+    948.3500726596051
+   ],
+   "q_step": 0.008066365344852198,
+   "bbox": [
+    [
+     -45.24,
+     -74.66,
+     948.37
+    ],
+    [
+     -2.63,
+     -6.4,
+     1476.96
+    ]
+   ],
+   "seed": 337.26,
+   "bytes": 122192,
+   "offsets": {
+    "pos": 0,
+    "pi": 24510,
+    "fib": 49020,
+    "ten": 61275,
+    "lc": 65360,
+    "att": 69445,
+    "idx": 73532
+   },
+   "index_type": "u16",
+   "sha256": "d6220ea1471f4f9a27bcc06dd391ce452136783afb74d2cdbcaaf90f4308aca2",
+   "name": "Rotatores",
+   "canonical": "rotatores",
+   "za_objects": [
+    "Multifidus colli muscle.r",
+    "Multifidus thoracis muscle.r",
+    "Multifidus lumborum muscle.r"
+   ],
+   "fma": {
+    "Right cervical rotator": "FMA81752",
+    "Thoracic rotator": "FMA23083",
+    "Right lumbar rotator": "FMA23089"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 4085,
+   "triangles": 8110,
+   "source_vertices": 4096,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": false,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 11 bit-identical vertices welded, 2 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 8.1 micrometres, largest rounding 4.0 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.45,
+    "align_deg_p95": 17.52,
+    "kink_deg_p50": 2.34,
+    "kink_deg_p90": 18.08,
+    "kink_share_over_15deg": 0.119
+   }
+  },
+  "rotatores_l": {
+   "key": "rotatores_l",
+   "file": "rotatores_l.bin",
+   "side": "l",
+   "q_min": [
+    1.4094049127226211,
+    -74.67979478733939,
+    948.3500726596051
+   ],
+   "q_step": 0.008066365344852198,
+   "bbox": [
+    [
+     1.43,
+     -74.66,
+     948.37
+    ],
+    [
+     44.04,
+     -6.4,
+     1476.96
+    ]
+   ],
+   "seed": 344.57,
+   "bytes": 122192,
+   "offsets": {
+    "pos": 0,
+    "pi": 24510,
+    "fib": 49020,
+    "ten": 61275,
+    "lc": 65360,
+    "att": 69445,
+    "idx": 73532
+   },
+   "index_type": "u16",
+   "sha256": "8aebc126740693e80186fbb812b96c1d466090807f29462696fdacf8342d3aef",
+   "name": "Rotatores",
+   "canonical": "rotatores",
+   "za_objects": [
+    "Multifidus colli muscle.l",
+    "Multifidus thoracis muscle.l",
+    "Multifidus lumborum muscle.l"
+   ],
+   "fma": {
+    "Left cervical rotator": "FMA81753",
+    "Left lumbar rotator": "FMA23090"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 4085,
+   "triangles": 8110,
+   "source_vertices": 4096,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": false,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 11 bit-identical vertices welded, 2 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 8.1 micrometres, largest rounding 4.0 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.45,
+    "align_deg_p95": 17.52,
+    "kink_deg_p50": 2.34,
+    "kink_deg_p90": 18.08,
+    "kink_share_over_15deg": 0.119
+   },
+   "mirror": "exact mirror image of rotatores_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.8e-06 mm"
+  },
+  "levatores_costarum_r": {
+   "key": "levatores_costarum_r",
+   "file": "levatores_costarum_r.bin",
+   "side": "r",
+   "q_min": [
+    -75.04569897975772,
+    -74.1993544386827,
+    1076.1641665952
+   ],
+   "q_step": 0.004875137971834251,
+   "bbox": [
+    [
+     -75.03,
+     -74.18,
+     1076.18
+    ],
+    [
+     -23.33,
+     -3.15,
+     1395.64
+    ]
+   ],
+   "seed": 351.88,
+   "bytes": 129896,
+   "offsets": {
+    "pos": 0,
+    "pi": 26070,
+    "fib": 52140,
+    "ten": 65175,
+    "lc": 69520,
+    "att": 73865,
+    "idx": 78212
+   },
+   "index_type": "u16",
+   "sha256": "81281566a220af6535281e3c7e04f8bf8833d94d395472fd6e94b86d90bc0dc6",
+   "name": "Levatores costarum",
+   "canonical": "levatores_costarum",
+   "za_objects": [
+    "Levatores breves costarum.r",
+    "Levatores longi costarum.r"
+   ],
+   "fma": {
+    "Set of right levatores costarum breves": "FMA74077",
+    "Set of right levatores costarum longi": "FMA74075"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 4345,
+   "triangles": 8614,
+   "source_vertices": 4353,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Levatores longi costarum.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 91,
+     "muscle_area_mm2": 203.5,
+     "patch_area_mm2": 29.1,
+     "patch_centroid_mm": [
+      -50.9,
+      -58.0,
+      1371.9
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e1r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 148,
+     "muscle_area_mm2": 331.2,
+     "patch_area_mm2": 62.5,
+     "patch_centroid_mm": [
+      -54.2,
+      -41.0,
+      1352.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e2r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 111,
+     "muscle_area_mm2": 317.2,
+     "patch_area_mm2": 49.0,
+     "patch_centroid_mm": [
+      -56.8,
+      -28.1,
+      1330.7
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e3r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 94,
+     "muscle_area_mm2": 397.8,
+     "patch_area_mm2": 80.0,
+     "patch_centroid_mm": [
+      -59.8,
+      -19.9,
+      1299.0
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e4r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 93,
+     "muscle_area_mm2": 366.4,
+     "patch_area_mm2": 79.7,
+     "patch_centroid_mm": [
+      -59.9,
+      -9.2,
+      1271.2
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e5r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 70,
+     "muscle_area_mm2": 365.9,
+     "patch_area_mm2": 78.2,
+     "patch_centroid_mm": [
+      -65.8,
+      -7.6,
+      1234.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e6r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 144,
+     "muscle_area_mm2": 576.3,
+     "patch_area_mm2": 140.5,
+     "patch_centroid_mm": [
+      -65.8,
+      -6.6,
+      1201.9
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e7r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 113,
+     "muscle_area_mm2": 494.7,
+     "patch_area_mm2": 130.6,
+     "patch_centroid_mm": [
+      -58.1,
+      -11.0,
+      1176.7
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e8r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 98,
+     "muscle_area_mm2": 393.5,
+     "patch_area_mm2": 111.8,
+     "patch_centroid_mm": [
+      -61.9,
+      -16.3,
+      1138.1
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e9r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 126,
+     "muscle_area_mm2": 488.5,
+     "patch_area_mm2": 146.0,
+     "patch_centroid_mm": [
+      -55.0,
+      -22.9,
+      1109.2
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e10r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 37,
+     "muscle_area_mm2": 137.0,
+     "patch_area_mm2": 25.1,
+     "patch_centroid_mm": [
+      -42.1,
+      -37.2,
+      1079.2
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 6 duplicated and 0 collapsed triangles removed, 8 loose vertices removed; positions on a 16-bit grid (step 4.9 micrometres, largest rounding 2.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.08,
+    "align_deg_p95": 12.4,
+    "kink_deg_p50": 1.2,
+    "kink_deg_p90": 10.13,
+    "kink_share_over_15deg": 0.07
+   }
+  },
+  "levatores_costarum_l": {
+   "key": "levatores_costarum_l",
+   "file": "levatores_costarum_l.bin",
+   "side": "l",
+   "q_min": [
+    22.114576597809794,
+    -74.1993544386827,
+    1076.1641665952
+   ],
+   "q_step": 0.004875137971834251,
+   "bbox": [
+    [
+     22.13,
+     -74.18,
+     1076.18
+    ],
+    [
+     73.83,
+     -3.15,
+     1395.64
+    ]
+   ],
+   "seed": 359.19,
+   "bytes": 129896,
+   "offsets": {
+    "pos": 0,
+    "pi": 26070,
+    "fib": 52140,
+    "ten": 65175,
+    "lc": 69520,
+    "att": 73865,
+    "idx": 78212
+   },
+   "index_type": "u16",
+   "sha256": "04acb9eaa55fd98bc3b1fd7cfe996c6b1a640b71129c40e0402f77cd75252aa8",
+   "name": "Levatores costarum",
+   "canonical": "levatores_costarum",
+   "za_objects": [
+    "Levatores breves costarum.l",
+    "Levatores longi costarum.l"
+   ],
+   "fma": {
+    "Set of left levatores costarum breves": "FMA74078",
+    "Set of left levatores costarum longi": "FMA74076"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 4345,
+   "triangles": 8614,
+   "source_vertices": 4353,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {
+    "Levatores longi costarum.er": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 91,
+     "muscle_area_mm2": 203.5,
+     "patch_area_mm2": 29.1,
+     "patch_centroid_mm": [
+      -50.9,
+      -58.0,
+      1371.9
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e1r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 148,
+     "muscle_area_mm2": 331.2,
+     "patch_area_mm2": 62.5,
+     "patch_centroid_mm": [
+      -54.2,
+      -41.0,
+      1352.4
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e2r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 111,
+     "muscle_area_mm2": 317.2,
+     "patch_area_mm2": 49.0,
+     "patch_centroid_mm": [
+      -56.8,
+      -28.1,
+      1330.7
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e3r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.01,
+     "vertices": 94,
+     "muscle_area_mm2": 397.8,
+     "patch_area_mm2": 80.0,
+     "patch_centroid_mm": [
+      -59.8,
+      -19.9,
+      1299.0
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e4r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 93,
+     "muscle_area_mm2": 366.4,
+     "patch_area_mm2": 79.7,
+     "patch_centroid_mm": [
+      -59.9,
+      -9.2,
+      1271.2
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e5r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 70,
+     "muscle_area_mm2": 365.9,
+     "patch_area_mm2": 78.2,
+     "patch_centroid_mm": [
+      -65.8,
+      -7.6,
+      1234.3
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e6r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 144,
+     "muscle_area_mm2": 576.3,
+     "patch_area_mm2": 140.5,
+     "patch_centroid_mm": [
+      -65.8,
+      -6.6,
+      1201.9
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e7r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 113,
+     "muscle_area_mm2": 494.7,
+     "patch_area_mm2": 130.6,
+     "patch_centroid_mm": [
+      -58.1,
+      -11.0,
+      1176.7
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e8r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 98,
+     "muscle_area_mm2": 393.5,
+     "patch_area_mm2": 111.8,
+     "patch_centroid_mm": [
+      -61.9,
+      -16.3,
+      1138.1
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e9r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.0,
+     "vertices": 126,
+     "muscle_area_mm2": 488.5,
+     "patch_area_mm2": 146.0,
+     "patch_centroid_mm": [
+      -55.0,
+      -22.9,
+      1109.2
+     ],
+     "source_label": "insertion (\".e\")"
+    },
+    "Levatores longi costarum.e10r": {
+     "role": "insertion",
+     "resolved": true,
+     "radius_mm": 2.0,
+     "min_mm": 0.02,
+     "vertices": 37,
+     "muscle_area_mm2": 137.0,
+     "patch_area_mm2": 25.1,
+     "patch_centroid_mm": [
+      -42.1,
+      -37.2,
+      1079.2
+     ],
+     "source_label": "insertion (\".e\")"
+    }
+   },
+   "tendon": null,
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 6 duplicated and 0 collapsed triangles removed, 8 loose vertices removed; positions on a 16-bit grid (step 4.9 micrometres, largest rounding 2.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 2.08,
+    "align_deg_p95": 12.4,
+    "kink_deg_p50": 1.2,
+    "kink_deg_p90": 10.13,
+    "kink_share_over_15deg": 0.07
+   },
+   "mirror": "exact mirror image of levatores_costarum_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 8.5e-05 mm"
+  },
+  "ext_intercostal_r": {
+   "key": "ext_intercostal_r",
+   "file": "ext_intercostal_r.bin",
+   "side": "r",
+   "q_min": [
+    -137.13073336601258,
+    -192.0729143526269,
+    1022.3002301098232
+   ],
+   "q_step": 0.0055014448350534,
+   "bbox": [
+    [
+     -137.11,
+     -192.05,
+     1022.32
+    ],
+    [
+     -28.78,
+     -3.35,
+     1382.82
+    ]
+   ],
+   "seed": 366.5,
+   "bytes": 620396,
+   "offsets": {
+    "pos": 0,
+    "pi": 123978,
+    "fib": 247956,
+    "ten": 309945,
+    "lc": 330608,
+    "att": 351271,
+    "idx": 371936
+   },
+   "index_type": "u16",
+   "sha256": "1bf0eb424648de6ff31ff24fe3bb3535534b403e93e8457d051568bd24b0cd21",
+   "name": "External intercostal muscles",
+   "canonical": "ext_intercostal",
+   "za_objects": [
+    "External intercostal muscles.r"
+   ],
+   "fma": {
+    "External intercostal muscle": "FMA9756"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 20663,
+   "triangles": 41410,
+   "source_vertices": 20663,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": false,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 5.5 micrometres, largest rounding 2.8 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 3.12,
+    "align_deg_p95": 13.94,
+    "kink_deg_p50": 1.76,
+    "kink_deg_p90": 13.54,
+    "kink_share_over_15deg": 0.09
+   }
+  },
+  "ext_intercostal_l": {
+   "key": "ext_intercostal_l",
+   "file": "ext_intercostal_l.bin",
+   "side": "l",
+   "q_min": [
+    27.560572714656594,
+    -192.0729143526269,
+    1022.3002301098232
+   ],
+   "q_step": 0.0055014448350534,
+   "bbox": [
+    [
+     27.58,
+     -192.05,
+     1022.32
+    ],
+    [
+     135.91,
+     -3.35,
+     1382.82
+    ]
+   ],
+   "seed": 373.81,
+   "bytes": 620396,
+   "offsets": {
+    "pos": 0,
+    "pi": 123978,
+    "fib": 247956,
+    "ten": 309945,
+    "lc": 330608,
+    "att": 351271,
+    "idx": 371936
+   },
+   "index_type": "u16",
+   "sha256": "8ba566fba6f5bcebbe7ad50fd02ee56d351c30829aa6d32c034fc23b8a92d341",
+   "name": "External intercostal muscles",
+   "canonical": "ext_intercostal",
+   "za_objects": [
+    "External intercostal muscles.l"
+   ],
+   "fma": {},
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 20663,
+   "triangles": 41410,
+   "source_vertices": 20663,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": false,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 0 duplicated and 0 collapsed triangles removed, 0 loose vertices removed; positions on a 16-bit grid (step 5.5 micrometres, largest rounding 2.8 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 3.12,
+    "align_deg_p95": 13.94,
+    "kink_deg_p50": 1.76,
+    "kink_deg_p90": 13.54,
+    "kink_share_over_15deg": 0.09
+   },
+   "mirror": "exact mirror image of ext_intercostal_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.6e-04 mm"
+  },
+  "int_intercostal_r": {
+   "key": "int_intercostal_r",
+   "file": "int_intercostal_r.bin",
+   "side": "r",
+   "q_min": [
+    -135.25836935907603,
+    -206.49817136618955,
+    1030.5116349390867
+   ],
+   "q_step": 0.004877260841408549,
+   "bbox": [
+    [
+     -135.24,
+     -206.48,
+     1030.53
+    ],
+    [
+     -13.56,
+     -6.89,
+     1350.12
+    ]
+   ],
+   "seed": 381.12,
+   "bytes": 601920,
+   "offsets": {
+    "pos": 0,
+    "pi": 120276,
+    "fib": 240552,
+    "ten": 300690,
+    "lc": 320736,
+    "att": 340782,
+    "idx": 360828
+   },
+   "index_type": "u16",
+   "sha256": "f9a4fa21643be0d41a22488f432410d97b5f329b73ce3c5894dfbc7c45d064e0",
+   "name": "Internal intercostal muscles",
+   "canonical": "int_intercostal",
+   "za_objects": [
+    "Internal intercostal muscles.r"
+   ],
+   "fma": {
+    "Internal intercostal muscle": "FMA9757"
+   },
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 20046,
+   "triangles": 40182,
+   "source_vertices": 20049,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": false,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 2 duplicated and 0 collapsed triangles removed, 3 loose vertices removed; positions on a 16-bit grid (step 4.9 micrometres, largest rounding 2.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 3.06,
+    "align_deg_p95": 18.31,
+    "kink_deg_p50": 1.96,
+    "kink_deg_p90": 16.58,
+    "kink_share_over_15deg": 0.109
+   }
+  },
+  "int_intercostal_l": {
+   "key": "int_intercostal_l",
+   "file": "int_intercostal_l.bin",
+   "side": "l",
+   "q_min": [
+    12.337157533615828,
+    -206.49817136618955,
+    1030.5116349390867
+   ],
+   "q_step": 0.004877260841408549,
+   "bbox": [
+    [
+     12.36,
+     -206.48,
+     1030.53
+    ],
+    [
+     134.04,
+     -6.89,
+     1350.12
+    ]
+   ],
+   "seed": 388.43,
+   "bytes": 601920,
+   "offsets": {
+    "pos": 0,
+    "pi": 120276,
+    "fib": 240552,
+    "ten": 300690,
+    "lc": 320736,
+    "att": 340782,
+    "idx": 360828
+   },
+   "index_type": "u16",
+   "sha256": "1aa4b32ded287dbae2be19e5c552eef0609663ceebb4650220ba75cf738d12ee",
+   "name": "Internal intercostal muscles",
+   "canonical": "int_intercostal",
+   "za_objects": [
+    "Internal intercostal muscles.l"
+   ],
+   "fma": {},
+   "group": "back",
+   "layer": 5,
+   "column": null,
+   "vertices": 20046,
+   "triangles": 40182,
+   "source_vertices": 20049,
+   "colour": "#A9534A",
+   "status": "directional",
+   "strict_ok": false,
+   "field_status": "direction from mesh geometry (sculpted relief of the source mesh), illustrative; no attachment assumed",
+   "architecture": {
+    "class": "unresolved",
+    "note": "No checked source consulted in this build; the drawn lines follow the sculpted relief of the source mesh only."
+   },
+   "attachments": {},
+   "tendon": null,
+   "closed": false,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; source vertices and triangles kept (no decimation, subdivision or smoothing: surface deviation 0); 0 bit-identical vertices welded, 2 duplicated and 0 collapsed triangles removed, 3 loose vertices removed; positions on a 16-bit grid (step 4.9 micrometres, largest rounding 2.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "align_deg_p50": 3.06,
+    "align_deg_p95": 18.31,
+    "kink_deg_p50": 1.96,
+    "kink_deg_p90": 16.58,
+    "kink_share_over_15deg": 0.109
+   },
+   "mirror": "exact mirror image of int_intercostal_r about x = -0.6 mm, as in the source (same mesh datablock, mirrored object); largest difference from the source left object 1.5e-04 mm"
+  }
+ },
+ "total_bytes": 6638576
+}
