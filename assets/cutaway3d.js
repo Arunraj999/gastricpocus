@@ -804,6 +804,11 @@ const FS_KIND = {
   float ann=1.0-smoothstep(3.2,6.5,dC),ring=0.5+0.5*sin(dC*8.5+2.2*cwN2(vFa*0.35));
   vec3 col=mix(uCa,uCb,ann)*(1.0-0.13*ann*ring)*(0.96+0.06*cwN2(vFa*1.7));
   col=mix(col,uCc,(1.0-smoothstep(0.1,0.3,df.r*3.0))*0.6); cwRough=mix(0.24,0.36,ann); cwHt=0.05*ann*ring;`,
+  CARTOUT: `
+  float n1=cwN3(vBx*0.45+uSeedV),n2=cwN3(vBx*2.2); vec3 col=mix(uCa,uCb,0.45*n1)*(0.98+0.03*n2); cwRough=0.34; cwHt=0.015*n2;`,
+  CARTCUT: `
+  float n1=cwN2(vFa*0.4),n2=cwN2(vFa*3.1),n3=cwN2(vFa*9.0); vec3 col=mix(uCa,uCb,0.5*n1)*(0.975+0.04*n2);
+  float dR=texture2D(uAtlas,vAt).r*3.0; col=mix(col,uCc,(1.0-smoothstep(0.1,0.3,dR))*0.5); col*=0.985+0.025*smoothstep(0.55,0.8,n3); cwRough=0.3; cwHt=0.012*n3;`,
   LUNGOUT: `
   float n1=cwN3(vBx*0.3+uSeedV),n2=cwN3(vBx*1.4); vec3 col=mix(uCa,uCb,0.4*n1)*(0.96+0.06*n2); cwRough=0.3; cwHt=0.04*n2;`,
   LUNGCUT: `
@@ -1062,11 +1067,12 @@ background:var(--cw-bg);color:var(--cw-ink);border-radius:14px;overflow:hidden;f
 .cw3d-narrow .cw3d-num{font-size:11px}.cw3d-narrow .cw3d-tcap{font-size:14px}.cw3d-narrow .cw3d-t{font-size:15px}.cw3d-narrow .cw3d-bar>span{min-width:0;flex:1 1 100%}
 @media (prefers-reduced-motion:reduce){.cw3d *{transition:none!important;animation:none!important}}`;
 function injectCSS() { if (document.getElementById('cw3d-css')) return; const s = document.createElement('style'); s.id = 'cw3d-css'; s.textContent = CSS; document.head.appendChild(s); }
-const SWATCH = { skin: '#E3B9A0', fat: '#EDC956', fascia: '#E8D9C4', muscle: '#B4574C', vertebra: '#ECEAE4', rib: '#ECEAE4', bone: '#ECEAE4', disc: '#B9CBDD', cartilage: '#B9CBDD', lung: '#D9A39C', pleura: '#D5DBE6', peritoneum: '#D5DBE6', ligament: '#E2DAC6', sheet: '#E2DAC6', cord: '#EFE2B6', nerve: '#E9D27A', deposit: '#4F9FE0' };
+const SWATCH = { skin: '#E3B9A0', fat: '#EDC956', fascia: '#E8D9C4', muscle: '#B4574C', vertebra: '#ECEAE4', rib: '#ECEAE4', bone: '#ECEAE4', disc: '#B9CBDD', cartilage: '#E4E6E6', lung: '#D9A39C', pleura: '#D5DBE6', peritoneum: '#D5DBE6', ligament: '#E2DAC6', sheet: '#E2DAC6', cord: '#EFE2B6', nerve: '#E9D27A', deposit: '#4F9FE0' };
 
 /* ====================================================================================================================
    6. THE BLOCK: every record of the manifest becomes one mesh; nothing here names a block
    ==================================================================================================================== */
+const PATHCOL = { artery: '#B23A33', vein: '#3A5FB2' };   /* vessel paths: the colours of the drawn vessel tubes */
 const KINDWORD = { ligament: 'Ligaments', sheet: 'Fascia sheets', nerve: 'Nerves', artery: 'Arteries', vein: 'Veins', vessel: 'Vessels' };
 function tissueOf(rec, list) {
   if (list === 'deposits') return 'deposit';
@@ -1093,7 +1099,8 @@ function materialsFor(R, G, L) {
       const cut = T('MUSCUT', { c: [tone(c, 0.03), tone(c, -0.12), '#E9C6BA', '#DCD2BE', '#EFE8DE'], cell: 0.95 + 0.45 * (sv - Math.floor(sv)), rim: 0.2, defs: Object.assign({ CW_FACE: 1 }, has ? { CW_MUS: 1 } : { CW_MUS: 1, CW_NEUTRAL: 1 }) });
       const out = muscleOuter(rec, G, L, R); return [out, cut, out]; }
     case 'bone': { const out = T('BONEOUT', { c: ['#ECEAE4'] }), cut = T('BONECUT', { c: ['#EEEBE4', '#E6D9CB', '#8A2E2B', '#B04A42'], defs: { CW_FACE: 1 } }); return [out, cut, out]; }
-    case 'disc': { const out = T('DISCOUT', { c: ['#C4D3E2', '#AFC3D8'], coat: 0.6, coatRough: 0.2 }), cut = T('DISCCUT', { c: ['#CBD8E6', '#AFC3D8', '#EDF1F6'], defs: { CW_FACE: 1 }, coat: 0.5, coatRough: 0.2 }); return [out, cut, out]; }
+    case 'disc': if (rec.kind === 'cartilage' || rec.cut_fill === 'cartilage') { const out = T('CARTOUT', { c: ['#E6E8E8', '#D9DDDF'], coat: 0.45, coatRough: 0.25 }), cut = T('CARTCUT', { c: ['#E9EBEA', '#DDE1E2', '#CDD2D4'], defs: { CW_FACE: 1 }, coat: 0.35, coatRough: 0.25 }); return [out, cut, out]; }   /* costal and other hyaline cartilage: pale grey-white, no disc rings */
+      { const out = T('DISCOUT', { c: ['#C4D3E2', '#AFC3D8'], coat: 0.6, coatRough: 0.2 }), cut = T('DISCCUT', { c: ['#CBD8E6', '#AFC3D8', '#EDF1F6'], defs: { CW_FACE: 1 }, coat: 0.5, coatRough: 0.2 }); return [out, cut, out]; }
     case 'lung': { const out = T('LUNGOUT', { c: ['#D9A39C', '#CF948E'], coat: 0.5, coatRough: 0.2 }), cut = T('LUNGCUT', { c: ['#D89F99', '#C4827E', '#EAD3CF'], defs: { CW_FACE: 1 } }); return [out, cut, out]; }
     case 'cord': { const out = T('CORDOUT', { c: ['#EFE2B6'] }), cut = T('CORDCUT', { c: ['#F3EBD0', '#C9B3A2', '#8F6F5E'], defs: { CW_CORD: 1 } }); return [out, cut, out]; }
     case 'deposit': { const c = ['#3588D4', '#63ADE8', '#C3E4FA'], u2 = Object.assign({ uGrow: R.uGrow, uDepC: R.uDepC }, uni);
@@ -1257,10 +1264,10 @@ function buildProps(C) {
   for (const p of man.paths || []) {
     const how = /^solid/.test(p.draw || '') ? 'solid' : /^dashed/.test(p.draw || '') ? 'dashed' : null; if (!how || !p.points) continue;
     const a = ptsOf(p), rad = clamp(a.reduce((s, q) => s + q.r, 0) / a.length || 0.6, 0.45, 1.1);
-    const mat = new THREE.MeshStandardMaterial({ color: how === 'dashed' ? '#DCC56A' : '#E9D27A', roughness: 0.5, metalness: 0, transparent: true, opacity: 1 });
+    const mat = new THREE.MeshStandardMaterial({ color: PATHCOL[p.kind] || (how === 'dashed' ? '#DCC56A' : '#E9D27A'), roughness: 0.5, metalness: 0, transparent: true, opacity: 1 });
     const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat); C.block.add(mesh); C.paths.push({ p, how, pts: a.map(q => q.p), rad, mesh, mat, kind: p.kind || 'nerve' });
   }
-  if (C.paths.length) { const kinds = [...new Set(C.paths.map(q => q.kind))]; for (const k of kinds) { const L = { id: 'path:' + k, name: KINDWORD[k] || cap1(k), full: KINDWORD[k] || cap1(k), recs: [], paths: C.paths.filter(q => q.kind === k), state: 'solid', want: 1, real: C.paths.some(q => q.kind === k && q.how === 'solid'), drawn: C.paths.some(q => q.kind === k && q.how === 'dashed'), swatch: SWATCH[k] || '#E9D27A', u: {} }; C.layers.push(L); C.layerById.set(L.id, L); } }
+  if (C.paths.length) { const kinds = [...new Set(C.paths.map(q => q.kind))]; for (const k of kinds) { const L = { id: 'path:' + k, name: KINDWORD[k] || cap1(k), full: KINDWORD[k] || cap1(k), recs: [], paths: C.paths.filter(q => q.kind === k), state: 'solid', want: 1, real: C.paths.some(q => q.kind === k && q.how === 'solid'), drawn: C.paths.some(q => q.kind === k && q.how === 'dashed'), swatch: PATHCOL[k] || SWATCH[k] || '#E9D27A', u: {} }; C.layers.push(L); C.layerById.set(L.id, L); } }
 }
 /* paths are cut to the footprint of everything standing in this preset (any cut group), so that nothing floats far from the
    block, and a nerve stays in view where only the bone is left; each run stays a little proud of the cut, so a cut nerve
