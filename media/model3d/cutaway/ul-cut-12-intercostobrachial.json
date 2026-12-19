@@ -20,7 +20,7 @@
  "bin": {
   "file": "ul-cut-12-intercostobrachial.bin",
   "bytes": 1283696,
-  "sha256": "1d02dd797d34e8a3da247c0f082e61f04b16d0f72f1e5538d8a866005d538924",
+  "sha256": "5f2c573e9ca1f51ec098ab16eadf4d657c65200956bcc13c91c04a7b71edebad",
   "layout": "see docs/nora2-ai/cutaway/FORMAT.md; little-endian; every array starts on a 4-byte boundary at the byte offset given"
  },
  "frame": {
@@ -3418,7 +3418,7 @@
     "q_min": [
      -35.99,
      -5.99,
-     -2.5964
+     -2.5882
     ],
     "q_step": 0.0010678263523308156,
     "quant_error_mm": 0.00053,
@@ -3950,7 +3950,7 @@
     "q_min": [
      -35.99,
      -5.99,
-     -4.4964
+     -4.4882
     ],
     "q_step": 0.0010678263523308156,
     "quant_error_mm": 0.00053,
@@ -3959,7 +3959,7 @@
     "slivers_collapsed_on_the_grid": 0,
     "collapsed_area_mm2": 0.0,
     "largest_collapsed_mm2": 0.0,
-    "min_triangle_area_after_quantisation_mm2": 0.485170003,
+    "min_triangle_area_after_quantisation_mm2": 0.48516972,
     "welded": {
      "welded_vertices": 4526,
      "parts": 9,
@@ -4412,7 +4412,7 @@
     "q_min": [
      -35.99,
      -5.99,
-     -7.9964
+     -7.9882
     ],
     "q_step": 0.0010678263523308156,
     "quant_error_mm": 0.00053,
@@ -4580,7 +4580,7 @@
     "q_min": [
      -35.99,
      -5.99,
-     -8.4964
+     -8.4882
     ],
     "q_step": 0.0010678263523308156,
     "quant_error_mm": 0.00053,
@@ -4736,7 +4736,7 @@
    "thickness_mm": {
     "median": 37.2,
     "max": 51.55,
-    "min": 36.2
+    "min": 36.21
    },
    "closed": true,
    "top_is_real_skin": false,
@@ -4968,7 +4968,7 @@
     "q_min": [
      -24.98156,
      -6.0,
-     -13.2586
+     -13.25837
     ],
     "q_step": 0.00026675867872229394,
     "quant_error_mm": 0.00013,
@@ -5122,13 +5122,13 @@
   },
   "mbcn_face": {
    "p": [
-    8.804,
+    4.404,
     -0.3,
-    -5.3
+    -8.94
    ],
    "label": "Medial cutaneous nerve of the arm",
    "path": "medial_brachial_cutaneous_nerve__reseated_r",
-   "rule": "the crossing of the drawn path medial_brachial_cutaneous_nerve__reseated_r with the scan plane (v = 0), 0.3 mm in front of the face: the cut stub of the nerve, so that its name stands on the picture while the layers over it are drawn. medial to the vein, subcutaneous"
+   "rule": "the crossing of the drawn path medial_brachial_cutaneous_nerve__reseated_r with the scan plane (v = 0), 0.3 mm in front of the face: the cut stub of the nerve, so that its name stands on the picture while the layers over it are drawn. behind and medial to the vein, under the fascia"
   }
  },
  "needles": [
@@ -5330,9 +5330,9 @@
       "clearance_mm": 14.0
      },
      {
-      "id": "superior_lateral_brachial_cutaneous_nerve_r",
+      "id": "medial_brachial_cutaneous_nerve__reseated_r",
       "kind": "nerve",
-      "clearance_mm": 23.23
+      "clearance_mm": 21.92
      }
     ],
     "within_half_a_mm_of_the_tip": [],
@@ -5349,6 +5349,12 @@
        "surface_clearance_mm": 0.28
       },
       {
+       "id": "medial_brachial_cutaneous_nerve__reseated_r",
+       "kind": "nerve",
+       "tube": false,
+       "surface_clearance_mm": 20.07
+      },
+      {
        "id": "axillary_vein__reseated_r",
        "kind": "vein",
        "tube": true,
@@ -5359,12 +5365,6 @@
        "kind": "vein",
        "tube": true,
        "surface_clearance_mm": 22.9
-      },
-      {
-       "id": "medial_brachial_cutaneous_nerve__reseated_r",
-       "kind": "nerve",
-       "tube": false,
-       "surface_clearance_mm": 24.81
       },
       {
        "id": "radial_nerve__reseated_r",
@@ -5399,7 +5399,7 @@
   "centre": [
    0.0,
    0.0,
-   -0.996
+   -0.988
   ],
   "long_axis": [
    1,
@@ -5422,264 +5422,264 @@
    [
     -19.0,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     -15.833,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     -12.667,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     -9.5,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     -6.333,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     -3.167,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     0.0,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     3.167,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     6.333,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     9.5,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     12.667,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     15.833,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     -4.167,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     -3.333,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     -2.5,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     -1.667,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     -0.833,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     0.0,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     0.833,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     1.667,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     2.5,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     3.333,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     4.167,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     15.833,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     12.667,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     9.5,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     6.333,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     3.167,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     0.0,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     -3.167,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     -6.333,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     -9.5,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     -12.667,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     -15.833,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     4.167,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     3.333,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     2.5,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     1.667,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     0.833,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     0.0,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     -0.833,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     -1.667,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     -2.5,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     -3.333,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     -4.167,
-    -0.996
+    -0.988
    ]
   ],
   "corners": [
    [
     -19.0,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     -5.0,
-    -0.996
+    -0.988
    ],
    [
     19.0,
     5.0,
-    -0.996
+    -0.988
    ],
    [
     -19.0,
     5.0,
-    -0.996
+    -0.988
    ]
   ],
   "beam_plane": "v = 0 (the needle plane)",
@@ -6163,13 +6163,13 @@
    "id": "radial_nerve__reseated_r",
    "name": "Radial nerve",
    "kind": "nerve",
-   "origin": "constructed from published anatomy: behind (posterior to, caudal in this box) the axillary artery about 3 mm from its wall, on the side towards the conjoint tendon. The course is the source centre line of the axillary artery plus an offset of -5.7 mm along +u and -2.7 mm along +w in the box frame, from v -14 to 26, moved where needed to stay at least 0.4 mm clear of every real piece and 0.6 mm clear of the artery and the structures placed before it, smoothed, then joined to its own curve (radial_nerve_r) beyond that stretch. Built by docs/nora2-ai/cutaway/build_ul_cut_12_r2.py.",
+   "origin": "constructed from published anatomy: behind (posterior to, caudal in this box) and a little lateral (deep) to the axillary artery about 3 mm from its wall, heading posterolaterally for the lower triangular space and reaching the front of latissimus dorsi distally. The course is the source centre line of the axillary artery plus an offset of -5.7 mm along +u and -2.7 mm along +w in the box frame, from v -14 to 26, moved where needed to stay at least 0.4 mm clear of every real piece and 0.6 mm clear of the artery and the structures placed before it, smoothed, then joined to its own curve (radial_nerve_r) beyond that stretch. Built by docs/nora2-ai/cutaway/build_ul_cut_12_r2.py.",
    "constructed": true,
    "tests_pass": null,
    "failed_tests": [],
    "draw": "dashed, tagged \"drawn by NORA2\"",
    "variant_of": null,
-   "basis": "Silva MG, Sala-Blanch X, Marin R, et al. Ultrasound-guided axillary brachial plexus block: nerve positions round the axillary artery in 50 volunteers. Rev Esp Anestesiol Reanim 2014, PMID 24161518, doi 10.1016/j.redar.2013.07.009 (median anterolateral about 2 mm from the artery; ulnar anteromedial about 4 mm, lateral to or deep to the vein; radial posteromedial about 3 mm; musculocutaneous posterolateral about 9 mm); Complete Anatomy (Elsevier), posterior cord, read 18 December 2026 (audit record): it ends low in the axilla behind the third part of the axillary artery as the axillary and radial nerves",
+   "basis": "Silva MG, Sala-Blanch X, Marin R, et al. Ultrasound-guided axillary brachial plexus block: nerve positions round the axillary artery in 50 volunteers. Rev Esp Anestesiol Reanim 2014, PMID 24161518, doi 10.1016/j.redar.2013.07.009 (median anterolateral about 2 mm from the artery; ulnar anteromedial about 4 mm, lateral to or deep to the vein; radial posteromedial about 3 mm; musculocutaneous posterolateral about 9 mm); Complete Anatomy (Elsevier), posterior cord, read 18 December 2026 (audit record): it ends low in the axilla behind the third part of the axillary artery as the axillary and radial nerves; Complete Anatomy (Elsevier), radial nerve, read 19 December 2026 (ca-readings-2026-12-19.md): after the axilla it passes posterolaterally with the profunda brachii vessels through the lower triangular space (humeral shaft, long head of triceps, teres major) into the radial groove",
    "points": 24,
    "offset": 1224124,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
@@ -6179,13 +6179,13 @@
    "id": "medial_antebrachial_cutaneous_nerve__reseated_r",
    "name": "Medial cutaneous nerve of the forearm",
    "kind": "nerve",
-   "origin": "constructed from published anatomy: medial (superficial in this box) to the axillary artery, beside the axillary vein, under the axillary fascia. The course is the source centre line of the axillary artery plus an offset of -2.4 mm along +u and 4.3 mm along +w in the box frame, from v -14 to 26, moved where needed to stay at least 0.4 mm clear of every real piece and 0.6 mm clear of the artery and the structures placed before it, smoothed, then joined to its own curve (medial_antebrachial_cutaneous_nerve__curated_r) beyond that stretch. Built by docs/nora2-ai/cutaway/build_ul_cut_12_r2.py.",
+   "origin": "constructed from published anatomy: between the axillary artery and vein, at their superficial (medial) side, under the axillary fascia; distally medial to the artery with the basilic vein. The course is the source centre line of the axillary artery plus an offset of -2.4 mm along +u and 4.3 mm along +w in the box frame, from v -14 to 26, moved where needed to stay at least 0.4 mm clear of every real piece and 0.6 mm clear of the artery and the structures placed before it, smoothed, then joined to its own curve (medial_antebrachial_cutaneous_nerve__curated_r) beyond that stretch. Built by docs/nora2-ai/cutaway/build_ul_cut_12_r2.py.",
    "constructed": true,
    "tests_pass": null,
    "failed_tests": [],
    "draw": "dashed, tagged \"drawn by NORA2\"",
    "variant_of": null,
-   "basis": "Complete Anatomy (Elsevier), medial cutaneous nerve of the arm and medial cord, read 18 December 2026 (audit record infraclavicular-axilla-shoulder.md): from the medial cord beside the second part of the artery; first behind, then medial to the axillary vein; commonly receives a communicating branch from the intercostobrachial nerve. The medial cord lies medial to the artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve.; Gray H. Anatomy of the Human Body, 20th ed. 1918 (public domain): the medial antebrachial cutaneous nerve descends on the medial side of the brachial artery and pierces the deep fascia with the basilic vein about the middle of the arm",
+   "basis": "Complete Anatomy (Elsevier), medial antebrachial cutaneous nerve, read 19 December 2026 (ca-readings-2026-12-19.md, ul-cut-12): descends first between the axillary artery and vein, then medial to the brachial artery accompanying the basilic vein; Complete Anatomy (Elsevier), medial cutaneous nerve of the arm and medial cord, read 18 December 2026 (audit record infraclavicular-axilla-shoulder.md): from the medial cord beside the second part of the artery; first behind, then medial to the axillary vein; commonly receives a communicating branch from the intercostobrachial nerve. The medial cord lies medial to the artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve.; Gray H. Anatomy of the Human Body, 20th ed. 1918 (public domain): the medial antebrachial cutaneous nerve descends on the medial side of the brachial artery and pierces the deep fascia with the basilic vein about the middle of the arm",
    "points": 24,
    "offset": 1224508,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
@@ -6195,13 +6195,13 @@
    "id": "medial_brachial_cutaneous_nerve__reseated_r",
    "name": "Medial cutaneous nerve of the arm",
    "kind": "nerve",
-   "origin": "constructed from published anatomy: medial (superficial in this box) to the axillary vein, in the subcutaneous layer above the axillary fascia; it receives the communication of the intercostobrachial nerve below the block. The course is the source centre line of the axillary artery plus an offset of -6.2 mm along +u and a fixed level w -5.3 mm along +w in the box frame, from v -14 to 26, moved where needed to stay at least 0.4 mm clear of every real piece and 0.6 mm clear of the artery and the structures placed before it, smoothed, then joined to its own curve (medial_brachial_cutaneous_nerve_r) beyond that stretch. Built by docs/nora2-ai/cutaway/build_ul_cut_12_r2.py.",
+   "origin": "constructed from published anatomy: behind (caudal) and medial (superficial in this box) to the axillary vein, under the axillary fascia (it pierces the deep fascia only about midway down the arm); it receives the communication of the intercostobrachial nerve below the block. The course is the source centre line of the axillary artery plus an offset of -10.6 mm along +u and 4.0 mm along +w in the box frame, from v -14 to 26, moved where needed to stay at least 0.4 mm clear of every real piece and 0.6 mm clear of the artery and the structures placed before it, smoothed, then joined to its own curve (medial_brachial_cutaneous_nerve_r) beyond that stretch. Built by docs/nora2-ai/cutaway/build_ul_cut_12_r2.py.",
    "constructed": true,
    "tests_pass": null,
    "failed_tests": [],
    "draw": "dashed, tagged \"drawn by NORA2\"",
    "variant_of": null,
-   "basis": "Complete Anatomy (Elsevier), medial cutaneous nerve of the arm and medial cord, read 18 December 2026 (audit record infraclavicular-axilla-shoulder.md): from the medial cord beside the second part of the artery; first behind, then medial to the axillary vein; commonly receives a communicating branch from the intercostobrachial nerve. The medial cord lies medial to the artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve.; Chang KV, Mezian K, Nanka O, et al. J Clin Med 2018;7:457, doi 10.3390/jcm7110457 (page reference 18: the medial cutaneous nerve of the arm in the subcutaneous layer medial to the bundle)",
+   "basis": "Complete Anatomy (Elsevier), medial brachial cutaneous nerve, read 19 December 2026 (ca-readings-2026-12-19.md, ul-cut-12): runs down first posterior to, then medial to, the axillary vein; about midway down the arm passes through the deep fascia to become subcutaneous; commonly receives a communicating branch from the intercostobrachial nerve; Complete Anatomy (Elsevier), medial cutaneous nerve of the arm and medial cord, read 18 December 2026 (audit record infraclavicular-axilla-shoulder.md): from the medial cord beside the second part of the artery; first behind, then medial to the axillary vein; commonly receives a communicating branch from the intercostobrachial nerve. The medial cord lies medial to the artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve.",
    "points": 24,
    "offset": 1224892,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
@@ -6479,13 +6479,13 @@
   },
   "main_face": {
    "face": "scan plane (v = 0), whole length of the box, skin to the deepest drawn sheet",
-   "real_mm2": 1070.5,
+   "real_mm2": 1070.2,
    "drawn_mm2": {
     "skin": 106.5,
     "fat": 142.0,
-    "fat_deep": 226.0,
+    "fat_deep": 224.0,
     "axillary_fascia": 35.5,
-    "axfat": 1554.8
+    "axfat": 1557.0
    },
    "share_drawn": 0.659,
    "share_drawn_without_skin_and_fat": 0.579,
@@ -6794,7 +6794,7 @@
    "mm_at_centre": 1.0,
    "margin_mm": 8.0,
    "max_press_mm": 3.11,
-   "nodes_pressed": 734,
+   "nodes_pressed": 731,
    "note": "the drawn skin is pressed flat under the probe face, which rests 1.0 mm into the skin at its centre, and eases back to the real skin surface over 8 mm round the footprint: a drawn indentation (illustrative), the real skin is not changed"
   },
   "path_rules": {
@@ -7149,10 +7149,11 @@
      "intercostobrachial_nerve__constructed_r",
      "median_nerve__curated_r",
      "ulnar_nerve__curated_r",
-     "medial_antebrachial_cutaneous_nerve__reseated_r"
+     "medial_antebrachial_cutaneous_nerve__reseated_r",
+     "medial_brachial_cutaneous_nerve__reseated_r"
     ],
     "nodes": 2059,
-    "nodes_raised": 937,
+    "nodes_raised": 962,
     "raised_max_mm": 13.45,
     "raised_on_the_scan_face_mm": [
      [
@@ -7185,19 +7186,19 @@
      ],
      [
       -1.0,
-      0.0
+      0.01
      ],
      [
       4.0,
-      0.03
+      0.05
      ],
      [
       9.0,
-      0.12
+      0.13
      ],
      [
       14.0,
-      0.27
+      0.28
      ],
      [
       19.0,
@@ -7234,7 +7235,8 @@
       "intercostobrachial_nerve__constructed_r",
       "median_nerve__curated_r",
       "ulnar_nerve__curated_r",
-      "medial_antebrachial_cutaneous_nerve__reseated_r"
+      "medial_antebrachial_cutaneous_nerve__reseated_r",
+      "medial_brachial_cutaneous_nerve__reseated_r"
      ],
      "depth_under_the_skin_mm": {
       "min": 3.8,
@@ -7276,19 +7278,19 @@
       ],
       [
        4.0,
-       6.97
+       6.15
       ],
       [
        9.0,
-       5.68
+       5.69
       ],
       [
        14.0,
-       5.77
+       5.78
       ],
       [
        19.0,
-       5.84
+       5.85
       ],
       [
        24.0,
@@ -7303,17 +7305,17 @@
        7.0
       ]
      ],
-     "columns_raised_over_a_part": 367,
+     "columns_raised_over_a_part": 393,
      "columns_held_under_the_lip_level": 10,
      "everything_under_its_deep_side": true,
      "least_gap_under_its_deep_side_mm": {
-      "humerus_r": 28.44,
+      "humerus_r": 29.3,
       "abdominal_part_of_pectoralis_major_muscle_r": 9.16,
       "clavicular_head_of_pectoralis_major_muscle_r": 33.03,
       "latissimus_dorsi_muscle_r": 8.99,
       "coracobrachialis_muscle_r": 7.21,
-      "lateral_head_of_triceps_brachii_r": 34.22,
-      "long_head_of_biceps_brachii_r": 32.26,
+      "lateral_head_of_triceps_brachii_r": 34.23,
+      "long_head_of_biceps_brachii_r": 32.27,
       "long_head_of_triceps_brachii_r": 3.46,
       "medial_head_of_triceps_brachii_r": 27.34,
       "short_head_of_biceps_brachii_r": 17.72,
@@ -7321,11 +7323,12 @@
       "teres_major_muscle_r": 0.4,
       "axillary_artery_tube_r": 3.56,
       "axillary_vein_tube_r": 0.4,
-      "basilic_vein_tube_r": 3.38,
+      "basilic_vein_tube_r": 3.39,
       "intercostobrachial_nerve__constructed_r": 0.8,
-      "median_nerve__curated_r": 3.31,
-      "ulnar_nerve__curated_r": 0.05,
-      "medial_antebrachial_cutaneous_nerve__reseated_r": 0.88
+      "median_nerve__curated_r": 3.32,
+      "ulnar_nerve__curated_r": 0.06,
+      "medial_antebrachial_cutaneous_nerve__reseated_r": 0.88,
+      "medial_brachial_cutaneous_nerve__reseated_r": 0.87
      },
      "conflict": "a part or nerve lies closer to the skin than the lip level in 10 columns: the fascia is held under the lip level there"
     }
@@ -7500,10 +7503,11 @@
      "radial_nerve__reseated_r": {
       "of": "radial_nerve_r",
       "radius_mm": 0.97,
-      "relation": "behind (posterior to, caudal in this box) the axillary artery about 3 mm from its wall, on the side towards the conjoint tendon",
+      "relation": "behind (posterior to, caudal in this box) and a little lateral (deep) to the axillary artery about 3 mm from its wall, heading posterolaterally for the lower triangular space and reaching the front of latissimus dorsi distally",
       "sources": [
        "Silva MG, Sala-Blanch X, Marin R, et al. Ultrasound-guided axillary brachial plexus block: nerve positions round the axillary artery in 50 volunteers. Rev Esp Anestesiol Reanim 2014, PMID 24161518, doi 10.1016/j.redar.2013.07.009 (median anterolateral about 2 mm from the artery; ulnar anteromedial about 4 mm, lateral to or deep to the vein; radial posteromedial about 3 mm; musculocutaneous posterolateral about 9 mm)",
-       "Complete Anatomy (Elsevier), posterior cord, read 18 December 2026 (audit record): it ends low in the axilla behind the third part of the axillary artery as the axillary and radial nerves"
+       "Complete Anatomy (Elsevier), posterior cord, read 18 December 2026 (audit record): it ends low in the axilla behind the third part of the axillary artery as the axillary and radial nerves",
+       "Complete Anatomy (Elsevier), radial nerve, read 19 December 2026 (ca-readings-2026-12-19.md): after the axilla it passes posterolaterally with the profunda brachii vessels through the lower triangular space (humeral shaft, long head of triceps, teres major) into the radial groove"
       ],
       "offset_from_artery_box": [
        -5.7,
@@ -7529,8 +7533,9 @@
      "medial_antebrachial_cutaneous_nerve__reseated_r": {
       "of": "medial_antebrachial_cutaneous_nerve__curated_r",
       "radius_mm": 0.6,
-      "relation": "medial (superficial in this box) to the axillary artery, beside the axillary vein, under the axillary fascia",
+      "relation": "between the axillary artery and vein, at their superficial (medial) side, under the axillary fascia; distally medial to the artery with the basilic vein",
       "sources": [
+       "Complete Anatomy (Elsevier), medial antebrachial cutaneous nerve, read 19 December 2026 (ca-readings-2026-12-19.md, ul-cut-12): descends first between the axillary artery and vein, then medial to the brachial artery accompanying the basilic vein",
        "Complete Anatomy (Elsevier), medial cutaneous nerve of the arm and medial cord, read 18 December 2026 (audit record infraclavicular-axilla-shoulder.md): from the medial cord beside the second part of the artery; first behind, then medial to the axillary vein; commonly receives a communicating branch from the intercostobrachial nerve. The medial cord lies medial to the artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve.",
        "Gray H. Anatomy of the Human Body, 20th ed. 1918 (public domain): the medial antebrachial cutaneous nerve descends on the medial side of the brachial artery and pierces the deep fascia with the basilic vein about the middle of the arm"
       ],
@@ -7558,30 +7563,30 @@
      "medial_brachial_cutaneous_nerve__reseated_r": {
       "of": "medial_brachial_cutaneous_nerve_r",
       "radius_mm": 0.48,
-      "relation": "medial (superficial in this box) to the axillary vein, in the subcutaneous layer above the axillary fascia; it receives the communication of the intercostobrachial nerve below the block",
+      "relation": "behind (caudal) and medial (superficial in this box) to the axillary vein, under the axillary fascia (it pierces the deep fascia only about midway down the arm); it receives the communication of the intercostobrachial nerve below the block",
       "sources": [
-       "Complete Anatomy (Elsevier), medial cutaneous nerve of the arm and medial cord, read 18 December 2026 (audit record infraclavicular-axilla-shoulder.md): from the medial cord beside the second part of the artery; first behind, then medial to the axillary vein; commonly receives a communicating branch from the intercostobrachial nerve. The medial cord lies medial to the artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve.",
-       "Chang KV, Mezian K, Nanka O, et al. J Clin Med 2018;7:457, doi 10.3390/jcm7110457 (page reference 18: the medial cutaneous nerve of the arm in the subcutaneous layer medial to the bundle)"
+       "Complete Anatomy (Elsevier), medial brachial cutaneous nerve, read 19 December 2026 (ca-readings-2026-12-19.md, ul-cut-12): runs down first posterior to, then medial to, the axillary vein; about midway down the arm passes through the deep fascia to become subcutaneous; commonly receives a communicating branch from the intercostobrachial nerve",
+       "Complete Anatomy (Elsevier), medial cutaneous nerve of the arm and medial cord, read 18 December 2026 (audit record infraclavicular-axilla-shoulder.md): from the medial cord beside the second part of the artery; first behind, then medial to the axillary vein; commonly receives a communicating branch from the intercostobrachial nerve. The medial cord lies medial to the artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve."
       ],
       "offset_from_artery_box": [
-       -6.2,
-       null
+       -10.6,
+       4.0
       ],
       "v": [
        -14.0,
        26.0
       ],
       "scan_plane_crossing_box": [
-       8.8,
+       4.4,
        0.0,
-       -5.3
+       -8.94
       ],
       "moved_from_wanted_mm": {
-       "max": 2.5,
-       "at_v": -14.0
+       "max": 3.0,
+       "at_v": 26.0
       },
       "points_failing_the_clearance_rule": [],
-      "least_clearance_to_a_real_piece_mm": 8.33,
+      "least_clearance_to_a_real_piece_mm": 0.44,
       "inside": null
      },
      "musculocutaneous_nerve__reseated_r": {
@@ -7620,7 +7625,7 @@
  "figure": {
   "about": "Figure words for this block, copied at build time from docs/nora2-ai/cutaway/defs-ul-cut-12-intercostobrachial.json. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
   "source": "docs/nora2-ai/cutaway/defs-ul-cut-12-intercostobrachial.json",
-  "source_sha256_16": "4ede12fd8e7a1a89",
+  "source_sha256_16": "0686701daa676d25",
   "blocks": [
    {
     "id": "ul-cut-12-intercostobrachial",
@@ -7633,7 +7638,7 @@
     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
     "patient_still": {
      "position": "Supine, with the shoulder abducted to expose the axilla [R18]. The still shows the probe on the inner arm just below the armpit.",
-     "caption": "Adult model, right arm at the side (not abducted as for the block): the armpit is closed, so the probe is drawn on the front of the inner arm just below it. Illustrative.",
+     "caption": "Adult (illustrative body surface). For the block the shoulder is abducted; the probe is shown on the front of the inner arm just below the armpit. Illustrative.",
      "probe": {
       "site": "Across the axilla, caudal to the axillary artery, over teres major and latissimus dorsi; the artery at the cephalad end of the view [R11; R18]",
       "orientation": "Across the arm (sagittal with the arm abducted)",
@@ -7751,8 +7756,8 @@
       "in_data": true,
       "data_name": "basilic_vein_r (re-seated: basilic_vein__reseated_r)",
       "src": [
-       "FLAT",
-       "gray1918"
+       "CA19",
+       "FLAT"
       ],
       "note": "distal to the scan plane, where it continues as the axillary vein; on the same side of the artery; constructed from published anatomy (re-seated with the axillary vein, at its source size)",
       "show": "key"
@@ -7787,11 +7792,11 @@
       "in_data": true,
       "data_name": "medial_brachial_cutaneous_nerve_r (re-seated: medial_brachial_cutaneous_nerve__reseated_r)",
       "src": [
+       "CA19",
        "CA",
-       "R18",
-       "gray1918"
+       "R18"
       ],
-      "note": "medial to the axillary vein (nearer the skin), in the subcutaneous layer [CA; R18]; it receives the communication of the intercostobrachial nerve below the block [CA]; constructed from published anatomy, dashed",
+      "note": "behind and medial to the axillary vein, under the axillary fascia; it passes through the deep fascia to the skin about midway down the arm, and receives the communication of the intercostobrachial nerve [CA19]; constructed from published anatomy, dashed",
       "show": "label"
      },
      {
@@ -7801,9 +7806,10 @@
       "data_name": "radial_nerve_r (re-seated: radial_nerve__reseated_r)",
       "src": [
        "silva2014",
-       "CA"
+       "CA",
+       "CA19"
       ],
-      "note": "behind the artery (caudal in this view), about 3 mm from its wall, towards the conjoint tendon, which it meets distally [silva2014; CA]; constructed from published anatomy, dashed",
+      "note": "behind and a little deep (lateral) to the artery, about 3 mm from its wall, heading posterolaterally for the lower triangular space; it reaches the front of latissimus dorsi distally [silva2014; CA19]; constructed from published anatomy, dashed",
       "show": "label"
      },
      {
@@ -7824,11 +7830,12 @@
       "in_data": true,
       "data_name": "medial_antebrachial_cutaneous_nerve_r (re-seated: medial_antebrachial_cutaneous_nerve__reseated_r)",
       "src": [
+       "CA19",
        "CA",
        "gray1918",
        "R22"
       ],
-      "note": "medial to the artery (nearer the skin) beside the axillary vein, under the axillary fascia [CA; gray1918]; isolated needle injury after axillary plexus block [R22]; constructed from published anatomy, dashed",
+      "note": "between the axillary artery and vein at their superficial side, under the axillary fascia; distally medial to the artery with the basilic vein [CA19]; isolated needle injury after axillary plexus block [R22]; constructed from published anatomy, dashed",
       "show": "label"
      },
      {
@@ -7939,9 +7946,10 @@
     "conflicts": [
      "Layer of the nerve. Beneath the axillary fascia in the subfascial axillary space in 46 cadavers [R12] and in the page's player (drawn here). Subcutaneous over teres major and latissimus dorsi, diving under the deep fascia medially [R18]; superficial to the deep fascia beside the artery in one trial (page reference 7).",
      "Site on the floor of the axilla. On the anterior surface of the conjoint tendon about 3 cm caudal to the artery [R11] (drawn at 30 mm), or on latissimus dorsi 3 to 4 cm caudal to it [R3].",
-     "Medial cutaneous nerve of the arm. In the subcutaneous layer medial to the bundle on ultrasound [R18]; first behind, then medial to the axillary vein [CA]; beside the artery down to the middle of the arm in Gray 1918. Drawn medial to the vein in the subcutaneous layer.",
-     "Radial nerve. Posteromedial to the artery about 3 mm from it on ultrasound [silva2014]; on the conjoint tendon behind the artery in the page's figures. Drawn behind the artery about 3 mm from its wall, reaching the tendon distally.",
-     "Axillary vein and ulnar nerve. Silva 2014 places the ulnar nerve lateral to or deep to the vein; drawn with the vein caudal of the artery and the ulnar nerve beside it, nearer the skin over the artery."
+     "Medial cutaneous nerve of the arm. First behind, then medial to the axillary vein, through the deep fascia about midway down the arm [CA19]; described in the subcutaneous layer medial to the bundle on ultrasound [R18]. Drawn behind and medial to the vein under the axillary fascia.",
+     "Radial nerve. Posteromedial to the artery about 3 mm from it on ultrasound [silva2014]; it leaves the axilla posterolaterally through the lower triangular space [CA19]; on the conjoint tendon in the page's figures. Drawn behind and a little deep to the artery about 3 mm from its wall, reaching latissimus dorsi distally.",
+     "Axillary vein and ulnar nerve. Silva 2014 places the ulnar nerve lateral to or deep to the vein; drawn with the vein caudal of the artery and the ulnar nerve beside it, nearer the skin over the artery.",
+     "Brachial veins. Usually two, on either side of the brachial artery, joining the basilic vein to form the axillary vein [CA19]. They join distal to the scan plane here and are not part of the cut face."
     ],
     "not_stated": [
      "Operator side",
@@ -8123,18 +8131,18 @@
      {
       "n": 14,
       "adds": "Medial cutaneous nerve of the forearm",
-      "caption": "The medial cutaneous nerve of the forearm, medial to the artery beside the vein: injured by the needle in two case reports.",
+      "caption": "The medial cutaneous nerve of the forearm, between the artery and the vein: injured by the needle in two case reports.",
       "cite": [
-       "CA",
+       "CA19",
        "R22"
       ]
      },
      {
       "adds": "Radial nerve",
-      "caption": "The radial nerve, behind the artery, towards the conjoint tendon (dashed: constructed from published anatomy).",
+      "caption": "The radial nerve, behind the artery, heading for the back of the arm below teres major (dashed: constructed from published anatomy).",
       "cite": [
        "silva2014",
-       "CA"
+       "CA19"
       ],
       "n": 15
      },
@@ -8149,10 +8157,9 @@
      },
      {
       "adds": "Medial cutaneous nerve of the arm",
-      "caption": "The medial cutaneous nerve of the arm, medial to the vein under the skin: the intercostobrachial nerve joins it lower in the arm (dashed: constructed from published anatomy).",
+      "caption": "The medial cutaneous nerve of the arm, behind and medial to the vein under the fascia: the intercostobrachial nerve joins it lower in the arm (dashed: constructed from published anatomy).",
       "cite": [
-       "CA",
-       "R18"
+       "CA19"
       ],
       "n": 17
      },
@@ -8232,7 +8239,7 @@
      "Constructed from published anatomy: the skin of the floor of the armpit and the axillary fascia, as with the shoulder abducted.",
      "Drawn, illustrative: skin thickness, the subcutaneous fat and the fat under the axillary fascia.",
      "Nerves: the median and ulnar nerves are the upper limb pack's curated redraws (flagged 'corrected path') at published sizes (Bae 2021).",
-     "Dashed, constructed from published anatomy (Silva 2014; Complete Anatomy; Chang 2018; Gray 1918): the radial nerve behind the artery, the musculocutaneous nerve within coracobrachialis, the medial cutaneous nerve of the forearm medial to the artery beside the vein, and the medial cutaneous nerve of the arm medial to the vein under the skin; the axillary vein and its continuation, the basilic vein, are re-seated medial and caudal of the artery at their source size.",
+     "Dashed, constructed from published anatomy (Complete Anatomy; Silva 2014; Gray 1918): the radial nerve behind the artery, the musculocutaneous nerve within coracobrachialis, the medial cutaneous nerve of the forearm between the artery and the vein, and the medial cutaneous nerve of the arm behind and medial to the vein; the axillary vein and its continuation, the basilic vein, are re-seated medial and caudal of the artery at their source size.",
      "Not part of this block: serratus anterior, subscapularis, the scapula and the pleura lie on the walls of the armpit with the shoulder abducted; the thoracodorsal and long thoracic nerves run on those walls.",
      "Spread of local anaesthetic: illustrative; no volume shown."
     ],
@@ -8317,34 +8324,36 @@
       "description": "The vein is drawn at its source size, re-seated medial (nearer the skin) and caudal of the axillary artery, the ulnar nerve beside it: its centre 6.2 mm caudal and 2.1 mm nearer the skin than the centre of the artery, about 1.2 mm from the arterial wall. Distal to the scan plane it continues as the basilic vein on the same side of the artery.",
       "sources": [
        "Silva MG, Sala-Blanch X, Marin R, et al. Rev Esp Anestesiol Reanim 2014 (axillary level, 50 volunteers: median anterolateral about 2 mm from the artery; ulnar anteromedial about 4 mm, lateral to or deep to the vein; radial posteromedial about 3 mm; musculocutaneous posterolateral about 9 mm), PMID 24161518, https://doi.org/10.1016/j.redar.2013.07.009",
-       "the page's own ultrasound figure (bp/icbn.js): the vein caudad of the artery; the medial cutaneous nerves of the arm and forearm and the basilic vein in the distal view"
+       "the page's own ultrasound figure (bp/icbn.js): the vein caudad of the artery; the medial cutaneous nerves of the arm and forearm and the basilic vein in the distal view",
+       "Complete Anatomy (Elsevier), descriptions read 19 December 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md, ul-cut-12), our own words: the medial cutaneous nerve of the forearm descends first between the axillary artery and vein, then medial to the brachial artery with the basilic vein; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein, and pierces the deep fascia about midway down the arm; the brachial veins, usually two, lie on either side of the brachial artery and join the basilic vein to form the axillary vein; the radial nerve leaves the axilla posterolaterally through the lower triangular space. Reference for facts only; nothing copied."
       ]
      },
      {
       "name": "Radial nerve (re-seated)",
       "tag": "constructed from published anatomy",
-      "description": "Behind the axillary artery (caudal in this view) towards the conjoint tendon, about 3 mm from the arterial wall at the scan plane; distally it reaches the front of the tendon. Dashed, 1.9 mm across (source size).",
+      "description": "Behind the axillary artery (caudal in this view) and a little deep to it, about 3 mm from the arterial wall at the scan plane, heading posterolaterally for the lower triangular space; distally it reaches the front of latissimus dorsi. Dashed, 1.9 mm across (source size).",
       "sources": [
        "Silva MG, Sala-Blanch X, Marin R, et al. Rev Esp Anestesiol Reanim 2014 (axillary level, 50 volunteers: median anterolateral about 2 mm from the artery; ulnar anteromedial about 4 mm, lateral to or deep to the vein; radial posteromedial about 3 mm; musculocutaneous posterolateral about 9 mm), PMID 24161518, https://doi.org/10.1016/j.redar.2013.07.009",
-       "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. Reference for facts only; nothing copied."
+       "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. The musculocutaneous nerve leaves the lateral cord at the lower border of pectoralis minor, lateral to the artery, and pierces coracobrachialis. Reference for facts only; nothing copied.",
+       "Complete Anatomy (Elsevier), descriptions read 19 December 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md, ul-cut-12), our own words: the medial cutaneous nerve of the forearm descends first between the axillary artery and vein, then medial to the brachial artery with the basilic vein; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein, and pierces the deep fascia about midway down the arm; the brachial veins, usually two, lie on either side of the brachial artery and join the basilic vein to form the axillary vein; the radial nerve leaves the axilla posterolaterally through the lower triangular space. Reference for facts only; nothing copied."
       ]
      },
      {
       "name": "Medial cutaneous nerve of the forearm (re-seated)",
       "tag": "constructed from published anatomy",
-      "description": "Medial to the axillary artery (nearer the skin) beside the axillary vein, under the axillary fascia. Dashed, 1.2 mm across.",
+      "description": "Between the axillary artery and vein at their superficial (medial) side, under the axillary fascia; distally medial to the artery with the basilic vein. Dashed, 1.2 mm across.",
       "sources": [
-       "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. Reference for facts only; nothing copied.",
-       "Gray H. Anatomy of the Human Body, 20th ed. 1918 (public domain): the medial antebrachial cutaneous nerve descends on the medial side of the brachial artery and pierces the deep fascia with the basilic vein about the middle of the arm"
+       "Complete Anatomy (Elsevier), descriptions read 19 December 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md, ul-cut-12), our own words: the medial cutaneous nerve of the forearm descends first between the axillary artery and vein, then medial to the brachial artery with the basilic vein; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein, and pierces the deep fascia about midway down the arm; the brachial veins, usually two, lie on either side of the brachial artery and join the basilic vein to form the axillary vein; the radial nerve leaves the axilla posterolaterally through the lower triangular space. Reference for facts only; nothing copied.",
+       "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. The musculocutaneous nerve leaves the lateral cord at the lower border of pectoralis minor, lateral to the artery, and pierces coracobrachialis. Reference for facts only; nothing copied."
       ]
      },
      {
       "name": "Medial cutaneous nerve of the arm (re-seated)",
       "tag": "constructed from published anatomy",
-      "description": "Medial to the axillary vein (nearer the skin), in the subcutaneous layer; lower in the arm it receives the communicating branch of the intercostobrachial nerve. Dashed, about 1 mm across.",
+      "description": "Behind and medial to the axillary vein (caudal and nearer the skin), under the axillary fascia; it passes through the deep fascia about midway down the arm and receives the communicating branch of the intercostobrachial nerve. Dashed, about 1 mm across.",
       "sources": [
-       "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. Reference for facts only; nothing copied.",
-       "Chang KV, Mezian K, Nanka O, et al. J Clin Med 2018;7:457 (ultrasound review: course of the nerve; described in the subcutaneous layer over teres major and latissimus dorsi; the medial cutaneous nerve of the arm in the subcutaneous layer medial to the bundle; the shoulder abducted), page reference 18, https://doi.org/10.3390/jcm7110457"
+       "Complete Anatomy (Elsevier), descriptions read 19 December 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md, ul-cut-12), our own words: the medial cutaneous nerve of the forearm descends first between the axillary artery and vein, then medial to the brachial artery with the basilic vein; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein, and pierces the deep fascia about midway down the arm; the brachial veins, usually two, lie on either side of the brachial artery and join the basilic vein to form the axillary vein; the radial nerve leaves the axilla posterolaterally through the lower triangular space. Reference for facts only; nothing copied.",
+       "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. The musculocutaneous nerve leaves the lateral cord at the lower border of pectoralis minor, lateral to the artery, and pierces coracobrachialis. Reference for facts only; nothing copied."
       ]
      },
      {
@@ -8378,7 +8387,8 @@
    "bae2021": "Bae DW, An JY. Medicine (Baltimore) 2021;100(18):e25812 (107 adults: median 9.88, ulnar 6.94 mm2 at the axilla), https://doi.org/10.1097/MD.0000000000025812",
    "silva2014": "Silva MG, Sala-Blanch X, Marin R, et al. Rev Esp Anestesiol Reanim 2014 (axillary level, 50 volunteers: median anterolateral about 2 mm from the artery; ulnar anteromedial about 4 mm, lateral to or deep to the vein; radial posteromedial about 3 mm; musculocutaneous posterolateral about 9 mm), PMID 24161518, https://doi.org/10.1016/j.redar.2013.07.009",
    "CA": "Complete Anatomy (Elsevier), descriptions read 18 December 2026, our own words: the medial cord lies medial to the axillary artery and gives the medial cutaneous nerves of the arm and forearm and the ulnar nerve; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein and commonly receives a communicating branch from the intercostobrachial nerve; the posterior cord ends behind the third part of the artery as the axillary and radial nerves. The musculocutaneous nerve leaves the lateral cord at the lower border of pectoralis minor, lateral to the artery, and pierces coracobrachialis. Reference for facts only; nothing copied.",
-   "FLAT": "the page's own ultrasound figure (bp/icbn.js): the vein caudad of the artery; the medial cutaneous nerves of the arm and forearm and the basilic vein in the distal view"
+   "FLAT": "the page's own ultrasound figure (bp/icbn.js): the vein caudad of the artery; the medial cutaneous nerves of the arm and forearm and the basilic vein in the distal view",
+   "CA19": "Complete Anatomy (Elsevier), descriptions read 19 December 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md, ul-cut-12), our own words: the medial cutaneous nerve of the forearm descends first between the axillary artery and vein, then medial to the brachial artery with the basilic vein; the medial cutaneous nerve of the arm runs first behind, then medial to the axillary vein, and pierces the deep fascia about midway down the arm; the brachial veins, usually two, lie on either side of the brachial artery and join the basilic vein to form the axillary vein; the radial nerve leaves the axilla posterolaterally through the lower triangular space. Reference for facts only; nothing copied."
   },
   "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived). Constructed structures: NORA\u00b2, from the published anatomy cited."
  },
@@ -9390,7 +9400,7 @@
  },
  "build": {
   "script": "docs/nora2-ai/cutaway/build_cutaway.py",
-  "seconds": 6.7,
+  "seconds": 6.5,
   "overrides": {},
   "runner": "docs/nora2-ai/cutaway/build_ul_cut_12_r2.py (audit corrections of 19 December 2026: the axillary and basilic veins, the radial nerve and the medial cutaneous nerves of the arm and forearm re-seated to their published relations, constructed from published anatomy), wrapping docs/nora2-ai/cutaway/build_ul_cut_12.py (the frame of the opened armpit built from the pack geometry; the intercostobrachial nerve CONSTRUCTED FROM PUBLISHED ANATOMY; the skin of the floor of the armpit and the axillary fascia constructed from published anatomy; the chest wall parts of the closed armpit held out; the basilic and axillary vein curves joined; the needle entry on the drawn skin; in-plane rays cast 0.05 mm inside the kept tissue; the pool round the nerve between the axillary fascia and the conjoint tendon; the still on the inner arm below the closed armpit; then build_cutaway.main unchanged)",
   "runner_entry": [
