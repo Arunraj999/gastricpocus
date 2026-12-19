@@ -12,7 +12,7 @@
    "variant": "One picture with both injections: the interpectoral and the pectoserratus plane.",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure. Awaiting clinical review.",
    "patient_still": {
     "position": "Supine with the arm abducted [2, 39].",
     "caption": "Adult model, right front of the chest. Illustrative.",
@@ -207,7 +207,7 @@
     {
      "n": 8,
      "adds": "Pectoralis minor",
-     "caption": "Pectoralis minor lies beneath pectoralis major, running from the upper ribs to the coracoid process. The medial pectoral nerve passes through it.",
+     "caption": "Pectoralis minor lies beneath pectoralis major, running from the third to fifth ribs to the coracoid process. The medial pectoral nerve passes through it.",
      "cite": [
       "PAGE",
       "R4"
@@ -307,7 +307,7 @@
    "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
    "key": [
     "Solid: real model geometry (Z-Anatomy).",
-    "Re-seated by NORA² (constructed from published anatomy): the lateral pectoral nerve on the deep surface of pectoralis major; the pectoral branch of the thoraco-acromial artery between pectoralis major and pectoralis minor; the lateral thoracic artery deep to pectoralis major, lateral to pectoralis minor; the intercostal nerves on the inner side of the intercostal spaces.",
+    "Constructed from published anatomy: the lateral pectoral nerve on the deep surface of pectoralis major; the pectoral branch of the thoraco-acromial artery between pectoralis major and pectoralis minor; the lateral thoracic artery deep to pectoralis major, lateral to pectoralis minor; the intercostal nerves on the inner side of the intercostal spaces.",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the pectoral and clavipectoral fascia, the loose tissue of the two planes, the local anaesthetic."
    ],
    "orientation": {
