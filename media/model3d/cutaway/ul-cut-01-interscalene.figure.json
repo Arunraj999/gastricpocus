@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"ul-cut-01-interscalene\", copied from docs/nora2-ai/cutaway/defs-ul-cut-01-interscalene.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-01-interscalene.json",
- "source_sha256_16": "c4c0981d56cd9382",
+ "source_sha256_16": "934602186a6e2761",
  "blocks": [
   {
    "id": "ul-cut-01-interscalene",
@@ -107,7 +107,7 @@
      "in_data": false,
      "data_name": null,
      "show": "label",
-     "note": "drawn as one continuous layer between the investing fascia sheet and the deep muscles; sternocleidomastoid, the strap muscles and the great vessels stand in it. The label is anchored in the fat behind sternocleidomastoid over the middle and posterior scalene (the posterior triangle); the same drawn layer in front of the muscle is the anterior triangle, where the carotid sheath and thyroid of the source are missing",
+     "note": "drawn as one continuous layer between the investing fascia sheet and the deep muscles; sternocleidomastoid, the strap muscles and the great vessels stand in it. The label is anchored in the fat behind sternocleidomastoid over the middle and posterior scalene (the posterior triangle); the same drawn layer in front of the muscle is the anterior triangle, where",
      "src": [
       "PLAYER"
      ]
@@ -119,7 +119,7 @@
      "in_data": false,
      "data_name": null,
      "show": "label",
-     "note": "not in the source: drawn as a thin sheet lying on the scalene muscles, longus colli, levator scapulae and the transverse processes, tented over the roots in the groove; the second fascial layer the needle crosses",
+     "note": "drawn as a thin sheet lying on the scalene muscles, longus colli, levator scapulae and the transverse processes, tented over the roots in the groove; the second fascial layer the needle crosses",
      "src": [
       "PAGE",
       "PLAYER"
@@ -200,7 +200,7 @@
      "in_data": true,
      "data_name": "vertebra_c6 vertebra_c7",
      "show": "number",
-     "note": "cut bone: pale rim, trabeculae and marrow are a drawn texture on the true outline; the bodies of C6 and C7 are cut by the box; the C5-C6 disc, T1 and the first rib are slivers at the corners of the box (not numbered)",
+     "note": "cut bone: pale rim, trabeculae and marrow are a drawn texture on the true outline; the bodies of C6 and C7 are cut by the box; the C5-C6 disc, T1 and the first rib are slivers at the corners of the box ",
      "src": [
       "PAGE",
       "sivashanmugam2021"
@@ -387,9 +387,9 @@
     "Extent of spread on either side of the roots"
    ],
    "geometry_gaps": [
-    "Subcutaneous tissue (drawn)",
-    "Fat of the posterior triangle (drawn)",
-    "Prevertebral layer of the deep cervical fascia (drawn)",
+    "Subcutaneous tissue",
+    "Fat of the posterior triangle",
+    "Prevertebral layer of the deep cervical fascia",
     "Brachial plexus (interscalene) sheath: no geometry",
     "C6 is one tube (its two fascicles are one path)",
     "Scalene root variants [R28]",
@@ -448,8 +448,8 @@
      "Omohyoid",
      "Sternohyoid and sternothyroid",
      "Intervertebral disc",
-     "Deep tissue of the neck (drawn)",
-     "Investing layer of the deep cervical fascia (drawn thickness)",
+     "Deep tissue of the neck",
+     "Investing layer of the deep cervical fascia",
      "Superior trunk"
     ]
    },
@@ -500,7 +500,7 @@
     {
      "n": 6,
      "adds": "Fat of the posterior triangle",
-     "caption": "Fat of the posterior triangle, between the two fascial layers (drawn). The transverse cervical artery crosses it, superficial to the scalenes.",
+     "caption": "Fat of the posterior triangle, between the two fascial layers. The transverse cervical artery crosses it, superficial to the scalenes.",
      "cite": [
       "PLAYER"
      ]
@@ -508,7 +508,7 @@
     {
      "n": 7,
      "adds": "Prevertebral layer of the deep cervical fascia",
-     "caption": "The prevertebral layer: the second fascial layer, lying on the scalene muscles and covering the roots and the phrenic nerve (drawn).",
+     "caption": "The prevertebral layer: the second fascial layer, lying on the scalene muscles and covering the roots and the phrenic nerve.",
      "cite": [
       "PAGE",
       "PLAYER"
