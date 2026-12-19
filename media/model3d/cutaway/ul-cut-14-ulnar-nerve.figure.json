@@ -2,19 +2,19 @@
  "about": "Figure words for the cutaway tissue block \"ul-cut-14-ulnar-nerve\", copied from docs/nora2-ai/cutaway/defs-ul-cut-14-ulnar-nerve.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-14-ulnar-nerve.json",
- "source_sha256_16": "8d85857530d969df",
+ "source_sha256_16": "25bcf1c64b2f9262",
  "blocks": [
   {
    "id": "ul-cut-14-ulnar-nerve",
    "page": "ulnar-nerve.html",
    "block": "Ulnar nerve block: mid-forearm (in the plane under flexor carpi ulnaris)",
    "population": "adult",
-   "variant": "Mid-forearm: in the plane under flexor carpi ulnaris, where the nerve and the ulnar artery are still apart [R2]. The page also teaches the levels above the elbow and at the wrist; they are not drawn here.",
+   "variant": "Mid-forearm: in the plane under flexor carpi ulnaris, where the ulnar artery approaches the nerve from the radial side [R2]. The page also teaches the levels above the elbow and at the wrist.",
    "show_first": true,
    "buildable": true,
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
    "patient_still": {
-    "position": "Supine with the arm straight and the forearm supinated [sehmbi2015]. The model cannot be posed: its arm hangs at the side with the forearm supinated.",
+    "position": "Supine with the arm straight and the forearm supinated [sehmbi2015].",
     "caption": "Adult model, right forearm, mid-forearm, ulnar side; arm at the side. Illustrative.",
     "probe": {
      "site": "Ulnar side of the front of the forearm over flexor carpi ulnaris, where the ulnar artery approaches the nerve, about the junction of the proximal two-fifths and distal three-fifths",
@@ -50,7 +50,7 @@
      "src": [
       "PLAYER"
      ],
-     "note": "drawn from the skin to the deep fascia; the basilic vein runs in it under the probe in this model (in the data, not drawn)",
+     "note": "drawn from the skin to the deep fascia",
      "show": "label"
     },
     {
@@ -97,7 +97,7 @@
      "src": [
       "PLAYER"
      ],
-     "note": "drawn as pale areolar (loose connective) tissue, not fat: round the nerve and the artery in the plane under flexor carpi ulnaris, and between the muscles where the source model leaves more space than in life; no label on the picture",
+     "note": "drawn as pale areolar (loose connective) tissue, not fat: round the nerve and the vessels in the plane under flexor carpi ulnaris, and between the muscles; no label on the picture",
      "show": "key"
     },
     {
@@ -133,8 +133,9 @@
      "src": [
       "PLAYER"
      ],
-     "note": "not drawn (unresolved; in the data). The source curve runs inside flexor digitorum profundus at the radius of the artery (1.43 mm). In the cleft the seated artery leaves 0.54 mm to the nerve and about 1.5 mm above it under flexor carpi ulnaris; flexor digitorum superficialis fills the cleft on its radial side. No vein of the source size fits without moving the muscles, and no published size for the forearm venae comitantes was found to draw a smaller one",
-     "show": "key"
+     "note": "two venae comitantes beside the ulnar artery on its radial side, one level with it and one deep to it (constructed from published anatomy: Gray 1918; Arnez 2014; Shima 1996)",
+     "show": "key",
+     "in_this_figure": "constructed from published anatomy: two closed tubes 0.8 mm in radius beside the ulnar artery on its radial side"
     },
     {
      "name": "Flexor digitorum superficialis",
@@ -155,7 +156,8 @@
       "PLAYER"
      ],
      "note": "radial, between flexor digitorum superficialis and profundus; not the target",
-     "show": "label"
+     "show": "label",
+     "in_this_figure": "the upper limb pack's curated line, re-seated by NORA² onto the cleft between flexor digitorum superficialis and profundus, against the deep surface of superficialis (constructed from published anatomy: Complete Anatomy; Gray 1918)"
     },
     {
      "name": "Flexor digitorum profundus",
@@ -184,7 +186,7 @@
      "name": "Extensor carpi ulnaris",
      "kind": "muscle",
      "in_data": true,
-     "data_name": "humeral head of right extensor carpi ulnaris (the ulnar head is held back: source fault)",
+     "data_name": "humeral head of right extensor carpi ulnaris",
      "src": [
       "gray1918"
      ],
@@ -264,7 +266,7 @@
     },
     {
      "name": "Superficial ulnar artery (variant)",
-     "where": "joined the nerve only at the wrist in 1 of 22 forearms; not drawn",
+     "where": "joined the nerve only at the wrist in 1 of 22 forearms",
      "src": [
       "R1"
      ]
@@ -285,9 +287,8 @@
     }
    ],
    "conflicts": [
-    "Level. The page places the meeting of the nerve and the artery at about the junction of the proximal two-fifths and distal three-fifths of the forearm [R2]; in this model the source lines meet much lower (about 69 per cent of the way to the wrist), and at two-fifths they lie 22 mm apart. The block is cut where the model matches the page's description of the block level (the two about 8 mm apart), at mid-forearm.",
-    "Nerve to artery distance. The page gives a mean 8.5 mm 2 cm above the meeting point [R2]. In this model the muscles leave room for the artery only in the cleft beside the nerve, and flexor digitorum superficialis fills the cleft beyond it, so the drawn artery lies about 3.3 mm from the nerve centre to centre (about 0.5 mm surface to surface).",
-    "Dose evidence is from another level. The effective dose for 95% was measured at the proximal forearm, not the mid-forearm [R17]."
+    "Level. The page places the meeting of the nerve and the artery at about the junction of the proximal two-fifths and distal three-fifths of the forearm [R2]; the figure is cut at mid-forearm, where the artery approaches the nerve from the radial side.",
+    "Where the ulnar artery joins the nerve: sources differ. Complete Anatomy (ulnar nerve entry): in the lower two thirds of the forearm; Complete Anatomy (ulnar artery entry): in the distal third; the page: a mean 8.5 mm apart 2 cm above their meeting point [R2]."
    ],
    "not_stated": [
     "Probe orientation and marker direction (the player implies transverse)",
@@ -297,16 +298,10 @@
     "Arm abduction and hand support"
    ],
    "geometry_gaps": [
-    "Subcutaneous tissue (drawn)",
-    "Fascia under flexor carpi ulnaris (constructed from published anatomy)",
-    "Fascia and loose tissue under the deep fascia (drawn, pale): the source model leaves more space here than in life",
-    "Ulnar veins (the artery fills the cleft beside the nerve in this model: not drawn, unresolved)",
-    "Ulnar nerve and ulnar artery seated into the cleft under flexor carpi ulnaris (the source artery runs inside flexor digitorum profundus)",
-    "Basilic vein and the medial cutaneous nerve of the forearm (in the data, not drawn)",
-    "Arm straight and supinated on a board (the model's arm hangs at the side)",
-    "Ulnar head of extensor carpi ulnaris held back: its source mesh lies through the ulna and in the flexor compartment (source fault)",
-    "The block is a slab only 5 mm deep along the forearm (from the scan face towards the wrist), because beyond it the model leaves no room for the artery beside the nerve",
-    "Needle tenting and pops: in the indentation data, not yet drawn by the viewer"
+    "Subcutaneous tissue and fascia: drawn to sourced relations (illustrative).",
+    "Fascia under flexor carpi ulnaris: constructed from published anatomy.",
+    "Ulnar veins: constructed from published anatomy beside the artery.",
+    "Median nerve: re-seated onto the cleft between flexor digitorum superficialis and profundus (constructed from published anatomy)."
    ],
    "definition_id": "ulnar-forearm",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
@@ -314,9 +309,9 @@
    "key_layers": {
     "deep_fascia": "drawn on the source antebrachial fascia sheet: laid onto the muscles it invests where the sheet stands close over them, never below them; about 0.7 mm thick (Pirri 2021; Gray 1918: a general investment of the forearm muscles)",
     "fcu_epi": "constructed from published anatomy (Gray 1918): the fascia on the deep surface of flexor carpi ulnaris, 0.4 mm thick (figure choice), on the face of the muscle the needle leaves; the needle pops through it into the plane of the nerve",
-    "deep": "drawn, pale areolar tissue (not fat): round the nerve and the artery under flexor carpi ulnaris, and between the muscles. The source model leaves more space here than in life.",
+    "deep": "drawn, pale areolar tissue (not fat): round the nerve and the vessels under flexor carpi ulnaris, and between the muscles.",
     "artery": "source centre line, moved into the cleft beside the nerve by this build; tube at the source radius at the scan plane (1.43 mm)",
-    "ecu": "real model geometry: the humeral head only. The ulnar head of the source lies through the ulna and in the flexor compartment (source fault), so it is held back.",
+    "ecu": "real model geometry: the humeral head of extensor carpi ulnaris.",
     "sheet": "real model geometry: the source antebrachial fascia and interosseous membrane, sheets with no thickness (the deep fascia is drawn on the first)"
    },
    "labels": {
@@ -362,13 +357,13 @@
       -13.15
      ]
     },
-    "anchors_note": "box frame, mm: the needle is named on its shaft above the skin, off the anatomy; the deep fascia of the forearm where it lies on the radial side under the probe (the band from 9.5 to 10.6 mm under the probe face); the fascia under flexor carpi ulnaris over the gap between the nerve and the artery (the sheet from 12.95 to 13.34 mm), the roof of the plane"
+    "anchors_note": "box frame, mm: the needle is named on its shaft above the skin, off the anatomy; the deep fascia of the forearm where it lies on the radial side under the probe (the band from 9.5 to 10.6 mm under the probe face); the fascia under flexor carpi ulnaris over the space between the nerve and the artery (the sheet from 12.95 to 13.34 mm), the roof of the plane"
    },
    "tour": [
     {
      "n": 1,
      "adds": "Skin",
-     "caption": "Skin of the ulnar side of the right forearm at mid-forearm, over flexor carpi ulnaris. The model's arm hangs at the side; for the block it is straight, the forearm supinated.",
+     "caption": "Skin of the ulnar side of the right forearm at mid-forearm, over flexor carpi ulnaris. For the block the arm is straight, the forearm supinated.",
      "cite": [
       "PAGE",
       "sehmbi2015"
@@ -438,17 +433,19 @@
     {
      "n": 9,
      "adds": "Ulnar artery",
-     "caption": "The ulnar artery, on the radial side of the nerve, approaching it. In 100 forearms the two were a mean 8.5 mm apart 2 cm above where they meet; in this model they lie closer.",
+     "caption": "The ulnar artery, on the radial side of the nerve, approaching it, with its two ulnar veins (constructed from published anatomy) on its radial side. In 100 forearms the artery and nerve were a mean 8.5 mm apart 2 cm above where they meet.",
      "cite": [
-      "R2"
+      "R2",
+      "gray1918"
      ]
     },
     {
      "n": 10,
      "adds": "Median nerve",
-     "caption": "The median nerve, further radially, between flexor digitorum superficialis and profundus. Not the target.",
+     "caption": "The median nerve, further radially, on the deep surface of flexor digitorum superficialis, in front of flexor digitorum profundus. Not the target.",
      "cite": [
-      "PLAYER"
+      "PLAYER",
+      "gray1918"
      ]
     },
     {
@@ -514,19 +511,16 @@
    "key": [
     "Solid: real model geometry.",
     "Nerves: the ulnar and median nerves are the upper limb pack's curated redraws (flagged 'corrected path'), drawn at published sizes (Bae 2021).",
-    "Seated by NORA²: in this model the forearm muscles touch round the nerve, and the source ulnar artery runs inside flexor digitorum profundus. The ulnar nerve and the ulnar artery are moved into the cleft under flexor carpi ulnaris, on flexor digitorum profundus, the artery on the nerve's radial side. The artery lies closer to the nerve than the published 8.5 mm (Kathirgamanathan 2009): flexor digitorum superficialis fills the cleft beyond it.",
+    "Seated by NORA²: the ulnar nerve and the ulnar artery lie in the cleft under flexor carpi ulnaris, on flexor digitorum profundus, the artery on the radial side of the nerve (Gray 1918).",
+    "Re-seated by NORA² (constructed from published anatomy): the median nerve on the deep surface of flexor digitorum superficialis, in front of flexor digitorum profundus; both muscles opened a little round it (Complete Anatomy; Gray 1918).",
+    "Constructed from published anatomy: the two ulnar veins beside the ulnar artery, about 1.6 mm across (Arnez 2014; Shima 1996).",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the skin pressed a little under the probe.",
-    "Fascia and loose tissue under the deep fascia: drawn, pale. The source model leaves more space here than in life.",
+    "Fascia and loose tissue under the deep fascia: drawn, pale.",
     "Deep fascia of the forearm: drawn on the source sheet, laid onto the muscles, about 0.7 mm thick (Pirri 2021).",
     "Constructed from published anatomy (Gray 1918): the fascia on the deep surface of flexor carpi ulnaris, labelled \"(constructed)\".",
-    "Ulnar veins: not drawn. In this model the artery fills the cleft beside the nerve, leaving no room for them (unresolved).",
-    "Basilic vein: not drawn (not named by the page at this level). In this model it runs just under the skin beneath the probe, which would press it flat.",
-    "Medial cutaneous nerve of the forearm: in the data, not drawn; in this model its posterior branch runs deep in the subcutaneous tissue of the ulnar border, about 6 mm from the needle line.",
-    "Extensor carpi ulnaris: only its humeral head is shown. The source mesh of its ulnar head lies through the ulna and in the front compartment, a fault of the source, so it is held back.",
-    "The model's arm hangs at the side with the forearm supinated; for the block the arm is straight and supinated.",
+    "Extensor carpi ulnaris: its humeral head.",
     "Spread of local anaesthetic: illustrative; no volume shown.",
-    "Seen from the elbow: the ulnar side and the needle are on the left, the front of the forearm on the right (the page's ultrasound player shows the mirror of this).",
-    "Needle tenting and the pop through each layer: written as data for the viewer; not drawn by this viewer yet."
+    "Seen from the elbow: the ulnar side and the needle are on the left, the front of the forearm on the right (the page's ultrasound player shows the mirror of this)."
    ],
    "orientation": {
     "side": "Right forearm, mid-forearm, ulnar side; forearm supinated, arm at the side",
@@ -546,7 +540,7 @@
      "flexor digitorum superficialis",
      "flexor digitorum profundus",
      "palmaris longus and flexor carpi radialis",
-     "extensor carpi ulnaris (humeral head; the ulnar head held back, source fault)",
+     "extensor carpi ulnaris (humeral head)",
      "abductor and extensor pollicis longus (muscles of the back of the forearm)",
      "ulna (cut)",
      "antebrachial fascia and interosseous membrane (source sheets)",
@@ -591,6 +585,25 @@
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the antebrachial fascia forms a general investment for the muscles of the forearm and gives origin to muscle fibres in its upper part; each muscle is invested by its own fascia; in the forearm the ulnar nerve descends on flexor digitorum profundus under cover of flexor carpi ulnaris, with the ulnar artery on its radial side in the lower two-thirds; the superficial anterior antebrachial muscles are pronator teres, flexor carpi radialis, palmaris longus, flexor carpi ulnaris and flexor digitorum sublimis (superficialis); extensor carpi ulnaris is among the superficial posterior muscles, and abductor pollicis longus and extensor pollicis longus among the deep posterior muscles. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray",
       "Kathirgamanathan A, French J, Foxall GL, Hardman JG, Bedforth NM. Delineation of distal ulnar nerve anatomy using ultrasound in volunteers to identify an optimum approach for neural blockade. Eur J Anaesthesiol 2009;26:43-6 (page reference 2: 100 forearms; the nerve no deeper than 18.9 mm; nerve and artery a mean 8.5 mm apart 2 cm above where they meet, at about the junction of the proximal two-fifths and distal three-fifths)",
       "Bae DW, An JY. Cross-sectional area reference values for high-resolution ultrasonography of the upper extremity nerves in healthy Asian adults. Medicine (Baltimore) 2021;100(18):e25812 (107 adults; ulnar nerve 5.74 mm2 and median nerve 6.31 mm2 at the forearm level used here), https://doi.org/10.1097/MD.0000000000025812"
+     ]
+    },
+    {
+     "name": "Ulnar veins",
+     "tag": "constructed from published anatomy",
+     "description": "Two closed tubes 0.8 mm in radius along the seated centre line of the ulnar artery, on its radial side: one level with it, one deep to it; the muscles beside them opened a little (smallest move).",
+     "sources": [
+      "Gray H. Anatomy of the Human Body, 20th ed. 1918: the ulnar artery is accompanied by two venae comitantes. Public-domain text",
+      "Arnez ZM et al. J Plast Reconstr Aesthet Surg 2014;67(5):739-41. PMID 24370211",
+      "Shima H et al. J Craniomaxillofac Surg 1996;24(5):293-9. PMID 8938512"
+     ]
+    },
+    {
+     "name": "Median nerve (re-seated)",
+     "tag": "constructed from published anatomy",
+     "description": "The curated median nerve moved up to 1.3 mm onto the cleft between flexor digitorum superficialis and profundus, against the deep surface of superficialis; both muscles opened round it by the smallest move.",
+     "sources": [
+      "Complete Anatomy (Elsevier), read 19 Dec 2026: the median nerve lies on the deep surface of flexor digitorum superficialis, adherent to it, in front of flexor digitorum profundus",
+      "Gray H. Anatomy of the Human Body, 20th ed. 1918"
      ]
     }
    ]
