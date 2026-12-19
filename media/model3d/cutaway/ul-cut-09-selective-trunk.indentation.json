@@ -1,9 +1,9 @@
 {
  "about": "Needle indentation data for the cutaway tissue block \"ul-cut-09-selective-trunk\": the skin dimple, the compression of the fat beneath it, and the tenting and pop of each fascial sheet, muscle surface and sheath the needle meets, timed on the needle progress the engine uses (setNeedle t, 0 at the skin, 1 at the endpoint; tip = entry + t (tip - entry)). Written by docs/nora2-ai/cutaway/indent_ul_cut_04.py from the built manifest. Illustrative: every depth, radius and timing is a figure choice; no source measures tissue indentation for this block. Draft for clinical sign-off; software output, not clinical validation.",
  "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
- "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
+ "engine_status": "drawn by assets/cutaway3d.js (VER 4) from this file",
  "manifest": "ul-cut-09-selective-trunk.json",
- "manifest_bin_sha256": "3da2c36eaa834a242d92ce86e54813a9c76367ace07b4f26357b5b46779866c3",
+ "manifest_bin_sha256": "3dd1e4702d1e4c8dce15af6c266f57dc835d2719fba2038f4bc0bbd7ed0777d9",
  "units": "mm, box frame (u along the probe, v across, w out of the skin)",
  "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
  "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
@@ -70,15 +70,15 @@
     3.436
    ],
    "tip": [
-    -6.964,
+    -7.014,
     0.0,
-    -23.222
+    -23.097
    ],
-   "length_mm": 39.417,
+   "length_mm": 39.296,
    "direction": [
-    0.73663,
+    0.73763,
     0.0,
-    -0.6763
+    -0.67521
    ],
    "events": [
     {
@@ -105,8 +105,8 @@
       "fat"
      ],
      "t_contact": 0.0,
-     "t_pop": 0.0507,
-     "t_settled": 0.1268,
+     "t_pop": 0.0509,
+     "t_settled": 0.1272,
      "residual_mm": 0.6,
      "note": "the skin dimples; the subcutaneous fat under the dimple is compressed (decay_mm)",
      "interface": "S0",
@@ -138,122 +138,122 @@
       [
        -44.0,
        3.44,
-       -43.96,
-       3.403
+       -43.959,
+       3.402
       ],
       [
        -43.0,
        3.44,
-       -42.83,
-       3.284
+       -42.828,
+       3.282
       ],
       [
        -42.0,
        3.44,
-       -41.636,
-       3.106
+       -41.633,
+       3.104
       ],
       [
        -41.0,
        3.44,
-       -40.402,
-       2.891
+       -40.399,
+       2.89
       ],
       [
        -40.0,
        3.44,
-       -39.154,
+       -39.151,
        2.663
       ],
       [
        -39.0,
        3.442,
-       -37.917,
+       -37.914,
        2.448
       ],
       [
        -38.0,
        3.445,
-       -36.716,
-       2.266
+       -36.714,
+       2.267
       ],
       [
        -37.0,
        3.44,
-       -35.578,
-       2.135
+       -35.576,
+       2.137
       ],
       [
        -36.0,
        3.436,
-       -34.527,
-       2.083
+       -34.525,
+       2.085
       ],
       [
        -35.0,
        3.424,
-       -33.577,
-       2.118
+       -33.575,
+       2.12
       ],
       [
        -34.0,
        3.413,
-       -32.713,
-       2.231
+       -32.711,
+       2.233
       ],
       [
        -33.0,
        3.401,
-       -31.91,
-       2.4
+       -31.907,
+       2.401
       ],
       [
        -32.0,
        3.39,
-       -31.143,
-       2.603
+       -31.14,
+       2.602
       ],
       [
        -31.0,
        3.361,
-       -30.383,
-       2.795
+       -30.38,
+       2.794
       ],
       [
        -30.0,
        3.333,
-       -29.612,
-       2.976
+       -29.609,
+       2.975
       ],
       [
        -29.0,
        3.275,
-       -28.801,
-       3.092
+       -28.798,
+       3.09
       ],
       [
        -28.0,
        3.217,
-       -27.937,
-       3.159
+       -27.935,
+       3.157
       ],
       [
        -27.0,
        2.64,
-       -26.971,
-       2.613
+       -26.97,
+       2.612
       ],
       [
        -26.0,
        2.062,
-       -25.993,
-       2.056
+       -25.992,
+       2.055
       ],
       [
        -25.0,
        1.312,
        -24.998,
-       1.311
+       1.31
       ],
       [
        -24.0,
@@ -278,24 +278,24 @@
      "target_fascia": false,
      "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
      "point_box": [
-      -34.232,
+      -34.23,
       0.0,
-      1.813
+      1.816
      ],
      "layers_moved": [
       "fat",
       "fat_deep"
      ],
-     "t_contact": 0.0609,
+     "t_contact": 0.0611,
      "t_pop": null,
      "t_settled": null,
      "residual_mm": 0.0,
      "note": "drawn subcutaneous tissue (the lip zone and the zone under it, fat and fat_deep): pressed while the tip is in it",
      "to_mm": 5.35,
-     "t_end": 0.1357
+     "t_end": 0.1361
     },
     {
-     "at_mm": 22.2,
+     "at_mm": 22.21,
      "surface": "Investing layer of the deep cervical fascia",
      "id": "investing_layer_display_r",
      "kind": "tent then pop",
@@ -309,122 +309,122 @@
      "target_fascia": false,
      "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back",
      "point_box": [
-      -19.647,
+      -19.617,
       0.0,
-      -11.578
+      -11.56
      ],
      "layers_moved": [
       "investing_layer_display_r"
      ],
-     "t_contact": 0.5632,
-     "t_pop": 0.5936,
-     "t_settled": 0.6444,
+     "t_contact": 0.5652,
+     "t_pop": 0.5957,
+     "t_settled": 0.6466,
      "residual_mm": 0.36,
      "note": "real sheet of the source",
      "interface": "INV",
-     "interface_match_mm": 0.01,
+     "interface_match_mm": 0.0,
      "section_profile_at_peak": [
       [
-       -27.65,
-       -13.85,
-       -27.647,
-       -13.85
+       -27.62,
+       -13.846,
+       -27.617,
+       -13.846
       ],
       [
-       -26.65,
-       -13.705,
-       -26.647,
-       -13.705
+       -26.62,
+       -13.701,
+       -26.617,
+       -13.701
       ],
       [
-       -25.65,
-       -13.521,
-       -25.647,
-       -13.521
+       -25.62,
+       -13.513,
+       -25.617,
+       -13.513
       ],
       [
-       -24.65,
-       -13.263,
-       -24.647,
-       -13.263
+       -24.62,
+       -13.255,
+       -24.617,
+       -13.255
       ],
       [
-       -23.65,
-       -12.972,
-       -23.636,
-       -12.982
+       -23.62,
+       -12.961,
+       -23.606,
+       -12.971
       ],
       [
-       -22.65,
-       -12.621,
-       -22.455,
-       -12.797
+       -22.62,
+       -12.61,
+       -22.426,
+       -12.785
       ],
       [
-       -21.65,
-       -12.271,
-       -21.16,
-       -12.718
+       -21.62,
+       -12.26,
+       -21.13,
+       -12.706
       ],
       [
-       -20.65,
-       -11.922,
-       -19.884,
-       -12.623
+       -20.62,
+       -11.912,
+       -19.854,
+       -12.61
       ],
       [
-       -19.65,
-       -11.572,
-       -18.763,
-       -12.383
+       -19.62,
+       -11.561,
+       -18.732,
+       -12.371
       ],
       [
-       -18.65,
-       -11.205,
-       -17.889,
-       -11.901
+       -18.62,
+       -11.193,
+       -17.857,
+       -11.889
       ],
       [
-       -17.65,
-       -10.79,
-       -17.183,
-       -11.216
+       -17.62,
+       -10.776,
+       -17.151,
+       -11.203
       ],
       [
-       -16.65,
-       -10.328,
-       -16.496,
-       -10.466
+       -16.62,
+       -10.314,
+       -16.465,
+       -10.453
       ],
       [
-       -15.65,
-       -9.863,
-       -15.647,
-       -9.863
+       -15.62,
+       -9.849,
+       -15.617,
+       -9.849
       ],
       [
-       -14.65,
-       -9.396,
-       -14.647,
-       -9.396
+       -14.62,
+       -9.382,
+       -14.617,
+       -9.382
       ],
       [
-       -13.65,
-       -8.881,
-       -13.647,
-       -8.881
+       -13.62,
+       -8.863,
+       -13.617,
+       -8.863
       ],
       [
-       -12.65,
-       -8.279,
-       -12.647,
-       -8.279
+       -12.62,
+       -8.261,
+       -12.617,
+       -8.261
       ],
       [
-       -11.65,
-       -7.686,
-       -11.647,
-       -7.686
+       -11.62,
+       -7.668,
+       -11.617,
+       -7.668
       ]
      ]
     },
@@ -443,125 +443,125 @@
      "target_fascia": true,
      "words": "the prevertebral layer, the target fascia, tents ahead of the tip, then the tip pops through into the fat round the trunks. This is the pop at the target: draw it clearly",
      "point_box": [
-      -14.38,
+      -14.351,
       0.0,
-      -16.413
+      -16.381
      ],
      "layers_moved": [
       "prevertebral"
      ],
-     "t_contact": 0.7446,
-     "t_pop": 0.7827,
-     "t_settled": 0.8334,
+     "t_contact": 0.7469,
+     "t_pop": 0.7851,
+     "t_settled": 0.836,
      "residual_mm": 0.6,
      "note": "constructed layer",
      "interface": "PREb",
-     "interface_match_mm": 0.15,
+     "interface_match_mm": 0.19,
      "section_profile_at_peak": [
       [
-       -22.38,
-       -24.065,
-       -22.38,
-       -24.065
+       -22.35,
+       -23.963,
+       -22.351,
+       -23.963
       ],
       [
-       -21.38,
-       -22.324,
-       -21.38,
-       -22.324
+       -21.35,
+       -22.305,
+       -21.351,
+       -22.305
       ],
       [
-       -20.38,
-       -21.672,
-       -20.38,
-       -21.672
+       -20.35,
+       -21.653,
+       -20.351,
+       -21.653
       ],
       [
-       -19.38,
-       -21.126,
-       -19.38,
-       -21.126
+       -19.35,
+       -21.112,
+       -19.351,
+       -21.112
       ],
       [
-       -18.38,
-       -20.688,
-       -18.38,
-       -20.688
+       -18.35,
+       -20.676,
+       -18.351,
+       -20.676
       ],
       [
-       -17.38,
-       -20.346,
-       -17.38,
-       -20.346
+       -17.35,
+       -20.338,
+       -17.351,
+       -20.338
       ],
       [
-       -16.38,
-       -20.048,
-       -16.38,
-       -20.048
+       -16.35,
+       -20.04,
+       -16.351,
+       -20.04
       ],
       [
-       -15.38,
-       -18.529,
-       -14.925,
-       -18.948
+       -15.35,
+       -18.463,
+       -14.885,
+       -18.889
       ],
       [
-       -14.38,
-       -16.261,
-       -13.277,
-       -17.274
+       -14.35,
+       -16.196,
+       -13.249,
+       -17.205
       ],
       [
-       -13.38,
-       -14.582,
-       -12.837,
-       -15.079
+       -13.35,
+       -14.543,
+       -12.811,
+       -15.038
       ],
       [
-       -12.38,
-       -13.262,
-       -12.359,
-       -13.282
+       -12.35,
+       -13.224,
+       -12.331,
+       -13.243
       ],
       [
-       -11.38,
-       -12.497,
-       -11.38,
-       -12.497
+       -11.35,
+       -12.484,
+       -11.351,
+       -12.484
       ],
       [
-       -10.38,
-       -12.07,
-       -10.38,
-       -12.07
+       -10.35,
+       -12.058,
+       -10.351,
+       -12.058
       ],
       [
-       -9.38,
-       -11.948,
-       -9.38,
-       -11.948
+       -9.35,
+       -11.95,
+       -9.351,
+       -11.95
       ],
       [
-       -8.38,
-       -12.013,
-       -8.38,
-       -12.013
+       -8.35,
+       -12.015,
+       -8.351,
+       -12.015
       ],
       [
-       -7.38,
-       -12.736,
-       -7.38,
-       -12.736
+       -7.35,
+       -12.769,
+       -7.351,
+       -12.769
       ],
       [
-       -6.38,
-       -13.863,
-       -6.38,
-       -13.863
+       -6.35,
+       -13.896,
+       -6.351,
+       -13.896
       ]
      ],
-     "lead_in_mm": 10.07,
+     "lead_in_mm": 9.95,
      "section_profile_note": "the radius of the target dent is 4 mm as for a sheath; the profile was taken at the fascia radius and scaled to the target depth"
     }
    ]

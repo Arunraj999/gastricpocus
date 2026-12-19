@@ -31,7 +31,7 @@
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
    "patient_still": {
     "position": "Supine, head turned slightly to the opposite side, arm in a neutral position [R6]. The still shows the adult surface as it is: not posed, head not turned.",
-    "caption": "Adult model, right root of the neck between the supraclavicular fossa and the scalene groove. Supine; the head is not turned in this picture. Illustrative.",
+    "caption": "Adult model, right root of the neck between the supraclavicular fossa and the scalene groove. Supine. Illustrative.",
     "probe": {
      "site": "Midway between the scalene groove and the supraclavicular fossa [R6]; drawn a little above the fossa here (see the key)",
      "orientation": "As in the supraclavicular fossa, parallel to the clavicle, tilted [R6]; drawn turned from the clavicle line, the beam tilted down onto the first rib",
@@ -487,10 +487,10 @@
      "role": "block",
      "default": true,
      "from": "the posterolateral end of the probe (the page's player uses the lateral end; the technique paper does not state the end)",
-     "through_note": "the definition lists skin, subcutaneous tissue, the investing layer, the fat of the triangle and the prevertebral layer; in the source model the needle also crosses the platysma (in the plan's list), about 19 to 25 mm along the needle from the skin, and ends in the drawn fat round the trunks inside the sheath",
+     "through_note": "the needle crosses the skin, the subcutaneous tissue with the platysma, the investing layer, the fat of the triangle and the prevertebral layer; drawn as a 22G shaft",
      "indentation": {
       "tag": "illustrative",
-      "status": "specified in the data; held in the data: the viewer (assets/cutaway3d.js VER 3) has no indentation. Engine work needed (VER 4).",
+      "status": "drawn by assets/cutaway3d.js (VER 4) from the indentation file of this block",
       "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
       "events": [
        {
@@ -578,10 +578,10 @@
      "role": "block",
      "default": false,
      "from": "same skin entry, needle redirected [R6]",
-     "through_note": "the definition lists skin, subcutaneous tissue, the investing layer, the fat of the triangle and the prevertebral layer; in the source model the needle also crosses the platysma (in the plan's list), about 19 to 25 mm along the needle from the skin, and ends in the drawn fat round the trunks inside the sheath",
+     "through_note": "the needle crosses the skin, the subcutaneous tissue with the platysma, the investing layer, the fat of the triangle and the prevertebral layer; drawn as a 22G shaft",
      "indentation": {
       "tag": "illustrative",
-      "status": "specified in the data; held in the data: the viewer (assets/cutaway3d.js VER 3) has no indentation. Engine work needed (VER 4).",
+      "status": "drawn by assets/cutaway3d.js (VER 4) from the indentation file of this block",
       "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
       "events": [
        {
@@ -670,10 +670,10 @@
      "role": "block",
      "default": false,
      "from": "same skin entry, needle redirected [R6]",
-     "through_note": "the definition lists skin, subcutaneous tissue, the investing layer, the fat of the triangle and the prevertebral layer; in the source model the needle also crosses the platysma (in the plan's list), about 19 to 25 mm along the needle from the skin, and ends in the drawn fat round the trunks inside the sheath",
+     "through_note": "the needle crosses the skin, the subcutaneous tissue with the platysma, the investing layer, the fat of the triangle, the inferior belly of omohyoid and the prevertebral layer; drawn as a 22G shaft",
      "indentation": {
       "tag": "illustrative",
-      "status": "specified in the data; held in the data: the viewer (assets/cutaway3d.js VER 3) has no indentation. Engine work needed (VER 4).",
+      "status": "drawn by assets/cutaway3d.js (VER 4) from the indentation file of this block",
       "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
       "events": [
        {
@@ -1013,7 +1013,7 @@
     {
      "n": 5,
      "adds": "Fat of the posterior triangle",
-     "caption": "Fat of the posterior triangle, between the two fascial layers (drawn: no mesh in the source). The inferior belly of omohyoid crosses it, under the investing layer.",
+     "caption": "Fat of the posterior triangle, between the two fascial layers. The inferior belly of omohyoid crosses it, under the investing layer.",
      "cite": [
       "PLAYER",
       "gray1918a"
@@ -1274,7 +1274,7 @@
   "Middle scalene: the source middle scalene lies behind the cut face at every probe site and tilt that keeps the inferior trunk on the first rib beside the artery, so the cut face shows fat where in life it lies lateral to and beneath the trunks; in the model it lies 4 mm and more behind the face, beneath and medial to the inferior trunk. It is named in the key and labelled 'behind the cut face'. Accept, or construct its front edge on the face from the literature?",
   "Omohyoid: the source inferior belly crosses this scan plane at the depth of the trunks (it overlaps the middle and lower trunk tubes); in life it bounds the subclavian triangle above, superficial to the plexus. The definition lists it in the fat of the triangle. Leave it out, or draw it constructed above the triangle?",
   "Dorsal scapular artery: constructed from published anatomy on its commonest course from the subclavian artery, between the inferior and middle trunks [R6, Lai and Ho 2023], 8 to 10 mm behind the scan plane so the needles and pools do not meet it. Should it cross the scan face instead, between the trunks the needle passes, to show the puncture risk [R6]?",
-  "Transverse cervical artery: in the source it runs inside the platysma here; after the closing up it lies under the investing layer over the plexus, behind the scan face, and is still held (not drawn: not yet checked against the trunk tubes, and its deep branch would pass through the superior trunk tube). The page says it passes in front of or between the trunks in about 30% [R6]. Construct a variant course, or leave it to the key?",
+  "Transverse cervical artery: now drawn from the source curve, under the investing layer and over the plexus, behind the scan face; its deep branch is left out. The page says it passes in front of or between the trunks in about 30% [R6]. Construct a variant course between the trunks?",
   "Subcutaneous depth: after the 6 mm closing up there is still about 8 to 9 mm of subcutaneous tissue over the trunks (12 to 18 mm in the source). Close it up further? The platysma would then reach the skin at the anteromedial end of the block.",
   "Needle indentation: the skin dimple, the fat pressed down and the tent and pop at the platysma, the investing layer and the prevertebral layer (the target fascia) are written into the data for all three needles, but the viewer cannot draw them yet (engine work, VER 4). Are the depths right in proportion?",
   "Needle end: the posterolateral end of the probe, as the page's player; the technique paper does not state the end. Keep?",
