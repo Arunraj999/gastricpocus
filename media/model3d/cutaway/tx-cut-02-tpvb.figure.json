@@ -1,0 +1,474 @@
+{
+ "about": "Figure words for the cutaway tissue block \"tx-cut-02-tpvb\", copied from docs/nora2-ai/cutaway/defs-tx-cut-02-tpvb.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-tx-cut-02-tpvb.json",
+ "source_sha256_16": "5455665d7647a69d",
+ "blocks": [
+  {
+   "id": "tx-cut-02-tpvb",
+   "page": "thoracic-paravertebral.html",
+   "block": "Thoracic paravertebral block: sagittal view at T5/T6 (through the superior costotransverse ligament)",
+   "population": "adult",
+   "variant": "Sagittal view, the page's first approach: the probe along the spine over the rib, slid medially until the transverse process shows; the space lies just below and deep to the transverse process; needle in plane from the caudal end [R1]. The page also teaches the transverse view.",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure. Awaiting clinical review.",
+   "patient_still": {
+    "position": "Sitting (the page describes the landmark technique with the patient sitting [R1]).",
+    "caption": "Adult model, right side of the upper back at T5/T6, probe along the spine just lateral to the midline. Illustrative.",
+    "probe": {
+     "site": "Over the right T5 and T6 transverse processes, along the spine (sagittal), just lateral to the spinous processes",
+     "orientation": "Sagittal (long axis of the spine)",
+     "src": [
+      "R1",
+      "PAGE"
+     ]
+    }
+   },
+   "box": {
+    "where": "A slab of the right upper back cut along the spine under the probe, through the outer part of the T5 and T6 transverse processes. The scan face holds the in-plane needle from the caudal end; skin on top; the ribs and the lung deep; the block runs from the scan plane towards the midline.",
+    "style": "box",
+    "why": "A space between bone and pleura, entered through a ligament: a sagittal picture shows the ligament between two transverse processes, the space under it and the pleura in front."
+   },
+   "layers": [
+    {
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "body surface (site atlas)",
+     "src": [
+      "R1"
+     ],
+     "note": "the real body surface, resampled; thickness drawn",
+     "show": "label"
+    },
+    {
+     "name": "Subcutaneous fat",
+     "kind": "fat",
+     "in_data": false,
+     "src": [
+      "R1"
+     ],
+     "note": "drawn from the skin to trapezius",
+     "show": "label"
+    },
+    {
+     "name": "Trapezius",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "trapezius_asc_r trapezius_trans_r",
+     "src": [
+      "R1"
+     ],
+     "show": "label"
+    },
+    {
+     "name": "Rhomboid major",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "rhomboid_major_r",
+     "src": [
+      "R1"
+     ],
+     "show": "label"
+    },
+    {
+     "name": "Erector spinae",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "longissimus_cervicis_r longissimus_thoracis_r spinalis_thoracis_r",
+     "src": [
+      "R1"
+     ],
+     "show": "label"
+    },
+    {
+     "name": "Transverse process",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "t5 t6",
+     "src": [
+      "R1"
+     ],
+     "show": "label"
+    },
+    {
+     "name": "Superior costotransverse ligament",
+     "kind": "ligament",
+     "in_data": true,
+     "data_name": "sctl_t4t5_r sctl_t5t6_r sctl_t6t7_r",
+     "src": [
+      "R1",
+      "ibrahim2005",
+      "bouman2017"
+     ],
+     "note": "constructed from published anatomy",
+     "show": "label"
+    },
+    {
+     "name": "Paravertebral space",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "pvs",
+     "src": [
+      "R1",
+      "karmakar2001",
+      "bouman2017"
+     ],
+     "show": "label"
+    },
+    {
+     "name": "Endothoracic fascia (constructed from published anatomy)",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "etf",
+     "src": [
+      "R1",
+      "R13",
+      "bouman2017"
+     ],
+     "show": "label"
+    },
+    {
+     "name": "Parietal pleura",
+     "kind": "pleura",
+     "in_data": false,
+     "data_name": "pleura",
+     "src": [
+      "R1"
+     ],
+     "show": "label"
+    },
+    {
+     "name": "Lung",
+     "kind": "pleura",
+     "in_data": true,
+     "data_name": "lung_r",
+     "src": [
+      "R1"
+     ],
+     "show": "label"
+    }
+   ],
+   "target": {
+    "name": "Thoracic paravertebral space at T5/T6",
+    "where": "under the superior costotransverse ligament, between the transverse processes, behind the parietal pleura; the vertebral body and disc medially",
+    "src": [
+     "R1",
+     "karmakar2001"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle: through the superior costotransverse ligament",
+     "approach": "in plane, sagittal view",
+     "from": "the caudal end of the probe [R1]",
+     "through": [
+      "Skin",
+      "Subcutaneous fat",
+      "Trapezius",
+      "Rhomboid major",
+      "Erector spinae",
+      "Superior costotransverse ligament",
+      "Paravertebral space"
+     ],
+     "endpoint": "Tip just through the superior costotransverse ligament, in the caudal part of the space, short of the pleura, away from the neurovascular bundle under the rib above [R1]. Entry point and angle are the model's choices; no source gives them.",
+     "src": [
+      "R1"
+     ]
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic in the paravertebral space",
+     "plane": "under the superior costotransverse ligament, pushing the parietal pleura forward as the fluid enters [R1][R21]. Extent illustrative; no volume shown.",
+     "needle": "Needle: through the superior costotransverse ligament",
+     "src": [
+      "R1",
+      "R21"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Pleura and lung",
+     "where": "directly in front of the space; the tip stops short of it",
+     "src": [
+      "R1"
+     ]
+    },
+    {
+     "name": "Neurovascular bundle under the rib above",
+     "where": "the intercostal nerve and vessels; keep to the caudal part of the space",
+     "src": [
+      "R1"
+     ]
+    }
+   ],
+   "conflicts": [
+    "Endothoracic fascia: whether it divides the space into front and back parts is unsettled [R1][R13]; it is drawn as one thin layer behind the pleura."
+   ],
+   "not_stated": [
+    "Exact level (T5/T6 chosen to match the page's rotating 3D scene)",
+    "Probe marker direction",
+    "Needle angle and entry distance",
+    "Shape of the spread"
+   ],
+   "orientation": {
+    "side": "Right side of the upper back at T5/T6; patient sitting",
+    "faces": {
+     "u_plus": "Cranial (towards the head)",
+     "u_minus": "Caudal (towards the feet; the needle side)",
+     "v_plus": "Medial (towards the spine)",
+     "v_minus": "Lateral",
+     "w_plus": "Skin (back)",
+     "w_minus": "Deep (towards the lung)"
+    },
+    "opening_view": "Three-quarter, from the side and slightly behind: skin on top, the scan-plane face in front with the caudal end and the needle on the left and the cranial end on the right."
+   },
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous fat",
+     "Trapezius",
+     "Rhomboid major",
+     "Erector spinae",
+     "T5 vertebra",
+     "T6 vertebra",
+     "Superior costotransverse ligament",
+     "Paravertebral space",
+     "Ventral ramus of T5 (intercostal nerve), right",
+     "Sympathetic trunk",
+     "Endothoracic fascia (constructed from published anatomy)",
+     "Parietal pleura",
+     "Lung",
+     "Needle: through the superior costotransverse ligament",
+     "Local anaesthetic in the paravertebral space",
+     "Probe"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Superior costotransverse ligament",
+     "Paravertebral space",
+     "Parietal pleura",
+     "Erector spinae",
+     "Needle: through the superior costotransverse ligament",
+     "Local anaesthetic in the paravertebral space"
+    ],
+    "anchors": {}
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the right upper back at T5/T6, just lateral to the spinous processes.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous fat",
+     "caption": "Subcutaneous fat.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Trapezius",
+     "caption": "Trapezius, the first muscle layer.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Rhomboid major",
+     "caption": "Rhomboid major, under trapezius.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Erector spinae",
+     "caption": "Erector spinae, the paraspinal muscles lying on the transverse processes.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "T5 vertebra",
+     "caption": "The transverse processes of T5 and T6: in the sagittal view they show as bright lines with shadow beneath.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Superior costotransverse ligament",
+     "caption": "The superior costotransverse ligament, from the neck of the rib to the lower border of the transverse process above: the back wall of the space (constructed from published anatomy). Laterally it blends with the internal intercostal membrane.",
+     "cite": [
+      "R1",
+      "CA",
+      "ibrahim2005",
+      "bouman2017"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Paravertebral space",
+     "caption": "The paravertebral space, a fat-filled wedge: the ligament behind, the parietal pleura in front, the vertebral body and disc medially. The spinal nerve, its rami, the intercostal vessels and the sympathetic chain lie in it.",
+     "cite": [
+      "R1",
+      "karmakar2001",
+      "bouman2017"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Ventral ramus of T5 (intercostal nerve), right",
+     "caption": "The spinal nerve divides at the foramen; its ventral ramus, the intercostal nerve, runs forward between the pleura and the internal intercostal membrane.",
+     "cite": [
+      "CA",
+      "R1"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Sympathetic trunk",
+     "caption": "The sympathetic trunk, medially, behind the costal pleura, joined to each nerve by rami communicantes.",
+     "cite": [
+      "CA",
+      "R1"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Endothoracic fascia (constructed from published anatomy)",
+     "caption": "The endothoracic fascia, a thin layer on the outer surface of the costal pleura (constructed from published anatomy). Whether it divides the space is unsettled.",
+     "cite": [
+      "CA",
+      "R1",
+      "R13",
+      "bouman2017"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Parietal pleura",
+     "caption": "The parietal pleura, the front wall of the space, with the lung in front.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Probe",
+     "caption": "Probe along the spine over the rib, slid medially until the transverse process shows.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Needle, tip in Skin",
+     "caption": "In plane from the caudal end of the probe.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Needle, tip in Erector spinae",
+     "caption": "Through trapezius, rhomboid major and the paraspinal muscles.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Needle at its endpoint",
+     "caption": "Through the superior costotransverse ligament: the tip lies in the caudal part of the space, short of the pleura, away from the bundle under the rib above.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Local anaesthetic",
+     "caption": "Local anaesthetic fills the space under the ligament and pushes the pleura forward as the fluid enters. Spread shown is illustrative.",
+     "cite": [
+      "R1",
+      "R21"
+     ]
+    },
+    {
+     "n": 18,
+     "adds": "Whole block, free turning",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure. Awaiting clinical review. Seen from the side, so the caudal end is on the left.",
+     "cite": []
+    }
+   ],
+   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "key": [
+    "Solid: real model geometry.",
+    "Constructed from published anatomy: the superior costotransverse ligaments, the endothoracic fascia, the posterior intercostal arteries and veins, the rami communicantes and the sixth intercostal nerve (dashed).",
+    "The local anaesthetic is illustrative."
+   ],
+   "constructed": [
+    {
+     "name": "Superior costotransverse ligament",
+     "tag": "constructed from published anatomy",
+     "description": "From the neck of each rib to the lower border of the transverse process above (Complete Anatomy), the back wall of the paravertebral space; read unchanged from the page's rotating 3D scene.",
+     "sources": [
+      "ibrahim2005",
+      "bouman2017",
+      "karmakar2001"
+     ]
+    },
+    {
+     "name": "Endothoracic fascia",
+     "tag": "constructed from published anatomy",
+     "description": "A thin layer just behind the parietal pleura.",
+     "sources": [
+      "bouman2017",
+      "karmakar2001",
+      "R13"
+     ]
+    },
+    {
+     "name": "Posterior intercostal vessels, rami communicantes, sixth intercostal nerve",
+     "tag": "constructed from published anatomy",
+     "description": "Read from the page's rotating 3D scene; drawn dashed; held clear of bone and lung.",
+     "sources": [
+      "groen1987",
+      "vanaclocha2020",
+      "gray1918"
+     ]
+    }
+   ],
+   "definition_id": "trunk-tpvb-sagittal",
+   "definition_file": "docs/nora2-ai/cutaway/defs-paed-trunk.json",
+   "plan_file": "docs/nora2-ai/cutaway/geom-def-tx-cut-02-tpvb.json"
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-19",
+ "source_ids": {
+  "CA": "Complete Anatomy (Elsevier), structure entries read 19 December 2026",
+  "PAGE": "thoracic-paravertebral.html, the page's own text",
+  "R1": "Ardon AE, et al. Korean J Anesthesiol 2020;73:394-400 (page reference 1)",
+  "R13": "Naja MZ, et al. Anaesthesia 2004;59:459-63 (page reference 13)",
+  "R21": "Renes SH, et al. Reg Anesth Pain Med 2010;35:212-6 (page reference 21)",
+  "karmakar2001": "Karmakar MK. Anesthesiology 2001;95:771-80",
+  "bouman2017": "Bouman EAC, et al. Surg Radiol Anat 2017;39:1117-25",
+  "ibrahim2005": "Ibrahim AF, Darwish HH. Clin Anat 2005;18:340-5",
+  "groen1987": "Groen GJ, et al. Anat Embryol 1987;176:401-11",
+  "vanaclocha2020": "Vanaclocha V, et al. Br J Neurosurg 2020;34:362-9",
+  "gray1918": "Gray's Anatomy, 20th edition, 1918 (public domain)"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
+}
