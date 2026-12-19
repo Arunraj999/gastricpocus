@@ -3,7 +3,7 @@
  "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
  "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
  "manifest": "tx-cut-04-pecs.json",
- "manifest_bin_sha256": "799eb203a577346558d22409d43958d07b4604ba516793016fd86c472bed604b",
+ "manifest_bin_sha256": "cb087155a4851b186157479c59f05779362e4b81daba9d0aaa0c84028f7da17d",
  "units": "mm, box frame (u along the probe, v across, w out of the skin)",
  "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
  "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
@@ -417,13 +417,13 @@
    "tip": [
     15.0,
     0.0,
-    -42.78
+    -42.457
    ],
-   "length_mm": 42.34,
+   "length_mm": 42.03,
    "direction": [
-    -0.2834,
+    -0.28549,
     0.0,
-    -0.959
+    -0.95838
    ],
    "events": [
     {
@@ -450,8 +450,8 @@
       "fat"
      ],
      "t_contact": 0.0,
-     "t_pop": 0.0472,
-     "t_settled": 0.1181,
+     "t_pop": 0.0476,
+     "t_settled": 0.119,
      "residual_mm": 0.6,
      "note": "the skin dimples; the subcutaneous fat under the dimple is compressed (decay_mm)",
      "interface": "S0",
@@ -501,67 +501,67 @@
       [
        22.0,
        -1.337,
-       21.96,
+       21.959,
        -1.471
       ],
       [
        23.0,
        -1.494,
-       22.856,
+       22.855,
        -1.978
       ],
       [
        24.0,
        -1.65,
-       23.719,
+       23.717,
        -2.596
       ],
       [
        25.0,
        -1.82,
-       24.582,
-       -3.233
+       24.578,
+       -3.232
       ],
       [
        26.0,
        -1.996,
-       25.475,
-       -3.769
+       25.471,
+       -3.768
       ],
       [
        27.0,
        -2.171,
-       26.432,
-       -4.089
+       26.428,
+       -4.088
       ],
       [
        28.0,
        -2.351,
-       27.475,
-       -4.125
+       27.471,
+       -4.124
       ],
       [
        29.0,
        -2.537,
-       28.582,
-       -3.949
+       28.579,
+       -3.948
       ],
       [
        30.0,
        -2.725,
-       29.72,
+       29.718,
        -3.668
       ],
       [
        31.0,
        -2.92,
-       30.858,
+       30.857,
        -3.397
       ],
       [
        32.0,
        -3.12,
-       31.962,
+       31.961,
        -3.246
       ],
       [
@@ -623,23 +623,23 @@
      "target_fascia": false,
      "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
      "point_box": [
-      26.546,
+      26.542,
       0.0,
-      -3.71
+      -3.709
      ],
      "layers_moved": [
       "fat"
      ],
-     "t_contact": 0.0378,
+     "t_contact": 0.0381,
      "t_pop": null,
      "t_settled": null,
      "residual_mm": 0.0,
      "note": "drawn subcutaneous tissue: pressed while the tip is in it",
      "to_mm": 3.95,
-     "t_end": 0.0933
+     "t_end": 0.094
     },
     {
-     "at_mm": 8.31,
+     "at_mm": 8.32,
      "surface": "Sternocostal head of pectoralis major muscle, right",
      "id": "sternocostal_head_of_pectoralis_major_muscle_r",
      "kind": "tent then pop",
@@ -653,104 +653,104 @@
      "target_fascia": false,
      "words": "the muscle surface tents a little ahead of the tip, then gives",
      "point_box": [
-      24.644,
+      24.624,
       0.0,
-      -10.145
+      -10.15
      ],
      "layers_moved": [
       "sternocostal_head_of_pectoralis_major_muscle_r",
       "pmj"
      ],
-     "t_contact": 0.1963,
-     "t_pop": 0.2152,
-     "t_settled": 0.2624,
+     "t_contact": 0.198,
+     "t_pop": 0.217,
+     "t_settled": 0.2646,
      "residual_mm": 0.24,
      "note": "surface of the real muscle (its epimysium)",
      "interface": "DFb",
      "interface_match_mm": 0.09,
      "section_profile_at_peak": [
       [
-       18.64,
-       -10.128,
-       18.644,
-       -10.128
+       18.62,
+       -10.129,
+       18.624,
+       -10.129
       ],
       [
-       19.64,
+       19.62,
        -10.116,
-       19.644,
+       19.624,
        -10.116
       ],
       [
-       20.64,
+       20.62,
        -10.11,
-       20.644,
+       20.624,
        -10.11
       ],
       [
-       21.64,
+       21.62,
        -10.117,
-       21.643,
+       21.623,
        -10.12
       ],
       [
-       22.64,
-       -10.141,
-       22.577,
-       -10.368
+       22.62,
+       -10.14,
+       22.556,
+       -10.367
       ],
       [
-       23.64,
-       -10.182,
-       23.471,
-       -10.768
+       23.62,
+       -10.181,
+       23.45,
+       -10.766
       ],
       [
-       24.64,
-       -10.237,
-       24.417,
-       -11.004
+       24.62,
+       -10.236,
+       24.396,
+       -11.002
       ],
       [
-       25.64,
-       -10.298,
-       25.476,
-       -10.866
+       25.62,
+       -10.297,
+       25.455,
+       -10.865
       ],
       [
-       26.64,
-       -10.361,
-       26.583,
+       26.62,
+       -10.36,
+       26.562,
        -10.567
       ],
       [
-       27.64,
-       -10.425,
-       27.644,
-       -10.425
+       27.62,
+       -10.424,
+       27.624,
+       -10.424
       ],
       [
-       28.64,
-       -10.495,
-       28.644,
-       -10.495
+       28.62,
+       -10.494,
+       28.624,
+       -10.494
       ],
       [
-       29.64,
-       -10.582,
-       29.644,
-       -10.582
+       29.62,
+       -10.58,
+       29.624,
+       -10.58
       ],
       [
-       30.64,
-       -10.699,
-       30.644,
-       -10.699
+       30.62,
+       -10.697,
+       30.624,
+       -10.697
       ]
      ]
     },
     {
-     "at_mm": 34.28,
+     "at_mm": 34.25,
      "surface": "Pectoralis minor muscle, right",
      "id": "pectoralis_minor_muscle_r",
      "kind": "tent then pop",
@@ -764,99 +764,99 @@
      "target_fascia": false,
      "words": "the muscle surface tents a little ahead of the tip, then gives",
      "point_box": [
-      17.284,
+      17.221,
       0.0,
-      -35.051
+      -35.001
      ],
      "layers_moved": [
       "pectoralis_minor_muscle_r",
       "pmin"
      ],
-     "t_contact": 0.8096,
-     "t_pop": 0.8285,
-     "t_settled": 0.8758,
+     "t_contact": 0.8149,
+     "t_pop": 0.8339,
+     "t_settled": 0.8815,
      "residual_mm": 0.24,
      "note": "surface of the real muscle (its epimysium)",
      "interface": "PMNT",
-     "interface_match_mm": 0.2,
+     "interface_match_mm": 0.19,
      "section_profile_at_peak": [
       [
-       11.28,
-       -32.296,
-       11.284,
-       -32.296
+       11.22,
+       -32.299,
+       11.221,
+       -32.299
       ],
       [
-       12.28,
-       -32.355,
-       12.284,
-       -32.355
+       12.22,
+       -32.334,
+       12.221,
+       -32.334
       ],
       [
-       13.28,
-       -32.724,
-       13.284,
-       -32.724
+       13.22,
+       -32.695,
+       13.221,
+       -32.695
       ],
       [
-       14.28,
-       -33.216,
-       14.284,
-       -33.216
+       14.22,
+       -33.18,
+       14.221,
+       -33.18
       ],
       [
-       15.28,
-       -33.804,
-       15.25,
-       -33.917
+       15.22,
+       -33.764,
+       15.187,
+       -33.878
       ],
       [
-       16.28,
-       -34.462,
-       16.129,
-       -34.987
+       16.22,
+       -34.416,
+       16.065,
+       -34.94
       ],
       [
-       17.28,
-       -35.252,
-       17.058,
-       -36.019
+       17.22,
+       -35.195,
+       16.993,
+       -35.961
       ],
       [
-       18.28,
-       -35.861,
-       18.136,
-       -36.363
+       18.22,
+       -35.871,
+       18.074,
+       -36.365
       ],
       [
-       19.28,
-       -35.808,
-       19.238,
-       -35.963
+       19.22,
+       -35.796,
+       19.176,
+       -35.948
       ],
       [
-       20.28,
-       -35.969,
-       20.284,
-       -35.969
+       20.22,
+       -35.962,
+       20.221,
+       -35.962
       ],
       [
-       21.28,
-       -36.081,
-       21.284,
-       -36.081
+       21.22,
+       -36.074,
+       21.221,
+       -36.074
       ],
       [
-       22.28,
-       -36.186,
-       22.284,
-       -36.186
+       22.22,
+       -36.18,
+       22.221,
+       -36.18
       ],
       [
-       23.28,
-       -36.287,
-       23.284,
-       -36.287
+       23.22,
+       -36.282,
+       23.221,
+       -36.282
       ]
      ]
     }
