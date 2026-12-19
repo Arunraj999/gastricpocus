@@ -1,0 +1,321 @@
+{
+ "about": "Figure words for the cutaway tissue block \"tx-cut-06-intercostal-nerve\", copied from docs/nora2-ai/cutaway/defs-tx-cut-06-intercostal-nerve.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-tx-cut-06-intercostal-nerve.json",
+ "source_sha256_16": "fc5cd236e1f15b77",
+ "blocks": [
+  {
+   "id": "tx-cut-06-intercostal-nerve",
+   "page": "intercostal-nerve.html",
+   "block": "Intercostal nerve block at the angle of the rib: probe across the ribs, needle in plane to the plane deep to the internal intercostal muscle",
+   "population": "adult",
+   "variant": "The conventional block at the angle of the rib (the page's rotating 3D scene: probe across the seventh to ninth ribs, needle to just below the eighth rib).",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "patient_still": {
+    "position": "Prone, sitting or lateral, with the side to be blocked uppermost.",
+    "caption": "Adult model, right side of the back. Illustrative.",
+    "probe": {
+     "site": "Angle of the eighth rib, about 7 cm from the midline",
+     "orientation": "Parasagittal, across the ribs",
+     "src": [
+      "PAGE",
+      "R12"
+     ]
+    }
+   },
+   "box": {
+    "where": "A block of the right side of the back at the angle of the eighth rib, cut along the line of the probe. The cut face holds the in-plane needle; skin on top, latissimus dorsi and erector spinae on the ribs, the three intercostal muscles between the ribs, the pleura and lung beneath.",
+    "style": "box",
+    "why": "The nerve runs in a thin plane between two muscle layers, a few millimetres from the pleura."
+   },
+   "target": {
+    "name": "Plane between the internal and innermost intercostal muscles",
+    "where": "deep to the internal intercostal muscle, superficial to the innermost intercostal muscle, just below the rib above",
+    "src": [
+     "R12",
+     "R30"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle, in plane from caudal",
+     "approach": "in plane [R12, R30]",
+     "from": "the caudal end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Latissimus dorsi",
+      "Erector spinae",
+      "External intercostal muscle",
+      "Internal intercostal muscle"
+     ],
+     "endpoint": "In the plane deep to the internal intercostal muscle, just below the eighth rib, short of the pleura [R12, R30].",
+     "src": [
+      "R12",
+      "R30",
+      "PAGE"
+     ]
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic in the plane between the internal and innermost intercostal muscles",
+     "plane": "beside the nerve, between the internal and innermost intercostal muscles",
+     "needle": "Needle, in plane from caudal",
+     "src": [
+      "PAGE",
+      "R2"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Pleura",
+     "where": "just deep to the innermost intercostal muscle; keep it in view",
+     "src": [
+      "PAGE",
+      "R2"
+     ]
+    },
+    {
+     "name": "Posterior intercostal artery",
+     "where": "in the groove under the rib above; often exposed within 6 cm of the spine",
+     "src": [
+      "R4"
+     ]
+    }
+   ],
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Latissimus dorsi",
+     "Erector spinae",
+     "Seventh rib",
+     "Eighth rib",
+     "Ninth rib",
+     "External intercostal muscle",
+     "Internal intercostal muscle",
+     "Innermost intercostal muscle",
+     "Plane between internal and innermost intercostal",
+     "Pleura and lung",
+     "Eighth intercostal nerve",
+     "Eighth posterior intercostal artery",
+     "Eighth posterior intercostal vein",
+     "Collateral branch of the eighth intercostal nerve",
+     "Needle, in plane from caudal",
+     "Local anaesthetic in the plane between the internal and innermost intercostal muscles",
+     "Probe"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Eighth rib",
+     "Internal intercostal muscle",
+     "Innermost intercostal muscle",
+     "Eighth intercostal nerve",
+     "Pleura and lung",
+     "Needle, in plane from caudal"
+    ]
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the right side of the back at the angle of the ribs, about 7 cm from the midline.",
+     "cite": [
+      "PAGE",
+      "R2",
+      "R8"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Skin and subcutaneous tissue, the first layers under the probe.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Latissimus dorsi",
+     "caption": "The back muscles at this site: latissimus dorsi over the lower ribs.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Erector spinae",
+     "caption": "Iliocostalis, the lateral column of erector spinae, lies on the ribs at their angles.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Eighth rib",
+     "caption": "Each rib is a bright curved line with a dark shadow beneath it. The probe lies across the seventh, eighth and ninth ribs.",
+     "cite": [
+      "PAGE",
+      "R12"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "External intercostal muscle",
+     "caption": "Between two ribs lie the external, internal and innermost intercostal muscles: the external is the outermost.",
+     "cite": [
+      "PAGE",
+      "CA"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Internal intercostal muscle",
+     "caption": "The internal intercostal muscle lies deep to the external. Towards the spine it is replaced by the internal intercostal membrane.",
+     "cite": [
+      "PAGE",
+      "CA"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Innermost intercostal muscle",
+     "caption": "The innermost intercostal muscle is the inner layer, in the middle part of each space.",
+     "cite": [
+      "PAGE",
+      "CA"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Plane between internal and innermost intercostal",
+     "caption": "The target: the plane between the internal and the innermost intercostal muscles, just below the rib above.",
+     "cite": [
+      "R12",
+      "R30"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Eighth posterior intercostal vein",
+     "caption": "In the costal groove the usual order from above down is vein, artery, nerve.",
+     "cite": [
+      "PAGE",
+      "CA"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Eighth posterior intercostal artery",
+     "caption": "The artery lies between the vein above and the nerve below. Colour Doppler helps to find it.",
+     "cite": [
+      "PAGE",
+      "R4",
+      "CA"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Eighth intercostal nerve",
+     "caption": "The nerve is the lowest of the three and the least covered by the rib. Near the angle it is a group of small bundles with no fascial sheath.",
+     "cite": [
+      "PAGE",
+      "R2"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Collateral branch of the eighth intercostal nerve",
+     "caption": "A collateral branch runs forwards along the upper border of the rib below. Sources differ on where it arises: near the angle of the rib (the page) or near the origin of the nerve (Complete Anatomy).",
+     "cite": [
+      "PAGE",
+      "CA"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Pleura and lung",
+     "caption": "Beneath them the pleura, which slides with breathing. At 7 cm from the midline the back of the rib lay a mean 8 mm from the pleura.",
+     "cite": [
+      "PAGE",
+      "R2"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Needle, in plane from caudal",
+     "caption": "Needle in plane from the caudal end of the probe, through the back muscles and the external and internal intercostal muscles, to the plane just below the rib above. Keep the tip in view.",
+     "cite": [
+      "R12",
+      "R30",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Local anaesthetic in the plane between the internal and innermost intercostal muscles",
+     "caption": "The injection fills the small space around the nerve; the fluid spreads in the plane and pushes the pleura downwards.",
+     "cite": [
+      "PAGE",
+      "R2"
+     ]
+    }
+   ],
+   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "key": [
+    "Solid: real model geometry (Z-Anatomy).",
+    "Constructed from published anatomy (dashed): the seventh and eighth intercostal nerves, posterior intercostal arteries and veins, and the collateral branch of the eighth nerve, as in the page's rotating 3D scene, seated deep to the internal intercostal muscle and membrane and superficial to the innermost intercostal muscle.",
+    "Constructed from published anatomy: one slip of subcostalis.",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the fascia between the muscles, the plane between the internal and innermost intercostal muscles, the endothoracic fascia, the local anaesthetic."
+   ],
+   "orientation": {
+    "side": "Right side of the back, at the angle of the ribs",
+    "faces": {
+     "u_plus": "Cranial (the seventh rib)",
+     "u_minus": "Caudal (the ninth rib; the needle enters here)",
+     "v_plus": "Medial (towards the spine)",
+     "v_minus": "Lateral (the scan face)",
+     "w_plus": "Skin",
+     "w_minus": "Deep (the lung)"
+    },
+    "opening_view": "Three-quarter from the side and slightly behind: skin on top, the scan face in front; the needle enters from the caudal end."
+   },
+   "constructed": [
+    {
+     "name": "Seventh and eighth intercostal nerves, posterior intercostal arteries and veins, collateral branch of the eighth nerve",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "CA",
+      "PAGE",
+      "R2",
+      "R3"
+     ]
+    },
+    {
+     "name": "Subcostalis",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "CA"
+     ]
+    }
+   ]
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-19",
+ "source_ids": {
+  "PAGE": "intercostal-nerve.html, the page's own text",
+  "R2": "Nunn JF, Slavin G. Br J Anaesth 1980;52:253-60 (page reference 2)",
+  "R3": "Hardy PA. Br J Anaesth 1988;61:338-9 (page reference 3)",
+  "R4": "Helm EJ, et al. Chest 2013;143:634-9 (page reference 4)",
+  "R8": "Moore DC, et al. Anesth Analg 1980;59:815-25 (page reference 8)",
+  "R12": "Paraskeuopoulos T, et al. Clin Anat 2010;23:840-7 (page reference 12)",
+  "R30": "Zengin M, et al. BMC Anesthesiol 2025;25:122 (page reference 30)",
+  "CA": "Complete Anatomy (Elsevier), read 19 Dec 2026 for relations only (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19-thorax.md, tx-intercostal)"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP)."
+}
