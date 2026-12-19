@@ -1,9 +1,9 @@
 {
  "about": "Needle indentation data for the cutaway tissue block \"ul-cut-13-median-nerve\": the skin dimple, the compression of the fat beneath it, and the tenting and pop of each fascial sheet, muscle surface and sheath the needle meets, timed on the needle progress the engine uses (setNeedle t, 0 at the skin, 1 at the endpoint; tip = entry + t (tip - entry)). Written by docs/nora2-ai/cutaway/indent_ul_cut_04.py from the built manifest. Illustrative: every depth, radius and timing is a figure choice; no source measures tissue indentation for this block. Draft for clinical sign-off; software output, not clinical validation.",
  "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
- "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
+ "engine_status": "Data for the needle indentation of assets/cutaway3d.js; the engine reads it from VER 4.",
  "manifest": "ul-cut-13-median-nerve.json",
- "manifest_bin_sha256": "7d94f3eaf87ac2ae7e6fa940012261d473111a7976d648c0a84b99f0823c5f6d",
+ "manifest_bin_sha256": "1fdac33f8a9a5ccf6638d5275c2e8ad1cd43875ffcdc6f582c5e0d535f10a6cc",
  "units": "mm, box frame (u along the probe, v across, w out of the skin)",
  "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
  "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
@@ -714,7 +714,7 @@
      ],
      "timing": "end of travel",
      "timing_rule": "the tip comes to rest 0.02 mm past the deep surface of flexor digitorum superficialis (the plane is a potential space 0.1 to 0.3 mm wide here, flexor digitorum profundus under it), so the tent is timed over the last 0.8 mm of travel before the surface (a = tip_s - at_mm: the deep part of the muscle and its surface bulge ahead of the tip), the pop falls as the tip reaches the surface (t_pop) and the spring-back plays over settles_after_stop_s after the needle stops; an engine should hold the end of the travel long enough for the pop to read",
-     "note": "the shared surface of the two flexor layers (no separate fascia solid in this model: the muscles touch); dent of a fascia, depth kept to 0.8 mm because the median nerve lies 0.9 mm from the needle line"
+     "note": "the shared surface of the two flexor layers (no separate fascia solid here: the muscles touch); dent of a fascia, depth kept to 0.8 mm because the median nerve lies 0.9 mm from the needle line"
     }
    ]
   }
