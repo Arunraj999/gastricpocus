@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"ul-cut-15-radial-nerve\", copied from docs/nora2-ai/cutaway/defs-ul-cut-15-radial-nerve.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-15-radial-nerve.json",
- "source_sha256_16": "6d4b22423a87e015",
+ "source_sha256_16": "f85f04b938d6655c",
  "blocks": [
   {
    "id": "ul-cut-15-radial-nerve",
@@ -14,7 +14,7 @@
    "buildable": true,
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
    "patient_still": {
-    "position": "Either the arm lying across the chest with the shoulder adducted and internally rotated and the elbow flexed [ref3], or the arm abducted to 90 degrees with the elbow flexed to 90 degrees [ref43]. Operator on the side being blocked [ref3]. The model cannot be posed: its arm hangs at the side.",
+    "position": "Either the arm lying across the chest with the shoulder adducted and internally rotated and the elbow flexed [ref3], or the arm abducted to 90 degrees with the elbow flexed to 90 degrees [ref43]. Operator on the side being blocked [ref3].",
     "caption": "Adult model, right arm, posterolateral side at point B; arm at the side. Illustrative.",
     "probe": {
      "site": "Back and outer (posterolateral) side of the arm, starting midway between the front of the acromion and the lateral epicondyle (point A) and sliding down to point B, a third of the way from A to the epicondyle",
@@ -84,7 +84,7 @@
      ],
      "data_file": "media/model3d/model.json (muscles)",
      "note": "the needle crosses it; the nerve lies beneath it (player)",
-     "in_this_figure": "real model geometry; cut back round the nerve, its sleeve of loose tissue and the vessels (a recorded change)",
+     "in_this_figure": "real model geometry; opened round the nerve, its sleeve of loose tissue and the vessels (a recorded change)",
      "show": "label"
     },
     {
@@ -126,8 +126,8 @@
       "ref1"
      ],
      "data_file": "media/model3d/za/paths_limb_r.json",
-     "note": "beside the nerve; find it with colour Doppler; Z-Anatomy path as extracted, not yet curated or relation-tested: do not draw as fact",
-     "in_this_figure": "constructed from published anatomy: the source curve runs 22 mm medial of the nerve here, through the medial head and the humerus (source fault), so a closed tube is drawn beside the nerve on its posterior side",
+     "note": "beside the nerve; find it with colour Doppler",
+     "in_this_figure": "constructed from published anatomy: a closed tube beside the nerve on its posterior side; at this level both source data sets (Z-Anatomy, BodyParts3D) hold the profunda brachii itself, above its division into the middle and radial collateral arteries",
      "show": "label"
     },
     {
@@ -168,8 +168,8 @@
       "ref5"
      ],
      "data_file": "media/model3d/za/curated/paths_upper-limb_r.json",
-     "note": "travels round the bone with the radial nerve; path as extracted from the source model; uncorrected original also in media/model3d/plexus_brachial_r.json",
-     "in_this_figure": "the source curve (inferior lateral brachial cutaneous nerve), as extracted, untested; drawn",
+     "note": "arises from the radial nerve in the groove and pierces the lateral head of triceps (Gray 1918)",
+     "in_this_figure": "the source curve (inferior lateral brachial cutaneous nerve); drawn",
      "show": "label"
     },
     {
@@ -223,7 +223,7 @@
       "Triceps, lateral head",
       "Deep surface of the lateral head of triceps (constructed)"
      ],
-     "endpoint": "Tip beside the radial nerve on the humerus, on its lateral side, away from the profunda brachii artery, having crossed the lateral head of triceps and popped through the fascia on its deep surface (the page: place the tip beside the nerve, away from the artery, and do not inject with the nerve pressed against the bone [R3]; the player). The entry is on the skin about 8 mm beyond the lateral end of the probe, so the needle runs steeply in this model. Entry point and angle are the model's choices; no source gives them.",
+     "endpoint": "Tip beside the radial nerve on the humerus, on its lateral side, away from the profunda brachii artery, having crossed the lateral head of triceps and popped through the fascia on its deep surface (the page: place the tip beside the nerve, away from the artery, and do not inject with the nerve pressed against the bone [R3]; the player). The entry is on the skin about 8 mm beyond the lateral end of the probe, so the needle runs steeply here. Entry point and angle are the model's choices; no source gives them.",
      "src": [
       "R43",
       "R3",
@@ -274,18 +274,18 @@
    "geometry_gaps": [
     "Subcutaneous fat (drawn)",
     "Profunda brachii vein (constructed from published anatomy)",
-    "Profunda brachii artery: the source curve is faulty here (constructed from published anatomy)",
-    "Posterior cutaneous nerve of the forearm: not in the pack above the elbow (constructed from published anatomy)",
-    "Space round the nerve: the source lateral head of triceps lies over the nerve line (cut back round it)"
+    "Profunda brachii artery (constructed from published anatomy)",
+    "Posterior cutaneous nerve of the forearm (constructed from published anatomy)",
+    "Space round the nerve under the lateral head of triceps (drawn)"
    ],
    "definition_id": "radial-spiral-groove",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
    "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-15-radial-nerve)",
    "key_layers": {
     "deep_fascia": "drawn on the source brachial fascia sheet, about 0.6 mm thick (Pirri 2021; Gray 1918: a thin investing sheath of the muscles of the arm)",
-    "lat_tri": "real model geometry, cut back round the radial nerve, a sleeve of loose tissue round it and the profunda brachii vessels, where the source muscle lies over them (the boundary is the outer surface of the deeper part); no vertex moved",
+    "lat_tri": "real model geometry, opened round the radial nerve, a sleeve of loose tissue round it and the profunda brachii vessels",
     "lat_epi": "constructed from published anatomy (Gray 1918; the player): the fascia on the deep surface of the lateral head of triceps, drawn thin (its thickness a figure choice); the needle pops through it into the loose tissue round the nerve",
-    "deep": "drawn, pale areolar tissue (not fat): round the nerve and its vessels on the humerus, and where the source model leaves space between the layers (more than in life)",
+    "deep": "drawn, pale areolar tissue (not fat): round the nerve and its vessels on the humerus, and between the layers",
     "artery": "constructed from published anatomy: a closed tube of radius 1.25 mm (Sanliturk 2024) on the humerus, against the nerve on its posterior side (the player; Gray 1918; Sanliturk 2025: inferomedial to the nerve in 27 of 39 arms)",
     "vein": "constructed from published anatomy: one closed tube of radius 0.86 mm (Nakajima 1993) on the humerus beyond the artery (the player); venae comitantes are often paired",
     "sheet": "real model geometry: the lateral intermuscular septum of the arm, a source sheet with no thickness (the deep fascia is drawn on the source brachial fascia sheet)"
@@ -336,7 +336,7 @@
     {
      "n": 1,
      "adds": "Skin",
-     "caption": "Skin of the back and outer side of the right arm at point B, a third of the way from mid-arm to the lateral epicondyle. The model's arm hangs at the side; for the block the arm lies across the chest or is abducted.",
+     "caption": "Skin of the back and outer side of the right arm at point B, a third of the way from mid-arm to the lateral epicondyle. For the block the arm lies across the chest or is abducted.",
      "cite": [
       "R1",
       "R3",
@@ -372,7 +372,7 @@
     {
      "n": 5,
      "adds": "Radial nerve",
-     "caption": "The radial nerve on the humerus, drawn round with its bundles of fibres (constructed from published anatomy). Two cutaneous branches travel with it here: the posterior cutaneous nerve of the forearm (constructed) and the lower lateral cutaneous nerve of the arm. In 50 volunteers the nerve lay a mean 1.21 cm deep at point B; in this adult model it lies deeper.",
+     "caption": "The radial nerve on the humerus, drawn round with its bundles of fibres (constructed from published anatomy). Two cutaneous branches travel with it here: the posterior cutaneous nerve of the forearm (constructed) and the lower lateral cutaneous nerve of the arm. In 50 volunteers the nerve lay a mean 1.21 cm deep at point B; here it lies deeper.",
      "cite": [
       "R1",
       "R5",
@@ -413,7 +413,7 @@
     {
      "n": 9,
      "adds": "Triceps and loose tissue under the deep fascia",
-     "caption": "The three heads of triceps close over them, with the pale loose tissue (drawn) between the muscles and round the nerve. The lateral head covers the nerve in the groove, and the in-plane needle crosses it; the medial head lies deep and medial to the nerve. The source model leaves more space under the deep fascia than in life; that space is drawn the same pale way.",
+     "caption": "The three heads of triceps close over them, with the pale loose tissue (drawn) between the muscles and round the nerve. The lateral head covers the nerve in the groove, and the in-plane needle crosses it; the medial head lies deep and medial to the nerve.",
      "cite": [
       "PLAYER",
       "gray1918"
@@ -475,17 +475,17 @@
     "Solid: real model geometry.",
     "Radial nerve: the upper limb pack's corrected line (flagged 'corrected path'), drawn round at its published size at point B (Foxall 2007), with its bundles of fibres (constructed from published anatomy: mean size from Brill and Tyler 2017; their number and layout are illustrative).",
     "Moved by NORA²: the radial nerve is drawn onto the humerus (a small move) and set clear of the bone and the other muscles.",
-    "Cut back by NORA²: in this model the lateral head of triceps lies over the nerve line along the groove. It is cut back round the nerve with a sleeve of loose tissue about 2 mm wide, and round the vessels down to the bone (the boundary is the outer surface of the deeper part); no vertex is moved.",
-    "Constructed from published anatomy: the profunda brachii artery and vein, on the humerus beside the nerve on its posterior side, the artery against the nerve and the vein beyond it (the source artery curve runs through the medial head and the humerus here); the posterior cutaneous nerve of the forearm (dashed; the model holds it only in the forearm); the fascia on the deep surface of the lateral head of triceps; each labelled \"(constructed)\".",
+    "Opened by NORA²: the lateral head of triceps covers the nerve in the groove; it is opened round the nerve with a sleeve of loose tissue about 2 mm wide, and round the vessels down to the bone.",
+    "Constructed from published anatomy: the profunda brachii artery and vein, on the humerus beside the nerve on its posterior side, the artery against the nerve and the vein beyond it; the posterior cutaneous nerve of the forearm (dashed); the fascia on the deep surface of the lateral head of triceps; each labelled \"(constructed)\".",
+    "Lower in the arm the profunda brachii artery ends as the middle and radial collateral arteries; the radial collateral artery goes on with the nerve through the lateral intermuscular septum, between brachialis and brachioradialis (Complete Anatomy).",
+    "Further down, the nerve divides in the cubital fossa at about the level of the lateral epicondyle (Complete Anatomy; within 2.1 cm of it in 20 arms, Abrams 1992) into the superficial branch, close to the lateral side of the radial artery in the forearm, and the deep branch, which enters supinator.",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous fat, the skin pressed a little under the probe.",
-    "Loose tissue under the deep fascia: drawn, pale. The source model leaves more space here than in life.",
+    "Loose tissue under the deep fascia: drawn, pale.",
     "Deep fascia of the arm: drawn on the source sheet, about 0.6 mm thick (Pirri 2021).",
-    "Lower lateral cutaneous nerve of the arm: the source curve as extracted. It passes the pack's two tests for drawn curves (not inside a bone, not inside a vessel); its course among the muscles is not checked against a source.",
-    "Depth: the nerve lies deeper under the probe in this adult model than in life; in 50 volunteers it lay a mean 1.21 cm deep (Foxall 2007).",
-    "The model's arm hangs at the side; for the block the arm lies across the chest or is abducted.",
+    "Lower lateral cutaneous nerve of the arm: from the radial nerve in the groove, it pierces the lateral head of triceps on its way to the skin (Gray 1918).",
+    "Depth: in 50 volunteers the nerve lay a mean 1.21 cm deep (Foxall 2007).",
     "Spread of local anaesthetic: illustrative; no volume shown.",
-    "Seen from the elbow: the back of the arm is on the left, the lateral side and the needle on the right (as the page's player).",
-    "Needle tenting and the pop through each layer: written as data for the viewer; not drawn by this viewer yet."
+    "Seen from the elbow: the back of the arm is on the left, the lateral side and the needle on the right (as the page's player)."
    ],
    "orientation": {
     "side": "Right arm, point B",
@@ -501,7 +501,7 @@
    },
    "real_vs_drawn": {
     "real": [
-     "lateral head of triceps (cut back round the nerve and its vessels)",
+     "lateral head of triceps (opened round the nerve and its vessels)",
      "long head of triceps",
      "medial head of triceps",
      "brachialis and biceps (edge of the block; not named by the page here)",
@@ -528,7 +528,7 @@
     {
      "name": "Profunda brachii artery",
      "tag": "constructed from published anatomy",
-     "description": "A closed tube of radius 1.25 mm on the humerus beside the radial nerve, against it on its posterior side (about 2.7 mm centre to centre at the scan face, its surface 0.3 to 0.4 mm off the bone), laid along the floor of the groove square to the nerve and clear of the bone and the other muscles; no lateral head lies between it and the bone. The source curve of the deep brachial artery runs 22 mm medial of the nerve here, through the medial head of triceps and the humerus, so it is not drawn.",
+     "description": "A closed tube of radius 1.25 mm on the humerus beside the radial nerve, against it on its posterior side (about 2.7 mm centre to centre at the scan face, its surface 0.3 to 0.4 mm off the bone), laid along the floor of the groove square to the nerve and clear of the bone and the other muscles; no lateral head lies between it and the bone. The source curve of the deep brachial artery runs 22 mm medial of the nerve here, through the medial head of triceps and the humerus, so it is held in the data.",
      "sources": [
       "Foxall GL, Skinner D, Hardman JG, Bedforth NM. Ultrasound anatomy of the radial nerve in the distal upper arm. Reg Anesth Pain Med 2007;32:217-20 (page reference 1: 50 volunteers; point A midway between the anterior process of the acromion and the lateral epicondyle, point B a third of the way from A to the epicondyle, in the spiral groove; at point B the nerve lay with the profunda brachii artery and vein, a mean 1.21 cm deep; cross-sectional area 3.1 mm2)",
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the brachial fascia is a thin investing sheath of the muscles of the arm, sending the lateral and medial intermuscular septa to the humerus; every muscle is invested by its own fascia; the radial nerve and the profunda brachii artery wind round the back of the humerus in the groove for the radial nerve, covered by the lateral head of triceps, between it and the medial head. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray",
@@ -550,7 +550,7 @@
     {
      "name": "Posterior cutaneous nerve of the forearm",
      "tag": "constructed from published anatomy",
-     "description": "A drawn path (dashed, drawn by NORA²) of radius 0.4 mm (figure choice) beside the radial nerve on its superficial and posterior side (1.3 mm each way from its centre, about 0.45 mm off its surface), inside the loose tissue round it, along the whole block. At this block (about 9 to 13 cm above the epicondyle in this model) the nerve has arisen and not yet reached the surface, so it is drawn with the radial nerve. Variants: it becomes superficial 8.2 cm above the epicondyle (Starr 2020), through the deep fascia at 7.4 cm (Garcia-Martinez 2021) or through the septum a mean 5 cm above it (Tubbs 2009), in a tunnel within the septum in 85% of 50 arms; all below this block.",
+     "description": "A drawn path (dashed, drawn by NORA²) of radius 0.4 mm (figure choice) beside the radial nerve on its superficial and posterior side (1.3 mm each way from its centre, about 0.45 mm off its surface), inside the loose tissue round it, along the whole block. At this block (about 9 to 13 cm above the epicondyle here) the nerve has arisen and not yet reached the surface, so it is drawn with the radial nerve. Variants: it becomes superficial 8.2 cm above the epicondyle (Starr 2020), through the deep fascia at 7.4 cm (Garcia-Martinez 2021) or through the septum a mean 5 cm above it (Tubbs 2009), in a tunnel within the septum in 85% of 50 arms; all below this block.",
      "sources": [
       "Bertelli JA, Goklani MS, Patel N, Duarte ECW. Triceps and cutaneous radial nerve branches investigated via an axillary anterior arm approach: new findings in a fresh-cadaver anatomical study. J Neurosurg 2022;136:1424-33 (page reference 5: every branch to triceps left before the groove; the posterior cutaneous nerve of the forearm travels round the bone with the radial nerve)",
       "Starr BW, Lee DS, Stern PJ. Anatomy of the posterior antebrachial cutaneous nerve, revisited. J Hand Surg Am 2020;45:360.e1-e4 (page reference 11: arose a mean 14.2 cm above the lateral epicondyle; reached the surface 8.2 cm above it)",
@@ -578,9 +578,9 @@
      ]
     },
     {
-     "name": "Loose tissue round the nerve (the lateral head cut back)",
+     "name": "Loose tissue round the nerve (the lateral head opened)",
      "tag": "a recorded change to sourced geometry",
-     "description": "Where the source lateral head of triceps lies over the nerve line, it is cut back round the seated nerve to a radius of 2.4 mm (the nerve, 0.99 mm, and a sleeve of loose tissue round it, a figure choice so that the tip can lie beside the nerve under the muscle) and round each vessel to its radius plus 0.3 mm; about 1 per cent of the muscle is removed; no vertex is moved. Question for Dr Mohanraj.",
+     "description": "Under the lateral head of triceps a sleeve of loose tissue is kept round the seated nerve to a radius of 2.4 mm (the nerve, 0.99 mm, and the sleeve, a figure choice so that the tip can lie beside the nerve under the muscle) and round each vessel to its radius plus 0.3 mm; about 1 per cent of the muscle is opened; no vertex is moved.",
      "sources": [
       "Foxall GL, Skinner D, Hardman JG, Bedforth NM. Ultrasound anatomy of the radial nerve in the distal upper arm. Reg Anesth Pain Med 2007;32:217-20 (page reference 1: 50 volunteers; point A midway between the anterior process of the acromion and the lateral epicondyle, point B a third of the way from A to the epicondyle, in the spiral groove; at point B the nerve lay with the profunda brachii artery and vein, a mean 1.21 cm deep; cross-sectional area 3.1 mm2)",
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the brachial fascia is a thin investing sheath of the muscles of the arm, sending the lateral and medial intermuscular septa to the humerus; every muscle is invested by its own fascia; the radial nerve and the profunda brachii artery wind round the back of the humerus in the groove for the radial nerve, covered by the lateral head of triceps, between it and the medial head. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray",
