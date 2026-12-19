@@ -1,0 +1,801 @@
+{
+ "about": "Needle indentation data for the cutaway tissue block \"ul-cut-02-superior-trunk\": the skin dimple, the compression of the fat beneath it, and the tenting and pop of each fascial sheet, muscle surface and sheath the needle meets, timed on the needle progress the engine uses (setNeedle t, 0 at the skin, 1 at the endpoint; tip = entry + t (tip - entry)). Written by docs/nora2-ai/cutaway/indent_ul_cut_04.py from the built manifest. Illustrative: every depth, radius and timing is a figure choice; no source measures tissue indentation for this block. Draft for clinical sign-off; software output, not clinical validation.",
+ "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
+ "engine_status": "Data for the needle indentation of this block (the engine also builds its own indentation from the manifest).",
+ "manifest": "ul-cut-02-superior-trunk.json",
+ "manifest_bin_sha256": "a3ff01a4ad96fca220adc50240d3e885f2b642296a581dff34103140fcc92558",
+ "units": "mm, box frame (u along the probe, v across, w out of the skin)",
+ "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
+ "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+ "never_move": [
+  "bone",
+  "lung",
+  "deposit",
+  "probe"
+ ],
+ "kinds": {
+  "skin": {
+   "depth_mm": 2.0,
+   "radius_mm": 6.0,
+   "decay_mm": 8.0,
+   "spring_back": 0.7,
+   "relax_mm": 3.0,
+   "pop": true,
+   "words": "the skin dimples under the tip, then gives and springs most of the way back"
+  },
+  "fat": {
+   "depth_mm": 1.0,
+   "radius_mm": 5.0,
+   "decay_mm": 3.0,
+   "spring_back": null,
+   "relax_mm": 0.0,
+   "pop": false,
+   "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
+  },
+  "fascia": {
+   "depth_mm": 1.2,
+   "radius_mm": 4.0,
+   "decay_mm": 3.0,
+   "spring_back": 0.7,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
+  },
+  "muscle": {
+   "depth_mm": 0.8,
+   "radius_mm": 3.0,
+   "decay_mm": 2.0,
+   "spring_back": 0.7,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the muscle surface tents a little ahead of the tip, then gives"
+  },
+  "sheath": {
+   "depth_mm": 1.5,
+   "radius_mm": 4.0,
+   "decay_mm": 2.0,
+   "spring_back": 0.6,
+   "relax_mm": 2.0,
+   "pop": true,
+   "words": "the sheath tents ahead of the tip, then the tip pops through into the space round the cords. This is the pop at the target: draw it clearly"
+  }
+ },
+ "needles": [
+  {
+   "id": "trunk",
+   "label": "Needle 1: beside the superior trunk and the suprascapular nerve",
+   "entry": [
+    19.0,
+    0.0,
+    2.006
+   ],
+   "tip": [
+    4.17,
+    0.0,
+    -21.502
+   ],
+   "length_mm": 27.795,
+   "direction": [
+    -0.53355,
+    0.0,
+    -0.84577
+   ],
+   "events": [
+    {
+     "at_mm": 0.0,
+     "surface": "Skin",
+     "id": "skin",
+     "kind": "dimple",
+     "layer_kind": "skin",
+     "depth_mm": 2.0,
+     "radius_mm": 6.0,
+     "decay_mm": 8.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 3.0,
+     "target_fascia": false,
+     "words": "the skin dimples under the tip, then gives and springs most of the way back",
+     "point_box": [
+      19.0,
+      0.0,
+      2.006
+     ],
+     "layers_moved": [
+      "skin",
+      "fat"
+     ],
+     "t_contact": 0.0,
+     "t_pop": 0.072,
+     "t_settled": 0.1799,
+     "residual_mm": 0.6,
+     "note": "the skin dimples; the subcutaneous fat under the dimple is compressed (decay_mm)",
+     "interface": "S0",
+     "section_profile_at_peak": [
+      [
+       7.0,
+       -0.238,
+       7.0,
+       -0.238
+      ],
+      [
+       8.0,
+       -0.204,
+       8.0,
+       -0.204
+      ],
+      [
+       9.0,
+       -0.171,
+       9.0,
+       -0.171
+      ],
+      [
+       10.0,
+       -0.077,
+       10.0,
+       -0.077
+      ],
+      [
+       11.0,
+       0.017,
+       10.993,
+       0.005
+      ],
+      [
+       12.0,
+       0.199,
+       11.914,
+       0.063
+      ],
+      [
+       13.0,
+       0.38,
+       12.771,
+       0.017
+      ],
+      [
+       14.0,
+       0.632,
+       13.598,
+       -0.006
+      ],
+      [
+       15.0,
+       0.884,
+       14.409,
+       -0.052
+      ],
+      [
+       16.0,
+       1.154,
+       15.229,
+       -0.067
+      ],
+      [
+       17.0,
+       1.424,
+       16.076,
+       -0.04
+      ],
+      [
+       18.0,
+       1.715,
+       16.972,
+       0.086
+      ],
+      [
+       19.0,
+       2.006,
+       17.933,
+       0.315
+      ],
+      [
+       20.0,
+       2.277,
+       18.973,
+       0.649
+      ],
+      [
+       21.0,
+       2.547,
+       20.081,
+       1.09
+      ],
+      [
+       22.0,
+       2.783,
+       21.239,
+       1.577
+      ],
+      [
+       23.0,
+       3.019,
+       22.424,
+       2.107
+      ],
+      [
+       24.0,
+       3.273,
+       23.612,
+       2.658
+      ],
+      [
+       25.0,
+       3.527,
+       24.784,
+       3.184
+      ],
+      [
+       26.0,
+       3.765,
+       25.918,
+       3.636
+      ],
+      [
+       27.0,
+       4.004,
+       26.992,
+       3.991
+      ],
+      [
+       28.0,
+       4.237,
+       28.0,
+       4.237
+      ],
+      [
+       29.0,
+       4.471,
+       29.0,
+       4.471
+      ],
+      [
+       30.0,
+       4.697,
+       30.0,
+       4.697
+      ],
+      [
+       31.0,
+       4.922,
+       31.0,
+       4.922
+      ]
+     ]
+    },
+    {
+     "at_mm": 2.35,
+     "surface": "Subcutaneous tissue",
+     "id": "fat",
+     "kind": "compress",
+     "layer_kind": "fat",
+     "depth_mm": 1.0,
+     "radius_mm": 5.0,
+     "decay_mm": 3.0,
+     "spring_back": null,
+     "pop": false,
+     "relax_mm": 0.0,
+     "target_fascia": false,
+     "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
+     "point_box": [
+      17.746,
+      0.0,
+      0.018
+     ],
+     "layers_moved": [
+      "fat"
+     ],
+     "t_contact": 0.0845,
+     "t_pop": null,
+     "t_settled": null,
+     "residual_mm": 0.0,
+     "note": "drawn subcutaneous tissue: pressed while the tip is in it",
+     "to_mm": 5.15,
+     "t_end": 0.1853
+    },
+    {
+     "at_mm": 24.7,
+     "surface": "Investing layer of the deep cervical fascia",
+     "id": "investing_layer_display_r",
+     "kind": "tent then pop",
+     "layer_kind": "fascia",
+     "depth_mm": 1.2,
+     "radius_mm": 4.0,
+     "decay_mm": 3.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 2.0,
+     "target_fascia": false,
+     "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back",
+     "point_box": [
+      5.821,
+      0.0,
+      -18.884
+     ],
+     "layers_moved": [
+      "investing_layer_display_r"
+     ],
+     "t_contact": 0.8887,
+     "t_pop": 0.9318,
+     "t_settled": 1.0,
+     "residual_mm": 0.36,
+     "note": "real sheet of the source",
+     "interface": "INV",
+     "interface_match_mm": 0.01,
+     "section_profile_at_peak": [
+      [
+       -2.18,
+       -16.707,
+       -2.179,
+       -16.707
+      ],
+      [
+       -1.18,
+       -16.374,
+       -1.179,
+       -16.374
+      ],
+      [
+       -0.18,
+       -16.045,
+       -0.179,
+       -16.045
+      ],
+      [
+       0.82,
+       -15.718,
+       0.821,
+       -15.718
+      ],
+      [
+       1.82,
+       -15.875,
+       1.821,
+       -15.875
+      ],
+      [
+       2.82,
+       -16.138,
+       2.821,
+       -16.138
+      ],
+      [
+       3.82,
+       -16.939,
+       3.668,
+       -17.181
+      ],
+      [
+       4.82,
+       -17.857,
+       4.36,
+       -18.588
+      ],
+      [
+       5.82,
+       -18.87,
+       5.181,
+       -19.885
+      ],
+      [
+       6.82,
+       -19.905,
+       6.359,
+       -20.638
+      ],
+      [
+       7.82,
+       -20.891,
+       7.675,
+       -21.122
+      ],
+      [
+       8.82,
+       -21.865,
+       8.821,
+       -21.865
+      ],
+      [
+       9.82,
+       -22.672,
+       9.821,
+       -22.672
+      ],
+      [
+       10.82,
+       -23.443,
+       10.821,
+       -23.443
+      ],
+      [
+       11.82,
+       -24.101,
+       11.821,
+       -24.101
+      ],
+      [
+       12.82,
+       -24.734,
+       12.821,
+       -24.734
+      ],
+      [
+       13.82,
+       -25.159,
+       13.821,
+       -25.159
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scn",
+   "label": "Needle 2: supraclavicular nerves",
+   "entry": [
+    19.0,
+    0.0,
+    2.006
+   ],
+   "tip": [
+    -28.0,
+    0.0,
+    -18.196
+   ],
+   "length_mm": 51.158,
+   "direction": [
+    -0.91873,
+    0.0,
+    -0.3949
+   ],
+   "events": [
+    {
+     "at_mm": 0.0,
+     "surface": "Skin",
+     "id": "skin",
+     "kind": "dimple",
+     "layer_kind": "skin",
+     "depth_mm": 2.0,
+     "radius_mm": 6.0,
+     "decay_mm": 8.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 3.0,
+     "target_fascia": false,
+     "words": "the skin dimples under the tip, then gives and springs most of the way back",
+     "point_box": [
+      19.0,
+      0.0,
+      2.006
+     ],
+     "layers_moved": [
+      "skin",
+      "fat"
+     ],
+     "t_contact": 0.0,
+     "t_pop": 0.0391,
+     "t_settled": 0.0977,
+     "residual_mm": 0.6,
+     "note": "the skin dimples; the subcutaneous fat under the dimple is compressed (decay_mm)",
+     "interface": "S0",
+     "section_profile_at_peak": [
+      [
+       7.0,
+       -0.238,
+       5.934,
+       -0.696
+      ],
+      [
+       8.0,
+       -0.204,
+       6.771,
+       -0.732
+      ],
+      [
+       9.0,
+       -0.171,
+       7.618,
+       -0.764
+      ],
+      [
+       10.0,
+       -0.077,
+       8.5,
+       -0.722
+      ],
+      [
+       11.0,
+       0.017,
+       9.394,
+       -0.673
+      ],
+      [
+       12.0,
+       0.199,
+       10.326,
+       -0.521
+      ],
+      [
+       13.0,
+       0.38,
+       11.269,
+       -0.364
+      ],
+      [
+       14.0,
+       0.632,
+       12.234,
+       -0.127
+      ],
+      [
+       15.0,
+       0.884,
+       13.206,
+       0.113
+      ],
+      [
+       16.0,
+       1.154,
+       14.186,
+       0.374
+      ],
+      [
+       17.0,
+       1.424,
+       15.172,
+       0.638
+      ],
+      [
+       18.0,
+       1.715,
+       16.165,
+       0.926
+      ],
+      [
+       19.0,
+       2.006,
+       17.163,
+       1.217
+      ],
+      [
+       20.0,
+       2.277,
+       18.166,
+       1.488
+      ],
+      [
+       21.0,
+       2.547,
+       19.175,
+       1.763
+      ],
+      [
+       22.0,
+       2.783,
+       20.195,
+       2.007
+      ],
+      [
+       23.0,
+       3.019,
+       21.222,
+       2.255
+      ],
+      [
+       24.0,
+       3.273,
+       22.254,
+       2.522
+      ],
+      [
+       25.0,
+       3.527,
+       23.292,
+       2.793
+      ],
+      [
+       26.0,
+       3.765,
+       24.339,
+       3.051
+      ],
+      [
+       27.0,
+       4.004,
+       25.391,
+       3.312
+      ],
+      [
+       28.0,
+       4.237,
+       26.451,
+       3.572
+      ],
+      [
+       29.0,
+       4.471,
+       27.516,
+       3.833
+      ],
+      [
+       30.0,
+       4.697,
+       28.588,
+       4.089
+      ],
+      [
+       31.0,
+       4.922,
+       29.663,
+       4.348
+      ]
+     ]
+    },
+    {
+     "at_mm": 9.3,
+     "surface": "Subcutaneous tissue",
+     "id": "fat",
+     "kind": "compress",
+     "layer_kind": "fat",
+     "depth_mm": 1.0,
+     "radius_mm": 5.0,
+     "decay_mm": 3.0,
+     "spring_back": null,
+     "pop": false,
+     "relax_mm": 0.0,
+     "target_fascia": false,
+     "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
+     "point_box": [
+      10.456,
+      0.0,
+      -1.667
+     ],
+     "layers_moved": [
+      "fat"
+     ],
+     "t_contact": 0.1818,
+     "t_pop": null,
+     "t_settled": null,
+     "residual_mm": 0.0,
+     "note": "drawn subcutaneous tissue: pressed while the tip is in it",
+     "to_mm": 14.75,
+     "t_end": 0.2883
+    },
+    {
+     "at_mm": 48.28,
+     "surface": "Investing layer of the deep cervical fascia",
+     "id": "investing_layer_display_r",
+     "kind": "tent then pop",
+     "layer_kind": "fascia",
+     "depth_mm": 1.2,
+     "radius_mm": 4.0,
+     "decay_mm": 3.0,
+     "spring_back": 0.7,
+     "pop": true,
+     "relax_mm": 2.0,
+     "target_fascia": false,
+     "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back",
+     "point_box": [
+      -25.356,
+      0.0,
+      -17.06
+     ],
+     "layers_moved": [
+      "investing_layer_display_r"
+     ],
+     "t_contact": 0.9437,
+     "t_pop": 0.9672,
+     "t_settled": 1.0,
+     "residual_mm": 0.36,
+     "note": "real sheet of the source",
+     "interface": "INV",
+     "interface_match_mm": 0.02,
+     "section_profile_at_peak": [
+      [
+       -33.36,
+       -10.511,
+       -33.356,
+       -10.511
+      ],
+      [
+       -32.36,
+       -11.461,
+       -32.356,
+       -11.461
+      ],
+      [
+       -31.36,
+       -12.782,
+       -31.356,
+       -12.782
+      ],
+      [
+       -30.36,
+       -13.801,
+       -30.356,
+       -13.801
+      ],
+      [
+       -29.36,
+       -14.652,
+       -29.365,
+       -14.656
+      ],
+      [
+       -28.36,
+       -15.352,
+       -28.61,
+       -15.462
+      ],
+      [
+       -27.36,
+       -15.969,
+       -27.993,
+       -16.243
+      ],
+      [
+       -26.36,
+       -16.538,
+       -27.323,
+       -16.953
+      ],
+      [
+       -25.36,
+       -17.079,
+       -26.458,
+       -17.553
+      ],
+      [
+       -24.36,
+       -17.571,
+       -25.326,
+       -17.988
+      ],
+      [
+       -23.36,
+       -18.035,
+       -24.036,
+       -18.327
+      ],
+      [
+       -22.36,
+       -18.231,
+       -22.8,
+       -18.422
+      ],
+      [
+       -21.36,
+       -18.28,
+       -21.63,
+       -18.397
+      ],
+      [
+       -20.36,
+       -18.344,
+       -20.483,
+       -18.398
+      ],
+      [
+       -19.36,
+       -18.416,
+       -19.385,
+       -18.429
+      ],
+      [
+       -18.36,
+       -18.685,
+       -18.356,
+       -18.685
+      ],
+      [
+       -17.36,
+       -19.062,
+       -17.356,
+       -19.062
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
