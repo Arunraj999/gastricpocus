@@ -252,7 +252,7 @@
     {
      "n": 13,
      "adds": "Transversus thoracis",
-     "caption": "Transversus thoracis: a thin muscle on the inside of the front of the chest, from the back of the lower sternum to the cartilages of ribs 2 to 6. Its slips vary.",
+     "caption": "Transversus thoracis: a thin muscle on the inside of the front of the chest, from the back of the lower sternum to the cartilages of ribs 2 to 6. In most people its slips form a complete layer behind the fourth space.",
      "cite": [
       "PAGE",
       "R13"
@@ -333,7 +333,7 @@
    "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
    "key": [
     "Solid: real model geometry (Z-Anatomy).",
-    "Constructed from published anatomy: transversus thoracis and the parietal pleura behind the internal thoracic vessels, as in the rotating 3D scene of this page.",
+    "Constructed from published anatomy: transversus thoracis (its slips and the muscle between them) and the parietal pleura behind the internal thoracic vessels, as in the rotating 3D scene of this page.",
     "Constructed from published anatomy: the internal thoracic artery and its two veins (closed tubes), the anterior parts of the intercostal nerves with their anterior cutaneous branches and the perforating branches of the artery (dashed).",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the pectoral fascia, the loose tissue of the two planes, the endothoracic fascia, the local anaesthetic."
    ],
@@ -377,7 +377,7 @@
      ]
     },
     {
-     "name": "Transversus thoracis and the parietal pleura, re-seated behind the internal thoracic vessels",
+     "name": "Transversus thoracis, a complete layer behind the internal thoracic vessels and the fourth space, and the parietal pleura behind it",
      "tag": "constructed from published anatomy",
      "sources": [
       "CA",
