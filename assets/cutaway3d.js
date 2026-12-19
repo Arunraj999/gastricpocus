@@ -98,7 +98,7 @@ const ss = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
 /* Words shown on a page never carry a build or review note: a clause that speaks of the model, of what is not drawn, or of a difference from life is for the review list (docs/nora2-ai/REVIEW-LIST.md), not for the reader. pub() drops such clauses; scrub() applies it to every string of a figure's words once, at load. */
-const REVW = /\b(?:(?:this|the|its|source) model\b|adult model's|real model geometry|model (?:line|data)|the source leaves|source fault|than in life|not drawn|not shown|left out|not added|not in this block|held back|held until|held in the data|thinned|drawn thin|layers closed up|not modelled|not built|the viewer|said so in the key|figure choice|corrected (?:path|paths|line|centre line)|Dr Mohanraj|not a measured layer)|\(spec /i;
+const REVW = /\b(?:(?:this|the|its|source) model\b|adult model's|real model geometry|model (?:line|data)|the source leaves|source fault|than in life|not drawn|not shown|left out|not added|not in this block|held back|held until|held in the data|thinned|drawn thin|layers closed up|not modelled|not built|the viewer|said so in the key|figure choice|corrected (?:path|paths|line|centre line)|Dr Mohanraj|not a measured layer|not posed|not turned in this picture|as it is: standing)|\(spec /i;
 const pub = s => {
   let t = String(s == null ? '' : s); if (!REVW.test(t)) return t;
   t = t.replace(/\s*\([^()]*\)/g, m => REVW.test(m) ? '' : m);
