@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"ul-cut-17-digital-block\", copied from docs/nora2-ai/cutaway/defs-ul-cut-17-digital-block.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-17-digital-block.json",
- "source_sha256_16": "a1e77c4b3a90b675",
+ "source_sha256_16": "5f8d20202d8d9a82",
  "blocks": [
   {
    "id": "ul-cut-17-digital-block",
@@ -222,7 +222,7 @@
       "Skin of the back of the finger",
       "Subcutaneous tissue of the back of the finger"
      ],
-     "endpoint": "First a little under the dorsal skin for the dorsal digital nerve, then advanced beside the phalanx towards the palm to lie near the palmar digital nerve (the usual description; the trials define the block only as a dorsal injection into each web space) [R2]. The tip lies in the subcutaneous tissue at the side of the finger, 0.75 mm from the nerve on its dorsal and medial side; entry, angle and depth are figure choices.",
+     "endpoint": "First a little under the dorsal skin for the dorsal digital nerve, then advanced beside the phalanx towards the palm to lie near the palmar digital nerve (the usual description; the trials define the block only as a dorsal injection into each web space) [R2]. The tip lies in the subcutaneous tissue at the side of the finger, 1 mm from the nerve on its dorsal side; entry, angle and depth are figure choices.",
      "src": [
       "R2",
       "DEF"

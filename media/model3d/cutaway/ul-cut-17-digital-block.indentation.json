@@ -3,7 +3,7 @@
  "dictum": "Dr Mohanraj, 10 December 2026, repeated 11 December: as the needle goes in it should indent the skin and the fat and make a depression from the pressure it creates, on every block (\"Use it as a dictum for all blocks as well\").",
  "engine_status": "read by assets/cutaway3d.js (needle indentation, VER 4)",
  "manifest": "ul-cut-17-digital-block.json",
- "manifest_bin_sha256": "208a78c82d5001ec8d773a363e7c6337b17e93593839c7bf7bde2a62a551ea71",
+ "manifest_bin_sha256": "397de08c4e32c58cd26a85c1d45b50413e9d7357dfa1745ca00b491b2b583bf7",
  "units": "mm, box frame (u radial, v along the finger towards the knuckle, w towards the back of the finger)",
  "timeline_rule": "For the dimple (skin): while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the skin moves with the tip (a = tip_s - at_mm); at t_pop it gives and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress events (the subcutaneous tissue) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
  "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the cut face (both needles lie in it, v 0), which gives the cross-section dent; section_profile_at_peak holds that dent: [u, w before, u after, w after] at a = depth_mm.",
@@ -45,20 +45,20 @@
    "id": "radial",
    "label": "Step 1: radial side of the finger",
    "entry": [
-    10.429,
+    9.678,
     0.0,
-    2.831
+    7.351
    ],
    "tip": [
-    6.122,
+    6.703,
     0.0,
-    -1.953
+    -1.805
    ],
-   "length_mm": 6.437,
+   "length_mm": 9.627,
    "direction": [
-    -0.66908,
+    -0.30902,
     0.0,
-    -0.74319
+    -0.95106
    ],
    "events": [
     {
@@ -76,9 +76,9 @@
      "target_fascia": false,
      "words": "the skin of the back of the finger dimples under the tip, then gives and springs most of the way back",
      "point_box": [
-      10.429,
+      9.678,
       0.0,
-      2.831
+      7.351
      ],
      "layers_moved": [
       "skin",
@@ -86,8 +86,8 @@
       "fat_p"
      ],
      "t_contact": 0.0,
-     "t_pop": 0.1553,
-     "t_settled": 0.3884,
+     "t_pop": 0.1039,
+     "t_settled": 0.2597,
      "residual_mm": 0.3,
      "note": "the skin of the back of the finger dimples; the subcutaneous tissue under the dimple is compressed (decay_mm)",
      "interface": "skin outline of the cut face (v 0)",
@@ -95,62 +95,56 @@
       [
        10.431,
        2.703,
-       9.766,
-       1.964
+       10.431,
+       2.703
       ],
       [
-       -6.724,
-       -7.28,
-       -6.724,
-       -7.28
+       10.422,
+       3.262,
+       10.422,
+       3.262
       ],
       [
-       -6.179,
-       -7.583,
-       -6.179,
-       -7.583
+       10.4,
+       3.822,
+       10.4,
+       3.822
       ],
       [
-       -5.623,
-       -7.861,
-       -5.623,
-       -7.861
+       10.361,
+       4.382,
+       10.355,
+       4.362
       ],
       [
-       -5.059,
-       -8.118,
-       -5.059,
-       -8.118
+       10.302,
+       4.944,
+       10.263,
+       4.824
       ],
       [
-       -4.485,
-       -8.354,
-       -4.485,
-       -8.354
+       10.218,
+       5.506,
+       10.119,
+       5.201
       ],
       [
-       -3.903,
-       -8.569,
-       -3.903,
-       -8.569
+       10.107,
+       6.065,
+       9.929,
+       5.518
       ],
       [
-       -3.312,
-       -8.76,
-       -3.312,
-       -8.76
+       9.964,
+       6.62,
+       9.708,
+       5.832
       ],
       [
-       -2.712,
-       -8.923,
-       -2.712,
-       -8.923
-      ],
-      [
-       -2.103,
-       -9.055,
-       -2.103,
-       -9.055
+       9.782,
+       7.166,
+       9.478,
+       6.228
       ],
       [
        -1.486,
@@ -311,44 +305,44 @@
       [
        10.277,
        -0.714,
-       10.274,
-       -0.716
+       10.277,
+       -0.714
       ],
       [
        10.333,
        -0.13,
-       10.303,
-       -0.164
+       10.333,
+       -0.13
       ],
       [
        10.373,
        0.447,
-       10.263,
-       0.325
+       10.373,
+       0.447
       ],
       [
        10.401,
        1.018,
-       10.154,
-       0.743
+       10.401,
+       1.018
       ],
       [
        10.419,
        1.583,
-       10.0,
-       1.118
+       10.419,
+       1.583
       ],
       [
        10.429,
        2.144,
-       9.851,
-       1.501
+       10.429,
+       2.144
       ]
      ],
      "section_profile_note": "points of the outer skin line of the cut face: [u, w before, u after, w after] at a = depth_mm (box frame, mm)"
     },
     {
-     "at_mm": 1.53,
+     "at_mm": 1.56,
      "surface": "Subcutaneous tissue of the back of the finger",
      "id": "fat_d",
      "kind": "compress",
@@ -362,69 +356,63 @@
      "target_fascia": false,
      "words": "the subcutaneous tissue is pressed ahead of the tip and round the shaft while the needle advances",
      "point_box": [
-      9.405,
+      9.196,
       0.0,
-      1.694
+      5.867
      ],
      "layers_moved": [
       "fat_d"
      ],
-     "t_contact": 0.2377,
+     "t_contact": 0.162,
      "t_pop": null,
      "t_settled": null,
      "residual_mm": 0.0,
-     "to_mm": 2.47,
-     "t_end": 0.3837,
+     "to_mm": 6.68,
+     "t_end": 0.6939,
      "note": "drawn subcutaneous tissue: pressed ahead of the tip and round the shaft while the tip is in it; the dorsal deposit is given here, under the dorsal skin",
      "interface": "skin-fat boundary of the cut face (v 0)",
      "section_profile_at_peak": [
       [
-       -4.578,
-       -7.038,
-       -4.578,
-       -7.038
+       9.431,
+       2.703,
+       9.431,
+       2.703
       ],
       [
-       -4.06,
-       -7.247,
-       -4.06,
-       -7.247
+       9.434,
+       3.21,
+       9.434,
+       3.21
       ],
       [
-       -3.535,
-       -7.437,
-       -3.535,
-       -7.437
+       9.427,
+       3.719,
+       9.427,
+       3.719
       ],
       [
-       -3.003,
-       -7.607,
-       -3.003,
-       -7.607
+       9.405,
+       4.231,
+       9.405,
+       4.231
       ],
       [
-       -2.463,
-       -7.754,
-       -2.463,
-       -7.754
+       9.364,
+       4.745,
+       9.33,
+       4.641
       ],
       [
-       -1.915,
-       -7.872,
-       -1.915,
-       -7.872
+       9.302,
+       5.26,
+       9.198,
+       4.939
       ],
       [
-       -1.361,
-       -7.959,
-       -1.361,
-       -7.959
-      ],
-      [
-       -0.802,
-       -8.01,
-       -0.802,
-       -8.01
+       9.215,
+       5.775,
+       9.062,
+       5.304
       ],
       [
        -0.24,
@@ -579,31 +567,37 @@
       [
        9.317,
        0.142,
-       9.296,
-       0.119
+       9.317,
+       0.142
       ],
       [
        9.354,
        0.664,
-       9.229,
-       0.525
+       9.354,
+       0.664
       ],
       [
        9.382,
        1.179,
-       9.119,
-       0.887
+       9.382,
+       1.179
       ],
       [
        9.404,
        1.69,
-       9.069,
-       1.318
+       9.404,
+       1.69
+      ],
+      [
+       9.42,
+       2.197,
+       9.42,
+       2.197
       ]
      ]
     },
     {
-     "at_mm": 2.47,
+     "at_mm": 6.68,
      "surface": "Palmar subcutaneous fat",
      "id": "fat_p",
      "kind": "compress",
@@ -617,19 +611,19 @@
      "target_fascia": false,
      "words": "the subcutaneous tissue is pressed ahead of the tip and round the shaft while the needle advances",
      "point_box": [
-      8.776,
+      7.614,
       0.0,
-      0.995
+      0.998
      ],
      "layers_moved": [
       "fat_p"
      ],
-     "t_contact": 0.3837,
+     "t_contact": 0.6939,
      "t_pop": null,
      "t_settled": null,
      "residual_mm": 0.0,
-     "to_mm": 6.44,
-     "t_end": 1.0004,
+     "to_mm": 9.63,
+     "t_end": 1.0003,
      "note": "drawn subcutaneous tissue: pressed ahead of the tip and round the shaft while the tip is in it; the tip ends in it beside the palmar digital nerve",
      "interface": null,
      "section_profile_note": "no drawn line crosses the needle here (it runs inside the fat): the engine should take any dent from the mesh itself"
@@ -640,20 +634,20 @@
    "id": "ulnar",
    "label": "Step 2: ulnar side of the finger",
    "entry": [
-    -9.789,
+    -9.076,
     0.0,
-    1.452
+    3.645
    ],
    "tip": [
-    -6.723,
+    -7.305,
     0.0,
-    -1.953
+    -1.805
    ],
-   "length_mm": 4.582,
+   "length_mm": 5.731,
    "direction": [
-    0.66915,
+    0.30905,
     0.0,
-    -0.74313
+    -0.95105
    ],
    "events": [
     {
@@ -671,9 +665,9 @@
      "target_fascia": false,
      "words": "the skin of the back of the finger dimples under the tip, then gives and springs most of the way back",
      "point_box": [
-      -9.789,
+      -9.076,
       0.0,
-      1.452
+      3.645
      ],
      "layers_moved": [
       "skin",
@@ -681,53 +675,77 @@
       "fat_p"
      ],
      "t_contact": 0.0,
-     "t_pop": 0.2182,
-     "t_settled": 0.5456,
+     "t_pop": 0.1745,
+     "t_settled": 0.4363,
      "residual_mm": 0.3,
      "note": "the skin of the back of the finger dimples; the subcutaneous tissue under the dimple is compressed (decay_mm)",
      "interface": "skin outline of the cut face (v 0)",
      "section_profile_at_peak": [
       [
+       -9.081,
+       3.632,
+       -8.772,
+       2.681
+      ],
+      [
+       -9.251,
+       3.175,
+       -8.965,
+       2.296
+      ],
+      [
+       -9.413,
+       2.703,
+       -9.185,
+       2.001
+      ],
+      [
+       -9.569,
+       2.214,
+       -9.414,
+       1.737
+      ],
+      [
        -9.72,
        1.707,
-       -9.061,
-       0.975
+       -9.635,
+       1.445
       ],
       [
        -9.863,
        1.179,
-       -9.21,
-       0.455
+       -9.83,
+       1.078
       ],
       [
        -9.994,
        0.63,
-       -9.457,
-       0.033
+       -9.989,
+       0.613
       ],
       [
        -10.11,
        0.059,
-       -9.749,
-       -0.343
+       -10.11,
+       0.059
       ],
       [
        -10.204,
        -0.534,
-       -10.017,
-       -0.742
+       -10.204,
+       -0.534
       ],
       [
        -10.271,
        -1.147,
-       -10.206,
-       -1.219
+       -10.271,
+       -1.147
       ],
       [
        -10.305,
        -1.778,
-       -10.296,
-       -1.789
+       -10.305,
+       -1.778
       ],
       [
        -10.305,
@@ -872,60 +890,12 @@
        -9.128,
        1.003,
        -9.128
-      ],
-      [
-       1.617,
-       -9.022,
-       1.617,
-       -9.022
-      ],
-      [
-       2.222,
-       -8.882,
-       2.222,
-       -8.882
-      ],
-      [
-       2.818,
-       -8.712,
-       2.818,
-       -8.712
-      ],
-      [
-       3.405,
-       -8.517,
-       3.405,
-       -8.517
-      ],
-      [
-       3.983,
-       -8.299,
-       3.983,
-       -8.299
-      ],
-      [
-       4.552,
-       -8.06,
-       4.552,
-       -8.06
-      ],
-      [
-       5.112,
-       -7.802,
-       5.112,
-       -7.802
-      ],
-      [
-       5.663,
-       -7.522,
-       5.663,
-       -7.522
       ]
      ],
      "section_profile_note": "points of the outer skin line of the cut face: [u, w before, u after, w after] at a = depth_mm (box frame, mm)"
     },
     {
-     "at_mm": 1.14,
+     "at_mm": 1.56,
      "surface": "Subcutaneous tissue of the back of the finger",
      "id": "fat_d",
      "kind": "compress",
@@ -939,51 +909,69 @@
      "target_fascia": false,
      "words": "the subcutaneous tissue is pressed ahead of the tip and round the shaft while the needle advances",
      "point_box": [
-      -9.026,
+      -8.594,
       0.0,
-      0.605
+      2.161
      ],
      "layers_moved": [
       "fat_d"
      ],
-     "t_contact": 0.2488,
+     "t_contact": 0.2722,
      "t_pop": null,
      "t_settled": null,
      "residual_mm": 0.0,
-     "to_mm": 0.61,
-     "t_end": 0.1331,
+     "to_mm": 2.78,
+     "t_end": 0.4851,
      "note": "drawn subcutaneous tissue: pressed ahead of the tip and round the shaft while the tip is in it; the dorsal deposit is given here, under the dorsal skin",
      "interface": "skin-fat boundary of the cut face (v 0)",
      "section_profile_at_peak": [
       [
+       -8.56,
+       2.267,
+       -8.406,
+       1.793
+      ],
+      [
+       -8.705,
+       1.814,
+       -8.569,
+       1.395
+      ],
+      [
+       -8.844,
+       1.341,
+       -8.768,
+       1.107
+      ],
+      [
        -8.976,
        0.847,
-       -8.647,
-       0.482
+       -8.958,
+       0.791
       ],
       [
        -9.094,
        0.331,
-       -8.778,
-       -0.02
+       -9.094,
+       0.331
       ],
       [
        -9.194,
        -0.206,
-       -8.988,
-       -0.436
+       -9.194,
+       -0.206
       ],
       [
        -9.27,
        -0.763,
-       -9.192,
-       -0.85
+       -9.27,
+       -0.763
       ],
       [
        -9.317,
        -1.338,
-       -9.309,
-       -1.348
+       -9.317,
+       -1.338
       ],
       [
        -9.333,
@@ -1116,59 +1104,11 @@
        -8.023,
        -0.24,
        -8.023
-      ],
-      [
-       0.32,
-       -7.998,
-       0.32,
-       -7.998
-      ],
-      [
-       0.878,
-       -7.936,
-       0.878,
-       -7.936
-      ],
-      [
-       1.429,
-       -7.839,
-       1.429,
-       -7.839
-      ],
-      [
-       1.973,
-       -7.713,
-       1.973,
-       -7.713
-      ],
-      [
-       2.509,
-       -7.56,
-       2.509,
-       -7.56
-      ],
-      [
-       3.037,
-       -7.385,
-       3.037,
-       -7.385
-      ],
-      [
-       3.557,
-       -7.191,
-       3.557,
-       -7.191
-      ],
-      [
-       4.071,
-       -6.98,
-       4.071,
-       -6.98
       ]
      ]
     },
     {
-     "at_mm": 0.61,
+     "at_mm": 2.78,
      "surface": "Palmar subcutaneous fat",
      "id": "fat_p",
      "kind": "compress",
@@ -1182,19 +1122,19 @@
      "target_fascia": false,
      "words": "the subcutaneous tissue is pressed ahead of the tip and round the shaft while the needle advances",
      "point_box": [
-      -9.381,
+      -8.217,
       0.0,
-      0.999
+      1.001
      ],
      "layers_moved": [
       "fat_p"
      ],
-     "t_contact": 0.1331,
+     "t_contact": 0.4851,
      "t_pop": null,
      "t_settled": null,
      "residual_mm": 0.0,
-     "to_mm": 4.58,
-     "t_end": 0.9996,
+     "to_mm": 5.73,
+     "t_end": 0.9999,
      "note": "drawn subcutaneous tissue: pressed ahead of the tip and round the shaft while the tip is in it; the tip ends in it beside the palmar digital nerve",
      "interface": null,
      "section_profile_note": "no drawn line crosses the needle here (it runs inside the fat): the engine should take any dent from the mesh itself"

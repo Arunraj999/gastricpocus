@@ -20,8 +20,8 @@
  },
  "bin": {
   "file": "ul-cut-17-digital-block.bin",
-  "bytes": 1333584,
-  "sha256": "208a78c82d5001ec8d773a363e7c6337b17e93593839c7bf7bde2a62a551ea71",
+  "bytes": 1322372,
+  "sha256": "397de08c4e32c58cd26a85c1d45b50413e9d7357dfa1745ca00b491b2b583bf7",
   "layout": "see docs/nora2-ai/cutaway/FORMAT.md; little-endian; every array starts on a 4-byte boundary at the byte offset given"
  },
  "frame": {
@@ -382,7 +382,7 @@
   }
  ],
  "totals": {
-  "triangles": 111622,
+  "triangles": 111638,
   "pieces": 21,
   "zones": 3,
   "deposits": 4
@@ -415,10 +415,10 @@
     "bone_before_endpoint": [],
     "pleura_or_peritoneum_crossed": [],
     "clearances_mm": {
-     "bone_tendons_sheath_ligament_mm": 0.15,
-     "palmar_artery_mm": 0.57,
-     "dorsal_nerve_mm": 3.86,
-     "palmar_nerve_shaft_mm": 2.4,
+     "bone_tendons_sheath_ligament_mm": 0.16,
+     "palmar_artery_mm": 0.32,
+     "dorsal_nerve_mm": 0.91,
+     "palmar_nerve_shaft_mm": 2.87,
      "note": "shaft drawn with radius 0.36 mm; clearances are from the drawn shaft surface, in the cut face"
     },
     "passes": true
@@ -437,10 +437,10 @@
     "bone_before_endpoint": [],
     "pleura_or_peritoneum_crossed": [],
     "clearances_mm": {
-     "bone_tendons_sheath_ligament_mm": 0.15,
-     "palmar_artery_mm": 0.58,
-     "dorsal_nerve_mm": 2.69,
-     "palmar_nerve_shaft_mm": 2.45,
+     "bone_tendons_sheath_ligament_mm": 0.16,
+     "palmar_artery_mm": 0.32,
+     "dorsal_nerve_mm": 1.7,
+     "palmar_nerve_shaft_mm": 2.89,
      "note": "shaft drawn with radius 0.36 mm; clearances are from the drawn shaft surface, in the cut face"
     },
     "passes": true
@@ -453,28 +453,28 @@
   },
   "deposit_in_its_plane": {
    "dorsal_radial": {
-    "samples": 1970,
-    "share_in_subcutaneous_tissue": 0.967,
-    "share_in_skin": 0.033,
+    "samples": 725,
+    "share_in_subcutaneous_tissue": 1.0,
+    "share_in_skin": 0.0,
     "share_in_real_deep_pieces": 0.0,
     "note": "grid samples every 0.25 mm (u, w) and 0.5 mm (v) inside the deposit; the drawn nerve and artery tubes lie inside the pool by design and are not counted"
    },
    "palmar_radial": {
-    "samples": 840,
+    "samples": 834,
     "share_in_subcutaneous_tissue": 1.0,
     "share_in_skin": 0.0,
     "share_in_real_deep_pieces": 0.0,
     "note": "grid samples every 0.25 mm (u, w) and 0.5 mm (v) inside the deposit; the drawn nerve and artery tubes lie inside the pool by design and are not counted"
    },
    "dorsal_ulnar": {
-    "samples": 1936,
-    "share_in_subcutaneous_tissue": 0.988,
-    "share_in_skin": 0.012,
+    "samples": 1323,
+    "share_in_subcutaneous_tissue": 1.0,
+    "share_in_skin": 0.0,
     "share_in_real_deep_pieces": 0.0,
     "note": "grid samples every 0.25 mm (u, w) and 0.5 mm (v) inside the deposit; the drawn nerve and artery tubes lie inside the pool by design and are not counted"
    },
    "palmar_ulnar": {
-    "samples": 845,
+    "samples": 841,
     "share_in_subcutaneous_tissue": 1.0,
     "share_in_skin": 0.0,
     "share_in_real_deep_pieces": 0.0,
@@ -483,26 +483,26 @@
   },
   "nerve_wrapped_by_deposit": {
    "dorsal_radial": [
-    0.75,
-    0.75,
-    0.75,
-    0.75
+    1.0,
+    1.0,
+    1.0,
+    1.0
    ],
    "palmar_radial": [
     0.83,
-    0.92,
-    0.5,
-    0.25
+    0.75,
+    0.42,
+    0.17
    ],
    "dorsal_ulnar": [
-    0.75,
-    0.75,
-    0.75,
-    0.75
+    1.0,
+    1.0,
+    1.0,
+    1.0
    ],
    "palmar_ulnar": [
     0.83,
-    0.92,
+    0.75,
     0.5,
     0.25
    ]
@@ -857,7 +857,25 @@
       ]
      ]
     }
-   ]
+   ],
+   "tendon_inset": {
+    "extensor_digitorum_r": {
+     "by": "proximal_phalanx_of_third_finger_of_hand_r",
+     "grown_mm": 0.05,
+     "triangles_before": 246,
+     "triangles_after": 362,
+     "largest_new_point_from_a_source_vertex_mm": 1.767,
+     "open_edges": 0
+    },
+    "humero_ulnar_head_of_flexor_digitorum_superficialis_r": {
+     "by": "flexor_digitorum_profundus_r",
+     "grown_mm": 0.05,
+     "triangles_before": 282,
+     "triangles_after": 430,
+     "largest_new_point_from_a_source_vertex_mm": 1.073,
+     "open_edges": 0
+    }
+   }
   },
   "palmar_nerve_depth_under_skin": {
    "palmar_digital_nerve_ulnar_r": {
@@ -983,9 +1001,9 @@
     "largest_opposed_cut_mm2": 0.0
    },
    "extensor_digitorum_r": {
-    "welded_vertices": 125,
+    "welded_vertices": 183,
     "parts": 1,
-    "triangles_kept": 246,
+    "triangles_kept": 362,
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
@@ -1022,17 +1040,17 @@
     "largest_opposed_cut_mm2": 0.0
    },
    "humero_ulnar_head_of_flexor_digitorum_superficialis_r": {
-    "welded_vertices": 143,
+    "welded_vertices": 217,
     "parts": 1,
-    "triangles_kept": 282,
+    "triangles_kept": 430,
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
-    "faces_with_all_three_normals_opposed": 1,
+    "faces_with_all_three_normals_opposed": 3,
     "largest_opposed_mm2": 0.233052,
     "opposed_on_outer_surface": 1,
-    "opposed_on_cut_or_cap": 0,
-    "largest_opposed_cut_mm2": 0.0
+    "opposed_on_cut_or_cap": 2,
+    "largest_opposed_cut_mm2": 0.087603
    },
    "flexor_digitorum_profundus_r": {
     "welded_vertices": 79,
@@ -1282,35 +1300,35 @@
     "largest_opposed_cut_mm2": 0.0
    },
    "dorsal_radial": {
-    "welded_vertices": 1204,
+    "welded_vertices": 1202,
     "parts": 1,
-    "triangles_kept": 2408,
-    "boundary_edges": 0,
-    "edges_used_more_than_twice": 0,
-    "same_winding_pairs": 0,
-    "faces_with_all_three_normals_opposed": 9,
-    "largest_opposed_mm2": 0.222602,
-    "opposed_on_outer_surface": 5,
-    "opposed_on_cut_or_cap": 4,
-    "largest_opposed_cut_mm2": 0.222602
-   },
-   "palmar_radial": {
-    "welded_vertices": 1572,
-    "parts": 1,
-    "triangles_kept": 3144,
+    "triangles_kept": 2404,
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
     "faces_with_all_three_normals_opposed": 1,
-    "largest_opposed_mm2": 3e-06,
-    "opposed_on_outer_surface": 0,
-    "opposed_on_cut_or_cap": 1,
-    "largest_opposed_cut_mm2": 3e-06
+    "largest_opposed_mm2": 0.0,
+    "opposed_on_outer_surface": 1,
+    "opposed_on_cut_or_cap": 0,
+    "largest_opposed_cut_mm2": 0.0
+   },
+   "palmar_radial": {
+    "welded_vertices": 1602,
+    "parts": 1,
+    "triangles_kept": 3204,
+    "boundary_edges": 0,
+    "edges_used_more_than_twice": 0,
+    "same_winding_pairs": 0,
+    "faces_with_all_three_normals_opposed": 3,
+    "largest_opposed_mm2": 6e-06,
+    "opposed_on_outer_surface": 1,
+    "opposed_on_cut_or_cap": 2,
+    "largest_opposed_cut_mm2": 6e-06
    },
    "dorsal_ulnar": {
-    "welded_vertices": 1760,
+    "welded_vertices": 1572,
     "parts": 1,
-    "triangles_kept": 3528,
+    "triangles_kept": 3148,
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
@@ -1321,16 +1339,16 @@
     "largest_opposed_cut_mm2": 0.0
    },
    "palmar_ulnar": {
-    "welded_vertices": 1553,
+    "welded_vertices": 1592,
     "parts": 1,
-    "triangles_kept": 3106,
+    "triangles_kept": 3184,
     "boundary_edges": 0,
     "edges_used_more_than_twice": 0,
     "same_winding_pairs": 0,
-    "faces_with_all_three_normals_opposed": 3,
-    "largest_opposed_mm2": 1e-06,
-    "opposed_on_outer_surface": 2,
-    "opposed_on_cut_or_cap": 1,
+    "faces_with_all_three_normals_opposed": 0,
+    "largest_opposed_mm2": 0.0,
+    "opposed_on_outer_surface": 0,
+    "opposed_on_cut_or_cap": 0,
     "largest_opposed_cut_mm2": 0.0
    }
   },
@@ -1460,35 +1478,35 @@
    ],
    "contrast": [],
    "entry": [
-    10.429,
+    9.678,
     0.0,
-    2.831
+    7.351
    ],
    "tip": [
-    6.122,
+    6.703,
     0.0,
-    -1.953
+    -1.805
    ],
    "hub_direction": [
-    0.66913,
+    0.30902,
     0.0,
-    0.74314
+    0.95106
    ],
    "polyline": [
     [
-     20.466,
+     14.313,
      0.0,
-     13.978
+     21.616
     ],
     [
-     10.429,
+     9.678,
      0.0,
-     2.831
+     7.351
     ],
     [
-     6.122,
+     6.703,
      0.0,
-     -1.953
+     -1.805
     ]
    ],
    "polyline_note": "hub end (15 mm outside the skin), skin entry, tip; box frame, mm",
@@ -1497,7 +1515,7 @@
     "max_abs_v": 0.0
    },
    "endpoint": {
-    "rule": "The tip lies in the cut face in the subcutaneous tissue at the radial side of the finger, beside the flexor sheath, 0.75 mm off the surface of the palmar digital nerve on its dorsal and medial side (away from the artery, which lies dorsolateral to the nerve). Entry on the skin of the radial side of the back of the finger; the needle runs palmarward beside the phalanx, 42 degrees from the dorsal-palmar axis, clear of the bone, the tendons, the artery and the dorsal digital nerve (clearances in checks). The angle, entry and depth are figure choices: no source states them.",
+    "rule": "The tip lies in the cut face in the subcutaneous tissue at the radial side of the finger, beside the flexor sheath, 1.00 mm off the surface of the palmar digital nerve on its dorsal side (away from the artery, which lies dorsolateral to the nerve). Entry on the skin of the radial side of the back of the finger; the needle runs palmarward beside the phalanx, 18 degrees from the dorsal-palmar axis, clear of the bone, the tendons, the artery and the dorsal digital nerve (clearances in checks). The angle, entry and depth are figure choices: no source states them.",
     "label": "beside the palmar digital nerve, in the subcutaneous tissue at the side of the finger",
     "path": "palmar_digital_nerve_radial_r"
    },
@@ -1511,7 +1529,7 @@
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
      "from_mm": 0.0,
-     "to_mm": 1.53,
+     "to_mm": 1.56,
      "group": "skin"
     },
     {
@@ -1522,8 +1540,8 @@
      "real": false,
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
-     "from_mm": 1.53,
-     "to_mm": 2.47,
+     "from_mm": 1.56,
+     "to_mm": 6.68,
      "group": "fat_d"
     },
     {
@@ -1534,8 +1552,8 @@
      "real": false,
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
-     "from_mm": 2.47,
-     "to_mm": 6.44,
+     "from_mm": 6.68,
+     "to_mm": 9.63,
      "group": "fat_p"
     }
    ],
@@ -1547,23 +1565,23 @@
      "kind": "skin",
      "real": false,
      "enters_mm": 0.0,
-     "leaves_mm": 1.53
+     "leaves_mm": 1.56
     },
     {
      "id": "fat_d",
      "name": "Subcutaneous tissue of the back of the finger",
      "kind": "fat",
      "real": false,
-     "enters_mm": 1.53,
-     "leaves_mm": 2.47
+     "enters_mm": 1.56,
+     "leaves_mm": 6.68
     },
     {
      "id": "fat_p",
      "name": "Palmar subcutaneous fat",
      "kind": "fat",
      "real": false,
-     "enters_mm": 2.47,
-     "leaves_mm": 6.44
+     "enters_mm": 6.68,
+     "leaves_mm": 9.63
     }
    ],
    "checks": {
@@ -1580,18 +1598,18 @@
     "bone_before_endpoint": [],
     "pleura_or_peritoneum_crossed": [],
     "clearances_mm": {
-     "bone_tendons_sheath_ligament_mm": 0.15,
-     "palmar_artery_mm": 0.57,
-     "dorsal_nerve_mm": 3.86,
-     "palmar_nerve_shaft_mm": 2.4,
+     "bone_tendons_sheath_ligament_mm": 0.16,
+     "palmar_artery_mm": 0.32,
+     "dorsal_nerve_mm": 0.91,
+     "palmar_nerve_shaft_mm": 2.87,
      "note": "shaft drawn with radius 0.36 mm; clearances are from the drawn shaft surface, in the cut face"
     },
     "passes": true
    },
    "qa": {
-    "length_skin_to_tip_mm": 6.44,
-    "angle_from_dorsal_palmar_axis_deg": 42.0,
-    "tip_bearing_from_nerve_deg": 90.0,
+    "length_skin_to_tip_mm": 9.63,
+    "angle_from_dorsal_palmar_axis_deg": 18.0,
+    "tip_bearing_from_nerve_deg": 110.0,
     "note": "Model geometry for internal checking only. Not a clinical number. Never shown on screen."
    }
   },
@@ -1607,35 +1625,35 @@
    ],
    "contrast": [],
    "entry": [
-    -9.789,
+    -9.076,
     0.0,
-    1.452
+    3.645
    ],
    "tip": [
-    -6.723,
+    -7.305,
     0.0,
-    -1.953
+    -1.805
    ],
    "hub_direction": [
-    -0.66913,
+    -0.30902,
     0.0,
-    0.74314
+    0.95106
    ],
    "polyline": [
     [
-     -19.826,
+     -13.711,
      0.0,
-     12.599
+     17.911
     ],
     [
-     -9.789,
+     -9.076,
      0.0,
-     1.452
+     3.645
     ],
     [
-     -6.723,
+     -7.305,
      0.0,
-     -1.953
+     -1.805
     ]
    ],
    "polyline_note": "hub end (15 mm outside the skin), skin entry, tip; box frame, mm",
@@ -1644,7 +1662,7 @@
     "max_abs_v": 0.0
    },
    "endpoint": {
-    "rule": "The tip lies in the cut face in the subcutaneous tissue at the ulnar side of the finger, beside the flexor sheath, 0.75 mm off the surface of the palmar digital nerve on its dorsal and medial side (away from the artery, which lies dorsolateral to the nerve). Entry on the skin of the ulnar side of the back of the finger; the needle runs palmarward beside the phalanx, 42 degrees from the dorsal-palmar axis, clear of the bone, the tendons, the artery and the dorsal digital nerve (clearances in checks). The angle, entry and depth are figure choices: no source states them.",
+    "rule": "The tip lies in the cut face in the subcutaneous tissue at the ulnar side of the finger, beside the flexor sheath, 1.00 mm off the surface of the palmar digital nerve on its dorsal side (away from the artery, which lies dorsolateral to the nerve). Entry on the skin of the ulnar side of the back of the finger; the needle runs palmarward beside the phalanx, 18 degrees from the dorsal-palmar axis, clear of the bone, the tendons, the artery and the dorsal digital nerve (clearances in checks). The angle, entry and depth are figure choices: no source states them.",
     "label": "beside the palmar digital nerve, in the subcutaneous tissue at the side of the finger",
     "path": "palmar_digital_nerve_ulnar_r"
    },
@@ -1658,7 +1676,7 @@
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
      "from_mm": 0.0,
-     "to_mm": 1.14,
+     "to_mm": 1.56,
      "group": "skin"
     },
     {
@@ -1669,8 +1687,8 @@
      "real": false,
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
-     "from_mm": 1.14,
-     "to_mm": 0.61,
+     "from_mm": 1.56,
+     "to_mm": 2.78,
      "group": "fat_d"
     },
     {
@@ -1681,8 +1699,8 @@
      "real": false,
      "tag": "drawn to sourced relations, illustrative",
      "show": "label",
-     "from_mm": 0.61,
-     "to_mm": 4.58,
+     "from_mm": 2.78,
+     "to_mm": 5.73,
      "group": "fat_p"
     }
    ],
@@ -1694,23 +1712,23 @@
      "kind": "skin",
      "real": false,
      "enters_mm": 0.0,
-     "leaves_mm": 1.14
+     "leaves_mm": 1.56
     },
     {
      "id": "fat_d",
      "name": "Subcutaneous tissue of the back of the finger",
      "kind": "fat",
      "real": false,
-     "enters_mm": 1.14,
-     "leaves_mm": 0.61
+     "enters_mm": 1.56,
+     "leaves_mm": 2.78
     },
     {
      "id": "fat_p",
      "name": "Palmar subcutaneous fat",
      "kind": "fat",
      "real": false,
-     "enters_mm": 0.61,
-     "leaves_mm": 4.58
+     "enters_mm": 2.78,
+     "leaves_mm": 5.73
     }
    ],
    "checks": {
@@ -1727,18 +1745,18 @@
     "bone_before_endpoint": [],
     "pleura_or_peritoneum_crossed": [],
     "clearances_mm": {
-     "bone_tendons_sheath_ligament_mm": 0.15,
-     "palmar_artery_mm": 0.58,
-     "dorsal_nerve_mm": 2.69,
-     "palmar_nerve_shaft_mm": 2.45,
+     "bone_tendons_sheath_ligament_mm": 0.16,
+     "palmar_artery_mm": 0.32,
+     "dorsal_nerve_mm": 1.7,
+     "palmar_nerve_shaft_mm": 2.89,
      "note": "shaft drawn with radius 0.36 mm; clearances are from the drawn shaft surface, in the cut face"
     },
     "passes": true
    },
    "qa": {
-    "length_skin_to_tip_mm": 4.58,
-    "angle_from_dorsal_palmar_axis_deg": 42.0,
-    "tip_bearing_from_nerve_deg": 90.0,
+    "length_skin_to_tip_mm": 5.73,
+    "angle_from_dorsal_palmar_axis_deg": 18.0,
+    "tip_bearing_from_nerve_deg": 110.0,
     "note": "Model geometry for internal checking only. Not a clinical number. Never shown on screen."
    }
   }
@@ -1767,88 +1785,88 @@
    "real": false,
    "tag": "drawn to sourced relations, illustrative (the spread of local anaesthetic is illustrative)",
    "centre_uv": [
-    9.065,
+    8.473,
     0.0
    ],
-   "radius_u": 3.5333157010548835,
+   "radius_u": 2.0577120922553434,
    "radius_v": 4.0,
-   "thickness": 7.07,
+   "thickness": 4.12,
    "lift_share": null,
    "rule": "fills its compartment",
-   "note": "a pool round the dorsal digital nerve, at most 7.1 by 4.0 by 7.1 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and the skin; the block holds the half proximal of the cut face. It raises the skin by up to 0.6 mm over its middle (a bleb). Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
+   "note": "a pool round the dorsal digital nerve, at most 4.1 by 4.0 by 4.1 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and the skin; the block holds the half proximal of the cut face. It raises the skin by up to 0.6 mm over its middle (a bleb). Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
    "floor_rule": "roof and floor: the top and bottom of the pool in each column (vertical rays); lift up to 0.60 mm over the pool (the skin bleb); push 0",
    "volume_mm3_note": "model geometry only, never shown",
    "stats": {
-    "volume_mm3": 58.21,
+    "volume_mm3": 21.23,
     "tip_inside_pool": null,
     "nerve_wrapped_share_at_v_0_1_2_3": [
-     0.75,
-     0.75,
-     0.75,
-     0.75
+     1.0,
+     1.0,
+     1.0,
+     1.0
     ],
     "in_plane": {
-     "samples": 1970,
-     "share_in_subcutaneous_tissue": 0.967,
-     "share_in_skin": 0.033,
+     "samples": 725,
+     "share_in_subcutaneous_tissue": 1.0,
+     "share_in_skin": 0.0,
      "share_in_real_deep_pieces": 0.0,
      "note": "grid samples every 0.25 mm (u, w) and 0.5 mm (v) inside the deposit; the drawn nerve and artery tubes lie inside the pool by design and are not counted"
     },
     "max_lift_mm": 0.6,
     "centre_box": [
-     9.065,
+     8.473,
      0.0,
-     4.662
+     6.255
     ]
    },
    "closed": true,
    "field": {
-    "u0": 4.532,
+    "u0": 5.415,
     "v0": 0.0,
     "step": 0.25,
-    "nu": 38,
+    "nu": 26,
     "nv": 21,
     "order": "row-major: index = iu * nv + iv; float32",
-    "floor": 1135664,
-    "roof": 1138856,
-    "lift": 1142048,
-    "push": 1145240,
-    "top": 1148432,
-    "bottom": 1151624
+    "floor": 1135900,
+    "roof": 1138084,
+    "lift": 1140268,
+    "push": 1142452,
+    "top": 1144636,
+    "bottom": 1146820
    },
    "mesh": {
-    "vertices": 1368,
-    "triangles": 2408,
+    "vertices": 1362,
+    "triangles": 2404,
     "q_min": [
-     5.53178,
+     6.40674,
      0.0,
-     1.16818
+     4.18875
     ],
-    "q_step": 0.00011017826766931442,
-    "quant_error_mm": 6e-05,
-    "zero_area_before_quantisation": 0,
+    "q_step": 6.103608758678569e-05,
+    "quant_error_mm": 3e-05,
+    "zero_area_before_quantisation": 1,
     "degenerate_after_quantisation": 0,
     "slivers_collapsed_on_the_grid": 0,
     "collapsed_area_mm2": 0.0,
     "largest_collapsed_mm2": 0.0,
-    "min_triangle_area_after_quantisation_mm2": 2.455e-06,
+    "min_triangle_area_after_quantisation_mm2": 8.9e-08,
     "welded": {
-     "welded_vertices": 1204,
+     "welded_vertices": 1202,
      "parts": 1,
-     "triangles_kept": 2408,
+     "triangles_kept": 2404,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
-     "faces_with_all_three_normals_opposed": 9,
-     "largest_opposed_mm2": 0.222602,
-     "opposed_on_outer_surface": 5,
-     "opposed_on_cut_or_cap": 4,
-     "largest_opposed_cut_mm2": 0.222602
+     "faces_with_all_three_normals_opposed": 1,
+     "largest_opposed_mm2": 0.0,
+     "opposed_on_outer_surface": 1,
+     "opposed_on_cut_or_cap": 0,
+     "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 1103432,
+    "pos": 1103768,
     "index_type": "u16",
-    "idx": 1111640,
-    "nrm": 1126088,
+    "idx": 1111940,
+    "nrm": 1126364,
     "groups": [
      [
       0,
@@ -1859,13 +1877,13 @@
      ],
      [
       6732,
-      492,
+      480,
       0,
       "cut",
       "v0"
      ]
     ],
-    "rest": 1130192
+    "rest": 1130452
    },
    "parting": {
     "rule": "To part the plane, move the vertices of the soft tissue. Above the pocket (w >= roof): w += lift(u,v) * s, s = 1 - smoothstep(0, 1, (w - roof(u,v)) / decay_up). Below it (w <= floor): w -= push(u,v) * s2. Bone, tendons, sheath, ligaments, nerves and arteries never move (the pool forms round them).",
@@ -1908,7 +1926,7 @@
    "real": false,
    "tag": "drawn to sourced relations, illustrative (the spread of local anaesthetic is illustrative)",
    "centre_uv": [
-    6.122,
+    6.412,
     0.0
    ],
    "radius_u": 1.9,
@@ -1920,16 +1938,16 @@
    "floor_rule": "roof and floor: the top and bottom of the pool in each column (vertical rays); lift 0; push 0",
    "volume_mm3_note": "model geometry only, never shown",
    "stats": {
-    "volume_mm3": 24.97,
+    "volume_mm3": 24.89,
     "tip_inside_pool": true,
     "nerve_wrapped_share_at_v_0_1_2_3": [
      0.83,
-     0.92,
-     0.5,
-     0.25
+     0.75,
+     0.42,
+     0.17
     ],
     "in_plane": {
-     "samples": 840,
+     "samples": 834,
      "share_in_subcutaneous_tissue": 1.0,
      "share_in_skin": 0.0,
      "share_in_real_deep_pieces": 0.0,
@@ -1937,76 +1955,76 @@
     },
     "max_lift_mm": 0.0,
     "centre_box": [
-     6.122,
+     6.412,
      0.0,
-     -2.678
+     -2.604
     ]
    },
    "closed": true,
    "field": {
-    "u0": 3.222,
+    "u0": 3.512,
     "v0": 0.0,
     "step": 0.25,
     "nu": 25,
     "nv": 23,
     "order": "row-major: index = iu * nv + iv; float32",
-    "floor": 1196968,
-    "roof": 1199268,
-    "lift": 1201568,
-    "push": 1203868,
-    "top": 1206168,
-    "bottom": 1208468
+    "floor": 1191956,
+    "roof": 1194256,
+    "lift": 1196556,
+    "push": 1198856,
+    "top": 1201156,
+    "bottom": 1203456
    },
    "mesh": {
-    "vertices": 1791,
-    "triangles": 3144,
+    "vertices": 1825,
+    "triangles": 3204,
     "q_min": [
-     4.21264,
+     4.50336,
      0.0,
-     -4.5449
+     -4.47568
     ],
     "q_step": 6.86655985351339e-05,
     "quant_error_mm": 3e-05,
-    "zero_area_before_quantisation": 2,
+    "zero_area_before_quantisation": 0,
     "degenerate_after_quantisation": 0,
     "slivers_collapsed_on_the_grid": 0,
     "collapsed_area_mm2": 0.0,
     "largest_collapsed_mm2": 0.0,
-    "min_triangle_area_after_quantisation_mm2": 2.7e-08,
+    "min_triangle_area_after_quantisation_mm2": 7.6e-08,
     "welded": {
-     "welded_vertices": 1572,
+     "welded_vertices": 1602,
      "parts": 1,
-     "triangles_kept": 3144,
+     "triangles_kept": 3204,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
-     "faces_with_all_three_normals_opposed": 1,
-     "largest_opposed_mm2": 3e-06,
-     "opposed_on_outer_surface": 0,
-     "opposed_on_cut_or_cap": 1,
-     "largest_opposed_cut_mm2": 3e-06
+     "faces_with_all_three_normals_opposed": 3,
+     "largest_opposed_mm2": 6e-06,
+     "opposed_on_outer_surface": 1,
+     "opposed_on_cut_or_cap": 2,
+     "largest_opposed_cut_mm2": 6e-06
     },
-    "pos": 1154816,
+    "pos": 1149004,
     "index_type": "u16",
-    "idx": 1165564,
-    "nrm": 1184428,
+    "idx": 1159956,
+    "nrm": 1179180,
     "groups": [
      [
       0,
-      8775,
+      8943,
       0,
       "outer",
       null
      ],
      [
-      8775,
-      657,
+      8943,
+      669,
       0,
       "cut",
       "v0"
      ]
     ],
-    "rest": 1189804
+    "rest": 1184656
    },
    "parting": {
     "rule": "To part the plane, move the vertices of the soft tissue. Above the pocket (w >= roof): w += lift(u,v) * s, s = 1 - smoothstep(0, 1, (w - roof(u,v)) / decay_up). Below it (w <= floor): w -= push(u,v) * s2. Bone, tendons, sheath, ligaments, nerves and arteries never move (the pool forms round them).",
@@ -2049,75 +2067,75 @@
    "real": false,
    "tag": "drawn to sourced relations, illustrative (the spread of local anaesthetic is illustrative)",
    "centre_uv": [
-    -7.446,
+    -7.327,
     0.0
    ],
-   "radius_u": 2.950801806455984,
+   "radius_u": 2.4536205083891325,
    "radius_v": 4.0,
-   "thickness": 5.9,
+   "thickness": 4.91,
    "lift_share": null,
    "rule": "fills its compartment",
-   "note": "a pool round the dorsal digital nerve, at most 5.9 by 4.0 by 5.9 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and the skin; the block holds the half proximal of the cut face. It raises the skin by up to 0.6 mm over its middle (a bleb). Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
+   "note": "a pool round the dorsal digital nerve, at most 4.9 by 4.0 by 4.9 mm (u, along the finger, w), stopped 0.12 mm short of the bone, the tendons, the sheath and the skin; the block holds the half proximal of the cut face. It raises the skin by up to 0.6 mm over its middle (a bleb). Size and shape are figure choices: the spread is illustrative; no volume is shown (3 mL of lidocaine 1% for the whole finger in one trial [page ref 3]; the split between the deposits is not stated).",
    "floor_rule": "roof and floor: the top and bottom of the pool in each column (vertical rays); lift up to 0.60 mm over the pool (the skin bleb); push 0",
    "volume_mm3_note": "model geometry only, never shown",
    "stats": {
-    "volume_mm3": 56.49,
+    "volume_mm3": 38.48,
     "tip_inside_pool": null,
     "nerve_wrapped_share_at_v_0_1_2_3": [
-     0.75,
-     0.75,
-     0.75,
-     0.75
+     1.0,
+     1.0,
+     1.0,
+     1.0
     ],
     "in_plane": {
-     "samples": 1936,
-     "share_in_subcutaneous_tissue": 0.988,
-     "share_in_skin": 0.012,
+     "samples": 1323,
+     "share_in_subcutaneous_tissue": 1.0,
+     "share_in_skin": 0.0,
      "share_in_real_deep_pieces": 0.0,
      "note": "grid samples every 0.25 mm (u, w) and 0.5 mm (v) inside the deposit; the drawn nerve and artery tubes lie inside the pool by design and are not counted"
     },
     "max_lift_mm": 0.6,
     "centre_box": [
-     -7.446,
+     -7.327,
      0.0,
-     1.392
+     2.156
     ]
    },
    "closed": true,
    "field": {
-    "u0": -11.397,
+    "u0": -10.78,
     "v0": 0.0,
     "step": 0.25,
-    "nu": 33,
+    "nu": 29,
     "nv": 21,
     "order": "row-major: index = iu * nv + iv; float32",
-    "floor": 1258144,
-    "roof": 1260916,
-    "lift": 1263688,
-    "push": 1266460,
-    "top": 1269232,
-    "bottom": 1272004
+    "floor": 1247984,
+    "roof": 1250420,
+    "lift": 1252856,
+    "push": 1255292,
+    "top": 1257728,
+    "bottom": 1260164
    },
    "mesh": {
-    "vertices": 2016,
-    "triangles": 3528,
+    "vertices": 1795,
+    "triangles": 3148,
     "q_min": [
-     -9.26427,
+     -9.00125,
      0.0,
-     -1.56416
+     -0.30505
     ],
-    "q_step": 9.90739709737011e-05,
-    "quant_error_mm": 5e-05,
-    "zero_area_before_quantisation": 1,
+    "q_step": 7.49049055054847e-05,
+    "quant_error_mm": 4e-05,
+    "zero_area_before_quantisation": 0,
     "degenerate_after_quantisation": 0,
     "slivers_collapsed_on_the_grid": 0,
     "collapsed_area_mm2": 0.0,
     "largest_collapsed_mm2": 0.0,
-    "min_triangle_area_after_quantisation_mm2": 1.1e-08,
+    "min_triangle_area_after_quantisation_mm2": 1.82e-07,
     "welded": {
-     "welded_vertices": 1760,
+     "welded_vertices": 1572,
      "parts": 1,
-     "triangles_kept": 3528,
+     "triangles_kept": 3148,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
@@ -2127,27 +2145,27 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 1210768,
+    "pos": 1205756,
     "index_type": "u16",
-    "idx": 1222864,
-    "nrm": 1244032,
+    "idx": 1216528,
+    "nrm": 1235416,
     "groups": [
      [
       0,
-      9804,
+      8769,
       0,
       "outer",
       null
      ],
      [
-      9804,
-      780,
+      8769,
+      675,
       0,
       "cut",
       "v0"
      ]
     ],
-    "rest": 1250080
+    "rest": 1240804
    },
    "parting": {
     "rule": "To part the plane, move the vertices of the soft tissue. Above the pocket (w >= roof): w += lift(u,v) * s, s = 1 - smoothstep(0, 1, (w - roof(u,v)) / decay_up). Below it (w <= floor): w -= push(u,v) * s2. Bone, tendons, sheath, ligaments, nerves and arteries never move (the pool forms round them).",
@@ -2190,7 +2208,7 @@
    "real": false,
    "tag": "drawn to sourced relations, illustrative (the spread of local anaesthetic is illustrative)",
    "centre_uv": [
-    -6.723,
+    -7.014,
     0.0
    ],
    "radius_u": 1.9,
@@ -2202,16 +2220,16 @@
    "floor_rule": "roof and floor: the top and bottom of the pool in each column (vertical rays); lift 0; push 0",
    "volume_mm3_note": "model geometry only, never shown",
    "stats": {
-    "volume_mm3": 25.22,
+    "volume_mm3": 24.91,
     "tip_inside_pool": true,
     "nerve_wrapped_share_at_v_0_1_2_3": [
      0.83,
-     0.92,
+     0.75,
      0.5,
      0.25
     ],
     "in_plane": {
-     "samples": 845,
+     "samples": 841,
      "share_in_subcutaneous_tissue": 1.0,
      "share_in_skin": 0.0,
      "share_in_real_deep_pieces": 0.0,
@@ -2219,76 +2237,76 @@
     },
     "max_lift_mm": 0.0,
     "centre_box": [
-     -6.723,
+     -7.014,
      0.0,
-     -2.678
+     -2.604
     ]
    },
    "closed": true,
    "field": {
-    "u0": -9.623,
+    "u0": -9.914,
     "v0": 0.0,
     "step": 0.25,
     "nu": 25,
     "nv": 23,
     "order": "row-major: index = iu * nv + iv; float32",
-    "floor": 1316552,
-    "roof": 1318852,
-    "lift": 1321152,
-    "push": 1323452,
-    "top": 1325752,
-    "bottom": 1328052
+    "floor": 1305340,
+    "roof": 1307640,
+    "lift": 1309940,
+    "push": 1312240,
+    "top": 1314540,
+    "bottom": 1316840
    },
    "mesh": {
-    "vertices": 1778,
-    "triangles": 3110,
+    "vertices": 1817,
+    "triangles": 3186,
     "q_min": [
-     -8.63254,
+     -8.92326,
      0.0,
-     -4.54436
+     -4.47312
     ],
     "q_step": 6.86655985351339e-05,
     "quant_error_mm": 3e-05,
     "zero_area_before_quantisation": 0,
     "degenerate_after_quantisation": 0,
-    "slivers_collapsed_on_the_grid": 4,
-    "collapsed_area_mm2": 4e-06,
-    "largest_collapsed_mm2": 3e-06,
+    "slivers_collapsed_on_the_grid": 2,
+    "collapsed_area_mm2": 0.0,
+    "largest_collapsed_mm2": 0.0,
     "min_triangle_area_after_quantisation_mm2": 0.0,
     "welded": {
-     "welded_vertices": 1553,
+     "welded_vertices": 1592,
      "parts": 1,
-     "triangles_kept": 3106,
+     "triangles_kept": 3184,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
-     "faces_with_all_three_normals_opposed": 3,
-     "largest_opposed_mm2": 1e-06,
-     "opposed_on_outer_surface": 2,
-     "opposed_on_cut_or_cap": 1,
+     "faces_with_all_three_normals_opposed": 0,
+     "largest_opposed_mm2": 0.0,
+     "opposed_on_outer_surface": 0,
+     "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 1274776,
+    "pos": 1262600,
     "index_type": "u16",
-    "idx": 1285444,
-    "nrm": 1304104,
+    "idx": 1273504,
+    "nrm": 1292620,
     "groups": [
      [
       0,
-      8661,
+      8886,
       0,
       "outer",
       null
      ],
      [
-      8661,
-      669,
+      8886,
+      672,
       0,
       "cut",
       "v0"
      ]
     ],
-    "rest": 1309440
+    "rest": 1298072
    },
    "parting": {
     "rule": "To part the plane, move the vertices of the soft tissue. Above the pocket (w >= roof): w += lift(u,v) * s, s = 1 - smoothstep(0, 1, (w - roof(u,v)) / decay_up). Below it (w <= floor): w -= push(u,v) * s2. Bone, tendons, sheath, ligaments, nerves and arteries never move (the pool forms round them).",
@@ -2323,7 +2341,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 1,
-   "offset": 1330352,
+   "offset": 1319140,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2340,7 +2358,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 2,
-   "offset": 1330368,
+   "offset": 1319156,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2357,7 +2375,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 4,
-   "offset": 1330400,
+   "offset": 1319188,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2374,7 +2392,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 2,
-   "offset": 1330464,
+   "offset": 1319252,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2392,7 +2410,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 2,
-   "offset": 1330496,
+   "offset": 1319284,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2410,7 +2428,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 6,
-   "offset": 1330528,
+   "offset": 1319316,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2428,7 +2446,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 3,
-   "offset": 1330624,
+   "offset": 1319412,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2446,7 +2464,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 3,
-   "offset": 1330672,
+   "offset": 1319460,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2462,7 +2480,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 2,
-   "offset": 1330720,
+   "offset": 1319508,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2478,7 +2496,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 2,
-   "offset": 1330752,
+   "offset": 1319540,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2494,7 +2512,7 @@
    ],
    "draw": "withheld: not named by the page or the plan for this figure; held in the data",
    "points": 2,
-   "offset": 1330784,
+   "offset": 1319572,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2510,7 +2528,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 2,
-   "offset": 1330816,
+   "offset": 1319604,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2526,7 +2544,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 5,
-   "offset": 1330848,
+   "offset": 1319636,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2542,7 +2560,7 @@
    ],
    "draw": "withheld: not named by the page or the plan for this figure; held in the data",
    "points": 1,
-   "offset": 1330928,
+   "offset": 1319716,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2558,7 +2576,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 3,
-   "offset": 1330944,
+   "offset": 1319732,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2574,7 +2592,7 @@
    ],
    "draw": "withheld: not named by the page or the plan for this figure; held in the data",
    "points": 3,
-   "offset": 1330992,
+   "offset": 1319780,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2590,7 +2608,7 @@
    ],
    "draw": "withheld: not named by the page or the plan for this figure; held in the data",
    "points": 6,
-   "offset": 1331040,
+   "offset": 1319828,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2606,7 +2624,7 @@
    ],
    "draw": "withheld: not named by the page or the plan for this figure; held in the data",
    "points": 3,
-   "offset": 1331136,
+   "offset": 1319924,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2623,7 +2641,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 7,
-   "offset": 1331184,
+   "offset": 1319972,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2640,7 +2658,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 3,
-   "offset": 1331296,
+   "offset": 1320084,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2657,7 +2675,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 2,
-   "offset": 1331344,
+   "offset": 1320132,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2674,7 +2692,7 @@
    ],
    "draw": "withheld: the curated variant is used (drawn as a tube piece) or, for the radial palmar pair, a mirror of the ulnar pair (the source places the radial artery palmar to the nerve)",
    "points": 2,
-   "offset": 1331376,
+   "offset": 1320164,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2688,7 +2706,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 9,
-   "offset": 1331408,
+   "offset": 1320196,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2702,7 +2720,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 7,
-   "offset": 1331552,
+   "offset": 1320340,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2716,7 +2734,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 10,
-   "offset": 1331664,
+   "offset": 1320452,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2730,7 +2748,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 9,
-   "offset": 1331824,
+   "offset": 1320612,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2744,7 +2762,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 6,
-   "offset": 1331968,
+   "offset": 1320756,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2758,7 +2776,7 @@
    "failed_tests": [],
    "draw": "withheld: on the radial side of the finger this curve places the artery palmar to the nerve; the radial palmar nerve and artery are constructed instead (mirror of the ulnar pair)",
    "points": 9,
-   "offset": 1332064,
+   "offset": 1320852,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2772,7 +2790,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 7,
-   "offset": 1332208,
+   "offset": 1320996,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2786,7 +2804,7 @@
    "failed_tests": [],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 8,
-   "offset": 1332320,
+   "offset": 1321108,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2802,7 +2820,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 21,
-   "offset": 1332448,
+   "offset": 1321236,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2818,7 +2836,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 16,
-   "offset": 1332784,
+   "offset": 1321572,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2834,7 +2852,7 @@
    ],
    "draw": "withheld: on the radial side of the finger this curve places the artery palmar to the nerve; the radial palmar nerve and artery are constructed instead (mirror of the ulnar pair)",
    "points": 18,
-   "offset": 1333040,
+   "offset": 1321828,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   },
@@ -2850,7 +2868,7 @@
    ],
    "draw": "withheld: drawn as a tube piece of this block (see pieces)",
    "points": 16,
-   "offset": 1333328,
+   "offset": 1322116,
    "layout": "float32 x 4 per point: u, v, w (box frame, mm), tube radius",
    "clipped_to_box": "points outside the box (plus 2 mm) dropped"
   }
@@ -3002,7 +3020,7 @@
    },
    "closed": true,
    "open_edges": 0,
-   "volume_mm3": 76.72,
+   "volume_mm3": 69.1,
    "parts": [
     {
      "u": [
@@ -3017,9 +3035,9 @@
    ],
    "outlines": [],
    "anchor_cut": [
-    0.055,
+    0.011,
     0.0,
-    6.383
+    6.533
    ],
    "anchor_surface": [
     1.0,
@@ -3030,12 +3048,12 @@
     "tendon look set in the data (engine has no tendon material)"
    ],
    "mesh": {
-    "vertices": 223,
-    "triangles": 246,
+    "vertices": 183,
+    "triangles": 362,
     "q_min": [
      -2.26281,
      0.0,
-     4.73477
+     4.99493
     ],
     "q_step": 0.00015259021896696422,
     "quant_error_mm": 8e-05,
@@ -3044,11 +3062,11 @@
     "slivers_collapsed_on_the_grid": 0,
     "collapsed_area_mm2": 0.0,
     "largest_collapsed_mm2": 0.0,
-    "min_triangle_area_after_quantisation_mm2": 0.000302363,
+    "min_triangle_area_after_quantisation_mm2": 5.1923e-05,
     "welded": {
-     "welded_vertices": 125,
+     "welded_vertices": 183,
      "parts": 1,
-     "triangles_kept": 246,
+     "triangles_kept": 362,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
@@ -3060,36 +3078,36 @@
     },
     "pos": 3464,
     "index_type": "u16",
-    "idx": 4804,
-    "nrm": 6280,
-    "pi": 6952,
+    "idx": 4564,
+    "nrm": 6736,
+    "pi": 7288,
     "pi_min": [
      -253.0046,
      -75.9081,
      882.4318
     ],
     "pi_step": 1.2550464749090237e-05,
-    "fib": 8292,
-    "ten": 8964,
-    "lc": 9188,
+    "fib": 8388,
+    "ten": 8940,
+    "lc": 9124,
     "groups": [
      [
       0,
-      456,
+      702,
       0,
       "outer",
       null
      ],
      [
-      456,
-      144,
+      702,
+      228,
       0,
       "cut",
       "v0"
      ],
      [
-      600,
-      138,
+      930,
+      156,
       0,
       "cut",
       "v1"
@@ -3186,20 +3204,20 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 9412,
+    "pos": 9308,
     "index_type": "u16",
-    "idx": 9948,
-    "nrm": 10536,
-    "pi": 10804,
+    "idx": 9844,
+    "nrm": 10432,
+    "pi": 10700,
     "pi_min": [
      -274.1548,
      -139.9392,
      746.3282
     ],
     "pi_step": 7.446557163110892e-05,
-    "fib": 11340,
-    "ten": 11608,
-    "lc": 11700,
+    "fib": 11236,
+    "ten": 11504,
+    "lc": 11596,
     "groups": [
      [
       0,
@@ -3309,10 +3327,10 @@
      "opposed_on_cut_or_cap": 1,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 11792,
+    "pos": 11688,
     "index_type": "u16",
-    "idx": 13672,
-    "nrm": 16588,
+    "idx": 13568,
+    "nrm": 16484,
     "groups": [
      [
       0,
@@ -3371,7 +3389,7 @@
    },
    "closed": true,
    "open_edges": 0,
-   "volume_mm3": 46.22,
+   "volume_mm3": 35.99,
    "parts": [
     {
      "u": [
@@ -3386,21 +3404,21 @@
    ],
    "outlines": [],
    "anchor_cut": [
-    -0.129,
+    -0.105,
     -0.0,
-    -4.872
+    -4.972
    ],
    "anchor_surface": [
-    0.684,
-    0.948,
-    -4.082
+    0.952,
+    0.117,
+    -4.154
    ],
    "flags": [
     "tendon look set in the data (engine has no tendon material)"
    ],
    "mesh": {
-    "vertices": 240,
-    "triangles": 282,
+    "vertices": 217,
+    "triangles": 430,
     "q_min": [
      -2.11079,
      0.0,
@@ -3415,50 +3433,50 @@
     "largest_collapsed_mm2": 0.0,
     "min_triangle_area_after_quantisation_mm2": 5.565e-06,
     "welded": {
-     "welded_vertices": 143,
+     "welded_vertices": 217,
      "parts": 1,
-     "triangles_kept": 282,
+     "triangles_kept": 430,
      "boundary_edges": 0,
      "edges_used_more_than_twice": 0,
      "same_winding_pairs": 0,
-     "faces_with_all_three_normals_opposed": 1,
+     "faces_with_all_three_normals_opposed": 3,
      "largest_opposed_mm2": 0.233052,
      "opposed_on_outer_surface": 1,
-     "opposed_on_cut_or_cap": 0,
-     "largest_opposed_cut_mm2": 0.0
+     "opposed_on_cut_or_cap": 2,
+     "largest_opposed_cut_mm2": 0.087603
     },
-    "pos": 17528,
+    "pos": 17424,
     "index_type": "u16",
-    "idx": 18968,
-    "nrm": 20660,
-    "pi": 21380,
+    "idx": 18728,
+    "nrm": 21308,
+    "pi": 21960,
     "pi_min": [
      -231.9298,
      -104.675,
      937.7921
     ],
     "pi_step": 0.00010992032452024305,
-    "fib": 22820,
-    "ten": 23540,
-    "lc": 23780,
+    "fib": 23264,
+    "ten": 23916,
+    "lc": 24136,
     "groups": [
      [
       0,
-      567,
+      882,
       0,
       "outer",
       null
      ],
      [
-      567,
-      129,
+      882,
+      222,
       0,
       "cut",
       "v0"
      ],
      [
-      696,
-      150,
+      1104,
+      186,
       0,
       "cut",
       "v1"
@@ -3555,20 +3573,20 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 24020,
+    "pos": 24356,
     "index_type": "u16",
-    "idx": 24856,
-    "nrm": 25780,
-    "pi": 26200,
+    "idx": 25192,
+    "nrm": 26116,
+    "pi": 26536,
     "pi_min": [
      -245.7298,
      -98.2613,
      900.6822
     ],
     "pi_step": 4.250983172027827e-05,
-    "fib": 27036,
-    "ten": 27456,
-    "lc": 27596,
+    "fib": 27372,
+    "ten": 27792,
+    "lc": 27932,
     "groups": [
      [
       0,
@@ -3680,10 +3698,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 27736,
+    "pos": 28072,
     "index_type": "u16",
-    "idx": 31696,
-    "nrm": 38632,
+    "idx": 32032,
+    "nrm": 38968,
     "groups": [
      [
       0,
@@ -3795,10 +3813,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 40612,
+    "pos": 40948,
     "index_type": "u16",
-    "idx": 44692,
-    "nrm": 51868,
+    "idx": 45028,
+    "nrm": 52204,
     "groups": [
      [
       0,
@@ -3907,10 +3925,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 53908,
+    "pos": 54244,
     "index_type": "u16",
-    "idx": 58044,
-    "nrm": 65280,
+    "idx": 58380,
+    "nrm": 65616,
     "groups": [
      [
       0,
@@ -4019,10 +4037,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 67348,
+    "pos": 67684,
     "index_type": "u16",
-    "idx": 71368,
-    "nrm": 78400,
+    "idx": 71704,
+    "nrm": 78736,
     "groups": [
      [
       0,
@@ -4131,10 +4149,10 @@
      "opposed_on_cut_or_cap": 1,
      "largest_opposed_cut_mm2": 4e-06
     },
-    "pos": 80412,
+    "pos": 80748,
     "index_type": "u16",
-    "idx": 84552,
-    "nrm": 91800,
+    "idx": 84888,
+    "nrm": 92136,
     "groups": [
      [
       0,
@@ -4243,10 +4261,10 @@
      "opposed_on_cut_or_cap": 1,
      "largest_opposed_cut_mm2": 3e-06
     },
-    "pos": 93872,
+    "pos": 94208,
     "index_type": "u16",
-    "idx": 97892,
-    "nrm": 104924,
+    "idx": 98228,
+    "nrm": 105260,
     "groups": [
      [
       0,
@@ -4358,10 +4376,10 @@
      "opposed_on_cut_or_cap": 1,
      "largest_opposed_cut_mm2": 4e-06
     },
-    "pos": 106936,
+    "pos": 107272,
     "index_type": "u16",
-    "idx": 110988,
-    "nrm": 118068,
+    "idx": 111324,
+    "nrm": 118404,
     "groups": [
      [
       0,
@@ -4473,10 +4491,10 @@
      "opposed_on_cut_or_cap": 1,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 120096,
+    "pos": 120432,
     "index_type": "u16",
-    "idx": 124176,
-    "nrm": 131352,
+    "idx": 124512,
+    "nrm": 131688,
     "groups": [
      [
       0,
@@ -4588,10 +4606,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 133392,
+    "pos": 133728,
     "index_type": "u16",
-    "idx": 137492,
-    "nrm": 144632,
+    "idx": 137828,
+    "nrm": 144968,
     "groups": [
      [
       0,
@@ -4703,10 +4721,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 146684,
+    "pos": 147020,
     "index_type": "u16",
-    "idx": 150764,
-    "nrm": 157940,
+    "idx": 151100,
+    "nrm": 158276,
     "groups": [
      [
       0,
@@ -4818,10 +4836,10 @@
      "opposed_on_cut_or_cap": 1,
      "largest_opposed_cut_mm2": 6e-06
     },
-    "pos": 159980,
+    "pos": 160316,
     "index_type": "u16",
-    "idx": 163996,
-    "nrm": 171016,
+    "idx": 164332,
+    "nrm": 171352,
     "groups": [
      [
       0,
@@ -4933,10 +4951,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 173024,
+    "pos": 173360,
     "index_type": "u16",
-    "idx": 177028,
-    "nrm": 184024,
+    "idx": 177364,
+    "nrm": 184360,
     "groups": [
      [
       0,
@@ -5362,10 +5380,10 @@
      "opposed_on_cut_or_cap": 5,
      "largest_opposed_cut_mm2": 6.3e-05
     },
-    "pos": 186028,
+    "pos": 186364,
     "index_type": "u16",
-    "idx": 388504,
-    "nrm": 767584,
+    "idx": 388840,
+    "nrm": 767920,
     "groups": [
      [
       0,
@@ -5473,10 +5491,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 868824,
+    "pos": 869160,
     "index_type": "u16",
-    "idx": 874008,
-    "nrm": 883200,
+    "idx": 874344,
+    "nrm": 883536,
     "groups": [
      [
       0,
@@ -5584,10 +5602,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 885792,
+    "pos": 886128,
     "index_type": "u16",
-    "idx": 890976,
-    "nrm": 900168,
+    "idx": 891312,
+    "nrm": 900504,
     "groups": [
      [
       0,
@@ -5676,10 +5694,10 @@
      "opposed_on_cut_or_cap": 6,
      "largest_opposed_cut_mm2": 0.000254
     },
-    "pos": 902760,
+    "pos": 903096,
     "index_type": "u16",
-    "idx": 941640,
-    "nrm": 1007880,
+    "idx": 941976,
+    "nrm": 1008216,
     "groups": [
      [
       0,
@@ -5773,10 +5791,10 @@
      "opposed_on_cut_or_cap": 2,
      "largest_opposed_cut_mm2": 4.3e-05
     },
-    "pos": 1027320,
+    "pos": 1027656,
     "index_type": "u16",
-    "idx": 1040480,
-    "nrm": 1060940,
+    "idx": 1040816,
+    "nrm": 1061276,
     "groups": [
      [
       0,
@@ -5870,10 +5888,10 @@
      "opposed_on_cut_or_cap": 0,
      "largest_opposed_cut_mm2": 0.0
     },
-    "pos": 1067520,
+    "pos": 1067856,
     "index_type": "u16",
-    "idx": 1079372,
-    "nrm": 1097504,
+    "idx": 1079708,
+    "nrm": 1097840,
     "groups": [
      [
       0,
@@ -5933,7 +5951,7 @@
  "figure": {
   "about": "Figure words for this block, copied at build time from docs/nora2-ai/cutaway/defs-ul-cut-17-digital-block.json. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
   "source": "docs/nora2-ai/cutaway/defs-ul-cut-17-digital-block.json",
-  "source_sha256_16": "a1e77c4b3a90b675",
+  "source_sha256_16": "5f8d20202d8d9a82",
   "blocks": [
    {
     "id": "ul-cut-17-digital-block",
@@ -6153,7 +6171,7 @@
        "Skin of the back of the finger",
        "Subcutaneous tissue of the back of the finger"
       ],
-      "endpoint": "First a little under the dorsal skin for the dorsal digital nerve, then advanced beside the phalanx towards the palm to lie near the palmar digital nerve (the usual description; the trials define the block only as a dorsal injection into each web space) [R2]. The tip lies in the subcutaneous tissue at the side of the finger, 0.75 mm from the nerve on its dorsal and medial side; entry, angle and depth are figure choices.",
+      "endpoint": "First a little under the dorsal skin for the dorsal digital nerve, then advanced beside the phalanx towards the palm to lie near the palmar digital nerve (the usual description; the trials define the block only as a dorsal injection into each web space) [R2]. The tip lies in the subcutaneous tissue at the side of the finger, 1 mm from the nerve on its dorsal side; entry, angle and depth are figure choices.",
       "src": [
        "R2",
        "DEF"
