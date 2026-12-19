@@ -1,0 +1,342 @@
+{
+ "about": "Figure words for the cutaway tissue block \"tx-cut-03-serratus-anterior\", copied from docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json",
+ "source_sha256_16": "535d5042cf82f004",
+ "blocks": [
+  {
+   "id": "tx-cut-03-serratus-anterior",
+   "page": "serratus-anterior.html",
+   "block": "Serratus anterior plane block: superficial and deep, mid-axillary line over the fifth rib",
+   "population": "adult",
+   "variant": "One picture with the superficial and the deep injection as alternatives.",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "patient_still": {
+    "position": "One trial placed patients supine [R6]; the arm position is not standardised.",
+    "caption": "Adult model, right side of the chest. Illustrative.",
+    "probe": {
+     "site": "Mid-axillary line over the fifth rib",
+     "orientation": "Along the mid-axillary line",
+     "src": [
+      "R6",
+      "R15"
+     ]
+    }
+   },
+   "box": {
+    "where": "A block of the right side of the chest in the mid-axillary line over the fifth rib, cut along the line of the probe. The cut face holds both in-plane needles; skin on top, serratus anterior on the ribs, the pleura and lung beneath; latissimus dorsi towards the back.",
+    "style": "box",
+    "why": "One muscle sheet with a plane on each side of it: on serratus anterior, or between it and the rib."
+   },
+   "target": {
+    "name": "Serratus anterior plane",
+    "where": "superficial: on the outer surface of serratus anterior; deep: between serratus anterior and the rib",
+    "src": [
+     "R1",
+     "R6"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle A: superficial serratus plane",
+     "approach": "in plane [R6]",
+     "from": "the cranial end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Deep fascia"
+     ],
+     "endpoint": "On the outer surface of serratus anterior over the fifth rib [R1, R6].",
+     "src": [
+      "R6",
+      "R1"
+     ]
+    },
+    {
+     "name": "Needle B: deep serratus plane",
+     "approach": "in plane [R6]",
+     "from": "the caudal end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Deep fascia",
+      "Serratus anterior"
+     ],
+     "endpoint": "On the fifth rib beneath serratus anterior, the rib as the backstop [R6].",
+     "src": [
+      "R6"
+     ]
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic in the superficial serratus plane",
+     "plane": "on the outer surface of serratus anterior",
+     "needle": "Needle A: superficial serratus plane",
+     "src": [
+      "R1",
+      "R6"
+     ]
+    },
+    {
+     "name": "Local anaesthetic in the deep serratus plane",
+     "plane": "between serratus anterior and the rib",
+     "needle": "Needle B: deep serratus plane",
+     "src": [
+      "R1",
+      "R6"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Pleura",
+     "where": "just beneath the rib and the intercostal muscles",
+     "src": [
+      "PAGE"
+     ]
+    },
+    {
+     "name": "Thoracodorsal artery",
+     "where": "near latissimus dorsi; find it with colour Doppler before the needle goes in",
+     "src": [
+      "R12"
+     ]
+    }
+   ],
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Deep fascia",
+     "Latissimus dorsi",
+     "Serratus anterior",
+     "Fourth rib",
+     "Fifth rib",
+     "Sixth rib",
+     "External intercostal muscle",
+     "Pleura and lung",
+     "Long thoracic nerve",
+     "Thoracodorsal artery",
+     "Lateral thoracic artery",
+     "Superficial serratus plane",
+     "Deep serratus plane",
+     "Needle A: superficial serratus plane",
+     "Needle B: deep serratus plane",
+     "Local anaesthetic in the superficial serratus plane",
+     "Local anaesthetic in the deep serratus plane",
+     "Probe"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Serratus anterior",
+     "Fifth rib",
+     "Latissimus dorsi",
+     "Pleura and lung",
+     "Needle A: superficial serratus plane",
+     "Local anaesthetic in the superficial serratus plane"
+    ]
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the right side of the chest in the mid-axillary line, over the fifth rib.",
+     "cite": [
+      "PAGE",
+      "R6"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Skin and fat, the first layers under the probe.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Deep fascia",
+     "caption": "The deep fascia over the muscles of the chest wall.",
+     "cite": [
+      "gray1918"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Latissimus dorsi",
+     "caption": "Latissimus dorsi overlaps serratus anterior towards the back.",
+     "cite": [
+      "PAGE",
+      "R1"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Serratus anterior",
+     "caption": "Serratus anterior: a broad flat muscle arising by slips from the outer surfaces of the upper ribs, wrapping round the side of the chest.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Fifth rib",
+     "caption": "The fifth rib in the mid-axillary line: count the ribs with the probe, down and outwards from below the clavicle.",
+     "cite": [
+      "R6"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "External intercostal muscle",
+     "caption": "Between the ribs: the external, internal and innermost intercostal muscles.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Pleura and lung",
+     "caption": "The pleura and the lung lie just beneath the rib and the intercostal muscles.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Long thoracic nerve",
+     "caption": "The long thoracic nerve runs down on the outer surface of serratus anterior.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Thoracodorsal artery",
+     "caption": "The thoracodorsal nerve and vessels run nearby to latissimus dorsi, towards the back of the axilla. Look for the artery with colour Doppler.",
+     "cite": [
+      "PAGE",
+      "R12"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Lateral cutaneous branch",
+     "caption": "The lateral cutaneous branches of the intercostal nerves come out through the intercostal muscles and serratus anterior near the mid-axillary line and divide into anterior and posterior branches: the main target of the block.",
+     "cite": [
+      "R13",
+      "R14"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Superficial serratus plane",
+     "caption": "The superficial plane lies on the outer surface of serratus anterior; behind the mid-axillary line it separates serratus anterior from latissimus dorsi.",
+     "cite": [
+      "R1",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Needle A: superficial serratus plane",
+     "caption": "Needle A, in plane: through the skin and fat to the outer surface of serratus anterior.",
+     "cite": [
+      "R6"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Local anaesthetic in the superficial serratus plane",
+     "caption": "Local anaesthetic opens the superficial plane over serratus anterior. A superficial injection can reach the long thoracic and thoracodorsal nerves.",
+     "cite": [
+      "R6",
+      "R13"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Deep serratus plane",
+     "caption": "The deep plane lies between serratus anterior and the ribs and external intercostal muscles.",
+     "cite": [
+      "R1",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Needle B: deep serratus plane",
+     "caption": "Needle B, in plane: through serratus anterior to the rib, the rib as the backstop.",
+     "cite": [
+      "R6"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Local anaesthetic in the deep serratus plane",
+     "caption": "Local anaesthetic lifts serratus anterior off the rib in the deep plane.",
+     "cite": [
+      "R6"
+     ]
+    }
+   ],
+   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "key": [
+    "Solid: real model geometry (Z-Anatomy).",
+    "Re-seated by NORA² (constructed from published anatomy): the long thoracic nerve and the lateral thoracic artery on the outer surface of serratus anterior; the thoracodorsal nerve and artery on the deep surface of latissimus dorsi; the intercostal nerves on the inner side of the intercostal spaces.",
+    "Constructed from published anatomy: the lateral cutaneous branches of the fourth and fifth intercostal nerves, through the intercostal muscles and serratus anterior and dividing into anterior and posterior branches (dashed).",
+    "Constructed from published anatomy: the skin of the side of the chest.",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, deep fascia, the loose tissue of the two planes, the local anaesthetic."
+   ],
+   "orientation": {
+    "side": "Right side of the chest, mid-axillary line",
+    "faces": {
+     "u_plus": "Cranial (towards the armpit; needle A)",
+     "u_minus": "Caudal (needle B)",
+     "v_plus": "Posterior (latissimus dorsi)",
+     "v_minus": "Anterior (the scan face)",
+     "w_plus": "Skin",
+     "w_minus": "Deep (the lung)"
+    },
+    "opening_view": "Three-quarter from in front and slightly above: skin on top, the scan face in front; needle A enters from the cranial end, needle B from the caudal end."
+   },
+   "constructed": [
+    {
+     "name": "Lateral cutaneous branches of the intercostal nerves",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "R13",
+      "R14",
+      "gray1918"
+     ]
+    },
+    {
+     "name": "Skin of the side of the chest",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "PAGE",
+      "R1"
+     ]
+    }
+   ]
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-19",
+ "source_ids": {
+  "PAGE": "serratus-anterior.html, the page's own text",
+  "R1": "El-Boghdadly K, et al. Reg Anesth Pain Med 2021;46:571-80 (page reference 1)",
+  "R6": "Bhoi D, et al. Indian J Anaesth 2022;66(Suppl 6):S307-13 (page reference 6)",
+  "R12": "Ashken T, et al. Reg Anesth Pain Med 2022;47:762-72 (page reference 12)",
+  "R13": "Wolf MC, et al. J Pain Res 2026 (page reference 13)",
+  "R14": "Mayes J, et al. Anaesthesia 2016;71:1064-9 (page reference 14)",
+  "R15": "Blanco R, et al. Anaesthesia 2013;68:1107-13 (page reference 15)",
+  "R5": "Feray S, et al. PROSPECT, VATS (page reference 5)",
+  "gray1918": "Gray H. Anatomy of the Human Body, 20th ed. 1918 (public domain)"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP)."
+}
