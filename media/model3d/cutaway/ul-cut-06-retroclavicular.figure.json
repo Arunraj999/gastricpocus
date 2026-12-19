@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"ul-cut-06-retroclavicular\", copied from docs/nora2-ai/cutaway/defs-ul-cut-06-retroclavicular.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-06-retroclavicular.json",
- "source_sha256_16": "597d5e96e545b93c",
+ "source_sha256_16": "420f442d6f5e1260",
  "blocks": [
   {
    "id": "ul-cut-06-retroclavicular",
@@ -15,7 +15,7 @@
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
    "patient_still": {
     "position": "Supine with the head of the bed raised 30 degrees, head turned to the other side, arm by the side [r8, r3]. The figure shows the body upright with the arm by the side.",
-    "caption": "Adult (illustrative body surface). The definition: supine, head of the bed up 30 degrees, head turned away, arm by the side [r8, r3]; the surface is not posed: the bed is not tilted and the head is not turned; the arm lies at the side as the definition says.",
+    "caption": "Adult (illustrative body surface). The definition: supine, head of the bed up 30 degrees, head turned away, arm by the side [r8, r3].",
     "probe": {
      "site": "Just below the clavicle, medial to the coracoid process; the needle enters separately, behind the clavicle",
      "orientation": "Sagittal, tilted towards the clavicle as the needle enters",
@@ -341,7 +341,7 @@
      "src": [
       "DEF"
      ],
-     "note": "not numbered: no source names it",
+     "note": "a rib of the chest wall",
      "show": "key"
     },
     {
@@ -440,7 +440,7 @@
         "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
        },
        {
-        "at_mm": 2.39,
+        "at_mm": 2.28,
         "surface": "Platysma",
         "kind": "tent then pop",
         "depth_mm": 0.8,
@@ -451,7 +451,7 @@
         "words": "the muscle surface tents a little ahead of the tip, then gives"
        },
        {
-        "at_mm": 9.11,
+        "at_mm": 9.08,
         "surface": "Clavicular part of deltoid muscle, right",
         "kind": "tent then pop",
         "depth_mm": 0.8,
@@ -462,7 +462,7 @@
         "words": "the muscle surface tents a little ahead of the tip, then gives"
        },
        {
-        "at_mm": 24.1,
+        "at_mm": 16.5,
         "surface": "Fascia beneath pectoralis minor (constructed from published anatomy)",
         "kind": "tent then pop",
         "depth_mm": 1.2,
@@ -473,7 +473,7 @@
         "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
        },
        {
-        "at_mm": 45.45,
+        "at_mm": 45.55,
         "surface": "Paraneural sheath (constructed from published anatomy)",
         "kind": "tent then pop",
         "depth_mm": 1.5,
@@ -486,7 +486,7 @@
       ],
       "data": "media/model3d/cutaway/ul-cut-06-retroclavicular.indentation.json (with the timing on the needle progress and the cross-section dent of each surface; written by docs/nora2-ai/cutaway/indent_ul_cut_04.py)",
       "source": "the 10 December dictum of Dr Mohanraj (needle indentation on every block); depths, radii and spring-back are figure choices, not measurements",
-      "note": "three events on this path: the skin dimples and pops, the subcutaneous tissue is pressed over its 33 mm, the surface of trapezius tents and pops; the fat of the cervicoaxillary canal beneath has no fascia, so nothing more tents before the tip"
+      "note": "three events on this path: the skin dimples and pops, the subcutaneous tissue is pressed over its 33 mm, the surface of trapezius tents and pops; the fat of the cervicoaxillary canal beneath is soft fat, so nothing more tents before the tip"
      }
     }
    ],
@@ -557,19 +557,17 @@
     "Loose tissue under the superficial muscles and round subclavius (drawn)",
     "Lateral, posterior and medial cords (constructed from published anatomy as tubes with epineurium and illustrative fascicles)",
     "Upper part of trapezius, platysma and supraspinatus (not in the cut set; read unchanged from the same library; the superior transverse scapular ligament was read too and lies outside the box)",
-    "Patient position (the body surface cannot be posed)",
     "Vessel material (solid coloured tubes; no lumen)",
     "Skin cephalad of the probe (constructed from published anatomy: the source body surface stood 13 to 37 mm above the real tissues)",
-    "Paraneural sheath, subparaneural space, fascia beneath pectoralis minor and endothoracic fascia (constructed from published anatomy)",
-    "Needle indentation of the skin, the fat, trapezius and the sheath (data written, with the pop at the sheath; the engine cannot show it yet)"
+    "Paraneural sheath, subparaneural space, fascia beneath pectoralis minor and endothoracic fascia (constructed from published anatomy)"
    ],
    "definition_id": "retroclavicular",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
    "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json",
    "key_layers": {
-    "lateral_cord": "constructed from published anatomy (no source object): a tube with its epineurium and fascicles on the upper limb pack's constructed centre line; here it has just formed, cephalad of the artery [PAGE, Kumar2018, Moayeri2008]",
+    "lateral_cord": "constructed from published anatomy: a tube with its epineurium and fascicles on the upper limb pack's constructed centre line; here it has just formed, cephalad of the artery [PAGE, Kumar2018, Moayeri2008]",
     "posterior_cord": "constructed from published anatomy: a tube with its epineurium and fascicles on the curated centre line of the source posterior cord [PAGE, Kumar2018, Moayeri2008, gray1918]",
-    "medial_cord": "constructed from published anatomy (no source object): a tube with its epineurium and fascicles; here it forms 4 mm lateral of the scan plane, so it lies only in the lateral slice of the block (3 to 6 mm lateral), not on the scan face [PAGE, Kumar2018, Moayeri2008]",
+    "medial_cord": "constructed from published anatomy: a tube with its epineurium and fascicles; here it forms 4 mm lateral of the scan plane, so it lies only in the lateral slice of the block (3 to 6 mm lateral), not on the scan face [PAGE, Kumar2018, Moayeri2008]",
     "artery": "source centre line and radius, drawn as a closed tube; no lumen is shown",
     "vein": "source centre lines and radii (axillary vein running on as the subclavian vein), drawn as closed tubes; no lumen is shown",
     "thoracoacromial": "closed tubes between pectoralis major and minor and over pectoralis minor (constructed from published anatomy)",
@@ -616,7 +614,6 @@
      "Serratus anterior",
      "Subscapularis",
      "Scapula",
-     "Rib of the chest wall (not numbered)",
      "Medial cord (constructed)",
      "Clavipectoral fascia",
      "Deltoid fascia",
@@ -703,7 +700,7 @@
     {
      "n": 8,
      "adds": "Fat of the cervicoaxillary canal",
-     "caption": "The fat of the posterior triangle runs on beneath the clavicle into the axilla through the cervicoaxillary canal (drawn: no mesh in the source). The needle runs in it beneath the clavicle.",
+     "caption": "The fat of the posterior triangle runs on beneath the clavicle into the axilla through the cervicoaxillary canal (drawn). The needle runs in it beneath the clavicle.",
      "cite": [
       "gray1918",
       "standring"
@@ -793,43 +790,6 @@
     },
     {
      "n": 18,
-     "adds": "Needle, tip in Subcutaneous tissue",
-     "caption": "In plane, parallel to the probe, from behind the clavicle (the page: immediately behind it).",
-     "cite": [
-      "r6",
-      "r8",
-      "MODEL"
-     ]
-    },
-    {
-     "n": 19,
-     "adds": "Needle, tip in Trapezius",
-     "caption": "Through trapezius [r11].",
-     "cite": [
-      "r11"
-     ]
-    },
-    {
-     "n": 20,
-     "adds": "Needle, tip in Fat of the posterior triangle and the cervicoaxillary canal",
-     "caption": "Beneath the clavicle in the fat of the cervicoaxillary canal, past the suprascapular vessels, where the probe cannot see the tip.",
-     "cite": [
-      "r11",
-      "r8",
-      "gray1918"
-     ]
-    },
-    {
-     "n": 21,
-     "adds": "Needle at its endpoint",
-     "caption": "Through the paraneural sheath: the tip behind the artery, beside the posterior cord. Stop behind the artery.",
-     "cite": [
-      "r6",
-      "r8"
-     ]
-    },
-    {
-     "n": 22,
      "adds": "Local anaesthetic",
      "caption": "Inject so that the artery lifts forwards: local anaesthetic behind the artery and the cords, lifting them. Spread shown is illustrative.",
      "cite": [
@@ -839,7 +799,7 @@
      ]
     },
     {
-     "n": 23,
+     "n": 19,
      "adds": "Whole block, free turning",
      "caption": "The needle runs nearly parallel to the probe (a mean 7.8 degrees, against 32.3 for the infraclavicular approach) and is easy to see once past the clavicle; the stretch behind the bone is blind.",
      "cite": [
@@ -850,11 +810,10 @@
    ],
    "key": [
     "Solid: real model geometry.",
-    "Nerves. Constructed from published anatomy (no source object): the lateral, posterior and medial cords, drawn as tubes with their epineurium and fascicles on the cut. Sizes from published measurements (posterior the largest, about 3.4 mm across; lateral 3.1; medial 2.9) [Kumar2018]; about a third of each cut is nerve fascicles, the rest connective tissue [Moayeri2008]; the number and layout of the fascicles are illustrative. The suprascapular nerve: a round tube of published size (1.6 mm across [Battaglia2014]) with illustrative fascicles, on the corrected source path. No thin nerve paths are drawn: the divisions of the trunks (13 to 20 mm medial of the needle plane) and the pectoral nerves are held in the data.",
+    "Nerves. Constructed from published anatomy: the lateral, posterior and medial cords, drawn as tubes with their epineurium and fascicles on the cut. Sizes from published measurements (posterior the largest, about 3.4 mm across; lateral 3.1; medial 2.9) [Kumar2018]; about a third of each cut is nerve fascicles, the rest connective tissue [Moayeri2008]; the number and layout of the fascicles are illustrative. The suprascapular nerve: a round tube of published size (1.6 mm across [Battaglia2014]) with illustrative fascicles, on the corrected source path. No thin nerve paths are drawn: the divisions of the trunks (13 to 20 mm medial of the needle plane) and the pectoral nerves are held in the data.",
     "Vessels: closed tubes on the source centre lines and radii (the axillary artery, the axillary and subclavian vein, ); the cephalic vein and the pectoral branches of the thoraco-acromial artery re-seated to their published relations and the deltoid branch constructed (constructed from published anatomy), coloured; no lumen is shown. The suprascapular artery and vein: tubes of published size (2.2 and 2.6 mm across [Aktekin2003, Lee2026]) on the corrected source paths.",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the loose tissue under the superficial muscles, the clavipectoral fascia round subclavius and pectoralis minor, the fat of the posterior triangle and the cervicoaxillary canal, the loose tissue of the chest wall. Constructed from published anatomy: the skin behind the probe, the fascia beneath pectoralis minor, the paraneural sheath and the space inside it, the endothoracic fascia.",
     "Fibre lines illustrative.",
-    "Inside of cut bone illustrative. The ribs are not numbered: no source names them.",
     "Spread of local anaesthetic illustrative: a pool behind the artery and the cords that lifts them whole.",
     "Needle path illustrative: no depth or angle here is a measurement.",
     "Figure choices: the probe is parasagittal, square to a beam 30 degrees cephalad of straight posterior, over pectoralis major and minor [r8; Klaastad 2004].",
@@ -913,7 +872,6 @@
     "left_out": [
      "the trunks of the plexus and the subclavian artery (medial of the box)",
      "source curves that fail their relation tests (the curated variants are drawn instead)",
-     "patient position (cannot be posed)",
      "the pectoral nerves (thin source paths that showed as faceted lumps on the cut; the page does not name them for this block)",
      "the divisions of the trunks (13 to 20 mm medial of the needle plane; thin source paths, no published size gathered)"
     ]
