@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"ul-cut-08-suprascapular\", copied from docs/nora2-ai/cutaway/defs-ul-cut-08-suprascapular.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-08-suprascapular.json",
- "source_sha256_16": "08a879068e4369de",
+ "source_sha256_16": "b172e4dd8e9ec49e",
  "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
  "written": "2026-12-11",
  "source_ids": {
@@ -35,7 +35,7 @@
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
    "patient_still": {
     "position": "Not stated in the sources read for the definition. The plan says supine or semi-sitting with the head turned to the left; the still shows the adult surface as it is: not posed, head not turned.",
-    "caption": "Adult model, right posterior triangle just above the clavicle. Position not stated in the sources; the head is not turned in this picture. Illustrative.",
+    "caption": "Adult model, right posterior triangle just above the clavicle. Illustrative.",
     "probe": {
      "site": "Posterior triangle of the neck above the clavicle, as for a superior trunk block, then followed laterally to where the nerve lies under the inferior belly of omohyoid",
      "orientation": "Transverse (axial)",
@@ -514,7 +514,7 @@
     "Shape of the spread"
    ],
    "geometry_gaps": [
-    "Subcutaneous tissue (drawn; the skin over the block is constructed from published anatomy; about 17 mm remain under the probe, a limit of this plane)",
+    "Subcutaneous tissue (drawn; the skin over the block is constructed from published anatomy)",
     "Fat of the posterior triangle (drawn)",
     "Prevertebral layer of the deep cervical fascia (constructed from published anatomy)",
     "Serratus anterior, first digitation (left out: its source mesh lies inside the source omohyoid and over the corrected nerve caudal to the face; nothing lies under the nerve at the face between about 40 and 50 mm deep, where the drawn deep tissue fills)"
@@ -600,7 +600,7 @@
     {
      "n": 2,
      "adds": "Subcutaneous tissue",
-     "caption": "Subcutaneous tissue (drawn). The skin over the block is constructed on the real tissues (the source surface stood about 25 mm too high); under the probe about 17 mm of it remain, a limit of this plane.",
+     "caption": "Subcutaneous tissue (drawn). The skin over the block is constructed from published anatomy.",
      "cite": [
       "PLAYER",
       "R1"
@@ -625,7 +625,7 @@
     {
      "n": 5,
      "adds": "Fat of the posterior triangle",
-     "caption": "Fat of the posterior triangle, between the two fascial layers (drawn: no mesh in the source).",
+     "caption": "Fat of the posterior triangle, between the two fascial layers.",
      "cite": [
       "PLAYER",
       "gray1918"
@@ -652,7 +652,7 @@
     {
      "n": 8,
      "adds": "Suprascapular artery and vein",
-     "caption": "The suprascapular artery and vein cross the triangle in front of the plexus and beneath omohyoid, towards the clavicle (drawn at a published size).",
+     "caption": "The suprascapular artery and vein cross the triangle in front of the plexus and beneath omohyoid, towards the clavicle.",
      "cite": [
       "PLAN",
       "aktekin2003"
