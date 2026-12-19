@@ -1,0 +1,407 @@
+{
+ "about": "Figure words for the cutaway tissue block \"tx-cut-05-parasternal-intercostal\", copied from docs/nora2-ai/cutaway/defs-tx-cut-05-parasternal-intercostal.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "written_by": "apply_cutaway.py",
+ "source": "docs/nora2-ai/cutaway/defs-tx-cut-05-parasternal-intercostal.json",
+ "source_sha256_16": "a2a3b67c8b2fe06a",
+ "blocks": [
+  {
+   "id": "tx-cut-05-parasternal-intercostal",
+   "page": "parasternal-intercostal.html",
+   "block": "Parasternal intercostal plane blocks: superficial and deep, beside the sternum at the fourth intercostal space",
+   "population": "adult",
+   "variant": "One picture with the superficial and the deep injection as alternatives.",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "patient_still": {
+    "position": "The patient lies on their back [PAGE].",
+    "caption": "Adult model, front of the chest, right side. Illustrative.",
+    "probe": {
+     "site": "Beside the right edge of the sternum over the fourth intercostal space",
+     "orientation": "Along the long axis of the body, 1 to 2 cm from the edge of the sternum",
+     "src": [
+      "PAGE"
+     ]
+    }
+   },
+   "box": {
+    "where": "A block of the front of the chest beside the right edge of the sternum, cut along the line of the probe through the fourth and fifth costal cartilages. The cut face holds both in-plane needles; skin on top, pectoralis major on the cartilages and internal intercostal muscle, the internal thoracic vessels and transversus thoracis beneath, then the pleura; the edge of the sternum on the medial side.",
+    "style": "box",
+    "why": "Two planes, one above and one below the intercostal layer, each with its own needle and its own local anaesthetic, and the internal thoracic artery in the deep one."
+   },
+   "target": {
+    "name": "Parasternal intercostal planes",
+    "where": "superficial: deep to pectoralis major, on the internal intercostal muscle and costal cartilages; deep: between the internal intercostal muscle and transversus thoracis",
+    "src": [
+     "R1"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle A: superficial parasternal intercostal plane",
+     "approach": "in plane [PAGE]",
+     "from": "the cranial end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Pectoral fascia",
+      "Pectoralis major"
+     ],
+     "endpoint": "Under pectoralis major, on the internal intercostal muscle over the fourth intercostal space [R7, R22].",
+     "src": [
+      "R7",
+      "R22"
+     ]
+    },
+    {
+     "name": "Needle B: deep parasternal intercostal plane",
+     "approach": "in plane [PAGE]",
+     "from": "the caudal end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Pectoral fascia",
+      "Pectoralis major",
+      "Internal intercostal muscle"
+     ],
+     "endpoint": "Between the internal intercostal muscle and transversus thoracis in the fourth intercostal space [R1, R3].",
+     "src": [
+      "R1",
+      "R3"
+     ]
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic in the superficial parasternal intercostal plane",
+     "plane": "under pectoralis major",
+     "needle": "Needle A: superficial parasternal intercostal plane",
+     "src": [
+      "R1",
+      "PAGE"
+     ]
+    },
+    {
+     "name": "Local anaesthetic in the deep parasternal intercostal plane",
+     "plane": "between the internal intercostal muscle and transversus thoracis",
+     "needle": "Needle B: deep parasternal intercostal plane",
+     "src": [
+      "R1",
+      "PAGE"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Internal thoracic artery",
+     "where": "in the deep plane, about 1 cm from the edge of the sternum; confirm it with colour Doppler before needling",
+     "src": [
+      "PAGE",
+      "CA",
+      "R24"
+     ]
+    },
+    {
+     "name": "Pleura",
+     "where": "millimetres beneath the deep plane",
+     "src": [
+      "R11",
+      "R12"
+     ]
+    }
+   ],
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Pectoral fascia",
+     "Pectoralis major",
+     "Third costal cartilage",
+     "Fourth costal cartilage",
+     "Fifth costal cartilage",
+     "External intercostal membrane",
+     "Internal intercostal muscle",
+     "Sternum",
+     "Internal thoracic artery",
+     "Internal thoracic veins",
+     "Transversus thoracis",
+     "Endothoracic fascia",
+     "Pleura and lung",
+     "Superficial parasternal intercostal plane",
+     "Deep parasternal intercostal plane",
+     "Needle A: superficial parasternal intercostal plane",
+     "Needle B: deep parasternal intercostal plane",
+     "Local anaesthetic in the superficial parasternal intercostal plane",
+     "Local anaesthetic in the deep parasternal intercostal plane",
+     "Probe"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Pectoralis major",
+     "Fourth costal cartilage",
+     "Internal intercostal muscle",
+     "Transversus thoracis",
+     "Internal thoracic artery",
+     "Pleura and lung"
+    ]
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the front of the chest beside the right edge of the sternum, over the fourth intercostal space.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Skin and fat, the first layers under the probe.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Pectoral fascia",
+     "caption": "The fascia over pectoralis major.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Pectoralis major",
+     "caption": "Pectoralis major: the first muscle beside the sternum. It arises from the front of the sternum and the upper six costal cartilages.",
+     "cite": [
+      "PAGE",
+      "CA"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Fourth costal cartilage",
+     "caption": "The costal cartilages: count down from the sternal angle (2nd cartilage) to the 3rd, 4th and 5th. The gaps between them beside the sternum are the parasternal intercostal spaces.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Fifth costal cartilage",
+     "caption": "The fifth costal cartilage, below the fourth intercostal space.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "External intercostal membrane",
+     "caption": "Beside the sternum the external intercostal muscle is replaced by a thin membrane, deep to pectoralis major.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Internal intercostal muscle",
+     "caption": "Between the cartilages lies the internal intercostal muscle, often called the parasternal intercostal muscle.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Sternum",
+     "caption": "The edge of the sternum lies medial to the scan plane.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Internal thoracic artery",
+     "caption": "The internal thoracic artery runs down behind the costal cartilages, about 1 cm lateral to the sternum, superficial to transversus thoracis: it lies in the deep plane. Confirm it with colour Doppler before needling.",
+     "cite": [
+      "PAGE",
+      "CA",
+      "R13",
+      "R24"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Internal thoracic veins",
+     "caption": "Two veins accompany the lower half of the artery, one on each side; at the third cartilage they unite into one vein medial to the artery.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Intercostal nerve",
+     "caption": "Near the sternum each intercostal nerve runs in the plane between the internal intercostal muscle and transversus thoracis, in front of the internal thoracic vessels, then turns forwards through the muscles beside the sternum as an anterior cutaneous branch.",
+     "cite": [
+      "PAGE",
+      "R3",
+      "R20",
+      "CA"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Transversus thoracis",
+     "caption": "Transversus thoracis: a thin muscle on the inside of the front of the chest, from the back of the lower sternum to the cartilages of ribs 2 to 6. Its slips vary.",
+     "cite": [
+      "PAGE",
+      "R13"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Endothoracic fascia",
+     "caption": "The endothoracic fascia lies between transversus thoracis and the pleura.",
+     "cite": [
+      "PAGE",
+      "R12"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Pleura and lung",
+     "caption": "The pleura lies millimetres beneath the deep plane.",
+     "cite": [
+      "PAGE",
+      "R11",
+      "R12"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Superficial parasternal intercostal plane",
+     "caption": "The superficial plane lies deep to pectoralis major, on the internal intercostal muscle and the costal cartilages.",
+     "cite": [
+      "R1"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Needle A: superficial parasternal intercostal plane",
+     "caption": "Needle A, in plane: through pectoralis major to the plane beneath it, the tip on the internal intercostal muscle.",
+     "cite": [
+      "R7",
+      "R22"
+     ]
+    },
+    {
+     "n": 18,
+     "adds": "Local anaesthetic in the superficial parasternal intercostal plane",
+     "caption": "Local anaesthetic spreads under pectoralis major and lifts it.",
+     "cite": [
+      "PAGE"
+     ]
+    },
+    {
+     "n": 19,
+     "adds": "Deep parasternal intercostal plane",
+     "caption": "The deep plane lies between the internal intercostal muscle and transversus thoracis, with the internal thoracic vessels in it.",
+     "cite": [
+      "R1",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 20,
+     "adds": "Needle B: deep parasternal intercostal plane",
+     "caption": "Needle B, in plane: through pectoralis major and the internal intercostal muscle, the tip between the internal intercostal muscle and transversus thoracis, away from the internal thoracic vessels and short of the pleura.",
+     "cite": [
+      "R1",
+      "R3",
+      "R24"
+     ]
+    },
+    {
+     "n": 21,
+     "adds": "Local anaesthetic in the deep parasternal intercostal plane",
+     "caption": "Local anaesthetic spreads over transversus thoracis.",
+     "cite": [
+      "PAGE"
+     ]
+    }
+   ],
+   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "key": [
+    "Solid: real model geometry (Z-Anatomy).",
+    "Re-seated by NORA² (constructed from published anatomy): transversus thoracis and the parietal pleura, set behind the internal thoracic vessels, as in the rotating 3D scene of this page.",
+    "Constructed from published anatomy: the internal thoracic artery and its two veins (closed tubes), the anterior parts of the intercostal nerves with their anterior cutaneous branches and the perforating branches of the artery (dashed).",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the pectoral fascia, the loose tissue of the two planes, the endothoracic fascia, the local anaesthetic."
+   ],
+   "orientation": {
+    "side": "Right side of the front of the chest, beside the sternum",
+    "faces": {
+     "u_plus": "Caudal (the fifth costal cartilage; needle B)",
+     "u_minus": "Cranial (the third and fourth costal cartilages; needle A)",
+     "v_plus": "Medial (the edge of the sternum)",
+     "v_minus": "Lateral",
+     "w_plus": "Skin",
+     "w_minus": "Deep (the lung)"
+    },
+    "opening_view": "Three-quarter from the lateral side and slightly above: skin on top, the scan face in front, the sternum behind; needle A enters from the cranial end, needle B from the caudal end."
+   },
+   "constructed": [
+    {
+     "name": "Internal thoracic artery and veins",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "CA",
+      "R13",
+      "R19",
+      "R24"
+     ]
+    },
+    {
+     "name": "Anterior parts of the intercostal nerves and their anterior cutaneous branches",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "R3",
+      "R20",
+      "CA"
+     ]
+    },
+    {
+     "name": "Perforating branches of the internal thoracic artery",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "CA"
+     ]
+    },
+    {
+     "name": "Transversus thoracis and the parietal pleura, re-seated behind the internal thoracic vessels",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "CA",
+      "R13"
+     ]
+    }
+   ]
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-19",
+ "source_ids": {
+  "PAGE": "parasternal-intercostal.html, the page's own text",
+  "R1": "El-Boghdadly K, et al. Reg Anesth Pain Med 2021;46:571-80 (page reference 1)",
+  "R3": "Harbell MW, et al. Reg Anesth Pain Med 2024;49:179-83 (page reference 3)",
+  "R7": "Castro AL, et al. Reg Anesth Pain Med 2025 (page reference 7)",
+  "R11": "Douglas RN, et al. Br J Anaesth 2024;132:1153-9 (page reference 11)",
+  "R12": "De Cassai A, et al. J Cardiothorac Vasc Anesth 2026;40:944-50 (page reference 12)",
+  "R13": "Jelev L, et al. J Cardiothorac Surg 2011;6:11 (page reference 13)",
+  "R19": "Samerchua A, et al. Reg Anesth Pain Med 2024;49:320-5 (page reference 19)",
+  "R20": "Biswas A, et al. Acta Anaesthesiol Scand 2025;69:e70134 (page reference 20)",
+  "R22": "Christensen J, et al. Reg Anesth Pain Med 2026;51:1133-6 (page reference 22)",
+  "R24": "Sun J, et al. J Pain Res 2025;18:5321-9 (page reference 24)",
+  "CA": "Complete Anatomy (Elsevier), read 19 Dec 2026: relations only, nothing copied"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP)."
+}
