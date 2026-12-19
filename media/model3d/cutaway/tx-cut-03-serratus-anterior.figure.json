@@ -12,7 +12,7 @@
    "variant": "One picture with the superficial and the deep injection as alternatives.",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure. Awaiting clinical review.",
    "patient_still": {
     "position": "One trial placed patients supine [R6]; the arm position is not standardised.",
     "caption": "Adult model, right side of the chest. Illustrative.",
@@ -226,7 +226,7 @@
     {
      "n": 11,
      "adds": "Lateral cutaneous branch",
-     "caption": "The lateral cutaneous branches of the intercostal nerves come out through the intercostal muscles and serratus anterior near the mid-axillary line and divide into anterior and posterior branches: the main target of the block.",
+     "caption": "The lateral cutaneous branches of the intercostal nerves are described as coming out through the intercostal muscles and serratus anterior near the mid-axillary line; other anatomical accounts place their emergence just in front of serratus anterior. They divide into anterior and posterior branches: the main target of the block.",
      "cite": [
       "R13",
       "R14"
@@ -287,8 +287,8 @@
    "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
    "key": [
     "Solid: real model geometry (Z-Anatomy).",
-    "Re-seated by NORA² (constructed from published anatomy): the long thoracic nerve and the lateral thoracic artery on the outer surface of serratus anterior; the thoracodorsal nerve and artery on the deep surface of latissimus dorsi; the intercostal nerves on the inner side of the intercostal spaces.",
-    "Constructed from published anatomy: the lateral cutaneous branches of the fourth and fifth intercostal nerves, through the intercostal muscles and serratus anterior and dividing into anterior and posterior branches (dashed).",
+    "Constructed from published anatomy: the long thoracic nerve and the lateral thoracic artery on the outer surface of serratus anterior; the thoracodorsal nerve and artery on the deep surface of latissimus dorsi; the intercostal nerves on the inner side of the intercostal spaces.",
+    "Constructed from published anatomy: the lateral cutaneous branches of the fourth and fifth intercostal nerves, passing through the intercostal muscles and serratus anterior (other anatomical accounts place their emergence just in front of the muscle) and dividing into anterior and posterior branches (dashed).",
     "Constructed from published anatomy: the skin of the side of the chest.",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, deep fascia, the loose tissue of the two planes, the local anaesthetic."
    ],
