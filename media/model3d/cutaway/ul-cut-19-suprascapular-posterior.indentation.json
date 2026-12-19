@@ -3,7 +3,7 @@
  "dictum": "Dr Mohanraj, 10 December 2026: the needle indents the skin and the fat and makes a depression from the pressure it creates, shown in 3D and in the cross-section, on every block (\"Use it as a dictum for all blocks as well\").",
  "engine_status": "NOT SHOWN YET: assets/cutaway3d.js (VER 3) moves no tissue along the needle; this file is data for that engine work (reported as a MAJOR gap in the build report).",
  "manifest": "ul-cut-19-suprascapular-posterior.json",
- "manifest_bin_sha256": "3d16f7bfa09feeae8fbac002028927b600a54cb5ba846200fae6e5a52952fa0a",
+ "manifest_bin_sha256": "a485f2672ca166b1337abb4f8f6e90323bd58e367e758533c34617a20319c08e",
  "units": "mm, box frame (u along the probe, v across, w out of the skin)",
  "timeline_rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft.",
  "field_rule": "Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
@@ -67,18 +67,18 @@
    "entry": [
     27.0,
     0.0,
-    1.081
+    -0.59
    ],
    "tip": [
-    0.694,
+    0.702,
     0.0,
-    -36.718
+    -37.176
    ],
-   "length_mm": 46.052,
+   "length_mm": 45.057,
    "direction": [
-    -0.57123,
+    -0.58366,
     0.0,
-    -0.82079
+    -0.812
    ],
    "events": [
     {
@@ -98,15 +98,15 @@
      "point_box": [
       27.0,
       0.0,
-      1.081
+      -0.59
      ],
      "layers_moved": [
       "skin",
       "fat"
      ],
      "t_contact": 0.0,
-     "t_pop": 0.0434,
-     "t_settled": 0.1086,
+     "t_pop": 0.0444,
+     "t_settled": 0.111,
      "residual_mm": 0.6,
      "note": "the skin dimples; the subcutaneous fat under the dimple is compressed (decay_mm)",
      "interface": "S0",
@@ -138,128 +138,128 @@
       [
        19.0,
        -1.0,
-       18.966,
-       -1.049
+       19.0,
+       -1.0
       ],
       [
        20.0,
-       -0.938,
-       19.841,
-       -1.166
+       -0.937,
+       19.975,
+       -0.972
       ],
       [
        21.0,
        -0.75,
-       20.673,
-       -1.22
+       20.875,
+       -0.924
       ],
       [
        22.0,
-       -0.438,
-       21.496,
-       -1.161
+       -0.437,
+       21.735,
+       -0.806
       ],
       [
        23.0,
-       -0.0,
-       22.334,
-       -0.957
+       0.0,
+       22.587,
+       -0.575
       ],
       [
        24.0,
-       0.562,
-       23.197,
-       -0.592
+       -0.053,
+       23.343,
+       -0.967
       ],
       [
        25.0,
-       1.25,
+       -0.252,
        24.09,
-       -0.058
+       -1.518
       ],
       [
        26.0,
-       1.203,
-       24.926,
-       -0.34
+       -0.446,
+       24.903,
+       -1.972
       ],
       [
        27.0,
-       1.081,
-       25.858,
-       -0.561
+       -0.59,
+       25.833,
+       -2.214
       ],
       [
        28.0,
-       0.947,
-       26.927,
-       -0.595
+       -0.762,
+       26.905,
+       -2.285
       ],
       [
        29.0,
-       0.726,
-       28.115,
-       -0.546
+       -0.941,
+       28.092,
+       -2.205
       ],
       [
        30.0,
-       0.454,
-       29.378,
-       -0.441
+       -1.129,
+       29.344,
+       -2.042
       ],
       [
        31.0,
-       0.049,
-       30.671,
-       -0.424
+       -1.406,
+       30.624,
+       -1.93
       ],
       [
        32.0,
-       -0.151,
-       31.883,
-       -0.32
+       -1.741,
+       31.866,
+       -1.928
       ],
       [
        33.0,
-       -0.388,
-       32.995,
-       -0.395
+       -2.167,
+       32.996,
+       -2.173
       ],
       [
        34.0,
-       -0.627,
+       -2.462,
        34.0,
-       -0.627
+       -2.462
       ],
       [
        35.0,
-       -0.88,
+       -2.759,
        35.0,
-       -0.88
+       -2.759
       ],
       [
        36.0,
-       -1.183,
+       -3.056,
        36.0,
-       -1.183
+       -3.056
       ],
       [
        37.0,
-       -1.183,
+       -3.056,
        37.0,
-       -1.183
+       -3.056
       ],
       [
        38.0,
-       -1.183,
+       -3.056,
        38.0,
-       -1.183
+       -3.056
       ],
       [
        39.0,
-       -1.183,
+       -3.056,
        39.0,
-       -1.183
+       -3.056
       ]
      ]
     },
@@ -278,23 +278,23 @@
      "target_fascia": false,
      "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances",
      "point_box": [
-      25.972,
+      25.949,
       0.0,
-      -0.396
+      -2.052
      ],
      "layers_moved": [
       "fat"
      ],
-     "t_contact": 0.0391,
+     "t_contact": 0.0399,
      "t_pop": null,
      "t_settled": null,
      "residual_mm": 0.0,
      "note": "drawn subcutaneous tissue: pressed while the tip is in it",
-     "to_mm": 4.25,
-     "t_end": 0.0923
+     "to_mm": 4.3,
+     "t_end": 0.0954
     },
     {
-     "at_mm": 4.88,
+     "at_mm": 4.83,
      "surface": "Trapezius, transverse (middle) part",
      "id": "trapezius_transverse_r",
      "kind": "tent then pop",
@@ -308,104 +308,104 @@
      "target_fascia": false,
      "words": "the muscle surface tents a little ahead of the tip, then gives",
      "point_box": [
-      24.212,
+      24.181,
       0.0,
-      -2.924
+      -4.512
      ],
      "layers_moved": [
       "trapezius_transverse_r",
       "trapezius"
      ],
-     "t_contact": 0.106,
-     "t_pop": 0.1233,
-     "t_settled": 0.1668,
+     "t_contact": 0.1072,
+     "t_pop": 0.125,
+     "t_settled": 0.1693,
      "residual_mm": 0.24,
      "note": "surface of the real muscle (its epimysium)",
      "interface": "TT",
-     "interface_match_mm": 0.01,
+     "interface_match_mm": 0.0,
      "section_profile_at_peak": [
       [
-       18.21,
-       -4.008,
-       18.212,
-       -4.008
+       18.18,
+       -3.993,
+       18.181,
+       -3.993
       ],
       [
-       19.21,
-       -3.591,
-       19.212,
-       -3.591
+       19.18,
+       -3.865,
+       19.181,
+       -3.865
       ],
       [
-       20.21,
-       -3.424,
-       20.212,
-       -3.424
+       20.18,
+       -3.754,
+       20.181,
+       -3.754
       ],
       [
-       21.21,
-       -3.21,
-       21.149,
-       -3.301
+       21.18,
+       -3.753,
+       21.179,
+       -3.756
       ],
       [
-       22.21,
-       -3.111,
-       21.991,
-       -3.428
+       22.18,
+       -3.984,
+       22.046,
+       -4.173
       ],
       [
-       23.21,
-       -3.013,
-       22.83,
-       -3.562
+       23.18,
+       -4.273,
+       22.825,
+       -4.768
       ],
       [
-       24.21,
-       -2.932,
-       23.755,
-       -3.589
+       24.18,
+       -4.51,
+       23.714,
+       -5.159
       ],
       [
-       25.21,
-       -2.967,
-       24.843,
-       -3.497
+       25.18,
+       -4.765,
+       24.827,
+       -5.258
       ],
       [
-       26.21,
-       -3.024,
-       26.029,
-       -3.287
+       26.18,
+       -4.863,
+       26.023,
+       -5.082
       ],
       [
-       27.21,
-       -3.147,
-       27.189,
-       -3.18
+       27.18,
+       -4.923,
+       27.166,
+       -4.944
       ],
       [
-       28.21,
-       -3.267,
-       28.212,
-       -3.267
+       28.18,
+       -5.018,
+       28.181,
+       -5.018
       ],
       [
-       29.21,
-       -3.632,
-       29.212,
-       -3.632
+       29.18,
+       -5.197,
+       29.181,
+       -5.197
       ],
       [
-       30.21,
-       -4.072,
-       30.212,
-       -4.072
+       30.18,
+       -5.414,
+       30.181,
+       -5.414
       ]
      ]
     },
     {
-     "at_mm": 16.35,
+     "at_mm": 14.15,
      "surface": "Fascia on the surface of supraspinatus, beneath trapezius (constructed from published anatomy)",
      "id": "ssp_plane",
      "kind": "tent then pop",
@@ -419,127 +419,127 @@
      "target_fascia": false,
      "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back",
      "point_box": [
-      17.66,
+      18.741,
       0.0,
-      -12.339
+      -12.08
      ],
      "layers_moved": [
       "ssp_plane"
      ],
-     "t_contact": 0.355,
-     "t_pop": 0.3811,
-     "t_settled": 0.4245,
+     "t_contact": 0.314,
+     "t_pop": 0.3407,
+     "t_settled": 0.3851,
      "residual_mm": 0.36,
      "note": "constructed layer",
      "interface": "TB",
-     "interface_match_mm": 0.02,
+     "interface_match_mm": 0.03,
      "section_profile_at_peak": [
       [
-       9.66,
-       -11.462,
-       9.66,
-       -11.462
-      ],
-      [
-       10.66,
-       -11.539,
-       10.66,
-       -11.539
-      ],
-      [
-       11.66,
-       -11.573,
-       11.66,
-       -11.573
-      ],
-      [
-       12.66,
-       -11.618,
-       12.66,
-       -11.618
-      ],
-      [
-       13.66,
-       -11.685,
-       13.646,
-       -11.706
-      ],
-      [
-       14.66,
-       -11.73,
-       14.514,
-       -11.939
-      ],
-      [
-       15.66,
-       -12.016,
-       15.273,
-       -12.572
-      ],
-      [
-       16.66,
-       -12.239,
-       16.059,
-       -13.103
-      ],
-      [
-       17.66,
-       -12.316,
-       16.975,
-       -13.301
-      ],
-      [
-       18.66,
-       -12.362,
-       18.051,
-       -13.236
-      ],
-      [
-       19.66,
-       -12.433,
-       19.24,
-       -13.037
-      ],
-      [
-       20.66,
-       -12.316,
-       20.431,
-       -12.646
-      ],
-      [
-       21.66,
-       -12.294,
-       21.598,
+       10.74,
+       -12.383,
+       10.741,
        -12.383
       ],
       [
-       22.66,
-       -12.67,
-       22.66,
-       -12.67
+       11.74,
+       -12.38,
+       11.741,
+       -12.38
       ],
       [
-       23.66,
-       -13.058,
-       23.66,
-       -13.058
+       12.74,
+       -12.33,
+       12.741,
+       -12.33
       ],
       [
-       24.66,
-       -13.287,
-       24.66,
-       -13.287
+       13.74,
+       -12.249,
+       13.741,
+       -12.249
       ],
       [
-       25.66,
-       -13.396,
-       25.66,
-       -13.396
+       14.74,
+       -12.156,
+       14.669,
+       -12.257
+      ],
+      [
+       15.74,
+       -12.072,
+       15.505,
+       -12.401
+      ],
+      [
+       16.74,
+       -12.013,
+       16.303,
+       -12.622
+      ],
+      [
+       17.74,
+       -11.999,
+       17.124,
+       -12.857
+      ],
+      [
+       18.74,
+       -12.051,
+       18.041,
+       -13.025
+      ],
+      [
+       19.74,
+       -12.178,
+       19.125,
+       -13.034
+      ],
+      [
+       20.74,
+       -12.288,
+       20.324,
+       -12.868
+      ],
+      [
+       21.74,
+       -12.354,
+       21.543,
+       -12.63
+      ],
+      [
+       22.74,
+       -12.636,
+       22.719,
+       -12.667
+      ],
+      [
+       23.74,
+       -13.302,
+       23.741,
+       -13.302
+      ],
+      [
+       24.74,
+       -13.908,
+       24.741,
+       -13.908
+      ],
+      [
+       25.74,
+       -14.426,
+       25.741,
+       -14.426
+      ],
+      [
+       26.74,
+       -14.897,
+       26.741,
+       -14.897
       ]
      ]
     },
     {
-     "at_mm": 17.9,
+     "at_mm": 16.16,
      "surface": "Supraspinatus muscle, right",
      "id": "supraspinatus_muscle_r",
      "kind": "tent then pop",
@@ -553,104 +553,104 @@
      "target_fascia": false,
      "words": "the muscle surface tents a little ahead of the tip, then gives",
      "point_box": [
-      16.775,
+      17.568,
       0.0,
-      -13.611
+      -13.712
      ],
      "layers_moved": [
       "supraspinatus_muscle_r",
       "supraspinatus"
      ],
-     "t_contact": 0.3887,
-     "t_pop": 0.4061,
-     "t_settled": 0.4495,
+     "t_contact": 0.3587,
+     "t_pop": 0.3764,
+     "t_settled": 0.4208,
      "residual_mm": 0.24,
      "note": "surface of the real muscle (its epimysium)",
      "interface": "SS",
-     "interface_match_mm": 0.0,
+     "interface_match_mm": 0.24,
      "section_profile_at_peak": [
       [
-       10.77,
-       -12.9,
-       10.775,
-       -12.9
+       11.57,
+       -13.616,
+       11.568,
+       -13.616
       ],
       [
-       11.77,
-       -13.017,
-       11.775,
-       -13.017
+       12.57,
+       -13.639,
+       12.568,
+       -13.639
       ],
       [
-       12.77,
-       -13.104,
-       12.775,
-       -13.104
+       13.57,
+       -13.64,
+       13.568,
+       -13.64
       ],
       [
-       13.77,
-       -13.227,
-       13.761,
-       -13.247
+       14.57,
+       -13.616,
+       14.532,
+       -13.665
       ],
       [
-       14.77,
-       -13.365,
-       14.61,
-       -13.601
+       15.57,
+       -13.567,
+       15.383,
+       -13.824
       ],
       [
-       15.77,
-       -13.5,
-       15.414,
-       -14.019
+       16.57,
+       -13.509,
+       16.208,
+       -14.01
       ],
       [
-       16.77,
-       -13.615,
-       16.318,
-       -14.272
+       17.57,
+       -13.475,
+       17.104,
+       -14.121
       ],
       [
-       17.77,
-       -13.725,
-       17.414,
-       -14.243
+       18.57,
+       -13.496,
+       18.163,
+       -14.059
       ],
       [
-       18.77,
-       -13.835,
-       18.607,
-       -14.075
+       19.57,
+       -13.592,
+       19.347,
+       -13.899
       ],
       [
-       19.77,
-       -13.945,
-       19.758,
-       -13.969
+       20.57,
+       -13.77,
+       20.529,
+       -13.824
       ],
       [
-       20.77,
-       -14.051,
-       20.775,
-       -14.051
+       21.57,
+       -14.018,
+       21.568,
+       -14.018
       ],
       [
-       21.77,
-       -14.143,
-       21.775,
-       -14.143
+       22.57,
+       -14.338,
+       22.568,
+       -14.338
       ],
       [
-       22.77,
-       -14.267,
-       22.775,
-       -14.267
+       23.57,
+       -14.687,
+       23.568,
+       -14.687
       ]
      ]
     },
     {
-     "at_mm": 41.5,
+     "at_mm": 40.5,
      "surface": "Fascia of supraspinatus over the nerve (constructed from published anatomy)",
      "id": "ssp_fascia",
      "kind": "tent then pop",
@@ -664,127 +664,127 @@
      "target_fascia": true,
      "words": "the fascia of supraspinatus, the target layer, tents ahead of the tip, then the tip pops through onto the floor of the fossa beside the suprascapular nerve. This is the pop at the target: draw it clearly",
      "point_box": [
-      3.294,
+      3.362,
       0.0,
-      -32.982
+      -33.476
      ],
      "layers_moved": [
       "ssp_fascia"
      ],
-     "t_contact": 0.9012,
-     "t_pop": 0.9229,
-     "t_settled": 0.9337,
+     "t_contact": 0.8989,
+     "t_pop": 0.9211,
+     "t_settled": 0.9322,
      "residual_mm": 0.4,
      "note": "constructed layer",
      "interface": "SB",
-     "interface_match_mm": 0.0,
+     "interface_match_mm": 0.02,
      "section_profile_at_peak": [
       [
-       -4.71,
-       -32.354,
-       -4.706,
-       -32.354
+       -4.64,
+       -32.515,
+       -4.638,
+       -32.515
       ],
       [
-       -3.71,
-       -32.341,
-       -3.706,
-       -32.341
+       -3.64,
+       -32.568,
+       -3.638,
+       -32.568
       ],
       [
-       -2.71,
-       -32.312,
-       -2.706,
-       -32.312
+       -2.64,
+       -32.615,
+       -2.638,
+       -32.615
       ],
       [
-       -1.71,
-       -32.248,
-       -1.706,
-       -32.248
+       -1.64,
+       -32.638,
+       -1.638,
+       -32.638
       ],
       [
-       -0.71,
-       -32.163,
-       -0.714,
-       -32.174
+       -0.64,
+       -32.641,
+       -0.647,
+       -32.653
       ],
       [
-       0.29,
-       -32.125,
-       0.177,
-       -32.293
+       0.36,
+       -32.669,
+       0.234,
+       -32.848
       ],
       [
-       1.29,
-       -32.085,
-       0.991,
-       -32.521
+       1.36,
+       -32.726,
+       1.028,
+       -33.191
       ],
       [
-       2.29,
-       -32.171,
-       1.775,
-       -32.917
+       2.36,
+       -32.919,
+       1.799,
+       -33.702
       ],
       [
-       3.29,
-       -32.98,
-       2.609,
-       -33.965
+       3.36,
+       -33.453,
+       2.662,
+       -34.427
       ],
       [
-       4.29,
-       -33.675,
-       3.76,
-       -34.442
+       4.36,
+       -34.089,
+       3.806,
+       -34.862
       ],
       [
-       5.29,
-       -34.349,
-       5.058,
-       -34.688
+       5.36,
+       -34.758,
+       5.108,
+       -35.111
       ],
       [
-       6.29,
-       -34.953,
-       6.274,
-       -34.982
+       6.36,
+       -35.429,
+       6.34,
+       -35.459
       ],
       [
-       7.29,
-       -35.406,
-       7.294,
-       -35.406
+       7.36,
+       -35.955,
+       7.362,
+       -35.955
       ],
       [
-       8.29,
-       -35.666,
-       8.294,
-       -35.666
+       8.36,
+       -36.259,
+       8.362,
+       -36.259
       ],
       [
-       9.29,
-       -35.749,
-       9.294,
-       -35.749
+       9.36,
+       -36.271,
+       9.362,
+       -36.271
       ],
       [
-       10.29,
-       -35.711,
-       10.294,
-       -35.711
+       10.36,
+       -36.149,
+       10.362,
+       -36.149
       ],
       [
-       11.29,
-       -35.61,
-       11.294,
-       -35.61
+       11.36,
+       -36.051,
+       11.362,
+       -36.051
       ]
      ]
     },
     {
-     "at_mm": 42.0,
+     "at_mm": 41.0,
      "surface": "Fat round the nerve and vessels beneath the fascia (constructed from published anatomy)",
      "id": "canal",
      "kind": "compress",
@@ -799,12 +799,12 @@
      "layers_moved": [
       "canal"
      ],
-     "t_contact": 0.912,
+     "t_contact": 0.91,
      "t_pop": null,
      "t_settled": null,
      "residual_mm": 0.0,
-     "to_mm": 46.05,
-     "t_end": 1.0,
+     "to_mm": 45.05,
+     "t_end": 0.9998,
      "words": "the fat round the nerve is pressed against the bone ahead of the tip while the needle comes to rest on the floor of the fossa",
      "note": "drawn fat (no mesh in the source): pressed while the tip is in it; a thin layer on bone, so the dent is small; added by indent_target_ul_cut_19.py"
     }
