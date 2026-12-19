@@ -1,0 +1,37 @@
+{
+ "format": "nora2-skin-region-1",
+ "generated": "2026-12-19 19:17",
+ "caption": "Illustrative. Adult anatomy model. Draft for clinical sign-off.",
+ "frame": "site model frame, millimetres: +x = patient's left (right side is x < -0.6), -y = anterior, +z = superior",
+ "what": "Site atlas adult skin (media/model3d/tr/skin_tr) cropped to the right back and side of the lower chest for the intercostal nerve block scene. A see-through outline only.",
+ "source": "media/model3d/tr/skin_tr.json / .bin (mesh skin_tr)",
+ "region": {
+  "rule": "vertex of the trunk region (attribute region = trunk; the arm left out) kept inside the box x < 2, y > -175, 1095 < z < 1285; triangle kept when all three vertices are kept; nothing moved"
+ },
+ "changes": {
+  "cropped": "4603 of 88902 vertices kept; 8783 of 176271 triangles",
+  "vertices_moved": 0,
+  "max_deviation_mm": 0.0
+ },
+ "licence": "CC BY-SA 2.1 Japan (BodyParts3D 4.0); this derivative CC BY-SA 4.0 with the BodyParts3D credit kept",
+ "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan",
+ "vert_count": 4603,
+ "tri_count": 8783,
+ "pos_offset": 0,
+ "idx_offset": 55236,
+ "idx_type": "u32",
+ "bytes": 160632,
+ "bbox": [
+  [
+   -173.51014709472656,
+   -174.9542236328125,
+   1095.016845703125
+  ],
+  [
+   1.9614624977111816,
+   34.03157043457031,
+   1284.9754638671875
+  ]
+ ],
+ "sha256": "deeb4e6e7b27e2354388897020a916e8429a3d19383fb0d08b5b2db01292e0a9"
+}

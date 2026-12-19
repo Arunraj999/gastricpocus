@@ -1,0 +1,1016 @@
+{
+ "format": "nora2-hn-pack/1",
+ "generated": "2026-12-19",
+ "pack": "icn_pack",
+ "population": "adult",
+ "caption": "Illustrative. Adult anatomy model. Draft for clinical sign-off.",
+ "statement": "Software output for review. Adult geometry from Z-Anatomy (built on BodyParts3D). There is no child geometry here.",
+ "frame": "site model frame, millimetres: +x = patient's left (right side is x < -0.6), -y = anterior, +z = superior",
+ "za_to_site": {
+  "scale": 0.9685,
+  "t": [
+   -0.6,
+   -97.9,
+   -13.4
+  ],
+  "rotation": "none"
+ },
+ "title": "Intercostal nerve block scene set, right, T6 to T10",
+ "note": "Library meshes of media/model3d/tr/view_back_r_noskin copied byte for byte, plus meshes with origin \"constructed\" (constructed from published anatomy; see each record).",
+ "files": {
+  "meshes": "icn_pack.bin"
+ },
+ "bytes": {
+  "icn_pack.bin": 1253456
+ },
+ "sha256": {
+  "icn_pack.bin": "04b3cb9e7929ff8c0f90e769a1b23f7b7c4079724bfb2d68ef6625935f57661e"
+ },
+ "meshes": [
+  {
+   "id": "sixth_rib_r",
+   "name": "Sixth rib",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Sixth rib.r",
+   "fma": "FMA8175",
+   "vert_count": 5068,
+   "tri_count": 10132,
+   "pos_offset": 0,
+   "idx_offset": 60816,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -135.04,
+     -193.65,
+     1154.43
+    ],
+    [
+     -15.84,
+     -3.62,
+     1288.66
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/cage_r",
+   "side": "r",
+   "source_materials": [
+    "Bone-1",
+    "Cartilage"
+   ],
+   "source_base_vertices": 5078,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "rib6_r",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "seventh_rib_r",
+   "name": "Seventh rib",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Seventh rib.r",
+   "fma": "FMA8229",
+   "vert_count": 4890,
+   "tri_count": 9776,
+   "pos_offset": 121608,
+   "idx_offset": 180288,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -137.78,
+     -180.38,
+     1121.15
+    ],
+    [
+     -16.54,
+     -4.47,
+     1260.95
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/cage_r",
+   "side": "r",
+   "source_materials": [
+    "Bone-1",
+    "Cartilage"
+   ],
+   "source_base_vertices": 4890,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "rib7_r",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "eighth_rib_r",
+   "name": "Eighth rib",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Eighth rib.r",
+   "fma": "FMA8283",
+   "vert_count": 4137,
+   "tri_count": 8270,
+   "pos_offset": 238944,
+   "idx_offset": 288588,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -131.63,
+     -162.83,
+     1086.14
+    ],
+    [
+     -17.46,
+     -4.55,
+     1232.89
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/cage_r",
+   "side": "r",
+   "source_materials": [
+    "Bone-3",
+    "Cartilage"
+   ],
+   "source_base_vertices": 4137,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "rib8_r",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "ninth_rib_r",
+   "name": "Ninth rib",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Ninth rib.r",
+   "fma": "FMA8364",
+   "vert_count": 3891,
+   "tri_count": 7778,
+   "pos_offset": 338208,
+   "idx_offset": 384900,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -129.79,
+     -135.75,
+     1055.68
+    ],
+    [
+     -18.2,
+     -7.53,
+     1205.92
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/cage_r",
+   "side": "r",
+   "source_materials": [
+    "Bone-3",
+    "Cartilage"
+   ],
+   "source_base_vertices": 3891,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "rib9_r",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "tenth_rib_r",
+   "name": "Tenth rib",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Tenth rib.r",
+   "fma": "FMA8445",
+   "vert_count": 3515,
+   "tri_count": 7026,
+   "pos_offset": 431568,
+   "idx_offset": 473748,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -127.92,
+     -121.32,
+     1025.25
+    ],
+    [
+     -18.55,
+     -15.38,
+     1177.15
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/cage_r",
+   "side": "r",
+   "source_materials": [
+    "Bone-3",
+    "Cartilage"
+   ],
+   "source_base_vertices": 3515,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "rib10_r",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "vertebra_t6",
+   "name": "Vertebra T6",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Vertebra T6",
+   "fma": "FMA9945",
+   "vert_count": 890,
+   "tri_count": 1780,
+   "pos_offset": 515904,
+   "idx_offset": 526584,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -37.38,
+     -65.58,
+     1229.38
+    ],
+    [
+     36.18,
+     -0.92,
+     1289.51
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/spine",
+   "side": "midline",
+   "source_materials": [
+    "Bone-5",
+    "Cartilage"
+   ],
+   "source_base_vertices": 890,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "t6",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "vertebra_t7",
+   "name": "Vertebra T7",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Vertebra T7",
+   "fma": "FMA9968",
+   "vert_count": 1397,
+   "tri_count": 2794,
+   "pos_offset": 537264,
+   "idx_offset": 554028,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -37.69,
+     -67.25,
+     1202.19
+    ],
+    [
+     36.49,
+     -2.74,
+     1262.07
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/spine",
+   "side": "midline",
+   "source_materials": [
+    "Bone-5",
+    "Cartilage"
+   ],
+   "source_base_vertices": 1397,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "t7",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "vertebra_t8",
+   "name": "Vertebra T8",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Vertebra T8",
+   "fma": "FMA9991",
+   "vert_count": 837,
+   "tri_count": 1649,
+   "pos_offset": 570792,
+   "idx_offset": 580836,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -34.59,
+     -72.17,
+     1173.7
+    ],
+    [
+     33.39,
+     -0.79,
+     1232.04
+    ]
+   ],
+   "closed": false,
+   "open_edges": 55,
+   "non_manifold_edges": 30,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/spine",
+   "side": "midline",
+   "source_materials": [
+    "Bone-5",
+    "Cartilage"
+   ],
+   "source_base_vertices": 868,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "t8",
+     "compared": true,
+     "same_vertex_count": false,
+     "vertices_there": 781,
+     "vertices_here": 837,
+     "surface_distance_mm": null
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "vertebra_t9",
+   "name": "Vertebra T9",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Vertebra T9",
+   "fma": "FMA10014",
+   "vert_count": 1489,
+   "tri_count": 2978,
+   "pos_offset": 590732,
+   "idx_offset": 608600,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -35.6,
+     -77.79,
+     1148.96
+    ],
+    [
+     34.4,
+     -4.5,
+     1203.81
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/spine",
+   "side": "midline",
+   "source_materials": [
+    "Bone-5",
+    "Cartilage"
+   ],
+   "source_base_vertices": 1489,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "t9",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "vertebra_t10",
+   "name": "Vertebra T10",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Vertebra T10",
+   "fma": "FMA10037",
+   "vert_count": 1529,
+   "tri_count": 3058,
+   "pos_offset": 626468,
+   "idx_offset": 644816,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -36.97,
+     -84.03,
+     1117.66
+    ],
+    [
+     35.88,
+     -8.77,
+     1175.12
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/spine",
+   "side": "midline",
+   "source_materials": [
+    "Bone-5",
+    "Cartilage"
+   ],
+   "source_base_vertices": 1529,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "t10",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "intervertebral_disc_t6_t7",
+   "name": "Intervertebral disc T6-T7",
+   "kind": "disc",
+   "role": "context",
+   "source_object": "Intervertebral disc T6-T7",
+   "fma": null,
+   "vert_count": 1196,
+   "tri_count": 2388,
+   "pos_offset": 663164,
+   "idx_offset": 677516,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -17.03,
+     -65.61,
+     1249.36
+    ],
+    [
+     15.83,
+     -31.58,
+     1258.49
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/spine",
+   "side": "midline",
+   "source_materials": [
+    "Cartilage"
+   ],
+   "source_base_vertices": 1196,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "disc_t6t7",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "intervertebral_disc_t7_t8",
+   "name": "Intervertebral disc T7-T8",
+   "kind": "disc",
+   "role": "context",
+   "source_object": "Intervertebral disc T7-T8",
+   "fma": null,
+   "vert_count": 1331,
+   "tri_count": 2658,
+   "pos_offset": 691844,
+   "idx_offset": 707816,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -17.92,
+     -68.96,
+     1220.45
+    ],
+    [
+     16.72,
+     -33.42,
+     1233.01
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/spine",
+   "side": "midline",
+   "source_materials": [
+    "Cartilage"
+   ],
+   "source_base_vertices": 1331,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "disc_t7t8",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "intervertebral_disc_t8_t9",
+   "name": "Intervertebral disc T8-T9",
+   "kind": "disc",
+   "role": "context",
+   "source_object": "Intervertebral disc T8-T9",
+   "fma": null,
+   "vert_count": 1447,
+   "tri_count": 2890,
+   "pos_offset": 723764,
+   "idx_offset": 741128,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -19.11,
+     -72.56,
+     1194.09
+    ],
+    [
+     17.91,
+     -38.26,
+     1207.05
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/spine",
+   "side": "midline",
+   "source_materials": [
+    "Cartilage"
+   ],
+   "source_base_vertices": 1447,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "disc_t8t9",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "intervertebral_disc_t9_t10",
+   "name": "Intervertebral disc T9-T10",
+   "kind": "disc",
+   "role": "context",
+   "source_object": "Intervertebral disc T9-T10",
+   "fma": null,
+   "vert_count": 626,
+   "tri_count": 1248,
+   "pos_offset": 758468,
+   "idx_offset": 765980,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -18.54,
+     -77.87,
+     1165.47
+    ],
+    [
+     17.34,
+     -44.32,
+     1179.97
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/spine",
+   "side": "midline",
+   "source_materials": [
+    "Cartilage"
+   ],
+   "source_base_vertices": 626,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "disc_t9t10",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "scapula_r",
+   "name": "Scapula",
+   "kind": "bone",
+   "role": "context",
+   "source_object": "Scapula.r",
+   "fma": "FMA13395",
+   "vert_count": 12664,
+   "tri_count": 25324,
+   "pos_offset": 773468,
+   "idx_offset": 925436,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -168.71,
+     -99.12,
+     1201.36
+    ],
+    [
+     -59.3,
+     11.35,
+     1359.78
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/cage_r",
+   "side": "r",
+   "source_materials": [
+    "Bone",
+    "Cartilage"
+   ],
+   "source_base_vertices": 12690,
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "scapula_r",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "pleura",
+   "name": "Pleura",
+   "kind": "viscus",
+   "role": "context",
+   "source_object": "Pleura",
+   "fma": null,
+   "vert_count": 3442,
+   "tri_count": 6876,
+   "pos_offset": 1077380,
+   "idx_offset": 1118684,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -128.11,
+     -197.37,
+     1116.46
+    ],
+    [
+     125.46,
+     -16.68,
+     1373.59
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/wall_chest",
+   "side": "midline",
+   "source_materials": [
+    "Fascia"
+   ],
+   "source_base_vertices": 3442,
+   "note": "One object for both pleural sacs. A drawn sheet, not a scan: no separate parietal and visceral layer, no costodiaphragmatic recess. The lung lobes lie 1.5 to 9.4 mm inside the ribs (ESP source notes). See the checks in docs/nora2-ai/adult/geometry-tr.md.",
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "lung_r",
+     "compared": true,
+     "same_vertex_count": false,
+     "vertices_there": 7324,
+     "vertices_here": 3442,
+     "surface_distance_mm": null
+    },
+    {
+     "file": "esp/bones.bin",
+     "id": "lung_l",
+     "compared": true,
+     "same_vertex_count": false,
+     "vertices_there": 6716,
+     "vertices_here": 3442,
+     "surface_distance_mm": null
+    },
+    {
+     "file": "hn/neck.bin",
+     "id": "pleura",
+     "compared": true,
+     "same_vertex_count": true,
+     "max_abs_difference_mm": 0.0
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "internal_intercostal_membrane_r",
+   "name": "Internal intercostal membrane",
+   "kind": "membrane",
+   "role": "context",
+   "source_object": "Internal intercostal membrane.r",
+   "fma": null,
+   "vert_count": 2380,
+   "tri_count": 4720,
+   "pos_offset": 1159940,
+   "idx_offset": 1188500,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -92.14,
+     -71.49,
+     1093.97
+    ],
+    [
+     -27.47,
+     -8.07,
+     1365.83
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/wall_chest",
+   "side": "r",
+   "source_materials": [
+    "Ligament"
+   ],
+   "source_base_vertices": 342,
+   "note": "Posterior part of the spaces, medial to the internal intercostal muscle. Drawn sheet with the source Solidify thickness.",
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "mem_int_intercostal_r",
+     "compared": true,
+     "same_vertex_count": false,
+     "vertices_there": 1190,
+     "vertices_here": 2380,
+     "surface_distance_mm": null
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "costotransverse_ligament_r",
+   "name": "Costotransverse ligament",
+   "kind": "ligament",
+   "role": "context",
+   "source_object": "Costotransverse ligament.r",
+   "fma": null,
+   "vert_count": 220,
+   "tri_count": 396,
+   "pos_offset": 1216820,
+   "idx_offset": 1219460,
+   "idx_type": "u16",
+   "bbox": [
+    [
+     -33.11,
+     -72.0,
+     1127.14
+    ],
+    [
+     -13.63,
+     -20.49,
+     1385.87
+    ]
+   ],
+   "closed": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "changes": {
+    "note": "byte-for-byte copy of the library mesh; nothing moved"
+   },
+   "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "from_pack": "tr/wall_chest",
+   "side": "r",
+   "source_materials": [
+    "Ligament"
+   ],
+   "source_base_vertices": 110,
+   "note": "This is the costotransverse ligament (neck of rib to transverse process of the same level). It is NOT the superior costotransverse ligament, which neither source holds.",
+   "also_in": [
+    {
+     "file": "esp/bones.bin",
+     "id": "lig_costotransverse_r",
+     "compared": true,
+     "same_vertex_count": false,
+     "vertices_there": 110,
+     "vertices_here": 220,
+     "surface_distance_mm": null
+    }
+   ],
+   "copied_from": "media/model3d/tr/view_back_r_noskin (byte for byte)"
+  },
+  {
+   "id": "subcostalis_r",
+   "name": "Subcostalis, eighth to tenth rib (constructed from published anatomy)",
+   "kind": "muscle",
+   "kind_cut": "constructed",
+   "role": "constructed",
+   "flags": [
+    "constructed from published anatomy"
+   ],
+   "sources": [
+    {
+     "key": "Complete Anatomy",
+     "text": "Complete Anatomy (Elsevier), Subcostales entry, read 19 Dec 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19-thorax.md, tx-intercostal): origin internal surfaces of ribs 7-10 near the angles, insertion two ribs below, fibres inferomedially; superficial to the endothoracic fascia and parietal pleura; deep to the internal intercostals and membrane and the lower intercostal nerves and posterior intercostal vessels."
+    }
+   ],
+   "method": "a slab 0.35 to 1.15 mm outside the back wall of the source pleura, from just above the lower border of the 8th rib (x -84 to -60) to the middle of the 10th rib, shifting 6 mm medially: one slip drawn, its width a drawing value",
+   "vert_count": 1050,
+   "tri_count": 2096,
+   "idx_type": "u16",
+   "origin": "constructed",
+   "bbox": [
+    [
+     -84.0,
+     -27.38,
+     1124.21
+    ],
+    [
+     -54.0,
+     -15.77,
+     1196.98
+    ]
+   ],
+   "pos_offset": 1221836,
+   "idx_offset": 1234436
+  },
+  {
+   "id": "la_sheet_r",
+   "name": "Plane deep to the internal intercostal, under the eighth rib (display sheet for the local anaesthetic)",
+   "kind": "sheet",
+   "kind_cut": "sheet",
+   "role": "constructed",
+   "flags": [
+    "constructed from published anatomy",
+    "illustrative"
+   ],
+   "method": "the inner face of the internal intercostal muscle (or the membrane) of the source meshes plus 0.15 mm, x -80 to -62, from 0.3 to 10.1 mm below the lower border of the 8th rib; smoothed; normal into the body",
+   "vert_count": 285,
+   "tri_count": 504,
+   "idx_type": "u16",
+   "origin": "constructed",
+   "bbox": [
+    [
+     -80.0,
+     -16.12,
+     1173.29
+    ],
+    [
+     -62.0,
+     -10.56,
+     1195.75
+    ]
+   ],
+   "pos_offset": 1247012,
+   "idx_offset": 1250432
+  }
+ ]
+}

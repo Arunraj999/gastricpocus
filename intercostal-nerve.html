@@ -43,6 +43,14 @@
 <p>The intercostal nerve block is not one of the Plan A blocks proposed as core skills for every anaesthetist.<a class="cite" href="#ref-37">37</a> Each segment needs its own injection, made a few millimetres from the pleura: 7 cm from the midline, the back of the rib lay a mean 8 mm from the pleura.<a class="cite" href="#ref-2">2</a> In cadavers, ultrasound placed the injection in the intercostal space more reliably than landmarks.<a class="cite" href="#ref-13">13</a></p></section>
 <section id="anatomy"><h2>Anatomy</h2>
 <div class="slot" data-figslot="scene3d">Rotating 3D anatomy for this block: in preparation.</div>
+<!--NORA-SCENE3D:start--><figure class="scene3d-fig" style="margin:12px 0 18px"><div class="scene3d" id="scene3d" data-scene="intercostal-nerve" style="min-height:420px"></div><figcaption class="scene3d-figcap" style="font-size:13.5px;color:var(--mute);line-height:1.5;margin:8px 2px 0"><b>Draft figure. Awaiting clinical review.</b> Drag to turn. The guided tour builds the right lower chest wall at the angle of the rib from the skin to the pleura, then shows the probe across the ribs, a true section of the model in the probe plane, the needle passing each layer to just below the eighth rib, and the injection beside the nerve. Dashed nerves and vessels are constructed from published anatomy and tagged.</figcaption></figure><script type="module">
+/* NORA-SCENE3D: block-specific rotating 3D, local draft. Loads when it nears the screen; if it cannot load it is simply left out. */
+const host = document.getElementById('scene3d');
+const sec = host.closest('section'), slot = sec && sec.querySelector('.slot[data-figslot="scene3d"]');
+const start = () => import('./assets/blockscene3d.js?v=8').then(m => { const sc = m.mountBlockScene(host, { scene: host.dataset.scene }); window.__scene3d = sc; return sc.ready.then(() => { host.dataset.ready = '1'; if (slot) slot.hidden = true; }); })
+  .catch(e => { console.warn('scene3d', e); host.hidden = true; host.dataset.ready = 'error'; });
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '600px' }); io.observe(host); } else start();
+</script><!--NORA-SCENE3D:end-->
 <ul>
 <li><b>What the nerve is.</b> The intercostal nerves are the ventral rami of the first eleven thoracic nerves; the twelfth runs below the last rib as the subcostal nerve. The dorsal ramus leaves close to the intervertebral foramen, before the nerve enters the intercostal space.</li>
 <li><b>Where it runs.</b> Near the angle of the rib, the nerve is a group of small bundles with no fascial sheath. It lies in a narrow triangle bounded by the rib, the posterior intercostal membrane and the innermost intercostal muscle.<a class="cite" href="#ref-2">2</a></li>
