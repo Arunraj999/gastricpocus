@@ -1,0 +1,49 @@
+{
+ "about": "Adult body surface for the STILL picture of tx-cut-03-serratus-anterior: the site atlas skin (as body-adult) with the right arm abducted to 90 degrees about the shoulder, and the skin of the right side of the chest under it constructed from published anatomy (the patch of the page's 3D scene, the same rule as the tissue block). An illustrative posture: no measurement, no anatomy claim. Draft figure. Awaiting clinical review.",
+ "generated": "2026-12-20",
+ "written_by": "docs/nora2-ai/cutaway/make_body_sa_r.py",
+ "format": {
+  "note": "Raw little-endian arrays without headers, the layout of media/model3d/child (read by assets/cutaway3d.js loadStill). The .wasm extension follows the site convention for raw binaries; these are not WebAssembly.",
+  "positions": "body_pos.wasm: Float32, 3 per vertex, mm, site frame (+x patient left, +y posterior, +z superior)",
+  "normals": "body_nrm.wasm: Int16 normalised (value / 32767), 3 per vertex; area-weighted vertex normals",
+  "indices": "body_idx.wasm: Uint32, 3 per triangle",
+  "part": "body_part.wasm: Uint8 per vertex, index into parts"
+ },
+ "parts": [
+  "body",
+  "head"
+ ],
+ "part_rule": "head = every vertex at or above z 1488 mm (above the chin of this surface; the engine pushes the head out of the picture, so the face is never shown)",
+ "posture": {
+  "arm": "right arm turned about the centre of the humeral head [np.float64(-162.7), np.float64(-72.0), np.float64(1324.7)] round the antero-posterior axis by w x 81 degrees (source about 9 degrees abducted: 90 in all); w = smoothstep from 0 at 40 mm above the head centre to 1 at 45 mm below it; right upper-limb vertices only (skin2 region attribute arm, forearm, hand, digit)",
+  "torn": "334 triangles joining the turned arm to the trunk dropped (stretched more than 2.5 times and to more than 12 mm)",
+  "chest": "skin of the right side of the chest under the arm, constructed from published anatomy: a height field round the chest axis (x -0.6, y -75; 1 degree by 2.5 mm, angles 100 to 275, z 1100 to 1420) drawn only where the atlas trunk skin is absent (3712 cells): the skin follows the outermost chest-wall muscle or rib of the tissue block set (smoothed) at a thickness that is a smooth (harmonic) field: equal to the atlas trunk skin's at the edge of the opening, 12 mm (the block's cover over serratus anterior) within 20 mm of the probe centre, never under 6 mm; one ring of cells round it tucked 0.5 mm under the atlas skin. At the probe: {\"probe_cell_theta_deg\": 189.0, \"probe_cell_z\": 1247.5, \"radius_at_probe_mm\": 150.52, \"floor_at_probe_mm\": 151.52, \"muscle_at_probe_mm\": 138.85}",
+  "vertices_turned": 19105,
+  "flags": [
+   "constructed from published anatomy",
+   "illustrative posture"
+  ]
+ },
+ "vertices": 81916,
+ "triangles": 162734,
+ "files": {
+  "positions": "body_pos.wasm",
+  "normals": "body_nrm.wasm",
+  "indices": "body_idx.wasm",
+  "part": "body_part.wasm"
+ },
+ "sha256": {
+  "body_pos.wasm": "820ccb7c23e6c4a99c6219f9a97e5d70a1366c0a3c04a28deed84be29d7fd992",
+  "body_nrm.wasm": "afaeb9daefda86291ce4e425d6cfd33677725fbe1f04426c0518c18a2be1be21",
+  "body_idx.wasm": "545e81e5f197ae17a04e08e5908d6f32bde5a80c92a683eaead72397f1046d29",
+  "body_part.wasm": "6fcd2ba51408f5d346a5ee890e568ae32da7bb4955c705cd1e62a0b7d0d9faa1"
+ },
+ "source": {
+  "body": "media/model3d/skin2_pos.wasm, skin2_idx.wasm (site atlas skin), cropped as media/model3d/cutaway/body-adult plus the right upper limb",
+  "regions": "media/model3d/skin2_att.wasm byte 1 (region codes as media/model3d/tr/skin_tr.json)",
+  "pivot": "media/model3d/ul/landmarks.json humeral_head_centre",
+  "chest_patch": "media/model3d/scenes/serratus-anterior/sa_skin.json"
+ },
+ "licence": "as the site atlas skin (BodyParts3D-derived body surface, CC BY-SA 2.1 JP; this derivative CC BY-SA 4.0)",
+ "attribution": "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan"
+}

@@ -1,8 +1,8 @@
 {
- "about": "Figure words for the cutaway tissue block \"tx-cut-03-serratus-anterior\", copied from docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft figure. Awaiting clinical review. Software output, not clinical validation.",
+ "about": "Figure words for the cutaway tissue block \"tx-cut-03-serratus-anterior\", copied from docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json",
- "source_sha256_16": "2db1c788498d4b57",
+ "source_sha256_16": "c9945a02c7e85b60",
  "blocks": [
   {
    "id": "tx-cut-03-serratus-anterior",
@@ -14,11 +14,11 @@
    "buildable": true,
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure. Awaiting clinical review.",
    "patient_still": {
-    "position": "One trial placed patients supine [R6]; the arm position is not standardised.",
-    "caption": "Adult model, right side of the chest. Illustrative.",
+    "position": "Supine or on the side, whichever the patient can manage, with the arm abducted to 90 degrees. One trial placed patients supine [R6].",
+    "caption": "Adult model, right side of the chest, arm abducted. Illustrative.",
     "probe": {
      "site": "Mid-axillary line over the fifth rib",
-     "orientation": "Along the mid-axillary line",
+     "orientation": "Across the mid-axillary line, front to back",
      "src": [
       "R6",
       "R15"
@@ -26,7 +26,7 @@
     }
    },
    "box": {
-    "where": "A block of the right side of the chest in the mid-axillary line over the fifth rib, cut along the line of the probe. The cut face holds both in-plane needles; skin on top, serratus anterior on the ribs, the pleura and lung beneath; latissimus dorsi towards the back.",
+    "where": "A block of the right side of the chest in the mid-axillary line over the fifth rib, cut along the line of the probe, from front to back. The cut face holds both in-plane needles; skin on top, latissimus dorsi as a wedge over serratus anterior towards the back, serratus anterior on the ribs, the pleura and lung beneath.",
     "style": "box",
     "why": "One muscle sheet with a plane on each side of it: on serratus anterior, or between it and the rib."
    },
@@ -42,13 +42,13 @@
     {
      "name": "Needle A: superficial serratus plane",
      "approach": "in plane [R6]",
-     "from": "the cranial end of the probe",
+     "from": "the anterior end of the probe",
      "through": [
       "Skin",
       "Subcutaneous tissue",
       "Deep fascia"
      ],
-     "endpoint": "On the outer surface of serratus anterior over the fifth rib [R1, R6].",
+     "endpoint": "On the outer surface of serratus anterior at the anterior border of latissimus dorsi, having passed under its edge [R1, R6].",
      "src": [
       "R6",
       "R1"
@@ -57,7 +57,7 @@
     {
      "name": "Needle B: deep serratus plane",
      "approach": "in plane [R6]",
-     "from": "the caudal end of the probe",
+     "from": "the anterior end of the probe",
      "through": [
       "Skin",
       "Subcutaneous tissue",
@@ -170,7 +170,7 @@
     {
      "n": 4,
      "adds": "Latissimus dorsi",
-     "caption": "Latissimus dorsi overlaps serratus anterior towards the back.",
+     "caption": "Latissimus dorsi overlaps serratus anterior towards the back. In this figure its front edge is the wedge at the back end of the probe.",
      "cite": [
       "PAGE",
       "R1"
@@ -260,7 +260,7 @@
     {
      "n": 15,
      "adds": "Needle A: superficial serratus plane",
-     "caption": "Needle A, in plane: through the skin and fat to the outer surface of serratus anterior.",
+     "caption": "Needle A, in plane: through the skin and fat to the outer surface of serratus anterior. In this figure it enters at the front end of the probe and passes backwards, under the edge of latissimus dorsi.",
      "cite": [
       "R6"
      ]
@@ -286,7 +286,7 @@
     {
      "n": 18,
      "adds": "Needle B: deep serratus plane",
-     "caption": "Needle B, in plane: through serratus anterior to the rib, the rib as the backstop.",
+     "caption": "Needle B, in plane: through serratus anterior to the rib, the rib as the backstop. In this figure it also enters at the front end of the probe.",
      "cite": [
       "R6"
      ]
@@ -311,14 +311,14 @@
    "orientation": {
     "side": "Right side of the chest, mid-axillary line",
     "faces": {
-     "u_plus": "Cranial (towards the armpit; needle A)",
-     "u_minus": "Caudal (needle B)",
-     "v_plus": "Posterior (latissimus dorsi)",
-     "v_minus": "Anterior (the scan face)",
+     "u_plus": "Anterior (towards pectoralis major; both needles enter here)",
+     "u_minus": "Posterior (latissimus dorsi and the back)",
+     "v_plus": "Cranial (towards the armpit)",
+     "v_minus": "Caudal (the scan face)",
      "w_plus": "Skin",
      "w_minus": "Deep (the lung)"
     },
-    "opening_view": "Three-quarter from in front and slightly above: skin on top, the scan face in front; needle A enters from the cranial end, needle B from the caudal end."
+    "opening_view": "Three-quarter from below and slightly in front: skin on top, the scan face in front; both needles enter from the anterior end of the probe and pass backwards."
    },
    "constructed": [
     {
