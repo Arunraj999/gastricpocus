@@ -25,8 +25,8 @@
   "constructed from published anatomy",
   "illustrative posture"
  ],
- "vertices": 128211,
- "triangles": 255928,
+ "vertices": 128204,
+ "triangles": 255914,
  "files": {
   "positions": "body_pos.wasm",
   "normals": "body_nrm.wasm",
@@ -34,10 +34,10 @@
   "part": "body_part.wasm"
  },
  "sha256": {
-  "body_pos.wasm": "cf6cf88b33aac4b5f325e224ec7ba5a38b3b2b2b0f1343d2d3578eaf7324a0c5",
-  "body_nrm.wasm": "1a9247c34c099db439ad154b53b7049b6fb88d55c1ef1db8edb077e1f9322b23",
-  "body_idx.wasm": "df23d609ba5896967ece55db9b884eb978c91b81ed6fd06c7fe2b758c75de278",
-  "body_part.wasm": "ab3cc11adf55217c20735507236fbfcf08c74a04f94714cfa8bf026e3ad7effc"
+  "body_pos.wasm": "4d51b2a4044d30d89fd59b04650f5deb4fe362baa2a66713b058b41946b2fb14",
+  "body_nrm.wasm": "7c8d07af60d182e8349ab6216c162c27abbc82b1b153e6a32b5d08c36b89925a",
+  "body_idx.wasm": "1dc127f202784a5d48a11e6b3993ddb5b7d7d2d1916c1d2e6773309d6d18b7df",
+  "body_part.wasm": "9ad1b6b5e3b950bad7cae27015d335175e5311f1f546d30f04adcbce52669721"
  },
  "licence": "as the site atlas skin (BodyParts3D-derived body surface, CC BY-SA 2.1 JP; this derivative CC BY-SA 4.0)",
  "attribution": "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan"

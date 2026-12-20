@@ -1024,6 +1024,7 @@ background:var(--cw-bg);color:var(--cw-ink);border-radius:14px;overflow:hidden;f
 .cw3d-still canvas,.cw3d-still img{display:block;width:100%;height:auto}
 .cw3d-still.hl i{border-color:var(--cw-acc);border-width:2px;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
 .cw3d-still i{position:absolute;border:1.5px solid var(--cw-leader);border-radius:1px;pointer-events:none}.cw3d-paper .cw3d-still i{border-color:#1F2A4D}
+.cw3d-still svg.cw3d-mk{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.cw3d-mk text{paint-order:stroke;stroke:rgba(14,20,38,.78);stroke-width:2.6px;stroke-linejoin:round}.cw3d-mk text.ed{font:700 8.5px/1 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;fill:#E3E9F5}.cw3d-mk text.pt{font:600 9.5px/1 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.04em;fill:#FFFFFF}.cw3d-mk line{stroke:#FFFFFF;stroke-width:1;opacity:.9}.cw3d-mk circle{fill:#FFFFFF}
 .cw3d-still figcaption{font-size:10.5px;line-height:1.3;color:var(--cw-mute);padding:4px 7px 5px;border-top:1px solid var(--cw-line)}
 .cw3d-labs{position:absolute;inset:0;pointer-events:none;z-index:4}
 .cw3d-lab{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;font:700 12px/1.2 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color:var(--cw-labink);background:var(--cw-lab);border:0;border-radius:5px;padding:4px 7px;white-space:normal;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.28)}
@@ -1392,6 +1393,16 @@ function buildStillScene(C) {
   skin.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSp=position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSp;\n' + GL_NOISE).replace('#include <color_fragment>', '#include <color_fragment>\n{float n1=cwN3(vSp*0.02),n2=cwN3(vSp*0.09+3.0);diffuseColor.rgb*=0.95+0.08*n1;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.86,0.60,0.54),0.16*smoothstep(0.45,0.9,n2));}'); };
   skin.customProgramCacheKey = () => 'cw-stillskin';
+  /* optional view_hint.marks.tints: soft darker patches of skin (e.g. an areola and nipple): [{ at:[x,y,z], r_mm, colour, strength, core_mm, core_colour }] */
+  const TN = (((pose.view_hint || {}).marks || {}).tints || []).slice(0, 4);
+  if (TN.length) {
+    const tu = { cwTP: { value: TN.map(t => V3(t.at)) }, cwTR: { value: TN.map(t => new THREE.Vector4(+t.r_mm || 12, +t.core_mm || 0, +t.strength || 0.5, 0)) }, cwTC: { value: TN.map(t => new THREE.Color(t.colour || '#B07A68')) }, cwTK: { value: TN.map(t => new THREE.Color(t.core_colour || t.colour || '#9A6656')) } };
+    const ob = skin.onBeforeCompile, n = TN.length;
+    skin.onBeforeCompile = sh => { ob(sh); Object.assign(sh.uniforms, tu);
+      sh.fragmentShader = sh.fragmentShader.replace('varying vec3 vSp;', 'varying vec3 vSp;\nuniform vec3 cwTP[' + n + '];uniform vec4 cwTR[' + n + '];uniform vec3 cwTC[' + n + '];uniform vec3 cwTK[' + n + '];')
+        .replace('#include <color_fragment>', '#include <color_fragment>\nfor(int q=0;q<' + n + ';q++){float dq=distance(vSp,cwTP[q]);diffuseColor.rgb=mix(diffuseColor.rgb,cwTC[q],cwTR[q].z*(1.0-smoothstep(cwTR[q].x*0.7,cwTR[q].x,dq)));if(cwTR[q].y>0.0)diffuseColor.rgb=mix(diffuseColor.rgb,cwTK[q],(1.0-smoothstep(cwTR[q].y*0.6,cwTR[q].y,dq)));}'); };
+    skin.customProgramCacheKey = () => 'cw-stillskin-t' + n;
+  }
   sc.add(new THREE.Mesh(g, skin));
   /* probe: at least large enough to read, never larger than the true probe of the block (a choice of the figure: not to scale) */
   const x = V3(P.long_axis).normalize(), z = V3(P.normal).normalize(), y = new THREE.Vector3().crossVectors(z, x).normalize(), c = V3(P.centre);
@@ -1421,6 +1432,16 @@ function buildStillScene(C) {
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of pts) { const q = proj(p); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
   const pad = win * 0.03, fx = v => (v - cx + hw) / (2 * hw), fy = v => 1 - (v - cy + hh) / (2 * hh);
   S.box = [clamp(fx(x0 - pad), 0.01, 0.9), clamp(fy(y1 + pad), 0.01, 0.9), 0, 0]; S.box[2] = clamp(fx(x1 + pad), 0.05, 0.99) - S.box[0]; S.box[3] = clamp(fy(y0 - pad), 0.05, 0.99) - S.box[1];
+  /* optional view_hint.marks: words at the edges of the picture that a body axis points to in this camera ({ edges: [[word, [x,y,z]], ...] }),
+     and point labels with a 3D anchor ({ points: [{ text, at:[x,y,z], label:[fx,fy] (picture fractions, y down) }] }) */
+  const MK = (pose.view_hint || {}).marks; S.marks = null;
+  if (MK) {
+    const fr = p => { const q = proj(p); return [fx(q.x), fy(q.y)]; }, edges = {}, ws = [];
+    for (const [w, d] of (MK.edges || [])) { const v = V3(d).normalize(), a = v.dot(right), b = v.dot(up); ws.push({ w, c: [['t', b], ['b', -b], ['r', a], ['l', -a]].sort((m, n) => n[1] - m[1]) }); }
+    ws.sort((m, n) => n.c[0][1] - m.c[0][1]);
+    for (const x of ws) { const e = x.c.find(([k_, v]) => v > 0.2 && !edges[k_]); if (e) edges[e[0]] = x.w; }
+    S.marks = { edges, points: (MK.points || []).map(p => ({ text: p.text, at: fr(V3(p.at)), label: p.label || null })) };
+  }
   S.scene = sc; S.cam = cam; S.asp = asp; S.k = k;
 }
 /* drawn once at the size it has when the first tour step enlarges it, so it stays sharp there */
@@ -1441,6 +1462,19 @@ function placeStill(C) {
   /* the place it rests in is what the block is laid out round; while it is enlarged for the first tour step only the small box follows it */
   if (!big) C.stillRect = { x: fr.left - sr.left, y: fr.top - sr.top, w: fr.width, h: fr.height };
   else if (!C.stillRect) { const w = C.narrow ? 0.46 * C.W : Math.min(0.27 * C.W, 300); C.stillRect = { x: C.narrow ? 8 : 12, y: C.narrow ? 8 : 12, w, h: w * ch / Math.max(cw, 1) + (C.narrow ? 3 : 37) }; }
+  if (S.marks) {   /* the marks of view_hint.marks over the picture, in screen pixels (small fixed type at any size of the inset) */
+    let g = d.stillMk; if (!g) { g = d.stillMk = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); g.setAttribute('class', 'cw3d-mk'); g.setAttribute('aria-hidden', 'true'); d.still.appendChild(g); }
+    const key = cw + 'x' + ch; if (g.dataset.k !== key) { g.dataset.k = key; g.setAttribute('width', cw); g.setAttribute('height', ch);
+      const E = S.marks.edges, esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      let h = '';
+      if (E.t) h += `<text class="ed" x="${cw / 2}" y="11" text-anchor="middle">${esc(E.t)}</text>`;
+      if (E.b) h += `<text class="ed" x="${cw / 2}" y="${ch - 6}" text-anchor="middle">${esc(E.b)}</text>`;
+      if (E.l) h += `<text class="ed" x="0" y="0" text-anchor="middle" transform="translate(11 ${ch / 2}) rotate(-90)">${esc(E.l)}</text>`;
+      if (E.r) h += `<text class="ed" x="0" y="0" text-anchor="middle" transform="translate(${cw - 11} ${ch / 2}) rotate(90)">${esc(E.r)}</text>`;
+      for (const p of S.marks.points) { const x0 = p.at[0] * cw, y0 = p.at[1] * ch, l = p.label || [p.at[0] + 0.1, p.at[1] - 0.12], x1 = l[0] * cw, y1 = l[1] * ch, dx = x1 - x0, dy = y1 - y0, n = Math.hypot(dx, dy) || 1;
+        h += `<line x1="${x0 + dx / n * 3}" y1="${y0 + dy / n * 3}" x2="${x1}" y2="${y1}"/><circle cx="${x0}" cy="${y0}" r="1.6"/><text class="pt" x="${x1 + (dx >= 0 ? 3 : -3)}" y="${y1 + (dy < 0 ? -2 : 9)}" text-anchor="${dx >= 0 ? 'start' : 'end'}">${esc(p.text)}</text>`; }
+      g.innerHTML = h; }
+  }
   const br = i.getBoundingClientRect(); C.stillBoxRect = { x: br.left - sr.left, y: br.top - sr.top, w: br.width, h: br.height };
 }
 

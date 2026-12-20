@@ -110,7 +110,7 @@
    default view; the turning block loads when the figure nears the screen. One live block per page: another cutaway figure on
    the same page takes over only once this one has left the screen; it comes back when it is looked at again. */
 const REG = window.__noraCutaway || (window.__noraCutaway = { live: null, figs: [], bound: false });
-const ENGINE = './assets/cutaway3d.js?v=9';
+const ENGINE = './assets/cutaway3d.js?v=10';
 const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
 function unmount(x) {
   if (x.fig) { try { x.fig.dispose(); } catch (e) { /* already gone */ } }
