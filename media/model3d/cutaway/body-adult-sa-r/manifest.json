@@ -1,7 +1,7 @@
 {
- "about": "Adult body surface for the STILL picture of tx-cut-03-serratus-anterior: the site atlas skin (as body-adult) with the right arm abducted to 90 degrees about the shoulder, and the skin of the right side of the chest under it constructed from published anatomy (the patch of the page's 3D scene, the same rule as the tissue block). An illustrative posture: no measurement, no anatomy claim. Draft figure. Awaiting clinical review.",
+ "about": "Adult body surface for the STILL picture of tx-cut-03-serratus-anterior (rebuilt 20 Dec 2026): the site atlas skin with the right arm in the abducted position (abducted 90 degrees, turned out, elbow bent, forearm beside the head) and the skin of the right side of the chest, which the atlas lacks under the arm, constructed and fitted to the tissue block's skin under the probe. Illustrative posture: no anatomy is moved; no measurement.",
  "generated": "2026-12-20",
- "written_by": "docs/nora2-ai/cutaway/make_body_sa_r.py",
+ "written_by": "docs/nora2-ai/cutaway/make_body_sa_r.py (stages in docs/nora2-ai/cutaway/body_sa_r/)",
  "format": {
   "note": "Raw little-endian arrays without headers, the layout of media/model3d/child (read by assets/cutaway3d.js loadStill). The .wasm extension follows the site convention for raw binaries; these are not WebAssembly.",
   "positions": "body_pos.wasm: Float32, 3 per vertex, mm, site frame (+x patient left, +y posterior, +z superior)",
@@ -14,18 +14,19 @@
   "head"
  ],
  "part_rule": "head = every vertex at or above z 1488 mm (above the chin of this surface; the engine pushes the head out of the picture, so the face is never shown)",
- "posture": {
-  "arm": "right arm turned about the centre of the humeral head [np.float64(-162.7), np.float64(-72.0), np.float64(1324.7)] round the antero-posterior axis by w x 81 degrees (source about 9 degrees abducted: 90 in all); w = smoothstep from 0 at 40 mm above the head centre to 1 at 45 mm below it; right upper-limb vertices only (skin2 region attribute arm, forearm, hand, digit)",
-  "torn": "334 triangles joining the turned arm to the trunk dropped (stretched more than 2.5 times and to more than 12 mm)",
-  "chest": "skin of the right side of the chest under the arm, constructed from published anatomy: a height field round the chest axis (x -0.6, y -75; 1 degree by 2.5 mm, angles 100 to 275, z 1100 to 1420) drawn only where the atlas trunk skin is absent (3712 cells): the skin follows the outermost chest-wall muscle or rib of the tissue block set (smoothed) at a thickness that is a smooth (harmonic) field: equal to the atlas trunk skin's at the edge of the opening, 12 mm (the block's cover over serratus anterior) within 20 mm of the probe centre, never under 6 mm; one ring of cells round it tucked 0.5 mm under the atlas skin. At the probe: {\"probe_cell_theta_deg\": 189.0, \"probe_cell_z\": 1247.5, \"radius_at_probe_mm\": 150.52, \"floor_at_probe_mm\": 151.52, \"muscle_at_probe_mm\": 138.85}",
-  "vertices_turned": 19105,
-  "flags": [
-   "constructed from published anatomy",
-   "illustrative posture"
-  ]
- },
- "vertices": 81916,
- "triangles": 162734,
+ "method": [
+  "right upper limb (skin2 regions arm, forearm, hand, digit) separated from the trunk; the upper arm resampled as a height field round the humeral axis (head centre to the epicondyles), its medial skin, absent in the atlas where the arm was fused to the chest, filled smoothly (constructed); forearm and hand kept as atlas skin",
+  "pose: rotation about the centre of the humeral head (media/model3d/ul/landmarks.json) taking the humerus to the patient's lateral and the elbow-flexion direction to cranial (abduction with external rotation); elbow flexed 90 degrees about the epicondylar axis",
+  "skin of the right side of the chest under the arm: a height field round the chest axis (x -0.6, y -75), atlas skin where present, a smooth (harmonic) fill across the opening lowered by a smooth dome so that it meets the block's skin; then fitted to the block's skin surface (interface S0 of the figure) within 40 mm along the probe and from 30 mm caudal to the cranial edge of the block, the difference faded out over 45 mm (constructed from published anatomy; skin clear of ribs and serratus anterior)",
+  "axillary folds (constructed from published anatomy): the lower border of pectoralis major and latissimus dorsi with teres major, as rounded ridges from the chest to the arm",
+  "parts joined by a 1.6 mm voxel union, atlas detail restored by projection away from the joins, joins blended (smoothing in a 30 mm band), decimated, cropped as body-adult (z >= 1000 mm, x <= 320 mm)"
+ ],
+ "flags": [
+  "constructed from published anatomy",
+  "illustrative posture"
+ ],
+ "vertices": 128211,
+ "triangles": 255928,
  "files": {
   "positions": "body_pos.wasm",
   "normals": "body_nrm.wasm",
@@ -33,16 +34,10 @@
   "part": "body_part.wasm"
  },
  "sha256": {
-  "body_pos.wasm": "820ccb7c23e6c4a99c6219f9a97e5d70a1366c0a3c04a28deed84be29d7fd992",
-  "body_nrm.wasm": "afaeb9daefda86291ce4e425d6cfd33677725fbe1f04426c0518c18a2be1be21",
-  "body_idx.wasm": "545e81e5f197ae17a04e08e5908d6f32bde5a80c92a683eaead72397f1046d29",
-  "body_part.wasm": "6fcd2ba51408f5d346a5ee890e568ae32da7bb4955c705cd1e62a0b7d0d9faa1"
- },
- "source": {
-  "body": "media/model3d/skin2_pos.wasm, skin2_idx.wasm (site atlas skin), cropped as media/model3d/cutaway/body-adult plus the right upper limb",
-  "regions": "media/model3d/skin2_att.wasm byte 1 (region codes as media/model3d/tr/skin_tr.json)",
-  "pivot": "media/model3d/ul/landmarks.json humeral_head_centre",
-  "chest_patch": "media/model3d/scenes/serratus-anterior/sa_skin.json"
+  "body_pos.wasm": "cf6cf88b33aac4b5f325e224ec7ba5a38b3b2b2b0f1343d2d3578eaf7324a0c5",
+  "body_nrm.wasm": "1a9247c34c099db439ad154b53b7049b6fb88d55c1ef1db8edb077e1f9322b23",
+  "body_idx.wasm": "df23d609ba5896967ece55db9b884eb978c91b81ed6fd06c7fe2b758c75de278",
+  "body_part.wasm": "ab3cc11adf55217c20735507236fbfcf08c74a04f94714cfa8bf026e3ad7effc"
  },
  "licence": "as the site atlas skin (BodyParts3D-derived body surface, CC BY-SA 2.1 JP; this derivative CC BY-SA 4.0)",
  "attribution": "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan"

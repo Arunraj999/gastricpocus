@@ -1395,7 +1395,7 @@ function buildStillScene(C) {
   sc.add(new THREE.Mesh(g, skin));
   /* probe: at least large enough to read, never larger than the true probe of the block (a choice of the figure: not to scale) */
   const x = V3(P.long_axis).normalize(), z = V3(P.normal).normalize(), y = new THREE.Vector3().crossVectors(z, x).normalize(), c = V3(P.centre);
-  const bb = new THREE.Box3().setFromBufferAttribute(g.attributes.position), bodyLen = bb.getSize(new THREE.Vector3()).length(), win = clamp(bodyLen * 0.5, 240, 460);
+  const bb = new THREE.Box3().setFromBufferAttribute(g.attributes.position), bodyLen = bb.getSize(new THREE.Vector3()).length(), vwin = +((pose.view_hint || {}).window_mm) || 0, win = vwin > 0 ? clamp(vwin, 60, 1200) : clamp(bodyLen * 0.5, 240, 460);   /* optional view_hint.window_mm: picture width in mm, centred on the probe */
   const trueLen = (C.man.probe && C.man.probe.length_mm) || P.length_mm, k = clamp((win / 10.5) / P.length_mm, 1, Math.max(1, trueLen / P.length_mm));
   const trueWid = (C.man.probe && C.man.probe.width_mm) || P.width_mm, sP = P.length_mm * k / trueLen;
   const pr = probeObject(trueLen, trueWid, null, 'paper'); pr.scale.setScalar(sP); pr.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); pr.position.copy(c).addScaledVector(z, -0.6); sc.add(pr);
@@ -1409,8 +1409,8 @@ function buildStillScene(C) {
   const right = new THREE.Vector3().crossVectors(up, t).normalize(); up = new THREE.Vector3().crossVectors(t, right).normalize();
   const asp = 4 / 3, hw = win / 2, hh = hw / asp, proj = p => new THREE.Vector2(p.clone().sub(c).dot(right), p.clone().sub(c).dot(up));
   /* centre: the probe a little off the middle, away from the head; the head is pushed out of the picture */
-  let cx = 0, cy = hh * 0.12;
-  if (S.head) { let hx0 = 1e9, hx1 = -1e9, hy0 = 1e9, hy1 = -1e9; const v = new THREE.Vector3(); for (let i = 0; i < S.head.part.length; i++) if (S.head.part[i] === S.head.hi) { v.fromArray(S.pos, i * 3); const q = proj(v); hx0 = Math.min(hx0, q.x); hx1 = Math.max(hx1, q.x); hy0 = Math.min(hy0, q.y); hy1 = Math.max(hy1, q.y); }
+  let cx = 0, cy = vwin > 0 ? 0 : hh * 0.12;
+  if (S.head && !(vwin > 0)) { let hx0 = 1e9, hx1 = -1e9, hy0 = 1e9, hy1 = -1e9; const v = new THREE.Vector3(); for (let i = 0; i < S.head.part.length; i++) if (S.head.part[i] === S.head.hi) { v.fromArray(S.pos, i * 3); const q = proj(v); hx0 = Math.min(hx0, q.x); hx1 = Math.max(hx1, q.x); hy0 = Math.min(hy0, q.y); hy1 = Math.max(hy1, q.y); }
     const hcx = (hx0 + hx1) / 2, hwid = hx1 - hx0, lim = hw * 0.66;
     if (hcx < 0) cx = clamp(hx1 + 0.015 * win + hw, -lim, lim); else cx = clamp(hx0 - 0.015 * win - hw, -lim, lim); void hwid; }
   const cam = new THREE.OrthographicCamera(-hw, hw, hh, -hh, 1, 4000), eye = c.clone().addScaledVector(right, cx).addScaledVector(up, cy);
