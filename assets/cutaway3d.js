@@ -1529,6 +1529,7 @@ function refreshCandidates(C) {
       }
     }
     if (lab.kind === 'path') for (const q of lab.paths) for (const run of q.runs || []) if (run.length > 1) { for (const f of [0.5, 0.25, 0.75]) lab.cands.push({ p: run[Math.floor((run.length - 1) * f)].clone(), n: null, w: f === 0.5 ? 0 : 20, ray: true }); }
+    if (lab.kind === 'cath') lab.cands = lab.cpts.map((p, i) => ({ p: p.clone(), n: null, w: i * 25, ray: true }));
     if (lab.fixed) lab.cands.push({ p: lab.fixed.p.clone(), n: s.axis === 'v' && Math.abs(lab.fixed.p.y - s.at) < 0.5 ? new THREE.Vector3(0, s.side || -1, 0) : null, w: -30, fixed: true });
     if (lab.kind === 'deposit') { const d = man.deposits[lab.dep], F = C.fields[lab.dep], cu = d.centre_uv[0], cv = s.axis === 'v' ? s.at + 0.2 * -(s.side || -1) : d.centre_uv[1];
       for (const du of [0, 0.45, -0.45]) { const u = cu + du * d.radius_u, fl = F && sampleField(F.f, F.floor, u, cv); if (fl == null || fl === false) continue; const rf = sampleField(F.f, F.roof, u, cv) + sampleField(F.f, F.lift, u, cv), pu = sampleField(F.f, F.push, u, cv); lab.cands.push({ p: new THREE.Vector3(u, s.at, (fl - pu + rf) / 2), n: new THREE.Vector3(0, s.side || -1, 0), w: du ? 25 : 0 }); } }
@@ -1584,6 +1585,7 @@ function untangle(C, sides, cols, lay, byAnchor, nd, prb) {
 function labelVisible(C, lab) {
   if (lab.kind === 'needle') return lab.needle.obj.visible;
   if (lab.kind === 'contrast') return !!(C.contrast && C.contrast.obj.visible);
+  if (lab.kind === 'cath') return !!(C.cath && C.cath.grp.visible);
   if (lab.kind === 'probe') return !!(C.probe && C.probe.visible);
   if (lab.kind === 'deposit') return C.depAmt[lab.dep] > 0.06;
   if (lab.layers.size) { for (const id of lab.layers) { const L = C.layerById.get(id); if (!L || L.state === 'hidden') continue; if (lab.kind === 'rec' ? lab.recs.some(R => R.L === L && R.vis) : (L.recs.some(R => R.vis) || (L.paths || []).some(q => q.mesh.visible))) return true; } return false; }
@@ -1776,6 +1778,7 @@ function buildTour(C) {
     else if (/^contrast needle/i.test(a)) { ex.contrast = true; if (nt < 0) nt = 1; }
     else if (/^local anaesthetic/i.test(a)) { g = /first stage/i.test(a) ? 0.45 : 1; nt = 1; ex.light = ['deposit']; }
     else if (/^the target plane/i.test(a)) ex.plane = true;
+    else if (/^catheter/i.test(a) && C.cath) { ex.cath = true; nt = 1; g = 1; }
     else if (/^whole block/i.test(a)) { layers = all.slice(); probe = true; if (N0) nt = 1; g = 1; ex.free = true; }
     else { let ids = matchLayers(C, a); if (!ids.size) for (const tok of a.split(/\s+and\s+|,\s*/)) for (const id of matchLayers(C, tok.replace(/^the\s+/i, ''))) ids.add(id); for (const id of ids) if (!layers.includes(id)) layers.push(id); ex.light = [...ids]; ex.words = a;
       if (!ids.size) C.tourWarnings.push('step ' + (steps.length + 1) + ' names nothing in the block: "' + a + '"'); }
@@ -1807,6 +1810,29 @@ function buildContrast(C) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'cw3d-lab'; b.textContent = C.contrast.label; b.hidden = true; C.dom.labs.appendChild(b); C.labels.push({ text: C.contrast.label, kind: 'contrast', layers: new Set(), cands: [], prio: 1, el: b, on: false });
 }
 
+/* optional catheter (manifest key "catheters"; a manifest without it draws exactly as before): a thin tube along the given points,
+   droplets of local anaesthetic at its tip and a fixation mark at the skin. Shown only in its own view (the Catheter button, or a
+   guide step whose adds begins "Catheter"); the needle is hidden there and its local anaesthetic is shown fully spread. */
+const cathOn = C => !!C.cath && (C.S.tour >= 0 && C.tour ? !!C.tour.steps[C.S.tour].st.cath : !!C.S.cath);
+function buildCatheters(C) {
+  C.cath = null; const c = (C.man.catheters || []).find(k => k && Array.isArray(k.points) && k.points.length > 1); if (!c) return;
+  const grp = new THREE.Group(); grp.visible = false; C.block.add(grp);
+  const mat = (col, o) => new THREE.MeshStandardMaterial(Object.assign({ color: col, roughness: 0.35, metalness: 0 }, o || {}));
+  const pts = c.points.map(V3), r = +c.radius_mm > 0 ? +c.radius_mm : 0.45; grp.add(new THREE.Mesh(tubeGeometry([pts], r, 12), mat(c.colour || '#EEF0F2')));
+  if (+c.tip_mm > 0 && c.tip_colour) { const tip = [pts[pts.length - 1]]; let s = 0; for (let i = pts.length - 1; i > 0 && s < +c.tip_mm; i--) { tip.unshift(pts[i - 1]); s += pts[i].distanceTo(pts[i - 1]); } grp.add(new THREE.Mesh(tubeGeometry([tip], r * 1.05, 12), mat(c.tip_colour))); }
+  const dr = c.drops || {}, dm = mat(dr.colour || SWATCH.deposit, { transparent: true, opacity: 0.9, roughness: 0.15 });
+  for (const q of dr.items || []) { const m = new THREE.Mesh(new THREE.SphereGeometry(+q.r > 0 ? +q.r : 0.3, 14, 10), dm); m.position.copy(V3(q.p)); grp.add(m); }
+  const fx = c.fixation || {};
+  if (fx.at && fx.normal && +fx.glue_radius_mm > 0) { const t = +fx.glue_thickness_mm > 0 ? +fx.glue_thickness_mm : 0.3, g = new THREE.Mesh(new THREE.CylinderGeometry(+fx.glue_radius_mm, +fx.glue_radius_mm * 1.08, t, 32), mat(fx.glue_colour || '#DCE7EC', { transparent: true, opacity: 0.6, roughness: 0.1, depthWrite: false }));
+    g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), V3(fx.normal).normalize()); g.position.copy(V3(fx.at)); g.renderOrder = 7; grp.add(g); }
+  const sm = mat(fx.suture_colour || '#27355F', { roughness: 0.5 }), sr = +fx.suture_radius_mm > 0 ? +fx.suture_radius_mm : 0.12;
+  for (const line of fx.sutures || []) if (Array.isArray(line) && line.length > 1) grp.add(new THREE.Mesh(tubeGeometry([line.map(V3)], sr, 8), sm));
+  for (const k of fx.knots || []) { const m = new THREE.Mesh(new THREE.SphereGeometry(sr * 2.4, 12, 8), sm); m.position.copy(V3(k)); grp.add(m); }
+  const lab = (text, ps) => { if (!text || !ps.length) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'cw3d-lab'; b.textContent = text; b.hidden = true; C.dom.labs.appendChild(b); C.labels.push({ text, kind: 'cath', layers: new Set(), cands: [], cpts: ps.map(V3), prio: 1, el: b, on: false }); };
+  lab(c.label, c.label_points || []); lab(dr.label, dr.label_points || []); lab(fx.label, fx.label_points || []);
+  C.cath = { c, grp, caption: c.caption || c.label || '' };
+}
+
 /* ====================================================================================================================
    12. STATE: what is shown
    ==================================================================================================================== */
@@ -1825,8 +1851,9 @@ function syncVis(C, ms) {
     else if (!want && !C.tweens.some(t => t.ref === R.uFade)) R.mesh.visible = false;
   }
   for (const L of C.layers) { if (L.u.uGhost) L.u.uGhost.value = L.state === 'ghost' ? 1 : 0; for (const q of L.paths || []) { q.mesh.visible = q.any && L.state !== 'hidden' && (!tour || tour.free || tour.layers.includes(L.id)) && !(tour && tour.intro); q.mat.opacity = L.state === 'ghost' ? 0.28 : 1; q.mat.depthWrite = L.state !== 'ghost'; } }
-  const pOn = C.S.probe && !(tour && !tour.probe);
+  const pOn = C.S.probe && !(tour && !tour.probe) && !cathOn(C);
   if (C.probe) { C.probe.visible = pOn; C.G.shared.uProbeOn.value = pOn ? 1 : 0; } if (C.beam) C.beam.visible = pOn && C.S.beam && !!C.shape.side;
+  if (C.cath) C.cath.grp.visible = cathOn(C);
   C.needFull = true; C.dirty = true;
 }
 function setDep(C, k, g) {
@@ -1850,6 +1877,7 @@ function setTimeline(C, x, keep) {
     else { let s = null; for (const q of N.stops) if (N.t >= q.from - 1e-6) s = q; if (s) { const nm = bare(s.label).split('. ')[0]; capt = pre + 'Tip in ' + low1(nm) + '.'; small = s.real ? '' : 'Drawn layer, illustrative.'; lit = s; } }
   }
   if (lit) { const R = C.recById.get(lit.id); if (R) R.uLit.value = Math.max(R.uLit.value, 0.42); const lab = C.labels.find(l => (l.kind === 'rec' && l.recs.some(r => r.id === lit.id)) || same(l.text, lit.label)); if (lab) lab.on = true; }
+  if (C.cath) { const co = cathOn(C); C.cath.grp.visible = co; if (co) { for (const Nn of C.needles) Nn.obj.visible = false; capt = C.cath.caption; small = ''; for (const lab of C.labels) if (lab.kind === 'cath') lab.on = true; } }
   C.S.ncap = capt; if (C.dom.ncap) C.dom.ncap.innerHTML = esc(capt) + (small ? ' <small>' + esc(small) + '</small>' : '');
   if (C.dom.rng && !keep) C.dom.rng.value = String(Math.round(x / n * 1000));
   if (!C.gliding) C.glide = null; indentUpdate(C);
@@ -1887,6 +1915,7 @@ function applyTour(C, i, ms) {
     setTimeline(C, C.S.x); C.glide = { to: xT, k: Math.max(1.5, ms0 / 2600), t: 0 };
   } else setTimeline(C, xT);
   if (C.contrast) C.contrast.obj.visible = !!st.contrast;
+  if (C.cath) for (const lab of C.labels) if (lab.kind === 'cath') lab.on = !!st.cath;
   const lightIds = st.light || [];
   for (const lab of C.labels) { if (lab.kind === 'contrast') lab.on = !!st.contrast; else if (lightIds.length && ((lab.kind === 'probe' && lightIds.includes('probe')) || (lab.kind === 'deposit' && lightIds.includes('deposit')) || (lab.layers.size && [...lab.layers].some(id => lightIds.includes(id)) && (!st.words || st.words.split(/\s+and\s+|,\s*/).some(w => same(w.replace(/^the\s+/i, ''), lab.text) || hasWords(normA(lab.text), normA(w)) || hasWords(normA(w), normA(lab.text))))))) lab.on = true; }
   for (const id of lightIds) { const L = C.layerById.get(id); if (L) for (const R of L.recs) if (R.vis) { R.uLit.value = 0.5; tween(C, R.uLit, R.planeLit || 0, 1500); } }
@@ -1901,7 +1930,7 @@ function syncUI(C) {
   const d = C.dom; if (!d.views) return;
   for (const b of d.views.querySelectorAll('[data-v]')) b.setAttribute('aria-pressed', String(b.dataset.v === C.S.view));
   const q = (a, on) => { const b = C.el.querySelector('[data-a="' + a + '"]'); if (b) b.setAttribute('aria-pressed', String(!!on)); };
-  q('style', C.preset === 'stepped'); q('probe', C.S.probe); q('beam', C.S.beam); q('labels', C.S.labels); q('tour', C.S.tour >= 0);
+  q('style', C.preset === 'stepped'); q('probe', C.S.probe); q('beam', C.S.beam); q('labels', C.S.labels); q('tour', C.S.tour >= 0); q('cath', cathOn(C));
   const pb = C.el.querySelector('[data-a="play"]'); if (pb) pb.textContent = C.S.playing ? 'Pause' : (C.S.x >= C.needles.length - 1e-6 ? 'Play again' : 'Play');
   const tp = C.el.querySelector('[data-a="tplay"]'); if (tp) tp.textContent = C.S.tplay ? 'Pause' : 'Play';
   for (const b of d.lay.querySelectorAll('[data-l]')) { const L = C.layerById.get(b.dataset.l); if (!L) continue; b.dataset.s = L.state; b.querySelector('em').textContent = L.state === 'solid' ? '' : L.state === 'ghost' ? 'ghost' : 'off'; b.setAttribute('aria-label', L.name + ': ' + (L.state === 'solid' ? 'shown' : L.state === 'ghost' ? 'ghosted' : 'hidden') + '. Press to change.'); }
@@ -1937,7 +1966,7 @@ function buildFurniture(C) {
   const both = man.presets.box && man.presets.stepped;
   d.views.innerHTML = '<button type="button" class="cw3d-b go" data-a="tour" aria-pressed="false">Guide me</button><span>View</span>' + VIEWS.filter(v => v[0] !== 'along' || C.needles.length).map(v => `<button type="button" class="cw3d-b" data-v="${v[0]}" aria-pressed="false">${v[1]}</button>`).join('') + '<button type="button" class="cw3d-b" data-a="reset">Reset</button>'
     + (both ? '<button type="button" class="cw3d-b" data-a="style" aria-pressed="false">Step the layers</button>' : '') + (C.probe ? '<button type="button" class="cw3d-b" data-a="probe" aria-pressed="true">Probe</button><button type="button" class="cw3d-b" data-a="beam" aria-pressed="true">Beam</button>' : '') + '<button type="button" class="cw3d-b" data-a="labels" aria-pressed="true">Labels</button>';
-  if (C.needles.length) { d.ndl.innerHTML = `<span>Needle</span><button type="button" class="cw3d-b go" data-a="play">Play</button><input class="cw3d-rng" type="range" min="0" max="1000" step="1" value="1000" aria-label="Needle from the skin to its endpoint, then the local anaesthetic">${C.needles.length > 1 ? '<button type="button" class="cw3d-b" data-a="all">Show all needles</button>' : ''}<p class="cw3d-ncap" aria-live="polite"></p>`; d.rng = d.ndl.querySelector('input'); d.ncap = d.ndl.querySelector('.cw3d-ncap'); } else d.ndl.hidden = true;
+  if (C.needles.length) { d.ndl.innerHTML = `<span>Needle</span><button type="button" class="cw3d-b go" data-a="play">Play</button><input class="cw3d-rng" type="range" min="0" max="1000" step="1" value="1000" aria-label="Needle from the skin to its endpoint, then the local anaesthetic">${C.needles.length > 1 ? '<button type="button" class="cw3d-b" data-a="all">Show all needles</button>' : ''}${C.cath ? '<button type="button" class="cw3d-b" data-a="cath" aria-pressed="false">Catheter</button>' : ''}<p class="cw3d-ncap" aria-live="polite"></p>`; d.rng = d.ndl.querySelector('input'); d.ncap = d.ndl.querySelector('.cw3d-ncap'); } else d.ndl.hidden = true;
   d.lay.innerHTML = '<span>Layers</span>' + C.layers.map(L => `<button type="button" class="cw3d-b cw3d-chip" data-l="${esc(L.id)}" data-s="solid" title="${esc(L.full || L.name)}"><i style="background:${esc(L.swatch)}"></i>${esc(L.name)}<em></em></button>`).join('');
   /* key: what is real and what is drawn */
   let k = '<li class="h">Key to the layers</li>';
@@ -1951,6 +1980,7 @@ function buildFurniture(C) {
   if (C.paths.some(q => q.how === 'dashed')) k += '<li><i class="da"></i><span>Dashed line <em>constructed from published anatomy</em></span></li>';
   if (C.depLayer.recs.length) k += `<li><i class="dr" style="background:${SWATCH.deposit}"></i><span>Local anaesthetic <em>spread is illustrative</em></span></li>`;
   k += '<li><i class="dr" style="background:#C9CED6"></i><span>Probe and needle <em>illustrative</em></span></li>';
+  if (C.cath) k += `<li><i class="dr" style="background:${esc(C.cath.c.colour || '#EEF0F2')}"></i><span>Catheter <em>illustrative; shown with the Catheter button</em></span></li>`;
   keyLines.forEach((line, j) => { if (!used.has(j)) k += '<li class="n">' + esc(clean(line)) + '</li>'; });
   d.key.innerHTML = k;
   /* sources and limits */
@@ -2005,19 +2035,20 @@ function bindEvents(C) {
     if (v) { touched(); goView(C, v.dataset.v, 650); return; }
     if (l) { const L = C.layerById.get(l.dataset.l); if (L) setLayerState(C, L.id, L.state === 'solid' ? 'ghost' : L.state === 'ghost' ? 'hidden' : 'solid'); return; }
     if (!a) return; const act = a.dataset.a, n = C.needles.length;
-    if (act === 'reset') { touched(); C.layers.forEach(L => { L.state = 'solid'; }); C.S.probe = true; C.S.beam = true; C.S.playing = false; clearTimeout(C.stepTimer); C.S.stepping = false; syncVis(C, 250); setTimeline(C, n); goView(C, 'three', 600); }
+    if (act === 'reset') { touched(); C.S.cath = false; C.layers.forEach(L => { L.state = 'solid'; }); C.S.probe = true; C.S.beam = true; C.S.playing = false; clearTimeout(C.stepTimer); C.S.stepping = false; syncVis(C, 250); setTimeline(C, n); goView(C, 'three', 600); }
     else if (act === 'style') setStyle(C, C.preset === 'stepped' ? 'box' : 'stepped', 500);
     else if (act === 'probe') { C.S.probe = !C.S.probe; syncVis(C, 0); goView(C, C.S.view, 400); }
     else if (act === 'beam') { C.S.beam = !C.S.beam; syncVis(C, 0); syncUI(C); }
     else if (act === 'labels') { C.S.labels = !C.S.labels; goView(C, C.S.view, 400); }
     else if (act === 'play') playTimeline(C, !C.S.playing);
+    else if (act === 'cath') { if (C.S.tour >= 0) applyTour(C, -1, 0); C.S.cath = !C.S.cath; C.S.playing = false; clearTimeout(C.stepTimer); C.S.stepping = false; syncVis(C, 0); setTimeline(C, n); syncUI(C); }
     else if (act === 'all') { C.S.playing = false; clearTimeout(C.stepTimer); C.S.stepping = false; setTimeline(C, n); syncUI(C); }
     else if (act === 'tour') { if (C.S.tour >= 0) applyTour(C, -1, 300); else applyTour(C, 0, 300); }
     else if (act === 'tback') { C.S.tplay = false; applyTour(C, C.S.tour - 1, 350); } else if (act === 'tnext') { C.S.tplay = false; applyTour(C, C.S.tour + 1, 350); }
     else if (act === 'tend') applyTour(C, -1, 300);
     else if (act === 'tplay') { C.S.tplay = !C.S.tplay; C.tplayT = performance.now(); if (C.S.tplay && C.S.tour >= C.tour.steps.length - 1) applyTour(C, 0, 300); syncUI(C); tourTick(C); }
   });
-  if (d.rng) on(d.rng, 'input', () => { C.S.playing = false; clearTimeout(C.stepTimer); C.S.stepping = false; setTimeline(C, +d.rng.value / 1000 * C.needles.length, true); syncUI(C); });
+  if (d.rng) on(d.rng, 'input', () => { if (C.S.cath) { C.S.cath = false; syncVis(C, 0); } C.S.playing = false; clearTimeout(C.stepTimer); C.S.stepping = false; setTimeline(C, +d.rng.value / 1000 * C.needles.length, true); syncUI(C); });
   if (typeof ResizeObserver === 'function') { C.ro = new ResizeObserver(() => { if (C.dead || !C.live) return; const w = C.W, h = C.H, nr = C.narrow; measure(C); if (w === C.W && h === C.H && nr === C.narrow) return; relayout(C); }); C.ro.observe(el); }
   if (typeof IntersectionObserver === 'function') { C.io = new IntersectionObserver(es => { for (const e of es) sleep(C, !e.isIntersecting); }, { rootMargin: '200px' }); C.io.observe(el); }
   on(C.dom.gl, 'webglcontextlost', e => { e.preventDefault(); C.lost = true; });
@@ -2025,7 +2056,7 @@ function bindEvents(C) {
 }
 function relayout(C) { placeStill(C); if (C.still && !C.still.image && Math.abs((C.still.drawn || 0) - Math.round(stillWidth(C) * Math.min(window.devicePixelRatio || 1, 2))) > 40) { drawStill(C); placeStill(C); } goView(C, C.S.view, 0); C.needFull = true; C.dirty = true; }
 function playTimeline(C, on) {
-  const n = C.needles.length; if (!n) return; C.S.playing = false; clearTimeout(C.stepTimer);
+  const n = C.needles.length; if (!n) return; C.S.playing = false; clearTimeout(C.stepTimer); if (on && C.S.cath) { C.S.cath = false; syncVis(C, 0); }
   if (on) { if (C.S.x >= n - 1e-6) setTimeline(C, 0);
     if (C.reduce) {   /* reduced motion: no glide, the needle is shown at each stop in turn */
       const stops = []; C.needles.forEach((N, i) => { for (const s of N.stops) stops.push(i + (s.from + s.to) / 2 * T_NEEDLE); stops.push(i + T_NEEDLE); stops.push(i + 1); });
@@ -2056,7 +2087,7 @@ async function start(C) {
   if (C.ind) for (const q of C.ind.needles) q.eng = C.needles.find(N => N.id === q.id) || null;
   C.depAmt = (man.deposits || []).map(() => 0);
   C.upBox = upOf(C); C.root.quaternion.setFromUnitVectors(C.upBox.clone().normalize(), new THREE.Vector3(0, 1, 0)); C.root.updateMatrixWorld(true);
-  C.caption = captionOf(C); buildLabels(C); buildContrast(C); refreshCandidates(C); buildTour(C); buildFurniture(C);
+  C.caption = captionOf(C); buildLabels(C); buildContrast(C); buildCatheters(C); refreshCandidates(C); buildTour(C); buildFurniture(C);
   C.zoomAmt = 1; C.zoomRef = { get value() { return C.zoomAmt; }, set value(v) { C.zoomAmt = v; } }; C.riseRef = { get value() { return C.block.scale.x; }, set value(v) { C.block.scale.setScalar(v); } };
   C.flash = lab => { for (const R of lab.recs || []) if (R.vis) { R.uLit.value = 0.6; tween(C, R.uLit, R.planeLit || 0, 1300); } C.dirty = true; };
   try { C.still = await loadStill(C); } catch (e) { C.still = null; }
@@ -2080,6 +2111,7 @@ function getState(C) {
   for (const N of C.needles || []) out.needle[N.id] = { t: +N.t.toFixed(3), shown: N.obj.visible }; (C.man && C.man.deposits || []).forEach((dd, k) => { out.deposit[dd.id] = +((C.depAmt || [])[k] || 0).toFixed(3); });
   for (const L of C.layers || []) out.layers[L.id] = L.state;
   out.tour = { step: S.tour, of: C.tour ? C.tour.steps.length : 0 }; out.needleCaption = S.ncap || ''; out.labelsShown = C.shownLabels || []; out.unplaced = C.unplaced; out.needlesNotShown = (C.skipped || []).map(n => n.id);
+  if (C.cath) out.catheter = { shown: !!C.cath.grp.visible };
   out.indentation = indentState(C); out.contextLost = !!C.lost || !!C.released; out.frames = C.frames || 0; out.tourWarnings = C.tourWarnings || []; out.atlas = C.G.atlas ? { w: C.G.atlas.W, h: C.G.atlas.H, pxPerMm: +C.G.atlas.ppm.toFixed(2) } : null;
   return out;
 }
@@ -2113,6 +2145,7 @@ export function mountCutaway(el, opts = {}) {
     setProbe: ok(on => { C.S.probe = !!on; syncVis(C, 0); goView(C, C.S.view, 0); return true; }),
     setBeam: ok(on => { C.S.beam = !!on; syncVis(C, 0); syncUI(C); return true; }),
     play: ok(on => { playTimeline(C, on !== false); return true; }),
+    setCatheter: ok(on => { if (!C.cath) return false; if (C.S.tour >= 0) applyTour(C, -1, 0); C.S.cath = !!on; C.S.playing = false; syncVis(C, 0); setTimeline(C, C.needles.length); syncUI(C); return true; }),
     setTourStep: ok((i, ms) => { applyTour(C, i == null ? -1 : +i, ms == null ? 0 : ms); return true; }),
     get tourSteps() { return C.tour ? C.tour.steps.map((s, i) => ({ step: i, adds: s.adds, caption: clean(s.caption) })) : []; },
     getState: () => getState(C),

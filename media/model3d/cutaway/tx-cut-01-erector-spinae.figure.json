@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"tx-cut-01-erector-spinae\", from docs/nora2-ai/cutaway/defs-tx-cut-01-erector-spinae.json. Illustrative. Draft figure. Awaiting clinical review.",
  "written_by": "make_figure_tx_cut_01.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-01-erector-spinae.json",
- "source_sha256_16": "d48f792b14f315d7",
+ "source_sha256_16": "8e0b9dec9dc6dcba",
  "blocks": [
   {
    "id": "tx-cut-01-erector-spinae",
@@ -206,6 +206,14 @@
       "R7",
       "R14"
      ]
+    },
+    {
+     "n": 17,
+     "adds": "Catheter",
+     "caption": "Illustrative. A catheter can be threaded through the needle into the same plane, cranial to caudal or caudal to cranial; here it goes cranially, the way the needle points, and the needle is then withdrawn. The catheter is secured at the skin with surgical glue and a suture. Local anaesthetic then runs from its tip and spreads in the plane, as a continuous infusion or as patient-controlled boluses.",
+     "cite": [
+      "CATH"
+     ]
     }
    ],
    "key": [
@@ -270,7 +278,8 @@
   "NAIRN": "Nairn BC. From structure to function: a characterization of the upper-thoracic erector spinae. PhD dissertation, York University, 2017",
   "BONV": "Bonvicini D, et al. Anatomical basis of erector spinae plane block: a dissection and histotopographic pilot study. J Anesth 2021;35:102-11",
   "CHUA": "Chua WH, Bogduk N. The surgical anatomy of thoracic facet denervation. Acta Neurochir (Wien) 1995;136:140-4",
-  "CA": "Elsevier Complete Anatomy (reference only; own words)"
+  "CA": "Elsevier Complete Anatomy (reference only; own words)",
+  "CATH": "Catheter technique: expert opinion of the page's clinical author (consultant anaesthetist)"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
 }
