@@ -2,7 +2,7 @@
  "about": "Figure words for the cutaway tissue block \"tx-cut-03-serratus-anterior\", copied from docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json",
- "source_sha256_16": "c9945a02c7e85b60",
+ "source_sha256_16": "db9ea1ba1e39389d",
  "blocks": [
   {
    "id": "tx-cut-03-serratus-anterior",
@@ -305,7 +305,7 @@
     "Solid: real model geometry (Z-Anatomy).",
     "Constructed from published anatomy: the long thoracic nerve and the lateral thoracic artery on the outer surface of serratus anterior; the thoracodorsal nerve on the deep surface of latissimus dorsi and the thoracodorsal artery between latissimus dorsi and serratus anterior; the intercostal nerves on the inner side of the intercostal spaces, between the internal and innermost intercostal muscles.",
     "Constructed from published anatomy: the lateral cutaneous branch of the fifth intercostal nerve, passing through the intercostal muscles and serratus anterior (other anatomical accounts place their emergence just in front of the muscle) and dividing into anterior and posterior branches (dashed).",
-    "Constructed from published anatomy: the skin of the side of the chest.",
+    "Constructed from published anatomy: the skin of the side of the chest; latissimus dorsi, a wedge lying on serratus anterior behind the mid-axillary line.",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, deep fascia, the loose tissue of the two planes, the local anaesthetic."
    ],
    "orientation": {
@@ -332,6 +332,14 @@
     },
     {
      "name": "Skin of the side of the chest",
+     "tag": "constructed from published anatomy",
+     "sources": [
+      "PAGE",
+      "R1"
+     ]
+    },
+    {
+     "name": "Latissimus dorsi (a wedge on serratus anterior behind the mid-axillary line)",
      "tag": "constructed from published anatomy",
      "sources": [
       "PAGE",
