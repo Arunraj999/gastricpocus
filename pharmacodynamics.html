@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Anaesthetic Pharmacodynamics · NORA²</title>
+<meta name="description" content="How local anaesthetics work, from basics to EDRA level: structure, sodium channel binding, pH and pKa, physicochemical properties, differential block, drug comparisons, adjuvants and toxicity.">
+<meta name="theme-color" content="#0A1B3D">
+<meta property="og:title" content="Local Anaesthetic Pharmacodynamics · NORA²">
+<meta property="og:description" content="How local anaesthetics work, from basics to EDRA level: structure, sodium channel binding, pH and pKa, physicochemical properties, differential block, drug comparisons, adjuvants and toxicity.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/brand/nora2-logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=102">
+
+<script data-goatcounter="https://regionalanesthesia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-page="basics">
+<div id="site-header"></div>
+<main>
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / <a href="ultrasound-physics.html">Basics</a> / Local anaesthetic pharmacodynamics</p><h1>Local anaesthetic pharmacodynamics</h1><p class="lede">What the drug does once it reaches the nerve. The core comes first and reads at introductory level. The advanced section further down goes to EDRA standard.</p>
+<p class="langnote" style="border-radius:12px;text-align:left;padding:10px 14px;margin:10px 0 0"><b>Clinical draft: approval and review by Dr Arun Mohanraj needed.</b> Draft awaiting clinical sign-off.</p></div></div>
+
+<section style="padding-top:40px"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Basics · Pharmacology</p><h2>Learning objectives</h2></div>
+<div class="grid g2" style="align-items:start">
+<div class="fact"><span class="chip gl">Core</span><h3>After the core section you can</h3><ul>
+<li>Name the three parts of a local anaesthetic molecule and tell an ester from an amide.</li>
+<li>Explain how the drug reaches and blocks the voltage-gated sodium channel.</li>
+<li>Use the Henderson&ndash;Hasselbalch equation, and say why it does not predict onset on its own.</li>
+<li>Link lipid solubility, protein binding and vasoactivity to potency, onset and duration, and say where these links break down.</li>
+<li>Compare the six drugs used most in the UK, their formulations and their safety differences.</li>
+<li>State the UK licence status and the evidence for common adjuvants.</li>
+</ul></div>
+<div class="fact"><span class="chip sr">Advanced</span><h3>After the advanced section you can</h3><ul>
+<li>Describe the binding site in domain IV, segment 6, and the mutation evidence for it.</li>
+<li>Contrast the modulated receptor and guarded receptor hypotheses.</li>
+<li>Explain why bupivacaine block accumulates in the heart and lidocaine block does not.</li>
+<li>Weigh the volunteer data on stereoisomer toxicity, and the trial evidence on dexamethasone route.</li>
+</ul>
+<p class="note">Doses are not on this page. They live on the <a href="dose.html">dose calculator</a> and on each block page. Absorption, distribution and clearance are on <a href="pharmacokinetics.html">local anaesthetic pharmacokinetics</a>. Treatment of toxicity is on <a href="last.html">managing local anaesthetic toxicity</a>.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Part 1 &middot; Core</p><h2>The eight core chapters</h2></div>
+<div class="grid g2" style="align-items:start">
+
+<div class="tile"><span class="n">01</span><h3>Chemical fundamentals</h3>
+<ul>
+<li>The injectable local anaesthetics compared on this page have three parts: a lipophilic aromatic ring, an intermediate link, and a hydrophilic amine. Topical benzocaine lacks the terminal hydrophilic amine.<a class="cite" href="#ref-1">1</a></li>
+<li>The link names the class. Esters are hydrolysed by plasma pseudocholinesterase. Amides are metabolised in the liver.<a class="cite" href="#ref-1">1</a></li>
+<li>Ester breakdown gives para-aminobenzoic acid or, for some esters, a closely related compound, which can cause allergy. True allergy to amides is very rare; reactions are more often to additives such as methylparaben.<a class="cite" href="#ref-1">1</a></li>
+<li>The drugs compared here are weak bases with a pKa above 7.4, so most of the drug is ionised at body pH.<a class="cite" href="#ref-2">2</a></li>
+<li>Longer carbon chains on the ring, the link or the amine raise lipid solubility, potency and duration.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-3">3</a></li>
+<li>Stereochemistry matters. Bupivacaine is a racemate of two enantiomers. Levobupivacaine and ropivacaine are single levo-enantiomers.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-21">21</a> Ropivacaine is the pure S-(&minus;)-enantiomer.<a class="cite" href="#ref-20">20</a> Prilocaine is used as a racemate.<a class="cite" href="#ref-16">16</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">02</span><h3>Molecular mechanism</h3>
+<ul>
+<li>Local anaesthetics block impulses by inhibiting voltage-gated sodium channels.<a class="cite" href="#ref-5">5</a></li>
+<li>The channel moves between resting, open and inactivated states. The binding site lies inside the pore, in domain IV, segment 6.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-6">6</a></li>
+<li>The uncharged base crosses the nerve membrane. Inside the axon it takes up a proton, and the charged form blocks the channel.<a class="cite" href="#ref-2">2</a></li>
+<li>Bound drug stabilises the inactivated state, so the channel cannot open again.<a class="cite" href="#ref-1">1</a></li>
+<li>Block deepens as the nerve fires more often. This is use-dependent, or phasic, block.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-5">5</a> Rapidly firing fibres are therefore more susceptible.<a class="cite" href="#ref-2">2</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">03</span><h3>pH and pKa</h3>
+<p>The pKa is the pH at which the ionised and un-ionised forms are present in equal amounts. For a weak base, the Henderson&ndash;Hasselbalch equation gives their ratio:<a class="cite" href="#ref-1">1</a></p>
+<p><b>log (ionised &divide; un-ionised) = pKa &minus; pH</b></p>
+<p>Worked from the equation at pH 7.4, using the pKa values in the table below: lidocaine (pKa 7.8) is about 28% un-ionised, bupivacaine (8.1) about 17%, chloroprocaine (9.1) about 2%.</p>
+<ul>
+<li>A lower pKa leaves more un-ionised drug to cross membranes, which is one reason lidocaine starts faster than bupivacaine.<a class="cite" href="#ref-1">1</a></li>
+<li>Inflamed or infected tissue is more acidic. Less drug is un-ionised, and block may be poor.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a></li>
+<li><b>Do not read the un-ionised fraction as onset time.</b> Chloroprocaine has the highest pKa of these drugs, yet its onset is fast.<a class="cite" href="#ref-1">1</a> Vasodilation, spread through tissue, uptake into fat and myelin, and concentration all change onset.<a class="cite" href="#ref-2">2</a></li>
+<li>The equation assumes equilibrium and one fixed pKa. Published pKa values vary with the method and temperature of measurement.<a class="cite" href="#ref-3">3</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">04</span><h3>Physicochemical influences</h3>
+<ul>
+<li><b>Lipid solubility and potency.</b> More lipid-soluble drugs are more potent.<a class="cite" href="#ref-1">1</a> Across drugs, potency on isolated nerve rises with the octanol:buffer partition coefficient.<a class="cite" href="#ref-3">3</a></li>
+<li><b>Lipid solubility and onset: sources differ.</b> Taylor and McLeod tie onset mainly to pKa.<a class="cite" href="#ref-1">1</a> Becker and Reed state that greater lipid solubility generally slows clinical onset, although it speeds onset in isolated fibres.<a class="cite" href="#ref-2">2</a></li>
+<li><b>Protein binding and duration.</b> Drugs with higher binding, mainly to &alpha;<sub>1</sub>-acid glycoprotein, last longer.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a></li>
+<li><b>Vasoactivity: sources differ.</b> Lidocaine dilates local vessels and shortens its own block; Becker and Reed say bupivacaine does not.<a class="cite" href="#ref-2">2</a> El-Boghdadly and colleagues describe bupivacaine as vasodilatory, with faster systemic absorption.<a class="cite" href="#ref-13">13</a> Levobupivacaine and ropivacaine have concentration-dependent effects on vessels.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-13">13</a></li>
+<li><b>Correlation is not cause.</b> These links come from ranking drugs against each other. In one block, duration also depends on dose, concentration, site and adjuvants.<a class="cite" href="#ref-10">10</a><a class="cite" href="#ref-23">23</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">05</span><h3>Fibre selectivity and block characteristics</h3>
+<ul>
+<li>The classic order: sympathetic fibres first, then cold and pinprick, then proprioception, then motor.<a class="cite" href="#ref-1">1</a> Becker and Reed give autonomic, then sensory, then motor.<a class="cite" href="#ref-2">2</a></li>
+<li>Fibre size does not fully explain this. Small myelinated A&gamma; and A&delta; fibres are the most susceptible; unmyelinated C fibres are relatively resistant.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-8">8</a></li>
+<li>Touch can survive an adequate sensory block, as large A&beta; fibres may keep conducting during epidural anaesthesia for caesarean section.<a class="cite" href="#ref-1">1</a></li>
+<li>Ropivacaine is less lipid-soluble than bupivacaine and reaches large motor fibres less well, giving a more sensory block.<a class="cite" href="#ref-1">1</a> Its UK product information describes limited, non-progressive motor block at lower doses.<a class="cite" href="#ref-20">20</a></li>
+<li><b>Site, concentration, volume and mass.</b> Trials disagree on which matters most. See the advanced section.<a class="cite" href="#ref-9">9</a><a class="cite" href="#ref-10">10</a><a class="cite" href="#ref-11">11</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">07</span><h3>Additives and formulations</h3>
+<ul>
+<li><b>Licence status in the UK.</b> None of the commonly studied adjuvants is licensed for perineural injection.<a class="cite" href="#ref-29">29</a> UK product information lists other routes only: dexamethasone (intravenous, intramuscular, subcutaneous, intra-articular, soft tissue and others),<a class="cite" href="#ref-30">30</a> dexmedetomidine (intravenous infusion for sedation),<a class="cite" href="#ref-31">31</a> clonidine injection (intravenous, for hypertensive crisis).<a class="cite" href="#ref-32">32</a> Perineural use of these drugs is therefore off-label.</li>
+<li><b>Adrenaline</b> lowers systemic absorption and peak plasma levels, even with ropivacaine.<a class="cite" href="#ref-13">13</a> It lengthens mean analgesia by just over an hour.<a class="cite" href="#ref-23">23</a></li>
+<li><b>Dexamethasone</b>, given perineurally or intravenously, prolongs sensory block.<a class="cite" href="#ref-24">24</a> Whether the perineural route adds a useful benefit is disputed (advanced section).<a class="cite" href="#ref-25">25</a><a class="cite" href="#ref-26">26</a></li>
+<li><b>Dexmedetomidine</b> prolongs brachial plexus block but raises the odds of hypotension, and may raise the odds of bradycardia (the confidence interval for bradycardia includes no effect).<a class="cite" href="#ref-27">27</a></li>
+<li><b>Clonidine</b> prolongs analgesia by about two hours, with more hypotension, fainting and sedation.<a class="cite" href="#ref-28">28</a></li>
+<li><b>Liposomal bupivacaine</b> is licensed in the UK for adult brachial plexus and femoral nerve block and for field block. It is not interchangeable with other bupivacaine products.<a class="cite" href="#ref-36">36</a> Meta-analyses find no clinically important benefit over plain bupivacaine, for nerve block or across all routes.<a class="cite" href="#ref-33">33</a><a class="cite" href="#ref-35">35</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">08</span><h3>Toxicity and special populations</h3>
+<ul>
+<li><b>Brain.</b> Rising plasma levels first block inhibitory cortical pathways, causing excitation and seizures. Higher levels then depress the brain.<a class="cite" href="#ref-13">13</a></li>
+<li><b>Heart.</b> Sodium channel block slows conduction; potassium and calcium channel effects and mitochondrial effects add arrhythmia and poor contractility.<a class="cite" href="#ref-13">13</a> Bupivacaine binds cardiac channels more tightly and leaves them more slowly than the others.<a class="cite" href="#ref-1">1</a></li>
+<li><b>Nerve.</b> All local anaesthetics are potentially neurotoxic, depending on concentration and time. Intrafascicular injection is the main risk.<a class="cite" href="#ref-29">29</a></li>
+<li><b>Methaemoglobinaemia.</b> A prilocaine metabolite derived from o-toluidine oxidises haemoglobin.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-19">19</a> Benzocaine and lidocaine can also cause it.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-22">22</a></li>
+<li><b>Infants</b> have less &alpha;<sub>1</sub>-acid glycoprotein, so more drug is free.<a class="cite" href="#ref-39">39</a> <b>Pregnancy</b> lowers this protein and raises cardiac output, giving faster absorption and higher free peaks.<a class="cite" href="#ref-13">13</a> <b>Older and frail patients</b> clear the drug more slowly and have less muscle reservoir.<a class="cite" href="#ref-13">13</a></li>
+<li>Recognition and treatment: <a href="last.html">managing local anaesthetic toxicity</a>. Rates of nerve injury: <a href="complications.html">complications</a>.</li>
+</ul></div>
+</div>
+
+<div class="head" style="margin-top:40px"><p class="eyebrow"><span class="dot"></span>Chapter 06</p><h2>Drug comparisons</h2></div>
+<div class="tscroll"><table><thead><tr><th>Drug</th><th>Class</th><th>pKa</th><th>Protein binding (%)</th><th>Partition coefficient</th><th>Onset</th><th>Points that matter</th></tr></thead><tbody>
+<tr><td>Lidocaine</td><td>Amide</td><td>7.8</td><td>70</td><td>110</td><td>Fast</td><td>Vasodilates and shortens its own block.<a class="cite" href="#ref-2">2</a> Spinal use declined because of transient neurological symptoms.<a class="cite" href="#ref-17">17</a></td></tr>
+<tr><td>Prilocaine</td><td>Amide</td><td>7.7</td><td>55</td><td>50</td><td>Fast</td><td>Methaemoglobinaemia. UK product information advises against use under 6 months, for obstetric paracervical or pudendal block, and for continuous techniques.<a class="cite" href="#ref-19">19</a></td></tr>
+<tr><td>Chloroprocaine</td><td>Ester</td><td>9.1</td><td>Low<a class="cite" href="#ref-13">13</a></td><td>17</td><td>Fast</td><td>Plasma half-life of seconds in vitro and minutes in vivo. UK licence: adult spinal anaesthesia for procedures up to 40 minutes.<a class="cite" href="#ref-18">18</a> Lower risk of transient neurological symptoms than lidocaine.<a class="cite" href="#ref-17">17</a></td></tr>
+<tr><td>Bupivacaine</td><td>Amide</td><td>8.1</td><td>95</td><td>560</td><td>Moderate</td><td>Racemate. Its cardiac block builds up between beats.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-7">7</a> A separate liposomal product exists.<a class="cite" href="#ref-36">36</a></td></tr>
+<tr><td>Levobupivacaine</td><td>Amide</td><td>8.1</td><td>95; &gt;97 in UK product information<a class="cite" href="#ref-21">21</a></td><td>&ndash;</td><td>Moderate</td><td>Levo-enantiomer. Equipotent with bupivacaine in a nerve block model. Strength is stated as base, about 13% more active drug than bupivacaine hydrochloride at the same label strength.<a class="cite" href="#ref-21">21</a></td></tr>
+<tr><td>Ropivacaine</td><td>Amide</td><td>8.1</td><td>94; unbound about 6% in UK product information<a class="cite" href="#ref-20">20</a></td><td>230</td><td>Moderate</td><td>Pure S-enantiomer.<a class="cite" href="#ref-20">20</a> Higher margin between seizure and cardiovascular collapse than bupivacaine.<a class="cite" href="#ref-13">13</a> Lowest neurotoxic potential in one review.<a class="cite" href="#ref-29">29</a></td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Class, pKa, protein binding, partition coefficient and onset are from the corrected Table 1 of Taylor and McLeod, unless another source is cited in the cell; the source does not state the partition measure or units, and a dash means it gives no value.<a class="cite" href="#ref-1">1</a> The original version of that table listed prilocaine as an ester; the published correction lists it as an amide. Values from other sources are in the <a href="#ref-3">references</a> and differ slightly.</p>
+</div></section>
+
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Common pitfalls</p><h2>Mistakes to avoid</h2></div>
+<div class="grid g3">
+<div class="tile"><span class="n">pKa</span><h3>Treating pKa as onset</h3><p>The un-ionised fraction is one input. Chloroprocaine starts fast despite the highest pKa.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a></p></div>
+<div class="tile"><span class="n">Tables</span><h3>Treating rankings as rules</h3><p>Lipid solubility, protein binding and duration rank together across drugs. They do not set the duration of the block in front of you.<a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-10">10</a></p></div>
+<div class="tile"><span class="n">Size</span><h3>Assuming small fibres block first</h3><p>In nerve recordings, C fibres were the least susceptible, not the most.<a class="cite" href="#ref-8">8</a></p></div>
+<div class="tile"><span class="n">Licence</span><h3>Forgetting the licence</h3><p>Perineural adjuvants are off-label in the UK. Consent and local policy should reflect this.<a class="cite" href="#ref-29">29</a><a class="cite" href="#ref-30">30</a></p></div>
+<div class="tile"><span class="n">Strength</span><h3>Comparing labels, not drug</h3><p>Levobupivacaine strength is stated as base, so the same label strength holds more drug than bupivacaine hydrochloride.<a class="cite" href="#ref-21">21</a></p></div>
+<div class="tile"><span class="n">Oximeter</span><h3>Missing methaemoglobin</h3><p>An oximeter reading of 90% or less with an arterial oxygen tension of 70 mmHg or more was present in 91.8% of reported episodes.<a class="cite" href="#ref-22">22</a></p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Part 2 &middot; Advanced (EDRA level)</p><h2>The same chapters, in more depth</h2></div>
+<div class="grid g2" style="align-items:start">
+
+<div class="fact"><span class="chip sr">A1 &middot; Chemistry</span><h3>Structure, partitioning and pKa</h3>
+<ul>
+<li>Strichartz and colleagues measured octanol:buffer partition coefficients for the neutral and charged forms. The neutral form partitioned 10<sup>3</sup> to 10<sup>5</sup> times more than the charged form.<a class="cite" href="#ref-3">3</a></li>
+<li>Hydrophobicity and pKa were not systematically related. Esters had higher pKa (8.59 to 9.30) than amides (7.92 to 8.21).<a class="cite" href="#ref-3">3</a></li>
+<li>All charged forms except bupivacaine preferred the aqueous phase.<a class="cite" href="#ref-3">3</a></li>
+<li>At equal hydrophobicity, esters were more potent than amides.<a class="cite" href="#ref-3">3</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A2 &middot; Channel</span><h3>Binding site and the two hypotheses</h3>
+<ul>
+<li>In mutated rat brain channels, changing F1764 in domain IV, segment 6, cut open and inactivated channel affinity to 1% and almost abolished use- and voltage-dependence. N1769A raised resting affinity 15-fold. I1760A opened an access path from outside.<a class="cite" href="#ref-6">6</a></li>
+<li>Hille proposed one receptor with two routes in. Lipid-soluble forms come and go through the membrane. Charged forms pass through the inner mouth of the pore, which is open only when the gates are open.<a class="cite" href="#ref-4">4</a></li>
+<li><b>Modulated receptor:</b> affinity changes with channel state. <b>Guarded receptor:</b> affinity is fixed, but the gates control access. Butterworth and Strichartz judged both valid.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-41">41</a></li>
+<li>Both charged and neutral forms inhibit the channel. Plugging the open pore contributes little. Binding is weak: dissociation constants are 1 to 10 mM when calculated from drug in the membrane.<a class="cite" href="#ref-5">5</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A3 &middot; Use dependence</span><h3>Fast-in, slow-out</h3>
+<ul>
+<li>In guinea-pig ventricle, bupivacaine bound inactivated channels avidly and recovered slowly in diastole (time constant about 1,557 ms). Lidocaine recovered about ten times faster (about 154 ms).<a class="cite" href="#ref-7">7</a></li>
+<li>So bupivacaine block builds up at normal heart rates, and lidocaine block does not.<a class="cite" href="#ref-7">7</a> This helps explain why bupivacaine cardiac toxicity is hard to reverse.<a class="cite" href="#ref-7">7</a></li>
+<li>In rat sciatic nerve, use dependence added only modest extra block in small myelinated fibres. In C fibres it sometimes relieved block.<a class="cite" href="#ref-8">8</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A4 &middot; pH</span><h3>Beyond the equation</h3>
+<ul>
+<li>Structure&ndash;potency data suggest the charged drug outside the nerve may also contribute to block.<a class="cite" href="#ref-3">3</a> External protons affect how drug leaves the closed channel.<a class="cite" href="#ref-5">5</a></li>
+<li>Carbon dioxide potentiates block, but not by raising membrane uptake: partitioning was the same with and without it.<a class="cite" href="#ref-3">3</a></li>
+<li>Becker and Reed list onset modifiers that the equation ignores: vasodilation, tissue dispersion, sequestration in fat and myelin, and concentration.<a class="cite" href="#ref-2">2</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A5 &middot; Differential block</span><h3>Fibre data and the volume question</h3>
+<ul>
+<li>Gokin and colleagues ranked rat fibre susceptibility to lidocaine: A&gamma; &gt; A&delta; = A&alpha; motor &gt; A&alpha;&beta; sensory &gt; C. Faster C fibres were more susceptible than slower ones. Block did not follow the size principle.<a class="cite" href="#ref-8">8</a></li>
+<li>Gasser and Erlanger already found that fibre size did not rigidly predict block. In later compound action potential studies, half-maximal block of C fibres needed 2 to 4 times the concentration needed for A fibres. Small fibres also carry tetrodotoxin-resistant sodium channels and calcium channels, which offers another explanation.<a class="cite" href="#ref-41">41</a></li>
+<li><b>Trials disagree on volume and concentration.</b>
+<ul>
+<li>Axillary block, mepivacaine, 45 patients: higher dose and concentration lengthened block; more volume alone did not.<a class="cite" href="#ref-9">9</a></li>
+<li>Interscalene block, ropivacaine, 185 patients: volume and concentration each lengthened block, after correcting for the other.<a class="cite" href="#ref-10">10</a></li>
+<li>Sciatic block, mepivacaine, 90 patients, fixed total dose: changing volume and concentration did not change onset or duration.<a class="cite" href="#ref-11">11</a></li>
+<li>Common peroneal block, ropivacaine, 60 volunteers: duration rose with volume up to a ceiling, then stopped rising.<a class="cite" href="#ref-12">12</a></li>
+</ul></li>
+<li>These are small trials of different drugs and nerves. Do not apply one result to every block.</li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A6 &middot; Stereoisomers</span><h3>Cardiotoxicity data</h3>
+<ul>
+<li>The dextro-enantiomer of bupivacaine selectively blocks cardiac sodium channels. The levo-enantiomers have less effect on cardiac conduction and contractility.<a class="cite" href="#ref-1">1</a></li>
+<li>At the channel level stereoselectivity is weak, about 1.5-fold for skeletal muscle and human heart (Na<sub>v</sub>1.5) channels, linked to two binding residues in domain IV, segment 6.<a class="cite" href="#ref-41">41</a></li>
+<li>Ropivacaine and levobupivacaine have higher ratios of the dose causing cardiovascular collapse to the dose causing seizures than racemic bupivacaine.<a class="cite" href="#ref-13">13</a></li>
+<li>Twelve volunteers, crossover, intravenous infusion: the maximum tolerated unbound arterial concentration was twice as high with ropivacaine. Bupivacaine widened the QRS and reduced systolic and diastolic function; ropivacaine reduced systolic function only.<a class="cite" href="#ref-14">14</a></li>
+<li>Fourteen volunteers, crossover: levobupivacaine and ropivacaine at equal concentration, milligram dose and rate had similar nervous system and cardiovascular effects. The study had industry authorship.<a class="cite" href="#ref-15">15</a></li>
+<li>Animal and volunteer infusion data cannot tell you which drug is safe after an accidental intravascular injection.</li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A7 &middot; Adjuvants</span><h3>Trial evidence in detail</h3>
+<ul>
+<li><b>Dexamethasone: sources disagree on route.</b>
+<ul>
+<li>Cochrane review, 35 trials, 2,702 participants, mostly upper limb: sensory block longer with perineural than placebo (mean difference 6.70 h, 95% CI 5.54 to 7.85; 27 studies) and with intravenous than placebo (6.21 h, 3.53 to 8.88; 8 studies). Perineural beat intravenous by 3.14 h (1.68 to 4.59; 9 studies). Evidence low to moderate. No trials in children.<a class="cite" href="#ref-24">24</a></li>
+<li>Meta-analysis of 10 double-blind trials, 783 patients: analgesia 241 min longer with perineural than intravenous (95% CI 87 to 394). GRADE low.<a class="cite" href="#ref-25">25</a></li>
+<li>Network meta-analysis, 118 trials, 9,284 patients: trials at high or unclear risk of bias overestimated the effect. After correction, maximum prolongation was 1.7-fold (95% credible interval 1.4 to 1.9), with no difference between routes. Intravenous dexamethasone was less potent.<a class="cite" href="#ref-26">26</a></li>
+<li>Whether perineural dexamethasone acts locally or after absorption remains uncertain.<a class="cite" href="#ref-40">40</a> It slightly raises blood glucose.<a class="cite" href="#ref-23">23</a></li>
+</ul></li>
+<li><b>Dexmedetomidine:</b> 32 trials, 2,007 patients, brachial plexus block. Sensory block at least 57% longer, motor block at least 58% longer, analgesia at least 63% longer. Odds ratio for hypotension 5.4 (2.7 to 11.0); for bradycardia 3.3 (0.8 to 13.5). No neurological sequelae reported.<a class="cite" href="#ref-27">27</a> In-vitro neurotoxicity findings conflict.<a class="cite" href="#ref-23">23</a></li>
+<li><b>Clonidine:</b> 20 trials, 1,054 patients. Analgesia 122 min longer (74 to 169). Number needed to harm: hypotension 11, fainting 10, bradycardia 13, sedation 5. No clear dose&ndash;response.<a class="cite" href="#ref-28">28</a></li>
+<li><b>Others.</b> Opioids, ketamine and midazolam have been studied; apart from adrenaline, evidence for peripheral adjuvants is weak.<a class="cite" href="#ref-1">1</a> Ketamine and midazolam appear neurotoxic at higher doses.<a class="cite" href="#ref-29">29</a></li>
+<li><b>Adrenaline and nerve blood flow.</b> Low concentrations raise neural blood flow; higher ones reduce it, and the effect adds to that of the local anaesthetic.<a class="cite" href="#ref-29">29</a></li>
+<li><b>Liposomal bupivacaine.</b> Nine trials, 619 patients: pooled pain-score area improved by 1.0 cm&middot;h (0.5 to 1.6), below the 2.0 cm&middot;h minimal important difference, and not significant once an industry trial was removed.<a class="cite" href="#ref-33">33</a> A broader review of 23 trials found a small, not clinically relevant benefit.<a class="cite" href="#ref-35">35</a> An earlier Cochrane review found too little evidence to judge.<a class="cite" href="#ref-34">34</a> Lidocaine displaces bupivacaine from the liposomes, so the UK product information says liposomal bupivacaine is given at least 20 minutes after lidocaine. It advises against admixture with lidocaine, ropivacaine or mepivacaine (only bupivacaine hydrochloride is named as compatible) and states that the toxic effects of local anaesthetics given together are additive. This page does not recommend mixtures.<a class="cite" href="#ref-36">36</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A8 &middot; Toxicity</span><h3>Mechanisms and populations</h3>
+<ul>
+<li>Local anaesthetics also act on potassium and calcium channels, the sodium&ndash;potassium pump, cell signalling (cAMP, Akt, AMPK), mitochondria and the ryanodine receptor.<a class="cite" href="#ref-13">13</a> Affinity for voltage-gated potassium channels is lower than for sodium channels: 4- to 10-fold lower for bupivacaine and 10- to 80-fold lower for lidocaine.<a class="cite" href="#ref-41">41</a></li>
+<li>Proposed neurotoxic pathways include the intrinsic caspase, PI3K and MAPK pathways. Whether toxicity differs between drugs is equivocal in experimental work.<a class="cite" href="#ref-37">37</a> One review ranks esters as more neurotoxic than amides.<a class="cite" href="#ref-29">29</a></li>
+<li>Ropivacaine carries a lower risk of cartilage toxicity than bupivacaine.<a class="cite" href="#ref-1">1</a></li>
+<li><b>Methaemoglobinaemia: sources differ on pregnancy.</b> Guay&rsquo;s review of 242 episodes advised against prilocaine in pregnant women.<a class="cite" href="#ref-22">22</a> The UK product information advises against obstetric paracervical and pudendal block and, as a precaution, prefers to avoid prilocaine in early pregnancy.<a class="cite" href="#ref-19">19</a></li>
+<li><b>Pregnancy, in sheep:</b> bupivacaine protein binding was lower in pregnant than non-pregnant ewes (51% vs 73%); mepivacaine binding did not change.<a class="cite" href="#ref-38">38</a></li>
+<li><b>Infants:</b> CYP3A4 is immature at birth and CYP1A2 is not mature before 3 years; ropivacaine clearance does not peak before 5 years.<a class="cite" href="#ref-39">39</a> More on <a href="pharmacokinetics.html">pharmacokinetics</a>.</li>
+</ul></div>
+</div></div></section>
+
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Test yourself</p><h2>Ten graded questions</h2></div>
+<p class="note" style="color:#C9D5EE">Single best answer. Basic, then Intermediate, then EDRA level.</p>
+<div class="grid g2" style="align-items:start">
+
+<div class="tile"><span class="chip gl">Basic</span><h3>Question 1</h3><p>Which part of the molecule decides whether a local anaesthetic is an ester or an amide?</p><p>A. Aromatic ring &middot; B. Intermediate link &middot; C. Tertiary amine &middot; D. Side chain length</p><details><summary>Answer</summary><p><b>B.</b> The intermediate link names the class.<a class="cite" href="#ref-1">1</a></p></details></div>
+
+<div class="tile"><span class="chip gl">Basic</span><h3>Question 2</h3><p>Methaemoglobinaemia after prilocaine is caused by:</p><p>A. Para-aminobenzoic acid &middot; B. Metabolites derived from o-toluidine &middot; C. Methylparaben &middot; D. Adrenaline</p><details><summary>Answer</summary><p><b>B.</b> Metabolites derived from o-toluidine oxidise haemoglobin.<a class="cite" href="#ref-19">19</a></p></details></div>
+
+<div class="tile"><span class="chip rct">Intermediate</span><h3>Question 3</h3><p>Lidocaine (pKa 7.8) at pH 7.4 is about 28% un-ionised; chloroprocaine (pKa 9.1) about 2%. Which statement is best?</p><p>A. Chloroprocaine must have the slowest onset &middot; B. Onset cannot be predicted from the un-ionised fraction alone &middot; C. pKa does not affect ionisation &middot; D. Only the ionised form crosses membranes</p><details><summary>Answer</summary><p><b>B.</b> Chloroprocaine has the highest pKa yet a fast onset.<a class="cite" href="#ref-1">1</a></p></details></div>
+
+<div class="tile"><span class="chip rct">Intermediate</span><h3>Question 4</h3><p>Block is poor in an infected field mainly because:</p><p>A. Acidic tissue leaves less drug un-ionised &middot; B. Pus binds the drug &middot; C. Infection speeds ester hydrolysis &middot; D. Sodium channels change shape</p><details><summary>Answer</summary><p><b>A.</b> Lower tissue pH shifts the drug to its ionised form.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a></p></details></div>
+
+<div class="tile"><span class="chip rct">Intermediate</span><h3>Question 5</h3><p>In the UK, perineural dexamethasone is:</p><p>A. Licensed for all nerve blocks &middot; B. Licensed for brachial plexus block only &middot; C. Off-label &middot; D. Prohibited</p><details><summary>Answer</summary><p><b>C.</b> No common adjuvant is licensed for perineural use, and UK product information does not list the route.<a class="cite" href="#ref-29">29</a><a class="cite" href="#ref-30">30</a></p></details></div>
+
+<div class="tile"><span class="chip sr">EDRA</span><h3>Question 6</h3><p>Mutation F1764A in domain IV, segment 6, of the sodium channel:</p><p>A. Raised resting-state affinity 15-fold &middot; B. Almost abolished use- and voltage-dependent block &middot; C. Created an external access path &middot; D. Had no effect</p><details><summary>Answer</summary><p><b>B.</b> It cut open and inactivated channel affinity to 1%.<a class="cite" href="#ref-6">6</a></p></details></div>
+
+<div class="tile"><span class="chip sr">EDRA</span><h3>Question 7</h3><p>Bupivacaine cardiac block accumulates at normal heart rates because it:</p><p>A. Binds resting channels avidly &middot; B. Enters channels fast and leaves slowly in diastole &middot; C. Blocks only calcium channels &middot; D. Is an ester</p><details><summary>Answer</summary><p><b>B.</b> Fast-in, slow-out, with recovery about ten times slower than lidocaine.<a class="cite" href="#ref-7">7</a></p></details></div>
+
+<div class="tile"><span class="chip sr">EDRA</span><h3>Question 8</h3><p>In rat sciatic nerve exposed to lidocaine, which fibres were least susceptible?</p><p>A. A&gamma; &middot; B. A&delta; &middot; C. A&alpha; motor &middot; D. C</p><details><summary>Answer</summary><p><b>D.</b> C fibres were least susceptible; block did not follow the size principle.<a class="cite" href="#ref-8">8</a></p></details></div>
+
+<div class="tile"><span class="chip sr">EDRA</span><h3>Question 9</h3><p>After correction for bias, the 2024 network meta-analysis of dexamethasone route found:</p><p>A. Perineural three times better &middot; B. No difference in maximum effect between routes &middot; C. Intravenous ineffective &middot; D. Harm with perineural</p><details><summary>Answer</summary><p><b>B.</b> Maximum effect was similar; intravenous was less potent.<a class="cite" href="#ref-26">26</a></p></details></div>
+
+<div class="tile"><span class="chip sr">EDRA</span><h3>Question 10</h3><p>Perineural liposomal bupivacaine versus plain bupivacaine, pooled across nine trials:</p><p>A. Large, clinically important benefit &middot; B. Statistically significant but below the minimal important difference &middot; C. Worse pain &middot; D. Not studied</p><details><summary>Answer</summary><p><b>B.</b> 1.0 cm&middot;h benefit against a 2.0 cm&middot;h threshold.<a class="cite" href="#ref-33">33</a></p></details></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Summary</p><h2>Key points</h2></div>
+<div class="grid g3">
+<div class="tile"><span class="n">Mechanism</span><h3>Inside the pore</h3><p>The base crosses the membrane; the charged form blocks the sodium channel from inside, most of all in open and inactivated states.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-6">6</a></p></div>
+<div class="tile"><span class="n">Properties</span><h3>Trends, not rules</h3><p>Lipid solubility tracks potency and protein binding tracks duration across drugs. pKa is one of several influences on onset.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-3">3</a></p></div>
+<div class="tile"><span class="n">Safety</span><h3>Enantiomers and licences</h3><p>Ropivacaine and levobupivacaine have a higher ratio of the dose causing cardiovascular collapse to the dose causing seizures than racemic bupivacaine.<a class="cite" href="#ref-13">13</a> Perineural adjuvants are off-label in the UK.<a class="cite" href="#ref-29">29</a></p></div>
+</div>
+<p class="cta" style="margin-top:24px"><a class="btn y" href="pharmacokinetics.html">Next: Pharmacokinetics</a><a class="btn" href="dose.html">Dose calculator</a><a class="btn" href="last.html">Toxicity</a><a class="btn" href="complications.html">Complications</a></p>
+</div></section>
+
+<section><div class="wrap doc" style="grid-template-columns:1fr"><article><section><h2>References</h2><ol class="refs">
+<li id="ref-1"><span>Taylor A, McLeod G. Basic pharmacology of local anaesthetics. BJA Educ 2020; 20: 34-41. PMID 33456928. Correction: BJA Educ 2020; 20: 140 (Table 1). <span class="chip rev">Review</span><br><a href="https://doi.org/10.1016/j.bjae.2019.10.002" rel="noopener">https://doi.org/10.1016/j.bjae.2019.10.002</a></span></li>
+<li id="ref-2"><span>Becker DE, Reed KL. Local anesthetics: review of pharmacological considerations. Anesth Prog 2012; 59: 90-101. PMID 22822998. <span class="chip rev">Review</span><br><a href="https://doi.org/10.2344/0003-3006-59.2.90" rel="noopener">https://doi.org/10.2344/0003-3006-59.2.90</a></span></li>
+<li id="ref-3"><span>Strichartz GR, Sanchez V, Arthur GR, Chafetz R, Martin D. Fundamental properties of local anesthetics. II. Measured octanol:buffer partition coefficients and pKa values of clinically used drugs. Anesth Analg 1990; 71: 158-70. PMID 2375517. <span class="chip obs">Laboratory study</span><br><a href="https://doi.org/10.1213/00000539-199008000-00008" rel="noopener">https://doi.org/10.1213/00000539-199008000-00008</a></span></li>
+<li id="ref-4"><span>Hille B. Local anesthetics: hydrophilic and hydrophobic pathways for the drug-receptor reaction. J Gen Physiol 1977; 69: 497-515. PMID 300786. <span class="chip obs">Laboratory study</span><br><a href="https://doi.org/10.1085/jgp.69.4.497" rel="noopener">https://doi.org/10.1085/jgp.69.4.497</a></span></li>
+<li id="ref-5"><span>Butterworth JF, Strichartz GR. Molecular mechanisms of local anesthesia: a review. Anesthesiology 1990; 72: 711-34. PMID 2157353. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1097/00000542-199004000-00022" rel="noopener">https://doi.org/10.1097/00000542-199004000-00022</a></span></li>
+<li id="ref-6"><span>Ragsdale DS, McPhee JC, Scheuer T, Catterall WA. Molecular determinants of state-dependent block of Na+ channels by local anesthetics. Science 1994; 265: 1724-8. PMID 8085162. <span class="chip obs">Laboratory study</span><br><a href="https://doi.org/10.1126/science.8085162" rel="noopener">https://doi.org/10.1126/science.8085162</a></span></li>
+<li id="ref-7"><span>Clarkson CW, Hondeghem LM. Mechanism for bupivacaine depression of cardiac conduction: fast block of sodium channels during the action potential with slow recovery from block during diastole. Anesthesiology 1985; 62: 396-405. PMID 2580463. <span class="chip obs">Laboratory study</span><br><a href="https://doi.org/10.1097/00000542-198504000-00006" rel="noopener">https://doi.org/10.1097/00000542-198504000-00006</a></span></li>
+<li id="ref-8"><span>Gokin AP, Philip B, Strichartz GR. Preferential block of small myelinated sensory and motor fibers by lidocaine: in vivo electrophysiology in the rat sciatic nerve. Anesthesiology 2001; 95: 1441-54. PMID 11748404. <span class="chip obs">Animal study</span><br><a href="https://doi.org/10.1097/00000542-200112000-00025" rel="noopener">https://doi.org/10.1097/00000542-200112000-00025</a></span></li>
+<li id="ref-9"><span>Fenten MGE, Schoenmakers KPW, Heesterbeek PJC, Scheffer GJ, Stienstra R. Effect of local anesthetic concentration, dose and volume on the duration of single-injection ultrasound-guided axillary brachial plexus block with mepivacaine: a randomized controlled trial. BMC Anesthesiol 2015; 15: 130. PMID 26423050. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1186/s12871-015-0110-0" rel="noopener">https://doi.org/10.1186/s12871-015-0110-0</a></span></li>
+<li id="ref-10"><span>Fredrickson MJ, Abeysekera A, White R. Randomized study of the effect of local anesthetic volume and concentration on the duration of peripheral nerve blockade. Reg Anesth Pain Med 2012; 37: 495-501. PMID 22664978. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1097/AAP.0b013e3182580fd0" rel="noopener">https://doi.org/10.1097/AAP.0b013e3182580fd0</a></span></li>
+<li id="ref-11"><span>Cappelleri G, Ambrosoli AL, Turconi S, Gemma M, Ricci EB, Cornaggia G. Effect of local anesthetic dilution on the onset time and duration of double-injection sciatic nerve block: a prospective, randomized, blinded evaluation. Anesth Analg 2014; 119: 489-93. PMID 24914630. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1213/ANE.0000000000000293" rel="noopener">https://doi.org/10.1213/ANE.0000000000000293</a></span></li>
+<li id="ref-12"><span>Christiansen CB, Madsen MH, Rothe C, Andreasen AM, Lundstr&oslash;m LH, Lange KHW. Volume of ropivacaine 0.2% and common peroneal nerve block duration: a randomised, double-blind cohort trial in healthy volunteers. Anaesthesia 2018; 73: 1361-7. PMID 30184254. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1111/anae.14400" rel="noopener">https://doi.org/10.1111/anae.14400</a></span></li>
+<li id="ref-13"><span>El-Boghdadly K, Pawa A, Chin KJ. Local anesthetic systemic toxicity: current perspectives. Local Reg Anesth 2018; 11: 35-44. PMID 30122981. <span class="chip rev">Review</span><br><a href="https://doi.org/10.2147/LRA.S154512" rel="noopener">https://doi.org/10.2147/LRA.S154512</a></span></li>
+<li id="ref-14"><span>Knudsen K, Beckman Suurk&uuml;la M, Blomberg S, Sj&ouml;vall J, Edvardsson N. Central nervous and cardiovascular effects of i.v. infusions of ropivacaine, bupivacaine and placebo in volunteers. Br J Anaesth 1997; 78: 507-14. PMID 9175963. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1093/bja/78.5.507" rel="noopener">https://doi.org/10.1093/bja/78.5.507</a></span></li>
+<li id="ref-15"><span>Stewart J, Kellett N, Castro D. The central nervous system and cardiovascular effects of levobupivacaine and ropivacaine in healthy volunteers. Anesth Analg 2003; 97: 412-6. PMID 12873927. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1213/01.ANE.0000069506.68137.F2" rel="noopener">https://doi.org/10.1213/01.ANE.0000069506.68137.F2</a></span></li>
+<li id="ref-16"><span>van der Meer AD, Burm AG, Stienstra R, van Kleef JW, Vletter AA, Olieman W. Pharmacokinetics of prilocaine after intravenous administration in volunteers: enantioselectivity. Anesthesiology 1999; 90: 988-92. PMID 10201668. <span class="chip obs">Volunteer study</span><br><a href="https://doi.org/10.1097/00000542-199904000-00010" rel="noopener">https://doi.org/10.1097/00000542-199904000-00010</a></span></li>
+<li id="ref-17"><span>Goldblum E, Atchabahian A. The use of 2-chloroprocaine for spinal anaesthesia. Acta Anaesthesiol Scand 2013; 57: 545-52. PMID 23320599. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1111/aas.12071" rel="noopener">https://doi.org/10.1111/aas.12071</a></span></li>
+<li id="ref-18"><span>B. Braun Medical. Ampres 10 mg/ml solution for injection (chloroprocaine). Summary of product characteristics, revised 8 March 2023. Electronic medicines compendium. <span class="chip gl">Product information</span><br><a href="https://www.medicines.org.uk/emc/product/15158/smpc" rel="noopener">https://www.medicines.org.uk/emc/product/15158/smpc</a></span></li>
+<li id="ref-19"><span>Aspen. Prilocaine hydrochloride 1% solution for injection. Summary of product characteristics, revised April 2022. Electronic medicines compendium. <span class="chip gl">Product information</span><br><a href="https://www.medicines.org.uk/emc/product/870/smpc" rel="noopener">https://www.medicines.org.uk/emc/product/870/smpc</a></span></li>
+<li id="ref-20"><span>Martindale Pharma. Ropivacaine Altan 10 mg/ml solution for injection. Summary of product characteristics, revised June 2025. Electronic medicines compendium. <span class="chip gl">Product information</span><br><a href="https://www.medicines.org.uk/emc/product/13650/smpc" rel="noopener">https://www.medicines.org.uk/emc/product/13650/smpc</a></span></li>
+<li id="ref-21"><span>Martindale Pharma. Levobupivacaine 5 mg/ml solution for injection/infusion. Summary of product characteristics, revised June 2026. Electronic medicines compendium. <span class="chip gl">Product information</span><br><a href="https://www.medicines.org.uk/emc/product/13644/smpc" rel="noopener">https://www.medicines.org.uk/emc/product/13644/smpc</a></span></li>
+<li id="ref-22"><span>Guay J. Methemoglobinemia related to local anesthetics: a summary of 242 episodes. Anesth Analg 2009; 108: 837-45. PMID 19224791. <span class="chip sr">Case review</span><br><a href="https://doi.org/10.1213/ane.0b013e318187c4b1" rel="noopener">https://doi.org/10.1213/ane.0b013e318187c4b1</a></span></li>
+<li id="ref-23"><span>Desai N, Kirkham KR, Albrecht E. Local anaesthetic adjuncts for peripheral regional anaesthesia: a narrative review. Anaesthesia 2021; 76 Suppl 1: 100-9. PMID 33426668. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1111/anae.15245" rel="noopener">https://doi.org/10.1111/anae.15245</a></span></li>
+<li id="ref-24"><span>Pehora C, Pearson AM, Kaushal A, Crawford MW, Johnston B. Dexamethasone as an adjuvant to peripheral nerve block. Cochrane Database Syst Rev 2017; 11: CD011770. PMID 29121400. <span class="chip sr">Systematic review</span><br><a href="https://doi.org/10.1002/14651858.CD011770.pub2" rel="noopener">https://doi.org/10.1002/14651858.CD011770.pub2</a></span></li>
+<li id="ref-25"><span>Heesen M, Klimek M, Imberger G, Hoeks SE, Rossaint R, Straube S. Co-administration of dexamethasone with peripheral nerve block: intravenous vs perineural application: systematic review, meta-analysis, meta-regression and trial-sequential analysis. Br J Anaesth 2018; 120: 212-27. PMID 29406171. <span class="chip sr">Systematic review</span><br><a href="https://doi.org/10.1016/j.bja.2017.11.062" rel="noopener">https://doi.org/10.1016/j.bja.2017.11.062</a></span></li>
+<li id="ref-26"><span>Zufferey PJ, Chaux R, Lachaud PA, Capdevila X, Lanoisel&eacute;e J, Ollier E. Dose-response relationships of intravenous and perineural dexamethasone as adjuvants to peripheral nerve blocks: a systematic review and model-based network meta-analysis. Br J Anaesth 2024; 132: 1122-32. PMID 38281844. <span class="chip sr">Network meta-analysis</span><br><a href="https://doi.org/10.1016/j.bja.2023.12.021" rel="noopener">https://doi.org/10.1016/j.bja.2023.12.021</a></span></li>
+<li id="ref-27"><span>Vorobeichik L, Brull R, Abdallah FW. Evidence basis for using perineural dexmedetomidine to enhance the quality of brachial plexus nerve blocks: a systematic review and meta-analysis of randomized controlled trials. Br J Anaesth 2017; 118: 167-81. PMID 28100520. <span class="chip sr">Systematic review</span><br><a href="https://doi.org/10.1093/bja/aew411" rel="noopener">https://doi.org/10.1093/bja/aew411</a></span></li>
+<li id="ref-28"><span>P&ouml;pping DM, Elia N, Marret E, Wenk M, Tram&egrave;r MR. Clonidine as an adjuvant to local anesthetics for peripheral nerve and plexus blocks: a meta-analysis of randomized trials. Anesthesiology 2009; 111: 406-15. PMID 19602964. <span class="chip sr">Systematic review</span><br><a href="https://doi.org/10.1097/ALN.0b013e3181aae897" rel="noopener">https://doi.org/10.1097/ALN.0b013e3181aae897</a></span></li>
+<li id="ref-29"><span>O&rsquo;Flaherty D, McCartney CJL, Ng SC. Nerve injury after peripheral nerve blockade: current understanding and guidelines. BJA Educ 2018; 18: 384-90. PMID 33456806. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1016/j.bjae.2018.09.004" rel="noopener">https://doi.org/10.1016/j.bjae.2018.09.004</a></span></li>
+<li id="ref-30"><span>hameln pharma. Dexamethasone 3.3 mg/ml solution for injection. Summary of product characteristics, sections 4.1 and 4.2. Electronic medicines compendium, accessed 21 December 2026. <span class="chip gl">Product information</span><br><a href="https://www.medicines.org.uk/emc/product/4659/smpc" rel="noopener">https://www.medicines.org.uk/emc/product/4659/smpc</a></span></li>
+<li id="ref-31"><span>Orion Pharma. Dexdor 100 micrograms/ml concentrate for solution for infusion (dexmedetomidine). Summary of product characteristics, revised July 2022. Electronic medicines compendium. <span class="chip gl">Product information</span><br><a href="https://www.medicines.org.uk/emc/product/4783/smpc" rel="noopener">https://www.medicines.org.uk/emc/product/4783/smpc</a></span></li>
+<li id="ref-32"><span>Macure Pharma. Clonidine Macure 150 micrograms/ml solution for injection. Summary of product characteristics, revised 1 July 2024. Electronic medicines compendium. <span class="chip gl">Product information</span><br><a href="https://www.medicines.org.uk/emc/product/100410/smpc" rel="noopener">https://www.medicines.org.uk/emc/product/100410/smpc</a></span></li>
+<li id="ref-33"><span>Hussain N, Brull R, Sheehy B, et al. Perineural liposomal bupivacaine is not superior to nonliposomal bupivacaine for peripheral nerve block analgesia. Anesthesiology 2021; 134: 147-64. PMID 33372953. <span class="chip sr">Systematic review</span><br><a href="https://doi.org/10.1097/ALN.0000000000003651" rel="noopener">https://doi.org/10.1097/ALN.0000000000003651</a></span></li>
+<li id="ref-34"><span>Hamilton TW, Athanassoglou V, Trivella M, et al. Liposomal bupivacaine peripheral nerve block for the management of postoperative pain. Cochrane Database Syst Rev 2016; 8: CD011476. PMID 27558150. <span class="chip sr">Systematic review</span><br><a href="https://doi.org/10.1002/14651858.CD011476.pub2" rel="noopener">https://doi.org/10.1002/14651858.CD011476.pub2</a></span></li>
+<li id="ref-35"><span>Dinges HC, Wiesmann T, Otremba B, Wulf H, Eberhart LH, Schubert AK. The analgesic efficacy of liposomal bupivacaine compared with bupivacaine hydrochloride for the prevention of postoperative pain: a systematic review and meta-analysis with trial sequential analysis. Reg Anesth Pain Med 2021; 46: 490-8. PMID 33837139. <span class="chip sr">Systematic review</span><br><a href="https://doi.org/10.1136/rapm-2020-102427" rel="noopener">https://doi.org/10.1136/rapm-2020-102427</a></span></li>
+<li id="ref-36"><span>Pacira Biosciences. EXPAREL liposomal 133 mg/10 mL prolonged-release dispersion for injection. Summary of product characteristics, revised 2 November 2022. Electronic medicines compendium. <span class="chip gl">Product information</span><br><a href="https://www.medicines.org.uk/emc/product/14116/smpc" rel="noopener">https://www.medicines.org.uk/emc/product/14116/smpc</a></span></li>
+<li id="ref-37"><span>Verlinde M, Hollmann MW, Stevens MF, Hermanns H, Werdehausen R, Lirk P. Local anesthetic-induced neurotoxicity. Int J Mol Sci 2016; 17: 339. PMID 26959012. <span class="chip rev">Review</span><br><a href="https://doi.org/10.3390/ijms17030339" rel="noopener">https://doi.org/10.3390/ijms17030339</a></span></li>
+<li id="ref-38"><span>Santos AC, Pedersen H, Harmon TW, et al. Does pregnancy alter the systemic toxicity of local anesthetics? Anesthesiology 1989; 70: 991-5. PMID 2499225. <span class="chip obs">Animal study</span><br><a href="https://doi.org/10.1097/00000542-198906000-00018" rel="noopener">https://doi.org/10.1097/00000542-198906000-00018</a></span></li>
+<li id="ref-39"><span>Mazoit JX, Dalens BJ. Pharmacokinetics of local anaesthetics in infants and children. Clin Pharmacokinet 2004; 43: 17-32. PMID 14715049. <span class="chip rev">Review</span><br><a href="https://doi.org/10.2165/00003088-200443010-00002" rel="noopener">https://doi.org/10.2165/00003088-200443010-00002</a></span></li>
+<li id="ref-40"><span>Tan ESJ, Tan YR, Liu CWY. Efficacy of perineural versus intravenous dexamethasone in prolonging the duration of analgesia when administered with peripheral nerve blocks: a systematic review and meta-analysis. Korean J Anesthesiol 2022; 75: 255-65. PMID 34963269. <span class="chip sr">Systematic review</span><br><a href="https://doi.org/10.4097/kja.21390" rel="noopener">https://doi.org/10.4097/kja.21390</a></span></li>
+<li id="ref-41"><span>Scholz A. Mechanisms of (local) anaesthetics on voltage-gated sodium and other ion channels. Br J Anaesth 2002; 89: 52-61. PMID 12173241. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1093/bja/aef163" rel="noopener">https://doi.org/10.1093/bja/aef163</a></span></li>
+</ol></section></article></div></section>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js?v=58"></script>
+<script src="assets/i18n-text.js?v=92"></script>
+<script src="assets/content.js?v=101"></script>
+<script src="assets/usim.js"></script>
+<script src="assets/site.js?v=93"></script>
+</body>
+</html>

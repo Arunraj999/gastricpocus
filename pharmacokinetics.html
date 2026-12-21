@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Anaesthetic Pharmacokinetics · NORA²</title>
+<meta name="description" content="Local anaesthetic pharmacokinetics for regional anaesthesia, from first principles to EDRA level: absorption by site, protein binding and free drug, metabolism, models, patient modifiers and plasma concentrations after fascial plane blocks.">
+<meta name="theme-color" content="#0A1B3D">
+<meta property="og:title" content="Local Anaesthetic Pharmacokinetics · NORA²">
+<meta property="og:description" content="Local anaesthetic pharmacokinetics for regional anaesthesia, from first principles to EDRA level: absorption by site, protein binding and free drug, metabolism, models, patient modifiers and plasma concentrations after fascial plane blocks.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/brand/nora2-logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=102">
+
+<script data-goatcounter="https://regionalanesthesia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-page="basics">
+<div id="site-header"></div>
+<main>
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / <a href="ultrasound-physics.html">Basics</a> / Local anaesthetic pharmacokinetics</p><h1>Local anaesthetic pharmacokinetics</h1><p class="lede">What the body does to a local anaesthetic after you inject it: how it reaches the blood, where it goes, and how it is cleared. Core ideas first, then the detail for EDRA.</p>
+<p class="langnote" style="border-radius:12px;text-align:left;padding:10px 14px;margin:10px 0 0"><b>Clinical draft: approval and review by Dr Arun Mohanraj needed.</b> Draft awaiting clinical sign-off.</p></div></div>
+
+<section style="padding-top:40px"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Basics · Pharmacology</p><h2>Learning objectives</h2></div>
+<div class="grid g3">
+<div class="tile"><span class="n">Core</span><h3>Speak the language</h3><p>Define concentration, Cmax, Tmax, AUC, clearance, volume of distribution and half-life, and read a concentration–time curve.</p></div>
+<div class="tile"><span class="n">Core</span><h3>Explain the journey</h3><p>Explain why the injection site, the drug and adrenaline change uptake, and why free drug matters more than total drug.</p></div>
+<div class="tile"><span class="n">Core</span><h3>Know who is different</h3><p>Name the patients and techniques that change exposure: neonates, pregnancy, organ failure, catheters and high-volume plane blocks.</p></div>
+<div class="tile"><span class="n">Advanced</span><h3>Read a PK paper</h3><p>Judge a plasma concentration study by its assay (total or free), sampling (arterial or venous, timing) and population.</p></div>
+<div class="tile"><span class="n">Advanced</span><h3>Think in models</h3><p>Explain compartment models, apparent parameters, context-sensitive behaviour and the post-operative rise in alpha-1 acid glycoprotein.</p></div>
+<div class="tile"><span class="n">Advanced</span><h3>Link to safety</h3><p>Explain why a measured plasma level is not a safety line, and why toxicity is a clinical judgement. See <a href="last.html">LAST</a>.</p></div>
+</div>
+<p class="note" style="margin-top:14px">This page teaches principles. It gives no clinical dosing recommendations (study doses appear only as evidence) and no "safe" plasma levels. For doses use the <a href="dose.html">dose calculator</a> and the block pages. Related pages: <a href="pharmacodynamics.html">pharmacodynamics</a>, <a href="pharmacology-lab.html">pharmacology lab</a>, <a href="last.html">local anaesthetic systemic toxicity</a>.</p>
+</div></section>
+
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Part 1</p><h2>Core: the eight chapters</h2><p class="lede">Introductory level. Read these first.</p></div></div></section>
+
+<section><div class="wrap doc" style="grid-template-columns:1fr"><article>
+
+<section id="ch1"><h2>1. Concepts and units</h2>
+<p>Pharmacokinetics (PK) describes the time course of a drug in the body. For a nerve block the drug starts outside the circulation, so the plasma curve first rises as drug is absorbed, then falls as it is distributed and cleared.<a class="cite" href="#ref-16">16</a><a class="cite" href="#ref-3">3</a></p>
+<ul>
+<li><b>Dose (mass)</b> is the amount injected, in mg. <b>Concentration</b> of the solution is in % or mg/mL; 0.5% means 5 mg/mL. <b>Volume</b> is mL. Mass = concentration × volume.</li>
+<li><b>Plasma concentration</b> is reported as µg/mL, mg/L or ng/mL. 1 µg/mL equals 1 mg/L, which equals 1000 ng/mL.<a class="cite" href="#ref-16">16</a></li>
+<li><b>Cmax</b> is the highest measured (or modelled) concentration. <b>Tmax</b> is the time it occurs. <b>AUC</b>, the area under the concentration–time curve, measures total exposure over time.<a class="cite" href="#ref-16">16</a></li>
+<li><b>Clearance</b> is the volume of plasma cleared of drug per unit time (L/h). <b>Volume of distribution</b> relates the amount in the body to the plasma concentration (L). <b>Elimination half-life</b> is the time for the concentration to halve once distribution is complete.<a class="cite" href="#ref-16">16</a><a class="cite" href="#ref-25">25</a></li>
+<li><b>Bioavailability</b> is the fraction of the dose that reaches the circulation. After a perineural or plane injection it is not measured directly, so models report "apparent" values.<a class="cite" href="#ref-16">16</a></li>
+<li><b>Compartment models</b> treat the body as one or more well-mixed spaces joined by rate constants. They are mathematical tools fitted to data, not anatomy.<a class="cite" href="#ref-16">16</a><a class="cite" href="#ref-26">26</a></li>
+</ul>
+</section>
+
+<section id="ch2"><h2>2. Absorption and vascularity</h2>
+<p>Absorption sets the peak. Cmax and Tmax depend on the blood supply at the injection site and the mass of drug deposited.<a class="cite" href="#ref-4">4</a> Other factors are the drug's physicochemical and vasoactive properties, tissue binding at the site, the rate of injection and whether adrenaline is added.<a class="cite" href="#ref-3">3</a><a class="cite" href="#ref-1">1</a></p>
+<p><b>Site.</b> One teaching review lists peak plasma concentration after a single dose in this order: intrapleural, intercostal, lumbar epidural, brachial plexus, subcutaneous, sciatic, femoral.<a class="cite" href="#ref-1">1</a> Treat this ranking with care. It comes from older single-dose studies, the same review elsewhere calls subcutaneous infiltration the least absorbed, and it does not include modern fascial plane blocks.<a class="cite" href="#ref-1">1</a> The wider point stands: maximum doses that ignore the site of injection are not evidence based.<a class="cite" href="#ref-2">2</a></p>
+<p><b>Fascial planes.</b> Plane blocks put large volumes onto muscle, which has a rich blood supply.<a class="cite" href="#ref-4">4</a> They can produce transient plasma levels similar to those of an intravenous lidocaine infusion.<a class="cite" href="#ref-6">6</a></p>
+<p><b>The drug.</b> Lidocaine is absorbed faster than bupivacaine. Ropivacaine and levobupivacaine constrict vessels at low concentrations and dilate them at clinical concentrations.<a class="cite" href="#ref-1">1</a></p>
+<p><b>Adrenaline</b> constricts local vessels and slows uptake.<a class="cite" href="#ref-1">1</a> After erector spinae plane (ESP) block, adding it halved the mean Cmax and slightly delayed Tmax.<a class="cite" href="#ref-12">12</a> The size of the effect varies by block; see chapter 8 and the advanced section.<a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-9">9</a></p>
+<p><b>Formulation.</b> Liposomal bupivacaine releases drug slowly. After chest wall plane blocks a mix of plain and liposomal bupivacaine gave an early peak and a second, smaller peak about 32 hours later.<a class="cite" href="#ref-27">27</a></p>
+</section>
+
+<section id="ch3"><h2>3. Distribution</h2>
+<p>Once in plasma, drug goes first to well-perfused organs: brain, heart, liver and lungs.<a class="cite" href="#ref-4">4</a> Lipid-soluble drugs have a larger volume of distribution.<a class="cite" href="#ref-1">1</a></p>
+<p><b>Protein binding.</b> Amide local anaesthetics bind mainly to alpha-1 acid glycoprotein (AAG) and less to albumin. Typical binding is about 95% for bupivacaine and levobupivacaine, 94% for ropivacaine, 70% for lidocaine and 55% for prilocaine.<a class="cite" href="#ref-1">1</a> Esters such as chloroprocaine bind so little that it is clinically unimportant.<a class="cite" href="#ref-4">4</a></p>
+<p><b>Free drug acts.</b> Only the unbound (free) drug crosses membranes, produces effects and toxicity, and is metabolised.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-5">5</a> Most clinical studies measure total drug. Total concentration can mislead when binding changes.<a class="cite" href="#ref-8">8</a></p>
+<p><b>Acid–base.</b> Local anaesthetics are weak bases. Hypoxia, hypercarbia and acidaemia reduce protein binding.<a class="cite" href="#ref-1">1</a> Acidosis also traps the ionised form on the acidic side of a membrane. In the fetus this is called ion trapping.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-21">21</a></p>
+<p><b>Placenta.</b> Transfer depends on protein binding, pKa and maternal and fetal pH. The fetal to maternal ratio is about 0.3 for bupivacaine and 0.5 to 0.7 for lidocaine.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-22">22</a></p>
+</section>
+
+<section id="ch4"><h2>4. Metabolism and elimination</h2>
+<ul>
+<li><b>Esters</b> are hydrolysed in plasma by plasma cholinesterase (pseudocholinesterase). Plasma half-life ranges from under a minute for chloroprocaine to about 8 minutes for tetracaine. Atypical cholinesterase prolongs it.<a class="cite" href="#ref-1">1</a></li>
+<li><b>Amides</b> are metabolised in the liver, much more slowly. They accumulate with liver dysfunction or reduced liver blood flow.<a class="cite" href="#ref-1">1</a></li>
+<li><b>Enzymes.</b> Hepatic cytochrome P450 enzymes do the work. Ropivacaine depends mainly on CYP1A2, with CYP3A4.<a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-8">8</a> Bupivacaine depends mainly on CYP3A4.<a class="cite" href="#ref-5">5</a> Lidocaine uses both CYP1A2 and CYP3A4.<a class="cite" href="#ref-23">23</a></li>
+<li><b>Liver blood flow.</b> Lidocaine has a high hepatic extraction ratio, so its clearance depends mostly on liver blood flow. Low cardiac output and critical illness therefore reduce it.<a class="cite" href="#ref-1">1</a></li>
+<li><b>Metabolites.</b> Lidocaine is N-deethylated to monoethylglycinexylidide (MEGX).<a class="cite" href="#ref-23">23</a> Prilocaine forms o-toluidine, which oxidises haemoglobin and can cause methaemoglobinaemia.<a class="cite" href="#ref-1">1</a></li>
+<li><b>Excretion.</b> Very little amide is excreted unchanged in urine; metabolites are excreted by the kidney and can accumulate in renal failure.<a class="cite" href="#ref-1">1</a></li>
+</ul>
+</section>
+
+<section id="ch5"><h2>5. Compartment and time models</h2>
+<p>In a <b>one-compartment</b> model drug enters and leaves a single space, so after an intravenous bolus with first-order elimination the curve falls in one straight line on a log scale. In a <b>two-compartment</b> model drug also moves to and from a peripheral space, so the fall has a fast distribution phase and a slower elimination phase.<a class="cite" href="#ref-16">16</a></p>
+<p>With <b>repeated doses or an infusion</b>, drug accumulates until the average rate of elimination equals the average rate of input (steady state). After bilateral transversus abdominis plane (TAP) catheter infusions, total plasma ropivacaine kept rising for up to 48 hours.<a class="cite" href="#ref-4">4</a></p>
+<p>Every model has <b>assumptions</b>: well-mixed spaces, stable clearance, and the population it was built in. Parameters come from fitting measured data in a particular group of patients. They do not transfer automatically to a different patient, block or drug.<a class="cite" href="#ref-26">26</a><a class="cite" href="#ref-16">16</a></p>
+</section>
+
+<section id="ch6"><h2>6. Patient and procedure modifiers</h2>
+<div class="tscroll"><table><thead><tr><th>Factor</th><th>What changes</th></tr></thead><tbody>
+<tr><td>Neonates and infants</td><td>Less AAG, so a higher free fraction. Immature CYP enzymes, so lower clearance.<a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-4">4</a></td></tr>
+<tr><td>Older adults</td><td>Lower clearance from reduced organ perfusion. Accumulation risk with repeated doses or infusions.<a class="cite" href="#ref-4">4</a></td></tr>
+<tr><td>Pregnancy</td><td>Less AAG and a higher cardiac output: faster uptake and higher free peaks.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-2">2</a></td></tr>
+<tr><td>Liver disease</td><td>Lower clearance. Matters most for repeated doses and infusions.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-2">2</a></td></tr>
+<tr><td>Heart failure</td><td>Reduced liver and kidney perfusion, so slower elimination.<a class="cite" href="#ref-4">4</a></td></tr>
+<tr><td>Kidney disease</td><td>Hyperdynamic circulation and altered binding; sources differ on the net effect (see advanced section).<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-2">2</a></td></tr>
+<tr><td>Obesity</td><td>Volume of distribution and clearance do not rise in step with total body weight. Clearance tracks lean body weight, and a higher AAG may lower the free fraction.<a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-29">29</a></td></tr>
+<tr><td>Critical illness</td><td>Low cardiac output reduces flow-dependent clearance, as for lidocaine.<a class="cite" href="#ref-1">1</a></td></tr>
+<tr><td>Continuous catheters</td><td>Cumulative dose rises with time; total levels can climb for days.<a class="cite" href="#ref-4">4</a></td></tr>
+<tr><td>High-volume plane blocks, bilateral or multiple injections</td><td>Larger absorbing surface and larger total mass; a minority of patients exceed study-defined thresholds.<a class="cite" href="#ref-7">7</a><a class="cite" href="#ref-9">9</a></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="ch7"><h2>7. Linking PK, PD and toxicity</h2>
+<p>Pharmacokinetics gives the concentration; pharmacodynamics gives the effect (see <a href="pharmacodynamics.html">pharmacodynamics</a>). Toxic effects follow the free concentration at the brain and heart, not the number on a lab report.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-5">5</a></p>
+<p>The same dose gives very different plasma levels in different people.<a class="cite" href="#ref-4">4</a> Many patients in plasma studies exceed a published threshold without symptoms, and a level below a threshold does not rule out toxicity.<a class="cite" href="#ref-7">7</a><a class="cite" href="#ref-9">9</a> Local anaesthetic systemic toxicity (LAST) is a clinical safety problem with drug, patient and technique risk factors. It is not a single plasma line.<a class="cite" href="#ref-4">4</a> Recognition and treatment are on the <a href="last.html">LAST page</a>.</p>
+</section>
+
+<section id="ch8"><h2>8. Evidence comparison: the short version</h2>
+<p>Studies of plasma levels after plane blocks use different drugs, doses, populations, assays and sampling times. Four habits keep you honest:<a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-7">7</a></p>
+<ul>
+<li>Check whether the assay measured <b>total</b> or <b>free</b> drug.</li>
+<li>Check whether blood was <b>arterial</b> or <b>venous</b>, and whether sampling started early enough to catch the peak.</li>
+<li>Note the <b>population</b> and <b>n</b>. Small studies have wide scatter.</li>
+<li>Do not rank blocks by comparing Cmax values across different studies.</li>
+</ul>
+<p>The full study table is in the advanced section below.</p>
+</section>
+
+</article></div></section>
+
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Part 2</p><h2>Advanced: EDRA level</h2><p class="lede">The same chapters in more depth. Read the core first.</p></div></div></section>
+
+<section><div class="wrap doc" style="grid-template-columns:1fr"><article>
+
+<section id="adv-models"><h2>A1. Apparent parameters and where they come from</h2>
+<p>A population PK study after superficial serratus anterior plane block fitted 388 arterial samples from 41 adults.<a class="cite" href="#ref-16">16</a> The best fit was a two-compartment model with mixed absorption: about 27% zero-order and the rest first-order. The modelled absorption rate constant was higher with more dilute solutions (32.0, 19.4 and 14.4 per hour for 0.25%, 0.5% and 0.75%). The observed median Tmax was shorter with dilute drug at the same mg/kg, but the difference was not statistically significant (P = 0.245).<a class="cite" href="#ref-16">16</a></p>
+<p>Because bioavailability from the plane is unknown, clearance and volumes are reported as CL/F, Vc/F and Vp/F. The "/F" marks them as apparent values.<a class="cite" href="#ref-16">16</a> Simulated regimens from such models are predictions, not measurements; they hold only for patients like those studied.<a class="cite" href="#ref-16">16</a><a class="cite" href="#ref-13">13</a><a class="cite" href="#ref-26">26</a></p>
+</section>
+
+<section id="adv-csht"><h2>A2. Infusions: why half-life misleads</h2>
+<p>In multicompartment models the time for plasma concentration to halve after stopping an infusion depends on how long the infusion ran. This "context-sensitive half-time" can differ greatly from the elimination half-life.<a class="cite" href="#ref-25">25</a> The concept was built for intravenous anaesthetics, but the lesson applies to local anaesthetic infusions: the elimination half-life alone does not predict how levels behave during and after a long infusion.<a class="cite" href="#ref-25">25</a></p>
+<p>Clearance can also change with time. During a 24-hour epidural ropivacaine infusion, total clearance fell by an average of 21% in the last 12 hours.<a class="cite" href="#ref-18">18</a></p>
+</section>
+
+<section id="adv-aag"><h2>A3. The post-operative AAG rise: total up, free steady</h2>
+<p>AAG is an acute phase protein, so its concentration rises after surgery.<a class="cite" href="#ref-5">5</a> More binding protein captures more drug. Total concentration rises while free concentration stays flat or falls.</p>
+<ul>
+<li>Adult epidural ropivacaine infusion for 24 hours: total levels rose steadily, unbound levels stayed stable, and the unbound fraction fell as AAG rose.<a class="cite" href="#ref-18">18</a></li>
+<li>Children aged 1 to 9 years, epidural ropivacaine for 24 to 72 hours: mean AAG rose from 13 to 25 µmol/L; total ropivacaine rose; unbound ropivacaine stayed stable (mean about 0.02 mg/L).<a class="cite" href="#ref-19">19</a></li>
+<li>Incisional wound infusion for 96 hours: AAG rose by a mean of 63% at 48 hours; total Cmax was high (4.5 mg/L, n = 5) while the maximum unbound level was low (0.07 mg/L).<a class="cite" href="#ref-17">17</a></li>
+</ul>
+<p>Two lessons follow. A high total level late in an infusion may reflect binding, not danger. And the protection depends on the AAG rise, which may be smaller in neonates, who start with less AAG.<a class="cite" href="#ref-5">5</a></p>
+</section>
+
+<section id="adv-free"><h2>A4. Total versus free in practice</h2>
+<p>After bilateral TAP block with ropivacaine in 28 women, the mean peak total venous level was 2.54 µg/mL but the mean peak unbound level was 0.14 µg/mL.<a class="cite" href="#ref-10">10</a> In volunteer infusions, central nervous system symptoms appeared at a mean free concentration about half as high for bupivacaine as for ropivacaine.<a class="cite" href="#ref-20">20</a> Published thresholds come from small volunteer studies with arterial or venous sampling; they are reference points for research, not safety lines for a patient.<a class="cite" href="#ref-20">20</a><a class="cite" href="#ref-8">8</a></p>
+</section>
+
+<section id="adv-paed"><h2>A5. Neonates, infants and pregnancy in detail</h2>
+<p><b>Neonates and infants.</b> AAG is low, so the free fraction is higher. CYP3A4 is immature at birth, partly replaced by CYP3A7. Intrinsic clearance of bupivacaine is about one third of the adult value at 1 month and two thirds at 6 months. CYP1A2 is not fully mature before 3 years, and ropivacaine clearance does not reach its maximum before about 5 years.<a class="cite" href="#ref-5">5</a> After epidural ropivacaine, Tmax fell from 90 to 120 minutes in infants under 6 months to about 30 minutes in children over 8 years.<a class="cite" href="#ref-5">5</a> The slow Tmax means late peaks: monitoring that stops early can miss them. Acidosis, hypoxaemia and hypercarbia raise the unbound fraction further, and a right-to-left cardiac shunt bypasses the lung's first-pass uptake of drug.<a class="cite" href="#ref-30">30</a></p>
+<p><b>Pregnancy.</b> Lower AAG and higher cardiac output speed uptake and raise free peaks.<a class="cite" href="#ref-4">4</a> Fetal to maternal total ratios are low for highly bound drugs (about 0.3 for bupivacaine) because maternal binding exceeds fetal binding. A low total ratio does not mean fetal safety, because effects follow free drug.<a class="cite" href="#ref-22">22</a> In pregnant ewes, making the fetus acidotic (pH 7.35 to 7.10) raised the fetal to maternal lidocaine ratio from 0.76 to 1.21; correcting the acidosis reversed it.<a class="cite" href="#ref-21">21</a> Esters cross in only trace amounts because they are hydrolysed so fast.<a class="cite" href="#ref-22">22</a><a class="cite" href="#ref-1">1</a></p>
+</section>
+
+<section id="adv-metab"><h2>A6. Enzymes and interactions</h2>
+<p>Inhibiting CYP1A2 with fluvoxamine cut intravenous lidocaine clearance by 41% in nine volunteers; adding the CYP3A4 inhibitor erythromycin cut it by a further 21%.<a class="cite" href="#ref-24">24</a> In liver microsomes, CYP1A2 dominated lidocaine N-deethylation at therapeutic concentrations, and CYP3A4 became more important at high concentrations.<a class="cite" href="#ref-23">23</a> Fluvoxamine can also raise ropivacaine levels.<a class="cite" href="#ref-8">8</a></p>
+</section>
+
+<section id="adv-disagree"><h2>A7. Where the sources disagree</h2>
+<div class="tscroll"><table><thead><tr><th>Question</th><th>One view</th><th>Another view</th></tr></thead><tbody>
+<tr><td>Does adrenaline lower Cmax after plane blocks?</td><td>Yes: it reduced absorption across TAP and rectus sheath studies,<a class="cite" href="#ref-9">9</a> and halved Cmax after ESP block.<a class="cite" href="#ref-12">12</a></td><td>In TAP block it reliably delays Tmax but does not consistently lower Cmax.<a class="cite" href="#ref-8">8</a></td></tr>
+<tr><td>Do age, weight and pregnancy change blood levels after perineural injection?</td><td>Not closely related (1979 review).<a class="cite" href="#ref-3">3</a></td><td>End-stage pregnancy and old age increase uptake or reduce clearance enough to justify lower doses.<a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-4">4</a></td></tr>
+<tr><td>Kidney disease</td><td>Higher AAG offsets faster uptake and lower clearance; free levels largely unchanged unless uraemic acidosis.<a class="cite" href="#ref-4">4</a></td><td>Uraemia increases initial uptake and is a reason to reduce the dose.<a class="cite" href="#ref-2">2</a></td></tr>
+<tr><td>Free drug during infusions in young children</td><td>Unbound ropivacaine stayed stable over 24 to 72 hours of epidural infusion in children aged 1 to 9 years.<a class="cite" href="#ref-19">19</a></td><td>In neonates and infants the free concentration of amides keeps rising after the first 6 hours of an infusion.<a class="cite" href="#ref-30">30</a> The ages studied differ.</td></tr>
+<tr><td>Main enzyme for lidocaine</td><td>CYP3A4, with bupivacaine.<a class="cite" href="#ref-5">5</a></td><td>CYP1A2 at therapeutic concentrations, CYP3A4 at high concentrations.<a class="cite" href="#ref-23">23</a><a class="cite" href="#ref-24">24</a></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="adv-table"><h2>A8. Plasma concentrations after fascial plane and related blocks</h2>
+<p>Values are copied from each study as reported, with its own units. The doses are those the investigators used; they are not dose recommendations (see the <a href="dose.html">dose calculator</a>). Rows are not comparable with each other: drugs, doses, populations, assays and sampling all differ.<a class="cite" href="#ref-8">8</a> Across reviews, mean levels usually sit below study-defined thresholds, but a consistent minority of individuals exceed them, mostly without symptoms.<a class="cite" href="#ref-7">7</a><a class="cite" href="#ref-9">9</a> ESP block tends to give a very early peak.<a class="cite" href="#ref-12">12</a><a class="cite" href="#ref-8">8</a></p>
+<div class="tscroll"><table><thead><tr><th>Study, block</th><th>Population, n</th><th>Drug, dose, route</th><th>Assay, sampling</th><th>Cmax, Tmax (as reported)</th><th>Limitations</th></tr></thead><tbody>
+<tr><td>Griffiths 2010, bilateral TAP<a class="cite" href="#ref-10">10</a></td><td>Women, open gynaecological surgery; 28</td><td>Ropivacaine 3 mg/kg in 40 mL, single shot</td><td>Total and unbound; venous, 15 min to 24 h</td><td>Total 2.54 (SD 0.75) µg/mL at 30 min; highest 4.00. Unbound 0.14 (0.05)</td><td>Women only; venous samples</td></tr>
+<tr><td>Torup 2012, bilateral TAP<a class="cite" href="#ref-11">11</a></td><td>Adults, abdominopelvic surgery; 21 enrolled, 18 analysed</td><td>Ropivacaine 0.5%, 20 mL each side (200 mg; median 2.7 mg/kg)</td><td>Total and free measured; blood at 0, 10, 30, 60 min</td><td>Median total 1.0, 1.6, 1.7 µg/mL at 10, 30, 60 min; 6 of 18 above study threshold; highest 5.1</td><td>Sampling stopped at 60 min; free results not given in abstract</td></tr>
+<tr><td>Shigeta 2022, unilateral ESP (T4)<a class="cite" href="#ref-12">12</a></td><td>Women, partial mastectomy; 29 analysed (14 and 15)</td><td>Levobupivacaine 2 mg/kg, with or without adrenaline 5 µg/mL</td><td>Total; venous, 2.5 to 120 min</td><td>1.24 µg/mL at 6.0 min (plain); 0.62 µg/mL at 7.2 min (adrenaline)</td><td>Free drug not measured; young, fit sample</td></tr>
+<tr><td>Schwenk 2023, continuous ESP<a class="cite" href="#ref-13">13</a></td><td>Adults, thoracic surgery; 15</td><td>Ropivacaine 150 mg bolus, then intermittent boluses and infusion</td><td>Arterial over 12 h; population model</td><td>Mean 2.5 (SD 1.1) mg/L at median 10 (7 to 47) min; 5 potentially toxic levels, 1 with transient symptoms</td><td>Small n; fixed dose; simulations are predictions</td></tr>
+<tr><td>Versyck 2023, interpectoral-pectoserratus<a class="cite" href="#ref-14">14</a></td><td>Breast cancer surgery; 22 enrolled, 20 analysed</td><td>Ropivacaine 2.5 mg/kg (mean 172.8 mg)</td><td>Total and free; venous, 0 to 4 h</td><td>Mean peak at 20 min; free level above the study's threshold in 50%</td><td>Cmax value not in abstract; single study</td></tr>
+<tr><td>Ling 2025, superficial serratus anterior<a class="cite" href="#ref-16">16</a></td><td>Adults, thoracoscopic lobectomy; 41 modelled</td><td>Ropivacaine 3 mg/kg at 0.25%, 0.5% or 0.75%</td><td>Total only; arterial, 1 min to 24 h</td><td>1249, 1498, 1660 ng/mL; median Tmax 0.5, 0.75, 1.0 h</td><td>Free drug not measured; single centre</td></tr>
+<tr><td>He 2023, deep serratus anterior and intercostal (children)<a class="cite" href="#ref-15">15</a></td><td>Children after sternotomy; 60 in three groups</td><td>Ropivacaine 0.2%, 2.5 mg/kg</td><td>Plasma; assay type not stated in abstract</td><td>Serratus 2.1 (0.8) mg/L; intercostal 1.8 (0.7) mg/L; both at 10 min</td><td>Total versus free not stated; ICU setting</td></tr>
+<tr><td>He 2025, bilateral serratus versus paravertebral (children)<a class="cite" href="#ref-28">28</a></td><td>Children 7 to 16 years, pectus repair; 74</td><td>Ropivacaine 0.25%, 0.5 mL/kg each side</td><td>Plasma at 10, 30, 60 min</td><td>Serratus 0.44, 0.56, 0.66 µg/mL; paravertebral 1.18, 1.17, 1.13 µg/mL</td><td>Serratus still rising at 60 min, so peak not captured</td></tr>
+<tr><td>Alfirevic 2024, pecto-serratus and serratus<a class="cite" href="#ref-27">27</a></td><td>Robotic mitral surgery; 18 enrolled, 13 analysed</td><td>Plain bupivacaine plus liposomal bupivacaine</td><td>Total; arterial</td><td>Geometric mean 1492 ng/mL (660 to 4650) at median 30 min; second peak about 32 h</td><td>Small n; mixed formulation</td></tr>
+<tr><td>Corso 2007, incisional wound infusion<a class="cite" href="#ref-17">17</a></td><td>Colon cancer resection; Cmax reported for 5</td><td>Ropivacaine 0.2% at 5 mL/h for 96 h</td><td>Total and unbound; HPLC</td><td>Total 4.5 (SD 2.6) mg/L; unbound 0.07 (0.01) mg/L</td><td>Very small n; infusion, not bolus</td></tr>
+<tr><td>Rahiri 2017, systematic review of TAP and rectus sheath<a class="cite" href="#ref-9">9</a></td><td>15 studies; 381 patients</td><td>Single-shot, various drugs</td><td>Mixed</td><td>33 patients above thresholds; 3 mild adverse effects; no seizures</td><td>Heterogeneous studies and thresholds</td></tr>
+</tbody></table></div>
+<p class="note">µg/mL equals mg/L; 1000 ng/mL equals 1 µg/mL. A study-defined threshold is the cut-off each paper chose; they differ between papers.</p>
+</section>
+
+</article></div></section>
+
+<section><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Avoid these</p><h2>Common pitfalls</h2></div>
+<div class="grid g3">
+<div class="fact"><h3>Reading total as free</h3><p>Most studies measure total drug. Free drug drives toxicity and can change when binding changes.<a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-4">4</a></p></div>
+<div class="fact"><h3>Treating a threshold as a safe line</h3><p>Thresholds come from small volunteer studies. Patients cross them without symptoms, and a level below a threshold does not rule out LAST.<a class="cite" href="#ref-20">20</a><a class="cite" href="#ref-7">7</a></p></div>
+<div class="fact"><h3>Comparing across studies</h3><p>Different assays, sampling sites and times make cross-study Cmax rankings unreliable.<a class="cite" href="#ref-8">8</a></p></div>
+<div class="fact"><h3>Stopping sampling too soon</h3><p>If the curve is still rising at the last sample, the true peak may have been missed.<a class="cite" href="#ref-28">28</a></p></div>
+<div class="fact"><h3>Trusting half-life for infusions</h3><p>Behaviour after an infusion depends on its duration, not only the half-life.<a class="cite" href="#ref-25">25</a></p></div>
+<div class="fact"><h3>Ignoring the second peak</h3><p>Slow-release formulations can peak again many hours later.<a class="cite" href="#ref-27">27</a></p></div>
+</div>
+</div></section>
+
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Test yourself</p><h2>Single best answer questions</h2><p class="lede">Graded Basic, Intermediate and EDRA. Pick one answer, then open the box.</p></div></div></section>
+
+<section><div class="wrap doc" style="grid-template-columns:1fr"><article><section>
+<div class="tile"><span class="n">Q1 · Basic</span><p>Which local anaesthetic is cleared mainly by plasma cholinesterase? A. Bupivacaine. B. Chloroprocaine. C. Lidocaine. D. Ropivacaine.</p><details><summary>Answer</summary><p><b>B.</b> Esters are hydrolysed in plasma; amides are metabolised in the liver.<a class="cite" href="#ref-1">1</a></p></details></div>
+<div class="tile"><span class="n">Q2 · Basic</span><p>In a plasma study, Tmax means: A. The highest concentration. B. The time of the highest concentration. C. The total exposure. D. The elimination half-life.</p><details><summary>Answer</summary><p><b>B.</b> Cmax is the peak; Tmax is when it occurs; AUC is total exposure.<a class="cite" href="#ref-16">16</a></p></details></div>
+<div class="tile"><span class="n">Q3 · Basic</span><p>Adding adrenaline to levobupivacaine for ESP block changed plasma levels how? A. No change. B. Higher Cmax. C. Lower Cmax and slightly later Tmax. D. Earlier Tmax.</p><details><summary>Answer</summary><p><b>C.</b> Mean Cmax fell from 1.24 to 0.62 µg/mL and Tmax moved from 6.0 to 7.2 minutes.<a class="cite" href="#ref-12">12</a></p></details></div>
+<div class="tile"><span class="n">Q4 · Intermediate</span><p>Why does a young infant have a higher free fraction of bupivacaine than an adult? A. Higher albumin. B. Lower alpha-1 acid glycoprotein. C. Faster ester hydrolysis. D. Higher hepatic blood flow.</p><details><summary>Answer</summary><p><b>B.</b> Neonates and infants have less AAG, the main binding protein for amides.<a class="cite" href="#ref-5">5</a></p></details></div>
+<div class="tile"><span class="n">Q5 · Intermediate</span><p>Fetal acidosis increases fetal lidocaine because: A. Lidocaine becomes more lipid soluble. B. Ionised drug is trapped on the acidic fetal side. C. Fetal cholinesterase is inhibited. D. Maternal AAG rises.</p><details><summary>Answer</summary><p><b>B.</b> Ion trapping: in ewes, fetal acidosis raised the fetal to maternal ratio from 0.76 to 1.21.<a class="cite" href="#ref-21">21</a></p></details></div>
+<div class="tile"><span class="n">Q6 · Intermediate</span><p>Lidocaine clearance falls most with: A. Low cardiac output. B. Low plasma cholinesterase. C. Respiratory alkalosis. D. High AAG.</p><details><summary>Answer</summary><p><b>A.</b> Lidocaine has a high hepatic extraction ratio, so clearance follows liver blood flow.<a class="cite" href="#ref-1">1</a></p></details></div>
+<div class="tile"><span class="n">Q7 · EDRA</span><p>During a 72-hour epidural ropivacaine infusion, total plasma ropivacaine rises but unbound stays stable. Best explanation? A. Saturated metabolism. B. Rising AAG after surgery. C. Falling clearance of free drug. D. Assay error.</p><details><summary>Answer</summary><p><b>B.</b> AAG is an acute phase protein; it rose from 13 to 25 µmol/L in children while unbound levels stayed stable.<a class="cite" href="#ref-19">19</a><a class="cite" href="#ref-18">18</a></p></details></div>
+<div class="tile"><span class="n">Q8 · EDRA</span><p>A TAP study reports mean total venous ropivacaine above a published threshold with no toxicity. The best interpretation: A. The block is unsafe. B. The threshold is wrong. C. Total venous levels cannot reliably predict free drug at the target, and thresholds are not safety lines. D. Arterial levels would be lower.</p><details><summary>Answer</summary><p><b>C.</b> In 28 women the mean total peak was 2.54 µg/mL but unbound was 0.14 µg/mL.<a class="cite" href="#ref-10">10</a></p></details></div>
+<div class="tile"><span class="n">Q9 · EDRA</span><p>A serratus plane PK model reports CL/F. The "/F" shows that: A. Clearance was measured in free drug. B. Bioavailability from the plane is unknown, so the value is apparent. C. The model is one-compartment. D. Clearance is fixed by weight.</p><details><summary>Answer</summary><p><b>B.</b> Extravascular absorption is not measured directly, so parameters are apparent.<a class="cite" href="#ref-16">16</a></p></details></div>
+<div class="tile"><span class="n">Q10 · EDRA</span><p>In volunteers, fluvoxamine reduced intravenous lidocaine clearance by about: A. 5%. B. 20%. C. 40%. D. 80%.</p><details><summary>Answer</summary><p><b>C.</b> 41%, through CYP1A2 inhibition; adding erythromycin reduced it further.<a class="cite" href="#ref-24">24</a></p></details></div>
+<div class="tile"><span class="n">Q11 · EDRA</span><p>Why is elimination half-life a poor guide to how plasma levels fall after a long infusion? A. Clearance is zero-order. B. The fall depends on infusion duration in multicompartment models. C. Half-life ignores protein binding. D. Infusions bypass the liver.</p><details><summary>Answer</summary><p><b>B.</b> This is the context-sensitive half-time.<a class="cite" href="#ref-25">25</a></p></details></div>
+</section></article></div></section>
+
+<section><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Summary</p><h2>Take-home points</h2></div>
+<div class="grid g3">
+<div class="tile"><span class="n">01</span><h3>Site and mass set the peak</h3><p>Vascular sites give faster, higher peaks; a larger mass gives a higher peak; adrenaline slows uptake, by an amount that varies by block.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-12">12</a><a class="cite" href="#ref-8">8</a></p></div>
+<div class="tile"><span class="n">02</span><h3>Free drug acts</h3><p>AAG binds amides. Free fraction rises in infants, pregnancy and acidosis, and falls as AAG rises after surgery.<a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-18">18</a></p></div>
+<div class="tile"><span class="n">03</span><h3>Esters fast, amides hepatic</h3><p>Esters are hydrolysed in plasma; amides need liver CYP enzymes and liver blood flow.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-5">5</a></p></div>
+<div class="tile"><span class="n">04</span><h3>Infusions accumulate</h3><p>Catheters and repeated doses raise exposure over hours to days.<a class="cite" href="#ref-4">4</a></p></div>
+<div class="tile"><span class="n">05</span><h3>Read studies carefully</h3><p>Total or free, arterial or venous, timing and n: compare within studies, not across them.<a class="cite" href="#ref-8">8</a></p></div>
+<div class="tile"><span class="n">06</span><h3>No plasma safety line</h3><p>LAST is a clinical judgement. Doses live on the <a href="dose.html">dose calculator</a>; recognition and treatment on the <a href="last.html">LAST page</a>.<a class="cite" href="#ref-4">4</a></p></div>
+</div>
+</div></section>
+
+<section><div class="wrap doc" style="grid-template-columns:1fr"><article><section><h2>References</h2><ol class="refs">
+<li id="ref-1"><span>Taylor A, McLeod G. Basic pharmacology of local anaesthetics. BJA Educ 2020; 20: 34-41. PMID 33456928. Correction in BJA Educ 2020; 20: 140. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1016/j.bjae.2019.10.002" rel="noopener">https://doi.org/10.1016/j.bjae.2019.10.002</a></span></li>
+<li id="ref-2"><span>Rosenberg PH, Veering BT, Urmey WF. Maximum recommended doses of local anesthetics: a multifactorial concept. Reg Anesth Pain Med 2004; 29: 564-75. PMID 15635516. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1016/j.rapm.2004.08.003" rel="noopener">https://doi.org/10.1016/j.rapm.2004.08.003</a></span></li>
+<li id="ref-3"><span>Tucker GT, Mather LE. Clinical pharmacokinetics of local anaesthetics. Clin Pharmacokinet 1979; 4: 241-78. PMID 385208. <span class="chip rev">Review</span><br><a href="https://doi.org/10.2165/00003088-197904040-00001" rel="noopener">https://doi.org/10.2165/00003088-197904040-00001</a></span></li>
+<li id="ref-4"><span>El-Boghdadly K, Pawa A, Chin KJ. Local anesthetic systemic toxicity: current perspectives. Local Reg Anesth 2018; 11: 35-44. PMID 30122981. <span class="chip rev">Review</span><br><a href="https://doi.org/10.2147/LRA.S154512" rel="noopener">https://doi.org/10.2147/LRA.S154512</a></span></li>
+<li id="ref-5"><span>Mazoit JX, Dalens BJ. Pharmacokinetics of local anaesthetics in infants and children. Clin Pharmacokinet 2004; 43: 17-32. PMID 14715049. <span class="chip rev">Review</span><br><a href="https://doi.org/10.2165/00003088-200443010-00002" rel="noopener">https://doi.org/10.2165/00003088-200443010-00002</a></span></li>
+<li id="ref-6"><span>Chin KJ, Lirk P, Hollmann MW, Schwarz SKW. Mechanisms of action of fascial plane blocks: a narrative review. Reg Anesth Pain Med 2021; 46: 618-28. PMID 34145073. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1136/rapm-2020-102305" rel="noopener">https://doi.org/10.1136/rapm-2020-102305</a></span></li>
+<li id="ref-7"><span>Bailey JG, Barry G, Volk T. Local anesthetic dosing for fascial plane blocks to avoid systemic toxicity: a narrative review. Can J Anaesth 2025; 72: 1423-47. PMID 40954415. Correction in Can J Anaesth 2026; 73: 229-30. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1007/s12630-025-03034-x" rel="noopener">https://doi.org/10.1007/s12630-025-03034-x</a></span></li>
+<li id="ref-8"><span>Zengin M, Yörükoğlu HU, Gündoğdu O, et al. Pharmacokinetics of local anesthetics in fascial plane blocks: clinical implications and safety considerations. A narrative review. Turk J Anaesthesiol Reanim 2026; 54: 356-74. PMID 42968697. <span class="chip rev">Review</span><br><a href="https://doi.org/10.4274/TJAR.2026.262464" rel="noopener">https://doi.org/10.4274/TJAR.2026.262464</a></span></li>
+<li id="ref-9"><span>Rahiri J, Tuhoe J, Svirskis D, et al. Systematic review of the systemic concentrations of local anaesthetic after transversus abdominis plane block and rectus sheath block. Br J Anaesth 2017; 118: 517-26. PMID 28403398. <span class="chip sr">Systematic review</span><br><a href="https://doi.org/10.1093/bja/aex005" rel="noopener">https://doi.org/10.1093/bja/aex005</a></span></li>
+<li id="ref-10"><span>Griffiths JD, Barron FA, Grant S, et al. Plasma ropivacaine concentrations after ultrasound-guided transversus abdominis plane block. Br J Anaesth 2010; 105: 853-6. PMID 20861094. <span class="chip obs">PK study</span><br><a href="https://doi.org/10.1093/bja/aeq255" rel="noopener">https://doi.org/10.1093/bja/aeq255</a></span></li>
+<li id="ref-11"><span>Torup H, Mitchell AU, Breindahl T, et al. Potentially toxic concentrations in blood of total ropivacaine after bilateral transversus abdominis plane blocks; a pharmacokinetic study. Eur J Anaesthesiol 2012; 29: 235-8. PMID 22450529. <span class="chip obs">PK study</span><br><a href="https://doi.org/10.1097/EJA.0b013e328350b0d5" rel="noopener">https://doi.org/10.1097/EJA.0b013e328350b0d5</a></span></li>
+<li id="ref-12"><span>Shigeta H, Yasumura R, Kotake Y. Comparison of plasma levobupivacaine concentrations with and without epinephrine following erector spinae plane block for breast cancer surgery: a randomized controlled trial. BMC Anesthesiol 2022; 22: 86. PMID 35350983. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1186/s12871-022-01632-6" rel="noopener">https://doi.org/10.1186/s12871-022-01632-6</a></span></li>
+<li id="ref-13"><span>Schwenk ES, Lam E, Abulfathi AA, et al. Population pharmacokinetic and safety analysis of ropivacaine used for erector spinae plane blocks. Reg Anesth Pain Med 2023; 48: 454-61. PMID 37085287. <span class="chip obs">PK study</span><br><a href="https://doi.org/10.1136/rapm-2022-104252" rel="noopener">https://doi.org/10.1136/rapm-2022-104252</a></span></li>
+<li id="ref-14"><span>Versyck B, Vermeylen K, Willemse J, et al. Serum concentrations of local anesthetics after unilateral interpectoral-pectoserratus plane block in breast cancer surgery: a pharmacokinetic study. Reg Anesth Pain Med 2023; 48: 399-402. PMID 36787951. <span class="chip obs">PK study</span><br><a href="https://doi.org/10.1136/rapm-2022-104166" rel="noopener">https://doi.org/10.1136/rapm-2022-104166</a></span></li>
+<li id="ref-15"><span>He Y, Xu M, Li Z, et al. Safety and feasibility of ultrasound-guided serratus anterior plane block and intercostal nerve block for management of post-sternotomy pain in pediatric cardiac patients: a prospective, randomized trial. Anaesth Crit Care Pain Med 2023; 42: 101268. PMID 37364851. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1016/j.accpm.2023.101268" rel="noopener">https://doi.org/10.1016/j.accpm.2023.101268</a></span></li>
+<li id="ref-16"><span>Ling J, Xu C, Tang L, Qiu L, Hu N. Comparison of the pharmacokinetic variations of different concentrations of ropivacaine used for serratus anterior plane block in patients undergoing thoracoscopic lobectomy: a population pharmacokinetics analysis. Front Pharmacol 2025; 16: 1540606. PMID 40206081. <span class="chip obs">PK study</span><br><a href="https://doi.org/10.3389/fphar.2025.1540606" rel="noopener">https://doi.org/10.3389/fphar.2025.1540606</a></span></li>
+<li id="ref-17"><span>Corso OH, Morris RG, Hewett PJ, Karatassas A. Safety of 96-hour incision-site continuous infusion of ropivacaine for postoperative analgesia after bowel cancer resection. Ther Drug Monit 2007; 29: 57-63. PMID 17304151. <span class="chip obs">PK study</span><br><a href="https://doi.org/10.1097/FTD.0b013e31802c59ec" rel="noopener">https://doi.org/10.1097/FTD.0b013e31802c59ec</a></span></li>
+<li id="ref-18"><span>Erichsen CJ, Sjövall J, Kehlet H, Hedlund C, Arvidsson T. Pharmacokinetics and analgesic effect of ropivacaine during continuous epidural infusion for postoperative pain relief. Anesthesiology 1996; 84: 834-42. PMID 8638837. <span class="chip obs">PK study</span><br><a href="https://doi.org/10.1097/00000542-199604000-00010" rel="noopener">https://doi.org/10.1097/00000542-199604000-00010</a></span></li>
+<li id="ref-19"><span>Berde CB, Yaster M, Meretoja O, et al. Stable plasma concentrations of unbound ropivacaine during postoperative epidural infusion for 24-72 hours in children. Eur J Anaesthesiol 2008; 25: 410-7. PMID 18205962. <span class="chip obs">PK study</span><br><a href="https://doi.org/10.1017/S0265021507003146" rel="noopener">https://doi.org/10.1017/S0265021507003146</a></span></li>
+<li id="ref-20"><span>Knudsen K, Beckman Suurküla M, Blomberg S, Sjövall J, Edvardsson N. Central nervous and cardiovascular effects of i.v. infusions of ropivacaine, bupivacaine and placebo in volunteers. Br J Anaesth 1997; 78: 507-14. PMID 9175963. <span class="chip rct">Volunteer RCT</span><br><a href="https://doi.org/10.1093/bja/78.5.507" rel="noopener">https://doi.org/10.1093/bja/78.5.507</a></span></li>
+<li id="ref-21"><span>Biehl D, Shnider SM, Levinson G, Callender K. Placental transfer of lidocaine: effects of fetal acidosis. Anesthesiology 1978; 48: 409-12. PMID 27131. <span class="chip obs">Animal study</span><br><a href="https://doi.org/10.1097/00000542-197806000-00006" rel="noopener">https://doi.org/10.1097/00000542-197806000-00006</a></span></li>
+<li id="ref-22"><span>Nau H. Clinical pharmacokinetics in pregnancy and perinatology. I. Placental transfer and fetal side effects of local anaesthetic agents. Dev Pharmacol Ther 1985; 8: 149-81. PMID 3891263. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1159/000457034" rel="noopener">https://doi.org/10.1159/000457034</a></span></li>
+<li id="ref-23"><span>Wang JS, Backman JT, Taavitsainen P, Neuvonen PJ, Kivistö KT. Involvement of CYP1A2 and CYP3A4 in lidocaine N-deethylation and 3-hydroxylation in humans. Drug Metab Dispos 2000; 28: 959-65. PMID 10901707. <span class="chip obs">Laboratory study</span><br><a href="https://pubmed.ncbi.nlm.nih.gov/10901707/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/10901707/</a></span></li>
+<li id="ref-24"><span>Olkkola KT, Isohanni MH, Hamunen K, Neuvonen PJ. The effect of erythromycin and fluvoxamine on the pharmacokinetics of intravenous lidocaine. Anesth Analg 2005; 100: 1352-6. PMID 15845683. <span class="chip rct">Volunteer RCT</span><br><a href="https://doi.org/10.1213/01.ANE.0000148123.79437.F9" rel="noopener">https://doi.org/10.1213/01.ANE.0000148123.79437.F9</a></span></li>
+<li id="ref-25"><span>Hughes MA, Glass PS, Jacobs JR. Context-sensitive half-time in multicompartment pharmacokinetic models for intravenous anesthetic drugs. Anesthesiology 1992; 76: 334-41. PMID 1539843. <span class="chip obs">Modelling study</span><br><a href="https://doi.org/10.1097/00000542-199203000-00003" rel="noopener">https://doi.org/10.1097/00000542-199203000-00003</a></span></li>
+<li id="ref-26"><span>Absalom AR, Mani V, De Smet T, Struys MMRF. Pharmacokinetic models for propofol: defining and illuminating the devil in the detail. Br J Anaesth 2009; 103: 26-37. PMID 19520702. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1093/bja/aep143" rel="noopener">https://doi.org/10.1093/bja/aep143</a></span></li>
+<li id="ref-27"><span>Alfirevic A, Almonacid-Cardenas F, Yalcin EK, et al. Blood bupivacaine concentrations after pecto-serratus and serratus anterior plane injections of plain and liposomal bupivacaine in robotically-assisted mitral valve surgery: sub-study of a randomized trial. J Clin Anesth 2024; 95: 111470. PMID 38604047. <span class="chip obs">PK study</span><br><a href="https://doi.org/10.1016/j.jclinane.2024.111470" rel="noopener">https://doi.org/10.1016/j.jclinane.2024.111470</a></span></li>
+<li id="ref-28"><span>He Y, Xu M, Li Z, et al. Ultrasound-guided bilateral serratus plane block versus thoracic paravertebral block following minimally invasive pectus excavatum repair in children: a randomized controlled non-inferiority study. J Clin Anesth 2025; 107: 112003. PMID 40926432. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1016/j.jclinane.2025.112003" rel="noopener">https://doi.org/10.1016/j.jclinane.2025.112003</a></span></li>
+<li id="ref-29"><span>Hebbes CP, Thompson JP. Pharmacokinetics of anaesthetic drugs at extremes of body weight. BJA Educ 2018; 18: 364-70. PMID 33456803. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1016/j.bjae.2018.09.001" rel="noopener">https://doi.org/10.1016/j.bjae.2018.09.001</a></span></li>
+<li id="ref-30"><span>Morton NS. Local and regional anaesthesia in infants. Contin Educ Anaesth Crit Care Pain 2004; 4: 148-51. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1093/bjaceaccp/mkh041" rel="noopener">https://doi.org/10.1093/bjaceaccp/mkh041</a></span></li>
+</ol></section></article></div></section>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js?v=58"></script>
+<script src="assets/i18n-text.js?v=92"></script>
+<script src="assets/content.js?v=101"></script>
+<script src="assets/usim.js"></script>
+<script src="assets/site.js?v=93"></script>
+</body>
+</html>

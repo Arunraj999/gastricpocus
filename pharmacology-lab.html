@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacology Lab: pH and pKa · NORA²</title>
+<meta name="description" content="Interactive pharmacology lab for regional anaesthesia: move pH and pKa and see how much local anaesthetic is unionised, with the Henderson–Hasselbalch equation and its limits.">
+<meta name="theme-color" content="#0A1B3D">
+<meta property="og:title" content="Pharmacology Lab: pH and pKa · NORA²">
+<meta property="og:description" content="Interactive pharmacology lab for regional anaesthesia: move pH and pKa and see how much local anaesthetic is unionised, with the Henderson–Hasselbalch equation and its limits.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/brand/nora2-logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=102">
+<style>
+.pharmlab{border:1px solid var(--hair);border-radius:var(--r);background:var(--card);padding:24px;box-shadow:var(--sh);display:grid;gap:20px}
+.pl-controls{display:grid;gap:18px}
+.pl-controls label{display:grid;grid-template-columns:1fr 92px;gap:6px 12px;align-items:center;font-size:.9rem;font-weight:600}
+.pl-controls label span{grid-column:1/-1}
+.pl-controls input[type=range]{width:100%;accent-color:#F6B92B}
+.pl-controls input[type=number],.pl-controls select{font:inherit;font-family:var(--mono);padding:6px 8px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.08);color:#FFD05A}
+.pl-controls select option{background:#0A1B3D;color:#EEF3FF}
+.pl-controls label{color:#D3DEF6}
+.pl-controls select{grid-column:1/-1;font-family:var(--body)}
+.pl-presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;font-weight:600}
+.pl-bar{display:flex;height:34px;border-radius:999px;overflow:hidden;border:1px solid var(--hair)}
+.pl-u{background:linear-gradient(135deg,#FFD05A,#F6B92B);transition:width .2s}
+.pl-i{background:linear-gradient(135deg,#1B56E0,#11B8A8);transition:width .2s}
+@media (prefers-reduced-motion:reduce){.pl-u,.pl-i{transition:none}}
+.eq{font-family:var(--mono);font-size:1rem;padding:14px 16px;border-radius:12px;border:1px solid var(--hair);background:var(--card);overflow-x:auto}
+</style>
+
+<script data-goatcounter="https://regionalanesthesia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-page="basics">
+<div id="site-header"></div>
+<main>
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / <a href="ultrasound-physics.html">Basics</a> / Pharmacology Lab</p><h1>Pharmacology Lab: pH and pKa</h1><p class="lede">Move the tissue pH and the drug's pKa, and see how much local anaesthetic is in the form that crosses the nerve membrane.</p>
+<p class="langnote" style="border-radius:12px;text-align:left;padding:10px 14px;margin:10px 0 0"><b>Clinical draft: approval and review by Dr Arun Mohanraj needed.</b> Draft awaiting clinical sign-off.</p></div></div>
+
+<section style="padding-top:40px"><div class="wrap"><p class="eyebrow">The idea</p><h2>Two forms of the same drug</h2>
+<div class="grid g3" style="margin-top:22px">
+<div class="tile"><span class="n">01</span><h3>Local anaesthetics are weak bases</h3><p>In tissue fluid each drug exists partly unionised and partly ionised. The pKa is the pH at which the two forms are present in equal amounts.<a class="cite" href="#ref-1">1</a></p></div>
+<div class="tile"><span class="n">02</span><h3>The unionised form crosses</h3><p>Lipophilic, unionised molecules cross the phospholipid membrane of the nerve.<a class="cite" href="#ref-1">1</a></p></div>
+<div class="tile"><span class="n">03</span><h3>The ionised form blocks</h3><p>Inside the axon, the ionised form binds open voltage-gated sodium channels, reversibly and in a concentration-dependent way.<a class="cite" href="#ref-1">1</a></p></div>
+</div>
+<p class="eq" style="margin-top:22px">log ([ionised] ÷ [unionised]) = pKa − pH<br>unionised fraction = 1 ÷ (1 + 10<sup>(pKa − pH)</sup>)</p>
+<p class="note" style="margin-top:10px">For a base, the higher the pKa, the larger the ionised fraction at a given pH.<a class="cite" href="#ref-1">1</a></p>
+</div></section>
+
+<section><div class="wrap"><p class="eyebrow">Try it</p><h2>Move the pH and the pKa</h2>
+<p class="lede" style="margin-top:8px">Pick a drug, then press "Inflamed or infected". Watch the yellow, unionised share shrink.</p>
+<div class="pharmlab" style="margin-top:22px"></div>
+<p class="note" style="margin-top:12px">pKa values from Taylor and McLeod, Table 1.<a class="cite" href="#ref-1">1</a> Other texts give slightly different values. pH 6.8 is an illustrative value for acidic tissue, not a measured one.</p>
+</div></section>
+
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Read the result carefully</p><h2>What the model shows, and what it does not</h2></div>
+<div class="grid g3">
+<div class="tile"><span class="n">Shows</span><h3>Acidic tissue reduces the unionised fraction</h3><p>Inflamed and infected tissue is more acidic, so more drug is ionised and less is available to cross into the nerve.<a class="cite" href="#ref-1">1</a> The same ion trapping explains why local anaesthetic can build up in an acidotic fetus during prolonged labour.<a class="cite" href="#ref-1">1</a></p></div>
+<div class="tile"><span class="n">Does not show</span><h3>Onset time</h3><p>A lower pKa is linked with a faster onset; lidocaine (pKa 7.8) starts faster than bupivacaine (pKa 8.1).<a class="cite" href="#ref-1">1</a> But block is also concentration-dependent, and lipid solubility and molecular size matter.<a class="cite" href="#ref-1">1</a> Chloroprocaine has the highest pKa in the table yet a fast onset, which pKa alone cannot explain.<a class="cite" href="#ref-1">1</a></p></div>
+<div class="tile"><span class="n">Does not show</span><h3>Dose, safety or toxicity</h3><p>The equation describes a chemical equilibrium. It does not tell you how much drug to give, how good a block will be, or whether a dose is safe. Doses are on the <a href="dose.html">dose calculator</a> and the block pages; toxicity is on <a href="last.html">managing local anaesthetic toxicity</a>.</p></div>
+</div></div></section>
+
+<section><div class="wrap"><p class="eyebrow">Check yourself</p><h2>Three quick questions</h2>
+<div class="grid g3" style="margin-top:22px">
+<details class="tile"><summary><b>At pH 7.4, which is more unionised: lidocaine or bupivacaine?</b></summary><p>Lidocaine, about 28% against about 17%, because its pKa is lower (7.8 against 8.1).<a class="cite" href="#ref-1">1</a> Check it on the lab.</p></details>
+<details class="tile"><summary><b>What is the unionised fraction when pH equals pKa?</b></summary><p>Half. At the pKa the two forms are present in equal amounts.<a class="cite" href="#ref-1">1</a></p></details>
+<details class="tile"><summary><b>A block into an infected area works poorly. Why might that be?</b></summary><p>The acidic tissue shifts the drug towards the ionised form, leaving less unionised drug to cross into the nerve.<a class="cite" href="#ref-1">1</a></p></details>
+</div>
+<p class="cta" style="margin-top:24px"><a class="btn y" href="pharmacodynamics.html">Read: local anaesthetic pharmacodynamics</a> <a class="btn" href="pharmacokinetics.html">Read: pharmacokinetics</a></p>
+</div></section>
+
+<section><div class="wrap doc" style="grid-template-columns:1fr"><article><section><h2>References</h2><ol class="refs"><li id="ref-1"><span>Taylor A, McLeod G. Basic pharmacology of local anaesthetics. BJA Educ 2020; 20: 34-41 (sections "Mechanism of action", "pKa", "Placental transfer"; Table 1). Corrigendum: BJA Educ 2020; 20: 140, which corrects Table 1 entries other than the pKa values. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1016/j.bjae.2019.10.002" rel="noopener">https://doi.org/10.1016/j.bjae.2019.10.002</a></span></li></ol></section></article></div></section>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js?v=58"></script>
+<script src="assets/i18n-text.js?v=92"></script>
+<script src="assets/content.js?v=101"></script>
+<script src="assets/pharmlab.js?v=1"></script>
+<script src="assets/site.js?v=93"></script>
+</body>
+</html>

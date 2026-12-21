@@ -126,7 +126,7 @@ a.tile:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
 .region h3{font-size:1.6rem}
 .region p{color:rgba(255,255,255,.88)}
 .r-upper{background:linear-gradient(140deg,#F0575C,#B4232A)} .r-lower{background:linear-gradient(140deg,#3B7BFF,#1741B8)} .r-chest{background:linear-gradient(140deg,#14B8A6,#0B6F64)}
-.r-abdo{background:linear-gradient(140deg,#F8A72A,#C26A06)} .r-axial{background:linear-gradient(140deg,#8B5CF6,#5521B5)} .r-head{background:linear-gradient(140deg,#0FB2DB,#0A6688)}  .r-paed{background:linear-gradient(140deg,#EC4899,#9D174D)} .r-obs{background:linear-gradient(140deg,#22C55E,#166534)}
+.r-trauma{background:linear-gradient(140deg,#EA580C,#9A3412)} .r-special{background:linear-gradient(140deg,#64748B,#334155)} .r-abdo{background:linear-gradient(140deg,#F8A72A,#C26A06)} .r-axial{background:linear-gradient(140deg,#8B5CF6,#5521B5)} .r-head{background:linear-gradient(140deg,#0FB2DB,#0A6688)}  .r-paed{background:linear-gradient(140deg,#EC4899,#9D174D)} .r-obs{background:linear-gradient(140deg,#22C55E,#166534)}
 .chip{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;display:inline-block;background:#EAF0FB;color:#23345A}
 .chip.live{background:#DDF7F3;color:#07695F} .chip.soon{background:#F1F3F8;color:var(--mute)}
 .chip.rct{background:#E3ECFF;color:#1741B8} .chip.sr{background:#EFE7FF;color:#5521B5} .chip.gl{background:#DDF7F3;color:#07695F} .chip.rev{background:#FFF3D6;color:#7A5200} .chip.obs{background:#EEF1F6;color:#3D4A66}

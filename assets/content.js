@@ -184,14 +184,16 @@ window.NORA = {
   /* ---------- BLOCK LIBRARY ----------
      page: the file name of the finished block page. Leave "" while in preparation. */
   regions: [
+    { id: "head",  name: "Head and neck", cls: "r-head", c: "#0891B2" },
     { id: "upper", name: "Upper limb", cls: "r-upper", c: "#E5484D" },
-    { id: "lower", name: "Lower limb", cls: "r-lower", c: "#2563EB" },
     { id: "chest", name: "Chest wall", cls: "r-chest", c: "#0E9F8E" },
     { id: "abdo",  name: "Abdomen",    cls: "r-abdo",  c: "#F59E0B" },
     { id: "axial", name: "Neuraxial",  cls: "r-axial", c: "#7C3AED" },
-    { id: "head",  name: "Head and neck", cls: "r-head", c: "#0891B2" },
+    { id: "lower", name: "Lower limb", cls: "r-lower", c: "#2563EB" },
     { id: "paed",  name: "Paediatric", cls: "r-paed", c: "#DB2777" },
-    { id: "obs",   name: "Pregnancy", cls: "r-obs", c: "#16A34A" }
+    { id: "obs",   name: "Pregnancy", cls: "r-obs", c: "#16A34A" },
+    { id: "trauma", name: "Regional anaesthesia for trauma", cls: "r-trauma", c: "#C2410C" },
+    { id: "special", name: "Regional anaesthesia for special circumstances", cls: "r-special", c: "#475569" }
   ],
   /* GUIDES: pages that compare or choose between blocks. Listed with the blocks of their region, not counted as blocks. */
   guides: [

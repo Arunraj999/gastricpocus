@@ -22,6 +22,7 @@ window.NORA_I18N = {
     "nav.practice": ["Safety","Sécurité","Seguridad","Sicherheit","Sicurezza","Güvenlik","Säkerhet","பாதுகாப்பு","Segurança","السلامة"],
     "nav.surgery": ["Surgery","Chirurgie","Cirugía","Operationen","Chirurgia","Cerrahi","Kirurgi","அறுவை சிகிச்சை","Cirurgia","الجراحة"],
     "nav.about": ["About","À propos","Acerca de","Über uns","Chi siamo","Hakkında","Om oss","எங்களைப் பற்றி","Sobre","من نحن"],
+    "nav.safety": ["Safety, Ethics & Law","Sécurité, éthique et droit","Seguridad, ética y derecho","Sicherheit, Ethik und Recht","Sicurezza, etica e diritto","Güvenlik, etik ve hukuk","Säkerhet, etik och juridik","பாதுகாப்பு, நெறிமுறை மற்றும் சட்டம்","Segurança, ética e direito","السلامة والأخلاقيات والقانون"],
     "nav.basics": ["Basics","Bases","Fundamentos","Grundlagen","Basi","Temel bilgiler","Grunder","அடிப்படைகள்","Fundamentos","الأساسيات"],
     "nav.awake": ["Awake surgery","Chirurgie éveillée","Cirugía despierto","Wach-Operationen","Chirurgia da svegli","Uyanık cerrahi","Vaken kirurgi","விழிப்புநிலை அறுவை","Paciente acordado","الجراحة في حالة اليقظة"],
     "nav.resources": ["Resources","Ressources","Recursos","Ressourcen","Risorse","Kaynaklar","Resurser","வளங்கள்","Recursos","الموارد"],
