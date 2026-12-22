@@ -3,7 +3,7 @@
    The numbers come from assets/stimmodel.js (pure functions, tested). Every dial value is a synthetic bench value.
    Rules kept here: nothing is called safe, no current is turned into a distance, no twitch strength is predicted,
    the electrical model and the biological illustration stay apart. Citation numbers come from the mounting page. */
-import { DEFAULTS, LIMITS, WIDTHS, FREQS, LOADS, stimModel, sdThreshold, PREP, CONTEXTS, conceptResponse, fmt } from './stimmodel.js';
+import { DEFAULTS, LIMITS, WIDTHS, FREQS, LOADS, stimModel, sdThreshold, PREP, CONTEXTS, POSITIONS, conceptResponse, fmt } from './stimmodel.js?v=2';
 
 const CSS = `
 .sb{background:#0b1020;border:1px solid #26304d;border-radius:18px;padding:20px;color:#e9eefb;font-size:15px;line-height:1.5;container-type:inline-size}
@@ -13,15 +13,18 @@ const CSS = `
 .sb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sb-card{background:#121a30;border:1px solid #26304d;border-radius:14px;padding:14px;min-width:0}.sb-wide{grid-column:1/-1}
 @container (max-width:820px){.sb-grid{grid-template-columns:1fr}}
 @media (max-width:520px){.sb{padding:12px}.sb-card{padding:10px}.sb-house{padding:10px}}
-.sb-house{background:linear-gradient(#2c313b,#1b1e25);border:1px solid #3a404d;border-radius:14px;padding:14px;box-shadow:inset 0 1px 0 #ffffff14}
-.sb-lcd{background:#0b1711;border:1px solid #23402f;border-radius:8px;padding:10px 12px;font:600 14px/1.5 ui-monospace,Menlo,monospace;color:#b9f5c8;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
-.sb-lcd b{font-size:20px;color:#e6ffee}.sb-lcd small{display:block;font-size:10.5px;letter-spacing:.08em;color:#7fbf95;text-transform:uppercase}
-.sb-lcd .sb-stat{grid-column:1/-1;border-top:1px solid #23402f;margin-top:6px;padding-top:6px;font-size:12.5px}
-.sb-lcd .sb-warn{color:#ffc857}.sb-lcd .sb-fault{color:#ff9db0}.sb-sim{grid-column:1/-1;font-size:10.5px;letter-spacing:.14em;color:#7fbf95}
+.sb-house{background:#0e1528;border:1px solid #2b3658;border-radius:14px;padding:14px}
+.sb-dev{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@container (max-width:820px){.sb-dev{grid-template-columns:1fr}.sb-bands{grid-template-columns:1fr!important}}
+.sb-guide{margin-top:16px}.sb-guide h4{margin-bottom:6px}.sb-now{font-size:14.5px}.sb-close{color:#ff9db0;margin-left:4px}
+.sb-bands{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.sb-band{background:#0e1528;border:1px solid #2b3658;border-radius:12px;padding:10px 12px;opacity:.74}.sb-band b{display:block;color:#fff;margin-bottom:4px}.sb-band p{font-size:13.5px;margin:0;color:#c9d3ea}
+.sb-band.on{opacity:1;border-color:#f2c14e;box-shadow:0 0 0 1px #f2c14e inset}.sb-band.warn.on{border-color:#ff7f96;box-shadow:0 0 0 1px #ff7f96 inset;background:#2a1018}
+.sb-lcd{background:#0a0f1e;border:1px solid #2b3658;border-radius:8px;padding:10px 12px;font:600 14px/1.5 ui-monospace,Menlo,monospace;color:#dfe6f7;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.sb-lcd b{font-size:20px;color:#fff}.sb-lcd small{display:block;font-size:10.5px;letter-spacing:.08em;color:#9fb0d6;text-transform:uppercase}
+.sb-lcd .sb-stat{grid-column:1/-1;border-top:1px solid #2b3658;margin-top:6px;padding-top:6px;font-size:12.5px}
+.sb-lcd .sb-warn{color:#ffc857}.sb-lcd .sb-fault{color:#ff9db0}.sb-sim{grid-column:1/-1;font-size:10.5px;letter-spacing:.14em;color:#9fb0d6}
 .sb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.sb-lab{flex:0 0 100%;font-size:12px;color:#c5cce0;letter-spacing:.04em}
-.sb-knob{width:64px;height:64px;border-radius:50%;flex:none;background:repeating-conic-gradient(#565d6b 0 6deg,#30353f 6deg 12deg);border:2px solid #14161b;position:relative;box-shadow:0 2px 6px #0008}
-.sb-knob::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a606c,#24272e)}
-.sb-knob i{position:absolute;left:50%;top:6px;width:3px;height:16px;margin-left:-1.5px;background:#f2c14e;border-radius:2px}
 .sb input[type=range]{flex:1 1 150px;min-width:120px;accent-color:#f2c14e;height:28px}
 .sb button{font-weight:600;font-size:13px;line-height:1.2;font-family:inherit;color:#e9eefb;background:#232b42;border:1px solid #3a4566;border-radius:9px;padding:9px 11px;cursor:pointer;min-height:38px}
 .sb button:hover{border-color:#8fa3d8}.sb button:focus-visible,.sb input:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
@@ -79,8 +82,8 @@ export function mountStimBench(host, { refs = {} } = {}) {
   const r = (...ns) => ns.map(n => (refs[n] ? `<a class="cite" href="#ref-${refs[n]}">${refs[n]}</a>` : '')).join('');
   const cite = s => s.replace(/\{([\w,]+)\}/g, (_, a) => r(...a.split(',')));
   const still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const S = { ...DEFAULTS, run: false, ctx: 'motor', path: 'tib', inv: -1, fact: 0, pond: 0, assume: false };
-  let m = stimModel(S), resp = conceptResponse(S, m, S.ctx);
+  const S = { ...DEFAULTS, run: false, ctx: 'motor', path: 'tib', inv: -1, fact: 0, pond: 0, assume: false, pos: 'near' };
+  const posMul = () => (POSITIONS[S.pos] || POSITIONS.near).mul; let m = stimModel(S), resp = conceptResponse(S, m, S.ctx, posMul());
   const keys = (name, list, f) => list.map(v => `<button type="button" data-k="${name}" data-v="${v}">${f(v)}</button>`).join('');
 
   host.innerHTML = `<div class="sb">
@@ -88,7 +91,8 @@ export function mountStimBench(host, { refs = {} } = {}) {
   <p class="sb-sub">What did the instrument deliver, and what does the response establish? Turn the dials and watch four views of the same pulse.</p>
   <span class="sb-tag">Simulation · bench values, not patient settings</span>
   <div class="sb-grid">
-    <div class="sb-card"><h4>1 · Front panel</h4>
+    <div class="sb-card sb-wide"><h4>1 · The stimulator</h4>
+      <div class="sb-dev"><div data-o="dev3d"></div>
       <div class="sb-house">
         <div class="sb-lcd" aria-live="off">
           <span class="sb-sim">SIMULATION</span>
@@ -97,8 +101,7 @@ export function mountStimBench(host, { refs = {} } = {}) {
           <span><small>Test load</small><span data-o="load"></span></span><span><small>Charge per pulse</small><span data-o="q"></span></span>
           <span class="sb-stat" data-o="stat"></span>
         </div>
-        <div class="sb-row" data-g="iSet"><span class="sb-lab" id="sb-l-i">Set current (mA): turn the knob with the slider or the minus and plus keys</span>
-          <div class="sb-knob" aria-hidden="true"><i></i></div>
+        <div class="sb-row" data-g="iSet"><span class="sb-lab" id="sb-l-i">Set current (mA): drag the dial on the model, or use the slider and the minus and plus keys</span>
           <button type="button" data-step="-0.05" aria-label="Current down 0.05 milliamp">−</button>
           <input type="range" min="0" max="5" step="0.05" aria-labelledby="sb-l-i" data-o="range">
           <button type="button" data-step="0.05" aria-label="Current up 0.05 milliamp">+</button></div>
@@ -106,8 +109,11 @@ export function mountStimBench(host, { refs = {} } = {}) {
         <div class="sb-row" data-g="freq"><span class="sb-lab">Repetition rate (Hz)</span>${keys('freq', FREQS, v => v)}</div>
         <div class="sb-row" data-g="load"><span class="sb-lab">Test load (kΩ): a plain resistor</span>${keys('load', LOADS, v => v / 1e3)}</div>
         <div class="sb-row" data-g="pad"><span class="sb-lab">Return pad</span><button type="button" data-a="pad" aria-pressed="true">Pad connected</button></div>
-        <div class="sb-row"><button type="button" data-a="run">Start</button><button type="button" data-a="one">Single pulse</button><button type="button" data-a="reset">Reset</button><span class="sb-lab" data-o="still" hidden>Motion is reduced on this device. Use Single pulse.</span></div>
-      </div>
+        <div class="sb-row"><button type="button" data-a="run">Start</button><button type="button" data-a="one">Single pulse</button><button type="button" data-a="reset">Reset</button><span class="sb-lab" data-o="still" hidden>Motion is reduced on this device. Use Single pulse. The start key on the model also gives a single pulse.</span></div>
+        <div class="sb-row" data-g="pos"><span class="sb-lab">Needle tip in the model (illustrative)</span>${Object.values(POSITIONS).map(q => `<button type="button" data-k="pos" data-v="${q.id}">${q.label}</button>`).join('')}</div>
+        <p class="sb-note">${cite('Illustrative only. In this model, touching the nerve always lowers the threshold. In people it may not: with the needle seen on the nerve, a motor response at 0.5 mA or less was present in 74.5%, not in all,{14} and in volunteers thresholds on the nerve ranged up to 4.5 mA.{17} Try Touching the nerve with the context set to Nerve with a neuropathy, or to Neuromuscular blocking drug given: the twitch at 0.2 mA goes.')}</p>
+      </div></div>
+      <div class="sb-guide" data-o="guide"></div>
       <p class="sb-note">The model: a rectangular pulse from an ideal current source with a 10 V limit, into a resistor. Tissue is more complex than a resistor, and its impedance depends on frequency. Modern stimulators are designed to hold the current steady as impedance varies.${r(4)}</p>
     </div>
     <div class="sb-card"><h4>2 · Oscilloscope</h4>
@@ -144,8 +150,8 @@ export function mountStimBench(host, { refs = {} } = {}) {
     <div class="sb-card"><h4>4 · Tissue and response</h4>
       <svg viewBox="0 0 360 132" role="img" aria-label="One model motor axon: stimulation near the tip, an action potential travelling along the axon, then the muscle">
         <defs><linearGradient id="sb-mus" x1="0" x2="1"><stop offset="0" stop-color="#8e3b34"/><stop offset=".5" stop-color="#b5524a"/><stop offset="1" stop-color="#8e3b34"/></linearGradient></defs>
-        <circle data-o="halo" cx="94" cy="52" r="17" fill="#ffe08a" opacity="0"/>
-        <path d="M70 12 L88 39" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/><path d="M88 39 L91 44" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+        <g data-o="ndl"><circle data-o="halo" cx="94" cy="52" r="17" fill="#ffe08a" opacity="0"/>
+        <path d="M70 12 L88 39" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/><path d="M88 39 L91 44" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/></g>
         <path d="M60 64 C110 52 170 78 250 64" fill="none" stroke="#f3e3b8" stroke-width="7" stroke-linecap="round" stroke-dasharray="26 4"/>
         <path d="M60 64 C110 52 170 78 250 64" fill="none" stroke="#c9b27a" stroke-width="2"/>
         <circle data-o="dot" cx="94" cy="60" r="6" fill="#7fd6ff" opacity="0"/>
@@ -191,8 +197,20 @@ export function mountStimBench(host, { refs = {} } = {}) {
   <span class="sb-sr" aria-live="polite" data-o="sr"></span></div>`;
 
   const $ = k => host.querySelector(`[data-o="${k}"]`), root = host.querySelector('.sb');
-  const knob = host.querySelector('.sb-knob'), runBtn = host.querySelector('[data-a="run"]'), padBtn = host.querySelector('[data-a="pad"]');
-  let pulseAt = -1e9, tRun = 0, nextPulse = 0, last = 0, lastFault = null, stillTimer = 0, lastResp = '';
+  const runBtn = host.querySelector('[data-a="run"]'), padBtn = host.querySelector('[data-a="pad"]');
+  let pulseAt = -1e9, tRun = 0, nextPulse = 0, last = 0, lastFault = null, stillTimer = 0, lastResp = '', dev = null, lastGuide = '', wasClose = false;
+  const NDL = { far: 'translate(-10 -12)', near: 'translate(0 0)', touch: 'translate(1 11)' };
+  const BANDS = [
+    ['0.2 mA or less', 'A twitch that is still present here is a warning sign: the tip may be touching the nerve or inside it.{25,27} In one study of 39 patients it was never seen with the tip outside the nerve.{27} One review advises repositioning the needle if a twitch is seen at 0.2 mA, and notes that injury may already have happened.{16} A UK education review lists a current set at 0.2 mA, with no twitch expected.{33}'],
+    ['Above 0.2 and up to 0.5 mA', 'One review says most authors suggest a twitch in this range as the end point, at a 0.1 ms pulse.{16} In the same study of 39 patients, a twitch in this range could not rule out a tip inside the nerve.{27}'],
+    ['Above 0.5 mA', 'A twitch that needs this much does not rule out contact. In volunteers, thresholds with the needle on the nerve ranged up to 4.5 mA.{17} In pigs, a response above 0.5 mA may not exclude a tip inside the nerve.{26}']
+  ];
+  function guideHtml(band, close, open, lim) {
+    const now = open ? 'No current flows, so there is nothing to read.' : `Set to <b>${fmt.mA(S.iSet)}</b> at ${fmt.ms(S.width)}.${lim ? ` Delivered <b>${fmt.mA(m.iDel)}</b>: the band below follows the delivered current.` : ''} Model: <b>${resp.moves ? 'twitch present' : resp.fires ? 'the axon fires, but no muscle moves' : 'no twitch'}</b>.`;
+    return `<h4>The minimum current: what a twitch means at each level</h4><p class="sb-now">${now}${close ? ' <strong class="sb-close">Twitch at 0.2 mA or less: the tip may be touching the nerve or inside it.</strong>' : ''}</p>
+      <div class="sb-bands">${BANDS.map((b, i) => `<div class="sb-band${i === band && !open ? ' on' : ''}${i === 0 ? ' warn' : ''}"><b>${b[0]}</b><p>${cite(b[1])}</p></div>`).join('')}</div>
+      <p class="sb-note">${Math.abs(S.width - 0.1e-3) > 1e-9 ? 'The review\'s range is quoted for a 0.1 ms pulse.' + r(16) + ' Pulse duration changes the threshold: in volunteers, the threshold at 0.1 ms was on average 1.82 times that at 0.3 ms.' + r(5) + ' ' : ''}A missing twitch does not exclude contact or a tip inside the nerve.${r(14, 15)} No single current proves a safe site for injection.${r(16, 1)} In this model the threshold falls as the tip nears the nerve. In tissue the relation changes with the surroundings and the equipment,${r(1, 4)} so a current cannot be read back as a distance.${r(1)}</p>`;
+  }
   if (still) { runBtn.disabled = true; $('still').hidden = false; }
 
   function fit(cv, h) {
@@ -249,14 +267,14 @@ export function mountStimBench(host, { refs = {} } = {}) {
   }
 
   function paint() {
-    m = stimModel(S); resp = conceptResponse(S, m, S.ctx);
+    m = stimModel(S); resp = conceptResponse(S, m, S.ctx, posMul());
     const open = m.valid && m.open, lim = m.valid && m.limited;
     $('iset').textContent = fmt.mA(S.iSet); $('idel').textContent = m.valid ? fmt.mA(m.iDel) : '—';
     $('w').textContent = `${fmt.ms(S.width)} (${fmt.us(S.width)})`; $('f').textContent = fmt.Hz(S.freq);
     $('load').textContent = S.pad ? fmt.kOhm(S.load) : 'pad off'; $('q').textContent = m.valid ? fmt.uC(m.charge) : '—';
     const st = $('stat'); st.className = 'sb-stat' + (open ? ' sb-fault' : lim ? ' sb-warn' : '');
     st.textContent = open ? 'OPEN CIRCUIT · no current flows' : lim ? 'VOLTAGE LIMIT · delivered current is below the set current' : 'Circuit complete · delivered current equals set current';
-    $('range').value = String(S.iSet * 1e3); knob.style.transform = `rotate(${-135 + (S.iSet / LIMITS.iSet[1]) * 270}deg)`;
+    $('range').value = String(S.iSet * 1e3);
     host.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(String(S[b.dataset.k]) === b.dataset.v)));
     padBtn.setAttribute('aria-pressed', String(S.pad)); padBtn.textContent = S.pad ? 'Pad connected' : 'Pad off';
     runBtn.textContent = S.run ? 'Pause' : 'Start'; $('mus').setAttribute('opacity', S.ctx === 'sensory' ? '0.22' : '1'); $('musl').textContent = S.ctx === 'sensory' ? 'no muscle connected' : 'muscle'; $('range').setAttribute('aria-valuetext', fmt.mA(S.iSet));
@@ -274,6 +292,11 @@ export function mountStimBench(host, { refs = {} } = {}) {
       if (box.dataset.i !== String(S.inv)) { box.dataset.i = String(S.inv); box.innerHTML = `<div class="sb-q"><p>${v.todo}</p><p><strong>${v.q}</strong></p><button type="button" data-a="ans" aria-expanded="false" aria-controls="sb-ans">Show the answer</button><div class="sb-ans" id="sb-ans" hidden>${cite(v.a)}</div></div>`; } }
     else { box.innerHTML = ''; box.dataset.i = ''; }
     $('fact').innerHTML = cite(FACTS[S.fact % FACTS.length]); $('pond').textContent = PONDER[S.pond % PONDER.length];
+    const iB = m.valid ? m.iDel : S.iSet, band = iB <= 0.2e-3 + 1e-9 ? 0 : iB <= 0.5e-3 + 1e-9 ? 1 : 2, close = resp.moves && m.valid && m.iDel <= 0.2e-3 + 1e-9, gk = [band, resp.moves, resp.fires, close, S.width, S.iSet, iB, open, lim].join('|');
+    if (gk !== lastGuide) { lastGuide = gk; $('guide').innerHTML = guideHtml(band, close, open, lim); }
+    if (close && !wasClose) $('sr').textContent = 'Twitch at 0.2 milliamp or less: the tip may be touching the nerve or inside it.'; wasClose = close;
+    $('ndl').setAttribute('transform', NDL[S.pos] || NDL.near);
+    if (dev) dev.update({ iSet: S.iSet, iDel: m.valid ? m.iDel : 0, width: S.width, freq: S.freq, load: S.load, pad: S.pad, open, limited: lim, run: S.run, charge: m.valid ? m.charge : 0 });
     drawScope(); drawSD(); if (still || !S.run) pose(performance.now());
   }
 
@@ -287,7 +310,7 @@ export function mountStimBench(host, { refs = {} } = {}) {
     const c = hold ? (resp.moves ? 1 : 0) : resp.moves ? tri(ph, 140, 235) : 0, mus = $('mus');
     mus.setAttribute('rx', String(44 - 8 * c)); mus.setAttribute('ry', String(19 + 6 * c));
   }
-  function pulse(ts) { pulseAt = ts; if (still) { pose(ts, true); clearTimeout(stillTimer); stillTimer = setTimeout(() => { pulseAt = -1e9; pose(performance.now()); }, 1600); } }
+  function pulse(ts) { pulseAt = ts; if (dev) dev.pulse(); if (still) { pose(ts, true); clearTimeout(stillTimer); stillTimer = setTimeout(() => { pulseAt = -1e9; pose(performance.now()); }, 1600); } }
   function loop(ts) {
     requestAnimationFrame(loop); const dt = Math.min(0.1, (ts - last) / 1000 || 0); last = ts;
     if (S.run && m.valid) { tRun += dt; if (tRun >= nextPulse) { pulse(ts); nextPulse += m.period; if (nextPulse < tRun) nextPulse = tRun + m.period; } drawScope(); }
@@ -296,20 +319,28 @@ export function mountStimBench(host, { refs = {} } = {}) {
 
   host.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !host.contains(b)) return; const d = b.dataset;
-    if (d.k) { S[d.k] = d.k === 'ctx' || d.k === 'path' ? d.v : +d.v; if (d.k === 'freq') nextPulse = tRun; }
+    if (d.k) { S[d.k] = d.k === 'ctx' || d.k === 'path' || d.k === 'pos' ? d.v : +d.v; if (d.k === 'freq') nextPulse = tRun; }
     else if (d.step) S.iSet = Math.min(LIMITS.iSet[1], Math.max(0, Math.round((S.iSet + +d.step * 1e-3) * 2e4) / 2e4));
-    else if (d.inv) { const i = +d.inv; Object.assign(S, DEFAULTS, { inv: S.inv === i ? -1 : i, ctx: 'motor' }); }
+    else if (d.inv) { const i = +d.inv; Object.assign(S, DEFAULTS, { inv: S.inv === i ? -1 : i, ctx: 'motor', pos: 'near' }); }
     else if (d.a === 'pad') S.pad = !S.pad;
     else if (d.a === 'run') { S.run = !S.run && !still; tRun = 0; nextPulse = 0; }
     else if (d.a === 'one') pulse(performance.now());
-    else if (d.a === 'reset') { Object.assign(S, DEFAULTS, { run: false, ctx: 'motor', path: 'tib', inv: -1 }); tRun = 0; }
+    else if (d.a === 'reset') { Object.assign(S, DEFAULTS, { run: false, ctx: 'motor', path: 'tib', inv: -1, pos: 'near' }); tRun = 0; }
     else if (d.a === 'fact') S.fact++;
     else if (d.a === 'pond') S.pond++;
-    else if (d.a === 'assume' || d.a === 'two' || d.a === 'ans') { const t = d.a === 'ans' ? b.nextElementSibling : $(d.a), show = t.hidden; t.hidden = !show; b.setAttribute('aria-expanded', String(show)); if (d.a !== 'ans') b.textContent = d.a === 'assume' ? (show ? 'Hide the assumptions' : 'Show the assumptions') : (show ? 'Hide the two contexts' : 'Reveal the two contexts'); if (d.a === 'two' && show) { Object.assign(S, DEFAULTS, { iSet: 0.5e-3, width: 0.1e-3, ctx: 'motor', run: false }); paint(); } return; }
-    paint(); if (d.step) $('sr').textContent = `Set ${fmt.mA(S.iSet)}, delivered ${m.valid ? fmt.mA(m.iDel) : 'none'}.`;
+    else if (d.a === 'assume' || d.a === 'two' || d.a === 'ans') { const t = d.a === 'ans' ? b.nextElementSibling : $(d.a), show = t.hidden; t.hidden = !show; b.setAttribute('aria-expanded', String(show)); if (d.a !== 'ans') b.textContent = d.a === 'assume' ? (show ? 'Hide the assumptions' : 'Show the assumptions') : (show ? 'Hide the two contexts' : 'Reveal the two contexts'); if (d.a === 'two' && show) { Object.assign(S, DEFAULTS, { iSet: 0.5e-3, width: 0.1e-3, ctx: 'motor', run: false, pos: 'near' }); paint(); } return; }
+    paint(); if (d.step) $('sr').textContent = `Set ${fmt.mA(S.iSet)}, delivered ${m.valid ? fmt.mA(m.iDel) : 'none'}.` + (wasClose ? ' Twitch at 0.2 milliamp or less: the tip may be touching the nerve or inside it.' : '');
   });
   $('range').addEventListener('input', e => { S.iSet = +e.target.value * 1e-3; paint(); });
   if (window.ResizeObserver) new ResizeObserver(() => { drawScope(); drawSD(); }).observe(root);
   paint(); if (!still) requestAnimationFrame(loop);
-  return { state: S, model: () => m, response: () => resp, paint, pulse: () => pulse(performance.now()), set(k, v) { S[k] = v; paint(); } };
+  /* the rotatable 3D stimulator; the controls beside it stay the keyboard and screen-reader path */
+  const nextKey = name => { const bs = [...host.querySelectorAll(`[data-k="${name}"]`)], i = bs.findIndex(b => b.getAttribute('aria-pressed') === 'true'); bs[(i + 1) % bs.length].click(); };
+  const no3d = () => { const box = host.querySelector('.sb-dev'), lab = host.querySelector('#sb-l-i'); if (box) box.style.gridTemplateColumns = '1fr'; if ($('dev3d')) $('dev3d').hidden = true; if (lab) lab.textContent = 'Set current (mA): use the slider or the minus and plus keys'; };
+  import('./stim3d.js?v=2').then(mod => {
+    dev = mod.mountStim3D($('dev3d'), { reduced: still, onCurrent: mA => { S.iSet = mA * 1e-3; paint(); },
+      onKey: k => { if (k === 'width' || k === 'freq') nextKey(k); else if (k === 'run') (still ? host.querySelector('[data-a="one"]') : runBtn).click(); else if (k === 'one') host.querySelector('[data-a="one"]').click(); else if (k === 'pad') padBtn.click(); } });
+    if (dev) paint(); else no3d();
+  }).catch(no3d);
+  return { dev: () => dev, state: S, model: () => m, response: () => resp, paint, pulse: () => pulse(performance.now()), set(k, v) { S[k] = v; paint(); } };
 }

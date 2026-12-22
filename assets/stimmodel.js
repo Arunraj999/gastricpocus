@@ -52,10 +52,18 @@ export const CONTEXTS = Object.freeze({
   nmb: { id: 'nmb', label: 'Neuromuscular blocking drug given', thr: 1, axon: true, muscle: false }
 });
 
-export function conceptResponse(s, m, ctxId = 'motor') {
+/* Illustrative tip positions for the bench: the threshold falls as the tip nears the nerve.
+   Pre-authored multipliers on the model threshold, not patient values; 'near' leaves every earlier fixture unchanged. */
+export const POSITIONS = Object.freeze({
+  far: { id: 'far', label: 'Well away', mul: 3 },
+  near: { id: 'near', label: 'Close', mul: 1 },
+  touch: { id: 'touch', label: 'Touching the nerve', mul: 0.25 }
+});
+
+export function conceptResponse(s, m, ctxId = 'motor', posMul = 1) {
   const c = CONTEXTS[ctxId] || CONTEXTS.motor;
   if (!m || !m.valid) return { fires: false, moves: false, thr: NaN, x: NaN, y: NaN, yThr: NaN, ctx: c };
-  const x = s.width / PREP.chronaxie, yThr = sdThreshold(x) * c.thr, thr = PREP.rheobase * yThr, y = m.iDel / PREP.rheobase;
+  const x = s.width / PREP.chronaxie, yThr = sdThreshold(x) * c.thr * (Number.isFinite(posMul) && posMul > 0 ? posMul : 1), thr = PREP.rheobase * yThr, y = m.iDel / PREP.rheobase;
   const fires = c.axon && m.iDel >= thr && m.iDel > 0;
   return { fires, moves: fires && c.muscle, thr, x, y, yThr, ctx: c };
 }
