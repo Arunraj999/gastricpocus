@@ -23,7 +23,7 @@ const CSS = `
 .sb-knob::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a606c,#24272e)}
 .sb-knob i{position:absolute;left:50%;top:6px;width:3px;height:16px;margin-left:-1.5px;background:#f2c14e;border-radius:2px}
 .sb input[type=range]{flex:1 1 150px;min-width:120px;accent-color:#f2c14e;height:28px}
-.sb button{font:600 13px/1.2 inherit;color:#e9eefb;background:#232b42;border:1px solid #3a4566;border-radius:9px;padding:9px 11px;cursor:pointer;min-height:38px}
+.sb button{font-weight:600;font-size:13px;line-height:1.2;font-family:inherit;color:#e9eefb;background:#232b42;border:1px solid #3a4566;border-radius:9px;padding:9px 11px;cursor:pointer;min-height:38px}
 .sb button:hover{border-color:#8fa3d8}.sb button:focus-visible,.sb input:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
 .sb button[aria-pressed=true]{background:#f2c14e;color:#1b1503;border-color:#f2c14e}.sb button:disabled{opacity:.45;cursor:not-allowed}
 .sb-hot{outline:2px dashed #f2c14e;outline-offset:6px;border-radius:10px}
