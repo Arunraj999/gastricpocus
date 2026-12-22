@@ -46,6 +46,15 @@
 <p class="note">Doses are not on this page. They live on the <a href="dose.html">dose calculator</a> and on each block page. Absorption, distribution and clearance are on <a href="pharmacokinetics.html">local anaesthetic pharmacokinetics</a>. Treatment of toxicity is on <a href="last.html">managing local anaesthetic toxicity</a>.</p></div>
 </div></div></section>
 
+<section class="band ink" id="charts"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>See it first</p><h2>Two charts to play with</h2><p class="lede">Drag the pH. Tap a drug. The chapters below explain what you see.</p></div>
+<div id="la-ion" style="margin-top:18px"><p class="note" style="color:#C9D5EE">A moving chart of the un-ionised share of each drug against pH loads here. The same figures are worked in chapter 3 below.</p></div>
+<div id="la-prop" style="margin-top:22px"><p class="note" style="color:#C9D5EE">A chart of protein binding against lipid solubility for the six drugs loads here. The same values are in the drug comparison table below.</p></div>
+</div></section>
+<script type="module">import { mountIonChart, mountPropChart } from './assets/lacharts.js?v=1';
+mountIonChart(document.getElementById('la-ion'), { refs: { taylor: 1, becker: 2 } });
+mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 2, strichartz: 3, dose: [10, 23], lido: 2, prilo: 19, chlo: 18, bupi: [1, 7], levo: 21, ropi: [20, 13], ester: 13 } });</script>
+
 <section><div class="wrap">
 <div class="head"><p class="eyebrow"><span class="dot"></span>Part 1 &middot; Core</p><h2>The eight core chapters</h2></div>
 <div class="grid g2" style="align-items:start">

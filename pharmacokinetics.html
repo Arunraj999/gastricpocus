@@ -45,6 +45,10 @@
 
 <section id="ch1"><h2>1. Concepts and units</h2>
 <p>Pharmacokinetics (PK) describes the time course of a drug in the body. For a nerve block the drug starts outside the circulation, so the plasma curve first rises as drug is absorbed, then falls as it is distributed and cleared.<a class="cite" href="#ref-16">16</a><a class="cite" href="#ref-3">3</a></p>
+<div id="la-pk" style="margin:18px 0 22px"><p class="note">A moving concentration&ndash;time curve loads here. It shows the peak (Cmax), the time to peak (Tmax) and the area under the curve, and lets you change uptake and clearance.</p></div>
+<script type="module">import { mountPkCurve } from './assets/lacharts.js?v=1';
+mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 3], peak: 4, units: 16, free: [4, 5, 8], adr: 12, adrvar: [8, 9], half: [16, 25], model: [16, 26], factors: [3, 1] } });</script>
+
 <ul>
 <li><b>Dose (mass)</b> is the amount injected, in mg. <b>Concentration</b> of the solution is in % or mg/mL; 0.5% means 5 mg/mL. <b>Volume</b> is mL. Mass = concentration × volume.</li>
 <li><b>Plasma concentration</b> is reported as µg/mL, mg/L or ng/mL. 1 µg/mL equals 1 mg/L, which equals 1000 ng/mL.<a class="cite" href="#ref-16">16</a></li>
