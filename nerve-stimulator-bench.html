@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nerve Stimulator Bench · NORA²</title>
+<meta name="description" content="An interactive nerve stimulator bench for regional anaesthesia teaching: set current against delivered current, pulse duration, frequency, load and circuit faults, a strength-duration chart, and what a twitch can and cannot establish.">
+<meta name="theme-color" content="#0A1B3D">
+<meta property="og:title" content="Nerve Stimulator Bench · NORA²">
+<meta property="og:description" content="An interactive nerve stimulator bench for regional anaesthesia teaching: set current against delivered current, pulse duration, frequency, load and circuit faults, a strength-duration chart, and what a twitch can and cannot establish.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/brand/nora2-logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=102">
+
+<script data-goatcounter="https://regionalanesthesia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-page="basics">
+<div id="site-header"></div>
+<main>
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / <a href="ultrasound-physics.html">Basics</a> / Physics and equipment / Nerve stimulator bench</p><h1>Nerve stimulator bench</h1><p class="lede">Turn the dials of a model nerve stimulator. See what the instrument delivers, what the pulse looks like, and what a twitch can and cannot tell you.</p>
+<p class="langnote" style="border-radius:12px;text-align:left;padding:10px 14px;margin:10px 0 0"><b>Clinical draft: approval and review by Dr Arun Mohanraj needed.</b> Draft awaiting clinical sign-off.</p></div></div>
+
+<section id="bench" class="band ink"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Interactive</p><h2>The bench</h2><p class="lede">Simulation. Every value on the bench is a teaching value, not a patient setting.</p></div>
+<div id="stim-bench"><noscript><p class="note" style="color:#C9D5EE">The bench is interactive. Turn on JavaScript to use it. The text below covers the same ground.</p></noscript></div>
+<p class="note" style="margin-top:14px;color:#C9D5EE">Sources for the bench. Instrument and electricity:<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-6">6</a><a class="cite" href="#ref-7">7</a><a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-10">10</a> Strength and duration:<a class="cite" href="#ref-22">22</a><a class="cite" href="#ref-23">23</a><a class="cite" href="#ref-24">24</a> Responses and their limits:<a class="cite" href="#ref-11">11</a><a class="cite" href="#ref-12">12</a><a class="cite" href="#ref-14">14</a><a class="cite" href="#ref-15">15</a><a class="cite" href="#ref-16">16</a><a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-19">19</a><a class="cite" href="#ref-20">20</a><a class="cite" href="#ref-25">25</a><a class="cite" href="#ref-28">28</a></p>
+</div></section>
+<section style="padding:26px 0 0"><div class="wrap"><p class="note">Related pages: <a href="nerve-injury-prevention.html">Guarding the nerve: what each safeguard can and cannot show</a> &middot; <a href="nerve-stimulator.html">Nerve stimulation</a> &middot; <a href="complications.html">Complications</a> &middot; <a href="nerve-anatomy.html">Inside the sciatic nerve</a></p></div></section>
+<script type="module">import { mountStimBench } from './assets/stimbench.js?v=1'; var host = document.getElementById('stim-bench'); if (host) mountStimBench(host, { refs: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34 } });</script>
+
+<section><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Part 1 &middot; Core</p><h2>What did the instrument deliver, and what does the response show?</h2>
+<p class="lede">A nerve stimulator sends short pulses of current through tissue. A twitch shows that a motor axon fired. It does not show where the needle tip is.</p></div>
+<div class="grid g3" style="align-items:start">
+
+<div class="tile"><span class="n">01</span><h3>What the box does</h3>
+<ul>
+<li>Current passes between the bare needle tip and a skin electrode. A nearby motor axon may fire, and its muscle twitches.<a class="cite" href="#ref-1">1</a></li>
+<li>Its role has changed. It is now an adjunct to ultrasound and a monitor for needle-nerve contact.<a class="cite" href="#ref-2">2</a></li>
+<li>In a meta-analysis of 23 trials, adding stimulation to ultrasound did not change the rate of rescue analgesia or anaesthesia (relative risk 1.07, 95% CI 0.54 to 2.10).<a class="cite" href="#ref-3">3</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">02</span><h3>Constant current</h3>
+<ul>
+<li>Tissue impedance varies with tissue type. Tissue with more lipid has a higher impedance.<a class="cite" href="#ref-4">4</a></li>
+<li>Modern stimulators are built to hold the current constant while the impedance changes.<a class="cite" href="#ref-4">4</a></li>
+<li>In 29 volunteers, mean impedance at the needle was 21.1 kΩ in the axilla and 36.6 kΩ at the elbow. The current threshold was higher where impedance was lower.<a class="cite" href="#ref-5">5</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">03</span><h3>Set current and delivered current</h3>
+<ul>
+<li>To hold the current, the box raises its voltage. Every box has a top voltage. Fifteen stimulators on a bench ranged from 7.4 to 336 V.<a class="cite" href="#ref-6">6</a></li>
+<li>All were accurate at 1.0 mA or more into a 1 or 2 kΩ load. At 0.1 mA the median error was 10.4%, with a wide range.<a class="cite" href="#ref-6">6</a></li>
+<li>The pulse shape became distorted as the load rose.<a class="cite" href="#ref-6">6</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">04</span><h3>The pulse</h3>
+<ul>
+<li>On the bench, output was a regular monophasic square pulse up to 1 mA into a 1 kΩ load.<a class="cite" href="#ref-6">6</a></li>
+<li>The factory pulse duration varied from 34.8 to 460 µs between machines.<a class="cite" href="#ref-6">6</a></li>
+<li>A review describes pulses at 1 or 2 Hz. At 1 Hz a twitch can come every second; at 2 Hz, every half second.<a class="cite" href="#ref-7">7</a></li>
+<li>A longer pulse moves more charge at the same current.<a class="cite" href="#ref-4">4</a> Charge per pulse is current multiplied by duration.</li>
+</ul></div>
+
+<div class="tile"><span class="n">05</span><h3>Needle negative, skin positive</h3>
+<ul>
+<li>In 10 patients having axillary block, a positive needle needed more current than a negative one: 2.32 against 1.05 mA where a twitch first appeared.<a class="cite" href="#ref-8">8</a></li>
+<li>Where the twitch was strongest, it was 1.49 against 0.47 mA. The ratio was about 2.4 and 3.1.<a class="cite" href="#ref-8">8</a></li>
+<li>A computer model agreed. With an insulated needle 2 mm short of the nerve, it needed more than 0.457 mA as cathode and 2.354 mA as anode.<a class="cite" href="#ref-9">9</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">06</span><h3>Insulated needle, bare tip</h3>
+<ul>
+<li>With an insulated needle, the zone where a nerve fires is almost round, centred just deep to the tip.<a class="cite" href="#ref-10">10</a></li>
+<li>With a bare needle, it spreads back along the shaft.<a class="cite" href="#ref-10">10</a></li>
+<li>These are computer and gel models, not patient data.<a class="cite" href="#ref-10">10</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">07</span><h3>Which muscle moved?</h3>
+<ul>
+<li>Sciatic nerve, tibial part: a review gives plantar flexion (gastrocnemius and soleus) and inversion.<a class="cite" href="#ref-11">11</a></li>
+<li>Common fibular part: dorsiflexion and eversion.<a class="cite" href="#ref-11">11</a><a class="cite" href="#ref-12">12</a></li>
+<li>In pigs, a local muscle twitch was seen 0.5 to 2 cm from the sciatic nerve. A twitch of the distal limb came only from 1 mm or closer.<a class="cite" href="#ref-13">13</a></li>
+<li>The movement names the nerve that fired. It does not give the tip's distance from that nerve.<a class="cite" href="#ref-1">1</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">08</span><h3>What the twitch cannot tell you</h3>
+<ul>
+<li>With needle-nerve contact seen on ultrasound, a twitch at 0.5 mA or less was 74.5% sensitive (102 patients).<a class="cite" href="#ref-14">14</a></li>
+<li>In 4 of 24 popliteal blocks, there was no twitch at 1.5 mA with the tip inside the nerve.<a class="cite" href="#ref-15">15</a></li>
+<li>No current threshold proves where the needle is. An absent twitch cannot exclude needle-nerve contact or intraneural placement.<a class="cite" href="#ref-14">14</a><a class="cite" href="#ref-15">15</a><a class="cite" href="#ref-16">16</a></li>
+</ul></div>
+
+<div class="tile"><span class="n">09</span><h3>When no twitch is expected</h3>
+<ul>
+<li>Some nerves are hard to stimulate. In 18 volunteers at 0.1 ms, thresholds at needle contact at the elbow ranged up to 4.5 mA (radial) and 2.0 mA (ulnar).<a class="cite" href="#ref-17">17</a></li>
+<li>Diabetes can raise thresholds: about sevenfold with diabetic foot gangrene, and in another study mainly where sensation was reduced.<a class="cite" href="#ref-12">12</a><a class="cite" href="#ref-18">18</a></li>
+<li>After a neuromuscular blocking drug, the muscle response to nerve stimulation can disappear. This is a general property of neuromuscular block, shown here in a monitoring study.<a class="cite" href="#ref-19">19</a></li>
+<li>In pigs, 1 mL of saline abolished the twitch at once, an electrical effect.<a class="cite" href="#ref-20">20</a> In patients, local anaesthetic reduced the twitch in every block.<a class="cite" href="#ref-21">21</a></li>
+</ul></div>
+</div></div></section>
+
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Common pitfalls</p><h2>Mistakes to avoid</h2></div>
+<div class="grid g3">
+<div class="tile"><span class="n">Display</span><h3>Trusting the number on the screen</h3><p>Low currents can be inaccurate, and the pulse can distort at high load.<a class="cite" href="#ref-6">6</a></p></div>
+<div class="tile"><span class="n">Width</span><h3>A threshold without its pulse duration</h3><p>The same nerve needed about 1.8 times as much current at 0.1 ms as at 0.3 ms.<a class="cite" href="#ref-5">5</a></p></div>
+<div class="tile"><span class="n">Polarity</span><h3>Leads the wrong way round</h3><p>A positive needle needed about 2.4 to 3.1 times the current.<a class="cite" href="#ref-8">8</a></p></div>
+<div class="tile"><span class="n">Silence</span><h3>Reading no twitch as reassurance</h3><p>Contact and intraneural tips can give no twitch, in some cases even at 1.5 mA or more.<a class="cite" href="#ref-14">14</a><a class="cite" href="#ref-15">15</a><a class="cite" href="#ref-13">13</a></p></div>
+<div class="tile"><span class="n">Fade</span><h3>Reading a lost twitch as a good sign</h3><p>In pigs, saline abolished the twitch by lowering current density at the nerve.<a class="cite" href="#ref-20">20</a></p></div>
+<div class="tile"><span class="n">Local</span><h3>Mistaking a local muscle twitch</h3><p>In pigs, muscle near the needle twitched with the nerve still 0.5 to 2 cm away.<a class="cite" href="#ref-13">13</a></p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Part 2 &middot; Advanced (EDRA level)</p><h2>The physiology and the evidence, in more depth</h2></div>
+<div class="grid g2" style="align-items:start">
+
+<div class="fact"><span class="chip sr">A1 &middot; Strength-duration</span><h3>Rheobase and chronaxie</h3>
+<ul>
+<li>Rheobase is the threshold current for an infinitely long pulse. Chronaxie is the pulse duration that needs twice rheobase.<a class="cite" href="#ref-22">22</a></li>
+<li>The curve is written I = b(1 + c/d), where b is rheobase, c is chronaxie and d is pulse duration.<a class="cite" href="#ref-22">22</a></li>
+<li>This hyperbolic form is the Weiss equation. Lapicque's formula is a different, exponential form.<a class="cite" href="#ref-23">23</a></li>
+<li>In this model, at d = c the threshold is 2 b; at d = c/2 it is 3 b; at d = 2c it is 1.5 b.<a class="cite" href="#ref-22">22</a></li>
+<li>For extracellular stimulation, modelled curves differ from the classical ones.<a class="cite" href="#ref-23">23</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A2 &middot; Fibre selectivity</span><h3>Why a short pulse favours motor fibres</h3>
+<ul>
+<li>Motor (A-alpha) fibres have a shorter chronaxie than sensory A-delta and C fibres.<a class="cite" href="#ref-24">24</a></li>
+<li>So motor fibres are more readily activated by a shorter pulse.<a class="cite" href="#ref-1">1</a></li>
+<li>But in a trial of 87 unsedated patients, 0.1 ms pulses were not less painful than 0.3 ms pulses.<a class="cite" href="#ref-24">24</a></li>
+<li>Published chronaxie values for one tissue vary widely. The most reliable values come from a rectangular pulse from a constant-current source.<a class="cite" href="#ref-22">22</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A3 &middot; Pulse duration</span><h3>Duration changes the threshold</h3>
+<ul>
+<li>In volunteers, the mean ratio of thresholds at 0.1 ms and 0.3 ms was 1.82.<a class="cite" href="#ref-5">5</a></li>
+<li>In pigs, 1 mm from the nerve, median thresholds were 0.28, 0.20 and 0.12 mA at 0.1, 0.3 and 1.0 ms.<a class="cite" href="#ref-25">25</a></li>
+<li>Equal charge does not mean equal effect. Charge per phase falls as the pulse gets shorter in extracellular models.<a class="cite" href="#ref-23">23</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A4 &middot; Current and distance</span><h3>A surrogate, not a ruler</h3>
+<ul>
+<li>Threshold current is used as a surrogate for needle-to-nerve distance. Less current is needed as the needle gets closer.<a class="cite" href="#ref-1">1</a></li>
+<li>The biological environment and the equipment both change this relation. Current is neither 100% sensitive nor specific.<a class="cite" href="#ref-1">1</a></li>
+<li>At the elbow, high currents and short distances were often needed for a twitch.<a class="cite" href="#ref-17">17</a></li>
+<li>A current reading cannot be turned into a distance in millimetres.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-17">17</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A5 &middot; Animal studies</span><h3>Pigs: current against tip position</h3>
+<ul>
+<li>Tsai, 20 pigs, sciatic: a distal response below 0.2 mA was seen only with the tip intraneural. Intraneural tips could give no response up to 1.7 mA.<a class="cite" href="#ref-13">13</a></li>
+<li>In that study, 5 intraneural needles (12.5%) gave a distal response only at 0.8 to 1.8 mA.<a class="cite" href="#ref-13">13</a></li>
+<li>Chan, 28 pig nerves with the needle inside: minimum current 0.43 mA (range 0.12 to 1.8).<a class="cite" href="#ref-26">26</a></li>
+<li>Wiesmann, 6 pigs, 450 measurements: the confidence interval for the difference between contact and intraneural thresholds was within 0.02 mA at every pulse duration.<a class="cite" href="#ref-25">25</a></li>
+<li>A response below 0.2 mA meant contact or intraneural placement, at any duration tested.<a class="cite" href="#ref-25">25</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A6 &middot; Human studies</span><h3>Patients: sources differ</h3>
+<ul>
+<li>A review calls a twitch at or below 0.5 mA a common end point.<a class="cite" href="#ref-1">1</a> Another reports that most authors suggest 0.2 to 0.5 mA at 0.1 ms.<a class="cite" href="#ref-16">16</a></li>
+<li>Bigeleisen, supraclavicular, 39 of 55 patients analysed: median threshold outside 0.60 mA, inside 0.30 mA. No twitch at 0.2 mA or less was seen outside the trunk. 0.2 to 0.5 mA could not rule out an intraneural tip.<a class="cite" href="#ref-27">27</a></li>
+<li>Robards, popliteal, 24 patients: every patient with a twitch at 0.2 to 0.4 mA had an intraneural injection.<a class="cite" href="#ref-15">15</a></li>
+<li>Urmey and Stanton, interscalene, 30 patients: at the point of paraesthesia, only 30% showed any twitch up to 1.0 mA at 0.2 ms.<a class="cite" href="#ref-28">28</a></li>
+<li>A review describes a twitch below 0.2 mA as highly specific but not sensitive for an intraneural tip.<a class="cite" href="#ref-16">16</a> In pigs, needle-nerve contact gave the same low thresholds, so a twitch below 0.2 mA points to contact or a tip inside the nerve.<a class="cite" href="#ref-25">25</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A7 &middot; Neuropathy</span><h3>Diabetes and thresholds</h3>
+<ul>
+<li>Keyl, diabetic foot gangrene (30) against controls (30): geometric mean threshold 1.9 against 0.26 mA, a factor of 7.2, at 0.1 ms and 1 Hz.<a class="cite" href="#ref-12">12</a></li>
+<li>Heschl, popliteal, 55 diabetic and 52 non-diabetic patients: average thresholds did not differ.<a class="cite" href="#ref-18">18</a></li>
+<li>In that study, reduced pain sensation went with higher thresholds (median 1.60 against 0.50 mA).<a class="cite" href="#ref-18">18</a></li>
+<li>15 diabetic and 3 non-diabetic patients needed more than 0.5 mA despite an intraneural tip, or 2 mA or more despite contact.<a class="cite" href="#ref-18">18</a></li>
+<li>Diabetic patients also had higher thresholds in the supraclavicular study.<a class="cite" href="#ref-27">27</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A8 &middot; Injectate</span><h3>Saline against dextrose 5%</h3>
+<ul>
+<li>In 5 pigs (20 sites), 1 mL of saline abolished a 0.5 mA twitch at once. 1 mL of dextrose 5% brought it back.<a class="cite" href="#ref-20">20</a></li>
+<li>Saline enlarged the conductive area around the tip, lowering current density at the nerve.<a class="cite" href="#ref-20">20</a></li>
+<li>In 20 patients (29 blocks), dextrose 5% kept or increased the twitch. Local anaesthetic then reduced it in all.<a class="cite" href="#ref-21">21</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A9 &middot; Pressure</span><h3>Injection pressure: what the studies show</h3>
+<ul>
+<li>Dogs (7), sciatic: perineural injections stayed at 4 psi or less. High pressures (25 psi or more) went with persistent deficits in all 4 animals with high pressures, and destroyed nerve architecture in all 4 of those nerves.<a class="cite" href="#ref-29">29</a></li>
+<li>Dogs (15): 8 of 20 intraneural injections gave high pressures (20 to 38 psi), all with lasting deficits. 12 stayed under 12 psi and recovered.<a class="cite" href="#ref-30">30</a></li>
+<li>Interscalene, 15 patients analysed: 1 mm from the root, opening pressure stayed under 15 psi. With needle-nerve contact, it reached 15 psi or more in 35 of 36 injections.<a class="cite" href="#ref-31">31</a></li>
+<li>Femoral, 20 patients: 15 psi or more in 90% with nerve indentation and 100% with fascia iliaca indentation.<a class="cite" href="#ref-32">32</a></li>
+<li>Pressure monitoring is sensitive for intrafascicular injection but not specific. High pressure also comes from contact, a tendon, a blocked needle or probe compression.<a class="cite" href="#ref-16">16</a></li>
+<li>This page teaches an opening pressure under 15 psi. A review gives under 15 psi as the opening pressure of an extrafascicular or extraneural injection.<a class="cite" href="#ref-16">16</a> Other guidance gives 25 psi.<a class="cite" href="#ref-33">33</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip sr">A10 &middot; Outcomes</span><h3>What is still not proven</h3>
+<ul>
+<li>No human study clearly shows that one localisation technique lowers nerve injury.<a class="cite" href="#ref-16">16</a></li>
+<li>Ultrasound, stimulation and pressure monitoring together has been suggested. It remains unproven.<a class="cite" href="#ref-16">16</a></li>
+<li>The pressure studies measured needle contact in patients, or injury in animals. None measured nerve injury rates in patients.<a class="cite" href="#ref-29">29</a><a class="cite" href="#ref-31">31</a><a class="cite" href="#ref-32">32</a></li>
+<li>A stimulator does not necessarily prevent nerve damage.<a class="cite" href="#ref-7">7</a></li>
+<li>The 2015 ASRA advisory expanded its recommendations on the preventive role of monitoring, such as ultrasound guidance and injection pressure monitoring.<a class="cite" href="#ref-34">34</a></li>
+</ul></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="grid g2" style="align-items:start">
+<div class="fact"><span class="chip gl">Tips and pearls</span><h3>Tips and pearls</h3>
+<ul>
+<li>Write the pulse duration next to any threshold. A threshold has no meaning without it.<a class="cite" href="#ref-22">22</a><a class="cite" href="#ref-5">5</a></li>
+<li>Know the movement you expect before you start. A twitch of the wrong muscle, or a local twitch, changes the picture.<a class="cite" href="#ref-11">11</a><a class="cite" href="#ref-13">13</a></li>
+<li>Check the leads: needle to the negative terminal.<a class="cite" href="#ref-8">8</a></li>
+<li>Dextrose 5% conducts poorly, so it leaves the twitch in place. Saline does not.<a class="cite" href="#ref-20">20</a><a class="cite" href="#ref-21">21</a></li>
+<li>Machines differ. Check how yours behaves at low current.<a class="cite" href="#ref-6">6</a></li>
+</ul></div>
+
+<div class="fact"><span class="chip rev">Points to ponder</span><h3>Points to ponder</h3>
+<ul>
+<li>The display reads 0.5 mA in two patients. One has a lean arm, one has diabetic neuropathy. Does the reading mean the same thing in both?</li>
+<li>If the twitch vanished after the first millilitre, what other explanations are there besides the needle moving away?</li>
+<li>Why might a stimulator give false reassurance in an anaesthetised patient?</li>
+<li>Ultrasound, current and pressure each miss something. What does each one actually measure?</li>
+</ul></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="head"><p class="eyebrow">Test yourself</p><h2>Ten graded questions</h2><p class="lede">From basic to EDRA standard. Try each before you open the answer.</p></div>
+<div class="grid g2">
+
+<div class="fact"><span class="chip live">Basic</span><h3>1. Which terminal goes to the needle?</h3>
+<p>A. Positive (anode)<br>B. Negative (cathode)<br>C. Either; it makes no difference<br>D. The earth terminal</p>
+<details><summary>Show answer</summary><p><b>B.</b> A positive needle needed about 2.4 to 3.1 times the current.<a class="cite" href="#ref-8">8</a></p></details></div>
+
+<div class="fact"><span class="chip live">Basic</span><h3>2. Why does a stimulator use a constant-current design?</h3>
+<p>A. To save the battery<br>B. Because tissue impedance varies, and the current should stay as set<br>C. To make the pulse longer<br>D. To raise the frequency</p>
+<details><summary>Show answer</summary><p><b>B.</b> Impedance varies with tissue, and modern stimulators hold the current constant.<a class="cite" href="#ref-4">4</a></p></details></div>
+
+<div class="fact"><span class="chip live">Basic</span><h3>3. You double the frequency. What happens to each pulse?</h3>
+<p>A. It gets twice as long<br>B. It carries twice the charge<br>C. Nothing; pulses come twice as often<br>D. Its current doubles</p>
+<details><summary>Show answer</summary><p><b>C.</b> Frequency sets how often pulses come: at 2 Hz, a twitch every half second.<a class="cite" href="#ref-7">7</a></p></details></div>
+
+<div class="fact"><span class="chip live">Basic</span><h3>4. Ultrasound shows needle-nerve contact, but there is no twitch at 0.5 mA. What is true?</h3>
+<p>A. The tip cannot be touching the nerve<br>B. This happens; motor response was only 74.5% sensitive for contact<br>C. The stimulator must be broken<br>D. The nerve must be sensory only</p>
+<details><summary>Show answer</summary><p><b>B.</b> Contact without a twitch at 0.5 mA or less is common.<a class="cite" href="#ref-14">14</a></p></details></div>
+
+<div class="fact"><span class="chip rev">Intermediate</span><h3>5. During a popliteal block you see dorsiflexion and eversion. Which part of the sciatic nerve fired?</h3>
+<p>A. Tibial<br>B. Common fibular<br>C. Sural<br>D. Saphenous</p>
+<details><summary>Show answer</summary><p><b>B.</b> Dorsiflexion and eversion are the common fibular responses.<a class="cite" href="#ref-11">11</a><a class="cite" href="#ref-12">12</a></p></details></div>
+
+<div class="fact"><span class="chip rev">Intermediate</span><h3>6. After 1 mL of saline the twitch disappears. What is the most likely reason in the pig work?</h3>
+<p>A. The needle moved away<br>B. Local anaesthetic acted at once<br>C. Saline lowered current density at the nerve<br>D. The battery failed</p>
+<details><summary>Show answer</summary><p><b>C.</b> Saline enlarged the conductive area. Dextrose 5% restored the twitch.<a class="cite" href="#ref-20">20</a></p></details></div>
+
+<div class="fact"><span class="chip rev">Intermediate</span><h3>7. Which patient is most likely to need a higher current for a twitch?</h3>
+<p>A. A fit 25-year-old<br>B. A patient with diabetic neuropathy<br>C. A patient after paracetamol<br>D. A patient in the supine position</p>
+<details><summary>Show answer</summary><p><b>B.</b> Thresholds were about 7 times higher with diabetic foot gangrene, and rose with signs of neuropathy.<a class="cite" href="#ref-12">12</a><a class="cite" href="#ref-18">18</a></p></details></div>
+
+<div class="fact"><span class="chip sr">EDRA</span><h3>8. In the model I = b(1 + c/d), what is the threshold when the pulse duration equals half the chronaxie?</h3>
+<p>A. 1.5 times rheobase<br>B. 2 times rheobase<br>C. 3 times rheobase<br>D. 4 times rheobase</p>
+<details><summary>Show answer</summary><p><b>C.</b> With d = c/2, I = b(1 + 2) = 3b.<a class="cite" href="#ref-22">22</a></p></details></div>
+
+<div class="fact"><span class="chip sr">EDRA</span><h3>9. In pigs, what separated needle-nerve contact from an intraneural tip?</h3>
+<p>A. A threshold below 0.2 mA<br>B. A threshold above 0.5 mA<br>C. A 1.0 ms pulse<br>D. Nothing reliable; thresholds were almost identical</p>
+<details><summary>Show answer</summary><p><b>D.</b> Contact and intraneural thresholds were almost the same at every pulse duration.<a class="cite" href="#ref-25">25</a></p></details></div>
+
+<div class="fact"><span class="chip sr">EDRA</span><h3>10. What did the interscalene opening pressure study show?</h3>
+<p>A. Fewer nerve injuries with pressure monitoring<br>B. 15 psi or more in 35 of 36 injections with needle-nerve contact<br>C. Pressure separates intrafascicular from extrafascicular tips with full specificity<br>D. Pressure and current always agree</p>
+<details><summary>Show answer</summary><p><b>B.</b> It detected contact. It did not measure nerve injury rates.<a class="cite" href="#ref-31">31</a></p></details></div>
+</div></div></section>
+
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Key points</p><h2>Six things to keep</h2></div>
+<ul>
+<li>The stimulator holds the current by changing its voltage, up to a limit. Set and delivered current can differ.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-6">6</a></li>
+<li>Needle negative, skin positive. A positive needle needs about 2.4 to 3.1 times the current.<a class="cite" href="#ref-8">8</a></li>
+<li>Charge is current multiplied by duration. A threshold has meaning only with its pulse duration.<a class="cite" href="#ref-22">22</a><a class="cite" href="#ref-5">5</a></li>
+<li>A twitch tells you which nerve fired. It does not tell you the distance or whether the tip is inside the nerve.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-25">25</a></li>
+<li>No current threshold proves a needle position. An absent twitch cannot exclude contact or intraneural placement.<a class="cite" href="#ref-14">14</a><a class="cite" href="#ref-15">15</a><a class="cite" href="#ref-16">16</a></li>
+<li>This page teaches an opening injection pressure under 15 psi. Pressure monitoring is sensitive but not specific, and its benefit for patient outcomes is not proven.<a class="cite" href="#ref-16">16</a><a class="cite" href="#ref-31">31</a></li>
+</ul>
+</div></section>
+
+<section><div class="wrap"><div class="head"><p class="eyebrow">Sources</p><h2>References</h2></div>
+<ol class="refs">
+<li id="ref-1"><span>Klein SM, Melton MS, Grill WM, Nielsen KC. Peripheral nerve stimulation in regional anesthesia. Reg Anesth Pain Med 2012; 37: 383-92. PMID 22683706. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1097/AAP.0b013e3182576647" rel="noopener">https://doi.org/10.1097/AAP.0b013e3182576647</a></span></li>
+<li id="ref-2"><span>Gadsden JC. The role of peripheral nerve stimulation in the era of ultrasound-guided regional anaesthesia. Anaesthesia 2021; 76 Suppl 1: 65-73. PMID 33426665. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1111/anae.15257" rel="noopener">https://doi.org/10.1111/anae.15257</a></span></li>
+<li id="ref-3"><span>Munirama S, McLeod G. A systematic review and meta-analysis of ultrasound versus electrical stimulation for peripheral nerve location and blockade. Anaesthesia 2015; 70: 1084-91. PMID 25989611. <span class="chip sr">Meta-analysis</span><br><a href="https://doi.org/10.1111/anae.13098" rel="noopener">https://doi.org/10.1111/anae.13098</a></span></li>
+<li id="ref-4"><span>Urmey WF. Using the nerve stimulator for peripheral or plexus nerve blocks. Minerva Anestesiol 2006; 72: 467-71. PMID 16682917. <span class="chip rev">Review</span><br><a href="https://pubmed.ncbi.nlm.nih.gov/16682917/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/16682917/</a></span></li>
+<li id="ref-5"><span>Sauter AR, Dodgson MS, Kalvøy H, Grimnes S, Stubhaug A, Klaastad O. Current threshold for nerve stimulation depends on electrical impedance of the tissue: a study of ultrasound-guided electrical nerve stimulation of the median nerve. Anesth Analg 2009; 108: 1338-43. PMID 19299809. <span class="chip obs">Volunteer study</span><br><a href="https://doi.org/10.1213/ane.0b013e3181957d84" rel="noopener">https://doi.org/10.1213/ane.0b013e3181957d84</a></span></li>
+<li id="ref-6"><span>Hadzic A, Vloka J, Hadzic N, Thys DM, Santos AC. Nerve stimulators used for peripheral nerve blocks vary in their electrical characteristics. Anesthesiology 2003; 98: 969-74. PMID 12657861. <span class="chip obs">Bench study</span><br><a href="https://doi.org/10.1097/00000542-200304000-00026" rel="noopener">https://doi.org/10.1097/00000542-200304000-00026</a></span></li>
+<li id="ref-7"><span>Ridgway S, Herrick M. Perioperative nerve dysfunction and peripheral nerve blockade. Contin Educ Anaesth Crit Care Pain 2006; 6: 71-4. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1093/bjaceaccp/mkl006" rel="noopener">https://doi.org/10.1093/bjaceaccp/mkl006</a></span></li>
+<li id="ref-8"><span>Tulchinsky A, Weller RS, Rosenblum M, Gross JB. Nerve stimulator polarity and brachial plexus block. Anesth Analg 1993; 77: 100-3. PMID 8317714. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1213/00000539-199307000-00020" rel="noopener">https://doi.org/10.1213/00000539-199307000-00020</a></span></li>
+<li id="ref-9"><span>Johnson CR, Barr RC, Klein SM. A computer model of electrical stimulation of peripheral nerves in regional anesthesia. Anesthesiology 2007; 106: 323-30. PMID 17264727. <span class="chip obs">Computer model</span><br><a href="https://doi.org/10.1097/00000542-200702000-00021" rel="noopener">https://doi.org/10.1097/00000542-200702000-00021</a></span></li>
+<li id="ref-10"><span>Bashein G, Haschke RH, Ready LB. Electrical nerve location: numerical and electrophoretic comparison of insulated vs uninsulated needles. Anesth Analg 1984; 63: 919-24. PMID 6486491. <span class="chip obs">Laboratory model</span><br><a href="https://pubmed.ncbi.nlm.nih.gov/6486491/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/6486491/</a></span></li>
+<li id="ref-11"><span>Shevlin S, Johnston D, Turbitt L. The sciatic nerve block. BJA Educ 2020; 20: 312-320. PMID 33456966. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1016/j.bjae.2020.04.004" rel="noopener">https://doi.org/10.1016/j.bjae.2020.04.004</a></span></li>
+<li id="ref-12"><span>Keyl C, Held T, Albiez G, Schmack A, Wiesenack C. Increased electrical nerve stimulation threshold of the sciatic nerve in patients with diabetic foot gangrene: a prospective parallel cohort study. Eur J Anaesthesiol 2013; 30: 435-40. PMID 23624746. <span class="chip obs">Observational</span><br><a href="https://doi.org/10.1097/EJA.0b013e328360bd85" rel="noopener">https://doi.org/10.1097/EJA.0b013e328360bd85</a></span></li>
+<li id="ref-13"><span>Tsai TP, Vuckovic I, Dilberovic F, Obhodzas M, Kapur E, Divanovic KA, Hadzic A. Intensity of the stimulating current may not be a reliable indicator of intraneural needle placement. Reg Anesth Pain Med 2008; 33: 207-10. PMID 18433670. <span class="chip obs">Animal study</span><br><a href="https://doi.org/10.1016/j.rapm.2007.12.010" rel="noopener">https://doi.org/10.1016/j.rapm.2007.12.010</a></span></li>
+<li id="ref-14"><span>Perlas A, Niazi A, McCartney C, Chan V, Xu D, Abbas S. The sensitivity of motor response to nerve stimulation and paresthesia for nerve localization as evaluated by ultrasound. Reg Anesth Pain Med 2006; 31: 445-50. PMID 16952817. <span class="chip obs">Observational</span><br><a href="https://doi.org/10.1016/j.rapm.2006.05.017" rel="noopener">https://doi.org/10.1016/j.rapm.2006.05.017</a></span></li>
+<li id="ref-15"><span>Robards C, Hadzic A, Somasundaram L, Iwata T, Gadsden J, Xu D, Sala-Blanch X. Intraneural injection with low-current stimulation during popliteal sciatic nerve block. Anesth Analg 2009; 109: 673-7. PMID 19608846. <span class="chip obs">Observational</span><br><a href="https://doi.org/10.1213/ane.0b013e3181aa2d73" rel="noopener">https://doi.org/10.1213/ane.0b013e3181aa2d73</a></span></li>
+<li id="ref-16"><span>O'Flaherty D, McCartney CJL, Ng SC. Nerve injury after peripheral nerve blockade-current understanding and guidelines. BJA Educ 2018; 18: 384-390. PMID 33456806. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1016/j.bjae.2018.09.004" rel="noopener">https://doi.org/10.1016/j.bjae.2018.09.004</a></span></li>
+<li id="ref-17"><span>Sauter AR, Dodgson MS, Stubhaug A, Cvancarova M, Klaastad O. Ultrasound controlled nerve stimulation in the elbow region: high currents and short distances needed to obtain motor responses. Acta Anaesthesiol Scand 2007; 51: 942-8. PMID 17578459. <span class="chip obs">Volunteer study</span><br><a href="https://doi.org/10.1111/j.1399-6576.2007.01349.x" rel="noopener">https://doi.org/10.1111/j.1399-6576.2007.01349.x</a></span></li>
+<li id="ref-18"><span>Heschl S, Hallmann B, Zilke T, Gemes G, Schoerghuber M, Auer-Grumbach M, Quehenberger F, Lirk P, Hogan Q, Rigaud M. Diabetic neuropathy increases stimulation threshold during popliteal sciatic nerve block. Br J Anaesth 2016; 116: 538-45. PMID 26994231. <span class="chip obs">Observational</span><br><a href="https://doi.org/10.1093/bja/aew027" rel="noopener">https://doi.org/10.1093/bja/aew027</a></span></li>
+<li id="ref-19"><span>Kitajima O, Suzuki T, Watanabe N, Maeda T, Noda Y, Saeki S, Ogawa S. Monitoring masseter muscle evoked responses enables faster tracheal intubation. J Anesth 2010; 24: 173-6. PMID 20091062. <span class="chip obs">Clinical study</span><br><a href="https://doi.org/10.1007/s00540-009-0848-y" rel="noopener">https://doi.org/10.1007/s00540-009-0848-y</a></span></li>
+<li id="ref-20"><span>Tsui BC, Wagner A, Finucane B. Electrophysiologic effect of injectates on peripheral nerve stimulation. Reg Anesth Pain Med 2004; 29: 189-93. PMID 15138901. <span class="chip obs">Animal study</span><br><a href="https://doi.org/10.1016/j.rapm.2004.02.002" rel="noopener">https://doi.org/10.1016/j.rapm.2004.02.002</a></span></li>
+<li id="ref-21"><span>Tsui BCH, Kropelin B. The electrophysiological effect of dextrose 5% in water on single-shot peripheral nerve stimulation. Anesth Analg 2005; 100: 1837-1839. PMID 15920223. <span class="chip obs">Case series</span><br><a href="https://doi.org/10.1213/01.ANE.0000153020.84780.A5" rel="noopener">https://doi.org/10.1213/01.ANE.0000153020.84780.A5</a></span></li>
+<li id="ref-22"><span>Geddes LA. Accuracy limitations of chronaxie values. IEEE Trans Biomed Eng 2004; 51: 176-81. PMID 14723507. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1109/TBME.2003.820340" rel="noopener">https://doi.org/10.1109/TBME.2003.820340</a></span></li>
+<li id="ref-23"><span>Boinagrov D, Loudin J, Palanker D. Strength-duration relationship for extracellular neural stimulation: numerical and analytical models. J Neurophysiol 2010; 104: 2236-48. PMID 20702740. <span class="chip obs">Modelling study</span><br><a href="https://doi.org/10.1152/jn.00343.2010" rel="noopener">https://doi.org/10.1152/jn.00343.2010</a></span></li>
+<li id="ref-24"><span>Koscielniak-Nielsen ZJ, Rassmussen H, Jepsen K. Effect of impulse duration on patients' perception of electrical stimulation and block effectiveness during axillary block in unsedated ambulatory patients. Reg Anesth Pain Med 2001; 26: 428-33. PMID 11561262. <span class="chip rct">RCT</span><br><a href="https://doi.org/10.1053/rapm.2001.26217" rel="noopener">https://doi.org/10.1053/rapm.2001.26217</a></span></li>
+<li id="ref-25"><span>Wiesmann T, Bornträger A, Vassiliou T, Hadzic A, Wulf H, Müller HH, Steinfeldt T. Minimal current intensity to elicit an evoked motor response cannot discern between needle-nerve contact and intraneural needle insertion. Anesth Analg 2014; 118: 681-6. PMID 24284806. <span class="chip obs">Animal study</span><br><a href="https://doi.org/10.1213/ANE.0b013e3182a94454" rel="noopener">https://doi.org/10.1213/ANE.0b013e3182a94454</a></span></li>
+<li id="ref-26"><span>Chan VW, Brull R, McCartney CJ, Xu D, Abbas S, Shannon P. An ultrasonographic and histological study of intraneural injection and electrical stimulation in pigs. Anesth Analg 2007; 104: 1281-4, tables of contents. PMID 17456687. <span class="chip obs">Animal study</span><br><a href="https://doi.org/10.1213/01.ane.0000250915.45247.24" rel="noopener">https://doi.org/10.1213/01.ane.0000250915.45247.24</a></span></li>
+<li id="ref-27"><span>Bigeleisen PE, Moayeri N, Groen GJ. Extraneural versus intraneural stimulation thresholds during ultrasound-guided supraclavicular block. Anesthesiology 2009; 110: 1235-43. PMID 19417603. <span class="chip obs">Observational</span><br><a href="https://doi.org/10.1097/ALN.0b013e3181a59891" rel="noopener">https://doi.org/10.1097/ALN.0b013e3181a59891</a></span></li>
+<li id="ref-28"><span>Urmey WF, Stanton J. Inability to consistently elicit a motor response following sensory paresthesia during interscalene block administration. Anesthesiology 2002; 96: 552-4. PMID 11873027. <span class="chip obs">Observational</span><br><a href="https://doi.org/10.1097/00000542-200203000-00008" rel="noopener">https://doi.org/10.1097/00000542-200203000-00008</a></span></li>
+<li id="ref-29"><span>Hadzic A, Dilberovic F, Shah S, Kulenovic A, Kapur E, Zaciragic A, Cosovic E, Vuckovic I, Divanovic KA, Mornjakovic Z, Thys DM, Santos AC. Combination of intraneural injection and high injection pressure leads to fascicular injury and neurologic deficits in dogs. Reg Anesth Pain Med 2004; 29: 417-23. PMID 15372385. <span class="chip obs">Animal study</span><br><a href="https://doi.org/10.1016/j.rapm.2004.06.002" rel="noopener">https://doi.org/10.1016/j.rapm.2004.06.002</a></span></li>
+<li id="ref-30"><span>Kapur E, Vuckovic I, Dilberovic F, Zaciragic A, Cosovic E, Divanovic KA, Mornjakovic Z, Babic M, Borgeat A, Thys DM, Hadzic A. Neurologic and histologic outcome after intraneural injections of lidocaine in canine sciatic nerves. Acta Anaesthesiol Scand 2007; 51: 101-7. PMID 17081151. <span class="chip obs">Animal study</span><br><a href="https://doi.org/10.1111/j.1399-6576.2006.01169.x" rel="noopener">https://doi.org/10.1111/j.1399-6576.2006.01169.x</a></span></li>
+<li id="ref-31"><span>Gadsden JC, Choi JJ, Lin E, Robinson A. Opening injection pressure consistently detects needle-nerve contact during ultrasound-guided interscalene brachial plexus block. Anesthesiology 2014; 120: 1246-53. PMID 24413417. <span class="chip obs">Observational</span><br><a href="https://doi.org/10.1097/ALN.0000000000000133" rel="noopener">https://doi.org/10.1097/ALN.0000000000000133</a></span></li>
+<li id="ref-32"><span>Gadsden J, Latmore M, Levine DM, Robinson A. High Opening Injection Pressure Is Associated With Needle-Nerve and Needle-Fascia Contact During Femoral Nerve Block. Reg Anesth Pain Med 2016; 41: 50-5. PMID 26650431. <span class="chip obs">Observational</span><br><a href="https://doi.org/10.1097/AAP.0000000000000346" rel="noopener">https://doi.org/10.1097/AAP.0000000000000346</a></span></li>
+<li id="ref-33"><span>Topor B, Oldman M, Nicholls B. Best practices for safety and quality in peripheral regional anaesthesia. BJA Educ 2020; 20: 341-347. PMID 33456915. <span class="chip rev">Review</span><br><a href="https://doi.org/10.1016/j.bjae.2020.04.007" rel="noopener">https://doi.org/10.1016/j.bjae.2020.04.007</a></span></li>
+<li id="ref-34"><span>Neal JM, Barrington MJ, Brull R, Hadzic A, Hebl JR, Horlocker TT, Huntoon MA, Kopp SL, Rathmell JP, Watson JC. The Second ASRA Practice Advisory on Neurologic Complications Associated With Regional Anesthesia and Pain Medicine: Executive Summary 2015. Reg Anesth Pain Med 2015; 40: 401-30. PMID 26288034. <span class="chip gl">Practice advisory</span><br><a href="https://doi.org/10.1097/AAP.0000000000000286" rel="noopener">https://doi.org/10.1097/AAP.0000000000000286</a></span></li>
+</ol>
+<p class="note">Bibliographic details: PubMed; reference 7 from the publisher's record.</p>
+</div></section>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js?v=58"></script>
+<script src="assets/i18n-text.js?v=92"></script>
+<script src="assets/content.js?v=101"></script>
+<script src="assets/usim.js"></script>
+<script src="assets/site.js?v=94"></script>
+</body>
+</html>
