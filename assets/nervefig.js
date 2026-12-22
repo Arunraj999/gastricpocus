@@ -7,7 +7,7 @@
    caption "Illustrative cutaway · layers separated for teaching". */
 import { buildModel, LV, TAU, cell2 } from './nervemodel.js';
 export const M = buildModel();
-const VER = '1', MEDIA = new URL('../media/nerve/', import.meta.url).href, FONT = '"Plus Jakarta Sans","Segoe UI",Helvetica,Arial,sans-serif', MONO = '"DM Mono",ui-monospace,Menlo,monospace';
+const VER = '2', MEDIA = new URL('../media/nerve/', import.meta.url).href, FONT = '"Plus Jakarta Sans","Segoe UI",Helvetica,Arial,sans-serif', MONO = '"DM Mono",ui-monospace,Menlo,monospace';
 export const COL = { cyan: '#3FE0F0', sheath: '#C9D2DE', epi: '#CFC8BE', fat: [236, 198, 104], fatPara: [240, 212, 138], fasc: '#EBDCB6', peri: '#6F5442', art: '#B5524C', artL: '#4E1A19', vein: '#6377B5', veinL: '#232B4E', muscle: '#5C272C' };
 
 /* ------------------------------------------------ figure record: steps, labels, key ------------------------------------------------ */
@@ -18,30 +18,30 @@ export const STEPS = [
     alt: 'Back of a right thigh and knee, skin and muscle made translucent, showing the sciatic nerve running down to the popliteal fossa and dividing into the tibial nerve, medially, and the common fibular nerve, laterally. Illustrative cutaway, layers separated for teaching.' },
   { n: 2, id: 'envelope', short: 'Outer boundary', head: 'The shared envelope', sec: 30,
     cap: 'A thin, multilayered sheath of collagen wraps both components. Fat lies between this sheath and each component’s own epineurium, and more fat lies between the sheath and the muscle around it.', refs: [1, 3, 4],
-    note: 'Magnified view of a short length of the nerve. The sheath is cut lengthwise and folded back in strips, like a peel. This is the arrangement at the popliteal fossa. It is not the same at every nerve or level.',
-    alt: 'A short length of the sciatic nerve seen obliquely from its cut end. A thin shared sheath wraps both components. Near the cut end it is cut lengthwise and folded back in strips. Yellow fat lies under the sheath. The larger tibial and the smaller common fibular component each keep their own epineurium.' },
+    note: 'Magnified view of a short length of the nerve. The sheath is drawn back as one sleeve, so that the layers under it stand out beyond its edge. This is the arrangement at the popliteal fossa. It is not the same at every nerve or level.',
+    alt: 'A short length of the sciatic nerve. A thin shared sheath wraps both components. Near the cut end it is drawn back as one sleeve with a soft rolled edge. Yellow fat lies under the sheath. The larger tibial and the smaller common fibular component each keep their own epineurium and stand out beyond the fat.' },
   { n: 3, id: 'epineurium', short: 'Open the epineurium', head: 'Inside the tibial epineurium', sec: 38,
     cap: 'Fascicles of unequal size sit in a bed of interfascicular collagen, fat and vessels. In the popliteal sciatic nerve as a whole, about half of the area inside the epineurium is non-neural tissue.', refs: [1, 9, 10],
-    note: 'The outer epineurium is cut lengthwise and folded back in three strips. Further up it carries on unbroken. Each fascicle keeps its own unbroken perineurium.',
-    alt: 'The tibial component with its epineurium cut lengthwise and folded back in strips. Fascicles of unequal size take a gently wavy course in a bed of collagen, yellow fat and small vessels, and a small bundle links two of them.' },
+    note: 'The outer epineurium is drawn back as one sleeve. Further up it carries on unbroken. The fascicles stand out beyond its edge, and each keeps its own unbroken perineurium.',
+    alt: 'The tibial component with its epineurium drawn back as one sleeve. Fascicles of unequal size stand out beyond its edge. They take a gently wavy course in a bed of collagen, yellow fat and small vessels, and a small bundle links two of them.' },
   { n: 4, id: 'fascicle', short: 'Follow one fascicle', head: 'One fascicle', sec: 42,
     cap: 'Each fascicle is wrapped by a perineurium of several flat cell layers, with a thin collagen coat outside it and no fat in between. The perineurium is the main diffusion barrier of the nerve.', refs: [1, 11],
-    note: 'Magnified again. The collagen coat and the cell layers of the perineurium are drawn thicker than life. Each is cut lengthwise and folded back in turn so that every layer shows. The short length followed here makes no claim about a fixed map of fascicles along the limb.',
-    alt: 'One fascicle drawn out from the tibial component. Its thin collagen coat and the concentric cell layers of its perineurium are cut lengthwise and folded back one after another, like a peel. The inside of the fascicle is shown only as a textured surface.' }
+    note: 'Magnified again. The collagen coat and the cell layers of the perineurium are drawn thicker than life. Each layer stops a little further along than the one outside it, so that every layer shows. The short length followed here makes no claim about a fixed map of fascicles along the limb.',
+    alt: 'One fascicle standing out from the tibial component. Its thin collagen coat is drawn back, and the concentric cell layers of its perineurium stop one after another, so that each inner layer projects beyond the one outside it. The inside of the fascicle is shown only as a textured surface.' }
 ];
 /* stage labels: text boxes on a wide stage (slot = where the box sits, in % of the stage), numbered pins on a narrow one */
 export const LABELS = {
   1: [{ id: 'sciatic', t: 'Sciatic nerve', w: [70, 13], q: [80, 10] }, { id: 'bf', t: 'Biceps femoris', w: [74, 27], q: [86, 27] }, { id: 'sm', t: 'Semimembranosus and semitendinosus', w: [3, 20, 'l'], q: [13, 34] },
       { id: 'level', t: 'Level drawn in the next steps', w: [3, 42, 'l'], q: [11, 49], hot: 1 }, { id: 'fibular', t: 'Common fibular nerve', w: [72, 52], q: [87, 58] }, { id: 'tibial', t: 'Tibial nerve', w: [3, 60, 'l'], q: [13, 63] },
       { id: 'vessels', t: 'Popliteal vein and artery', w: [3, 78, 'l'], q: [34, 89] }, { id: 'fibhead', t: 'Head of the fibula', w: [74, 66], q: [87, 81] }],
-  2: [{ id: 'sciatic.fatOutside', t: 'Fat outside the sheath', w: [3, 33, 'l'], q: [9, 40] }, { id: 'sciatic.sharedEnvelope', t: 'Shared paraneural sheath', w: [58, 9], q: [64, 21] }, { id: 'sciatic.rim', t: 'Sheath cut and folded back in strips', w: [66, 26], q: [91, 40] },
+  2: [{ id: 'sciatic.fatOutside', t: 'Fat outside the sheath', w: [3, 33, 'l'], q: [9, 40] }, { id: 'sciatic.sharedEnvelope', t: 'Shared paraneural sheath', w: [58, 9], q: [64, 21] }, { id: 'sciatic.rim', t: 'Sheath, drawn back', w: [66, 26], q: [91, 40] },
       { id: 'fibular.epineurium', t: 'Epineurium of the common fibular component', w: [62, 43], q: [92, 59] }, { id: 'sciatic.fatInside', t: 'Fat inside the sheath', w: [3, 52, 'l'], q: [9, 54] },
       { id: 'tibial.epineurium', t: 'Epineurium of the tibial component', w: [3, 70, 'l'], q: [72, 88] }],
-  3: [{ id: 'tibial.epineurium', t: 'Epineurium, cut and folded back', w: [21, 7, 'l'], q: [9, 10] }, { id: 'tibial.link', t: 'A link between two fascicles', w: [66, 30], q: [90, 38] },
+  3: [{ id: 'tibial.epineurium', t: 'Epineurium, drawn back', w: [21, 7, 'l'], q: [9, 10] }, { id: 'tibial.link', t: 'A link between two fascicles', w: [66, 30], q: [90, 38] },
       { id: 'tibial.interfascicular', t: 'Interfascicular tissue and fat', w: [3, 40, 'l'], q: [8, 42] }, { id: 'tibial.vessels', t: 'Vessels between the bundles', w: [3, 58, 'l'], q: [91, 54] },
       { id: 'tibial.fascicles', t: 'Fascicles of unequal size', w: [3, 78, 'l'], q: [91, 74] }],
   4: [{ id: 'tibial.neighbours', t: 'Neighbouring fascicles, left in place', w: [60, 17], q: [90, 12] }, { id: 'tibial.fascicleA', t: 'The fascicle we follow', w: [21, 7, 'l'], q: [8, 18], hot: 1 },
-      { id: 'tibial.fascicleA.coat', t: 'Collagen coat, folded back', w: [3, 38, 'l'], q: [8, 40] }, { id: 'tibial.fascicleA.perineurium', t: 'Perineurium: flat cell layers', w: [3, 56, 'l'], q: [90, 44] },
+      { id: 'tibial.fascicleA.coat', t: 'Collagen coat, drawn back', w: [3, 38, 'l'], q: [8, 40] }, { id: 'tibial.fascicleA.perineurium', t: 'Perineurium: flat cell layers', w: [3, 56, 'l'], q: [90, 44] },
       { id: 'tibial.fascicleA.inside', t: 'Inside: endoneurium (covered later)', w: [3, 80, 'l'], q: [92, 60] }]
 };
 export const KEY = [
