@@ -142,7 +142,7 @@
       refuse: REFUSE
     },
     cover: COVER,
-    svFig: FIG,
+    svFigOff: FIG,
     steps: [
       { to: 20, say: "The needle enters below the zygomatic arch, over the mandibular notch, between the coronoid process in front and the condyle behind. It goes in perpendicular to the skin." },
       { to: 70, say: "It crosses the masseter.", hold: 2600 },

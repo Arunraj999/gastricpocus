@@ -558,5 +558,5 @@
       { say: "Now try it yourself: push through the aponeurosis to see what lies beneath, then use Nerve, above the image, to move round the scalp.", hold: 3400 }
     ]
   };
-  ["so", "zt", "at", "gan", "lon", "gon"].forEach(function (k) { R["scalp_" + k].svFig = SV[k](R["scalp_" + k]); });
+  ["so", "zt", "at", "gan", "lon", "gon"].forEach(function (k) { R["scalp_" + k].svFigOff = SV[k](R["scalp_" + k]); });
 })();
