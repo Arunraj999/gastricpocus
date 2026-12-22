@@ -23,11 +23,17 @@
 <body data-page="basics">
 <div id="site-header"></div>
 <main>
-<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / Basics / Nerve injury / How a nerve is injured and how it recovers</p><h1>How a nerve is injured and how it recovers</h1><p class="lede">The grades of nerve injury, and what happens inside the nerve afterwards. The first 3D figure opens the page. The second, on needles and injections, comes before the advanced section.</p>
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / Basics / Nerve injury / How a nerve is injured and how it recovers</p><h1>How a nerve is injured and how it recovers</h1><p class="lede">The grades of nerve injury, and what happens inside the nerve afterwards. A 3D model of a nerve opens the page: turn it, pick an injury, and follow a needle step by step. The grades, the breakdown and regrowth, and the needle studies each have their own figure further down.</p>
 <p class="langnote" style="border-radius:12px;text-align:left;padding:10px 14px;margin:10px 0 0"><b>Clinical draft: approval and review by Dr Arun Mohanraj needed.</b> Draft awaiting clinical sign-off.</p></div></div>
 
+<section id="realnerve" class="band ink"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 1 &middot; 3D model</p><h2>The nerve, the injury and the needle in one model</h2><p class="lede">A model of a nerve that you can turn. Pick neurapraxia, axonotmesis or neurotmesis and watch what changes inside. Then follow a needle and an injection, step by step. This part is a pathology lesson from cadaver, animal and patient studies. It is not a technique.</p></div>
+<div id="nervereal-fig"><noscript><p class="note" style="color:#C9D5EE">This figure is interactive. Turn on JavaScript to see it. The table further down gives the same grades in words.</p></noscript></div>
+</div></section>
+<script type="module">import { mountNerveReal } from './assets/nervereal.js?v=7'; var host = document.getElementById('nervereal-fig'); if (host) mountNerveReal(host, { refs: Object.assign({ r1: 1, r2: 2, r5: 5, r6: 6, r7: 7, r8: 8, r11: 11 }, { N1: 16, N2: 17, N4: 18, N5: 19, N6: 20, N7: 21, N8: 22, N9: 23, N10: 24, N12: 25, N13: 26, N14: 27, N15: 28, N16: 29, N19: 30, N22: 31, N23: 32, N26: 33, N27: 34, N28: 35, N29: 36, N30: 37, N35: 38 }) });</script>
+
 <section id="grades" class="band ink"><div class="wrap">
-<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 1 &middot; 3D</p><h2>See each grade inside one fascicle</h2><p class="lede">Pick a grade. The drawing shows which layer is broken and which is kept. Drag to turn it.</p></div>
+<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 2 &middot; 3D</p><h2>See each grade inside one fascicle</h2><p class="lede">Pick a grade. The drawing shows which layer is broken and which is kept. Drag to turn it.</p></div>
 <div id="injury-fig"><noscript><p class="note" style="color:#C9D5EE">This figure is interactive. Turn on JavaScript to see it. The table further down gives the same grades in words.</p></noscript></div>
 </div></section>
 <script type="module">import { mountInjuryFigure } from './assets/injury3d.js?v=1'; var host = document.getElementById('injury-fig'); if (host) mountInjuryFigure(host, { refs: { r1: 1, r2: 2, r5: 5, r6: 6, r7: 7, r8: 8, r11: 11 } });</script>
@@ -135,14 +141,14 @@
 </div></section>
 
 <section id="wallerian" class="band ink"><div class="wrap">
-<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 2 &middot; Step by step</p><h2>After the lesion: breakdown, clearing and regrowth</h2><p class="lede">One nerve fibre followed through Wallerian degeneration and regrowth. Timings come from animal studies and are approximate.</p></div>
+<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 3 &middot; Step by step</p><h2>After the lesion: breakdown, clearing and regrowth</h2><p class="lede">One nerve fibre followed through Wallerian degeneration and regrowth. Timings come from animal studies and are approximate.</p></div>
 <div id="wallerian-fig"><noscript><p class="note" style="color:#C9D5EE">This figure is interactive. Turn on JavaScript to see it.</p></noscript></div>
 <p class="note" style="margin-top:14px;color:#C9D5EE">Sources for this figure:<a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-6">6</a><a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-9">9</a><a class="cite" href="#ref-10">10</a><a class="cite" href="#ref-11">11</a><a class="cite" href="#ref-12">12</a><a class="cite" href="#ref-13">13</a></p>
 </div></section>
 <script type="module">import { mountWallerian } from './assets/wallerian.js?v=1'; var host = document.getElementById('wallerian-fig'); if (host) mountWallerian(host, { refs: { 5: 5, 6: 6, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13 } });</script>
 
 <section id="needle" class="band ink"><div class="wrap">
-<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 3 &middot; 3D</p><h2>How a needle and an injection can injure a nerve</h2><p class="lede">What cadaver, animal and patient studies have found, step by step. This is a pathology lesson. It is not a technique.</p></div>
+<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 4 &middot; 3D</p><h2>How a needle and an injection can injure a nerve</h2><p class="lede">What cadaver, animal and patient studies have found, step by step. This is a pathology lesson. It is not a technique.</p></div>
 <div id="needle-fig"><noscript><p class="note" style="color:#C9D5EE">This figure is interactive. Turn on JavaScript to see it.</p></noscript></div>
 <p class="note" style="margin-top:14px;color:#C9D5EE">Illustrative schematic &middot; constructed from published descriptions, not a real specimen. Sources for this figure. Cadaver studies:<a class="cite" href="#ref-19">19</a><a class="cite" href="#ref-30">30</a><a class="cite" href="#ref-31">31</a> Animal studies:<a class="cite" href="#ref-16">16</a><a class="cite" href="#ref-17">17</a><a class="cite" href="#ref-18">18</a><a class="cite" href="#ref-22">22</a><a class="cite" href="#ref-23">23</a><a class="cite" href="#ref-24">24</a><a class="cite" href="#ref-25">25</a><a class="cite" href="#ref-26">26</a><a class="cite" href="#ref-27">27</a><a class="cite" href="#ref-28">28</a><a class="cite" href="#ref-29">29</a><a class="cite" href="#ref-36">36</a><a class="cite" href="#ref-37">37</a> Studies in patients:<a class="cite" href="#ref-20">20</a><a class="cite" href="#ref-21">21</a><a class="cite" href="#ref-32">32</a><a class="cite" href="#ref-33">33</a><a class="cite" href="#ref-34">34</a><a class="cite" href="#ref-35">35</a> Expert advisory:<a class="cite" href="#ref-38">38</a></p>
 </div></section>
