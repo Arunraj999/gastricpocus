@@ -2,7 +2,7 @@
    One engine; each block supplies its own scene in DATA. Original schematic drawings, not to scale. */
 (function () {
   "use strict";
-  var VER = 103;   /* v101 (v100 re-tagged at publish, 10 Dec 2026): virtual nerve stimulator with named motor responses (stim records, see docs/nora2-ai/blockplayer/stim-format.md) */
+  var VER = 104;   /* v101 (v100 re-tagged at publish, 10 Dec 2026): virtual nerve stimulator with named motor responses (stim records, see docs/nora2-ai/blockplayer/stim-format.md) */
   window.NORA_BLOCKPLAYER_VER = VER;
   var MM = 0.0952; /* 105 px = 1 cm */
   /* lower-case a leading ordinary word only, so "C5 root" and "EJV" keep their capitals */
@@ -160,7 +160,7 @@
     suprascapular: {
       title: "Suprascapular nerve block: posterior approach in the supraspinous fossa",
       entry: [640, 60], target: [359, 335], mm: 0.125, ori: ["Lateral", "Medial"],
-      scanTitle: "Sonoanatomy in the supraspinous fossa", altLabel: "Approach", alts: [["suprascapular", "Posterior: supraspinous fossa"], ["suprascapularant", "Anterior: under omohyoid"]],
+      scanTitle: "Sonoanatomy in the supraspinous fossa",
       recLab: { strong: ["Named in the technique", "technique"], weak: ["Worth finding", "worth finding"] },
       fascia: [
         { id: "inv", n: "Fascia over trapezius", d: "M0 70C200 64 440 64 640 72", t: "The first layer under the subcutaneous tissue. Trapezius lies directly beneath it." },
@@ -206,7 +206,6 @@
         { to: "L+7", say: "Advance a millimetre along the bone. The twitch returns at 0.5 mA: the tip is close.", hold: 2400 },
         { say: "Down to 0.2 mA. No twitch: the stimulator gives no sign that the tip is inside the nerve.", ma: 0.2, hold: 2800 },
         { say: "Inject against low pressure. The fluid spreads along the bone under the fascia.", inject: 1, hold: 3800 },
-        { say: "There is a second way to this nerve. Open Approach, above the image, to see it under omohyoid in the neck, where it is shallow and easier to see.", hold: 5200 },
         { say: "Now try it yourself: drag the needle, change the current, and see what happens off target.", hold: 3200 }
       ]
     }
@@ -615,8 +614,11 @@
       ".bp-oth{margin:6px 0 0;font-size:12.5px}.bp-oth summary{cursor:pointer;font-weight:700}.bp-oth ul{margin:4px 0 0;padding-left:18px}.bp-src{margin-top:4px}.bp-src small{overflow-wrap:anywhere}" +
       "@media (prefers-reduced-motion:reduce){.bp.twitch .bp-twitch{animation:none}}";
     document.head.appendChild(s); }
+  /* blocks with their own 3D probe pose in use in assets/bp3d.js. Any other block shows no "3D probe view" button.
+     Keep this list in step with POSE and HELD in bp3d.js. */
+  var P3D = [];
   function mount(el) {
-    var B0 = DATA[el.getAttribute("data-block")]; if (!B0) return; var MM = B0.mm || 0.0952, PC = 10 / MM; var B = JSON.parse(JSON.stringify(B0)); if (el.getAttribute("data-alts")) { B.alts = el.getAttribute("data-alts").split(",").map(function (q) { return q.split(":"); }); B.altLabel = el.getAttribute("data-alt-label") || B.altLabel; } var VI = +(el.getAttribute("data-var") || 0), VV = B.variants && B.variants[VI];
+    var B0 = DATA[el.getAttribute("data-block")]; if (!B0) return; var HAS3D = P3D.indexOf(el.getAttribute("data-block")) > -1; var MM = B0.mm || 0.0952, PC = 10 / MM; var B = JSON.parse(JSON.stringify(B0)); if (el.getAttribute("data-alts")) { B.alts = el.getAttribute("data-alts").split(",").map(function (q) { return q.split(":"); }); B.altLabel = el.getAttribute("data-alt-label") || B.altLabel; } var VI = +(el.getAttribute("data-var") || 0), VV = B.variants && B.variants[VI];
     var USA = B.look === "acoustic" && window.NORA_USA ? window.NORA_USA : null, USAH = null;   /* opt-in acoustic look: painter, labels, guided build-up */
     if (VV && VV.set) B.shapes.forEach(function (s) { var o = VV.set[s.id], k; if (o) for (k in o) s[k] = o[k]; });
     B.shapes = B.shapes.filter(function (s) { return !s.hide; });
@@ -670,7 +672,7 @@
       (B.shapes.some(function (s) { return s.t === "vein" && s.k === "ellipse"; }) ? '<label class="bp-prs">Probe pressure <input type="range" min="0" max="100" value="10" class="bp-press" aria-label="Probe pressure"></label>' : "") +
       '<button data-x="stim" class="bp-stimbtn" aria-pressed="false"' + (B.noStim || NONE ? ' aria-disabled="true" title="No motor response is sought for this block"' : ' title="Virtual nerve stimulator: switch on, then set the current"') + '>' + STIM_ICON + 'Stimulator</button>' +
       '<label class="bp-stimcur"><input type="range" class="bp-ma2" min="0.1" max="2" step="0.1" value="1" aria-label="Stimulating current in milliamps"' + (B.noStim || NONE ? ' disabled' : '') + '><output class="bp-ma2o" aria-live="off">1.0 mA</output></label>' +
-      '<button data-x="lens" aria-pressed="false">Anatomy lens</button>' + (B.no3d || B.child ? '' : '<button data-x="3d" aria-pressed="false">3D probe view</button>') + '<button data-x="sound" aria-pressed="true">Sound</button></div>' +
+      '<button data-x="lens" aria-pressed="false">Anatomy lens</button>' + (B.no3d || B.child || !HAS3D ? '' : '<button data-x="3d" aria-pressed="false">3D probe view</button>') + '<button data-x="sound" aria-pressed="true">Sound</button></div>' +
       (B.alts ? '<div class="bp-var bp-alt"><span>' + esc(B.altLabel || "Approach") + '</span>' + B.alts.map(function (q) { return '<button data-alt="' + q[0] + '" aria-pressed="' + (q[0] === el.getAttribute("data-block")) + '">' + esc(q[1]) + "</button>"; }).join("") + "</div>" : "") +
       (B.variants ? '<div class="bp-var"><span>' + esc(B.varLabel || "Variations") + '</span>' + B.variants.map(function (v, i) { return '<button data-var="' + i + '" aria-pressed="' + (i === VI) + '">' + esc(v.n) + (v.f ? " <b>" + v.f + "</b>" : "") + "</button>"; }).join("") + '<p class="bp-varn">' + esc(VV.t) + cite(B.varRef) + (VV.c ? cite(VV.c) : "") + "</p></div>" : "") +
       '<div class="bp-main"><div class="bp-stage">' + svg + '<p class="bp-hint">Drag anywhere on the image to steer the needle tip. Arrow keys also work: left and right advance and withdraw, up and down change the angle. Each fascia resists the tip, tents, then gives with a pop.</p></div>' +
@@ -1033,7 +1035,7 @@
         if (!on) { if (V3) V3.destroy(); V3 = null; if (c3) c3.remove(); c3 = null; return; }
         c3 = document.createElement("div"); c3.className = "bp-card bp-3d"; c3.innerHTML = '<h4>Probe and scan plane</h4><div class="bp-3dv"><p class="bp-3dl">Loading the 3D view…</p></div><p><small>The probe on the patient and the plane it scans, with this image on it. Drag to turn. The yellow dot is the probe marker, on the side shown at the left of the image.</small></p>';
         $(".bp-side").insertBefore(c3, $(".bp-side").firstChild);
-        import(new URL("assets/bp3d.js?v=1", document.baseURI).href).then(function (m) { var box = c3 && c3.querySelector(".bp-3dv"); if (!box) return; box.innerHTML = "";
+        import(new URL("assets/bp3d.js?v=2", document.baseURI).href).then(function (m) { var box = c3 && c3.querySelector(".bp-3dv"); if (!box) return; box.innerHTML = "";
           return m.mount(box, { block: el.getAttribute("data-block"), img: function () { return $(".bp-usimg").getAttribute("href"); }, ori: ORI, target: B.target, mm: MM }).then(function (v) { V3 = v; }); })
           ["catch"](function () { var box = c3 && c3.querySelector(".bp-3dv"); if (box) box.innerHTML = '<p class="bp-3dl">The 3D view could not load on this device.</p>'; }); }
       $(".bp-bar2").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-x]"); if (!b) return; var k = b.getAttribute("data-x"), on = b.getAttribute("aria-pressed") !== "true";

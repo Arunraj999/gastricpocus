@@ -34,7 +34,7 @@
     ],
     shapes: [
       { id: "aa", t: "artery", n: "Axillary artery", l: "AA", k: "circle", cx: 104, cy: 196, r: 28, lx: 104, ly: 200, avoid: 1, rec: "strong", c: 11,
-        x: "The landmark of the technique: the target lies about 3 cm caudal to its centre. The median, ulnar and radial nerves lie around it (not drawn): keep the needle caudal to the vessels." },
+        x: "The landmark of the technique: the target lies about 3 cm caudal to its centre. The median, ulnar and radial nerves lie around it: keep the needle caudal to the vessels." },
       { id: "av", t: "vein", n: "Axillary vein", l: "AV", k: "ellipse", cx: 182, cy: 206, rx: 30, ry: 13, lx: 182, ly: 210, avoid: 1, rec: "weak", c: 18,
         x: "Thin-walled and compressible under the probe. The medial cutaneous nerve of the arm runs close to it in the axilla." },
       { id: "mbcn", t: "nerve", n: "Medial cutaneous nerve of the arm", l: "MBCN", k: "circle", cx: 232, cy: 90, r: 7, lx: 232, ly: 76, bright: 1, rec: "weak", c: 18,
@@ -203,7 +203,7 @@
   if (P.icbn) P.icbn.stim = { none: true,
     compartment: "the fat beneath the axillary fascia, on the anterior surface of the conjoint tendon of latissimus dorsi and teres major, beside the intercostobrachial nerve",
     muscles_affected: [],
-    note: "The intercostobrachial nerve (T2, with the medial cutaneous nerve of the arm) is sensory: there is no twitch to seek, and the published techniques use ultrasound alone (ref 7, page text). The nearest motor nerves, the radial and ulnar nerves, lie deeper in the axilla and are not drawn in this scene. A twitch of latissimus dorsi or teres major would be direct muscle stimulation, meaning the tip has entered the conjoint tendon.",
+    note: "The intercostobrachial nerve (T2, with the medial cutaneous nerve of the arm) is sensory: there is no twitch to seek, and the published techniques use ultrasound alone (ref 7, page text). The nearest motor nerves, the radial and ulnar nerves, lie deeper in the axilla. A twitch of latissimus dorsi or teres major would be direct muscle stimulation, meaning the tip has entered the conjoint tendon.",
     sources: ["ref:7", "Roots: standard anatomy (Gray's Anatomy)"] };
   if (P.mcnarm) P.mcnarm.stim = { none: true,
     compartment: "the groove between the anterior muscles and triceps, beneath the brachial fascia, beside the basilic vein and the medial cutaneous nerve of the forearm",

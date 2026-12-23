@@ -22,6 +22,8 @@ const POSE = {
   raptir: { n: 'Lateral cord', t: 0.15, out: [0.05, -1, 0.25], eye: [-0.8, -1, 0.35] },
   costoclavicular: { n: 'Lateral cord', t: 0.0, out: [0.15, -1, 0.3], eye: [-0.6, -1, 0.4] }
 };
+/* poses not in use: a pose listed here is never drawn */
+const HELD = ['costoclavicular', 'suprascapularant', 'raptir', 'supraclavicular', 'suprascapular', 'superiortrunk', 'interscalene'];
 const WORD = { medial: [1, 0, 0], lateral: [-1, 0, 0], anterior: [0, -1, 0], posterior: [0, 1, 0], cephalad: [0, 0, 1], caudad: [0, 0, -1], superior: [0, 0, 1], inferior: [0, 0, -1] };
 function dirOf(label) { const v = new THREE.Vector3(); const s = String(label).toLowerCase();
   if (s.indexOf('anteromedial') > -1) v.add(new THREE.Vector3(1, -1, 0)); else if (s.indexOf('posterolateral') > -1) v.add(new THREE.Vector3(-1, 1, 0));
@@ -29,7 +31,10 @@ function dirOf(label) { const v = new THREE.Vector3(); const s = String(label).t
   else Object.keys(WORD).forEach(k => { if (s.indexOf(k) > -1) v.add(new THREE.Vector3(...WORD[k])); });
   return v.normalize(); }
 export async function mount(box, opt) {
-  const pose = POSE[opt.block] || POSE.interscalene, D = await load(), J = D.j;
+  /* a block draws the probe only from its own pose: no pose (or a held one) means no 3D probe view, never a stand-in */
+  const pose = Object.prototype.hasOwnProperty.call(POSE, opt.block) && HELD.indexOf(opt.block) < 0 ? POSE[opt.block] : null;
+  if (!pose) throw new Error('bp3d: no 3D probe pose for block ' + opt.block);
+  const D = await load(), J = D.j;
   const W = box.clientWidth || 300, H = Math.round(W * 0.72);
   const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); ren.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)); ren.setSize(W, H);
   ren.outputColorSpace = THREE.SRGBColorSpace; box.appendChild(ren.domElement);

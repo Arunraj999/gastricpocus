@@ -48,13 +48,7 @@
 <p>The superior trunk block is not one of the basic blocks proposed as core skills for every anaesthetist.<a class="cite" href="#ref-28">28</a> It uses the same probe, needle and in-plane approach as the interscalene block, but two more things have to be found on the scan: the point where C5 and C6 join, and the point where the suprascapular nerve leaves.<a class="cite" href="#ref-1">1</a> In one randomised trial two patients allocated to this block could not have it: in one the transverse cervical artery lay over the trunk, and in the other the suprascapular nerve could not be identified.<a class="cite" href="#ref-3">3</a></p></section>
 
 <section id="anatomy"><h2>Anatomy</h2>
-<!--NORA-SCENE3D:start--><div class="scene3d" id="scene3d" data-scene="superior-trunk" style="min-height:420px;margin:12px 0 18px"></div><script type="module">
-/* NORA-SCENE3D: block-specific rotating 3D, local draft. Loads when it nears the screen; if it cannot load it is simply left out. */
-const host = document.getElementById('scene3d');
-const start = () => import('./assets/blockscene3d.js?v=8').then(m => { const sc = m.mountBlockScene(host, { scene: host.dataset.scene }); window.__scene3d = sc; return sc.ready.then(() => { host.dataset.ready = '1'; }); })
-  .catch(e => { console.warn('scene3d', e); host.hidden = true; host.dataset.ready = 'error'; });
-if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '600px' }); io.observe(host); } else start();
-</script><!--NORA-SCENE3D:end-->
+
 <p>The C5 and C6 roots leave the interscalene groove and join to form the superior trunk. On ultrasound the trunk is a single structure with a bright connective tissue border, lying just beneath the prevertebral layer of the deep cervical fascia. The suprascapular nerve leaves its lateral side and runs laterally under omohyoid.<a class="cite" href="#ref-1">1</a></p>
 <p>Most of the nerve supply to the shoulder joint travels through this trunk: the suprascapular nerve to the posterior joint, the axillary nerve to the anterior and posterior joint, and the subscapular and lateral pectoral nerves to the anterior joint.<a class="cite" href="#ref-21">21</a> The skin over the top of the shoulder is the exception. It is supplied by the supraclavicular nerves of the cervical plexus, and the original description added a separate 5 mL superficial to the middle scalene to block them.<a class="cite" href="#ref-1">1</a></p>
 <h3 id="scn-level">The supraclavicular nerves at this level</h3>
@@ -77,12 +71,10 @@ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es =
 <path d="M560 70V140" stroke="#FFC61A" stroke-width="1.6" fill="none"/><path d="M560 146l-5 -9h10z" fill="#FFC61A"/></svg>
 <figcaption><b>Why lower is further.</b> In 23 volunteers the phrenic nerve lay a mean of 1.8 mm from the C5 root at the cricoid cartilage, and the gap widened by about 3 mm for every centimetre down the neck.<a class="cite" href="#ref-4">4</a> The 1.8 mm figure was measured; the three below it are that rate applied, not separate measurements. The study did not measure the gap at the trunk itself, so no figure is given for the block level. Original schematic, widths exaggerated.</figcaption></figure>
 <p>The dorsal scapular and long thoracic nerves run through the middle scalene, and at the interscalene level a nerve was visible in or on that muscle in 90% of patients.<a class="cite" href="#ref-23">23</a> Dissection gives a more varied picture for the long thoracic nerve: in 21 sides its upper roots lay mostly between the middle and posterior scalene, sometimes passed through the middle scalene, and less often lay over it.<a class="cite" href="#ref-53">53</a> A lateral-to-medial needle for an interscalene block has to cross the muscle. The superior trunk needle passes over its surface.<a class="cite" href="#ref-1">1</a></p>
-<p class="cta"><a class="btn sm" href="plexus-anatomy.html">See the trunk and its branches in 3D</a> <a class="btn sm" href="interscalene.html">Interscalene block</a> <a class="btn sm" href="phrenic-sparing.html">Phrenic-sparing blocks compared</a></p>
-<div class="slot">Cadaver dissection of the superior trunk and the departure of the suprascapular nerve, with and without labels. Add the image files in media/cadaver.</div></section>
+<p class="cta"><a class="btn sm" href="plexus-anatomy.html">See the trunk and its branches in 3D</a> <a class="btn sm" href="interscalene.html">Interscalene block</a> <a class="btn sm" href="phrenic-sparing.html">Phrenic-sparing blocks compared</a></p></section>
 
 <section id="surface"><h2>Surface anatomy</h2>
-<p>The probe lies in the posterior triangle behind the lateral border of sternocleidomastoid, lower than for an interscalene block: the roots are found first, then followed down the neck towards the clavicle until they join.<a class="cite" href="#ref-1">1</a></p>
-<div class="slot">Photograph of surface landmarks and probe position to be added.</div></section>
+<p>The probe lies in the posterior triangle behind the lateral border of sternocleidomastoid, lower than for an interscalene block: the roots are found first, then followed down the neck towards the clavicle until they join.<a class="cite" href="#ref-1">1</a></p></section>
 
 <section id="indications"><h2>Indications</h2>
 <ul>
@@ -126,7 +118,7 @@ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es =
 <div class="search"><input id="op-q" type="search" placeholder="Search operations, for example “cuff” or “fracture”" aria-label="Search operations"></div>
 <div class="filters" id="op-filters"><button class="btn sm" type="button" data-cat="" aria-pressed="true">All</button><button class="btn sm" type="button" data-cat="Arthroscopic" aria-pressed="false">Arthroscopic</button><button class="btn sm" type="button" data-cat="Arthroplasty" aria-pressed="false">Arthroplasty</button><button class="btn sm" type="button" data-cat="Open surgery" aria-pressed="false">Open surgery</button><button class="btn sm" type="button" data-cat="Trauma" aria-pressed="false">Trauma</button><button class="btn sm" type="button" data-cat="Clavicle and ACJ" aria-pressed="false">Clavicle and ACJ</button><button class="btn sm" type="button" data-cat="Not suited" aria-pressed="false">Not suited</button></div>
 <div class="tscroll"><table id="op-table"><thead><tr><th>Operation</th><th>Group</th><th>Suitability</th><th>Evidence</th></tr></thead><tbody><tr data-cat="Arthroscopic"><td><b>Arthroscopic rotator cuff repair</b></td><td>Arthroscopic</td><td><span class="k yes">Well suited</span></td><td><span class="chip rct">Randomised trials</span><a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-13">13</a></td></tr><tr data-cat="Arthroscopic"><td><b>Labral repair and stabilisation (Bankart, SLAP)</b></td><td>Arthroscopic</td><td><span class="k yes">Well suited</span></td><td><span class="chip obs">First described for this operation</span><a class="cite" href="#ref-1">1</a></td></tr><tr data-cat="Arthroscopic"><td><b>Arthroscopic subacromial decompression</b></td><td>Arthroscopic</td><td><span class="k yes">Well suited</span></td><td><span class="chip rct">Trials of arthroscopic surgery</span><a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-3">3</a></td></tr><tr data-cat="Arthroscopic"><td><b>Biceps tenodesis or tenotomy</b></td><td>Arthroscopic</td><td><span class="k yes">Well suited</span></td><td><span class="chip rct">Trials of arthroscopic surgery</span><a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-3">3</a></td></tr><tr data-cat="Arthroscopic"><td><b>Capsular release for frozen shoulder</b></td><td>Arthroscopic</td><td><span class="k yes">Well suited</span></td><td><span class="chip rct">Trials of arthroscopic surgery</span><a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-3">3</a></td></tr><tr data-cat="Trauma"><td><b>Plating of a proximal or mid-shaft humeral fracture</b></td><td>Trauma</td><td><span class="k yes">Well suited</span></td><td><span class="chip rct">Randomised trial</span><a class="cite" href="#ref-15">15</a></td></tr><tr data-cat="Arthroplasty"><td><b>Total or reverse shoulder replacement</b></td><td>Arthroplasty</td><td><span class="k part">Suited</span></td><td><span class="chip obs">By territory</span></td></tr><tr data-cat="Open surgery"><td><b>Open rotator cuff repair or stabilisation</b></td><td>Open surgery</td><td><span class="k part">Suited</span></td><td><span class="chip obs">By territory</span></td></tr><tr data-cat="Clavicle and ACJ"><td><b>Clavicle fracture fixation</b></td><td>Clavicle and ACJ</td><td><span class="k part">Suited</span></td><td><span class="chip obs">Skin needs a separate injection</span><a class="cite" href="#ref-1">1</a> <span class="chip rct">RCTs as SCUT</span><a class="cite" href="#ref-39">39</a><a class="cite" href="#ref-40">40</a><a class="cite" href="#ref-41">41</a></td></tr><tr data-cat="Not suited"><td><b>Elbow surgery</b></td><td>Not suited</td><td><span class="k no">Choose another block</span></td><td><span class="chip obs">Lower trunks not targeted</span><a class="cite" href="#ref-1">1</a></td></tr><tr data-cat="Not suited"><td><b>Forearm and hand surgery</b></td><td>Not suited</td><td><span class="k no">Choose another block</span></td><td><span class="chip obs">Lower trunks not targeted</span><a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-17">17</a></td></tr></tbody></table></div>
-<p class="note">“By territory” means the operation lies within the area this block covers but I have not attached a study of that specific operation. Add your own references and local practice to these rows.</p></section>
+<p class="note">“By territory” means the operation lies within the area this block covers but I have not attached a study of that specific operation.</p></section>
 
 <section id="nerves"><h2>Nerves blocked</h2>
 <p>The block is aimed at the C5 and C6 fibres after they have joined and before any of them has left, so the suprascapular nerve is included.<a class="cite" href="#ref-1">1</a> These are the fibres that reach the shoulder through the suprascapular, axillary, subscapular and lateral pectoral nerves.<a class="cite" href="#ref-21">21</a></p>
@@ -163,49 +155,7 @@ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es =
 </div></section>
 
 <section id="needle"><h2>Needle path and nerve stimulator</h2>
-<!--NORA-CUTAWAY:start id=ul-cut-02-superior-trunk--><figure class="cutaway" id="cutaway-ul-cut-02-superior-trunk" data-block="ul-cut-02-superior-trunk" data-def="media/model3d/cutaway/ul-cut-02-superior-trunk.figure.json" data-style="box" data-stage="" style="margin:14px 0 18px;max-width:100%"><div class="cutaway-host" style="position:relative;min-height:200px"><img class="cutaway-poster" src="media/figs/cutaway/ul-cut-02-superior-trunk.jpg?v=19121103" width="1385" height="639" alt="Superior trunk block: still picture of the tissue block in its default view. Small picture: the patient with the probe resting on the skin and a box round the probe. Large picture: the magnified block cut out under the probe, with the layers in cross-section, the needle through them and the local anaesthetic in its plane. Illustrative, not to scale." loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;vertical-align:top"></div><figcaption class="cutaway-cap" style="font-size:13.5px;color:var(--mute);line-height:1.5;margin:8px 0 0;max-width:820px"><b>Tissue block under the probe (still picture).</b> Adult anatomy model. Illustrative. Not to scale. Draft awaiting review. The spread of local anaesthetic is illustrative. The turning block, with its guided build-up, loads in place of this picture when this part of the page is on screen. <span class="cutaway-note" hidden>The turning block could not be loaded on this device; the still picture stays. </span>Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived).</figcaption></figure><script type="module">
-/* NORA-CUTAWAY: cutaway tissue block, local draft (docs/nora2-ai/cutaway/apply_cutaway.py). The poster is a still of the
-   default view; the turning block loads when the figure nears the screen. One live block per page: another cutaway figure on
-   the same page takes over only once this one has left the screen; it comes back when it is looked at again. */
-const REG = window.__noraCutaway || (window.__noraCutaway = { live: null, figs: [], bound: false });
-const ENGINE = './assets/cutaway3d.js?v=10';
-const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
-function unmount(x) {
-  if (x.fig) { try { x.fig.dispose(); } catch (e) { /* already gone */ } }
-  if (x.el) x.el.remove(); x.fig = x.el = null; x.poster.hidden = false; x.cap.hidden = false; x.state = 'poster'; delete x.fg.dataset.ready;
-  if (REG.live === x) REG.live = null;
-}
-function mount(x) {
-  if (x.state !== 'poster') return; x.state = 'loading';
-  if (REG.live && REG.live !== x) unmount(REG.live); REG.live = x;
-  import(ENGINE).then(m => {
-    if (x.state !== 'loading') return;
-    const el = document.createElement('div'); el.className = 'cutaway-live'; x.host.appendChild(el); x.el = el;
-    const d = x.fg.dataset;
-    const fig = m.mountCutaway(el, { block: d.block, def: d.def || undefined, style: d.style || undefined, stage: d.stage || undefined, labDraft: true });
-    x.fig = fig; window.__cutaway = fig;
-    return fig.ready.then(() => { if (x.state !== 'loading') return; x.state = 'live'; x.poster.hidden = true; x.cap.hidden = true; d.ready = '1'; });
-  }).catch(e => { console.warn('cutaway', e); unmount(x); x.state = 'failed'; x.fg.dataset.ready = 'error'; x.note.hidden = false; });
-}
-function choose() {
-  if (REG.live && REG.live.state !== 'failed' && onScreen(REG.live.fg)) return;
-  const near = REG.figs.filter(x => x.near && x.state === 'poster'); if (!near.length) return;
-  const mid = window.innerHeight / 2, dist = x => { const r = x.fg.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - mid); };
-  near.sort((a, b) => dist(a) - dist(b)); mount(near[0]);
-}
-for (const fg of document.querySelectorAll('figure.cutaway:not([data-bound])')) {
-  fg.dataset.bound = '1';
-  REG.figs.push({ fg, host: fg.querySelector('.cutaway-host'), poster: fg.querySelector('.cutaway-poster'), cap: fg.querySelector('.cutaway-cap'), note: fg.querySelector('.cutaway-note'), fig: null, el: null, state: 'poster', near: false });
-}
-if (!REG.bound) {
-  REG.bound = true;
-  if ('IntersectionObserver' in window) {
-    REG.io = new IntersectionObserver(es => { for (const e of es) { const x = REG.figs.find(f => f.fg === e.target); if (x) x.near = e.isIntersecting; } choose(); }, { rootMargin: '400px' });
-    let tick = false; window.addEventListener('scroll', () => { if (tick || REG.figs.length < 2) return; tick = true; requestAnimationFrame(() => { tick = false; choose(); }); }, { passive: true });
-  }
-}
-for (const x of REG.figs) { if (REG.io && !x.observed) { x.observed = true; REG.io.observe(x.fg); } else if (!REG.io && x.state === 'poster') mount(x); }
-</script><p class="cutaway-draftnote" style="font-size:13.5px;line-height:1.5;margin:-6px 0 18px;padding:8px 12px;border-left:3px solid #E0A526;background:rgba(224,165,38,.10);border-radius:0 8px 8px 0;max-width:820px"><b>Draft figure awaiting review.</b></p><!--NORA-CUTAWAY:end id=ul-cut-02-superior-trunk-->
+
 <p>Steer the needle yourself. The panel names each layer the tip crosses, from the skin through both layers of the deep cervical fascia to the surface of the middle scalene. Wipe between the ultrasound picture and the anatomy beneath it, switch on the nerve stimulator to see which muscles answer and how the current is brought down, then inject and watch where the fluid goes. Or press Play the block to watch the whole sequence first.</p>
 <div class="block-player" data-block="superiortrunk"></div>
 <p class="langnote" style="border-radius:14px;text-align:left;padding:14px 18px;margin:16px 0">Draft awaiting review.</p>
@@ -235,16 +185,12 @@ for (const x of REG.figs) { if (REG.io && !x.observed) { x.observed = true; REG.
 <section id="continuous"><h2>Continuous techniques</h2>
 <p>In a double-blind randomised trial of 100 patients having arthroscopic shoulder surgery, a superior trunk catheter was compared with a suprascapular catheter placed by the surgeon under arthroscopic vision. At 24 hours the suprascapular catheter could not be shown to be non-inferior: worst pain was higher by a mean of 0.9 points (95% CI 0.1 to 1.7). It did, however, produce significantly less hemidiaphragmatic paresis at 24 hours than the superior trunk catheter.<a class="cite" href="#ref-14">14</a></p></section>
 
-<section id="video"><h2>Video demonstrations</h2>
-<div class="grid g2"><div class="slot">Scanning from the roots to the trunk and the suprascapular nerve. Add the YouTube ID or file name in content.js.</div><div class="slot">Needling and spread of local anaesthetic around the trunk. Video to be added.</div></div></section>
-
 <section id="contra"><h2>Contraindications</h2>
 <ul>
 <li>This block reduces phrenic nerve involvement; it does not remove it. With 15 mL of ropivacaine 0.5%, some degree of paresis followed in 76.3%.<a class="cite" href="#ref-3">3</a> For a patient who could not tolerate any loss of diaphragm function, lower the dose or choose a block further from the phrenic nerve.<a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-13">13</a><a class="cite" href="#ref-14">14</a></li>
 <li>An artery lying across the trunk, or a suprascapular nerve that cannot be found, were reasons to abandon the block in one trial.<a class="cite" href="#ref-3">3</a></li>
 <li>Choose the approach for the individual patient, taking account of comorbidity and the type of surgery.<a class="cite" href="#ref-22">22</a></li>
-</ul>
-<div class="slot">General contraindications to peripheral nerve block, with references, to be added.</div></section>
+</ul></section>
 
 <section id="complications"><h2>Side effects and complications</h2>
 <p><b>Hemidiaphragmatic paresis</b> is less frequent than after interscalene block but still occurs. Reported rates by trial and dose are shown below. Tap a bar for the detail.</p>
@@ -329,6 +275,6 @@ for (const x of REG.figs) { if (REG.io && !x.observed) { x.observed = true; REG.
 <script src="assets/usim.js"></script>
 <script src="assets/site.js?v=96"></script>
 <script src="assets/bp/superiortrunk.js?v=5"></script>
-<script src="assets/blockplayer.js?v=103"></script>
+<script src="assets/blockplayer.js?v=104"></script>
 </body>
 </html>

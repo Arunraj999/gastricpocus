@@ -48,7 +48,7 @@
   var c = function (n) { return ' <a class="cite" href="#ref-' + n + '">' + n + "</a>"; };
   var REF = function (where) { return { press: 45, dog: 46, last: 47, cons: 3, where: where }; };
   var SKIN = "M0 47H640";
-  var ALTS = [["scalp_so", "Supraorbital and supratrochlear"], ["scalp_zt", "Zygomaticotemporal"], ["scalp_at", "Auriculotemporal"], ["scalp_gan", "Great auricular"], ["scalp_lon", "Lesser occipital"], ["scalp_gon", "Greater occipital"]];
+  var ALTS = [["scalp_so", "Supraorbital and supratrochlear"], ["scalp_at", "Auriculotemporal"], ["scalp_gan", "Great auricular"], ["scalp_lon", "Lesser occipital"], ["scalp_gon", "Greater occipital"]];
   var SENS = function (who, palsy, body, noMus) { return { cap: "No motor response expected: a skin branch here", who: who, view: { body: body }, mus: [], noMus: noMus || "No muscle: a skin branch at this site.", palsy: palsy }; };
   var PRESS = "No pressure study exists for these small scalp nerves. At the interscalene roots, with the needle touching a root, opening injection pressure reached 15 psi or more";
   var REFUSE = "No pressure study exists for these small scalp nerves. At the interscalene roots, opening injection pressure reached 15 psi or more in 35 of 36 injections with the needle touching a root; 1 mm away it stayed below 15 psi.";
