@@ -1,0 +1,2666 @@
+{
+ "format": "nora2-hn-block/2",
+ "id": "mandibular",
+ "items": [
+  "1.14",
+  "1.15",
+  "1.11"
+ ],
+ "title": "Mandibular nerve and its branches in the jaw",
+ "lede": "Four views of one model: the course of the nerve, then the mandibular nerve block, the inferior alveolar and lingual nerves, and the mental nerve.",
+ "viewer": "skull",
+ "laColour": "#58D6C4",
+ "draft": "Draft awaiting review.",
+ "note": "Illustrative adult model. The needle and the local anaesthetic are drawings.",
+ "tourIntro": "Press Play to build this view step by step, or drag the model to turn it.",
+ "built": "blocks/mandibular_built.json",
+ "soft": [
+  {
+   "id": "skin",
+   "kind": "skin",
+   "label": "Skin"
+  },
+  {
+   "id": "medial_pterygoid",
+   "kind": "muscle",
+   "fibre": [
+    "medial_pterygoid"
+   ],
+   "label": "Medial pterygoid"
+  },
+  {
+   "id": "lateral_pterygoid",
+   "kind": "muscle",
+   "fibre": [
+    "lateral_pterygoid_superior",
+    "lateral_pterygoid_inferior"
+   ],
+   "label": "Lateral pterygoid"
+  },
+  {
+   "id": "temporalis",
+   "kind": "muscle",
+   "fibre": [
+    "temporalis"
+   ],
+   "label": "Temporalis"
+  },
+  {
+   "id": "masseter",
+   "kind": "muscle",
+   "fibre": [
+    "masseter_superficial",
+    "masseter_deep"
+   ],
+   "label": "Masseter"
+  }
+ ],
+ "vessels": [
+  {
+   "n": "Maxillary artery"
+  },
+  {
+   "n": "Inferior alveolar artery"
+  },
+  {
+   "n": "Middle meningeal artery"
+  },
+  {
+   "n": "Maxillary veins"
+  },
+  {
+   "n": "Pterygoid venous plexus",
+   "built": true
+  }
+ ],
+ "bones": [
+  {
+   "id": "lingula_r",
+   "built": true,
+   "follows": "mandible"
+  }
+ ],
+ "faces": [
+  {
+   "id": "section_molar",
+   "built": true
+  }
+ ],
+ "views": [
+  {
+   "id": "jaw",
+   "chip": "The nerve in the jaw",
+   "title": "The nerve in the jaw",
+   "text": [
+    "The mandibular nerve (V3) leaves the skull through foramen ovale and divides just below it, behind the lateral pterygoid plate. The otic ganglion lies on its inner side.",
+    "The inferior alveolar nerve runs down inside the ramus, gives off the nerve to mylohyoid, and enters the bone at the mandibular foramen, behind the lingula. It runs in the canal under the teeth. The mental nerve leaves through the mental foramen and the incisive nerve goes on forwards inside the bone. The lingual nerve lies in front and stays outside the bone.",
+    "The ramus is opened from the notch down to the foramen, and the body of the jaw is opened along the canal."
+   ],
+   "cam": [
+    86,
+    8,
+    235,
+    [
+     -33.0,
+     -128.0,
+     1484.0
+    ]
+   ],
+   "hide": [
+    "zygomatic_bone_r"
+   ],
+   "ghost": {
+    "temporal_bone_r": 0.2
+   },
+   "boxes": [
+    {
+     "a": [
+      -72,
+      -141,
+      1507
+     ],
+     "b": [
+      -49,
+      -104,
+      1523
+     ],
+     "on": [
+      "temporal_bone_r"
+     ]
+    },
+    {
+     "a": [
+      -56.8,
+      -131.4,
+      1480.7
+     ],
+     "b": [
+      -21.8,
+      -111.0,
+      1503.4
+     ],
+     "on": [
+      "mandible"
+     ]
+    }
+   ],
+   "trough": {
+    "lines": [
+     [
+      "Inferior alveolar nerve",
+      0,
+      [
+       -35.63,
+       -118.18,
+       1481.01
+      ],
+      [
+       -21.2,
+       -154.82,
+       1445.77
+      ]
+     ],
+     [
+      "Mental nerve in the mental canal",
+      0,
+      0,
+      24
+     ]
+    ],
+    "r": 3.6,
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "on": [
+     "mandible"
+    ]
+   },
+   "nerves": [
+    "v3",
+    "root"
+   ],
+   "hi": [
+    "v3"
+   ],
+   "vessels": [
+    "Inferior alveolar artery"
+   ],
+   "labels": [
+    {
+     "open": "foramen_ovale",
+     "when": [
+      "origin",
+      "rest"
+     ]
+    },
+    {
+     "open": "mandibular_foramen!",
+     "when": [
+      "ramus",
+      "rest"
+     ]
+    },
+    {
+     "open": "mental_foramen",
+     "when": [
+      "canal",
+      "rest"
+     ]
+    },
+    {
+     "t": "Trigeminal ganglion",
+     "at": [
+      -17.0,
+      -103.0,
+      1523.6
+     ],
+     "on": "Trigeminal ganglion",
+     "when": [
+      "origin",
+      "rest"
+     ]
+    },
+    {
+     "t": "Mandibular nerve (V3)",
+     "at": [
+      -23.38,
+      -112.18,
+      1513.65
+     ],
+     "on": "Mandibular nerve (V3), trunk",
+     "when": [
+      "origin",
+      "rest"
+     ]
+    },
+    {
+     "t": "Otic ganglion",
+     "at": [
+      -22.54,
+      -113.44,
+      1510.83
+     ],
+     "on": "Otic ganglion",
+     "when": [
+      "origin"
+     ]
+    },
+    {
+     "t": "Auriculotemporal nerve",
+     "at": [
+      -52.77,
+      -100.84,
+      1510.98
+     ],
+     "on": "Auriculotemporal nerve",
+     "wide": true,
+     "when": [
+      "origin",
+      "rest"
+     ]
+    },
+    {
+     "t": "Buccal nerve",
+     "at": [
+      -32.42,
+      -136.3,
+      1478.09
+     ],
+     "on": "Buccal nerve",
+     "wide": true,
+     "when": [
+      "origin",
+      "rest"
+     ]
+    },
+    {
+     "t": "Lingual nerve",
+     "at": [
+      -31.16,
+      -123.31,
+      1483.85
+     ],
+     "on": "Lingual nerve",
+     "when": [
+      "origin",
+      "ramus",
+      "rest"
+     ]
+    },
+    {
+     "t": "Inferior alveolar nerve",
+     "at": [
+      -35.49,
+      -115.28,
+      1489.8
+     ],
+     "on": "Posterior division of mandibular nerve",
+     "when": [
+      "origin",
+      "ramus",
+      "rest"
+     ]
+    },
+    {
+     "t": "Inferior alveolar nerve in the mandibular canal",
+     "at": [
+      -31.5,
+      -136.73,
+      1458.27
+     ],
+     "on": "Inferior alveolar nerve",
+     "when": [
+      "canal",
+      "rest"
+     ],
+     "wide": false
+    },
+    {
+     "t": "Mental nerve",
+     "at": [
+      -19.89,
+      -167.03,
+      1452.02
+     ],
+     "on": "Mental nerve",
+     "when": [
+      "canal",
+      "rest"
+     ]
+    },
+    {
+     "t": "Lateral pterygoid plate",
+     "at": [
+      -23.66,
+      -129.31,
+      1500.75
+     ],
+     "kind": "bone",
+     "when": [
+      "origin"
+     ]
+    },
+    {
+     "t": "Inferior alveolar artery",
+     "at": [
+      -35.92,
+      -117.18,
+      1483.23
+     ],
+     "on": "Inferior alveolar artery",
+     "kind": "vessel",
+     "wide": true,
+     "when": [
+      "canal"
+     ]
+    },
+    {
+     "t": "Inferior alveolar nerve in the canal",
+     "at": [
+      -22.62,
+      -151.88,
+      1446.95
+     ],
+     "on": "Inferior alveolar nerve",
+     "when": [
+      "section"
+     ]
+    },
+    {
+     "t": "Inferior alveolar artery",
+     "at": [
+      -24.2,
+      -154.78,
+      1447.95
+     ],
+     "on": "Inferior alveolar artery",
+     "kind": "vessel",
+     "when": [
+      "section"
+     ]
+    },
+    {
+     "t": "Lingual nerve",
+     "at": [
+      -9.58,
+      -141.42,
+      1459.53
+     ],
+     "on": "Lingual nerve",
+     "when": [
+      "section"
+     ]
+    },
+    {
+     "t": "Cortical bone",
+     "at": [
+      -24.4,
+      -150.2,
+      1441.47
+     ],
+     "kind": "bone",
+     "when": [
+      "section"
+     ]
+    },
+    {
+     "t": "Spongy bone",
+     "at": [
+      -23.4,
+      -150.2,
+      1452.9
+     ],
+     "kind": "bone",
+     "when": [
+      "section"
+     ]
+    },
+    {
+     "t": "Lingula",
+     "at": [
+      -34.32,
+      -122.35,
+      1484.01
+     ],
+     "kind": "bone",
+     "sub": "constructed from published anatomy",
+     "when": [
+      "ramus"
+     ]
+    },
+    {
+     "t": "Nerve to mylohyoid",
+     "at": [
+      -32.73,
+      -122.9,
+      1473.22
+     ],
+     "on": "Nerve to mylohyoid muscle",
+     "wide": true,
+     "when": [
+      "ramus"
+     ]
+    },
+    {
+     "t": "Incisive nerve",
+     "at": [
+      -13.96,
+      -162.79,
+      1445.16
+     ],
+     "on": "Incisive nerve",
+     "when": [
+      "canal"
+     ]
+    },
+    {
+     "t": "Mental canal and its anterior loop",
+     "at": [
+      -18.24,
+      -165.18,
+      1445.52
+     ],
+     "on": "Mental nerve in the mental canal",
+     "when": [
+      "canal"
+     ],
+     "wide": true
+    },
+    {
+     "t": "Branches to the lower lip",
+     "at": [
+      -18.39,
+      -173.98,
+      1459.73
+     ],
+     "on": "Mental nerve, branches to the lower lip",
+     "when": [
+      "canal"
+     ],
+     "wide": true
+    }
+   ],
+   "rest": "rest",
+   "tour": [
+    {
+     "id": "closed",
+     "open": false,
+     "labels": false,
+     "caption": "The right side of the skull and the lower jaw, closed. The nerve cannot be seen: it runs deep to the cheek bone and then inside the jaw.",
+     "set": {
+      "nerves": [],
+      "vessels": []
+     },
+     "vessels": []
+    },
+    {
+     "id": "opened",
+     "caption": "The cheek bone and its arch are taken away. The ramus is opened from the notch down to the foramen, and the body of the jaw is opened along its canal. The cut faces show the spongy bone inside.",
+     "set": {
+      "nerves": []
+     },
+     "vessels": [],
+     "labels": false
+    },
+    {
+     "id": "origin",
+     "cam": [
+      72,
+      16,
+      120,
+      [
+       -26.0,
+       -114.0,
+       1513.0
+      ]
+     ],
+     "caption": "The trigeminal ganglion lies inside the skull. Its third division, the mandibular nerve, drops through foramen ovale and divides at once, just behind the lateral pterygoid plate. The small otic ganglion lies on its inner side.",
+     "vessels": []
+    },
+    {
+     "id": "ramus",
+     "cam": [
+      -74,
+      6,
+      118,
+      [
+       -37.0,
+       -122.0,
+       1486.0
+      ]
+     ],
+     "set": {
+      "planes": [
+       {
+        "n": [
+         1,
+         0,
+         0
+        ],
+        "at": [
+         -25.4,
+         -120.0,
+         1490.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "a": [
+         -72,
+         -141,
+         1507
+        ],
+        "b": [
+         -49,
+         -104,
+         1523
+        ],
+        "on": [
+         "temporal_bone_r"
+        ]
+       }
+      ],
+      "hide": [
+       "zygomatic_bone_r",
+       "maxilla_r",
+       "palatine_bone_r",
+       "teeth_upper"
+      ]
+     },
+     "caption": "The inner side of the ramus. The inferior alveolar nerve gives off the nerve to mylohyoid and enters the bone at the mandibular foramen, behind the lingula. The lingual nerve runs in front of it and stays outside the bone.",
+     "vessels": []
+    },
+    {
+     "id": "canal",
+     "cam": [
+      70,
+      6,
+      150,
+      [
+       -32.0,
+       -137.0,
+       1462.0
+      ]
+     ],
+     "caption": "Inside the jaw the nerve runs in the mandibular canal under the roots of the teeth, with the inferior alveolar artery. The mental nerve loops forwards, then turns back and up to leave at the mental foramen. The incisive nerve goes on inside the bone."
+    },
+    {
+     "id": "section",
+     "section": true,
+     "faces": [
+      "section_molar"
+     ],
+     "cam": [
+      137.0,
+      10,
+      70,
+      [
+       -23.0,
+       -150.0,
+       1453.0
+      ]
+     ],
+     "set": {
+      "planes": [
+       {
+        "n": [
+         -0.574,
+         0.819,
+         0.0
+        ],
+        "at": [
+         -23.9,
+         -150.2,
+         1447.9
+        ],
+        "on": [
+         "mandible",
+         "teeth_lower"
+        ]
+       }
+      ],
+      "boxes": [],
+      "trough": null,
+      "ghostAll": 0.06,
+      "ghost": {
+       "mandible": 1,
+       "teeth_lower": 1
+      },
+      "hi": []
+     },
+     "caption": "The body of the jaw cut across at the first molar, seen from behind. The nerve and its artery lie in the canal, inside the spongy bone, nearer the tongue side."
+    },
+    {
+     "id": "rest",
+     "caption": "The whole course: ganglion, foramen ovale, the divisions behind the lateral pterygoid plate, the ramus, the canal and the mental foramen. Drag to turn the model."
+    }
+   ],
+   "refs": [
+    1,
+    2,
+    4,
+    19,
+    21,
+    23,
+    29,
+    30,
+    33,
+    38,
+    39,
+    50
+   ]
+  },
+  {
+   "id": "v3",
+   "chip": "Mandibular nerve block",
+   "title": "Mandibular nerve block",
+   "text": [
+    "The needle enters at the midpoint of the lower border of the zygomatic arch, over the mandibular notch, and passes straight in, between the coronoid process in front and the condyle behind, until it meets the lateral pterygoid plate.",
+    "It is then drawn back and turned backwards and downwards, to lie behind the back border of the plate, beside the nerve as it divides below foramen ovale.",
+    "The maxillary artery and the pterygoid venous plexus lie in this space. The artery usually runs on the outer side of the lateral pterygoid muscle; in some people it runs deep to it or through it."
+   ],
+   "cam": [
+    64,
+    24,
+    150,
+    [
+     -31.0,
+     -124.0,
+     1504.0
+    ]
+   ],
+   "hide": [
+    "zygomatic_bone_r"
+   ],
+   "ghost": {
+    "temporal_bone_r": 0.25
+   },
+   "boxes": [
+    {
+     "a": [
+      -72,
+      -141,
+      1507
+     ],
+     "b": [
+      -49,
+      -104,
+      1523
+     ],
+     "on": [
+      "temporal_bone_r"
+     ]
+    }
+   ],
+   "nerves": [
+    "v3"
+   ],
+   "hi": [
+    "Mandibular nerve (V3), trunk",
+    "Posterior division of mandibular nerve",
+    "Anterior division of mandibular nerve"
+   ],
+   "vessels": [
+    "Maxillary artery",
+    "Middle meningeal artery",
+    "Pterygoid venous plexus"
+   ],
+   "soft": {
+    "skin": 0,
+    "masseter": 0,
+    "temporalis": 0,
+    "lateral_pterygoid": 0,
+    "medial_pterygoid": 0
+   },
+   "needle": {
+    "entry": [
+     -65.97,
+     -125.7,
+     1505.7
+    ],
+    "tip": [
+     -24.49,
+     -125.7,
+     1505.7
+    ],
+    "lead": 16,
+    "length": 60,
+    "crosses": [
+     {
+      "surface": "skin",
+      "s": 0,
+      "give": 4,
+      "keep": 0.3,
+      "floor": 0.3,
+      "cap": "Through the skin."
+     },
+     {
+      "surface": "masseter",
+      "s": 7.58,
+      "give": 3,
+      "keep": 0.3,
+      "cap": "Through the masseter."
+     },
+     {
+      "surface": "temporalis",
+      "s": 16.53,
+      "give": 3,
+      "keep": 0.3,
+      "cap": "Through the temporalis."
+     }
+    ],
+    "atTarget": "The tip rests on the lateral pterygoid plate.",
+    "redirect": {
+     "tip": [
+      -31.49,
+      -118.95,
+      1503.95
+     ],
+     "withdraw": 16.6,
+     "crosses": [
+      {
+       "surface": "temporalis",
+       "s": 17.76,
+       "give": 3,
+       "keep": 0.3,
+       "cap": "Through the temporalis."
+      }
+     ],
+     "atTarget": "The tip lies behind the back border of the plate, beside the nerve."
+    }
+   },
+   "la": {
+    "at": [
+     -30.29,
+     -118.79,
+     1503.39
+    ],
+    "r": 5.0,
+    "against": [
+     "sphenoid_bone",
+     "mandible",
+     "temporal_bone_r"
+    ],
+    "round": [
+     {
+      "nerve": "Posterior division of mandibular nerve",
+      "line": 0,
+      "r": 2.8,
+      "reach": 9
+     },
+     {
+      "nerve": "Anterior division of mandibular nerve",
+      "line": 0,
+      "r": 2.4,
+      "reach": 7
+     },
+     {
+      "nerve": "Mandibular nerve (V3), trunk",
+      "line": 0,
+      "r": 2.6,
+      "reach": 6
+     }
+    ]
+   },
+   "numbed": {
+    "territories": [],
+    "held": [
+     "auriculotemporal",
+     "buccal",
+     "mental"
+    ],
+    "also": [
+     "Skin in front of the ear and of the temple (auriculotemporal nerve)",
+     "Skin and lining of the cheek (buccal nerve)",
+     "Lower lip (mental nerve)",
+     "Front two-thirds of the tongue (lingual nerve)",
+     "Lower teeth and the jaw bone (inferior alveolar nerve)",
+     "The chewing muscles are supplied by the same nerve"
+    ],
+    "note": "Areas overlap with their neighbours and vary between people."
+   },
+   "labels": [
+    {
+     "t": "Needle entry: midpoint of the lower border of the zygomatic arch",
+     "at": [
+      -65.97,
+      -125.7,
+      1505.7
+     ],
+     "kind": "tool",
+     "when": [
+      "closed"
+     ]
+    },
+    {
+     "t": "Zygomatic arch",
+     "at": [
+      -60.94,
+      -118.24,
+      1516.13
+     ],
+     "kind": "bone",
+     "when": [
+      "closed",
+      "opened"
+     ]
+    },
+    {
+     "t": "Masseter",
+     "at": [
+      -55.36,
+      -134.76,
+      1491.24
+     ],
+     "kind": "part",
+     "when": [
+      "opened",
+      "plate"
+     ]
+    },
+    {
+     "t": "Temporalis",
+     "at": [
+      -56.62,
+      -128.88,
+      1538.75
+     ],
+     "kind": "part",
+     "when": [
+      "opened",
+      "plate"
+     ]
+    },
+    {
+     "t": "Lateral pterygoid",
+     "at": [
+      -38.6,
+      -115.37,
+      1507.73
+     ],
+     "kind": "part",
+     "when": [
+      "muscle"
+     ]
+    },
+    {
+     "t": "Mandibular notch",
+     "at": [
+      -40.23,
+      -126.06,
+      1494.37
+     ],
+     "kind": "bone",
+     "when": [
+      "muscle",
+      "nerve"
+     ]
+    },
+    {
+     "t": "Coronoid process",
+     "at": [
+      -42.14,
+      -141.71,
+      1504.54
+     ],
+     "kind": "bone",
+     "wide": true,
+     "when": [
+      "muscle",
+      "nerve"
+     ]
+    },
+    {
+     "t": "Condyle",
+     "at": [
+      -46.57,
+      -103.76,
+      1512.95
+     ],
+     "kind": "bone",
+     "wide": true,
+     "when": [
+      "muscle",
+      "nerve"
+     ]
+    },
+    {
+     "t": "Lateral pterygoid plate",
+     "at": [
+      -23.66,
+      -129.31,
+      1500.75
+     ],
+     "kind": "bone",
+     "when": [
+      "nerve",
+      "plate",
+      "redirect",
+      "la"
+     ]
+    },
+    {
+     "t": "Mandibular nerve (V3)",
+     "at": [
+      -23.38,
+      -112.18,
+      1513.65
+     ],
+     "on": "Mandibular nerve (V3), trunk",
+     "when": [
+      "nerve",
+      "redirect",
+      "la"
+     ]
+    },
+    {
+     "open": "foramen_ovale",
+     "when": [
+      "nerve"
+     ]
+    },
+    {
+     "t": "Otic ganglion",
+     "at": [
+      -22.54,
+      -113.44,
+      1510.83
+     ],
+     "on": "Otic ganglion",
+     "when": [
+      "nerve"
+     ],
+     "wide": true
+    },
+    {
+     "t": "Maxillary artery",
+     "at": [
+      -35.97,
+      -124.23,
+      1511.19
+     ],
+     "on": "Maxillary artery",
+     "kind": "vessel",
+     "when": [
+      "muscle",
+      "nerve",
+      "redirect",
+      "la"
+     ]
+    },
+    {
+     "t": "Middle meningeal artery",
+     "at": [
+      -30.87,
+      -106.93,
+      1504.85
+     ],
+     "on": "Middle meningeal artery",
+     "kind": "vessel",
+     "wide": true,
+     "when": [
+      "nerve"
+     ]
+    },
+    {
+     "t": "Pterygoid venous plexus",
+     "at": [
+      -41.14,
+      -115.08,
+      1511.51
+     ],
+     "on": "Pterygoid venous plexus",
+     "kind": "vein",
+     "when": [
+      "muscle",
+      "nerve"
+     ]
+    },
+    {
+     "t": "Inferior alveolar nerve",
+     "at": [
+      -35.49,
+      -115.28,
+      1489.8
+     ],
+     "on": "Posterior division of mandibular nerve",
+     "when": [
+      "nerve",
+      "redirect"
+     ],
+     "wide": true
+    },
+    {
+     "t": "Lingual nerve",
+     "at": [
+      -31.16,
+      -123.31,
+      1483.85
+     ],
+     "on": "Lingual nerve",
+     "when": [
+      "nerve"
+     ],
+     "wide": true
+    },
+    {
+     "t": "Buccal nerve",
+     "at": [
+      -32.42,
+      -136.3,
+      1478.09
+     ],
+     "on": "Buccal nerve",
+     "wide": true,
+     "when": [
+      "nerve",
+      "numbed"
+     ]
+    },
+    {
+     "t": "Auriculotemporal nerve",
+     "at": [
+      -52.77,
+      -100.84,
+      1510.98
+     ],
+     "on": "Auriculotemporal nerve",
+     "wide": false,
+     "when": [
+      "numbed"
+     ]
+    },
+    {
+     "t": "Mental nerve",
+     "at": [
+      -19.89,
+      -167.03,
+      1452.02
+     ],
+     "on": "Mental nerve",
+     "when": [
+      "numbed"
+     ],
+     "wide": false
+    },
+    {
+     "t": "Needle",
+     "at": "needle",
+     "kind": "tool",
+     "when": [
+      "needle",
+      "plate",
+      "redirect",
+      "la"
+     ]
+    },
+    {
+     "t": "Local anaesthetic",
+     "at": "la",
+     "kind": "la",
+     "sub": "illustrative",
+     "when": [
+      "la"
+     ]
+    }
+   ],
+   "tour": [
+    {
+     "id": "closed",
+     "open": false,
+     "labels": "own",
+     "cam": [
+      80,
+      2,
+      300,
+      [
+       -30.0,
+       -128.0,
+       1500.0
+      ]
+     ],
+     "soft": {
+      "skin": 1,
+      "masseter": 1,
+      "temporalis": 1,
+      "lateral_pterygoid": 1,
+      "medial_pterygoid": 1
+     },
+     "set": {
+      "nerves": []
+     },
+     "vessels": [],
+     "caption": "The right side of the face. The needle goes in at the midpoint of the lower border of the zygomatic arch, over the mandibular notch."
+    },
+    {
+     "id": "opened",
+     "open": false,
+     "labels": "own",
+     "soft": {
+      "skin": 0,
+      "masseter": 1,
+      "temporalis": 1,
+      "lateral_pterygoid": 1,
+      "medial_pterygoid": 1
+     },
+     "set": {
+      "nerves": []
+     },
+     "vessels": [],
+     "cam": [
+      84,
+      4,
+      230,
+      [
+       -56.0,
+       -128.0,
+       1506.0
+      ]
+     ],
+     "caption": "The skin is faded. The masseter covers the ramus and the notch. The temporalis runs down deep to the arch to the coronoid process."
+    },
+    {
+     "id": "muscle",
+     "soft": {
+      "skin": 0,
+      "masseter": 0,
+      "temporalis": 0,
+      "lateral_pterygoid": 1,
+      "medial_pterygoid": 1
+     },
+     "set": {
+      "nerves": []
+     },
+     "vessels": [
+      "Maxillary artery",
+      "Pterygoid venous plexus"
+     ],
+     "caption": "The arch, the masseter and the temporalis are taken away. Through the notch lies the lateral pterygoid muscle, with the maxillary artery and the veins of the pterygoid plexus on and around it."
+    },
+    {
+     "id": "nerve",
+     "soft": {
+      "skin": 0,
+      "masseter": 0,
+      "temporalis": 0,
+      "lateral_pterygoid": 0.0,
+      "medial_pterygoid": 0
+     },
+     "caption": "The lateral pterygoid is faded. The mandibular nerve leaves foramen ovale and divides just behind the lateral pterygoid plate. The otic ganglion lies on its inner side and the middle meningeal artery runs up beside it."
+    },
+    {
+     "id": "needle",
+     "open": false,
+     "labels": "own",
+     "cam": [
+      12,
+      6,
+      170,
+      [
+       -80.0,
+       -126.0,
+       1504.0
+      ]
+     ],
+     "soft": {
+      "skin": 1,
+      "masseter": 1,
+      "temporalis": 1,
+      "lateral_pterygoid": 1,
+      "medial_pterygoid": 1
+     },
+     "needle": 6.98,
+     "set": {
+      "nerves": []
+     },
+     "vessels": [],
+     "caption": "The needle meets the skin at right angles. The skin tents ahead of the tip, then gives way and springs back."
+    },
+    {
+     "id": "plate",
+     "cam": [
+      64,
+      24,
+      150,
+      [
+       -31.0,
+       -124.0,
+       1504.0
+      ]
+     ],
+     "soft": {
+      "skin": 0,
+      "masseter": 0.38,
+      "temporalis": 0.3,
+      "lateral_pterygoid": 0.0,
+      "medial_pterygoid": 0
+     },
+     "needle": "first",
+     "set": {
+      "nerves": []
+     },
+     "vessels": [],
+     "caption": "The needle passes straight in through the masseter and the notch, where it meets the lower fibres of temporalis. Each layer tents and gives way. It stops on the lateral pterygoid plate."
+    },
+    {
+     "id": "redirect",
+     "soft": {
+      "skin": 0,
+      "masseter": 0,
+      "temporalis": 0,
+      "lateral_pterygoid": 0.0,
+      "medial_pterygoid": 0
+     },
+     "needle": "in",
+     "caption": "The needle is drawn back, turned backwards and downwards, and passed in again behind the back border of the plate. The tip lies beside the two divisions of the nerve, clear of the maxillary artery."
+    },
+    {
+     "id": "la",
+     "soft": {
+      "skin": 0,
+      "masseter": 0,
+      "temporalis": 0,
+      "lateral_pterygoid": 0,
+      "medial_pterygoid": 0
+     },
+     "needle": "in",
+     "la": 1,
+     "caption": "The local anaesthetic gathers behind the lateral pterygoid plate, round the nerve as it divides. It does not pass through bone."
+    },
+    {
+     "id": "numbed",
+     "open": false,
+     "labels": "own",
+     "cam": [
+      80,
+      2,
+      300,
+      [
+       -30.0,
+       -128.0,
+       1500.0
+      ]
+     ],
+     "soft": {
+      "skin": 0.34,
+      "masseter": 0,
+      "temporalis": 0,
+      "lateral_pterygoid": 0,
+      "medial_pterygoid": 0
+     },
+     "numbed": true,
+     "set": {
+      "nerves": [
+       "Auriculotemporal nerve",
+       "Buccal nerve",
+       "Mental nerve",
+       "Mental nerve, branches to the lower lip",
+       "Lingual nerve",
+       "Inferior alveolar nerve",
+       "Posterior division of mandibular nerve",
+       "Anterior division of mandibular nerve",
+       "Mandibular nerve (V3), trunk"
+      ],
+      "hi": [
+       "Auriculotemporal nerve",
+       "Buccal nerve",
+       "Mental nerve",
+       "Mental nerve, branches to the lower lip"
+      ]
+     },
+     "vessels": [],
+     "caption": "What goes numb: the skin in front of the ear and of the temple, the cheek and the lower lip, with the tongue, the lower teeth and the jaw on that side. The branches that carry this are shown through the skin."
+    }
+   ],
+   "refs": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    19,
+    61,
+    62,
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": "ian",
+   "chip": "Inferior alveolar and lingual nerves",
+   "title": "Inferior alveolar and lingual nerves",
+   "text": [
+    "Both nerves lie in the pterygomandibular space, between the inner side of the ramus and the medial pterygoid muscle. The inferior alveolar nerve enters the bone at the mandibular foramen, behind the lingula. The lingual nerve lies in front of it and nearer the midline.",
+    "Seen from outside: the ultrasound-guided route. The needle passes through the masseter and between the coronoid process and the condyle into the upper part of the space, beside the maxillary artery.",
+    "Local anaesthetic placed there runs down the space along both nerves. The route from inside the mouth reaches the same space lower down, at the level of the lingula."
+   ],
+   "cam": [
+    -68,
+    8,
+    175,
+    [
+     -37.0,
+     -124.0,
+     1490.0
+    ]
+   ],
+   "planes": [
+    {
+     "n": [
+      1,
+      0,
+      0
+     ],
+     "at": [
+      -25.4,
+      -120.0,
+      1490.0
+     ]
+    }
+   ],
+   "hide": [
+    "maxilla_r",
+    "palatine_bone_r",
+    "teeth_upper"
+   ],
+   "nerves": [
+    "v3"
+   ],
+   "hi": [
+    "Posterior division of mandibular nerve",
+    "Inferior alveolar nerve",
+    "Lingual nerve"
+   ],
+   "vessels": [
+    "Maxillary artery",
+    "Inferior alveolar artery",
+    "Maxillary veins"
+   ],
+   "soft": {
+    "skin": 0,
+    "masseter": 0,
+    "temporalis": 0,
+    "lateral_pterygoid": 0,
+    "medial_pterygoid": 0
+   },
+   "needle": {
+    "entry": [
+     -66.19,
+     -121.7,
+     1505.2
+    ],
+    "tip": [
+     -36.5,
+     -112.92,
+     1501.63
+    ],
+    "lead": 16,
+    "length": 60,
+    "crosses": [
+     {
+      "surface": "skin",
+      "s": 0,
+      "give": 4,
+      "keep": 0.3,
+      "floor": 0.3,
+      "cap": "Through the skin."
+     },
+     {
+      "surface": "masseter",
+      "s": 9.51,
+      "give": 3,
+      "keep": 0.3,
+      "cap": "Through the masseter."
+     }
+    ],
+    "atTarget": "The tip lies in the upper part of the pterygomandibular space, beside the maxillary artery."
+   },
+   "la": {
+    "at": [
+     -35.86,
+     -114.5,
+     1499.87
+    ],
+    "r": 4.6,
+    "against": [
+     "mandible",
+     "sphenoid_bone"
+    ],
+    "againstSoft": [
+     "medial_pterygoid"
+    ],
+    "round": [
+     {
+      "nerve": "Posterior division of mandibular nerve",
+      "line": 0,
+      "r": 2.6,
+      "reach": 13
+     },
+     {
+      "nerve": "Inferior alveolar nerve",
+      "line": 0,
+      "r": 2.4,
+      "reach": 6
+     },
+     {
+      "nerve": "Lingual nerve",
+      "line": 0,
+      "r": 2.4,
+      "reach": 12
+     },
+     {
+      "nerve": "Buccal nerve",
+      "line": 0,
+      "r": 1.8,
+      "reach": 5
+     }
+    ]
+   },
+   "numbed": {
+    "territories": [],
+    "held": [
+     "mental"
+    ],
+    "also": [
+     "Lower teeth and the jaw bone on that side (inferior alveolar nerve)",
+     "Lower lip (mental nerve)",
+     "Front two-thirds of the tongue on that side (lingual nerve)"
+    ],
+    "note": "Areas overlap with their neighbours and vary between people."
+   },
+   "labels": [
+    {
+     "t": "Needle entry: below the zygomatic arch, over the mandibular notch",
+     "at": [
+      -66.19,
+      -121.7,
+      1505.2
+     ],
+     "kind": "tool",
+     "when": [
+      "closed"
+     ]
+    },
+    {
+     "t": "Zygomatic arch",
+     "at": [
+      -60.94,
+      -118.24,
+      1516.13
+     ],
+     "kind": "bone",
+     "when": [
+      "closed"
+     ]
+    },
+    {
+     "t": "Medial pterygoid",
+     "at": [
+      -29.59,
+      -126.42,
+      1476.21
+     ],
+     "kind": "part",
+     "when": [
+      "inside"
+     ]
+    },
+    {
+     "t": "Mandibular notch",
+     "at": [
+      -40.23,
+      -126.06,
+      1494.37
+     ],
+     "kind": "bone",
+     "when": [
+      "nerve",
+      "tip"
+     ],
+     "wide": true
+    },
+    {
+     "t": "Coronoid process",
+     "at": [
+      -42.14,
+      -141.71,
+      1504.54
+     ],
+     "kind": "bone",
+     "wide": true,
+     "when": [
+      "nerve"
+     ]
+    },
+    {
+     "t": "Condyle",
+     "at": [
+      -46.57,
+      -103.76,
+      1512.95
+     ],
+     "kind": "bone",
+     "wide": true,
+     "when": [
+      "nerve"
+     ]
+    },
+    {
+     "open": "mandibular_foramen!",
+     "when": [
+      "nerve",
+      "tip",
+      "la"
+     ]
+    },
+    {
+     "t": "Lingula",
+     "at": [
+      -34.32,
+      -122.35,
+      1484.01
+     ],
+     "kind": "bone",
+     "sub": "constructed from published anatomy",
+     "when": [
+      "nerve",
+      "tip",
+      "la"
+     ]
+    },
+    {
+     "t": "Inferior alveolar nerve",
+     "at": [
+      -35.49,
+      -115.28,
+      1489.8
+     ],
+     "on": "Posterior division of mandibular nerve",
+     "when": [
+      "nerve",
+      "tip",
+      "la"
+     ]
+    },
+    {
+     "t": "Lingual nerve",
+     "at": [
+      -31.16,
+      -123.31,
+      1483.85
+     ],
+     "on": "Lingual nerve",
+     "when": [
+      "nerve",
+      "tip",
+      "la"
+     ]
+    },
+    {
+     "t": "Nerve to mylohyoid",
+     "at": [
+      -32.73,
+      -122.9,
+      1473.22
+     ],
+     "on": "Nerve to mylohyoid muscle",
+     "wide": true,
+     "when": [
+      "nerve"
+     ]
+    },
+    {
+     "t": "Inferior alveolar artery",
+     "at": [
+      -35.92,
+      -117.18,
+      1483.23
+     ],
+     "on": "Inferior alveolar artery",
+     "kind": "vessel",
+     "wide": true,
+     "when": [
+      "nerve"
+     ]
+    },
+    {
+     "t": "Maxillary artery",
+     "at": [
+      -35.97,
+      -124.23,
+      1511.19
+     ],
+     "on": "Maxillary artery",
+     "kind": "vessel",
+     "when": [
+      "nerve",
+      "tip",
+      "la"
+     ]
+    },
+    {
+     "t": "Mandibular nerve (V3)",
+     "at": [
+      -23.38,
+      -112.18,
+      1513.65
+     ],
+     "on": "Mandibular nerve (V3), trunk",
+     "when": [
+      "nerve"
+     ],
+     "wide": true
+    },
+    {
+     "t": "Masseter",
+     "at": [
+      -55.36,
+      -134.76,
+      1491.24
+     ],
+     "kind": "part",
+     "when": [
+      "deep"
+     ]
+    },
+    {
+     "t": "Needle",
+     "at": "needle",
+     "kind": "tool",
+     "when": [
+      "needle",
+      "deep"
+     ]
+    },
+    {
+     "t": "Needle",
+     "at": "tip",
+     "kind": "tool",
+     "when": [
+      "tip",
+      "la"
+     ]
+    },
+    {
+     "t": "Local anaesthetic",
+     "at": "la",
+     "kind": "la",
+     "sub": "illustrative",
+     "when": [
+      "la"
+     ]
+    },
+    {
+     "t": "Mental nerve",
+     "at": [
+      -19.89,
+      -167.03,
+      1452.02
+     ],
+     "on": "Mental nerve",
+     "when": [
+      "numbed"
+     ],
+     "wide": false
+    },
+    {
+     "t": "Inferior alveolar nerve in the mandibular canal",
+     "at": [
+      -31.5,
+      -136.73,
+      1458.27
+     ],
+     "on": "Inferior alveolar nerve",
+     "when": [
+      "numbed"
+     ],
+     "wide": false
+    }
+   ],
+   "tour": [
+    {
+     "id": "closed",
+     "open": false,
+     "labels": "own",
+     "cam": [
+      80,
+      2,
+      300,
+      [
+       -30.0,
+       -128.0,
+       1500.0
+      ]
+     ],
+     "soft": {
+      "skin": 1,
+      "masseter": 1,
+      "temporalis": 1,
+      "lateral_pterygoid": 1,
+      "medial_pterygoid": 1
+     },
+     "set": {
+      "nerves": []
+     },
+     "vessels": [],
+     "caption": "The right side of the face. The nerves lie on the inner side of the ramus, out of sight."
+    },
+    {
+     "id": "inside",
+     "soft": {
+      "skin": 0,
+      "masseter": 0,
+      "temporalis": 0,
+      "lateral_pterygoid": 0,
+      "medial_pterygoid": 1
+     },
+     "set": {
+      "nerves": []
+     },
+     "vessels": [],
+     "caption": "The head is opened beside the midline and turned: this is the inner side of the right ramus, with the upper jaw taken away. The medial pterygoid muscle covers the pterygomandibular space."
+    },
+    {
+     "id": "nerve",
+     "caption": "The medial pterygoid is faded. The inferior alveolar nerve runs down to the mandibular foramen, behind the lingula, with its artery. The lingual nerve lies in front and nearer the midline. The maxillary artery crosses the top of the space."
+    },
+    {
+     "id": "needle",
+     "open": false,
+     "labels": "own",
+     "cam": [
+      14,
+      6,
+      170,
+      [
+       -80.0,
+       -122.0,
+       1503.0
+      ]
+     ],
+     "soft": {
+      "skin": 1,
+      "masseter": 1,
+      "temporalis": 1,
+      "lateral_pterygoid": 1,
+      "medial_pterygoid": 1
+     },
+     "needle": 8.91,
+     "set": {
+      "nerves": []
+     },
+     "vessels": [],
+     "caption": "From the outside: the needle meets the skin below the arch. The skin tents ahead of the tip, then gives way and springs back."
+    },
+    {
+     "id": "deep",
+     "open": false,
+     "labels": "own",
+     "cam": [
+      40,
+      6,
+      170,
+      [
+       -54.0,
+       -116.0,
+       1501.0
+      ]
+     ],
+     "soft": {
+      "skin": 0.1,
+      "masseter": 0.6,
+      "temporalis": 0.45,
+      "lateral_pterygoid": 0,
+      "medial_pterygoid": 0
+     },
+     "needle": "in",
+     "set": {
+      "nerves": []
+     },
+     "vessels": [],
+     "caption": "The skin is faded. The needle tents the masseter in the same way, passes through it and then between the coronoid process and the condyle."
+    },
+    {
+     "id": "tip",
+     "needle": "in",
+     "caption": "Seen from the inside again: the tip has come through into the upper part of the pterygomandibular space. It lies beside the maxillary artery, above the lingula."
+    },
+    {
+     "id": "la",
+     "needle": "in",
+     "la": 1,
+     "caption": "The local anaesthetic runs down the space along the inferior alveolar nerve towards the foramen, and forwards along the lingual nerve. Its shape is illustrative."
+    },
+    {
+     "id": "numbed",
+     "open": false,
+     "labels": "own",
+     "cam": [
+      50,
+      -2,
+      280,
+      [
+       -24.0,
+       -146.0,
+       1474.0
+      ]
+     ],
+     "soft": {
+      "skin": 0.34,
+      "masseter": 0,
+      "temporalis": 0,
+      "lateral_pterygoid": 0,
+      "medial_pterygoid": 0
+     },
+     "numbed": true,
+     "set": {
+      "nerves": [
+       "Inferior alveolar nerve",
+       "Mental nerve",
+       "Mental nerve, branches to the lower lip",
+       "Lingual nerve",
+       "Posterior division of mandibular nerve"
+      ],
+      "hi": [
+       "Inferior alveolar nerve",
+       "Mental nerve",
+       "Mental nerve, branches to the lower lip",
+       "Lingual nerve"
+      ],
+      "ghost": {
+       "mandible": 0.45
+      }
+     },
+     "vessels": [],
+     "caption": "What goes numb: the lower teeth and jaw on that side, the lower lip, and the front two-thirds of the tongue on that side."
+    }
+   ],
+   "refs": [
+    10,
+    21,
+    23,
+    49,
+    50,
+    65
+   ]
+  },
+  {
+   "id": "mental",
+   "chip": "Mental nerve",
+   "title": "Mental nerve",
+   "text": [
+    "The mental nerve is the end branch of the inferior alveolar nerve. It leaves the jaw through the mental foramen, on the outer surface of the bone below the premolar teeth. The foramen opens backwards and upwards.",
+    "One to three branches run up under the lining of the lower lip. The needle stops at the foramen, on the bone. It is not passed into the canal.",
+    "The local anaesthetic spreads as a thin layer on the bone round the foramen. Its shape is illustrative."
+   ],
+   "cam": [
+    100,
+    2,
+    150,
+    [
+     -25.0,
+     -169.0,
+     1451.0
+    ]
+   ],
+   "nerves": [
+    "Mental nerve",
+    "Inferior alveolar nerve",
+    "Mental nerve in the mental canal",
+    "Incisive nerve"
+   ],
+   "hi": [
+    "Mental nerve",
+    "Mental nerve, branches to the lower lip"
+   ],
+   "vessels": [],
+   "soft": {
+    "skin": 0.0
+   },
+   "needle": {
+    "entry": [
+     -34.12,
+     -168.64,
+     1453.24
+    ],
+    "tip": [
+     -23.23,
+     -163.97,
+     1449.21
+    ],
+    "lead": 12,
+    "length": 30,
+    "crosses": [
+     {
+      "surface": "skin",
+      "s": 0,
+      "give": 4,
+      "keep": 0.3,
+      "floor": 0.3,
+      "cap": "Through the skin."
+     }
+    ],
+    "atTarget": "The tip is on the bone at the mental foramen.",
+    "marks": false
+   },
+   "la": {
+    "at": [
+     -22.95,
+     -164.06,
+     1451.08
+    ],
+    "sheet": {
+     "n": [
+      -0.827,
+      -0.557,
+      0.076
+     ],
+     "along": [
+      0.063,
+      0.043,
+      0.997
+     ],
+     "r": [
+      8.5,
+      6.0
+     ],
+     "thick": 2.3
+    },
+    "against": [
+     "mandible",
+     "teeth_lower"
+    ],
+    "againstSoft": [
+     "skin"
+    ],
+    "gap": 0.15
+   },
+   "numbed": {
+    "territories": [],
+    "held": [
+     "mental"
+    ],
+    "also": [
+     "Lower lip on that side: skin and lining (mental nerve)"
+    ],
+    "note": "Areas overlap with their neighbours and vary between people."
+   },
+   "labels": [
+    {
+     "t": "Needle entry: over the mental foramen",
+     "at": [
+      -34.12,
+      -168.64,
+      1453.24
+     ],
+     "kind": "tool",
+     "when": [
+      "closed"
+     ]
+    },
+    {
+     "open": "mental_foramen",
+     "when": [
+      "opened",
+      "nerve",
+      "canal",
+      "la"
+     ]
+    },
+    {
+     "t": "Mental nerve",
+     "at": [
+      -19.89,
+      -167.03,
+      1452.02
+     ],
+     "on": "Mental nerve",
+     "when": [
+      "nerve",
+      "la",
+      "numbed"
+     ]
+    },
+    {
+     "t": "Branches to the lower lip",
+     "at": [
+      -18.39,
+      -173.98,
+      1459.73
+     ],
+     "on": "Mental nerve, branches to the lower lip",
+     "when": [
+      "nerve",
+      "numbed"
+     ]
+    },
+    {
+     "t": "Mental canal and its anterior loop",
+     "at": [
+      -18.24,
+      -165.18,
+      1445.52
+     ],
+     "on": "Mental nerve in the mental canal",
+     "when": [
+      "canal"
+     ]
+    },
+    {
+     "t": "Incisive nerve",
+     "at": [
+      -13.96,
+      -162.79,
+      1445.16
+     ],
+     "on": "Incisive nerve",
+     "when": [
+      "canal"
+     ]
+    },
+    {
+     "t": "Inferior alveolar nerve in the mandibular canal",
+     "at": [
+      -31.5,
+      -136.73,
+      1458.27
+     ],
+     "on": "Inferior alveolar nerve",
+     "when": [
+      "canal"
+     ]
+    },
+    {
+     "t": "Needle",
+     "at": "needle",
+     "kind": "tool",
+     "when": [
+      "needle",
+      "canal",
+      "la"
+     ]
+    },
+    {
+     "t": "Local anaesthetic",
+     "at": "la",
+     "kind": "la",
+     "sub": "illustrative",
+     "when": [
+      "la"
+     ]
+    }
+   ],
+   "tour": [
+    {
+     "id": "closed",
+     "open": false,
+     "labels": "own",
+     "cam": [
+      36,
+      -2,
+      230,
+      [
+       -22.0,
+       -163.0,
+       1459.0
+      ]
+     ],
+     "soft": {
+      "skin": 1
+     },
+     "set": {
+      "nerves": []
+     },
+     "caption": "The chin and lower lip from the right. The mental foramen lies under the skin below the premolar teeth."
+    },
+    {
+     "id": "opened",
+     "cam": [
+      62,
+      0,
+      150,
+      [
+       -25.0,
+       -167.0,
+       1452.0
+      ]
+     ],
+     "soft": {
+      "skin": 0.0
+     },
+     "set": {
+      "nerves": []
+     },
+     "caption": "The skin is faded. The mental foramen is a small opening on the outer surface of the jaw, below the premolar teeth. It opens backwards and upwards."
+    },
+    {
+     "id": "nerve",
+     "cam": [
+      62,
+      0,
+      150,
+      [
+       -25.0,
+       -167.0,
+       1452.0
+      ]
+     ],
+     "soft": {
+      "skin": 0.3
+     },
+     "set": {
+      "nerves": [
+       "Mental nerve",
+       "Inferior alveolar nerve",
+       "Mental nerve in the mental canal",
+       "Incisive nerve",
+       "Mental nerve, branches to the lower lip"
+      ]
+     },
+     "caption": "The mental nerve leaves the bone here. One to three branches run up under the lining of the lower lip, shown here through the skin."
+    },
+    {
+     "id": "needle",
+     "soft": {
+      "skin": 1
+     },
+     "needle": "in",
+     "caption": "The needle passes through the skin, which tents ahead of the tip and springs back, and stops on the bone at the foramen."
+    },
+    {
+     "id": "canal",
+     "cam": [
+      124,
+      -4,
+      120,
+      [
+       -24.0,
+       -160.0,
+       1450.0
+      ]
+     ],
+     "soft": {
+      "skin": 0.0
+     },
+     "needle": "in",
+     "set": {
+      "ghost": {
+       "mandible": 0.3,
+       "teeth_lower": 0.55
+      }
+     },
+     "caption": "The bone made see-through. The nerve in the mandibular canal sends the mental nerve forwards in a short loop, then back and up to the foramen, where the needle waits outside the bone. The incisive nerve goes on inside the bone."
+    },
+    {
+     "id": "la",
+     "soft": {
+      "skin": 0.0
+     },
+     "needle": "in",
+     "la": 1,
+     "caption": "The local anaesthetic spreads as a thin layer on the bone round the foramen and along the branches of the nerve. It does not pass through bone and stays under the soft tissue."
+    },
+    {
+     "id": "numbed",
+     "open": false,
+     "labels": "own",
+     "cam": [
+      36,
+      -2,
+      230,
+      [
+       -20.0,
+       -163.0,
+       1459.0
+      ]
+     ],
+     "soft": {
+      "skin": 0.34
+     },
+     "numbed": true,
+     "set": {
+      "nerves": [
+       "Mental nerve",
+       "Inferior alveolar nerve",
+       "Mental nerve in the mental canal",
+       "Incisive nerve",
+       "Mental nerve, branches to the lower lip"
+      ]
+     },
+     "caption": "What goes numb: the skin and the lining of the lower lip on that side. The branches that carry this are shown through the skin."
+    }
+   ],
+   "refs": [
+    29,
+    30,
+    31,
+    33,
+    35,
+    36,
+    37,
+    38,
+    39,
+    41,
+    42,
+    66,
+    67
+   ]
+  }
+ ],
+ "constructed": [
+  {
+   "what": "Mandibular nerve (V3), trunk; Lingual nerve; Trigeminal ganglion",
+   "how": "drawn by the skull viewer from media/model3d/hn/hn_nerves_built.json, which carries their sources; each name tag carries the second line that the viewer gives it (\"constructed from published anatomy\", or \"course set from published measurements\" where that file marks a nerve as partly constructed)",
+   "where": "views jaw, v3, ian"
+  },
+  {
+   "what": "Mental nerve in the mental canal",
+   "how": "The mesh has a pit, not a canal. The line joins the end of the stored inferior alveolar nerve to the stored mental foramen with an anterior loop of 2.3 mm and leaves the bone backwards and upwards.",
+   "sources": [
+    "[29] von Arx T, Friedli M, Sendi P, Lozanoff S, Bornstein MM. Location and dimensions of the mental foramen: a radiographic analysis by using cone-beam computed tomography. J Endod 2013;39:1522-8. https://doi.org/10.1016/j.joen.2013.07.033",
+    "[30] Barbosa DAF, Mesquita LR, Borges MMC, et al. Mental foramen and anterior loop anatomic characteristics: a systematic review and meta-analysis of cross-sectional imaging studies. J Endod 2021;47:1829-43.e1. https://doi.org/10.1016/j.joen.2021.08.006",
+    "[33] Sankar DK, Bhanu SP, Susan PJ. Morphometrical and morphological study of mental foramen in dry dentulous mandibles of South Andhra population of India. Indian J Dent Res 2011;22:542-6. https://doi.org/10.4103/0970-9290.90290"
+   ],
+   "file": "media/model3d/hn/blocks/mandibular_built.json"
+  },
+  {
+   "what": "Incisive nerve",
+   "how": "Continuation of the canal forwards from the mental foramen inside the bone: published mean length and diameter; kept midway between the two cortices of this mesh.",
+   "sources": [
+    "[21] Ahn BS, Oh SH, Heo CK, Kim GT, Choi YS, Hwang EH. Cone-beam computed tomography of mandibular foramen and lingula for mandibular anesthesia. Imaging Sci Dent 2020;50:125-32. https://doi.org/10.5624/isd.2020.50.2.125",
+    "[38] Rosa MB, Sotto-Maior BS, Machado VC, Francischone CE. Retrospective study of the anterior loop of the inferior alveolar nerve and the incisive canal using cone beam computed tomography. Int J Oral Maxillofac Implants 2013;28:388-92. https://doi.org/10.11607/jomi.2648",
+    "[39] Sahiner SP, Serindere G. Prevalence and morphometry of mental nerve anterior loop and incisive canal with bone concavity: a radioanatomic study. J Stomatol Oral Maxillofac Surg 2026;127:102727. https://doi.org/10.1016/j.jormas.2026.102727"
+   ],
+   "file": "media/model3d/hn/blocks/mandibular_built.json"
+  },
+  {
+   "what": "Mental nerve, branches to the lower lip",
+   "how": "One to three branches run up in the submucosa of the lower lip. Drawn 2.2 mm outside the bone and the teeth, from the end of the stored mental nerve.",
+   "sources": [
+    "[41] Alsaad K, Lee TC, McCartan B. An anatomical study of the cutaneous branches of the mental nerve. Int J Oral Maxillofac Surg 2003;32:325-33. https://doi.org/10.1054/ijom.2002.0334",
+    "[42] Cho KH, Sugiyama Y, Watanabe G, et al. Mentalis nerve branches supplying the lower lip revisited: a study of human fetuses and donated elderly cadavers. Surg Radiol Anat 2024;46:895-904. https://doi.org/10.1007/s00276-024-03365-2"
+   ],
+   "file": "media/model3d/hn/blocks/mandibular_built.json"
+  },
+  {
+   "what": "Otic ganglion",
+   "how": "Position from the sources: medial to the trunk, just below foramen ovale. The sources read give no size: the size is a drawing value.",
+   "sources": [
+    "[4] Kadrie A, Toomey P, Callaway J, Gillespie MB, Boughter JD. The auriculotemporal nerve: a comprehensive review of its anatomical variation and clinical manifestations. Laryngoscope Investig Otolaryngol 2025;10:e70238. https://doi.org/10.1002/lio2.70238",
+    "[19] Senger M, Stoffels HJ, Angelov DN. Topography, syntopy and morphology of the human otic ganglion: a cadaver study. Ann Anat 2014;196:327-35. https://doi.org/10.1016/j.aanat.2014.05.039"
+   ],
+   "file": "media/model3d/hn/blocks/mandibular_built.json"
+  },
+  {
+   "what": "Lesser petrosal nerve",
+   "how": "Only its last part is drawn: down through foramen ovale to the ganglion.",
+   "sources": [
+    "[4] Kadrie A, Toomey P, Callaway J, Gillespie MB, Boughter JD. The auriculotemporal nerve: a comprehensive review of its anatomical variation and clinical manifestations. Laryngoscope Investig Otolaryngol 2025;10:e70238. https://doi.org/10.1002/lio2.70238",
+    "[19] Senger M, Stoffels HJ, Angelov DN. Topography, syntopy and morphology of the human otic ganglion: a cadaver study. Ann Anat 2014;196:327-35. https://doi.org/10.1016/j.aanat.2014.05.039"
+   ],
+   "file": "media/model3d/hn/blocks/mandibular_built.json"
+  },
+  {
+   "what": "Ramus of the otic ganglion to the auriculotemporal nerve",
+   "how": "Both roots of the auriculotemporal nerve receive rami from the ganglion; this model stores one line for that nerve, so one ramus is drawn.",
+   "sources": [
+    "[4] Kadrie A, Toomey P, Callaway J, Gillespie MB, Boughter JD. The auriculotemporal nerve: a comprehensive review of its anatomical variation and clinical manifestations. Laryngoscope Investig Otolaryngol 2025;10:e70238. https://doi.org/10.1002/lio2.70238",
+    "[19] Senger M, Stoffels HJ, Angelov DN. Topography, syntopy and morphology of the human otic ganglion: a cadaver study. Ann Anat 2014;196:327-35. https://doi.org/10.1016/j.aanat.2014.05.039"
+   ],
+   "file": "media/model3d/hn/blocks/mandibular_built.json"
+  },
+  {
+   "what": "Pterygoid venous plexus",
+   "how": "No published 3D map was found. A loose net is laid on the outer surface of the lateral pterygoid of this mesh and joined to the stored maxillary veins. Pieces within 2.5 mm of a needle line are left out, so the net shows where the plexus lies, not where its veins are.",
+   "sources": [
+    "[2] Joo W, Funaki T, Yoshioka F, Rhoton AL. Microsurgical anatomy of the infratemporal fossa. Clin Anat 2013;26:455-69. https://doi.org/10.1002/ca.22202",
+    "[61] Oshima T, Ogura M, Kikuchi T, et al. Involvement of pterygoid venous plexus in patulous eustachian tube symptoms. Acta Otolaryngol 2007;127:693-9. https://doi.org/10.1080/00016480600987818",
+    "[62] Cordeiro K, Kim J, Buckley N, et al. Pterygoid venous plexus anastomosis in trigeminal percutaneous glycerol rhizotomy: illustrative case. J Neurosurg Case Lessons 2023;6:CASE23173. https://doi.org/10.3171/CASE23173"
+   ],
+   "file": "media/model3d/hn/blocks/mandibular_built.json"
+  },
+  {
+   "what": "Lingula (bone)",
+   "how": "The mesh has no lingula. Triangular form (one of the two commonest). Tip 9.3 mm above the centre of the foramen (published 9.3 +/- 2.4 mm in men, 8.2 +/- 2.6 mm in women [21]; 9.75 +/- 2.03 mm [23]). Width and thickness are drawing values.",
+   "sources": [
+    "[21] Ahn BS, Oh SH, Heo CK, Kim GT, Choi YS, Hwang EH. Cone-beam computed tomography of mandibular foramen and lingula for mandibular anesthesia. Imaging Sci Dent 2020;50:125-32. https://doi.org/10.5624/isd.2020.50.2.125",
+    "[23] Wongsirichat N, Yongvikul A, Khanijou M, Kumchai T, Wongsirichat N. Three-dimensional cone-beam computed tomography analysis of the mandibular lingula and mandibular foramen with clinical implications for ramus osteotomy. J Stomatol Oral Maxillofac Surg 2026;127:102799. https://doi.org/10.1016/j.jormas.2026.102799"
+   ],
+   "file": "media/model3d/hn/blocks/mandibular_built.json"
+  },
+  {
+   "what": "Needle of the mandibular nerve block: two passes",
+   "how": "Pass 1: from the skin 3.5 mm below the lower border of the zygomatic arch at its midpoint, at right angles to the side of the head, to the lateral pterygoid plate. Pass 2: from the same skin point, turned 11 degrees backwards and downwards; the tip is the admissible point nearest the division of the trunk. Admissible: no bone within 0.6 mm of the axis, 2.0 mm or more of clear tissue to every stored vessel, 0.8 mm or more to the drawn surface of every nerve. Checked here at build time.",
+   "refs": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    63,
+    64,
+    65
+   ],
+   "also": "Prasad MK et al. Saudi J Anaesth 2022;16:194-9, https://doi.org/10.4103/sja.sja_773_21 (the two-pass description; cited on mandibular-nerve.html; not in the dossier table)",
+   "measured": {
+    "skin_to_plate_mm": 41.5,
+    "skin_to_final_tip_mm": 35.2,
+    "published_depth": "plate 49.9 +/- 2.2 mm from the skin [64]; stimulator note 40 mm [9]; 2 to 4 cm on ultrasound [65]"
+   }
+  },
+  {
+   "what": "Needle to the pterygomandibular space (ultrasound-guided route from outside)",
+   "how": "From the skin below the zygomatic arch, between the coronoid process and the condyle, to the admissible point beside the stored maxillary artery that lies nearest the inferior alveolar nerve (same rules as above).",
+   "refs": [
+    10,
+    65
+   ],
+   "measured": {
+    "skin_to_tip_mm": 31.2,
+    "tip_to_artery_axis_mm": 4.6,
+    "tip_to_inferior_alveolar_nerve_mm": 4.3,
+    "tip_above_lingula_tip_mm": 14.1,
+    "published_depth": "2 to 4 cm on ultrasound [65]"
+   }
+  },
+  {
+   "what": "Needle of the mental nerve block",
+   "how": "from the skin point over the mental foramen (landmark mental_foramen.skin_point) to the mouth of the foramen of the mesh, stopping on the bone. No depth marks are drawn and no depth is stated: no validated skin-to-foramen depth was found.",
+   "refs": [
+    30,
+    31,
+    33,
+    35,
+    36,
+    37,
+    66,
+    67
+   ]
+  },
+  {
+   "what": "Local anaesthetic (three bodies)",
+   "how": "illustrative fluid. Mandibular nerve and pterygomandibular space: grown from a point between the tip and the nerve, drawn along the named nerves, stopped at the true surfaces of the listed bones and soft parts. Mental nerve: a thin layer laid on the bone surface round the foramen, longer towards the lip, kept under the skin. No volume is implied.",
+   "refs": []
+  },
+  {
+   "what": "Tissue tenting ahead of the needle",
+   "how": "drawing values of the erector spinae figure (skin gives 4 mm, each muscle 3 mm, then springs back)",
+   "sources": [
+    "Okamura 2004, https://doi.org/10.1109/tbme.2004.831542",
+    "van Gerwen 2012, https://doi.org/10.1016/j.medengphy.2012.04.007"
+   ]
+  }
+ ],
+ "notDrawn": [
+  "Nerve to masseter at the notch: the dossier gives where it leaves the fossa (through the notch, 1 to 4 branches [63]) but its origin and its path above the lateral pterygoid were not sourced, so no line can be drawn without inventing one",
+  "Deep temporal nerves, chorda tympani, submandibular ganglion: not sourced in the dossier",
+  "The two roots of the auriculotemporal nerve round the middle meningeal artery: belongs to the auriculotemporal block (item 1.16); this model stores one line for that nerve",
+  "Tensor veli palatini, and the part of the venous plexus between it and the medial pterygoid: the muscle is not in the muscle pack",
+  "The deep course of the maxillary artery as a dashed variant: the stored artery is drawn as stored; the variant is given in words",
+  "Needle from inside the mouth for the inferior alveolar block: the sources give the target (the level of the lingula) but no needle direction, and the jaw of the model cannot open",
+  "Pterygomandibular space as a shape: its boundaries are not sourced",
+  "Muscles over the mental foramen (the dossier asks for them to be removed) and a skin-to-foramen depth (none validated)",
+  "Mental artery at the foramen: the stored line lies in the chin, away from the foramen of this mesh",
+  "Perforating branch of the mental nerve through orbicularis oris to the lip skin; accessory mental foramen (variant)",
+  "Skin areas painted on the skin: held until checked against Complete Anatomy. The chin and the floor of the mouth were not verified as numb areas and are not listed",
+  "Probe on the skin and the magnified tissue block: these belong to the cutaway figure (docs/nora2-ai/hn/blocks/ENGINE-cutaway-hn.md), not to this layer"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "cite": "Shankland WE. The trigeminal nerve. Part IV: the mandibular division. Cranio 2001;19:153-61.",
+   "pmid": "11482826",
+   "url": "https://doi.org/10.1080/08869634.2001.11746164"
+  },
+  {
+   "n": 2,
+   "cite": "Joo W, Funaki T, Yoshioka F, Rhoton AL. Microsurgical anatomy of the infratemporal fossa. Clin Anat 2013;26:455-69.",
+   "pmid": "23355316",
+   "url": "https://doi.org/10.1002/ca.22202"
+  },
+  {
+   "n": 3,
+   "cite": "Isolan GR, Rowe R, Al-Mefty O. Microanatomy and surgical approaches to the infratemporal fossa: an anaglyphic three-dimensional stereoscopic printing study. Skull Base 2007;17:285-302.",
+   "pmid": "18330427",
+   "url": "https://doi.org/10.1055/s-2007-985193"
+  },
+  {
+   "n": 4,
+   "cite": "Kadrie A, Toomey P, Callaway J, Gillespie MB, Boughter JD. The auriculotemporal nerve: a comprehensive review of its anatomical variation and clinical manifestations. Laryngoscope Investig Otolaryngol 2025;10:e70238.",
+   "pmid": "40822616",
+   "url": "https://doi.org/10.1002/lio2.70238"
+  },
+  {
+   "n": 5,
+   "cite": "Moodley S, Ishwarkumar S, Pillay P. The relationship between the auriculotemporal nerve and middle meningeal artery in a sample of the South African population. Folia Morphol (Warsz) 2024;83:66-71.",
+   "pmid": "37016784",
+   "url": "https://doi.org/10.5603/FM.a2023.0024"
+  },
+  {
+   "n": 6,
+   "cite": "Singh B, Srivastava SK, Dang R, Gombar KK, Gombar S. Anatomic considerations in relation to the mandibular nerve block. Reg Anesth 1993;18:181-3.",
+   "pmid": "8323892",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "cite": "Matys T, Ali T, Zaccagna F, et al. Ossification of the pterygoalar and pterygospinous ligaments: a computed tomography analysis of infratemporal fossa anatomical variants relevant to percutaneous trigeminal rhizotomy. J Neurosurg 2020;132:1942-51.",
+   "pmid": "31075780",
+   "url": "https://doi.org/10.3171/2019.2.JNS182709"
+  },
+  {
+   "n": 8,
+   "cite": "Piagkou M, Triantafyllou G, Papadopoulos-Manolarakis P, et al. Mapping the maxillary artery and lateral pterygoid muscle relationship: insights from radiological and meta-analytic evidence. Medicina (Kaunas) 2025;61:1201.",
+   "pmid": "40731831",
+   "url": "https://doi.org/10.3390/medicina61071201"
+  },
+  {
+   "n": 9,
+   "cite": "Kampitak W, Tansatit T, Shibata Y. A novel technique of ultrasound-guided selective mandibular nerve block with a lateral pterygoid plate approach: a cadaveric study. Reg Anesth Pain Med 2018;43:763-7.",
+   "pmid": "29659436",
+   "url": "https://doi.org/10.1097/AAP.0000000000000760"
+  },
+  {
+   "n": 10,
+   "cite": "Kumita S, Sawada A, Tokura TA, et al. Injectate spread in ultrasound-guided inferior alveolar nerve block: a cadaveric study. J Anesth 2022;36:46-51.",
+   "pmid": "34549345",
+   "url": "https://doi.org/10.1007/s00540-021-03004-9"
+  },
+  {
+   "n": 19,
+   "cite": "Senger M, Stoffels HJ, Angelov DN. Topography, syntopy and morphology of the human otic ganglion: a cadaver study. Ann Anat 2014;196:327-35.",
+   "pmid": "24973995",
+   "url": "https://doi.org/10.1016/j.aanat.2014.05.039"
+  },
+  {
+   "n": 21,
+   "cite": "Ahn BS, Oh SH, Heo CK, Kim GT, Choi YS, Hwang EH. Cone-beam computed tomography of mandibular foramen and lingula for mandibular anesthesia. Imaging Sci Dent 2020;50:125-32.",
+   "pmid": "32601587",
+   "url": "https://doi.org/10.5624/isd.2020.50.2.125"
+  },
+  {
+   "n": 23,
+   "cite": "Wongsirichat N, Yongvikul A, Khanijou M, Kumchai T, Wongsirichat N. Three-dimensional cone-beam computed tomography analysis of the mandibular lingula and mandibular foramen with clinical implications for ramus osteotomy. J Stomatol Oral Maxillofac Surg 2026;127:102799.",
+   "pmid": "41921612",
+   "url": "https://doi.org/10.1016/j.jormas.2026.102799"
+  },
+  {
+   "n": 29,
+   "cite": "von Arx T, Friedli M, Sendi P, Lozanoff S, Bornstein MM. Location and dimensions of the mental foramen: a radiographic analysis by using cone-beam computed tomography. J Endod 2013;39:1522-8.",
+   "pmid": "24238440",
+   "url": "https://doi.org/10.1016/j.joen.2013.07.033"
+  },
+  {
+   "n": 30,
+   "cite": "Barbosa DAF, Mesquita LR, Borges MMC, et al. Mental foramen and anterior loop anatomic characteristics: a systematic review and meta-analysis of cross-sectional imaging studies. J Endod 2021;47:1829-43.e1.",
+   "pmid": "34425149",
+   "url": "https://doi.org/10.1016/j.joen.2021.08.006"
+  },
+  {
+   "n": 31,
+   "cite": "Muinelo-Lorenzo J, Rodríguez-Pato R, Martínez-Reglero C, Salgado-Barreira A, Suárez-Cunqueiro MM. Detection of the accessory mental foramina on human mandibles using cone-beam computed tomography: a systematic review and meta-analysis. J Endod 2021;47:1215-28.",
+   "pmid": "33957175",
+   "url": "https://doi.org/10.1016/j.joen.2021.04.023"
+  },
+  {
+   "n": 33,
+   "cite": "Sankar DK, Bhanu SP, Susan PJ. Morphometrical and morphological study of mental foramen in dry dentulous mandibles of South Andhra population of India. Indian J Dent Res 2011;22:542-6.",
+   "pmid": "22124049",
+   "url": "https://doi.org/10.4103/0970-9290.90290"
+  },
+  {
+   "n": 35,
+   "cite": "Laher AE, Mahomed Z. The ultrasonographic determination of the position of the mental foramen and its relation to hard tissue landmarks. Acta Med Acad 2016;45:51-60.",
+   "pmid": "27284798",
+   "url": "https://doi.org/10.5644/ama2006-124.156"
+  },
+  {
+   "n": 36,
+   "cite": "Tohumcu A, Gorgun EA, Efeoglu S. Localization of the mental foramen in relation to the mandibular bone using ultrasonography and orthopantomography. BMC Oral Health 2025;25:1671.",
+   "pmid": "41137038",
+   "url": "https://doi.org/10.1186/s12903-025-07069-w"
+  },
+  {
+   "n": 37,
+   "cite": "Çağlayan F, Sümbüllü MA, Akgül HM. Is ultrasonography sufficient for evaluation of mental foramen? Dentomaxillofac Radiol 2019;48:20180252.",
+   "pmid": "30426757",
+   "url": "https://doi.org/10.1259/dmfr.20180252"
+  },
+  {
+   "n": 38,
+   "cite": "Rosa MB, Sotto-Maior BS, Machado VC, Francischone CE. Retrospective study of the anterior loop of the inferior alveolar nerve and the incisive canal using cone beam computed tomography. Int J Oral Maxillofac Implants 2013;28:388-92.",
+   "pmid": "23527339",
+   "url": "https://doi.org/10.11607/jomi.2648"
+  },
+  {
+   "n": 39,
+   "cite": "Sahiner SP, Serindere G. Prevalence and morphometry of mental nerve anterior loop and incisive canal with bone concavity: a radioanatomic study. J Stomatol Oral Maxillofac Surg 2026;127:102727.",
+   "pmid": "41554378",
+   "url": "https://doi.org/10.1016/j.jormas.2026.102727"
+  },
+  {
+   "n": 41,
+   "cite": "Alsaad K, Lee TC, McCartan B. An anatomical study of the cutaneous branches of the mental nerve. Int J Oral Maxillofac Surg 2003;32:325-33.",
+   "pmid": "12767882",
+   "url": "https://doi.org/10.1054/ijom.2002.0334"
+  },
+  {
+   "n": 42,
+   "cite": "Cho KH, Sugiyama Y, Watanabe G, et al. Mentalis nerve branches supplying the lower lip revisited: a study of human fetuses and donated elderly cadavers. Surg Radiol Anat 2024;46:895-904.",
+   "pmid": "38684555",
+   "url": "https://doi.org/10.1007/s00276-024-03365-2"
+  },
+  {
+   "n": 49,
+   "cite": "Morris CD, Rasmussen J, Throckmorton GS, Finn R. The anatomic basis of lingual nerve trauma associated with inferior alveolar block injections. J Oral Maxillofac Surg 2010;68:2833-6.",
+   "pmid": "20832156",
+   "url": "https://doi.org/10.1016/j.joms.2010.06.193"
+  },
+  {
+   "n": 50,
+   "cite": "Iwanaga J, Kikuta S, Oskouian RJ, Tubbs RS. Nerve to mylohyoid branched from the lingual nerve: previously undescribed case. Anat Sci Int 2019;94:266-8.",
+   "pmid": "30710312",
+   "url": "https://doi.org/10.1007/s12565-019-00476-4"
+  },
+  {
+   "n": 61,
+   "cite": "Oshima T, Ogura M, Kikuchi T, et al. Involvement of pterygoid venous plexus in patulous eustachian tube symptoms. Acta Otolaryngol 2007;127:693-9.",
+   "pmid": "17573564",
+   "url": "https://doi.org/10.1080/00016480600987818"
+  },
+  {
+   "n": 62,
+   "cite": "Cordeiro K, Kim J, Buckley N, et al. Pterygoid venous plexus anastomosis in trigeminal percutaneous glycerol rhizotomy: illustrative case. J Neurosurg Case Lessons 2023;6:CASE23173.",
+   "pmid": "37903424",
+   "url": "https://doi.org/10.3171/CASE23173"
+  },
+  {
+   "n": 63,
+   "cite": "Brenner E, Schoeller T. Masseteric nerve: a possible donor for facial nerve anastomosis? Clin Anat 1998;11:396-400.",
+   "pmid": "9800919",
+   "url": "https://doi.org/10.1002/(SICI)1098-2353(1998)11:6<396::AID-CA5>3.0.CO;2-8"
+  },
+  {
+   "n": 64,
+   "cite": "Espitalier F, Dubost AF, Goga D, Laure B, Fusciardi J. Percutaneous mandibular nerve block using neuro-stimulation guiding through the sigmoid indentation in facial surgery. Rev Stomatol Chir Maxillofac 2012;113:43-5. [French]",
+   "pmid": "22244733",
+   "url": "https://doi.org/10.1016/j.stomax.2011.12.005"
+  },
+  {
+   "n": 65,
+   "cite": "Martinus M, Mihaljevic S, Reiner K, et al. Analgesic effect of ultrasound-guided extraoral mandibular nerve block compared to intraoral conductive block of the inferior alveolar nerve after lower third molar alveolectomy. BMC Oral Health 2024;24:1041.",
+   "pmid": "39232703",
+   "url": "https://doi.org/10.1186/s12903-024-04787-5"
+  },
+  {
+   "n": 66,
+   "cite": "Syverud SA, Jenkins JM, Schwab RA, et al. A comparative study of the percutaneous versus intraoral technique for mental nerve block. Acad Emerg Med 1994;1:509-13.",
+   "pmid": "7600396",
+   "url": "https://doi.org/10.1111/j.1553-2712.1994.tb02542.x"
+  },
+  {
+   "n": 67,
+   "cite": "Laher AE, Motara F, Wells M. Locating the mental foramen at the bedside with point of care ultrasound imaging. Pan Afr Med J 2018;29:54.",
+   "pmid": "29875935",
+   "url": "https://doi.org/10.11604/pamj.2018.29.54.10493"
+  }
+ ],
+ "extraSources": [
+  {
+   "cite": "Prasad MK, et al. Saudi J Anaesth 2022;16:194-9.",
+   "pmid": "35431746",
+   "url": "https://doi.org/10.4103/sja.sja_773_21",
+   "note": "Two-pass needle description (plate contact, then backwards and downwards). Read in full text on 22 Dec 2026; already cited on mandibular-nerve.html; not in the dossier table. Its doses are not used."
+  }
+ ],
+ "dossier": "docs/nora2-ai/anatomy-reference/head-neck/v3-mandibular-branches.md (verified: v3-mandibular-branches.verification.md)",
+ "meshFlags": [
+  "The mental foramen of this mesh lies 8.1 mm above the lower border (published 13.2 to 16.5 mm). As a share of the height from the cusp above it to the lower border (28.3 mm) it lies at 71.5 % (published 63.4 +/- 1.8 %): about 2.3 mm too low by that measure. Front to back it lies between the premolars, as published. The opening is the one in foramina.json; it is not moved here.",
+  "The mandibular foramen of this mesh lies 20.3 mm from the front border of the ramus and 11.6 mm from the back border (published about 15.5 and 18 mm), and 15.9 mm below the mandibular notch (published 22 to 24 mm): the ramus of this model is short above the foramen.",
+  "Some points of the stored mental nerve line lie inside the bone.",
+  "Foramen ovale of this mesh is 23.1 mm from the midline (published 25.1 to 25.8 mm).",
+  "In this mesh the trunk divides 2 to 11 mm lateral to the depth at which the needle meets the lateral pterygoid plate; the published depth of the nerve is about that of the plate.",
+  "The stored maxillary artery passes through the mesh of the lateral pterygoid for about 8 mm (the through-muscle variant, 6.2 % in the source); in front of that it lies on the outer side. It is drawn as stored."
+ ],
+ "built_by": {
+  "by": "docs/nora2-ai/hn/blocks/build_mandibular.py",
+  "on": "2026-12-23",
+  "checks": [
+   "(b) lower border of the zygomatic arch at its midpoint: z 1509.2",
+   "(b) pass 1 at 3.0 mm below the arch: vessel (1.98, 'Posterior superior alveolar artery', 32.6), nerve (1.46, 'Facial nerve (VII)', 9.1)",
+   "(b) pass 1, perpendicular to the plate: skin [-65.97, -125.7, 1505.7], tip [-24.49, -125.7, 1505.7], direction [1.0, 0.0, 0.0], skin to tip 41.5 mm, crosses [('skin', 0), ('masseter', 7.58), ('temporalis', 16.53)]; nearest vessels [(2.26, 'Posterior superior alveolar artery', 32.6), (2.71, 'Transverse facial artery', 5.7), (2.78, 'Buccal artery', 33.1)]; nearest nerves [(0.99, 'Facial nerve (VII)', 9.1), (5.88, 'Anterior division of mandibular nerve', 37.0), (6.63, 'Buccal nerve', 36.4)]",
+   "(b) pass 1 enters 3.5 mm below the lower border of the arch and meets the lateral pterygoid plate at [-23.49, -125.7, 1505.7], 41.5 mm from the skin (published: plate 49.9 +/- 2.2 mm from the skin [64]; stimulator note 40 mm [9])",
+   "(b) back border of the lateral pterygoid plate at that level: y -118.7 (7.0 mm behind the point of contact)",
+   "(b) second pass: 82 admissible tips; nearest to the nerve as it divides: [(1.7, 0.86, [-31.5, -118.9, 1503.9], 11.4), (1.7, 0.88, [-32.2, -118.9, 1504.7], 11.4), (1.8, 0.82, [-33.7, -118.9, 1504.7], 12.0), (1.8, 0.83, [-31.5, -119.7, 1503.2], 10.7)]",
+   "(b) pass 2, backwards and downwards: skin [-65.97, -125.7, 1505.7], tip [-31.49, -118.95, 1503.95], direction [0.98, 0.192, -0.05], skin to tip 35.2 mm, crosses [('skin', 0), ('masseter', 8.03), ('temporalis', 17.76)]; nearest vessels [(3.32, 'Transverse facial artery', 5.4), (3.78, 'Maxillary artery', 29.7), (4.64, 'Posterior deep temporal artery', 29.0)]; nearest nerves [(0.86, 'Posterior division of mandibular nerve', 33.9), (0.91, 'Anterior division of mandibular nerve', 35.2), (1.13, 'Facial nerve (VII)', 10.5)]",
+   "(b) final tip [-31.49, -118.95, 1503.95]: 2.7 mm from the nearest point of the trunk and its divisions (axis), 10.6 mm from the division point, 2.7 mm from the plate, 6.8 mm behind and 1.8 mm below the point of contact; redirection 11.4 degrees; in ['lateral_pterygoid']",
+   "(b): deposit point [-30.29, -118.79, 1503.39], nearest bone sphenoid_bone at 1.5 mm",
+   "(c) 7 admissible tips beside the maxillary artery; best: [(4.3, [-36.5, -112.9, 1501.6], [-66.2, -121.7, 1505.2], (2.61, 'Maxillary artery', 31.2), [], 5.9), (4.7, [-36.5, -112.5, 1502.1], [-66.2, -121.7, 1505.2], (2.02, 'Maxillary artery', 31.2), [], 6.0), (6.4, [-39.3, -112.5, 1502.5], [-65.9, -125.7, 1505.2], (2.55, 'Maxillary artery', 29.8), [], 3.5), (8.9, [-36.7, -113.7, 1502.8], [-65.9, -125.7, 1505.2], (2.08, 'Maxillary artery', 31.7), ['lateral_pterygoid'], 6.8)]",
+   "(c) pterygomandibular space: skin [-66.19, -121.7, 1505.2], tip [-36.5, -112.92, 1501.63], direction [0.953, 0.282, -0.115], skin to tip 31.2 mm, crosses [('skin', 0), ('masseter', 9.51)]; nearest vessels [(2.61, 'Maxillary artery', 31.2), (3.46, 'Middle meningeal artery', 31.2), (4.18, 'Inferior alveolar artery', 31.2)]; nearest nerves [(0.82, 'Facial nerve (VII)', 14.0), (1.98, 'Posterior division of mandibular nerve', 31.2), (5.21, 'Lingual nerve', 31.2)]",
+   "(c) tip [-36.5, -112.92, 1501.63]: maxillary artery (axis) 4.6 mm, inferior alveolar nerve 4.3 mm, lingual nerve 6.9 mm, ramus 4.5 mm; 14.1 mm above the tip of the lingula; in no muscle mesh",
+   "(c): deposit point [-35.86, -114.5, 1499.87], nearest bone mandible at 5.4 mm",
+   "(d) needle line tilted by (up 0.50, back 0.50) from the nearest-skin-point line; nearest vessel (2.09, 'Submental artery', 12.7)",
+   "(d) mental: skin [-34.12, -168.64, 1453.24], tip [-23.23, -163.97, 1449.21], direction [0.87, 0.373, -0.322], skin to tip 12.5 mm, crosses [('skin', 0)]; nearest vessels [(2.09, 'Submental artery', 12.5), (6.3, 'Inferior labial artery', 10.8), (9.42, 'Mental branch of inferior alveolar artery', 12.5)]; nearest nerves [(15.06, 'Nerve to mylohyoid muscle', 12.5), (15.75, 'Facial nerve (VII)', 0.0), (16.59, 'Buccal nerve', 2.3)]",
+   "(d) the stored inferior alveolar nerve and artery end inside the bone at the foramen, 0.61 and 0.83 mm from the needle tip; the needle stays outside the bone, 1.0 mm from its surface",
+   "(d): deposit point [-22.95, -164.06, 1451.08], nearest bone mandible at 0.7 mm",
+   "(d) mental foramen of the mesh: 8.1 mm above the lower border (published 13.2 to 16.5 mm [36][37]); 71.5 % of the way from the cusp above it (z 1469.1) to the lower border (published 63.4 +/- 1.8 % [35]); cusp to border 28.3 mm",
+   "mental canal (constructed): 29 points, 23 of the 25 inner points lie inside the bone of the mesh; loop apex 2.3 mm in front of the foramen",
+   "incisive nerve (constructed): length 9.0 mm (published 9.11 +/- 3.00 mm [38]); 5 of 5 points inside the bone of the mesh",
+   "lip branches of the mental nerve (constructed): 3 lines from the end of the stored nerve at [-20.2, -166.96, 1454.36] to 3 mm below the free margin of the lip (z 1465.9)",
+   "otic ganglion (constructed): centre [-22.54, -113.44, 1510.83], 2.6 mm below foramen ovale, 3.0 mm medial to the axis of the trunk",
+   "pterygoid venous plexus (constructed): 7 lines, 62 points",
+   "lingula (constructed bone): 71 points; tip [-36.92, -116.82, 1487.8], 9.3 mm above the centre of the foramen, standing 1.3 mm off the ramus; nearest drawn nerve surface 0.0 mm away",
+   "ramus at z 1486: front border y -142.9, back border y -105.5; window [-56.8, -131.4, 1480.7] to [-21.8, -111.0, 1503.4]",
+   "The mandibular foramen of this mesh lies 20.3 mm from the front border of the ramus and 11.6 mm from the back border (published about 15.5 and 18 mm), and 15.9 mm below the mandibular notch (published 22 to 24 mm): the ramus of this model is short above the foramen.",
+   "cross-sections: (a) at [-23.9, -150.2, 1447.9], normal [-0.574, 0.819, 0.0]",
+   "cut face (a): mandible: outline 101 points, 195 mm2, 2 cavities; teeth_lower: outline 94 points, 93 mm2, 0 cavities; teeth_lower: outline 29 points, 3 mm2, 0 cavities; 523 triangles"
+  ]
+ }
+}

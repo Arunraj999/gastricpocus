@@ -1,0 +1,646 @@
+{
+ "about": "Figure words for this block, copied at build time from docs/nora2-ai/cutaway/defs-hn-cut-114-mandibular.json. Illustrative. Draft awaiting review. This is software output, not clinical validation.",
+ "source": "docs/nora2-ai/cutaway/defs-hn-cut-114-mandibular.json",
+ "source_sha256_16": "cdd49909b7c01c3b",
+ "blocks": [
+  {
+   "id": "hn-cut-114-mandibular",
+   "page": "mandibular-nerve.html",
+   "block": "Mandibular nerve (V3) block",
+   "population": "adult",
+   "variant": "Ultrasound plane below the zygomatic arch through the mandibular notch, tilted up to the trunk of the nerve; needle in plane from front to back to the back edge of the lateral pterygoid plate.",
+   "show_first": true,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
+   "patient_still": {
+    "position": "Supine, head in the neutral position.",
+    "probe": {
+     "site": "Side of the face just below the zygomatic arch, over the mandibular notch between the coronoid process and the condyle",
+     "orientation": "Transverse: parallel to the zygomatic arch, tilted upwards towards the skull base",
+     "src": [
+      "PAGE",
+      "D9",
+      "D10"
+     ]
+    },
+    "body": "media/model3d/cutaway/body-adult: the site atlas skin (adult body surface)",
+    "caption": "Adult (illustrative body surface). Probe below the zygomatic arch, over the mandibular notch."
+   },
+   "box": {
+    "where": "A slab of the right side of the face cut in the plane of the probe: from the skin over the mandibular notch, tilted upwards to the trunk of the mandibular nerve below the foramen ovale. 56 mm deep.",
+    "style": "box",
+    "why": "The teaching point is a deep nerve reached through a bony window: the needle passes between the coronoid process and the neck of the condyle, through the lateral pterygoid, to the back edge of the lateral pterygoid plate, where the trunk of the mandibular nerve lies."
+   },
+   "layers": [
+    {
+     "number": 1,
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "skin_hn",
+     "show": "label",
+     "note": "surface real (adult head model); thickness drawn, illustrative",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 2,
+     "name": "Subcutaneous tissue",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "show": "label",
+     "note": "drawn between the skin and the first real structure; illustrative thickness. The named layers inside it are not drawn: no primary source for their order here was found",
+     "src": [
+      "D114"
+     ]
+    },
+    {
+     "number": 3,
+     "name": "Parotid gland",
+     "kind": "gland",
+     "in_data": true,
+     "data_name": "parotid_gland_r accessory_parotid_gland_r",
+     "show": "label",
+     "note": "real geometry",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 4,
+     "name": "Masseter",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "masseter_superficial masseter_deep",
+     "show": "label",
+     "note": "real geometry, superficial and deep parts",
+     "src": [
+      "D114",
+      "D65"
+     ]
+    },
+    {
+     "number": 5,
+     "name": "Temporalis",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "temporalis",
+     "show": "label",
+     "note": "real geometry: the lower part of the muscle and its tendon round the coronoid process",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 6,
+     "name": "Bone",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "mandible sphenoid_bone maxilla_r zygomatic_bone_r temporal_bone_r palatine_bone_r",
+     "show": "label",
+     "note": "real geometry; the inside of every cut bone is drawn, illustrative",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 7,
+     "name": "Lateral pterygoid",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "lateral_pterygoid_superior lateral_pterygoid_lower_c",
+     "show": "label",
+     "note": "upper head: real geometry. Lower head: constructed from published anatomy on the bony attachments (lateral surface of the lateral pterygoid plate to the neck of the condyle)",
+     "src": [
+      "D20",
+      "D2",
+      "D8"
+     ]
+    },
+    {
+     "number": 8,
+     "name": "Medial pterygoid",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "medial_pterygoid",
+     "show": "key",
+     "note": "real geometry (coarse source mesh)",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 9,
+     "name": "Arteries",
+     "kind": "artery",
+     "in_data": true,
+     "data_name": null,
+     "show": "label",
+     "note": "tubes on the source centre lines at the source radius. The maxillary artery is put on the outer surface of the lower head of the lateral pterygoid (its usual course); the dashed line is the deep course",
+     "src": [
+      "D8",
+      "D3",
+      "D5"
+     ]
+    },
+    {
+     "number": 10,
+     "name": "Veins",
+     "kind": "vein",
+     "in_data": true,
+     "data_name": null,
+     "show": "label",
+     "note": "tubes on the source centre lines at the source radius. The pterygoid venous plexus is constructed from published anatomy: a loose net round the lateral pterygoid; no published map of it exists",
+     "src": [
+      "D2",
+      "D61",
+      "D62"
+     ]
+    },
+    {
+     "number": 11,
+     "name": "Nerves",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": null,
+     "show": "label",
+     "note": "tubes on the source centre lines; calibre drawn, illustrative. The nerve to masseter is constructed from published anatomy in the mandibular notch",
+     "src": [
+      "D1",
+      "D3",
+      "D4",
+      "D63"
+     ]
+    },
+    {
+     "number": 12,
+     "name": "Deep tissue of the face",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "show": "key",
+     "note": "drawn matrix round the real parts: the loose tissue and fat of the infratemporal fossa. Not a named structure",
+     "src": [
+      "D114"
+     ]
+    },
+    {
+     "name": "Coronoid process",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "mandible",
+     "show": "label",
+     "note": "the front cut of the mandible on the scan plane; a label point on the real bone, so that the label comes and goes with the bone layer",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "name": "Neck of the condyle",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "mandible",
+     "show": "label",
+     "note": "the back cut of the mandible on the scan plane; a label point on the real bone, so that the label comes and goes with the bone layer",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "name": "Root of the lateral pterygoid plate",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "sphenoid_bone",
+     "show": "label",
+     "note": "the cut sphenoid where the back edge of the plate meets the skull base in front of the foramen ovale; a label point on the real bone",
+     "src": [
+      "MODEL"
+     ]
+    }
+   ],
+   "target": {
+    "name": "Trunk of the mandibular nerve (V3) below the foramen ovale",
+    "where": "at the back edge of the lateral pterygoid plate, deep to the lateral pterygoid",
+    "src": [
+     "D6",
+     "D9",
+     "PAGE"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle: in plane, through the notch to the back edge of the plate",
+     "role": "block",
+     "approach": "in-plane",
+     "from": "in front of the probe, travelling backwards and inwards",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Masseter",
+      "Temporalis"
+     ],
+     "endpoint": "At the back edge of the lateral pterygoid plate, 1 mm short of the bone, beside the trunk of the mandibular nerve.",
+     "src": [
+      "D9",
+      "D6",
+      "PAGE"
+     ],
+     "note": "The straight path crosses masseter, the back of the temporalis, the mandibular notch and the lateral pterygoid."
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic at the back edge of the plate, round the mandibular nerve",
+     "plane": "on the bone at the back edge of the lateral pterygoid plate, deep to the lateral pterygoid, round the trunk of the mandibular nerve. Extent illustrative.",
+     "needle": "Needle: in plane, through the notch to the back edge of the plate",
+     "src": [
+      "D9",
+      "PAGE"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Maxillary artery",
+     "where": "crosses the infratemporal fossa on the lateral pterygoid: superficial to the lower head in most people (shown), deep to it in the rest (dashed line)",
+     "src": [
+      "D8",
+      "D3",
+      "D5"
+     ]
+    },
+    {
+     "name": "Pterygoid venous plexus",
+     "where": "round the lateral pterygoid, on the needle path",
+     "src": [
+      "D2",
+      "D61",
+      "D62",
+      "D10"
+     ]
+    },
+    {
+     "name": "Nerve to masseter",
+     "where": "leaves through the mandibular notch with the masseteric artery",
+     "src": [
+      "D63"
+     ]
+    },
+    {
+     "name": "Facial nerve branches",
+     "where": "run forwards through the parotid gland, superficial to masseter",
+     "src": [
+      "MODEL"
+     ]
+    }
+   ],
+   "not_stated": [
+    "Probe marker direction",
+    "Needle angle to the skin and entry distance from the probe",
+    "Order of the named soft-tissue layers between the skin and masseter",
+    "Probe footprint size"
+   ],
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Parotid gland",
+     "Masseter",
+     "Temporalis",
+     "Coronoid process",
+     "Neck of the condyle",
+     "Lateral pterygoid, lower head",
+     "Root of the lateral pterygoid plate",
+     "Maxillary artery",
+     "Pterygoid venous plexus",
+     "Nerve to masseter",
+     "Trunk of the mandibular nerve (V3)",
+     "Auriculotemporal nerve",
+     "Maxilla",
+     "Zygomatic bone",
+     "Needle: in plane, through the notch to the back edge of the plate",
+     "Local anaesthetic",
+     "Probe"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Coronoid process",
+     "Neck of the condyle",
+     "Lateral pterygoid, lower head",
+     "Trunk of the mandibular nerve (V3)",
+     "Masseter",
+     "Local anaesthetic"
+    ],
+    "key_only": [
+     "Lateral pterygoid, upper head",
+     "Mandibular nerve (V3), anterior division",
+     "Branches of the facial nerve",
+     "Middle meningeal artery",
+     "Inferior alveolar artery",
+     "Buccal artery",
+     "Deep temporal arteries",
+     "Superficial temporal artery",
+     "Superficial temporal veins",
+     "Retromandibular vein",
+     "Maxillary veins",
+     "Transverse facial artery",
+     "External carotid artery",
+     "Parotid duct",
+     "Accessory parotid gland",
+     "Capsule of the jaw joint",
+     "Disc of the jaw joint",
+     "Sphenomandibular ligament",
+     "Mandible",
+     "Sphenoid bone",
+     "Temporal bone",
+     "Palatine bone",
+     "Zygomaticus major and minor",
+     "Buccinator",
+     "Deep tissue of the face",
+     "Medial pterygoid",
+     "Mandibular nerve (V3), posterior division",
+     "Lingual nerve",
+     "Buccal nerve",
+     "Branches of the maxillary artery",
+     "Masseteric artery",
+     "Maxillary artery, deep course (variant)"
+    ]
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the cheek just below the zygomatic arch, over the mandibular notch.",
+     "cite": [
+      "PAGE",
+      "D114"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Subcutaneous tissue of the cheek.",
+     "cite": [
+      "D114"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Parotid gland",
+     "caption": "The parotid gland lies on the back part of masseter. Branches of the facial nerve run forwards through it.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Masseter",
+     "caption": "Masseter covers the ramus. The needle passes through it.",
+     "cite": [
+      "D114",
+      "D65"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Bone",
+     "caption": "The mandible is cut twice: the coronoid process in front and the neck of the condyle behind. The gap between them is the mandibular notch. Deep in the middle is the sphenoid, cut where the back edge of the lateral pterygoid plate meets the skull base.",
+     "cite": [
+      "PAGE",
+      "D114"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Temporalis",
+     "caption": "Temporalis and its tendon run down to the coronoid process.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Lateral pterygoid",
+     "caption": "The lower head of the lateral pterygoid runs from the outer surface of the lateral pterygoid plate back to the neck of the condyle. The upper head lies above it. The mandibular nerve lies deep to the muscle.",
+     "cite": [
+      "D20",
+      "D2",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Medial pterygoid",
+     "caption": "The medial pterygoid lies on the inner side of the plate, below this cut.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Arteries",
+     "caption": "The maxillary artery crosses the fossa on the lateral pterygoid. It is shown superficial to the lower head, its course in about two thirds to four fifths of people. The dashed line is the deep course, found in about three in ten.",
+     "cite": [
+      "D8",
+      "D3",
+      "D5",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Veins",
+     "caption": "The pterygoid venous plexus lies round the lateral pterygoid, on the way to the nerve. The net shown is illustrative.",
+     "cite": [
+      "D2",
+      "D61",
+      "D62"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Nerves",
+     "caption": "The mandibular nerve comes down through the foramen ovale. Its trunk is cut here, just below the foramen, at the back edge of the lateral pterygoid plate. The nerve to masseter leaves through the notch with the masseteric artery. The auriculotemporal nerve runs backwards and the buccal nerve forwards.",
+     "cite": [
+      "D1",
+      "D3",
+      "D4",
+      "D63",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Deep tissue of the face",
+     "caption": "The loose tissue and fat of the infratemporal fossa fill the space round these parts.",
+     "cite": [
+      "D114"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Probe",
+     "caption": "Probe below and parallel to the zygomatic arch, over the notch, tilted upwards to bring the back edge of the plate into view. The picture follows the plate approach: it was described in cadavers with a curved probe, and clinical studies of this block used a linear probe, the type shown.",
+     "cite": [
+      "PAGE",
+      "D9",
+      "D10",
+      "D65"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Needle, tip in Subcutaneous tissue",
+     "caption": "Needle in plane from the front of the probe: tip in the subcutaneous tissue.",
+     "cite": [
+      "D9"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Needle, tip in Masseter",
+     "caption": "Through masseter.",
+     "cite": [
+      "D114",
+      "D65"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Needle, tip in Temporalis",
+     "caption": "Through the mandibular notch, between the coronoid process and the neck of the condyle, crossing the back of the temporalis.",
+     "cite": [
+      "PAGE",
+      "D114"
+     ]
+    },
+    {
+     "adds": "Needle, tip in Lateral pterygoid, lower head",
+     "caption": "Through the lower head of the lateral pterygoid. The maxillary artery and the pterygoid venous plexus lie on this muscle.",
+     "cite": [
+      "PAGE",
+      "D8",
+      "D2"
+     ],
+     "n": 17
+    },
+    {
+     "n": 18,
+     "adds": "Needle at its endpoint",
+     "caption": "Through the lateral pterygoid to the back edge of the lateral pterygoid plate. The tip stops 1 mm short of the bone, beside the trunk of the mandibular nerve.",
+     "cite": [
+      "D9",
+      "D6",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 19,
+     "adds": "Local anaesthetic",
+     "caption": "Local anaesthetic at the back edge of the plate, deep to the lateral pterygoid, round the mandibular nerve. Spread shown is illustrative.",
+     "cite": [
+      "D9",
+      "PAGE"
+     ]
+    },
+    {
+     "n": 20,
+     "adds": "Whole block, free turning",
+     "caption": "Turn the block. The nerve is reached through a bony window: coronoid process in front, condyle behind, the skull base and the plate deep.",
+     "cite": [
+      "PAGE"
+     ]
+    }
+   ],
+   "key": [
+    "Solid: real geometry of the adult head and neck model, cut by the block.",
+    "Constructed from published anatomy: the lower head of the lateral pterygoid (built on its bony attachments), the superficial course of the maxillary artery, the pterygoid venous plexus, the nerve to masseter and the masseteric artery in the notch.",
+    "Dashed red line: the deep course of the maxillary artery, a common variant.",
+    "Drawn, illustrative: skin thickness, subcutaneous tissue, and the deep tissue of the face (the loose tissue and fat round the real parts).",
+    "Nerves: tubes on the source centre lines; calibre and surface drawn.",
+    "Vessels are tubes at the source radius: arteries red, veins blue.",
+    "Inside of cut bone illustrative.",
+    "Fibre lines illustrative."
+   ],
+   "orientation": {
+    "side": "Right side of the face",
+    "faces": {
+     "u_plus": "Posterior (towards the ear)",
+     "u_minus": "Anterior (the needle side)",
+     "v_plus": "Caudal (towards the ramus)",
+     "v_minus": "Cranial (towards the skull base)",
+     "w_plus": "Skin",
+     "w_minus": "Deep (towards the midline)"
+    },
+    "opening_view": "Three-quarter, from above and in front: skin on top, the scan-plane face in front with the coronoid process on the left and the neck of the condyle on the right."
+   },
+   "real_vs_drawn": {
+    "real": [
+     "skin surface",
+     "parotid gland",
+     "masseter",
+     "temporalis",
+     "lateral pterygoid, upper head",
+     "medial pterygoid",
+     "mandible",
+     "sphenoid bone with the lateral pterygoid plate",
+     "maxilla",
+     "zygomatic bone",
+     "centre lines of the nerves, arteries and veins"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous tissue",
+     "deep tissue of the face",
+     "calibre and surface of the nerves",
+     "inside of cut bone and muscle",
+     "probe, needle and local anaesthetic"
+    ],
+    "left_out": [
+     "deep temporal nerves",
+     "otic ganglion",
+     "chorda tympani",
+     "buccal fat pad as a named part",
+     "named fascial layers of the cheek",
+     "lateral ligament of the jaw joint",
+     "tensor veli palatini",
+     "teeth"
+    ],
+    "constructed": [
+     "lateral pterygoid, lower head",
+     "superficial course of the maxillary artery",
+     "pterygoid venous plexus",
+     "nerve to masseter",
+     "masseteric artery"
+    ]
+   }
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-22",
+ "source_ids": {
+  "PAGE": "the NORA² mandibular nerve block page",
+  "D114": "published anatomy of the mandibular nerve and its branches (the sources follow)",
+  "D1": "Shankland 2001, Cranio 19:153-61",
+  "D2": "Joo, Funaki, Yoshioka and Rhoton 2013, Clin Anat 26:455-69",
+  "D3": "Isolan, Rowe and Al-Mefty 2007, Skull Base 17:285-302",
+  "D4": "Kadrie and others 2025, Laryngoscope Investig Otolaryngol",
+  "D6": "Singh and others 1993, Reg Anesth 18:181-3",
+  "D8": "Piagkou and others, Medicina (Kaunas)",
+  "D9": "Kampitak, Tansatit and Shibata 2018, Reg Anesth Pain Med 43:763-7",
+  "D10": "Kumita and others 2022, J Anesth 36:46-51",
+  "D11": "Kucukguven and others 2021, Plast Reconstr Surg 148:785e-790e",
+  "D63": "Brenner and Schoeller 1998, Clin Anat 11:396-400",
+  "D65": "Martinus and others 2024, BMC Oral Health 24:1041",
+  "MODEL": "the adult head and neck model of the site (Z-Anatomy on BodyParts3D), cut by this block",
+  "D5": "Moodley, Ishwarkumar and Pillay 2024, Folia Morphol 83:66-71",
+  "D20": "Rusu, Toader, Tudose and Grigorita 2024, Medicina (Kaunas) 60:1913",
+  "D61": "Oshima and others 2007, Acta Otolaryngol 127:693-9",
+  "D62": "Cordeiro and others 2023, J Neurosurg Case Lessons 6:CASE23173"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived).",
+ "draft_note": "Draft awaiting review.",
+ "written_by": "docs/nora2-ai/cutaway/build_hn_cut_114_mandibular.py"
+}

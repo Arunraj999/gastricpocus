@@ -1,0 +1,5906 @@
+{
+ "version": 1,
+ "generated": "2026-12-07",
+ "units": "millimetre",
+ "frame": "NORA site model frame: +x patient left, -y anterior, +z superior (millimetres)",
+ "za_to_site": {
+  "formula": "p_site_mm = scale * (1000 * p_zanatomy_m) + t",
+  "scale": 0.9685,
+  "R": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ],
+  "t": [
+   -0.6,
+   -97.9,
+   -13.4
+  ],
+  "provenance": "Transform recovered by the Z-Anatomy extraction task (6 Dec 2026) and checked in this build against the site muscle and bone buffers (residuals in the build report). The site buffers are decimated Z-Anatomy meshes in this frame."
+ },
+ "source": {
+  "dataset": "Z-Anatomy Startup.blend",
+  "licence": "CC BY-SA 4.0 (Z-Anatomy), built on BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan",
+  "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+  "derivative_licence": "CC BY-SA 4.0",
+  "blend_sha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd"
+ },
+ "encoding": "<key>.bin, little-endian: pos u16x3 (p = q_min + q * q_step, site mm), pi u16x3 (same grid; streamline foot-point coordinate), fib i8x3 (/127, unit tangent fibre direction), ten u8 (/255 tendon weight), lc u8 (log2 c = v/255*10-5), att u8 (0 none, 1 origin footprint, 2 insertion footprint), pad to 4, idx u16 or u32 triangles",
+ "statement": "Software output for review. Geometry: Z-Anatomy meshes (BodyParts3D-derived), adult, right side. The fibre lines are reconstructed from the two attachment footprints and are ILLUSTRATIVE: the line of pull, not measured fascicles, pennation or intramuscular tendons. Ends marked \"explicit\" come from standard descriptive anatomy by contact with a named source structure and are approximate. Nothing here is anatomically validated.",
+ "loading": "Same binary encoding as media/model3d/fibre. assets/musclefibre.js: fetch this manifest, then for an entry e call muscleFibreGeometry(e) and muscleFibreMaterial(e); e.file is relative to media/model3d/fibre/ (\"../hn/fibre/<key>.bin\"). The engine scene type \"muscle\" looks names up in the MAIN manifest only, so these entries need that small viewer step. Sternocleidomastoid, scalenus anterior and scalenus medius are also in the main set (use loadMuscleFibre there).",
+ "evidence": {
+  "descr": {
+   "ref": "Standard descriptive anatomy (origin and insertion as taught; e.g. Gray's Anatomy). Textbook page NOT checked in this build: to be confirmed by a reviewer",
+   "checked": "not checked"
+  },
+  "za": {
+   "ref": "Z-Anatomy, collection \"2: Muscular insertions\", CC BY-SA 4.0",
+   "checked": "patch geometry read from the blend extract"
+  }
+ },
+ "muscles": {
+  "superior_rectus": {
+   "key": "superior_rectus",
+   "name": "right superior rectus",
+   "za_object": "Superior rectus muscle.r",
+   "fma": "FMA49044",
+   "group": "orbit",
+   "file": "../hn/fibre/superior_rectus.bin",
+   "vertices": 644,
+   "triangles": 1284,
+   "source_vertices": 644,
+   "q_min": [
+    -36.26563578075461,
+    -169.0578752808538,
+    1534.5866448768854
+   ],
+   "q_step": 0.0006007135935446953,
+   "bbox": [
+    [
+     -36.25,
+     -169.04,
+     1534.61
+    ],
+    [
+     -14.07,
+     -129.71,
+     1540.86
+    ]
+   ],
+   "bytes": 19296,
+   "offsets": {
+    "pos": 0,
+    "pi": 3864,
+    "fib": 7728,
+    "ten": 9660,
+    "lc": 10304,
+    "att": 10948,
+    "idx": 11592
+   },
+   "index_type": "u16",
+   "sha256": "4a326e75e6f757dbce9295fadc1b14d437acaa98f8e05686f103fd04314dd3d8",
+   "seed": 1.0,
+   "colour": "#B85A50",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Common tendinous ring.r"
+     ],
+     "cite": "descr",
+     "description": "Common tendinous ring"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Sclera.r"
+     ],
+     "cite": "descr",
+     "description": "Sclera, in front of the equator"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Common tendinous ring.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 46,
+        "muscle_area_mm2": 34.7,
+        "centroid_mm": [
+         -16.6,
+         -132.0,
+         1538.4
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Sclera.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 353,
+        "muscle_area_mm2": 274.0,
+        "centroid_mm": [
+         -30.4,
+         -161.9,
+         1538.3
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 46,
+      "area_mm2": 34.7,
+      "centroid_mm": [
+       -16.6,
+       -132.0,
+       1538.4
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 353,
+      "area_mm2": 274.0,
+      "centroid_mm": [
+       -30.4,
+       -161.9,
+       1538.3
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.737,
+    "kink_share_over_15deg": 0.043,
+    "kink_deg_p50": 1.31,
+    "align_deg_p50": 2.4,
+    "align_deg_p95": 52.31
+   }
+  },
+  "inferior_rectus": {
+   "key": "inferior_rectus",
+   "name": "right inferior rectus",
+   "za_object": "Inferior rectus muscle.r",
+   "fma": "FMA49046",
+   "group": "orbit",
+   "file": "../hn/fibre/inferior_rectus.bin",
+   "vertices": 870,
+   "triangles": 1736,
+   "source_vertices": 870,
+   "q_min": [
+    -35.10704112945249,
+    -168.00115565987565,
+    1513.4220741895783
+   ],
+   "q_step": 0.0006131439815982456,
+   "bbox": [
+    [
+     -35.09,
+     -167.98,
+     1513.44
+    ],
+    [
+     -13.57,
+     -127.84,
+     1534.56
+    ]
+   ],
+   "bytes": 26076,
+   "offsets": {
+    "pos": 0,
+    "pi": 5220,
+    "fib": 10440,
+    "ten": 13050,
+    "lc": 13920,
+    "att": 14790,
+    "idx": 15660
+   },
+   "index_type": "u16",
+   "sha256": "ee7e06de7f3c64023623608f964b4c475f48f64ad271790f5f3bd857cd6ffd58",
+   "seed": 8.31,
+   "colour": "#B85A50",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Common tendinous ring.r"
+     ],
+     "cite": "descr",
+     "description": "Common tendinous ring"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Sclera.r"
+     ],
+     "cite": "descr",
+     "description": "Sclera, in front of the equator"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Common tendinous ring.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 56,
+        "muscle_area_mm2": 29.3,
+        "centroid_mm": [
+         -15.8,
+         -129.6,
+         1533.4
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Sclera.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 358,
+        "muscle_area_mm2": 218.6,
+        "centroid_mm": [
+         -28.7,
+         -161.7,
+         1515.8
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 56,
+      "area_mm2": 29.3,
+      "centroid_mm": [
+       -15.8,
+       -129.6,
+       1533.4
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 358,
+      "area_mm2": 218.6,
+      "centroid_mm": [
+       -28.7,
+       -161.7,
+       1515.8
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.836,
+    "kink_share_over_15deg": 0.03,
+    "kink_deg_p50": 1.57,
+    "align_deg_p50": 2.04,
+    "align_deg_p95": 54.64
+   }
+  },
+  "medial_rectus": {
+   "key": "medial_rectus",
+   "name": "right medial rectus",
+   "za_object": "Medial rectus muscle.r",
+   "fma": "FMA49056",
+   "group": "orbit",
+   "file": "../hn/fibre/medial_rectus.bin",
+   "vertices": 628,
+   "triangles": 1252,
+   "source_vertices": 628,
+   "q_min": [
+    -22.456059001234138,
+    -168.83364361679767,
+    1521.5996232685604
+   ],
+   "q_step": 0.0005976695265361881,
+   "bbox": [
+    [
+     -22.44,
+     -168.81,
+     1521.62
+    ],
+    [
+     -12.74,
+     -129.69,
+     1537.67
+    ]
+   ],
+   "bytes": 18816,
+   "offsets": {
+    "pos": 0,
+    "pi": 3768,
+    "fib": 7536,
+    "ten": 9420,
+    "lc": 10048,
+    "att": 10676,
+    "idx": 11304
+   },
+   "index_type": "u16",
+   "sha256": "bbc3cb84ca94f91ef6593b5cf23c7fb12d8602d25582e31e93e9dd717c3aa0c1",
+   "seed": 15.62,
+   "colour": "#B85A50",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Common tendinous ring.r"
+     ],
+     "cite": "descr",
+     "description": "Common tendinous ring"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Sclera.r"
+     ],
+     "cite": "descr",
+     "description": "Sclera, in front of the equator"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Common tendinous ring.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 59,
+        "muscle_area_mm2": 30.8,
+        "centroid_mm": [
+         -13.8,
+         -131.9,
+         1535.3
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Sclera.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 299,
+        "muscle_area_mm2": 190.7,
+        "centroid_mm": [
+         -19.1,
+         -163.9,
+         1527.1
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 59,
+      "area_mm2": 30.8,
+      "centroid_mm": [
+       -13.8,
+       -131.9,
+       1535.3
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 299,
+      "area_mm2": 190.7,
+      "centroid_mm": [
+       -19.1,
+       -163.9,
+       1527.1
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.801,
+    "kink_share_over_15deg": 0.038,
+    "kink_deg_p50": 1.76,
+    "align_deg_p50": 2.37,
+    "align_deg_p95": 53.85
+   }
+  },
+  "lateral_rectus": {
+   "key": "lateral_rectus",
+   "name": "right lateral rectus",
+   "za_object": "Lateral rectus muscle.r",
+   "fma": "FMA49054",
+   "group": "orbit",
+   "file": "../hn/fibre/lateral_rectus.bin",
+   "vertices": 802,
+   "triangles": 1600,
+   "source_vertices": 802,
+   "q_min": [
+    -43.34416838848389,
+    -166.39521879077674,
+    1522.2984073547243
+   ],
+   "q_step": 0.000588420719904785,
+   "bbox": [
+    [
+     -43.32,
+     -166.38,
+     1522.32
+    ],
+    [
+     -17.71,
+     -127.85,
+     1538.27
+    ]
+   ],
+   "bytes": 24036,
+   "offsets": {
+    "pos": 0,
+    "pi": 4812,
+    "fib": 9624,
+    "ten": 12030,
+    "lc": 12832,
+    "att": 13634,
+    "idx": 14436
+   },
+   "index_type": "u16",
+   "sha256": "71282f9a291c357207c31930735afea5f52cb3ae00507f6c2d3258180a88b54b",
+   "seed": 22.93,
+   "colour": "#B85A50",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Common tendinous ring.r"
+     ],
+     "cite": "descr",
+     "description": "Common tendinous ring"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Sclera.r"
+     ],
+     "cite": "descr",
+     "description": "Sclera, in front of the equator"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Common tendinous ring.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 49,
+        "muscle_area_mm2": 23.6,
+        "centroid_mm": [
+         -18.7,
+         -129.3,
+         1536.5
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Sclera.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 415,
+        "muscle_area_mm2": 279.9,
+        "centroid_mm": [
+         -41.0,
+         -158.0,
+         1529.0
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 49,
+      "area_mm2": 23.6,
+      "centroid_mm": [
+       -18.7,
+       -129.3,
+       1536.5
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 415,
+      "area_mm2": 279.9,
+      "centroid_mm": [
+       -41.0,
+       -158.0,
+       1529.0
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.759,
+    "kink_share_over_15deg": 0.057,
+    "kink_deg_p50": 2.24,
+    "align_deg_p50": 2.61,
+    "align_deg_p95": 67.47
+   }
+  },
+  "superior_oblique": {
+   "key": "superior_oblique",
+   "name": "right superior oblique",
+   "za_object": "Superior oblique muscle.r",
+   "fma": "FMA49052",
+   "group": "orbit",
+   "file": "../hn/fibre/superior_oblique.bin",
+   "vertices": 877,
+   "triangles": 1750,
+   "source_vertices": 877,
+   "q_min": [
+    -39.91025828622688,
+    -172.65803026844443,
+    1531.7411644400704
+   ],
+   "q_step": 0.0006402263914439421,
+   "bbox": [
+    [
+     -39.89,
+     -172.64,
+     1531.76
+    ],
+    [
+     -12.84,
+     -130.72,
+     1543.27
+    ]
+   ],
+   "bytes": 26288,
+   "offsets": {
+    "pos": 0,
+    "pi": 5262,
+    "fib": 10524,
+    "ten": 13155,
+    "lc": 14032,
+    "att": 14909,
+    "idx": 15788
+   },
+   "index_type": "u16",
+   "sha256": "b29405b59b2101ee401f6329b9f2763ee26bfd98738df54c46cfa56d1bcdc764",
+   "seed": 30.24,
+   "colour": "#B85A50",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap with a tendon turning at the trochlea",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Common tendinous ring.r",
+      "Sphenoid bone"
+     ],
+     "cite": "descr",
+     "description": "Body of sphenoid beside the tendinous ring"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Sclera.r"
+     ],
+     "cite": "descr",
+     "description": "Sclera behind the equator, after the trochlea"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Common tendinous ring.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 62,
+        "muscle_area_mm2": 28.0,
+        "centroid_mm": [
+         -14.2,
+         -132.4,
+         1536.7
+        ]
+       },
+       "Sphenoid bone": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.07,
+        "vertices": 13,
+        "muscle_area_mm2": 7.2,
+        "centroid_mm": [
+         -13.3,
+         -131.6,
+         1535.9
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Sclera.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 264,
+        "muscle_area_mm2": 228.2,
+        "centroid_mm": [
+         -31.8,
+         -155.5,
+         1537.2
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 62,
+      "area_mm2": 28.0,
+      "centroid_mm": [
+       -14.2,
+       -132.4,
+       1536.7
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 264,
+      "area_mm2": 228.2,
+      "centroid_mm": [
+       -31.8,
+       -155.5,
+       1537.2
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.748,
+    "kink_share_over_15deg": 0.136,
+    "kink_deg_p50": 1.92,
+    "align_deg_p50": 2.49,
+    "align_deg_p95": 61.04
+   }
+  },
+  "inferior_oblique": {
+   "key": "inferior_oblique",
+   "name": "right inferior oblique",
+   "za_object": "Inferior oblique muscle.r",
+   "fma": "FMA49050",
+   "group": "orbit",
+   "file": "../hn/fibre/inferior_oblique.bin",
+   "vertices": 576,
+   "triangles": 1148,
+   "source_vertices": 576,
+   "q_min": [
+    -42.51350638673451,
+    -174.11759803189116,
+    1512.4873497849437
+   ],
+   "q_step": 0.000434912512782364,
+   "bbox": [
+    [
+     -42.49,
+     -174.1,
+     1512.51
+    ],
+    [
+     -14.03,
+     -148.87,
+     1528.16
+    ]
+   ],
+   "bytes": 17256,
+   "offsets": {
+    "pos": 0,
+    "pi": 3456,
+    "fib": 6912,
+    "ten": 8640,
+    "lc": 9216,
+    "att": 9792,
+    "idx": 10368
+   },
+   "index_type": "u16",
+   "sha256": "10812d6801764ac32ca7e49035f186294b774d9b067d5ca4413ab8e5b236e7a4",
+   "seed": 37.55,
+   "colour": "#B85A50",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Maxilla.r"
+     ],
+     "cite": "descr",
+     "description": "Orbital surface of the maxilla"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Sclera.r"
+     ],
+     "cite": "descr",
+     "description": "Sclera behind the equator"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Maxilla.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.12,
+        "vertices": 28,
+        "muscle_area_mm2": 13.1,
+        "centroid_mm": [
+         -16.4,
+         -171.2,
+         1515.0
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Sclera.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 340,
+        "muscle_area_mm2": 281.2,
+        "centroid_mm": [
+         -37.7,
+         -155.8,
+         1520.2
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 28,
+      "area_mm2": 13.1,
+      "centroid_mm": [
+       -16.4,
+       -171.2,
+       1515.0
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 340,
+      "area_mm2": 281.2,
+      "centroid_mm": [
+       -37.7,
+       -155.8,
+       1520.2
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.684,
+    "kink_share_over_15deg": 0.209,
+    "kink_deg_p50": 4.68,
+    "align_deg_p50": 5.51,
+    "align_deg_p95": 60.27
+   }
+  },
+  "levator_palpebrae_superioris": {
+   "key": "levator_palpebrae_superioris",
+   "name": "right levator palpebrae superioris",
+   "za_object": "Levator palpebrae superioris.r",
+   "fma": "FMA49048",
+   "group": "orbit",
+   "file": "../hn/fibre/levator_palpebrae_superioris.bin",
+   "vertices": 1078,
+   "triangles": 2152,
+   "source_vertices": 1078,
+   "q_min": [
+    -42.55563698352373,
+    -172.7887347188445,
+    1529.7892650913411
+   ],
+   "q_step": 0.0006811403087165415,
+   "bbox": [
+    [
+     -42.54,
+     -172.77,
+     1529.81
+    ],
+    [
+     -13.34,
+     -128.17,
+     1545.16
+    ]
+   ],
+   "bytes": 32316,
+   "offsets": {
+    "pos": 0,
+    "pi": 6468,
+    "fib": 12936,
+    "ten": 16170,
+    "lc": 17248,
+    "att": 18326,
+    "idx": 19404
+   },
+   "index_type": "u16",
+   "sha256": "a89b28af7d54e483ab83f93654ddb28650200f2124701bce1e8e5f84018a8ae6",
+   "seed": 44.86,
+   "colour": "#B85A50",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap widening into an aponeurosis",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Common tendinous ring.r",
+      "Sphenoid bone"
+     ],
+     "cite": "descr",
+     "description": "Lesser wing of sphenoid above the tendinous ring"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Superior tarsus.r"
+     ],
+     "cite": "descr",
+     "description": "Superior tarsus (aponeurosis)"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Common tendinous ring.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.26,
+        "vertices": 15,
+        "muscle_area_mm2": 13.3,
+        "centroid_mm": [
+         -16.6,
+         -131.7,
+         1539.3
+        ]
+       },
+       "Sphenoid bone": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 42,
+        "muscle_area_mm2": 36.6,
+        "centroid_mm": [
+         -16.6,
+         -131.4,
+         1539.7
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Superior tarsus.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 326,
+        "muscle_area_mm2": 191.3,
+        "centroid_mm": [
+         -31.4,
+         -170.3,
+         1536.2
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 47,
+      "area_mm2": 38.8,
+      "centroid_mm": [
+       -16.5,
+       -131.4,
+       1539.7
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 326,
+      "area_mm2": 191.3,
+      "centroid_mm": [
+       -31.4,
+       -170.3,
+       1536.2
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (1 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.908,
+    "kink_share_over_15deg": 0.055,
+    "kink_deg_p50": 2.13,
+    "align_deg_p50": 3.64,
+    "align_deg_p95": 26.81
+   }
+  },
+  "temporalis": {
+   "key": "temporalis",
+   "name": "right temporalis",
+   "za_object": "Temporalis muscle.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/temporalis.bin",
+   "vertices": 5126,
+   "triangles": 10260,
+   "source_vertices": 5126,
+   "q_min": [
+    -75.03244605327392,
+    -159.3017713174373,
+    1483.9036994748067
+   ],
+   "q_step": 0.0017143769436753216,
+   "bbox": [
+    [
+     -75.01,
+     -159.28,
+     1483.92
+    ],
+    [
+     -37.17,
+     -48.96,
+     1596.23
+    ]
+   ],
+   "bytes": 153828,
+   "offsets": {
+    "pos": 0,
+    "pi": 30756,
+    "fib": 61512,
+    "ten": 76890,
+    "lc": 82016,
+    "att": 87142,
+    "idx": 92268
+   },
+   "index_type": "u16",
+   "sha256": "231df63d21047e01c90d3b2e7275e0ab2200bc714daff9a99e9bc3277eb37d7e",
+   "seed": 52.17,
+   "colour": "#B4544B",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "note": "convergent (fan)",
+    "method": "resolved: both ends from Z-Anatomy attachment patches"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Temporalis muscle.o1r",
+      "Temporalis muscle.o2r",
+      "Temporalis muscle.o3r",
+      "Temporalis muscle.o4r"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Temporalis muscle.er"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Temporalis muscle.o1r": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 415,
+        "muscle_area_mm2": 1442.5,
+        "centroid_mm": [
+         -54.9,
+         -143.4,
+         1569.5
+        ]
+       },
+       "Temporalis muscle.o2r": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 1750,
+        "muscle_area_mm2": 7154.8,
+        "centroid_mm": [
+         -67.8,
+         -89.1,
+         1571.2
+        ]
+       },
+       "Temporalis muscle.o3r": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 161,
+        "muscle_area_mm2": 603.1,
+        "centroid_mm": [
+         -48.1,
+         -138.2,
+         1545.3
+        ]
+       },
+       "Temporalis muscle.o4r": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 751,
+        "muscle_area_mm2": 3020.7,
+        "centroid_mm": [
+         -62.8,
+         -102.3,
+         1540.8
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Temporalis muscle.er": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 304,
+        "muscle_area_mm2": 470.1,
+        "centroid_mm": [
+         -41.9,
+         -138.7,
+         1496.7
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 2775,
+      "area_mm2": 11246.5,
+      "centroid_mm": [
+       -64.4,
+       -100.1,
+       1562.7
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 304,
+      "area_mm2": 470.1,
+      "centroid_mm": [
+       -41.9,
+       -138.7,
+       1496.7
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 1.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.321,
+    "kink_share_over_15deg": 0.065,
+    "kink_deg_p50": 2.95,
+    "align_deg_p50": 7.77,
+    "align_deg_p95": 78.2
+   }
+  },
+  "masseter_superficial": {
+   "key": "masseter_superficial",
+   "name": "superficial part of right masseter",
+   "za_object": "Superficial part of masseter.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/masseter_superficial.bin",
+   "vertices": 702,
+   "triangles": 1404,
+   "source_vertices": 702,
+   "q_min": [
+    -61.34552620767494,
+    -152.8120266777842,
+    1451.1466623819135
+   ],
+   "q_step": 0.0009187231823257122,
+   "bbox": [
+    [
+     -61.33,
+     -152.79,
+     1451.17
+    ],
+    [
+     -35.59,
+     -114.54,
+     1511.33
+    ]
+   ],
+   "bytes": 21060,
+   "offsets": {
+    "pos": 0,
+    "pi": 4212,
+    "fib": 8424,
+    "ten": 10530,
+    "lc": 11232,
+    "att": 11934,
+    "idx": 12636
+   },
+   "index_type": "u16",
+   "sha256": "c42d6cc8fe46e6cd94b941372c5df3de487b44a9c71daae05a90dbf6e0d5ad2e",
+   "seed": 59.48,
+   "colour": "#B4544B",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "note": "multipennate in life; drawn as a line of pull",
+    "method": "resolved: both ends from Z-Anatomy attachment patches"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Masseter.or",
+      "Masseter.o1r"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Masseter.er"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Masseter.or": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 173,
+        "muscle_area_mm2": 445.7,
+        "centroid_mm": [
+         -54.1,
+         -141.8,
+         1501.5
+        ]
+       },
+       "Masseter.o1r": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.01,
+        "vertices": 27,
+        "muscle_area_mm2": 39.0,
+        "centroid_mm": [
+         -59.4,
+         -129.2,
+         1507.7
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Masseter.er": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.01,
+        "vertices": 111,
+        "muscle_area_mm2": 492.2,
+        "centroid_mm": [
+         -40.3,
+         -129.3,
+         1462.4
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 175,
+      "area_mm2": 449.6,
+      "centroid_mm": [
+       -54.1,
+       -141.7,
+       1501.6
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 111,
+      "area_mm2": 492.2,
+      "centroid_mm": [
+       -40.3,
+       -129.3,
+       1462.4
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.874,
+    "kink_share_over_15deg": 0.019,
+    "kink_deg_p50": 2.06,
+    "align_deg_p50": 2.89,
+    "align_deg_p95": 50.86
+   }
+  },
+  "masseter_deep": {
+   "key": "masseter_deep",
+   "name": "deep part of right masseter",
+   "za_object": "Deep part of masseter.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/masseter_deep.bin",
+   "vertices": 497,
+   "triangles": 994,
+   "source_vertices": 497,
+   "q_min": [
+    -60.483063503402605,
+    -140.6398782973014,
+    1452.3141389274795
+   ],
+   "q_step": 0.0009683783124335378,
+   "bbox": [
+    [
+     -60.46,
+     -140.62,
+     1452.33
+    ],
+    [
+     -34.28,
+     -107.1,
+     1515.76
+    ]
+   ],
+   "bytes": 14912,
+   "offsets": {
+    "pos": 0,
+    "pi": 2982,
+    "fib": 5964,
+    "ten": 7455,
+    "lc": 7952,
+    "att": 8449,
+    "idx": 8948
+   },
+   "index_type": "u16",
+   "sha256": "35a0675e8b0056ee170af856c2c7b5778511f6ab9fd8fed2cbff77cf03de394a",
+   "seed": 66.79,
+   "colour": "#B4544B",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "note": "multipennate in life; drawn as a line of pull",
+    "method": "resolved: both ends from Z-Anatomy attachment patches"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Masseter.or",
+      "Masseter.o1r"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Masseter.er"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Masseter.or": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 16,
+        "muscle_area_mm2": 21.8,
+        "centroid_mm": [
+         -58.0,
+         -128.0,
+         1507.3
+        ]
+       },
+       "Masseter.o1r": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 100,
+        "muscle_area_mm2": 212.2,
+        "centroid_mm": [
+         -57.9,
+         -117.9,
+         1511.4
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Masseter.er": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 199,
+        "muscle_area_mm2": 1113.2,
+        "centroid_mm": [
+         -41.7,
+         -122.4,
+         1473.3
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 100,
+      "area_mm2": 212.2,
+      "centroid_mm": [
+       -57.9,
+       -117.9,
+       1511.4
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 199,
+      "area_mm2": 1113.2,
+      "centroid_mm": [
+       -41.7,
+       -122.4,
+       1473.3
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 1.0 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.747,
+    "kink_share_over_15deg": 0.152,
+    "kink_deg_p50": 4.79,
+    "align_deg_p50": 10.07,
+    "align_deg_p95": 77.96
+   }
+  },
+  "medial_pterygoid": {
+   "key": "medial_pterygoid",
+   "name": "right medial pterygoid",
+   "za_object": "Medial pterygoid muscle.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/medial_pterygoid.bin",
+   "vertices": 249,
+   "triangles": 496,
+   "source_vertices": 249,
+   "q_min": [
+    -36.454470196715675,
+    -138.5306029738694,
+    1465.3343122130004
+   ],
+   "q_step": 0.0007279480568938563,
+   "bbox": [
+    [
+     -36.43,
+     -138.51,
+     1465.35
+    ],
+    [
+     -14.66,
+     -108.81,
+     1513.02
+    ]
+   ],
+   "bytes": 7460,
+   "offsets": {
+    "pos": 0,
+    "pi": 1494,
+    "fib": 2988,
+    "ten": 3735,
+    "lc": 3984,
+    "att": 4233,
+    "idx": 4484
+   },
+   "index_type": "u16",
+   "sha256": "143dc0ad6d20084c53c37411b574bf9e5ab0727717b7cb938b9e25c522384983",
+   "seed": 74.1,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "attachments resolved, drawn direction withheld (smoothness gate)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "line of pull",
+    "method": "attachments resolved, drawn direction withheld (smoothness gate)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Medial pterygoid muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Medial pterygoid muscle.er"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Medial pterygoid muscle.or": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.01,
+        "vertices": 45,
+        "muscle_area_mm2": 482.0,
+        "centroid_mm": [
+         -20.0,
+         -125.1,
+         1502.6
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Medial pterygoid muscle.er": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.01,
+        "vertices": 78,
+        "muscle_area_mm2": 303.9,
+        "centroid_mm": [
+         -34.4,
+         -114.1,
+         1474.3
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 45,
+      "area_mm2": 482.0,
+      "centroid_mm": [
+       -20.0,
+       -125.1,
+       1502.6
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 78,
+      "area_mm2": 303.9,
+      "centroid_mm": [
+       -34.4,
+       -114.1,
+       1474.3
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "fibre lines failed the automatic smoothness gate: 42% of the free surface bends the stripes by more than 15 degrees at triangle edges (limit 30%). Rendered with the neutral material.",
+   "qa": {
+    "orientation_share": 0.844,
+    "kink_share_over_15deg": 0.418,
+    "kink_deg_p50": 11.14,
+    "align_deg_p50": 14.41,
+    "align_deg_p95": 72.64
+   }
+  },
+  "lateral_pterygoid_superior": {
+   "key": "lateral_pterygoid_superior",
+   "name": "superior head of right lateral pterygoid",
+   "za_object": "Superior head of lateral pterygoid muscle.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/lateral_pterygoid_superior.bin",
+   "vertices": 115,
+   "triangles": 226,
+   "source_vertices": 115,
+   "q_min": [
+    -42.21807717721852,
+    -129.33270735655216,
+    1506.4700647201275
+   ],
+   "q_step": 0.00033125813481535134,
+   "bbox": [
+    [
+     -42.2,
+     -129.31,
+     1506.49
+    ],
+    [
+     -21.63,
+     -107.64,
+     1520.77
+    ]
+   ],
+   "bytes": 3428,
+   "offsets": {
+    "pos": 0,
+    "pi": 690,
+    "fib": 1380,
+    "ten": 1725,
+    "lc": 1840,
+    "att": 1955,
+    "idx": 2072
+   },
+   "index_type": "u16",
+   "sha256": "2d955d1f088c57170a4a1a7874bdecd29d69b8bcf3fd0ddb26b1575f243ff242",
+   "seed": 81.41,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "attachments resolved, drawn direction withheld (smoothness gate)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "line of pull",
+    "method": "attachments resolved, drawn direction withheld (smoothness gate)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Sphenoid bone"
+     ],
+     "cite": "descr",
+     "description": "Infratemporal surface of the greater wing of the sphenoid (the source patches named for this muscle lie 10 to 22 mm from its mesh and are not used)"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Mandible",
+      "Articular capsule of temporomandibular joint.r",
+      "Articular disc of temporomandibular joint.r"
+     ],
+     "cite": "descr",
+     "description": "Neck of mandible and joint capsule"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Sphenoid bone": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 39,
+        "muscle_area_mm2": 203.7,
+        "centroid_mm": [
+         -29.2,
+         -120.2,
+         1515.6
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Mandible": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.02,
+        "vertices": 14,
+        "muscle_area_mm2": 34.6,
+        "centroid_mm": [
+         -39.9,
+         -108.6,
+         1511.9
+        ]
+       },
+       "Articular capsule of temporomandibular joint.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 13,
+        "muscle_area_mm2": 34.9,
+        "centroid_mm": [
+         -39.8,
+         -110.5,
+         1510.8
+        ]
+       },
+       "Articular disc of temporomandibular joint.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.03,
+        "vertices": 17,
+        "muscle_area_mm2": 41.0,
+        "centroid_mm": [
+         -40.2,
+         -108.9,
+         1512.0
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 39,
+      "area_mm2": 203.7,
+      "centroid_mm": [
+       -29.2,
+       -120.2,
+       1515.6
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 20,
+      "area_mm2": 56.9,
+      "centroid_mm": [
+       -40.5,
+       -109.7,
+       1511.6
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "fibre lines failed the automatic smoothness gate: 48% of the free surface bends the stripes by more than 15 degrees at triangle edges (limit 30%). Rendered with the neutral material.",
+   "qa": {
+    "orientation_share": 0.753,
+    "kink_share_over_15deg": 0.477,
+    "kink_deg_p50": 13.87,
+    "align_deg_p50": 13.51,
+    "align_deg_p95": 73.69
+   }
+  },
+  "lateral_pterygoid_inferior": {
+   "key": "lateral_pterygoid_inferior",
+   "name": "inferior head of right lateral pterygoid",
+   "za_object": "Inferior head of lateral pterygoid muscle.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/lateral_pterygoid_inferior.bin",
+   "vertices": 164,
+   "triangles": 326,
+   "source_vertices": 164,
+   "q_min": [
+    -42.36353132009371,
+    -127.58105190216399,
+    1492.6726762788162
+   ],
+   "q_step": 0.0003382913105896601,
+   "bbox": [
+    [
+     -42.34,
+     -127.56,
+     1492.69
+    ],
+    [
+     -25.25,
+     -105.43,
+     1514.51
+    ]
+   ],
+   "bytes": 4908,
+   "offsets": {
+    "pos": 0,
+    "pi": 984,
+    "fib": 1968,
+    "ten": 2460,
+    "lc": 2624,
+    "att": 2788,
+    "idx": 2952
+   },
+   "index_type": "u16",
+   "sha256": "5d435407c96b4307793a8397f44291985329d6f5d57835a1153eb28f085efd19",
+   "seed": 88.72,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "attachments resolved, drawn direction withheld (smoothness gate)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "line of pull",
+    "method": "attachments resolved, drawn direction withheld (smoothness gate)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Sphenoid bone"
+     ],
+     "cite": "descr",
+     "description": "Lateral surface of the lateral pterygoid plate (the source patches named for this muscle lie about 10 mm from its mesh and are not used)"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Mandible"
+     ],
+     "cite": "descr",
+     "description": "Neck of mandible (pterygoid fovea)"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Sphenoid bone": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.02,
+        "vertices": 80,
+        "muscle_area_mm2": 198.3,
+        "centroid_mm": [
+         -29.4,
+         -120.2,
+         1502.5
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Mandible": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 21,
+        "muscle_area_mm2": 54.1,
+        "centroid_mm": [
+         -40.4,
+         -108.2,
+         1511.9
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 80,
+      "area_mm2": 198.3,
+      "centroid_mm": [
+       -29.4,
+       -120.2,
+       1502.5
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 21,
+      "area_mm2": 54.1,
+      "centroid_mm": [
+       -40.4,
+       -108.2,
+       1511.9
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "fibre lines failed the automatic smoothness gate: 35% of the free surface bends the stripes by more than 15 degrees at triangle edges (limit 30%). Rendered with the neutral material.",
+   "qa": {
+    "orientation_share": 0.783,
+    "kink_share_over_15deg": 0.35,
+    "kink_deg_p50": 9.18,
+    "align_deg_p50": 18.0,
+    "align_deg_p95": 76.45
+   }
+  },
+  "frontalis": {
+   "key": "frontalis",
+   "name": "right frontalis",
+   "za_object": "Frontalis muscle.r",
+   "fma": null,
+   "group": "scalp",
+   "file": "../hn/fibre/frontalis.bin",
+   "vertices": 2933,
+   "triangles": 5874,
+   "source_vertices": 2933,
+   "q_min": [
+    -57.26394699310199,
+    -184.61168702079695,
+    1540.2654710326772
+   ],
+   "q_step": 0.0010369590536734973,
+   "bbox": [
+    [
+     -57.24,
+     -184.59,
+     1540.29
+    ],
+    [
+     -0.64,
+     -139.18,
+     1608.2
+    ]
+   ],
+   "bytes": 88040,
+   "offsets": {
+    "pos": 0,
+    "pi": 17598,
+    "fib": 35196,
+    "ten": 43995,
+    "lc": 46928,
+    "att": 49861,
+    "idx": 52796
+   },
+   "index_type": "u16",
+   "sha256": "838998d78b6ef290b11411b6605af2ccfbdc9ebaf5e100411347493bf6c3efa4",
+   "seed": 96.03,
+   "colour": "#B65C52",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "flat sheet, vertical fibres",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Epicranial aponeurosis.r"
+     ],
+     "cite": "descr",
+     "description": "Epicranial aponeurosis"
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Frontalis muscle.or"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Epicranial aponeurosis.r": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 420,
+        "muscle_area_mm2": 743.7,
+        "centroid_mm": [
+         -29.9,
+         -157.3,
+         1601.0
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Frontalis muscle.or": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 469,
+        "muscle_area_mm2": 663.9,
+        "centroid_mm": [
+         -24.7,
+         -175.3,
+         1548.8
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 420,
+      "area_mm2": 743.7,
+      "centroid_mm": [
+       -29.9,
+       -157.3,
+       1601.0
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 469,
+      "area_mm2": 663.9,
+      "centroid_mm": [
+       -24.7,
+       -175.3,
+       1548.8
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 1.0 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.916,
+    "kink_share_over_15deg": 0.015,
+    "kink_deg_p50": 1.8,
+    "align_deg_p50": 3.82,
+    "align_deg_p95": 30.92
+   }
+  },
+  "occipitalis": {
+   "key": "occipitalis",
+   "name": "right occipitalis",
+   "za_object": "Occipitalis muscle.r",
+   "fma": null,
+   "group": "scalp",
+   "file": "../hn/fibre/occipitalis.bin",
+   "vertices": 1297,
+   "triangles": 2602,
+   "source_vertices": 1297,
+   "q_min": [
+    -60.12083267864598,
+    -41.618825846081684,
+    1521.8036985532897
+   ],
+   "q_step": 0.0006890981289126153,
+   "bbox": [
+    [
+     -60.1,
+     -41.6,
+     1521.82
+    ],
+    [
+     -14.98,
+     3.51,
+     1553.83
+    ]
+   ],
+   "bytes": 38960,
+   "offsets": {
+    "pos": 0,
+    "pi": 7782,
+    "fib": 15564,
+    "ten": 19455,
+    "lc": 20752,
+    "att": 22049,
+    "idx": 23348
+   },
+   "index_type": "u16",
+   "sha256": "86b46911a40df35589140c1fb1a9024d1ca1aa2efef2fb1b1959e92c9c3720eb",
+   "seed": 103.34,
+   "colour": "#B65C52",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "flat sheet",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Occipitalis muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Epicranial aponeurosis.r"
+     ],
+     "cite": "descr",
+     "description": "Epicranial aponeurosis"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Occipitalis muscle.or": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 503,
+        "muscle_area_mm2": 1189.7,
+        "centroid_mm": [
+         -39.2,
+         -19.9,
+         1528.1
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Epicranial aponeurosis.r": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 363,
+        "muscle_area_mm2": 629.7,
+        "centroid_mm": [
+         -35.6,
+         -7.4,
+         1549.3
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 503,
+      "area_mm2": 1189.7,
+      "centroid_mm": [
+       -39.2,
+       -19.9,
+       1528.1
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 363,
+      "area_mm2": 629.7,
+      "centroid_mm": [
+       -35.6,
+       -7.4,
+       1549.3
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.707,
+    "kink_share_over_15deg": 0.029,
+    "kink_deg_p50": 2.14,
+    "align_deg_p50": 4.65,
+    "align_deg_p95": 60.24
+   }
+  },
+  "orbicularis_oculi_orbital": {
+   "key": "orbicularis_oculi_orbital",
+   "name": "orbital part of right orbicularis oculi",
+   "za_object": "Orbital part of orbicularis oculi.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/orbicularis_oculi_orbital.bin",
+   "vertices": 1195,
+   "triangles": 2390,
+   "source_vertices": 1195,
+   "q_min": [
+    -52.304726050074116,
+    -182.0465657101467,
+    1504.6212035816602
+   ],
+   "q_step": 0.0007353097344944769,
+   "bbox": [
+    [
+     -52.28,
+     -182.03,
+     1504.64
+    ],
+    [
+     -9.4,
+     -151.65,
+     1552.79
+    ]
+   ],
+   "bytes": 35852,
+   "offsets": {
+    "pos": 0,
+    "pi": 7170,
+    "fib": 14340,
+    "ten": 17925,
+    "lc": 19120,
+    "att": 20315,
+    "idx": 21512
+   },
+   "index_type": "u16",
+   "sha256": "d2ef99b0960b5f916accf14fde541edebc31085de034312c30a1794b01ee67d3",
+   "seed": 110.65,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "sphincter",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "unresolved",
+     "why": "sphincter: fibres run round the fissure, so an origin-to-insertion field does not apply"
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "sphincter"
+    },
+    "measured": {
+     "origin": {
+      "source": "unresolved",
+      "why": "sphincter: fibres run round the fissure, so an origin-to-insertion field does not apply"
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "sphincter"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: sphincter: fibres run round the fissure, so an origin-to-insertion field does not apply"
+  },
+  "orbicularis_oculi_palpebral": {
+   "key": "orbicularis_oculi_palpebral",
+   "name": "palpebral part of right orbicularis oculi",
+   "za_object": "Palpebral part of orbicularis oculi.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/orbicularis_oculi_palpebral.bin",
+   "vertices": 415,
+   "triangles": 830,
+   "source_vertices": 415,
+   "q_min": [
+    -45.53111075738697,
+    -176.2813724669056,
+    1516.0356453108
+   ],
+   "q_step": 0.0004974721855087245,
+   "bbox": [
+    [
+     -45.51,
+     -176.26,
+     1516.06
+    ],
+    [
+     -12.95,
+     -159.55,
+     1539.47
+    ]
+   ],
+   "bytes": 12452,
+   "offsets": {
+    "pos": 0,
+    "pi": 2490,
+    "fib": 4980,
+    "ten": 6225,
+    "lc": 6640,
+    "att": 7055,
+    "idx": 7472
+   },
+   "index_type": "u16",
+   "sha256": "a22e81ed24cbe445f1bbba5a5f3812bcd58bd0e5947fa6be91da5563d7d4818d",
+   "seed": 117.96,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "sphincter",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "unresolved",
+     "why": "sphincter"
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "sphincter"
+    },
+    "measured": {
+     "origin": {
+      "source": "unresolved",
+      "why": "sphincter"
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "sphincter"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.5 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: sphincter"
+  },
+  "corrugator_supercilii": {
+   "key": "corrugator_supercilii",
+   "name": "right corrugator supercilii",
+   "za_object": "Corrugator supercilii.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/corrugator_supercilii.bin",
+   "vertices": 141,
+   "triangles": 278,
+   "source_vertices": 141,
+   "q_min": [
+    -31.183371624179554,
+    -179.28614167155862,
+    1538.1770068768271
+   ],
+   "q_step": 0.00033534533542492446,
+   "bbox": [
+    [
+     -31.16,
+     -179.27,
+     1538.2
+    ],
+    [
+     -9.23,
+     -172.46,
+     1556.58
+    ]
+   ],
+   "bytes": 4208,
+   "offsets": {
+    "pos": 0,
+    "pi": 846,
+    "fib": 1692,
+    "ten": 2115,
+    "lc": 2256,
+    "att": 2397,
+    "idx": 2540
+   },
+   "index_type": "u16",
+   "sha256": "00d423168fa72ddeeff5c1d5d8662e3dc9f68e44178839528124603220a02d17",
+   "seed": 125.27,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "unresolved",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "unresolved",
+     "why": "no patch in the source"
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "ends in skin; no skin attachment in the source"
+    },
+    "measured": {
+     "origin": {
+      "source": "unresolved",
+      "why": "no patch in the source"
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "ends in skin; no skin attachment in the source"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: no patch in the source"
+  },
+  "levator_labii_superioris": {
+   "key": "levator_labii_superioris",
+   "name": "right levator labii superioris",
+   "za_object": "Levator labii superioris.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/levator_labii_superioris.bin",
+   "vertices": 272,
+   "triangles": 540,
+   "source_vertices": 272,
+   "q_min": [
+    -38.225037528308,
+    -179.15948604367472,
+    1485.1506140039933
+   ],
+   "q_step": 0.0004282478315786027,
+   "bbox": [
+    [
+     -38.2,
+     -179.14,
+     1485.17
+    ],
+    [
+     -12.07,
+     -164.73,
+     1513.2
+    ]
+   ],
+   "bytes": 8136,
+   "offsets": {
+    "pos": 0,
+    "pi": 1632,
+    "fib": 3264,
+    "ten": 4080,
+    "lc": 4352,
+    "att": 4624,
+    "idx": 4896
+   },
+   "index_type": "u16",
+   "sha256": "2a1a315b3c1dfaf1858a8062f47bc51b10f3329a0396a68ad6ca6f8807ddefe0",
+   "seed": 132.58,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "unresolved",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Levator labii superioris.or"
+     ]
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "ends in the lip; no attachment object in the source"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "patches": [
+       "Levator labii superioris.or"
+      ]
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "ends in the lip; no attachment object in the source"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: ends in the lip; no attachment object in the source"
+  },
+  "levator_anguli_oris": {
+   "key": "levator_anguli_oris",
+   "name": "right levator anguli oris",
+   "za_object": "Levator anguli oris.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/levator_anguli_oris.bin",
+   "vertices": 165,
+   "triangles": 330,
+   "source_vertices": 165,
+   "q_min": [
+    -28.760113439751503,
+    -178.7307189289179,
+    1480.439896217092
+   ],
+   "q_step": 0.00029691401462074473,
+   "bbox": [
+    [
+     -28.74,
+     -178.71,
+     1480.46
+    ],
+    [
+     -12.23,
+     -163.62,
+     1499.88
+    ]
+   ],
+   "bytes": 4952,
+   "offsets": {
+    "pos": 0,
+    "pi": 990,
+    "fib": 1980,
+    "ten": 2475,
+    "lc": 2640,
+    "att": 2805,
+    "idx": 2972
+   },
+   "index_type": "u16",
+   "sha256": "f5cd0b7b3337ff5781dcc0b0692697b08ef136789eb1051dc236a23547f44bd0",
+   "seed": 139.89,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "unresolved",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Levator anguli oris.or"
+     ]
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "ends at the angle of the mouth; no attachment object in the source"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "patches": [
+       "Levator anguli oris.or"
+      ]
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "ends at the angle of the mouth; no attachment object in the source"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: ends at the angle of the mouth; no attachment object in the source"
+  },
+  "zygomaticus_major": {
+   "key": "zygomaticus_major",
+   "name": "right zygomaticus major",
+   "za_object": "Zygomaticus major muscle.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/zygomaticus_major.bin",
+   "vertices": 397,
+   "triangles": 798,
+   "source_vertices": 397,
+   "q_min": [
+    -54.34989409236011,
+    -171.5206418600838,
+    1462.8931055958958
+   ],
+   "q_step": 0.0008064651599054418,
+   "bbox": [
+    [
+     -54.33,
+     -171.5,
+     1462.91
+    ],
+    [
+     -25.87,
+     -146.66,
+     1515.72
+    ]
+   ],
+   "bytes": 11936,
+   "offsets": {
+    "pos": 0,
+    "pi": 2382,
+    "fib": 4764,
+    "ten": 5955,
+    "lc": 6352,
+    "att": 6749,
+    "idx": 7148
+   },
+   "index_type": "u16",
+   "sha256": "88ee09d8682a079dee29ea8293003ad1af1d73fc6d70889279f2919e536bc4d9",
+   "seed": 147.2,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "unresolved",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Zygomaticus major muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "ends at the angle of the mouth; no attachment object in the source"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "patches": [
+       "Zygomaticus major muscle.or"
+      ]
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "ends at the angle of the mouth; no attachment object in the source"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.8 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: ends at the angle of the mouth; no attachment object in the source"
+  },
+  "zygomaticus_minor": {
+   "key": "zygomaticus_minor",
+   "name": "right zygomaticus minor",
+   "za_object": "Zygomaticus minor muscle.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/zygomaticus_minor.bin",
+   "vertices": 218,
+   "triangles": 432,
+   "source_vertices": 218,
+   "q_min": [
+    -49.3776991023035,
+    -179.91599799154153,
+    1484.5355716659806
+   ],
+   "q_step": 0.000556375237839926,
+   "bbox": [
+    [
+     -49.36,
+     -179.9,
+     1484.56
+    ],
+    [
+     -12.94,
+     -156.06,
+     1514.23
+    ]
+   ],
+   "bytes": 6516,
+   "offsets": {
+    "pos": 0,
+    "pi": 1308,
+    "fib": 2616,
+    "ten": 3270,
+    "lc": 3488,
+    "att": 3706,
+    "idx": 3924
+   },
+   "index_type": "u16",
+   "sha256": "9d5b899a0c8d26c0a107f90aae4faf8e97033cefc2146cb1e506db8431e1f3d6",
+   "seed": 154.51,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "unresolved",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Zygomaticus minor muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "ends in the lip"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "patches": [
+       "Zygomaticus minor muscle.or"
+      ]
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "ends in the lip"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: ends in the lip"
+  },
+  "buccinator": {
+   "key": "buccinator",
+   "name": "right buccinator",
+   "za_object": "Bucinator.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/buccinator.bin",
+   "vertices": 444,
+   "triangles": 884,
+   "source_vertices": 444,
+   "q_min": [
+    -35.346861349580074,
+    -166.69444014866443,
+    1453.5829456479908
+   ],
+   "q_step": 0.000537225521085877,
+   "bbox": [
+    [
+     -35.33,
+     -166.67,
+     1453.6
+    ],
+    [
+     -20.82,
+     -138.67,
+     1488.77
+    ]
+   ],
+   "bytes": 13296,
+   "offsets": {
+    "pos": 0,
+    "pi": 2664,
+    "fib": 5328,
+    "ten": 6660,
+    "lc": 7104,
+    "att": 7548,
+    "idx": 7992
+   },
+   "index_type": "u16",
+   "sha256": "4d2964375fe5cb51e49dd6d8d26984de7e1fc50662492f1637c1de6f8295a831",
+   "seed": 161.82,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "unresolved",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Bucinator.or",
+      "Bucinator.o1r"
+     ]
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "ends in orbicularis oris"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "patches": [
+       "Bucinator.or",
+       "Bucinator.o1r"
+      ]
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "ends in orbicularis oris"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.5 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: ends in orbicularis oris"
+  },
+  "orbicularis_oris": {
+   "key": "orbicularis_oris",
+   "name": "right half of orbicularis oris",
+   "za_object": "Orbicularis oris muscle.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/orbicularis_oris.bin",
+   "vertices": 940,
+   "triangles": 1880,
+   "source_vertices": 940,
+   "q_min": [
+    -31.75006604629065,
+    -190.04420485531708,
+    1447.7443808092808
+   ],
+   "q_step": 0.0006714526563966374,
+   "bbox": [
+    [
+     -31.73,
+     -190.02,
+     1447.76
+    ],
+    [
+     -0.64,
+     -163.29,
+     1491.73
+    ]
+   ],
+   "bytes": 28200,
+   "offsets": {
+    "pos": 0,
+    "pi": 5640,
+    "fib": 11280,
+    "ten": 14100,
+    "lc": 15040,
+    "att": 15980,
+    "idx": 16920
+   },
+   "index_type": "u16",
+   "sha256": "fdd56d68bf089c9d4d30c1921b7930e45020ba8770cd617f60921d0193c90959",
+   "seed": 169.13,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "sphincter",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "unresolved",
+     "why": "sphincter"
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "sphincter"
+    },
+    "measured": {
+     "origin": {
+      "source": "unresolved",
+      "why": "sphincter"
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "sphincter"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: sphincter"
+  },
+  "depressor_anguli_oris": {
+   "key": "depressor_anguli_oris",
+   "name": "right depressor anguli oris",
+   "za_object": "Depressor anguli oris.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/depressor_anguli_oris.bin",
+   "vertices": 299,
+   "triangles": 594,
+   "source_vertices": 299,
+   "q_min": [
+    -35.53535213493336,
+    -170.25491436337612,
+    1437.3889220941546
+   ],
+   "q_step": 0.0006161386327563743,
+   "bbox": [
+    [
+     -35.52,
+     -170.24,
+     1437.41
+    ],
+    [
+     -11.95,
+     -147.01,
+     1477.75
+    ]
+   ],
+   "bytes": 8948,
+   "offsets": {
+    "pos": 0,
+    "pi": 1794,
+    "fib": 3588,
+    "ten": 4485,
+    "lc": 4784,
+    "att": 5083,
+    "idx": 5384
+   },
+   "index_type": "u16",
+   "sha256": "0776cfa1af2204faa57f5e87573deedfe618a9a873a234d42e36b3022e249a09",
+   "seed": 176.44,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "unresolved",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Depressor anguli oris.or"
+     ]
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "ends at the angle of the mouth"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "patches": [
+       "Depressor anguli oris.or"
+      ]
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "ends at the angle of the mouth"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: ends at the angle of the mouth"
+  },
+  "depressor_labii_inferioris": {
+   "key": "depressor_labii_inferioris",
+   "name": "right depressor labii inferioris",
+   "za_object": "Depressor labii inferioris.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/depressor_labii_inferioris.bin",
+   "vertices": 418,
+   "triangles": 832,
+   "source_vertices": 418,
+   "q_min": [
+    -30.798239323834185,
+    -180.85377870519167,
+    1439.660902484687
+   ],
+   "q_step": 0.0004527959583607472,
+   "bbox": [
+    [
+     -30.78,
+     -180.83,
+     1439.68
+    ],
+    [
+     -1.14,
+     -154.43,
+     1468.25
+    ]
+   ],
+   "bytes": 12516,
+   "offsets": {
+    "pos": 0,
+    "pi": 2508,
+    "fib": 5016,
+    "ten": 6270,
+    "lc": 6688,
+    "att": 7106,
+    "idx": 7524
+   },
+   "index_type": "u16",
+   "sha256": "4f90d49780b27d39fa4e818c1cc0083f34ade0f91b8ba836824cc8b86a98eced",
+   "seed": 183.75,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "unresolved",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Depressor labii inferioris.or"
+     ]
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "ends in the lip"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "patches": [
+       "Depressor labii inferioris.or"
+      ]
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "ends in the lip"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.5 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: ends in the lip"
+  },
+  "mentalis": {
+   "key": "mentalis",
+   "name": "right mentalis",
+   "za_object": "Mentalis muscle.r",
+   "fma": null,
+   "group": "face",
+   "file": "../hn/fibre/mentalis.bin",
+   "vertices": 85,
+   "triangles": 166,
+   "source_vertices": 85,
+   "q_min": [
+    -14.642038424232652,
+    -177.7554455440454,
+    1437.4845003494906
+   ],
+   "q_step": 0.00021868462141944137,
+   "bbox": [
+    [
+     -14.62,
+     -177.74,
+     1437.5
+    ],
+    [
+     -1.36,
+     -170.88,
+     1451.8
+    ]
+   ],
+   "bytes": 2528,
+   "offsets": {
+    "pos": 0,
+    "pi": 510,
+    "fib": 1020,
+    "ten": 1275,
+    "lc": 1360,
+    "att": 1445,
+    "idx": 1532
+   },
+   "index_type": "u16",
+   "sha256": "ccd8d02e694e281ef694cf752ff9fd106dcfdd8906f4c82938b681b14c02a285",
+   "seed": 191.06,
+   "colour": "#B4544B",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "unresolved",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Mentalis muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "ends in the skin of the chin"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "patches": [
+       "Mentalis muscle.or"
+      ]
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "ends in the skin of the chin"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.2 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: ends in the skin of the chin"
+  },
+  "platysma": {
+   "key": "platysma",
+   "name": "right platysma",
+   "za_object": "Platysma.r",
+   "fma": "FMA45739",
+   "group": "neck",
+   "file": "../hn/fibre/platysma.bin",
+   "vertices": 3276,
+   "triangles": 6548,
+   "source_vertices": 3276,
+   "q_min": [
+    -137.37520892375713,
+    -178.94496017471073,
+    1341.7669171329576
+   ],
+   "q_step": 0.002126956382349185,
+   "bbox": [
+    [
+     -137.36,
+     -178.93,
+     1341.79
+    ],
+    [
+     2.0,
+     -58.34,
+     1479.44
+    ]
+   ],
+   "bytes": 98256,
+   "offsets": {
+    "pos": 0,
+    "pi": 19656,
+    "fib": 39312,
+    "ten": 49140,
+    "lc": 52416,
+    "att": 55692,
+    "idx": 58968
+   },
+   "index_type": "u16",
+   "sha256": "18c97a6369f690b1e9632c1627b871a0f5dd6e9cf3b4d5e3f9c5f1795c89521a",
+   "seed": 198.37,
+   "colour": "#B8584D",
+   "status": "neutral",
+   "field_status": "unresolved",
+   "strict_ok": false,
+   "architecture": {
+    "note": "thin sheet",
+    "method": "unresolved"
+   },
+   "attachments": {
+    "origin": {
+     "source": "unresolved",
+     "why": "skin and fascia at both ends; no attachment object in the source"
+    },
+    "insertion": {
+     "source": "unresolved",
+     "why": "skin and fascia"
+    },
+    "measured": {
+     "origin": {
+      "source": "unresolved",
+      "why": "skin and fascia at both ends; no attachment object in the source"
+     },
+     "insertion": {
+      "source": "unresolved",
+      "why": "skin and fascia"
+     },
+     "unresolved": true
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 2.1 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "attachment not defined in the data: skin and fascia at both ends; no attachment object in the source"
+  },
+  "trapezius_upper": {
+   "key": "trapezius_upper",
+   "name": "descending (upper) part of right trapezius (the source object is named \"Ascending part\": the source exchanges the two names; this is the part from the occiput to the clavicle)",
+   "za_object": "Ascending part of trapezius muscle.r",
+   "fma": null,
+   "group": "neck",
+   "file": "../hn/fibre/trapezius_upper.bin",
+   "vertices": 9192,
+   "triangles": 18384,
+   "source_vertices": 2298,
+   "q_min": [
+    -127.62311706347555,
+    -98.31624229138397,
+    1357.4844907123324
+   ],
+   "q_step": 0.002353998817814253,
+   "bbox": [
+    [
+     -127.6,
+     -98.3,
+     1357.5
+    ],
+    [
+     3.25,
+     -9.05,
+     1511.73
+    ]
+   ],
+   "bytes": 275760,
+   "offsets": {
+    "pos": 0,
+    "pi": 55152,
+    "fib": 110304,
+    "ten": 137880,
+    "lc": 147072,
+    "att": 156264,
+    "idx": 165456
+   },
+   "index_type": "u16",
+   "sha256": "781aa275c9b438076ec915a08954e6ab41f848a55d8b396436b9efe0ba5305cb",
+   "seed": 205.68,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "note": "sheet converging on the clavicle; origin footprint is the occipital patch only (the nuchal ligament origin has no patch)",
+    "method": "resolved: both ends from Z-Anatomy attachment patches"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Ascending part of trapezius muscle.er"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Ascending part of trapezius muscle.or"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Ascending part of trapezius muscle.er": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 469,
+        "muscle_area_mm2": 347.4,
+        "centroid_mm": [
+         -20.0,
+         -23.5,
+         1508.7
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Ascending part of trapezius muscle.or": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 652,
+        "muscle_area_mm2": 807.2,
+        "centroid_mm": [
+         -101.8,
+         -70.7,
+         1362.7
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 469,
+      "area_mm2": 347.4,
+      "centroid_mm": [
+       -20.0,
+       -23.5,
+       1508.7
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 652,
+      "area_mm2": 807.2,
+      "centroid_mm": [
+       -101.8,
+       -70.7,
+       1362.7
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); Phong tessellation x1 (shape factor 0.6): source vertices unchanged, new vertices deviate from the source surface by at most 0.90 mm (mean 0.07); intersection guard NOT run; positions on a 16-bit grid (step 2.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.98,
+    "kink_share_over_15deg": 0.029,
+    "kink_deg_p50": 1.98,
+    "align_deg_p50": 4.31,
+    "align_deg_p95": 24.39
+   }
+  },
+  "levator_scapulae": {
+   "key": "levator_scapulae",
+   "name": "right levator scapulae",
+   "za_object": "Levator scapulae.r",
+   "fma": "FMA32540",
+   "group": "neck",
+   "file": "../hn/fibre/levator_scapulae.bin",
+   "vertices": 1543,
+   "triangles": 3082,
+   "source_vertices": 1543,
+   "q_min": [
+    -84.57470058420384,
+    -88.76491961034445,
+    1329.4627392336326
+   ],
+   "q_step": 0.0022597312519608203,
+   "bbox": [
+    [
+     -84.55,
+     -88.74,
+     1329.48
+    ],
+    [
+     -25.04,
+     -5.58,
+     1477.53
+    ]
+   ],
+   "bytes": 46268,
+   "offsets": {
+    "pos": 0,
+    "pi": 9258,
+    "fib": 18516,
+    "ten": 23145,
+    "lc": 24688,
+    "att": 26231,
+    "idx": 27776
+   },
+   "index_type": "u16",
+   "sha256": "979fbf3e26899fd872befb06d3063af9aea7d909dc57ed4cf6d453e9dea69547",
+   "seed": 212.99,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved: both ends from Z-Anatomy attachment patches"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Levator scapulae.or",
+      "Levator scapulae.o1r",
+      "Levator scapulae.o2r",
+      "Levator scapulae.o3r"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Levator scapulae.er"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Levator scapulae.or": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.04,
+        "vertices": 32,
+        "muscle_area_mm2": 36.9,
+        "centroid_mm": [
+         -39.3,
+         -84.0,
+         1475.4
+        ]
+       },
+       "Levator scapulae.o1r": {
+        "resolved": true,
+        "radius_mm": 3.0,
+        "min_mm": 0.02,
+        "vertices": 33,
+        "muscle_area_mm2": 30.6,
+        "centroid_mm": [
+         -27.2,
+         -84.1,
+         1458.4
+        ]
+       },
+       "Levator scapulae.o2r": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 28,
+        "muscle_area_mm2": 37.8,
+        "centroid_mm": [
+         -27.9,
+         -86.4,
+         1444.0
+        ]
+       },
+       "Levator scapulae.o3r": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.01,
+        "vertices": 47,
+        "muscle_area_mm2": 60.1,
+        "centroid_mm": [
+         -27.9,
+         -87.2,
+         1431.2
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Levator scapulae.er": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.01,
+        "vertices": 175,
+        "muscle_area_mm2": 359.6,
+        "centroid_mm": [
+         -72.1,
+         -16.8,
+         1343.5
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 140,
+      "area_mm2": 165.5,
+      "centroid_mm": [
+       -30.3,
+       -85.8,
+       1449.0
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 175,
+      "area_mm2": 359.6,
+      "centroid_mm": [
+       -72.1,
+       -16.8,
+       1343.5
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 2.3 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.963,
+    "kink_share_over_15deg": 0.082,
+    "kink_deg_p50": 2.13,
+    "align_deg_p50": 6.06,
+    "align_deg_p95": 31.66
+   }
+  },
+  "scalenus_posterior": {
+   "key": "scalenus_posterior",
+   "name": "right scalenus posterior",
+   "za_object": "Scalenus posterior muscle.r",
+   "fma": "FMA13388",
+   "group": "neck",
+   "file": "../hn/fibre/scalenus_posterior.bin",
+   "vertices": 665,
+   "triangles": 1326,
+   "source_vertices": 665,
+   "q_min": [
+    -68.23798599738616,
+    -86.0362320817529,
+    1365.5196480227492
+   ],
+   "q_step": 0.000792577839039149,
+   "bbox": [
+    [
+     -68.22,
+     -86.02,
+     1365.54
+    ],
+    [
+     -25.4,
+     -59.39,
+     1417.44
+    ]
+   ],
+   "bytes": 19928,
+   "offsets": {
+    "pos": 0,
+    "pi": 3990,
+    "fib": 7980,
+    "ten": 9975,
+    "lc": 10640,
+    "att": 11305,
+    "idx": 11972
+   },
+   "index_type": "u16",
+   "sha256": "b45ad8b5b1d2e5cb3140e77c2333c2351c20ec9275c8d43c8151b138c9c9c103",
+   "seed": 220.3,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7"
+     ],
+     "cite": "descr",
+     "description": "Posterior tubercles of the transverse processes C4 to C6"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Second rib.r"
+     ],
+     "cite": "descr",
+     "description": "Second rib"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Vertebra C4": {
+        "resolved": false,
+        "min_mm": 11.57,
+        "why": "muscle surface within 5.0 mm is under 30.0 mm2"
+       },
+       "Vertebra C5": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.01,
+        "vertices": 39,
+        "muscle_area_mm2": 65.3,
+        "centroid_mm": [
+         -28.9,
+         -83.3,
+         1415.1
+        ]
+       },
+       "Vertebra C6": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.01,
+        "vertices": 38,
+        "muscle_area_mm2": 75.9,
+        "centroid_mm": [
+         -28.6,
+         -79.3,
+         1403.3
+        ]
+       },
+       "Vertebra C7": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.02,
+        "vertices": 48,
+        "muscle_area_mm2": 57.8,
+        "centroid_mm": [
+         -33.3,
+         -74.0,
+         1395.3
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Second rib.r": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 74,
+        "muscle_area_mm2": 169.1,
+        "centroid_mm": [
+         -62.0,
+         -63.3,
+         1368.7
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 122,
+      "area_mm2": 189.8,
+      "centroid_mm": [
+       -30.2,
+       -79.1,
+       1404.9
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 74,
+      "area_mm2": 169.1,
+      "centroid_mm": [
+       -62.0,
+       -63.3,
+       1368.7
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.8 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.879,
+    "kink_share_over_15deg": 0.177,
+    "kink_deg_p50": 3.85,
+    "align_deg_p50": 6.19,
+    "align_deg_p95": 60.31
+   }
+  },
+  "splenius_capitis": {
+   "key": "splenius_capitis",
+   "name": "right splenius capitis",
+   "za_object": "Splenius capitis muscle.r",
+   "fma": "FMA22728",
+   "group": "neck",
+   "file": "../hn/fibre/splenius_capitis.bin",
+   "vertices": 2629,
+   "triangles": 5262,
+   "source_vertices": 2629,
+   "q_min": [
+    -59.3312573731982,
+    -79.56278021289447,
+    1301.5969760824687
+   ],
+   "q_step": 0.0031874759072267785,
+   "bbox": [
+    [
+     -59.31,
+     -79.54,
+     1301.62
+    ],
+    [
+     0.1,
+     2.11,
+     1510.47
+    ]
+   ],
+   "bytes": 78896,
+   "offsets": {
+    "pos": 0,
+    "pi": 15774,
+    "fib": 31548,
+    "ten": 39435,
+    "lc": 42064,
+    "att": 44693,
+    "idx": 47324
+   },
+   "index_type": "u16",
+   "sha256": "bb6e4bee73c822ad39bf9641c83ec842b678bd6adc1656457fe7ca699d4ad5f0",
+   "seed": 227.61,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap, oblique",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Nuchal ligament",
+      "Vertebra C7",
+      "Vertebra T1",
+      "Vertebra T2",
+      "Vertebra T3"
+     ],
+     "cite": "descr",
+     "description": "Nuchal ligament and spinous processes C7 to T3"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Temporal bone.r",
+      "Occipital bone"
+     ],
+     "cite": "descr",
+     "description": "Mastoid process and lateral superior nuchal line"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Nuchal ligament": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 134,
+        "muscle_area_mm2": 288.8,
+        "centroid_mm": [
+         -1.8,
+         -38.9,
+         1409.0
+        ]
+       },
+       "Vertebra C7": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 90,
+        "muscle_area_mm2": 196.3,
+        "centroid_mm": [
+         -3.8,
+         -26.4,
+         1387.3
+        ]
+       },
+       "Vertebra T1": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.05,
+        "vertices": 71,
+        "muscle_area_mm2": 114.5,
+        "centroid_mm": [
+         -3.0,
+         -19.1,
+         1371.5
+        ]
+       },
+       "Vertebra T2": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.01,
+        "vertices": 46,
+        "muscle_area_mm2": 107.8,
+        "centroid_mm": [
+         -2.6,
+         -12.3,
+         1352.0
+        ]
+       },
+       "Vertebra T3": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.02,
+        "vertices": 40,
+        "muscle_area_mm2": 121.6,
+        "centroid_mm": [
+         -2.1,
+         -2.3,
+         1327.4
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Temporal bone.r": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 174,
+        "muscle_area_mm2": 544.5,
+        "centroid_mm": [
+         -54.3,
+         -65.5,
+         1504.4
+        ]
+       },
+       "Occipital bone": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.12,
+        "vertices": 31,
+        "muscle_area_mm2": 115.7,
+        "centroid_mm": [
+         -47.7,
+         -55.7,
+         1502.4
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 361,
+      "area_mm2": 793.8,
+      "centroid_mm": [
+       -2.6,
+       -24.2,
+       1378.8
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 184,
+      "area_mm2": 578.7,
+      "centroid_mm": [
+       -53.7,
+       -65.0,
+       1504.1
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 3.2 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.917,
+    "kink_share_over_15deg": 0.076,
+    "kink_deg_p50": 3.0,
+    "align_deg_p50": 9.61,
+    "align_deg_p95": 38.54
+   }
+  },
+  "semispinalis_capitis": {
+   "key": "semispinalis_capitis",
+   "name": "right semispinalis capitis (source object named \"Spinalis capitis muscle\")",
+   "za_object": "Spinalis capitis muscle.r",
+   "fma": null,
+   "group": "neck",
+   "file": "../hn/fibre/semispinalis_capitis.bin",
+   "vertices": 1275,
+   "triangles": 2560,
+   "source_vertices": 1275,
+   "q_min": [
+    -43.535552661388266,
+    -73.9596707247068,
+    1389.9897746105105
+   ],
+   "q_step": 0.0018346115525189812,
+   "bbox": [
+    [
+     -43.52,
+     -73.94,
+     1390.01
+    ],
+    [
+     -3.32,
+     -21.02,
+     1510.2
+    ]
+   ],
+   "bytes": 38312,
+   "offsets": {
+    "pos": 0,
+    "pi": 7650,
+    "fib": 15300,
+    "ten": 19125,
+    "lc": 20400,
+    "att": 21675,
+    "idx": 22952
+   },
+   "index_type": "u16",
+   "sha256": "e84103f42a19672fe669b21ab55c38b3a060377d2eebefa3644584978c35a314",
+   "seed": 234.92,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap, vertical",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7",
+      "Vertebra T1",
+      "Vertebra T2",
+      "Vertebra T3"
+     ],
+     "cite": "descr",
+     "description": "Transverse and articular processes C4 to T5"
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Spinalis capitis muscle.er"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Vertebra C4": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 31,
+        "muscle_area_mm2": 47.0,
+        "centroid_mm": [
+         -24.2,
+         -72.4,
+         1430.4
+        ]
+       },
+       "Vertebra C5": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.02,
+        "vertices": 42,
+        "muscle_area_mm2": 62.8,
+        "centroid_mm": [
+         -24.2,
+         -69.3,
+         1418.6
+        ]
+       },
+       "Vertebra C6": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 33,
+        "muscle_area_mm2": 56.9,
+        "centroid_mm": [
+         -26.9,
+         -67.4,
+         1405.5
+        ]
+       },
+       "Vertebra C7": {
+        "resolved": true,
+        "radius_mm": 3.0,
+        "min_mm": 1.28,
+        "vertices": 20,
+        "muscle_area_mm2": 36.2,
+        "centroid_mm": [
+         -27.7,
+         -64.6,
+         1398.5
+        ]
+       },
+       "Vertebra T1": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 50,
+        "muscle_area_mm2": 78.6,
+        "centroid_mm": [
+         -30.2,
+         -61.3,
+         1392.0
+        ]
+       },
+       "Vertebra T2": {
+        "resolved": false,
+        "min_mm": 14.76,
+        "why": "muscle surface within 5.0 mm is under 30.0 mm2"
+       },
+       "Vertebra T3": {
+        "resolved": false,
+        "min_mm": 33.72,
+        "why": "muscle surface within 5.0 mm is under 30.0 mm2"
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Spinalis capitis muscle.er": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 240,
+        "muscle_area_mm2": 491.0,
+        "centroid_mm": [
+         -23.9,
+         -27.9,
+         1506.6
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 156,
+      "area_mm2": 245.3,
+      "centroid_mm": [
+       -26.7,
+       -66.9,
+       1409.3
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 240,
+      "area_mm2": 491.0,
+      "centroid_mm": [
+       -23.9,
+       -27.9,
+       1506.6
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 1.8 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.95,
+    "kink_share_over_15deg": 0.121,
+    "kink_deg_p50": 3.07,
+    "align_deg_p50": 9.34,
+    "align_deg_p95": 34.22
+   }
+  },
+  "obliquus_capitis_inferior": {
+   "key": "obliquus_capitis_inferior",
+   "name": "right obliquus capitis inferior",
+   "za_object": "Obliquus inferior capitis muscle.r",
+   "fma": null,
+   "group": "neck",
+   "file": "../hn/fibre/obliquus_capitis_inferior.bin",
+   "vertices": 272,
+   "triangles": 540,
+   "source_vertices": 272,
+   "q_min": [
+    -40.901991820721214,
+    -84.42133564074204,
+    1449.3291180582946
+   ],
+   "q_step": 0.0005721586230641286,
+   "bbox": [
+    [
+     -40.88,
+     -84.4,
+     1449.35
+    ],
+    [
+     -3.43,
+     -47.82,
+     1479.84
+    ]
+   ],
+   "bytes": 8136,
+   "offsets": {
+    "pos": 0,
+    "pi": 1632,
+    "fib": 3264,
+    "ten": 4080,
+    "lc": 4352,
+    "att": 4624,
+    "idx": 4896
+   },
+   "index_type": "u16",
+   "sha256": "81ef7a815635357b5fe8afbd088860f6d1b735c2feacb8aeafa18d4b0dfbdb42",
+   "seed": 242.23,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved: both ends from Z-Anatomy attachment patches"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Obliquus inferior capitis muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Obliquus inferior capitis muscle.er"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Obliquus inferior capitis muscle.or": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.02,
+        "vertices": 20,
+        "muscle_area_mm2": 56.1,
+        "centroid_mm": [
+         -38.0,
+         -80.6,
+         1478.3
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Obliquus inferior capitis muscle.er": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.25,
+        "vertices": 13,
+        "muscle_area_mm2": 36.1,
+        "centroid_mm": [
+         -4.3,
+         -50.1,
+         1452.3
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 20,
+      "area_mm2": 56.1,
+      "centroid_mm": [
+       -38.0,
+       -80.6,
+       1478.3
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 13,
+      "area_mm2": 36.1,
+      "centroid_mm": [
+       -4.3,
+       -50.1,
+       1452.3
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.984,
+    "kink_share_over_15deg": 0.056,
+    "kink_deg_p50": 2.53,
+    "align_deg_p50": 3.75,
+    "align_deg_p95": 17.32
+   }
+  },
+  "obliquus_capitis_superior": {
+   "key": "obliquus_capitis_superior",
+   "name": "right obliquus capitis superior",
+   "za_object": "Obliquus superior capitis muscle.r",
+   "fma": null,
+   "group": "neck",
+   "file": "../hn/fibre/obliquus_capitis_superior.bin",
+   "vertices": 325,
+   "triangles": 654,
+   "source_vertices": 325,
+   "q_min": [
+    -42.04354995113288,
+    -82.75356629170406,
+    1479.194789207269
+   ],
+   "q_step": 0.000737013412083161,
+   "bbox": [
+    [
+     -42.02,
+     -82.73,
+     1479.21
+    ],
+    [
+     -28.14,
+     -34.47,
+     1501.43
+    ]
+   ],
+   "bytes": 9776,
+   "offsets": {
+    "pos": 0,
+    "pi": 1950,
+    "fib": 3900,
+    "ten": 4875,
+    "lc": 5200,
+    "att": 5525,
+    "idx": 5852
+   },
+   "index_type": "u16",
+   "sha256": "d16423d2af9e87d2859695a8dcf32e7631fbe0905fc61c8a68b4be6be6d9b10a",
+   "seed": 249.54,
+   "colour": "#B8584D",
+   "status": "neutral",
+   "field_status": "attachments resolved, drawn direction withheld (smoothness gate)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "attachments resolved, drawn direction withheld (smoothness gate)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Obliquus superior capitis muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Occipital bone"
+     ],
+     "cite": "descr",
+     "description": "Occipital bone between the nuchal lines"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Obliquus superior capitis muscle.or": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 141,
+        "muscle_area_mm2": 319.2,
+        "centroid_mm": [
+         -36.1,
+         -49.7,
+         1497.8
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Occipital bone": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 136,
+        "muscle_area_mm2": 288.9,
+        "centroid_mm": [
+         -36.0,
+         -49.8,
+         1497.8
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 141,
+      "area_mm2": 319.2,
+      "centroid_mm": [
+       -36.1,
+       -49.7,
+       1497.8
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 3,
+      "area_mm2": 6.7,
+      "centroid_mm": [
+       -34.7,
+       -55.2,
+       1495.5
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "fibre lines failed the automatic smoothness gate: 56% of the free surface bends the stripes by more than 15 degrees at triangle edges (limit 30%). Rendered with the neutral material.",
+   "qa": {
+    "orientation_share": 0.725,
+    "kink_share_over_15deg": 0.559,
+    "kink_deg_p50": 17.89,
+    "align_deg_p50": 14.68,
+    "align_deg_p95": 77.28
+   }
+  },
+  "rectus_capitis_posterior_major": {
+   "key": "rectus_capitis_posterior_major",
+   "name": "right rectus capitis posterior major",
+   "za_object": "Rectus posterior major capitis muscle.r",
+   "fma": null,
+   "group": "neck",
+   "file": "../hn/fibre/rectus_capitis_posterior_major.bin",
+   "vertices": 396,
+   "triangles": 788,
+   "source_vertices": 396,
+   "q_min": [
+    -35.053591715948876,
+    -62.81193258877093,
+    1453.3398583615697
+   ],
+   "q_step": 0.0006895075487399903,
+   "bbox": [
+    [
+     -35.03,
+     -62.79,
+     1453.36
+    ],
+    [
+     -0.85,
+     -38.29,
+     1498.51
+    ]
+   ],
+   "bytes": 11856,
+   "offsets": {
+    "pos": 0,
+    "pi": 2376,
+    "fib": 4752,
+    "ten": 5940,
+    "lc": 6336,
+    "att": 6732,
+    "idx": 7128
+   },
+   "index_type": "u16",
+   "sha256": "24e4a930199c4540ee7b75015fac70d6bc172c5e399d05cb922b38f2b10bcad0",
+   "seed": 256.85,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Rectus posterior major capitis muscle.er"
+     ]
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Occipital bone"
+     ],
+     "cite": "descr",
+     "description": "Occipital bone, lateral part of the inferior nuchal line (the source patch for this end carries a left-side name and lies on the left)"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Rectus posterior major capitis muscle.er": {
+        "resolved": true,
+        "radius_mm": 1.5,
+        "min_mm": 0.67,
+        "vertices": 7,
+        "muscle_area_mm2": 8.1,
+        "centroid_mm": [
+         -1.1,
+         -48.7,
+         1455.1
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Occipital bone": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 55,
+        "muscle_area_mm2": 197.1,
+        "centroid_mm": [
+         -31.2,
+         -49.7,
+         1496.3
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 7,
+      "area_mm2": 8.1,
+      "centroid_mm": [
+       -1.1,
+       -48.7,
+       1455.1
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 55,
+      "area_mm2": 197.1,
+      "centroid_mm": [
+       -31.2,
+       -49.7,
+       1496.3
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.7 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.961,
+    "kink_share_over_15deg": 0.133,
+    "kink_deg_p50": 2.73,
+    "align_deg_p50": 4.89,
+    "align_deg_p95": 57.47
+   }
+  },
+  "rectus_capitis_posterior_minor": {
+   "key": "rectus_capitis_posterior_minor",
+   "name": "right rectus capitis posterior minor",
+   "za_object": "Rectus posterior minor capitis muscle.r",
+   "fma": null,
+   "group": "neck",
+   "file": "../hn/fibre/rectus_capitis_posterior_minor.bin",
+   "vertices": 214,
+   "triangles": 432,
+   "source_vertices": 214,
+   "q_min": [
+    -23.5536073317738,
+    -56.004941701235644,
+    1476.63279211227
+   ],
+   "q_step": 0.00038459101948882894,
+   "bbox": [
+    [
+     -23.53,
+     -55.98,
+     1476.65
+    ],
+    [
+     -0.64,
+     -31.49,
+     1501.82
+    ]
+   ],
+   "bytes": 6444,
+   "offsets": {
+    "pos": 0,
+    "pi": 1284,
+    "fib": 2568,
+    "ten": 3210,
+    "lc": 3424,
+    "att": 3638,
+    "idx": 3852
+   },
+   "index_type": "u16",
+   "sha256": "45a96900c9fd9acc1abd05622fd7c6d743947844a541771c7dbf17d38e52e640",
+   "seed": 264.16,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Rectus posterior minor capitis muscle.er"
+     ]
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Occipital bone"
+     ],
+     "cite": "descr",
+     "description": "Occipital bone, medial part of the inferior nuchal line (the source patch for this end lies on the left)"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Rectus posterior minor capitis muscle.er": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.2,
+        "vertices": 3,
+        "muscle_area_mm2": 9.6,
+        "centroid_mm": [
+         -0.8,
+         -53.7,
+         1477.9
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Occipital bone": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 65,
+        "muscle_area_mm2": 260.2,
+        "centroid_mm": [
+         -13.4,
+         -37.3,
+         1496.9
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 3,
+      "area_mm2": 9.6,
+      "centroid_mm": [
+       -0.8,
+       -53.7,
+       1477.9
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 65,
+      "area_mm2": 260.2,
+      "centroid_mm": [
+       -13.4,
+       -37.3,
+       1496.9
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.4 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.903,
+    "kink_share_over_15deg": 0.142,
+    "kink_deg_p50": 4.55,
+    "align_deg_p50": 9.13,
+    "align_deg_p95": 50.4
+   }
+  },
+  "longus_colli": {
+   "key": "longus_colli",
+   "name": "right longus colli",
+   "za_object": "Longus colli muscle.r",
+   "fma": null,
+   "group": "neck",
+   "file": "../hn/fibre/longus_colli.bin",
+   "vertices": 1838,
+   "triangles": 3778,
+   "source_vertices": 1838,
+   "q_min": [
+    -25.86834921586229,
+    -102.51914787025855,
+    1350.8304436719989
+   ],
+   "q_step": 0.001988722132359593,
+   "bbox": [
+    [
+     -25.85,
+     -102.5,
+     1350.85
+    ],
+    [
+     -1.84,
+     -78.31,
+     1481.14
+    ]
+   ],
+   "bytes": 55752,
+   "offsets": {
+    "pos": 0,
+    "pi": 11028,
+    "fib": 22056,
+    "ten": 27570,
+    "lc": 29408,
+    "att": 31246,
+    "idx": 33084
+   },
+   "index_type": "u16",
+   "sha256": "ddffb50696f58f8b4f0e226b84be412f5a8b4c03192344f31246e44aa56adac0",
+   "seed": 271.47,
+   "colour": "#B8584D",
+   "status": "neutral",
+   "field_status": "attachments resolved, drawn direction withheld (smoothness gate)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "three parts in life; drawn as one vertical line of pull",
+    "method": "attachments resolved, drawn direction withheld (smoothness gate)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Vertebra T1",
+      "Vertebra T2",
+      "Vertebra T3"
+     ],
+     "cite": "descr",
+     "description": "Bodies of T1 to T3"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3"
+     ],
+     "cite": "descr",
+     "description": "Anterior arch of the atlas and bodies of C2 to C4"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Vertebra T1": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.05,
+        "vertices": 121,
+        "muscle_area_mm2": 286.4,
+        "centroid_mm": [
+         -7.7,
+         -84.4,
+         1373.0
+        ]
+       },
+       "Vertebra T2": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.1,
+        "vertices": 38,
+        "muscle_area_mm2": 79.2,
+        "centroid_mm": [
+         -5.7,
+         -81.1,
+         1357.5
+        ]
+       },
+       "Vertebra T3": {
+        "resolved": false,
+        "min_mm": 10.5,
+        "why": "muscle surface within 5.0 mm is under 30.0 mm2"
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Atlas (C1)": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 86,
+        "muscle_area_mm2": 129.4,
+        "centroid_mm": [
+         -6.7,
+         -98.2,
+         1477.2
+        ]
+       },
+       "Axis (C2)": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 231,
+        "muscle_area_mm2": 325.1,
+        "centroid_mm": [
+         -15.7,
+         -94.0,
+         1465.6
+        ]
+       },
+       "Vertebra C3": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 120,
+        "muscle_area_mm2": 209.4,
+        "centroid_mm": [
+         -14.9,
+         -93.9,
+         1448.3
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 155,
+      "area_mm2": 361.6,
+      "centroid_mm": [
+       -7.2,
+       -83.7,
+       1369.7
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 415,
+      "area_mm2": 640.8,
+      "centroid_mm": [
+       -13.8,
+       -94.7,
+       1461.9
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": false,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (445 loose vertices and 2516 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 2.0 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "fibre lines failed the automatic smoothness gate: 46% of the free surface bends the stripes by more than 15 degrees at triangle edges (limit 30%). Rendered with the neutral material.",
+   "qa": {
+    "orientation_share": 0.406,
+    "kink_share_over_15deg": 0.461,
+    "kink_deg_p50": 11.72,
+    "align_deg_p50": 7.05,
+    "align_deg_p95": 59.94
+   }
+  },
+  "longus_capitis": {
+   "key": "longus_capitis",
+   "name": "right longus capitis",
+   "za_object": "Longus capitis muscle.r",
+   "fma": "FMA46309",
+   "group": "neck",
+   "file": "../hn/fibre/longus_capitis.bin",
+   "vertices": 988,
+   "triangles": 1980,
+   "source_vertices": 988,
+   "q_min": [
+    -26.374443894697766,
+    -104.37347748056011,
+    1399.6302114903888
+   ],
+   "q_step": 0.0016270253484058988,
+   "bbox": [
+    [
+     -26.35,
+     -104.35,
+     1399.65
+    ],
+    [
+     -2.79,
+     -87.28,
+     1506.24
+    ]
+   ],
+   "bytes": 29664,
+   "offsets": {
+    "pos": 0,
+    "pi": 5928,
+    "fib": 11856,
+    "ten": 14820,
+    "lc": 15808,
+    "att": 16796,
+    "idx": 17784
+   },
+   "index_type": "u16",
+   "sha256": "3de5cf84385e9c1710515514098f42f63453327e9f014ac3433be0c4bd9594db",
+   "seed": 278.78,
+   "colour": "#B8584D",
+   "status": "neutral",
+   "field_status": "attachments resolved, drawn direction withheld (smoothness gate)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "attachments resolved, drawn direction withheld (smoothness gate)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Longus capitis muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Occipital bone"
+     ],
+     "cite": "descr",
+     "description": "Basilar part of the occipital bone"
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Longus capitis muscle.or": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 73,
+        "muscle_area_mm2": 76.5,
+        "centroid_mm": [
+         -6.4,
+         -100.5,
+         1504.4
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Occipital bone": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.01,
+        "vertices": 80,
+        "muscle_area_mm2": 92.0,
+        "centroid_mm": [
+         -6.6,
+         -100.3,
+         1504.0
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 73,
+      "area_mm2": 76.5,
+      "centroid_mm": [
+       -6.4,
+       -100.5,
+       1504.4
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 7,
+      "area_mm2": 15.5,
+      "centroid_mm": [
+       -7.5,
+       -99.6,
+       1502.1
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 1.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "why_neutral": "fibre lines failed the automatic smoothness gate: 63% of the free surface bends the stripes by more than 15 degrees at triangle edges (limit 30%). Rendered with the neutral material.",
+   "qa": {
+    "orientation_share": 0.501,
+    "kink_share_over_15deg": 0.627,
+    "kink_deg_p50": 23.06,
+    "align_deg_p50": 28.97,
+    "align_deg_p95": 83.95
+   }
+  },
+  "scalenus_medius_hn": {
+   "key": "scalenus_medius_hn",
+   "name": "right scalenus medius",
+   "za_object": "Scalenus medius muscle.r",
+   "fma": "FMA13390",
+   "group": "neck",
+   "file": "../hn/fibre/scalenus_medius_hn.bin",
+   "vertices": 1037,
+   "triangles": 2078,
+   "source_vertices": 1037,
+   "q_min": [
+    -53.102918813756865,
+    -96.32667555328001,
+    1361.34426086585
+   ],
+   "q_step": 0.0014662944548605847,
+   "bbox": [
+    [
+     -53.08,
+     -96.31,
+     1361.36
+    ],
+    [
+     -23.82,
+     -72.07,
+     1457.42
+    ]
+   ],
+   "bytes": 31136,
+   "offsets": {
+    "pos": 0,
+    "pi": 6222,
+    "fib": 12444,
+    "ten": 15555,
+    "lc": 16592,
+    "att": 17629,
+    "idx": 18668
+   },
+   "index_type": "u16",
+   "sha256": "c929b43d9d73c64797f8f8b1b29b7c2c757a5ace2eb366f95430b89699199eff",
+   "seed": 286.09,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Axis (C2)",
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7"
+     ],
+     "cite": "descr",
+     "description": "Transverse processes C2 to C7"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "First rib.r"
+     ],
+     "cite": "descr",
+     "description": "First rib"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Axis (C2)": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 25,
+        "muscle_area_mm2": 36.1,
+        "centroid_mm": [
+         -25.4,
+         -84.4,
+         1455.9
+        ]
+       },
+       "Vertebra C3": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.01,
+        "vertices": 52,
+        "muscle_area_mm2": 98.4,
+        "centroid_mm": [
+         -27.5,
+         -87.3,
+         1443.7
+        ]
+       },
+       "Vertebra C4": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.02,
+        "vertices": 42,
+        "muscle_area_mm2": 66.3,
+        "centroid_mm": [
+         -27.7,
+         -87.1,
+         1429.7
+        ]
+       },
+       "Vertebra C5": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 52,
+        "muscle_area_mm2": 59.7,
+        "centroid_mm": [
+         -28.9,
+         -84.4,
+         1414.7
+        ]
+       },
+       "Vertebra C6": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 66,
+        "muscle_area_mm2": 77.6,
+        "centroid_mm": [
+         -29.2,
+         -80.8,
+         1402.6
+        ]
+       },
+       "Vertebra C7": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.02,
+        "vertices": 60,
+        "muscle_area_mm2": 63.8,
+        "centroid_mm": [
+         -33.8,
+         -74.4,
+         1393.7
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "First rib.r": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 77,
+        "muscle_area_mm2": 178.8,
+        "centroid_mm": [
+         -49.4,
+         -90.5,
+         1367.3
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 297,
+      "area_mm2": 401.9,
+      "centroid_mm": [
+       -28.9,
+       -83.3,
+       1422.3
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 77,
+      "area_mm2": 178.8,
+      "centroid_mm": [
+       -49.4,
+       -90.5,
+       1367.3
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 1.5 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.887,
+    "kink_share_over_15deg": 0.193,
+    "kink_deg_p50": 4.79,
+    "align_deg_p50": 8.69,
+    "align_deg_p95": 53.02
+   }
+  },
+  "omohyoid": {
+   "key": "omohyoid",
+   "name": "right omohyoid",
+   "za_object": "Omohyoid muscle.r",
+   "fma": "FMA13348",
+   "group": "neck",
+   "file": "../hn/fibre/omohyoid.bin",
+   "vertices": 1355,
+   "triangles": 2706,
+   "source_vertices": 1355,
+   "q_min": [
+    -100.5288821062341,
+    -130.56404912620974,
+    1334.16881093165
+   ],
+   "q_step": 0.0015753988563236934,
+   "bbox": [
+    [
+     -100.51,
+     -130.54,
+     1334.19
+    ],
+    [
+     -12.58,
+     -40.01,
+     1437.39
+    ]
+   ],
+   "bytes": 40628,
+   "offsets": {
+    "pos": 0,
+    "pi": 8130,
+    "fib": 16260,
+    "ten": 20325,
+    "lc": 21680,
+    "att": 23035,
+    "idx": 24392
+   },
+   "index_type": "u16",
+   "sha256": "854f2a0a9f02dbddb7508521e756b654d0dd919a78fbd0af3bb81f5a6743cd03",
+   "seed": 293.4,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "note": "two bellies with an intermediate tendon",
+    "method": "resolved: both ends from Z-Anatomy attachment patches"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Omohyoid muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Omohyoid muscle.er"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Omohyoid muscle.or": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.01,
+        "vertices": 120,
+        "muscle_area_mm2": 109.6,
+        "centroid_mm": [
+         -96.9,
+         -43.3,
+         1337.3
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Omohyoid muscle.er": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.01,
+        "vertices": 64,
+        "muscle_area_mm2": 99.8,
+        "centroid_mm": [
+         -15.5,
+         -126.6,
+         1434.9
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 120,
+      "area_mm2": 109.6,
+      "centroid_mm": [
+       -96.9,
+       -43.3,
+       1337.3
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 64,
+      "area_mm2": 99.8,
+      "centroid_mm": [
+       -15.5,
+       -126.6,
+       1434.9
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 1.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.968,
+    "kink_share_over_15deg": 0.069,
+    "kink_deg_p50": 2.58,
+    "align_deg_p50": 4.42,
+    "align_deg_p95": 23.73
+   }
+  },
+  "sternohyoid": {
+   "key": "sternohyoid",
+   "name": "right sternohyoid",
+   "za_object": "Sternohyoid muscle.r",
+   "fma": "FMA13346",
+   "group": "neck",
+   "file": "../hn/fibre/sternohyoid.bin",
+   "vertices": 697,
+   "triangles": 1394,
+   "source_vertices": 697,
+   "q_min": [
+    -27.16979486213373,
+    -133.56001738113807,
+    1332.2504830801474
+   ],
+   "q_step": 0.0015982254876032952,
+   "bbox": [
+    [
+     -27.15,
+     -133.54,
+     1332.27
+    ],
+    [
+     -4.1,
+     -115.49,
+     1436.97
+    ]
+   ],
+   "bytes": 20912,
+   "offsets": {
+    "pos": 0,
+    "pi": 4182,
+    "fib": 8364,
+    "ten": 10455,
+    "lc": 11152,
+    "att": 11849,
+    "idx": 12548
+   },
+   "index_type": "u16",
+   "sha256": "6fbcc22791b10adb302f3085483439f216635a238ccef7b5312debf7abd6b6bb",
+   "seed": 300.71,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved: both ends from Z-Anatomy attachment patches"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Sternohyoid muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Sternohyoid muscle.er"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Sternohyoid muscle.or": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 143,
+        "muscle_area_mm2": 449.1,
+        "centroid_mm": [
+         -16.2,
+         -124.8,
+         1343.6
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Sternohyoid muscle.er": {
+        "resolved": true,
+        "radius_mm": 2.0,
+        "min_mm": 0.0,
+        "vertices": 64,
+        "muscle_area_mm2": 172.7,
+        "centroid_mm": [
+         -9.1,
+         -130.8,
+         1432.7
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 143,
+      "area_mm2": 449.1,
+      "centroid_mm": [
+       -16.2,
+       -124.8,
+       1343.6
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 64,
+      "area_mm2": 172.7,
+      "centroid_mm": [
+       -9.1,
+       -130.8,
+       1432.7
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 1.6 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.888,
+    "kink_share_over_15deg": 0.079,
+    "kink_deg_p50": 3.24,
+    "align_deg_p50": 6.76,
+    "align_deg_p95": 38.87
+   }
+  },
+  "sternothyroid": {
+   "key": "sternothyroid",
+   "name": "right sternothyroid",
+   "za_object": "Sternothyroid muscle.r",
+   "fma": "FMA13350",
+   "group": "neck",
+   "file": "../hn/fibre/sternothyroid.bin",
+   "vertices": 546,
+   "triangles": 1088,
+   "source_vertices": 546,
+   "q_min": [
+    -22.364584317746637,
+    -134.88704839320633,
+    1324.3561443289261
+   ],
+   "q_step": 0.001460407963621444,
+   "bbox": [
+    [
+     -22.34,
+     -134.87,
+     1324.38
+    ],
+    [
+     -4.65,
+     -105.87,
+     1420.04
+    ]
+   ],
+   "bytes": 16356,
+   "offsets": {
+    "pos": 0,
+    "pi": 3276,
+    "fib": 6552,
+    "ten": 8190,
+    "lc": 8736,
+    "att": 9282,
+    "idx": 9828
+   },
+   "index_type": "u16",
+   "sha256": "2b1fdfeca41d7416c6e4e7e3aacdf615b53ccd22f6012711db7dd581f7e04398",
+   "seed": 308.02,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Manubrium of sternum",
+      "Costal cartilage of first rib.r"
+     ],
+     "cite": "descr",
+     "description": "Back of the manubrium"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Thyroid cartilage"
+     ],
+     "cite": "descr",
+     "description": "Oblique line of the thyroid cartilage"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Manubrium of sternum": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.0,
+        "vertices": 64,
+        "muscle_area_mm2": 234.3,
+        "centroid_mm": [
+         -13.6,
+         -131.4,
+         1327.6
+        ]
+       },
+       "Costal cartilage of first rib.r": {
+        "resolved": true,
+        "radius_mm": 5.0,
+        "min_mm": 2.23,
+        "vertices": 10,
+        "muscle_area_mm2": 31.3,
+        "centroid_mm": [
+         -21.4,
+         -132.3,
+         1330.1
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Thyroid cartilage": {
+        "resolved": true,
+        "radius_mm": 2.5,
+        "min_mm": 0.32,
+        "vertices": 75,
+        "muscle_area_mm2": 181.5,
+        "centroid_mm": [
+         -14.6,
+         -110.4,
+         1411.4
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 66,
+      "area_mm2": 240.2,
+      "centroid_mm": [
+       -13.8,
+       -131.4,
+       1327.7
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 75,
+      "area_mm2": 181.5,
+      "centroid_mm": [
+       -14.6,
+       -110.4,
+       1411.4
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 1.5 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.928,
+    "kink_share_over_15deg": 0.033,
+    "kink_deg_p50": 2.08,
+    "align_deg_p50": 4.55,
+    "align_deg_p95": 25.1
+   }
+  },
+  "thyrohyoid": {
+   "key": "thyrohyoid",
+   "name": "right thyrohyoid",
+   "za_object": "Thyrohyoid muscle.r",
+   "fma": "FMA13352",
+   "group": "neck",
+   "file": "../hn/fibre/thyrohyoid.bin",
+   "vertices": 352,
+   "triangles": 700,
+   "source_vertices": 352,
+   "q_min": [
+    -19.804417013282457,
+    -129.03523505673664,
+    1406.9133142319095
+   ],
+   "q_step": 0.0004564204895220141,
+   "bbox": [
+    [
+     -19.78,
+     -129.02,
+     1406.93
+    ],
+    [
+     -7.89,
+     -104.78,
+     1436.8
+    ]
+   ],
+   "bytes": 10536,
+   "offsets": {
+    "pos": 0,
+    "pi": 2112,
+    "fib": 4224,
+    "ten": 5280,
+    "lc": 5632,
+    "att": 5984,
+    "idx": 6336
+   },
+   "index_type": "u16",
+   "sha256": "7a8a90e2bbcbd7a7814c91806302d1c4eb3bfd2109ca1a0d90bff6d9ce63567b",
+   "seed": 315.33,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved: both ends from Z-Anatomy attachment patches",
+   "strict_ok": true,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved: both ends from Z-Anatomy attachment patches"
+   },
+   "attachments": {
+    "origin": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Thyrohyoid muscle.or"
+     ]
+    },
+    "insertion": {
+     "source": "Z-Anatomy patch",
+     "patches": [
+      "Thyrohyoid muscle.er"
+     ]
+    },
+    "measured": {
+     "origin": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Thyrohyoid muscle.or": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.01,
+        "vertices": 76,
+        "muscle_area_mm2": 93.9,
+        "centroid_mm": [
+         -14.2,
+         -123.2,
+         1434.2
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "Z-Anatomy patch",
+      "items": {
+       "Thyrohyoid muscle.er": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 91,
+        "muscle_area_mm2": 164.6,
+        "centroid_mm": [
+         -15.1,
+         -110.4,
+         1415.2
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 76,
+      "area_mm2": 93.9,
+      "centroid_mm": [
+       -14.2,
+       -123.2,
+       1434.2
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 91,
+      "area_mm2": 164.6,
+      "centroid_mm": [
+       -15.1,
+       -110.4,
+       1415.2
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.5 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.915,
+    "kink_share_over_15deg": 0.032,
+    "kink_deg_p50": 2.98,
+    "align_deg_p50": 3.3,
+    "align_deg_p95": 33.58
+   }
+  },
+  "digastric_posterior": {
+   "key": "digastric_posterior",
+   "name": "posterior belly of right digastric",
+   "za_object": "Posterior belly of digastric muscle.r",
+   "fma": null,
+   "group": "neck",
+   "file": "../hn/fibre/digastric_posterior.bin",
+   "vertices": 638,
+   "triangles": 1276,
+   "source_vertices": 638,
+   "q_min": [
+    -57.652081907942794,
+    -133.89915780553028,
+    1441.872937065567
+   ],
+   "q_step": 0.0009482129807609132,
+   "bbox": [
+    [
+     -57.63,
+     -133.88,
+     1441.89
+    ],
+    [
+     -12.17,
+     -72.78,
+     1503.99
+    ]
+   ],
+   "bytes": 19140,
+   "offsets": {
+    "pos": 0,
+    "pi": 3828,
+    "fib": 7656,
+    "ten": 9570,
+    "lc": 10208,
+    "att": 10846,
+    "idx": 11484
+   },
+   "index_type": "u16",
+   "sha256": "86a35c421da403c1172dbcd7ee983c9635775dfda57f9432838c3f22ca9b172f",
+   "seed": 322.64,
+   "colour": "#B8584D",
+   "status": "directional",
+   "field_status": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)",
+   "strict_ok": false,
+   "architecture": {
+    "note": "strap",
+    "method": "resolved, APPROXIMATE: at least one end by contact with a named source structure (standard description, not a source patch)"
+   },
+   "attachments": {
+    "origin": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Temporal bone.r"
+     ],
+     "cite": "descr",
+     "description": "Mastoid notch of the temporal bone"
+    },
+    "insertion": {
+     "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+     "bones": [
+      "Intermediate tendon of digastric muscle.r"
+     ],
+     "cite": "descr",
+     "description": "Intermediate tendon"
+    },
+    "measured": {
+     "origin": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Temporal bone.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.0,
+        "vertices": 99,
+        "muscle_area_mm2": 145.6,
+        "centroid_mm": [
+         -53.7,
+         -79.8,
+         1501.3
+        ]
+       }
+      }
+     },
+     "insertion": {
+      "source": "explicit: contact with named source structure (standard description; the source has no patch for this end)",
+      "items": {
+       "Intermediate tendon of digastric muscle.r": {
+        "resolved": true,
+        "radius_mm": 1.0,
+        "min_mm": 0.04,
+        "vertices": 24,
+        "muscle_area_mm2": 35.0,
+        "centroid_mm": [
+         -14.4,
+         -131.3,
+         1444.0
+        ]
+       }
+      }
+     },
+     "origin_footprint": {
+      "vertices": 99,
+      "area_mm2": 145.6,
+      "centroid_mm": [
+       -53.7,
+       -79.8,
+       1501.3
+      ]
+     },
+     "insertion_footprint": {
+      "vertices": 24,
+      "area_mm2": 35.0,
+      "centroid_mm": [
+       -14.4,
+       -131.3,
+       1444.0
+      ]
+     }
+    }
+   },
+   "tendon": null,
+   "note": null,
+   "context_bones": [],
+   "best_view": "lateral",
+   "closed": true,
+   "modifications": "uniform scale 0.9685 and translation into the site frame; welded bit-identical vertices (0 loose vertices and 0 duplicated triangles removed); no tessellation: every vertex is a source vertex; positions on a 16-bit grid (step 0.9 micrometres)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0",
+   "qa": {
+    "orientation_share": 0.945,
+    "kink_share_over_15deg": 0.045,
+    "kink_deg_p50": 2.78,
+    "align_deg_p50": 5.63,
+    "align_deg_p95": 36.33
+   }
+  }
+ },
+ "total_bytes": 1463976
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Head and neck figures in progress · NORA²</title>
+<meta name="description" content="Head and neck figures in progress: the eye in its orbit, the mandibular nerve block and two cross-sections of the jaw.">
+<meta name="theme-color" content="#0A1B3D">
+<meta property="og:title" content="Head and neck figures in progress · NORA²">
+<meta property="og:description" content="Head and neck figures in progress: the eye in its orbit, the mandibular nerve block and two cross-sections of the jaw.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/brand/nora2-logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=102">
+<script data-goatcounter="https://regionalanesthesia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-page="block">
+<div id="site-header"></div>
+<main>
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / <a href="blocks.html#head">Head and neck</a> / Figures in progress</p><h1>Head and neck figures in progress</h1>
+<p class="langnote" style="border-radius:12px;text-align:left;padding:10px 14px;margin:10px 0 0"><b>Draft awaiting review.</b></p></div></div>
+
+<section id="eye" class="band ink"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 1 &middot; rotating 3D</p><h2>The eye in its orbit</h2></div>
+<div id="hn-eye"><p class="note" style="color:#C9D5EE">This rotating figure needs JavaScript and WebGL.</p></div>
+<p class="fig-cap" style="font-size:14px;color:#C9D5EE;margin:12px 0 0;max-width:860px">The eye in its orbit with its membranes, muscles and nerves, and guided tours of the sub-Tenon and peribulbar blocks.</p>
+</div></section>
+<script type="module">import { mountEye } from './assets/hneye.js?v=1'; var host = document.getElementById('hn-eye'); var keep = host ? host.innerHTML : ''; if (host) { host.textContent = ''; Promise.resolve().then(function () { return mountEye(host, { view: 'eye', views: ['eye', 'membranes', 'muscles', 'cut', 'sub-tenon', 'peribulbar'] }); }).then(function (api) { window.__hnEye = api; host.dataset.ready = '1'; }).catch(function (e) { console.warn('eye', e); host.innerHTML = keep; }); }</script>
+
+<section id="mandibular" class="band ink"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 2 &middot; rotating 3D</p><h2>Mandibular nerve block</h2></div>
+<div id="hn-mandibular"><p class="note" style="color:#C9D5EE">This rotating figure needs JavaScript and WebGL.</p></div>
+<p class="fig-cap" style="font-size:14px;color:#C9D5EE;margin:12px 0 0;max-width:860px">The skull opened to show the mandibular nerve and its branches, with a guided tour of the mandibular nerve block.</p>
+</div></section>
+<script type="module">import { mountBlock } from './assets/hnblock.js?v=1'; var host = document.getElementById('hn-mandibular'); var keep = host ? host.innerHTML : ''; if (host) { host.textContent = ''; Promise.resolve().then(function () { return mountBlock(host, { block: 'mandibular' }); }).then(function (api) { if (api && api.block) api.block.go('v3', 'rest', true); window.__hnBlock = api; host.dataset.ready = '1'; }).catch(function (e) { console.warn('block', e); host.innerHTML = keep; }); }</script>
+
+<section id="cut-mandibular" class="band ink"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 3 &middot; cross-section</p><h2>Mandibular nerve through the mandibular notch</h2></div>
+<!--NORA-CUTAWAY:start id=hn-cut-114-mandibular--><figure class="cutaway" id="cutaway-hn-cut-114-mandibular" data-block="hn-cut-114-mandibular" data-def="media/model3d/cutaway/hn-cut-114-mandibular.figure.json" data-style="box" data-stage="" style="margin:14px 0 6px;max-width:100%"><div class="cutaway-host" style="position:relative;min-height:200px"><img class="cutaway-poster" src="media/figs/cutaway/hn-cut-114-mandibular.jpg?v=1" width="1400" height="639" alt="Mandibular nerve block: still picture of the tissue block in its default view, with the probe below the zygomatic arch, the needle through the mandibular notch and the local anaesthetic beside the mandibular nerve. Illustrative, not to scale." loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;vertical-align:top"></div><figcaption class="cutaway-cap" style="font-size:13.5px;color:#C9D5EE;line-height:1.5;margin:8px 0 0;max-width:820px">Still picture. The turning block loads in its place when this part of the page is on screen. <span class="cutaway-note" hidden>The turning block could not be loaded on this device; the still picture stays. </span>Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP).</figcaption></figure><!--NORA-CUTAWAY:end id=hn-cut-114-mandibular-->
+<p class="fig-cap" style="font-size:14px;color:#C9D5EE;margin:12px 0 0;max-width:860px">A block of tissue under the probe at the mandibular notch, from the skin to the mandibular nerve, with the needle and the local anaesthetic.</p>
+</div></section>
+
+<section id="cut-inferior-alveolar" class="band ink"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 4 &middot; cross-section</p><h2>Inferior alveolar nerve at the lingula</h2></div>
+<!--NORA-CUTAWAY:start id=hn-cut-115-inferior-alveolar--><figure class="cutaway" id="cutaway-hn-cut-115-inferior-alveolar" data-block="hn-cut-115-inferior-alveolar" data-def="media/model3d/cutaway/hn-cut-115-inferior-alveolar.figure.json" data-style="box" data-stage="" style="margin:14px 0 6px;max-width:100%"><div class="cutaway-host" style="position:relative;min-height:200px"><img class="cutaway-poster" src="media/figs/cutaway/hn-cut-115-inferior-alveolar.jpg?v=1" width="1400" height="639" alt="Inferior alveolar nerve block: still picture of the tissue block cut across the ramus of the mandible, with the needle from inside the mouth to the inner side of the ramus and the local anaesthetic beside the inferior alveolar and lingual nerves. Illustrative, not to scale." loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;vertical-align:top"></div><figcaption class="cutaway-cap" style="font-size:13.5px;color:#C9D5EE;line-height:1.5;margin:8px 0 0;max-width:820px">Still picture. The turning block loads in its place when this part of the page is on screen. <span class="cutaway-note" hidden>The turning block could not be loaded on this device; the still picture stays. </span>Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP).</figcaption></figure><!--NORA-CUTAWAY:end id=hn-cut-115-inferior-alveolar-->
+<p class="fig-cap" style="font-size:14px;color:#C9D5EE;margin:12px 0 0;max-width:860px">A block of tissue cut across the ramus of the mandible at the mandibular foramen, with the inferior alveolar and lingual nerves and the needle from inside the mouth.</p>
+</div></section>
+<script type="module">
+/* NORA-CUTAWAY: the poster is a still of the default view; the turning block loads when the figure nears the screen. One live block per page: another cutaway figure on
+   the same page takes over only once this one has left the screen; it comes back when it is looked at again. (Mount script of the live block pages; engine cutaway3d-v11.js.) */
+const REG = window.__noraCutaway || (window.__noraCutaway = { live: null, figs: [], bound: false });
+const ENGINE = './assets/cutaway3d-v11.js?v=1';
+const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+function unmount(x) {
+  if (x.fig) { try { x.fig.dispose(); } catch (e) { /* already gone */ } }
+  if (x.el) x.el.remove(); x.fig = x.el = null; x.poster.hidden = false; x.cap.hidden = false; x.state = 'poster'; delete x.fg.dataset.ready;
+  if (REG.live === x) REG.live = null;
+}
+function mount(x) {
+  if (x.state !== 'poster') return; x.state = 'loading';
+  if (REG.live && REG.live !== x) unmount(REG.live); REG.live = x;
+  import(ENGINE).then(m => {
+    if (x.state !== 'loading') return;
+    const el = document.createElement('div'); el.className = 'cutaway-live'; x.host.appendChild(el); x.el = el;
+    const d = x.fg.dataset;
+    const fig = m.mountCutaway(el, { block: d.block, def: d.def || undefined, style: d.style || undefined, stage: d.stage || undefined, labDraft: true });
+    x.fig = fig; window.__cutaway = fig;
+    return fig.ready.then(() => { if (x.state !== 'loading') return; x.state = 'live'; x.poster.hidden = true; x.cap.hidden = true; d.ready = '1'; });
+  }).catch(e => { console.warn('cutaway', e); unmount(x); x.state = 'failed'; x.fg.dataset.ready = 'error'; x.note.hidden = false; });
+}
+function choose() {
+  if (REG.live && REG.live.state !== 'failed' && onScreen(REG.live.fg)) return;
+  const near = REG.figs.filter(x => x.near && x.state === 'poster'); if (!near.length) return;
+  const mid = window.innerHeight / 2, dist = x => { const r = x.fg.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - mid); };
+  near.sort((a, b) => dist(a) - dist(b)); mount(near[0]);
+}
+for (const fg of document.querySelectorAll('figure.cutaway:not([data-bound])')) {
+  fg.dataset.bound = '1';
+  REG.figs.push({ fg, host: fg.querySelector('.cutaway-host'), poster: fg.querySelector('.cutaway-poster'), cap: fg.querySelector('.cutaway-cap'), note: fg.querySelector('.cutaway-note'), fig: null, el: null, state: 'poster', near: false });
+}
+if (!REG.bound) {
+  REG.bound = true;
+  if ('IntersectionObserver' in window) {
+    REG.io = new IntersectionObserver(es => { for (const e of es) { const x = REG.figs.find(f => f.fg === e.target); if (x) x.near = e.isIntersecting; } choose(); }, { rootMargin: '400px' });
+    let tick = false; window.addEventListener('scroll', () => { if (tick || REG.figs.length < 2) return; tick = true; requestAnimationFrame(() => { tick = false; choose(); }); }, { passive: true });
+  }
+}
+for (const x of REG.figs) { if (REG.io && !x.observed) { x.observed = true; REG.io.observe(x.fg); } else if (!REG.io && x.state === 'poster') mount(x); }
+</script>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js?v=58"></script>
+<script src="assets/i18n-text.js?v=94"></script>
+<script src="assets/content.js?v=102"></script>
+<script src="assets/usim.js"></script>
+<script src="assets/site.js?v=96"></script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+{
+ "about": "Figure words for this block, copied at build time from docs/nora2-ai/cutaway/defs-hn-cut-115-inferior-alveolar.json. Illustrative. Draft awaiting review. This is software output, not clinical validation.",
+ "source": "docs/nora2-ai/cutaway/defs-hn-cut-115-inferior-alveolar.json",
+ "source_sha256_16": "3ca30d0b152e7cfc",
+ "blocks": [
+  {
+   "id": "hn-cut-115-inferior-alveolar",
+   "page": "mandibular-nerve.html",
+   "block": "Inferior alveolar nerve block",
+   "population": "adult",
+   "variant": "The ramus cut across at the level of the mandibular foramen; needle from inside the mouth to the inner side of the ramus above the mandibular foramen.",
+   "show_first": false,
+   "buildable": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
+   "box": {
+    "where": "A slab of the right side of the face cut straight across the ramus of the mandible at the level of the mandibular foramen, running 14 mm down the ramus and 44 mm deep, to the inner side of the medial pterygoid.",
+    "style": "box",
+    "why": "The teaching point is where the nerve enters the bone: the inferior alveolar nerve comes down on the inner side of the ramus and enters the mandibular foramen; the lingual nerve lies in front of it and on its inner side; the needle comes to the inner side of the ramus just above the foramen."
+   },
+   "layers": [
+    {
+     "number": 1,
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "skin_hn",
+     "show": "label",
+     "note": "surface real (adult head model); thickness drawn, illustrative",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 2,
+     "name": "Subcutaneous tissue",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": null,
+     "show": "label",
+     "note": "drawn between the skin and the first real structure; illustrative thickness",
+     "src": [
+      "D115"
+     ]
+    },
+    {
+     "number": 3,
+     "name": "Parotid gland",
+     "kind": "gland",
+     "in_data": true,
+     "data_name": "parotid_gland_r",
+     "show": "label",
+     "note": "real geometry",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 4,
+     "name": "Masseter",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "masseter_superficial masseter_deep",
+     "show": "label",
+     "note": "real geometry",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 5,
+     "name": "Bone",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "mandible",
+     "show": "label",
+     "note": "real geometry; the mandibular canal is a tunnel of the model's mandible (wall 1.1 to 1.3 mm from the nerve line at the cut); the inside of the cut bone is drawn, illustrative",
+     "src": [
+      "MODEL",
+      "D21"
+     ]
+    },
+    {
+     "number": 6,
+     "name": "Ramus above the cut",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "mandible_above_the_cut",
+     "show": "key",
+     "note": "the same real mandible above the cut face, shown as glass so that the mouth of the mandibular foramen is seen",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 7,
+     "name": "Medial pterygoid",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "medial_pterygoid",
+     "show": "label",
+     "note": "real geometry (coarse source mesh, thinner than in life)",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 8,
+     "name": "Sphenomandibular ligament",
+     "kind": "ligament",
+     "in_data": true,
+     "data_name": "sphenomandibular_ligament_r",
+     "show": "label",
+     "note": "real geometry; it ends above the cut",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 9,
+     "name": "Arteries",
+     "kind": "artery",
+     "in_data": true,
+     "data_name": null,
+     "show": "label",
+     "note": "tubes on the source centre lines at the source radius",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 10,
+     "name": "Veins",
+     "kind": "vein",
+     "in_data": true,
+     "data_name": null,
+     "show": "key",
+     "note": "tubes on the source centre lines at the source radius",
+     "src": [
+      "MODEL"
+     ]
+    },
+    {
+     "number": 11,
+     "name": "Nerves",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": null,
+     "show": "label",
+     "note": "tubes on the source centre lines; calibre drawn, illustrative",
+     "src": [
+      "D3",
+      "D4",
+      "D21"
+     ]
+    },
+    {
+     "number": 12,
+     "name": "Deep tissue of the face",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": null,
+     "show": "key",
+     "note": "drawn matrix round the real parts: here the loose tissue of the pterygomandibular space. Not a named structure",
+     "src": [
+      "D115"
+     ]
+    },
+    {
+     "name": "Ramus of the mandible",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "mandible",
+     "show": "label",
+     "note": "the cut ramus; a label point on the real bone",
+     "src": [
+      "MODEL"
+     ]
+    }
+   ],
+   "target": {
+    "name": "Inferior alveolar nerve at the mandibular foramen",
+    "where": "on the inner side of the ramus, near the middle of the ramus front to back, at the mandibular foramen",
+    "src": [
+     "D21",
+     "D22",
+     "D23"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle: from inside the mouth to the inner side of the ramus above the foramen",
+     "role": "block",
+     "approach": "landmark, from inside the mouth",
+     "from": "the front, along the inner side of the ramus",
+     "through": [],
+     "endpoint": "Beside the inner surface of the ramus just above the mandibular foramen, in front of the nerve.",
+     "src": [
+      "D115",
+      "D21",
+      "D49"
+     ],
+     "note": "The needle passes lateral to the lingual nerve."
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic in the pterygomandibular space, round the inferior alveolar nerve",
+     "plane": "between the inner surface of the ramus and the medial pterygoid, round the nerve above the mandibular foramen. Extent illustrative.",
+     "needle": "Needle: from inside the mouth to the inner side of the ramus above the foramen",
+     "src": [
+      "D115",
+      "D10"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Lingual nerve",
+     "where": "on the inner side of the inferior alveolar nerve; in simulated injections most needles passed lateral to it and a few touched or entered it",
+     "src": [
+      "D49"
+     ]
+    }
+   ],
+   "not_stated": [
+    "Boundaries of the pterygomandibular space",
+    "Soft-tissue thickness over the inner side of the ramus",
+    "Diameter of the main mandibular canal"
+   ],
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Parotid gland",
+     "Masseter",
+     "Ramus of the mandible",
+     "Inferior alveolar nerve, in the mandibular canal",
+     "Inferior alveolar nerve",
+     "Lingual nerve",
+     "Nerve to mylohyoid",
+     "Inferior alveolar artery",
+     "Medial pterygoid",
+     "External carotid artery",
+     "Needle: from inside the mouth to the inner side of the ramus above the foramen",
+     "Local anaesthetic"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Ramus of the mandible",
+     "Inferior alveolar nerve, in the mandibular canal",
+     "Lingual nerve",
+     "Medial pterygoid",
+     "Needle: from inside the mouth to the inner side of the ramus above the foramen",
+     "Local anaesthetic"
+    ],
+    "key_only": [
+     "Posterior division of V3",
+     "Buccal nerve",
+     "Branches of the facial nerve",
+     "Maxillary artery",
+     "Retromandibular vein",
+     "Facial artery",
+     "Facial vein",
+     "Parotid duct",
+     "Temporalis",
+     "Buccinator",
+     "Mandible",
+     "Deep tissue of the face",
+     "Sphenomandibular ligament",
+     "Ramus above the cut (glass)"
+    ]
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the cheek over the ramus of the mandible.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Subcutaneous tissue.",
+     "cite": [
+      "D115"
+     ]
+    },
+    {
+     "n": 3,
+     "adds": "Parotid gland",
+     "caption": "The parotid gland lies over the back of the ramus.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Masseter",
+     "caption": "Masseter covers the outer side of the ramus.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Bone",
+     "caption": "The ramus is cut across just below the mouth of the mandibular foramen. The foramen lies near the middle of the ramus front to back, on its inner side. Above the cut the ramus is shown as glass.",
+     "cite": [
+      "D21",
+      "D22"
+     ]
+    },
+    {
+     "adds": "Ramus above the cut",
+     "caption": "The ramus above the cut, as glass: the nerve reaches the bone behind it.",
+     "cite": [
+      "MODEL",
+      "D21"
+     ],
+     "n": 6
+    },
+    {
+     "n": 7,
+     "adds": "Medial pterygoid",
+     "caption": "The medial pterygoid lies on the inner side. The space between it and the ramus is the pterygomandibular space.",
+     "cite": [
+      "D115",
+      "D10"
+     ]
+    },
+    {
+     "n": 8,
+     "adds": "Sphenomandibular ligament",
+     "caption": "The sphenomandibular ligament lies on the inner side of the ramus, above the foramen. It is shown as glass.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Arteries",
+     "caption": "The inferior alveolar artery runs down to the foramen with the nerve. The external carotid artery lies behind the ramus.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Veins",
+     "caption": "Veins behind the ramus, in the parotid gland.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Nerves",
+     "caption": "The inferior alveolar nerve comes down on the inner side of the ramus, gives the nerve to mylohyoid and enters the mandibular foramen. Inside the bone it runs in the mandibular canal. The lingual nerve lies in front of it and on its inner side.",
+     "cite": [
+      "D3",
+      "D21",
+      "D50",
+      "D25"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Deep tissue of the face",
+     "caption": "Loose tissue fills the pterygomandibular space round the nerves.",
+     "cite": [
+      "D115"
+     ]
+    },
+    {
+     "adds": "Needle at its endpoint",
+     "caption": "The needle comes from inside the mouth, along the inner side of the ramus. It passes lateral to the lingual nerve and stops beside the bone just above the foramen.",
+     "cite": [
+      "D115",
+      "D21",
+      "D49"
+     ],
+     "n": 13
+    },
+    {
+     "adds": "Local anaesthetic",
+     "caption": "Local anaesthetic in the pterygomandibular space, round the inferior alveolar nerve before it enters the bone. Spread shown is illustrative.",
+     "cite": [
+      "D115",
+      "D10"
+     ],
+     "n": 14
+    },
+    {
+     "n": 15,
+     "adds": "Whole block, free turning",
+     "caption": "Turn the block. Above the cut the nerve lies outside the bone, with the needle beside it. Below the cut it runs inside the mandibular canal.",
+     "cite": [
+      "D21",
+      "D25"
+     ]
+    }
+   ],
+   "key": [
+    "Solid: real geometry of the adult head and neck model, cut by the block.",
+    "Glass: the ramus above the cut face and the sphenomandibular ligament.",
+    "The mandibular canal is a tunnel of the mandible; the nerve tube fills it.",
+    "Drawn, illustrative: skin thickness, subcutaneous tissue, and the deep tissue of the face (the loose tissue round the real parts).",
+    "Nerves: tubes on the source centre lines; calibre and surface drawn. The nerves and the inferior alveolar artery run on above the cut face.",
+    "Vessels are tubes at the source radius: arteries red, veins blue.",
+    "Inside of cut bone illustrative.",
+    "Fibre lines illustrative."
+   ],
+   "orientation": {
+    "side": "Right side of the face",
+    "faces": {
+     "u_plus": "Posterior (towards the parotid gland)",
+     "u_minus": "Anterior (towards the mouth)",
+     "v_plus": "Caudal (down the ramus)",
+     "v_minus": "Cranial (towards the mandibular notch)",
+     "w_plus": "Skin",
+     "w_minus": "Deep (towards the pharynx)"
+    },
+    "opening_view": "Three-quarter, from above and in front: skin on top, the cut across the ramus in front."
+   },
+   "real_vs_drawn": {
+    "real": [
+     "skin surface",
+     "parotid gland",
+     "masseter",
+     "ramus of the mandible with its canal",
+     "medial pterygoid",
+     "sphenomandibular ligament",
+     "centre lines of the nerves, arteries and veins"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous tissue",
+     "deep tissue of the face",
+     "calibre and surface of the nerves",
+     "inside of cut bone and muscle"
+    ],
+    "left_out": [
+     "oral mucosa",
+     "probe",
+     "pterygoid venous plexus",
+     "pterygomandibular raphe",
+     "superior constrictor",
+     "lingula as a named point",
+     "teeth"
+    ]
+   },
+   "lead": "A block of tissue cut across the ramus of the jaw at the mandibular foramen, enlarged, with the needle of the block from inside the mouth. Drag the block to turn it; select it first to zoom.",
+   "layer_states": {
+    "ramus_above": "ghost",
+    "ligaments": "ghost"
+   }
+  }
+ ],
+ "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
+ "written": "2026-12-22",
+ "source_ids": {
+  "D3": "Isolan, Rowe and Al-Mefty 2007, Skull Base 17:285-302",
+  "D4": "Kadrie and others 2025, Laryngoscope Investig Otolaryngol",
+  "D10": "Kumita and others 2022, J Anesth 36:46-51",
+  "D65": "Martinus and others 2024, BMC Oral Health 24:1041",
+  "PAGE": "the NORA² mandibular nerve block page",
+  "D115": "published anatomy of the mandibular nerve and its branches (the sources follow)",
+  "D21": "Ahn and others 2020, Imaging Sci Dent 50:125-32",
+  "D22": "Zhou and others 2017, Maxillofac Plast Reconstr Surg",
+  "D23": "Wongsirichat and others, cone-beam CT of the lingula and mandibular foramen",
+  "D25": "Ozturk, Potluri and Vieira 2012, Oral Surg Oral Med Oral Pathol Oral Radiol 113:453-8",
+  "D49": "Morris and others 2010, J Oral Maxillofac Surg 68:2833-6",
+  "D50": "Iwanaga and others 2019, Anat Sci Int 94:266-8",
+  "MODEL": "the adult head and neck model of the site (Z-Anatomy on BodyParts3D), cut by this block"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP).",
+ "draft_note": "Draft awaiting review.",
+ "written_by": "docs/nora2-ai/cutaway/build_hn_cut_114_mandibular.py"
+}
