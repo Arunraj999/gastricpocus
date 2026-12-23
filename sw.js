@@ -1,6 +1,6 @@
 /* NORA² offline support. Change the version number whenever you upload new files,
    so phones that installed the app pick up the update. */
-var VERSION = "nora2-v130";
+var VERSION = "nora2-v131";
 var CORE = ["index.html", "blocks.html", "surgery.html", "interscalene.html", "superior-trunk.html", "suprascapular.html", "supraclavicular.html", "retroclavicular.html", "costoclavicular.html", "phrenic-sparing.html", "dose.html", "breast-blocks.html", "audit.html", "audit-tools.html", "pocus.html", "pocus-gastric.html", "gastric-calculator.html", "gastric-summary.html", "assets/gastricview.js", "gastric-quiz.html", "gastric-videos.html", "gastric-populations.html", "gastric-adult.html", "gastric-paediatric.html", "gastric-pregnancy.html", "gastric-publications.html", "gastric-research.html", "gastric-evidence.html", "pocus-airway.html", "airway-adult.html", "airway-paediatric.html", "airway-special.html", "airway-evidence.html", "airway-publications.html", "airway-research.html", "airway-videos.html", "gastric-references.html", "airway-references.html", "references-regional.html", "practice.html", "last.html", "complications.html", "proms-prems.html", "medico-legal.html", "videos.html", "cadaver-lab.html", "meetings.html", "research.html", "blog.html", "about.html", "ultrasound-physics.html", "knobology.html", "needling.html", "anatomy-3d.html", "resources.html", "emergency.html", "anticoagulation.html", "societies.html", "prospect.html", "leaflets.html", "awake.html", "publications.html",
   "assets/site.css", "assets/site.js", "assets/content.js", "assets/usim.js", "assets/i18n.js", "assets/i18n-text.js", "media/figures/body.webp", "media/hero-science-v4.webp", "media/brand/logo-mark.webp", "icons/icon.svg", "icons/icon-192.png", "manifest.webmanifest"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
@@ -16,5 +16,5 @@ self.addEventListener("fetch", function (e) {
   e.respondWith(fetch(e.request).then(function (r) {
     if (r && r.ok && new URL(e.request.url).origin === location.origin) { var copy = r.clone(); caches.open(VERSION).then(function (c) { c.put(e.request, copy); }); }
     return r;
-  }).catch(function () { return caches.match(e.request).then(function (m) { return m || caches.match("index.html"); }); }));
+  }).catch(function () { return caches.match(e.request).then(function (m) { return m || (e.request.mode === "navigate" ? caches.match("index.html") : Response.error()); }); }));
 });

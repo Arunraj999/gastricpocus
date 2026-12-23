@@ -1,0 +1,47 @@
+/* NORA² Clinical Evidence Maturity Classification (provisional v0.1). Text + icon + colour, never colour alone. */
+.mt-badge{display:inline-flex;align-items:center;gap:9px;padding:5px 13px 5px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:#071534;color:#fff;font-size:.84rem;font-weight:700;line-height:1.3;text-align:left;letter-spacing:0;text-transform:none}
+/* glossy sphere; the words beside it always carry the meaning */
+.mt-dot{--c:#9AA6BC;--d:#4A556B;flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#071020;background:radial-gradient(circle at 32% 26%,#fff 0 8%,rgba(255,255,255,.5) 14%,transparent 30%),radial-gradient(circle at 40% 34%,var(--c) 58%,var(--d) 100%);box-shadow:inset -1px -2px 3px rgba(0,0,0,.28),0 2px 5px rgba(0,0,0,.55);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mt-established .mt-dot{--c:#1FE05A;--d:#078A32}
+.mt-evolving .mt-dot{--c:#3FA2FF;--d:#0B4DB8}
+.mt-early_clinical .mt-dot{--c:#FFB01F;--d:#C26A00}
+.mt-trial_only .mt-dot{--c:#C4702E;--d:#6E370F;color:#fff}
+.mt-preclinical .mt-dot{--c:#B4BECF;--d:#5A667D}
+.mt-use_unsupported .mt-dot{--c:#FF4B3E;--d:#9C120A}
+.mt-badge.mt-mixed{flex-wrap:wrap;border-radius:18px}
+.mt-sep{opacity:.7}
+.mt-awaiting_assessment .mt-dot{background:none;box-shadow:none;border:2px dashed #C6D2EC}
+.mt-key{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.mt-head{margin:16px 0 0;padding:14px 16px;border:1px solid var(--hair);border-radius:14px;background:rgba(8,21,48,.6);color:#EEF3FF;font-size:.95rem}
+.mt-head p{margin:8px 0 0;max-width:72ch}
+.mt-head a,.mt-panel a{color:#9DBBFF}
+.mt-k{font-size:.8rem;font-weight:700;color:#7FE3D8;margin-right:8px}
+.mt-panel{margin-top:10px}
+.mt-panel>summary,.mt-row>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-weight:700;padding:6px 0;list-style-position:inside}
+.mt-panel>summary::before,.mt-row>summary::before{content:"+";font-weight:800;color:#7FE3D8;width:1em}
+.mt-panel[open]>summary::before,.mt-row[open]>summary::before{content:"\2212"}
+.mt-panel summary::-webkit-details-marker{display:none}
+.mt-row{border-top:1px solid var(--hair);padding:4px 0}
+.mt-row>summary span.mt-use{flex:1 1 240px}
+.mt-row dl{margin:4px 0 12px;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 16px}
+.mt-row dt{font-weight:700;color:#B4C3E4}.mt-row dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.mt-row ul{margin:0;padding-left:18px}
+.mt-neg{border-left:4px solid #FF8A7D;padding:6px 12px;margin:8px 0;font-weight:700}
+.mt-over{color:#FFD05A;font-weight:700}
+.mt-review{background:#FFD05A;color:#1A1400;font-weight:700;padding:10px 16px;text-align:center}
+.blockrow .mt-badge{margin-top:8px;font-size:.76rem}
+.mt-sub{margin:-2px 0 10px 14px;font-size:.88rem;color:#D3DEF6}.mt-sub summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.mt-sub summary::before{content:"+";font-weight:800;color:#7FE3D8;width:1.2em}.mt-sub[open] summary::before{content:"\2212"}.mt-sub summary::-webkit-details-marker{display:none}
+.mt-sub table,.mt-table{width:100%;border-collapse:collapse}.mt-sub td,.mt-sub th{padding:6px 8px;text-align:left;vertical-align:top}
+.mt-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 14px}
+.mt-filters label{min-width:0;display:grid;gap:4px;font-size:.82rem;font-weight:700;color:#D3DEF6}
+.mt-filters select{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:600;padding:8px 10px;border-radius:10px;border:1.5px solid rgba(255,255,255,.24);background:#0C2460;color:#fff;max-width:100%}
+.mt-filters select:focus-visible{outline:3px solid var(--nerve);outline-offset:2px}
+.mt-note{font-size:.88rem;color:var(--mute);margin:0 0 12px}
+@media (max-width:560px){.mt-row dl{grid-template-columns:1fr;gap:2px}.mt-row dd{margin-bottom:8px}}
+@media print{
+  .mt-badge,.mt-head{background:#fff!important;color:#000!important;border-color:#000!important}
+  .mt-head *,.mt-row dt,.mt-k{color:#000!important}
+  .mt-panel::details-content,.mt-row::details-content{content-visibility:visible!important;display:block!important;height:auto!important}
+  .mt-filters{display:none}
+}
