@@ -254,6 +254,7 @@ window.NORA = {
     { name: "Neuraxial ultrasound", region: "axial", page: "" },
     /* Head and neck: one row per entry of his head-to-toe inventory, chapter 1 (1.01 to 1.29, 19 Dec 2026), in his order.
        page = the live page that teaches it (its own page, or a section of a wider page). "" = named only, or not yet on the site. */
+    { name: "Head and neck anatomy: introduction (skull, foramina and nerves in 3D)", region: "head", page: "head-neck-anatomy.html", also: "introduction relevant anatomy skull foramina trigeminal ganglion V1 V2 V3 ophthalmic maxillary mandibular nerve exits" },
     { name: "Scalp block", region: "head", page: "scalp-block.html", also: "craniotomy awake craniotomy pin head supraorbital supratrochlear zygomaticotemporal auriculotemporal great auricular lesser occipital greater occipital" },
     { name: "Supraorbital nerve block", region: "head", page: "supraorbital-supratrochlear.html", also: "V1 forehead scalp block craniotomy" },
     { name: "Supratrochlear nerve block", region: "head", page: "supraorbital-supratrochlear.html", also: "V1 medial forehead scalp block" },
