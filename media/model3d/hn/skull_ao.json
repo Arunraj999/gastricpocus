@@ -1,0 +1,133 @@
+{
+ "format": "nora2-hn-ao/1",
+ "of": "skull.bin",
+ "note": "one byte per vertex in the pack's mesh and vertex order; shading only, no geometry changed",
+ "rays": 40,
+ "lengths_mm": [
+  18,
+  70
+ ],
+ "meshes": [
+  {
+   "id": "frontal_bone",
+   "offset": 0,
+   "count": 3902
+  },
+  {
+   "id": "parietal_bone_r",
+   "offset": 3902,
+   "count": 3386
+  },
+  {
+   "id": "parietal_bone_l",
+   "offset": 7288,
+   "count": 3443
+  },
+  {
+   "id": "occipital_bone",
+   "offset": 10731,
+   "count": 3753
+  },
+  {
+   "id": "temporal_bone_r",
+   "offset": 14484,
+   "count": 7051
+  },
+  {
+   "id": "temporal_bone_l",
+   "offset": 21535,
+   "count": 7051
+  },
+  {
+   "id": "sphenoid_bone",
+   "offset": 28586,
+   "count": 3648
+  },
+  {
+   "id": "ethmoid_bone",
+   "offset": 32234,
+   "count": 2108
+  },
+  {
+   "id": "maxilla_r",
+   "offset": 34342,
+   "count": 2399
+  },
+  {
+   "id": "maxilla_l",
+   "offset": 36741,
+   "count": 2399
+  },
+  {
+   "id": "zygomatic_bone_r",
+   "offset": 39140,
+   "count": 666
+  },
+  {
+   "id": "zygomatic_bone_l",
+   "offset": 39806,
+   "count": 666
+  },
+  {
+   "id": "nasal_bone_r",
+   "offset": 40472,
+   "count": 148
+  },
+  {
+   "id": "nasal_bone_l",
+   "offset": 40620,
+   "count": 148
+  },
+  {
+   "id": "lacrimal_bone_r",
+   "offset": 40768,
+   "count": 296
+  },
+  {
+   "id": "lacrimal_bone_l",
+   "offset": 41064,
+   "count": 296
+  },
+  {
+   "id": "palatine_bone_r",
+   "offset": 41360,
+   "count": 732
+  },
+  {
+   "id": "palatine_bone_l",
+   "offset": 42092,
+   "count": 732
+  },
+  {
+   "id": "vomer",
+   "offset": 42824,
+   "count": 513
+  },
+  {
+   "id": "inferior_nasal_concha_bone_r",
+   "offset": 43337,
+   "count": 238
+  },
+  {
+   "id": "inferior_nasal_concha_bone_l",
+   "offset": 43575,
+   "count": 238
+  },
+  {
+   "id": "mandible",
+   "offset": 43813,
+   "count": 9388
+  },
+  {
+   "id": "teeth_upper",
+   "offset": 53201,
+   "count": 11578
+  },
+  {
+   "id": "teeth_lower",
+   "offset": 64779,
+   "count": 11922
+  }
+ ],
+ "bytes": 76701
+}

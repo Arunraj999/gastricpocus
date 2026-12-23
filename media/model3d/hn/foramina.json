@@ -1,0 +1,625 @@
+{
+ "format": "nora2-hn-foramina/1",
+ "side": "right",
+ "frame": "site model frame, mm",
+ "statement": "Positions measured on the stored source meshes and paths by software; not anatomically or clinically validated. What passes through each opening comes from the verified dossiers.",
+ "mirror_x": -0.6,
+ "openings": [
+  {
+   "id": "supraorbital_notch",
+   "name": "Supra-orbital notch (or foramen)",
+   "bone": "frontal_bone",
+   "p": [
+    -27.91,
+    -175.56,
+    1551.88
+   ],
+   "ax": [
+    0.0,
+    -0.33,
+    -0.944
+   ],
+   "r": 2.0,
+   "depth": 3.0,
+   "cut": true,
+   "kind": "notch",
+   "view": "front",
+   "measured": "mark: the point of the supra-orbital margin nearest the BodyParts3D 4.0 supra-orbital nerve path (the frontal bone mesh has no cut notch or foramen: see checks.supraorbital). Position is that of the nerve crossing, not of a bony notch",
+   "mesh": "no notch or foramen cut in the source frontal bone"
+  },
+  {
+   "id": "frontal_notch",
+   "name": "Frontal (supratrochlear) notch",
+   "bone": "frontal_bone",
+   "p": [
+    -18.33,
+    -174.15,
+    1546.97
+   ],
+   "ax": [
+    0.0,
+    -0.33,
+    -0.944
+   ],
+   "r": 1.3,
+   "depth": 2.2,
+   "cut": true,
+   "kind": "notch",
+   "view": "front",
+   "measured": "mark: point of the supra-orbital margin nearest the source supratrochlear nerve path (landmarks.json, checks.supraorbital.supratrochlear_crossing)",
+   "mesh": "none in the source mesh"
+  },
+  {
+   "id": "infraorbital_foramen",
+   "name": "Infra-orbital foramen",
+   "bone": "maxilla_r",
+   "p": [
+    -27.98,
+    -166.29,
+    1502.84
+   ],
+   "ax": [
+    0.156,
+    -0.963,
+    -0.22
+   ],
+   "r": 1.9,
+   "depth": 7.0,
+   "cut": true,
+   "kind": "foramen",
+   "view": "front",
+   "measured": "mark: pit rule on the front of the right maxilla, on an 18 mm patch centred where the source infra-orbital artery path leaves the bone (rays along the inward surface normal); the pit nearest that point; point = nearest bone surface point to the pit centre",
+   "mesh": "pit 1.6 mm deep"
+  },
+  {
+   "id": "mental_foramen",
+   "name": "Mental foramen",
+   "bone": "mandible",
+   "p": [
+    -22.1,
+    -163.49,
+    1448.79
+   ],
+   "ax": [
+    -0.62,
+    0.55,
+    0.56
+   ],
+   "r": 1.5,
+   "depth": 4.8,
+   "cut": true,
+   "kind": "foramen",
+   "view": "front",
+   "measured": "mark: the mental nerve path crosses the outer face of the right body of the mandible; pit rule (rays along the inward surface normal, 14 mm patch, 0.3 mm grid, depth over 1.0 mm) centred on that crossing; point = nearest bone surface point to the centre of the pit nearest the crossing",
+   "mesh": "pit 1.0 to 2.0 mm deep"
+  },
+  {
+   "id": "foramen_ovale",
+   "name": "Foramen ovale",
+   "bone": "sphenoid_bone",
+   "p": [
+    -23.2,
+    -112.0,
+    1513.4
+   ],
+   "ax": [
+    0.0,
+    0.522,
+    0.853
+   ],
+   "r": 3.0,
+   "depth": 4.0,
+   "cut": false,
+   "kind": "foramen",
+   "view": "base",
+   "measured": "section: centre line of the passage measured on the mesh, (-23.2,-108.8,1519.0) at its upper mouth to (-23.2,-112.5,1512.5) below its lower mouth; axis along it; centre placed on that line at the lower mouth (the opening is seen from below). Landmark centre of the opening seen vertically: [-23.66, -110.92, 1513.45]",
+   "mesh": "true opening, 6.0 x 3.5 mm; the passage runs obliquely, down and forwards, about 6 mm long, lumen radius 2.4 to 3.5 mm"
+  },
+  {
+   "id": "foramen_spinosum",
+   "name": "Foramen spinosum",
+   "bone": "sphenoid_bone",
+   "p": [
+    -28.4,
+    -106.2,
+    1511.48
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "r": 1.2,
+   "depth": 6.2,
+   "cut": true,
+   "kind": "foramen",
+   "view": "base",
+   "measured": "section: vertical line through (-28.4,-106.2); it meets the floor of the middle fossa at +5.18 mm and the tip of the sphenoid spine at -5.18 mm from the centre; centre mid-way, depth = half that span + 1 mm. (Before 22 Dec 2026: narrowest point of the stored middle meningeal artery path, oblique axis, lower ring only.)",
+   "mesh": "a vertical passage 1 to 1.5 mm wide is modelled from the fossa floor (closed by a bridge of bone 0.9 mm thick at z 1515.8 to 1516.7) down to z 1511, where it opens in front of the sphenoid spine; the tip of the spine (z 1506.3 to 1508.0) overhangs that opening, so the cut also notches the tip of the spine"
+  },
+  {
+   "id": "foramen_rotundum",
+   "name": "Foramen rotundum",
+   "bone": "sphenoid_bone",
+   "p": [
+    -16.9,
+    -122.5,
+    1527.8
+   ],
+   "ax": [
+    0.054,
+    -0.997,
+    0.054
+   ],
+   "r": 1.7,
+   "depth": 6.5,
+   "cut": true,
+   "kind": "foramen",
+   "view": "inside",
+   "measured": "section: centre line of the canal measured on the mesh, from its cranial (back) mouth (-16.9,-122.5,1527.8) to its front mouth in the pterygopalatine fossa (-16.6,-128.0,1528.1); axis along it; centre at the cranial mouth (the opening is seen from inside the skull). The stored maxillary nerve passes through it",
+   "mesh": "canal modelled: walled for 5.5 mm (y -128.0 to -122.5), narrower than the tabled radius; its roof ends obliquely behind, from (-18,-121) to (-14,-117). The cut trims the canal to the tabled radius along its whole length"
+  },
+  {
+   "id": "mandibular_foramen",
+   "name": "Mandibular foramen",
+   "bone": "mandible",
+   "p": [
+    -36.77,
+    -119.11,
+    1478.5
+   ],
+   "ax": [
+    0.249,
+    0.449,
+    0.858
+   ],
+   "r": 2.2,
+   "depth": 3.0,
+   "cut": true,
+   "kind": "foramen",
+   "view": "medial",
+   "measured": "scan: Inferior alveolar nerve, upper end of the 51.5 mm run inside the mandible ([-35.9, -119.6, 1478.5]); axis along the first part of the canal, moved 1.0 mm sideways ([-0.87, 0.49, -0.0]) so that the ring lies on the rim of the mouth (-1.13 mm along the axis) and not 5.5 mm down the canal",
+   "mesh": "canal modelled inside the mandible (radius 0.7 to 1.0 mm); the cut widens its mouth"
+  },
+  {
+   "id": "stylomastoid_foramen",
+   "name": "Stylomastoid foramen",
+   "bone": "temporal_bone_r",
+   "p": [
+    -45.6,
+    -87.1,
+    1507.1
+   ],
+   "ax": [
+    0.0,
+    0.1,
+    0.995
+   ],
+   "r": 1.4,
+   "depth": 6.0,
+   "cut": true,
+   "kind": "foramen",
+   "view": "base",
+   "measured": "scan: Facial nerve, lower end of its last run in the temporal bone",
+   "mesh": "path runs through solid bone"
+  },
+  {
+   "id": "carotid_canal",
+   "name": "Carotid canal",
+   "bone": "temporal_bone_r",
+   "p": [
+    -28.35,
+    -91.68,
+    1510.74
+   ],
+   "ax": [
+    0.288,
+    -0.576,
+    0.765
+   ],
+   "r": 3.0,
+   "depth": 3.6,
+   "cut": true,
+   "kind": "foramen",
+   "view": "base",
+   "measured": "section: the canal traced on the mesh from its external opening (-30.0,-91.8,1508.0), up, forwards and medially to (-27,-97,1513.5), then horizontally to the petrous apex (-17,-105.5,1512); axis along the first limb, moved 2.0 mm sideways so that the lower ring lies on the rim of the external opening; centre 2.5 mm up the canal. (Before 22 Dec 2026 the mark was the lower end of the stored internal carotid artery path, 7.4 mm from the opening, on solid bone.)",
+   "mesh": "canal modelled but narrow (lumen radius 1.3 to 1.7 mm); the cut widens its first 6 mm to the tabled radius. The stored internal carotid artery path does not follow the canal: it meets the bone 7.4 mm from the opening"
+  },
+  {
+   "id": "jugular_foramen",
+   "name": "Jugular foramen",
+   "bone": "temporal_bone_r",
+   "p": [
+    -29.5,
+    -86.8,
+    1504.8
+   ],
+   "ax": [
+    0.251,
+    0.782,
+    0.571
+   ],
+   "r": 4.5,
+   "depth": 4.0,
+   "cut": true,
+   "kind": "foramen",
+   "view": "base",
+   "measured": "section: centre line of the gap between the temporal and occipital bones traced on the mesh, (-28,-80,1508) inside the skull to (-30,-89,1502.5) below it; centre at its narrowest part, axis along it. (Before 22 Dec 2026: mean of the stored IX, X and XI paths, vertical axis, which the bone blocks from both sides.)",
+   "mesh": "true gap between the temporal and occipital bones, running down, forwards and slightly outwards; narrowest clearance 4.7 mm; the cut only trims what stands inside the tabled radius"
+  },
+  {
+   "id": "hypoglossal_canal",
+   "name": "Hypoglossal canal",
+   "bone": "occipital_bone",
+   "p": [
+    -11.09,
+    -86.73,
+    1503.39
+   ],
+   "ax": [
+    -0.203,
+    0.553,
+    -0.808
+   ],
+   "r": 1.8,
+   "depth": 10.6,
+   "cut": true,
+   "kind": "foramen",
+   "view": "base",
+   "measured": "scan: Hypoglossal nerve, first run in the occipital bone, narrowest point; depth = the two mouths on the axis (6.5 mm either side of the centre) + 1 mm, then 3 mm more because bone overhangs both rings",
+   "mesh": "the canal is modelled as a pocket closed by a thin plate of bone at each end (the stored nerve path crosses 1.5 to 2 mm of bone at each); the cut opens both ends"
+  },
+  {
+   "id": "greater_palatine_foramen",
+   "name": "Greater palatine foramen",
+   "bone": "palatine_bone_r",
+   "p": [
+    -15.7,
+    -140.6,
+    1487.23
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "r": 1.6,
+   "depth": 4.5,
+   "cut": true,
+   "kind": "foramen",
+   "view": "palate",
+   "measured": "pick: oral surface of the palate (z 1483.73) under the top of the greater palatine canal, which is the only part of the canal in the mesh (gap between maxilla and palatine bone at (-15.5,-140.5), z 1498 to 1506); 15.1 mm from the midline and 2.7 mm in front of the nearest point of the free posterior border of the hard palate (that border runs from (-13,-140) to (-14,-138); behind the mark the pyramidal process reaches y -136). Centre 3.5 mm above the oral surface. (Before 22 Dec 2026: lower end of the stored descending palatine artery, 8 mm inside the bone.)",
+   "mesh": "no canal or foramen below z 1498 in the source palatine bone; the cut makes the foramen"
+  },
+  {
+   "id": "optic_canal",
+   "name": "Optic canal",
+   "bone": "sphenoid_bone",
+   "p": [
+    -11.03,
+    -126.08,
+    1539.96
+   ],
+   "ax": [
+    -0.499,
+    -0.792,
+    -0.351
+   ],
+   "r": 2.4,
+   "depth": 5.0,
+   "cut": false,
+   "kind": "foramen",
+   "view": "inside",
+   "measured": "scan: Optic nerve, narrowest point of its run in the sphenoid",
+   "mesh": "true opening"
+  },
+  {
+   "id": "superior_orbital_fissure",
+   "name": "Superior orbital fissure",
+   "bone": "sphenoid_bone",
+   "p": [
+    -20.88,
+    -130.34,
+    1537.31
+   ],
+   "ax": [
+    -0.246,
+    -0.891,
+    0.383
+   ],
+   "r": 3.0,
+   "depth": 5.0,
+   "cut": false,
+   "kind": "fissure",
+   "view": "inside",
+   "measured": "scan: Ophthalmic nerve, narrowest point of its 6.5 mm run in the sphenoid",
+   "mesh": "true gap in the sphenoid"
+  },
+  {
+   "id": "anterior_ethmoidal_foramen",
+   "name": "Anterior ethmoidal foramen",
+   "bone": "frontal_bone",
+   "p": [
+    -11.97,
+    -150.32,
+    1534.66
+   ],
+   "ax": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "r": 0.8,
+   "depth": 4.0,
+   "cut": true,
+   "kind": "foramen",
+   "view": "orbit",
+   "measured": "scan: Anterior ethmoidal artery, where it first meets the frontal and ethmoid bones",
+   "mesh": "none"
+  },
+  {
+   "id": "posterior_ethmoidal_foramen",
+   "name": "Posterior ethmoidal foramen",
+   "bone": "ethmoid_bone",
+   "p": [
+    -12.37,
+    -140.74,
+    1531.97
+   ],
+   "ax": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "r": 0.7,
+   "depth": 4.0,
+   "cut": true,
+   "kind": "foramen",
+   "view": "orbit",
+   "measured": "scan: Posterior ethmoidal artery, narrowest point. The point lies at the frontoethmoidal suture, on the orbital plate of the ethmoid 1 mm below the edge of the frontal bone; the ring is therefore taken on the ethmoid (22 Dec 2026: on the frontal bone it fell 1.6 mm behind the wall)",
+   "mesh": "none"
+  },
+  {
+   "id": "internal_acoustic_meatus",
+   "name": "Internal acoustic meatus",
+   "bone": "temporal_bone_r",
+   "p": [
+    -30.98,
+    -87.8,
+    1518.64
+   ],
+   "ax": [
+    0.99,
+    0.14,
+    0.0
+   ],
+   "r": 2.5,
+   "depth": 4.2,
+   "cut": true,
+   "kind": "foramen",
+   "view": "inside",
+   "measured": "relief maps of the posterior face of the petrous bone: the only depression on it is a canal about 3.5 mm (front to back) x 2.5 mm (high) that runs straight outwards (laterally) for 6 to 7 mm from a mouth centred near [-27.7, -88.0, 1519.8]; axis along that canal, moved 1.4 mm sideways ([-0.1, 0.69, -1.21]) so that the ring lies on the rim of the mouth; centre 3.2 mm along the canal. (Before 22 Dec 2026: the point where the stored facial nerve path enters the bone, 9 mm away, on solid bone.)",
+   "mesh": "the meatus is modelled as a blind canal about 3.5 x 2.5 mm wide and 6 to 7 mm long, running outwards from the posterior face of the petrous bone; the cut widens it to the tabled radius. The stored facial nerve path does not enter it: it meets solid bone about 5 mm in front of and above the canal"
+  },
+  {
+   "id": "zygomaticofacial_foramen",
+   "name": "Zygomaticofacial foramen",
+   "bone": "zygomatic_bone_r",
+   "p": [
+    -48.62,
+    -156.51,
+    1513.3
+   ],
+   "ax": [
+    -0.85,
+    -0.52,
+    0.08
+   ],
+   "r": 0.5,
+   "depth": 0.5,
+   "cut": false,
+   "kind": "mark",
+   "view": "front",
+   "measured": "fit: the point of the facial surface of the zygomatic bone that best fits the three published distances; measured there: 4.2 mm from the infra-orbital margin, 28.1 mm from the frontozygomatic suture (-46.6,-161.9,1541.1), 21.5 mm from the zygomaticomaxillary suture on the orbital margin (-31.5,-167.2,1506.0); level with the lateral end of the inferior orbital fissure (z 1512 to 1514)",
+   "mesh": "no opening in the source zygomatic bone (a closed surface with no canal); the mark is placed by the published distances and no bone is cut"
+  },
+  {
+   "id": "zygomaticotemporal_foramen",
+   "name": "Zygomaticotemporal foramen",
+   "bone": "zygomatic_bone_r",
+   "p": [
+    -46.57,
+    -149.53,
+    1532.8
+   ],
+   "ax": [
+    -0.326,
+    0.934,
+    0.149
+   ],
+   "r": 0.5,
+   "depth": 0.5,
+   "cut": false,
+   "kind": "mark",
+   "view": "side",
+   "measured": "pick: temporal (back) surface of the frontal process of the zygomatic bone, 11.6 mm below the top of the bone, 7.7 mm behind the lateral orbital margin at that height",
+   "mesh": "no opening in the source zygomatic bone (a closed surface with no canal); the mark is placed by the published distances and no bone is cut"
+  },
+  {
+   "id": "zygomatico_orbital_foramen",
+   "name": "Zygomatico-orbital foramen",
+   "bone": "zygomatic_bone_r",
+   "p": [
+    -37.65,
+    -148.64,
+    1521.5
+   ],
+   "ax": [
+    0.681,
+    -0.674,
+    0.288
+   ],
+   "r": 0.5,
+   "depth": 0.5,
+   "cut": false,
+   "kind": "mark",
+   "view": "orbit",
+   "measured": "pick: orbital surface of the zygomatic bone on the lateral wall of the orbit, 10.9 mm from the lateral orbital margin (-46.1,-155.4,1522.1) and about 13 mm above the inferior margin; the constructed zygomatic nerve ends here",
+   "mesh": "no opening in the source zygomatic bone (a closed surface with no canal); the mark is placed by the published distances and no bone is cut"
+  },
+  {
+   "id": "posterior_superior_alveolar_foramina",
+   "name": "Posterior superior alveolar foramina",
+   "bone": "maxilla_r",
+   "p": [
+    -26.77,
+    -139.04,
+    1499.09
+   ],
+   "ax": [
+    -0.249,
+    0.948,
+    0.2
+   ],
+   "r": 0.6,
+   "depth": 0.5,
+   "cut": false,
+   "kind": "mark",
+   "view": "side",
+   "measured": "pick: the point on the back (infratemporal) surface of the maxilla where the constructed posterior superior alveolar nerve and the stored posterior superior alveolar artery enter the bone",
+   "mesh": "no opening in the source maxilla (a closed surface with no canal); the mark is placed by the published distances and no bone is cut"
+  },
+  {
+   "id": "lesser_palatine_foramen",
+   "name": "Lesser palatine foramen",
+   "bone": "palatine_bone_r",
+   "p": [
+    -17.5,
+    -137.2,
+    1483.38
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 0.6,
+   "depth": 0.5,
+   "cut": false,
+   "kind": "mark",
+   "view": "palate",
+   "measured": "pick: oral surface of the pyramidal process of the palatine bone, 3.4 mm behind and 1.8 mm lateral to the greater palatine foramen",
+   "mesh": "no opening in the source palatine bone; the mark is placed by the published description and no bone is cut"
+  },
+  {
+   "id": "inferior_orbital_fissure",
+   "name": "Inferior orbital fissure",
+   "bone": "maxilla_r",
+   "p": [
+    -27.0,
+    -141.3,
+    1518.8
+   ],
+   "ax": [
+    0.391,
+    -0.791,
+    0.471
+   ],
+   "r": 3.0,
+   "depth": 3.0,
+   "cut": false,
+   "kind": "fissure",
+   "view": "orbit",
+   "measured": "section: the gap between the greater wing of the sphenoid (and, further forward, the zygomatic bone) and the maxilla, from its back end (-20,-133,1526) to its front end (-35,-149,1512), about 26 mm; centre at mid-length between the nearest points of the two margins ((-29.7,-140.5,1522.4) and (-24.4,-142.1,1515.2)); axis at right angles to the length of the fissure and to the gap, from the infratemporal side up into the orbit",
+   "mesh": "true gap, 5 to 9 mm wide in the source meshes (wider than in life)"
+  },
+  {
+   "id": "sphenopalatine_foramen",
+   "name": "Sphenopalatine foramen",
+   "bone": "palatine_bone_r",
+   "p": [
+    -13.0,
+    -131.1,
+    1522.5
+   ],
+   "ax": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "r": 2.0,
+   "depth": 2.0,
+   "cut": false,
+   "kind": "foramen",
+   "view": "side",
+   "measured": "section: the upper gap in the medial wall of the pterygopalatine fossa: a slit 3.5 to 4 mm wide (y -133 to -129.5) that is open from z 1515 to z 1525.5 in the source meshes (taller than the published 6.1 mm), between the sphenoid above and behind and the palatine bone below and in front; centre in its upper part, level with the front opening of the pterygoid canal (z 1521.7) and 4.5 mm in front of it",
+   "mesh": "true gap in the medial wall of the fossa"
+  },
+  {
+   "id": "pterygoid_canal",
+   "name": "Opening of the pterygoid canal",
+   "bone": "sphenoid_bone",
+   "p": [
+    -14.5,
+    -126.6,
+    1521.7
+   ],
+   "ax": [
+    0.023,
+    -0.949,
+    0.314
+   ],
+   "r": 1.0,
+   "depth": 2.0,
+   "cut": false,
+   "kind": "foramen",
+   "view": "side",
+   "measured": "section: front opening of the canal traced on the mesh (walled channel about 2 mm across from (-14.7,-110.0,1516.4) to (-14.5,-126.6,1521.7), 17.3 mm; published length 14.0 +/- 3.35 mm); 6.4 mm below and 2.1 mm medial to the front mouth of foramen rotundum (published 5.8 +/- 1.9 and 8.5 +/- 1.9 mm: the horizontal distance is short in this skull); axis along the canal",
+   "mesh": "canal modelled in the sphenoid"
+  },
+  {
+   "id": "incisive_fossa",
+   "name": "Incisive fossa and canal",
+   "bone": "maxilla_r",
+   "p": [
+    -0.6,
+    -172.0,
+    1481.52
+   ],
+   "ax": [
+    0.0,
+    0.642,
+    -0.767
+   ],
+   "r": 1.5,
+   "depth": 0.5,
+   "cut": false,
+   "kind": "mark",
+   "view": "palate",
+   "measured": "pick: front of the hard palate in the midline, 4 mm behind the palatal side of the upper central incisors (y -176.0), where the mesh has a shallow midline groove about 1 mm deep",
+   "mesh": "no fossa or canal in the source maxillae (a midline groove about 1 mm deep only); the mark is placed by the published description and no bone is cut"
+  },
+  {
+   "id": "pterygomaxillary_fissure",
+   "name": "Pterygomaxillary fissure",
+   "bone": "maxilla_r",
+   "p": [
+    -21.3,
+    -135.1,
+    1516.8
+   ],
+   "ax": [
+    -0.866,
+    -0.45,
+    -0.217
+   ],
+   "r": 1.7,
+   "depth": 2.0,
+   "cut": false,
+   "kind": "fissure",
+   "view": "side",
+   "measured": "section: the lateral opening of the pterygopalatine fossa between the back of the maxilla and the front of the pterygoid process; nearest points of the two bones 5.1 to 5.3 mm apart at z 1511 to 1515 ((-20.5,-132.8,1511.2) and (-19.7,-137.9,1511.1)); open from z 1501 to z 1522, widest above; centre in its upper, wider part (z 1517); axis = the line of sight from the side through the fissure to the sphenopalatine foramen (the fossa is only 2 to 6 mm deep straight across, so a transverse axis meets the medial wall at once)",
+   "mesh": "true gap between the maxilla and the sphenoid"
+  }
+ ]
+}

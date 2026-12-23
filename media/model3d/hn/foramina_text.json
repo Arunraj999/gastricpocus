@@ -1,0 +1,1296 @@
+{
+ "format": "nora2-hn-foramina-text/2",
+ "note": "Plain-word lines for the skull figure; every line has a source resolved from the verified build specifications or the verified 22 Dec 2026 skull-figure sourcing. 'refs' support what passes through; 'size_refs' the size; 'bone_refs' the bone; 'position_refs' the position given on the page.",
+ "openings": {
+  "supraorbital_notch": {
+   "transmits": "Supra-orbital nerve and artery",
+   "size": "Notch about 5 mm wide",
+   "bone": "Frontal",
+   "basis": "dossier: build-spec-v1 opening entry",
+   "refs": [
+    {
+     "citation": "Nanayakkara D, Manawaratne R, Sampath H, Vadysinghe A, Peiris R. Supraorbital nerve exits: positional variations and localization relative to surgical landmarks. Anat Cell Biol 2018;51(1):19-24.",
+     "pmid": "29644106",
+     "doi": "10.5115/acb.2018.51.1.19",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 4"
+    },
+    {
+     "citation": "Berchtold V, Stofferin H, Moriggl B, Brenner E, Pauzenberger R, Konschake M. The supraorbital region revisited: an anatomic exploration of the neuro-vascular bundle with regard to frontal migraine headache. J Plast Reconstr Aesthet Surg 2017;70(9):1171-1180.",
+     "pmid": "28712884",
+     "doi": "10.1016/j.bjps.2017.06.015",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 13"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Ashwini LS, Mohandas Rao KG, Saran S, Somayaji SN. Morphological and morphometric analysis of supraorbital foramen and supraorbital notch: a study on dry human skulls. Oman Med J 2012;27(2):129-133.",
+     "pmid": "22496938",
+     "doi": "10.5001/omj.2012.27",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 5"
+    }
+   ],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "frontal_notch": {
+   "name": "Frontal (supratrochlear) notch",
+   "transmits": "Supratrochlear nerve",
+   "bone": "Frontal",
+   "basis": "dossier: build-spec-v1 opening entry",
+   "refs": [
+    {
+     "citation": "Domeshek LF et al. Anatomic characteristics of supraorbital and supratrochlear nerves relevant to their use in corneal neurotization. Eye (Lond) 2019;33(3):398-403.",
+     "pmid": "30262895",
+     "doi": "10.1038/s41433-018-0222-0",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 6"
+    },
+    {
+     "citation": "Kikuta S, Yalcin B, Iwanaga J, Watanabe K, Kusukawa J, Tubbs RS. The supraorbital and supratrochlear nerves for ipsilateral corneal neurotization: anatomical study. Anat Cell Biol 2020;53(1):2-7.",
+     "pmid": "32274242",
+     "doi": "10.5115/acb.19.147",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 7"
+    }
+   ],
+   "size_refs": [],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "infraorbital_foramen": {
+   "transmits": "Infra-orbital nerve and artery",
+   "size": "About 4 by 3 mm",
+   "bone": "Maxilla",
+   "basis": "dossier: build-spec-v2 opening entry",
+   "refs": [
+    {
+     "citation": "Hwang SH, Kim SW, Park CS, Kim SW, Cho JH, Kang JM. Morphometric analysis of the infraorbital groove, canal, and foramen on three-dimensional reconstruction of computed tomography scans. Surg Radiol Anat 2013;35(7):565-71.",
+     "pmid": "23404562",
+     "doi": "10.1007/s00276-013-1077-5",
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 27"
+    },
+    {
+     "citation": "Hu KS, Kwak HH, Song WC, et al. Branching patterns of the infraorbital nerve and topography within the infraorbital space. J Craniofac Surg 2006;17(6):1111-5.",
+     "pmid": "17119413",
+     "doi": "10.1097/01.scs.0000236436.97720.5f",
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 32"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Tezer M, Ozturk A, Gayretli O, Kale A, Balcioglu H, Sahinoglu K. Morphometric analysis of the infraorbital foramen and its localization relative to surgical landmarks. Minerva Stomatol 2014;63(10):333-40.",
+     "pmid": "25503092",
+     "doi": null,
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 29"
+    }
+   ],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "mental_foramen": {
+   "transmits": "Mental nerve and artery",
+   "size": "About 3 by 3 mm",
+   "bone": "Mandible",
+   "basis": "dossier: build-spec-v3 opening entry",
+   "refs": [
+    {
+     "citation": "von Arx T, Friedli M, Sendi P, Lozanoff S, Bornstein MM. Location and dimensions of the mental foramen: a radiographic analysis by using cone-beam computed tomography. J Endod 2013;39:1522-8.",
+     "pmid": "24238440",
+     "doi": "10.1016/j.joen.2013.07.033",
+     "where_read": "as read for the v3-mandibular-branches dossier",
+     "source": "build-spec-v3-mandibular-branches ref 29"
+    },
+    {
+     "citation": "Sankar DK, Bhanu SP, Susan PJ. Morphometrical and morphological study of mental foramen in dry dentulous mandibles of South Andhra population of India. Indian J Dent Res 2011;22:542-6.",
+     "pmid": "22124049",
+     "doi": "10.4103/0970-9290.90290",
+     "where_read": "as read for the v3-mandibular-branches dossier",
+     "source": "build-spec-v3-mandibular-branches ref 33"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "von Arx T, Friedli M, Sendi P, Lozanoff S, Bornstein MM. Location and dimensions of the mental foramen: a radiographic analysis by using cone-beam computed tomography. J Endod 2013;39:1522-8.",
+     "pmid": "24238440",
+     "doi": "10.1016/j.joen.2013.07.033",
+     "where_read": "as read for the v3-mandibular-branches dossier",
+     "source": "build-spec-v3-mandibular-branches ref 29"
+    }
+   ],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "superior_orbital_fissure": {
+   "transmits": "Frontal, lacrimal and nasociliary nerves (V1); oculomotor (III), trochlear (IV) and abducens (VI) nerves; ophthalmic veins",
+   "size": "About 16 by 8.5 mm in dry skulls (11 by 6 mm on CT); corner to corner about 17 and 21 mm",
+   "bone": "Sphenoid",
+   "basis": "dossier: build-spec-v1 opening entry",
+   "refs": [
+    {
+     "citation": "Natori Y, Rhoton AL. Microsurgical anatomy of the superior orbital fissure. Neurosurgery 1995;36(4):762-775.",
+     "pmid": "7596508",
+     "doi": "10.1227/00006123-199504000-00018",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 19"
+    },
+    {
+     "citation": "Govsa F, Kayalioglu G, Erturk M, Ozgur T. The superior orbital fissure and its contents. Surg Radiol Anat 1999;21(3):181-185.",
+     "pmid": "10431331",
+     "doi": "10.1007/BF01630898",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 20"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Govsa F, Kayalioglu G, Erturk M, Ozgur T. The superior orbital fissure and its contents. Surg Radiol Anat 1999;21(3):181-185.",
+     "pmid": "10431331",
+     "doi": "10.1007/BF01630898",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 20"
+    },
+    {
+     "citation": "Patel AK, Tripathi A, Kumar R, Patel RB. Anatomical and radiological study of superior orbital fissure. Maedica (Bucur) 2021;16(4):599-602.",
+     "pmid": "35261660",
+     "doi": "10.26574/maedica.2021.16.4.599",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 21"
+    }
+   ],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "optic_canal": {
+   "transmits": "Optic nerve (II) in its sheath, with the ophthalmic artery below it",
+   "size": "Canal about 12 mm long",
+   "bone": "Sphenoid",
+   "basis": "dossier: build-spec-v1 opening entry; contents from skull-figure-sourcing item OP-7",
+   "refs": [
+    {
+     "citation": "Demartini Z, Zanine SC. Microanatomic study of the optic canal. World Neurosurg. 2021;155:e792-e796.",
+     "pmid": "34506983",
+     "doi": "10.1016/j.wneu.2021.08.144",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-7"
+    },
+    {
+     "citation": "Slavin KV, Dujovny M, Soeira G, Ausman JI. Optic canal: microanatomic study. Skull Base Surg. 1994;4(3):136-44.",
+     "pmid": "17171163",
+     "doi": "10.1055/s-2008-1058965",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-7"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Demartini Z, Zanine SC. Microanatomic study of the optic canal. World Neurosurg. 2021;155:e792-e796.",
+     "pmid": "34506983",
+     "doi": "10.1016/j.wneu.2021.08.144",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-7"
+    }
+   ],
+   "bone_refs": [],
+   "position_refs": [
+    {
+     "citation": "Abed SF, Shams P, Shen S, Adds PJ, Uddin JM. A cadaveric study of ethmoidal foramina variation and its surgical significance in Caucasians. Br J Ophthalmol 2012;96(1):118-121.",
+     "pmid": "21427461",
+     "doi": "10.1136/bjo.2010.197319",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 28"
+    },
+    {
+     "citation": "Karakas P, Bozkir MG, Oguz O. Morphometric measurements from various reference points in the orbit of male Caucasians. Surg Radiol Anat 2003;24(6):358-362.",
+     "pmid": "12652362",
+     "doi": "10.1007/s00276-002-0071-0",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 29"
+    }
+   ]
+  },
+  "anterior_ethmoidal_foramen": {
+   "transmits": "Anterior ethmoidal nerve and artery, sometimes a vein",
+   "size": "Canal 4 to 12 mm long (mean 8.2 mm)",
+   "bone": "Frontal and ethmoid (usually at their suture)",
+   "basis": "dossier: build-spec-v1 opening entry; contents confirmed in skull-figure-sourcing item OP-8",
+   "refs": [
+    {
+     "citation": "Cohen A et al. A review of the ethmoidal foramina and their clinical application. Anat Cell Biol 2025;58(1):1-7.",
+     "pmid": "39623256",
+     "doi": "10.5115/acb.24.202",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 27"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Cohen A et al. A review of the ethmoidal foramina and their clinical application. Anat Cell Biol 2025;58(1):1-7.",
+     "pmid": "39623256",
+     "doi": "10.5115/acb.24.202",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 27"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Cohen A et al. A review of the ethmoidal foramina and their clinical application. Anat Cell Biol 2025;58(1):1-7.",
+     "pmid": "39623256",
+     "doi": "10.5115/acb.24.202",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 27"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Abed SF, Shams P, Shen S, Adds PJ, Uddin JM. A cadaveric study of ethmoidal foramina variation and its surgical significance in Caucasians. Br J Ophthalmol 2012;96(1):118-121.",
+     "pmid": "21427461",
+     "doi": "10.1136/bjo.2010.197319",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 28"
+    },
+    {
+     "citation": "Karakas P, Bozkir MG, Oguz O. Morphometric measurements from various reference points in the orbit of male Caucasians. Surg Radiol Anat 2003;24(6):358-362.",
+     "pmid": "12652362",
+     "doi": "10.1007/s00276-002-0071-0",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 29"
+    }
+   ]
+  },
+  "posterior_ethmoidal_foramen": {
+   "transmits": "Posterior ethmoidal nerve, artery and vein",
+   "size": "Canal 2 to 13 mm long (mean 7.6 mm)",
+   "bone": "Frontal and ethmoid (usually at their suture)",
+   "basis": "dossier: build-spec-v1 opening entry; contents confirmed in skull-figure-sourcing item OP-8",
+   "refs": [
+    {
+     "citation": "Cohen A et al. A review of the ethmoidal foramina and their clinical application. Anat Cell Biol 2025;58(1):1-7.",
+     "pmid": "39623256",
+     "doi": "10.5115/acb.24.202",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 27"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Cohen A et al. A review of the ethmoidal foramina and their clinical application. Anat Cell Biol 2025;58(1):1-7.",
+     "pmid": "39623256",
+     "doi": "10.5115/acb.24.202",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 27"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Cohen A et al. A review of the ethmoidal foramina and their clinical application. Anat Cell Biol 2025;58(1):1-7.",
+     "pmid": "39623256",
+     "doi": "10.5115/acb.24.202",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 27"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Abed SF, Shams P, Shen S, Adds PJ, Uddin JM. A cadaveric study of ethmoidal foramina variation and its surgical significance in Caucasians. Br J Ophthalmol 2012;96(1):118-121.",
+     "pmid": "21427461",
+     "doi": "10.1136/bjo.2010.197319",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 28"
+    },
+    {
+     "citation": "Karakas P, Bozkir MG, Oguz O. Morphometric measurements from various reference points in the orbit of male Caucasians. Surg Radiol Anat 2003;24(6):358-362.",
+     "pmid": "12652362",
+     "doi": "10.1007/s00276-002-0071-0",
+     "where_read": "as read for the v1-forehead-orbit dossier",
+     "source": "build-spec-v1-forehead-orbit ref 29"
+    }
+   ]
+  },
+  "foramen_rotundum": {
+   "transmits": "Maxillary nerve (V2)",
+   "size": "About 2 mm wide; its canal about 4 mm long",
+   "bone": "Sphenoid (greater wing)",
+   "basis": "dossier: build-spec-v2 opening entry",
+   "refs": [
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 1"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Kastamoni Y, Dursun A, Ayyildiz VA, Ozturk K. An investigation of the morphometry and localization of the foramen ovale and rotundum in asymptomatic individuals and patients with trigeminal neuralgia. Turk Neurosurg 2021;31(5):771-8.",
+     "pmid": "34170000",
+     "doi": "10.5137/1019-5149.JTN.33760-21.3",
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 22"
+    },
+    {
+     "citation": "Rusu MC, Banica DA, Dumitru CC, Jianu AM, Tudose RC. Foramen rotundum versus canal of the maxillary nerve. Surg Radiol Anat 2026;48(1).",
+     "pmid": "42406098",
+     "doi": "10.1007/s00276-026-03930-x",
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 21"
+    }
+   ],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "foramen_ovale": {
+   "transmits": "Mandibular nerve (V3); lesser petrosal nerve",
+   "size": "About 7 by 5 mm",
+   "bone": "Sphenoid (greater wing)",
+   "basis": "dossier: build-spec-v3 opening entry",
+   "refs": [
+    {
+     "citation": "Kadrie A, Toomey P, Callaway J, Gillespie MB, Boughter JD. The auriculotemporal nerve: a comprehensive review of its anatomical variation and clinical manifestations. Laryngoscope Investig Otolaryngol 2025;10:e70238.",
+     "pmid": "40822616",
+     "doi": "10.1002/lio2.70238",
+     "where_read": "as read for the v3-mandibular-branches dossier",
+     "source": "build-spec-v3-mandibular-branches ref 4"
+    },
+    {
+     "citation": "Patil J, Kumar N, Mohandas Rao KG, et al. The foramen ovale morphometry of sphenoid bone in South Indian population. J Clin Diagn Res 2013;7:2668-70.",
+     "pmid": "24551606",
+     "doi": "10.7860/JCDR/2013/7548.3727",
+     "where_read": "as read for the v3-mandibular-branches dossier",
+     "source": "build-spec-v3-mandibular-branches ref 12"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Patil J, Kumar N, Mohandas Rao KG, et al. The foramen ovale morphometry of sphenoid bone in South Indian population. J Clin Diagn Res 2013;7:2668-70.",
+     "pmid": "24551606",
+     "doi": "10.7860/JCDR/2013/7548.3727",
+     "where_read": "as read for the v3-mandibular-branches dossier",
+     "source": "build-spec-v3-mandibular-branches ref 12"
+    }
+   ],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "foramen_spinosum": {
+   "transmits": "Middle meningeal artery and vein; meningeal branch of the mandibular nerve (from the maxillary nerve in some sides)",
+   "size": "About 2.4 by 1.9 mm on CT",
+   "bone": "Sphenoid (greater wing)",
+   "basis": "literature: skull-figure-sourcing item OP-1",
+   "refs": [
+    {
+     "citation": "Sugano GT, Pauris CC, Silva YBE, et al. Topographic and morphometric study of the foramen spinosum of the skull and its clinical correlation. Medicina (Kaunas). 2022;58(12):1740.",
+     "pmid": "36556942",
+     "doi": "10.3390/medicina58121740",
+     "where_read": "full text",
+     "source": "skull-figure-sourcing OP-1"
+    },
+    {
+     "citation": "Hubbard ZS, Cunningham CM, Porto G, et al. Absence of foramen spinosum on computed tomography scan determines feasibility of middle meningeal artery embolization. Oper Neurosurg. 2025;28(4):564-70.",
+     "pmid": "39162405",
+     "doi": "10.1227/ons.0000000000001316",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-1"
+    },
+    {
+     "citation": "Lee SH, Hwang SJ, Koh KS, Song WC, Han SD. Macroscopic innervation of the dura mater covering the middle cranial fossa in humans correlated to neurovascular headache. Front Neuroanat. 2017;11:127.",
+     "pmid": "29311855",
+     "doi": "10.3389/fnana.2017.00127",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-1"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Bhattarai R, Panthi S, Yadav GK, Bhandari S, Acharya R, Sharma A, et al. Morphometric analysis of foramen ovale, foramen spinosum, and foramen rotundum of human skull using computed tomography scan: a cross-sectional study. Ann Med Surg (Lond) 2023;85(5):1731-1736.",
+     "pmid": "37228912",
+     "doi": "10.1097/MS9.0000000000000609",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-figure-sourcing verification OP-1"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Sugano GT, Pauris CC, Silva YBE, et al. Topographic and morphometric study of the foramen spinosum of the skull and its clinical correlation. Medicina (Kaunas). 2022;58(12):1740.",
+     "pmid": "36556942",
+     "doi": "10.3390/medicina58121740",
+     "where_read": "full text",
+     "source": "skull-figure-sourcing OP-1"
+    }
+   ],
+   "position_refs": []
+  },
+  "greater_palatine_foramen": {
+   "transmits": "Greater palatine nerve; descending palatine artery",
+   "size": "3 to 6 mm across in cone-beam CT series",
+   "bone": "Palatine and maxilla",
+   "basis": "dossier: build-spec-v2 opening entry",
+   "refs": [
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 1"
+    },
+    {
+     "citation": "Valizadeh S, Ahmadi SM, Ahsaie MG, Vasegh Z, Jamalzadeh N. The anatomical position and size of greater palatine foramen and canal in an Iranian sample using cone beam computed tomography. J Long Term Eff Med Implants 2022;32(2):73-80.",
+     "pmid": "35695629",
+     "doi": "10.1615/JLongTermEffMedImplants.2022040974",
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 40"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Ikuta CR, Cardoso CL, Ferreira-Junior O, et al. Position of the greater palatine foramen: an anatomical study through cone beam computed tomography images. Surg Radiol Anat 2013;35(9):837-42.",
+     "pmid": "23811933",
+     "doi": "10.1007/s00276-013-1151-z",
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 42"
+    },
+    {
+     "citation": "Valizadeh S, Ahmadi SM, Ahsaie MG, Vasegh Z, Jamalzadeh N. The anatomical position and size of greater palatine foramen and canal in an Iranian sample using cone beam computed tomography. J Long Term Eff Med Implants 2022;32(2):73-80.",
+     "pmid": "35695629",
+     "doi": "10.1615/JLongTermEffMedImplants.2022040974",
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 40"
+    },
+    {
+     "citation": "Aoun G, Nasseh I, Sokhn S, Saadeh M. Analysis of the greater palatine foramen in a Lebanese population using cone-beam computed tomography technology. J Int Soc Prev Community Dent 2015;5(Suppl 2):S82-8.",
+     "pmid": "26942122",
+     "doi": "10.4103/2231-0762.171594",
+     "where_read": "as read for the v2-maxillary-pterygopalatine dossier",
+     "source": "build-spec-v2-maxillary-pterygopalatine ref 41"
+    }
+   ],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "mandibular_foramen": {
+   "transmits": "Inferior alveolar nerve",
+   "size": "About 3 by 3 mm",
+   "bone": "Mandible",
+   "basis": "dossier: build-spec-v3 opening entry",
+   "refs": [
+    {
+     "citation": "Isolan GR, Rowe R, Al-Mefty O. Microanatomy and surgical approaches to the infratemporal fossa: an anaglyphic three-dimensional stereoscopic printing study. Skull Base 2007;17:285-302.",
+     "pmid": "18330427",
+     "doi": "10.1055/s-2007-985193",
+     "where_read": "as read for the v3-mandibular-branches dossier",
+     "source": "build-spec-v3-mandibular-branches ref 3"
+    },
+    {
+     "citation": "Ahn BS, Oh SH, Heo CK, Kim GT, Choi YS, Hwang EH. Cone-beam computed tomography of mandibular foramen and lingula for mandibular anesthesia. Imaging Sci Dent 2020;50:125-32.",
+     "pmid": "32601587",
+     "doi": "10.5624/isd.2020.50.2.125",
+     "where_read": "as read for the v3-mandibular-branches dossier",
+     "source": "build-spec-v3-mandibular-branches ref 21"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Ahn BS, Oh SH, Heo CK, Kim GT, Choi YS, Hwang EH. Cone-beam computed tomography of mandibular foramen and lingula for mandibular anesthesia. Imaging Sci Dent 2020;50:125-32.",
+     "pmid": "32601587",
+     "doi": "10.5624/isd.2020.50.2.125",
+     "where_read": "as read for the v3-mandibular-branches dossier",
+     "source": "build-spec-v3-mandibular-branches ref 21"
+    }
+   ],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "stylomastoid_foramen": {
+   "transmits": "Facial nerve (VII)",
+   "bone": "Temporal",
+   "basis": "literature: skull-figure-sourcing item OP-2",
+   "refs": [
+    {
+     "citation": "Salame K, Ouaknine GE, Arensburg B, Rochkind S. Microsurgical anatomy of the facial nerve trunk. Clin Anat. 2002;15(2):93-9.",
+     "pmid": "11877786",
+     "doi": "10.1002/ca.1102",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-2"
+    },
+    {
+     "citation": "Jia W, Yu C, Wang F. [Microsurgical anatomy of intracranial segment of facial nerve]. Zhonghua Yi Xue Za Zhi. 2001;81(19):1202-5.",
+     "pmid": "11769711",
+     "doi": null,
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-2"
+    }
+   ],
+   "size_refs": [],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "internal_acoustic_meatus": {
+   "transmits": "Facial (VII) and vestibulocochlear (VIII) nerves; labyrinthine artery",
+   "bone": "Temporal",
+   "basis": "literature: skull-figure-sourcing item OP-6",
+   "refs": [
+    {
+     "citation": "Yang SH, Park H, Yoo DS, Joo W, Rhoton A. Microsurgical anatomy of the facial nerve. Clin Anat. 2021;34(1):90-102.",
+     "pmid": "32683749",
+     "doi": "10.1002/ca.23652",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-6"
+    },
+    {
+     "citation": "Jia W, Yu C, Wang F. [Microsurgical anatomy of intracranial segment of facial nerve]. Zhonghua Yi Xue Za Zhi. 2001;81(19):1202-5.",
+     "pmid": "11769711",
+     "doi": null,
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-2"
+    },
+    {
+     "citation": "Brunsteins DB, Ferreri AJ. Microsurgical anatomy of arteries related to the internal acoustic meatus. Acta Anat (Basel). 1995;152(2):143-50.",
+     "pmid": "7660758",
+     "doi": "10.1159/000147693",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-6"
+    }
+   ],
+   "size_refs": [],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "jugular_foramen": {
+   "transmits": "Glossopharyngeal (IX), vagus (X) and accessory (XI) nerves; sigmoid sinus (becoming the internal jugular vein) and inferior petrosal sinus",
+   "bone": "Temporal and occipital",
+   "basis": "literature: skull-figure-sourcing item OP-4",
+   "refs": [
+    {
+     "citation": "Katsuta T, Rhoton AL, Matsushima T. The jugular foramen: microsurgical anatomy and operative approaches. Neurosurgery. 1997;41(1):149-201.",
+     "pmid": "9218307",
+     "doi": "10.1097/00006123-199707000-00030",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-4"
+    }
+   ],
+   "size_refs": [],
+   "bone_refs": [
+    {
+     "citation": "Katsuta T, Rhoton AL, Matsushima T. The jugular foramen: microsurgical anatomy and operative approaches. Neurosurgery. 1997;41(1):149-201.",
+     "pmid": "9218307",
+     "doi": "10.1097/00006123-199707000-00030",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-4"
+    }
+   ],
+   "position_refs": []
+  },
+  "hypoglossal_canal": {
+   "transmits": "Hypoglossal nerve (XII) in sleeves of dura and arachnoid, with small veins",
+   "bone": "Occipital",
+   "basis": "literature: skull-figure-sourcing item OP-5",
+   "refs": [
+    {
+     "citation": "Ni J, Pei Y, Xu Z, et al. Three-dimensional anatomy of the hypoglossal canal: a plastinated histologic study. World Neurosurg. 2023;178:e362-e370.",
+     "pmid": "37482084",
+     "doi": "10.1016/j.wneu.2023.07.075",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-5"
+    },
+    {
+     "citation": "Katsuta T, Rhoton AL, Matsushima T. The jugular foramen: microsurgical anatomy and operative approaches. Neurosurgery. 1997;41(1):149-201.",
+     "pmid": "9218307",
+     "doi": "10.1097/00006123-199707000-00030",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-4"
+    }
+   ],
+   "size_refs": [],
+   "bone_refs": [],
+   "position_refs": []
+  },
+  "carotid_canal": {
+   "transmits": "Internal carotid artery",
+   "size": "About 5.4 by 6.8 mm on CT",
+   "bone": "Temporal (petrous part)",
+   "basis": "literature: skull-figure-sourcing item OP-3",
+   "refs": [
+    {
+     "citation": "Tewari S, Chinnappan S, Gokulakrishnan PR, Gupta C. Radiologic exploration of the morphometric and morphological features of the carotid canal. J Taibah Univ Med Sci. 2022;17(6):936-42.",
+     "pmid": "36212579",
+     "doi": "10.1016/j.jtumed.2022.04.013",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-3"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Tewari S, Chinnappan S, Gokulakrishnan PR, Gupta C. Radiologic exploration of the morphometric and morphological features of the carotid canal. J Taibah Univ Med Sci. 2022;17(6):936-42.",
+     "pmid": "36212579",
+     "doi": "10.1016/j.jtumed.2022.04.013",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-3"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Tewari S, Chinnappan S, Gokulakrishnan PR, Gupta C. Radiologic exploration of the morphometric and morphological features of the carotid canal. J Taibah Univ Med Sci. 2022;17(6):936-42.",
+     "pmid": "36212579",
+     "doi": "10.1016/j.jtumed.2022.04.013",
+     "where_read": "abstract",
+     "source": "skull-figure-sourcing OP-3"
+    }
+   ],
+   "position_refs": []
+  },
+  "zygomaticofacial_foramen": {
+   "transmits": "Zygomaticofacial nerve (end branch of the zygomatic nerve)",
+   "size": "About 1 mm across",
+   "bone": "Zygomatic (facial surface)",
+   "basis": "literature: PubMed records read for skull-page-round2-text (22 Dec 2026)",
+   "refs": [
+    {
+     "citation": "Kim HS, Oh JH, Choi DY, Lee JG, Choi JH, Hu KS, et al. Three-dimensional courses of zygomaticofacial and zygomaticotemporal canals using micro-computed tomography in Korean. J Craniofac Surg 2013;24(5):1565-8.",
+     "pmid": "24036727",
+     "doi": "10.1097/SCS.0b013e318299775d",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Iwanaga J, Badaloni F, Watanabe K, Yamaki KI, Oskouian RJ, Tubbs RS. Anatomical Study of the Zygomaticofacial Foramen and Its Related Canal. J Craniofac Surg 2018;29(5):1363-1365.",
+     "pmid": "29521755",
+     "doi": "10.1097/SCS.0000000000004457",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Hwang K, Nam YS, Choi HG, Han SH, Hwang SH. Cutaneous innervation of lower eyelid. J Craniofac Surg 2008;19(6):1675-7.",
+     "pmid": "19098579",
+     "doi": "10.1097/SCS.0b013e31818c0495",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Khalid S, Iwanaga J, Loukas M, Tubbs RS. Bilateral Absence of the Zygomatic Nerve and Zygomaticofacial Nerve and Foramina. Cureus 2017;9(7):e1505.",
+     "pmid": "28948125",
+     "doi": "10.7759/cureus.1505",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Malakhov S, Lukáčiková P, Mifkovič A, Wsólová L, Vovk O, Polák Š. Zygomaticofacial foramen in dry adult human skulls: a morphological study. Folia Morphol (Warsz) 2025;84(2):452-462.",
+     "pmid": "39291444",
+     "doi": "10.5603/fm.100537",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Fibiger G, Majka K, Obrzut J, Osiowski M, Osiowski A, Chudy R, et al. Zygomaticofacial foramen and its surgical anatomy in plastic and maxillofacial surgery - a systematic review plus meta-analysis. Folia Morphol (Warsz) 2025;84(4):858-870.",
+     "pmid": "40116440",
+     "doi": "10.5603/fm.104757",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Malakhov S, Lukáčiková P, Mifkovič A, Wsólová L, Vovk O, Polák Š. Zygomaticofacial foramen in dry adult human skulls: a morphological study. Folia Morphol (Warsz) 2025;84(2):452-462.",
+     "pmid": "39291444",
+     "doi": "10.5603/fm.100537",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Aksu F, Ceri NG, Arman C, Zeybek FG, Tetik S. Location and incidence of the zygomaticofacial foramen: an anatomic study. Clin Anat 2009;22(5):559-62.",
+     "pmid": "19418451",
+     "doi": "10.1002/ca.20805",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Malakhov S, Lukáčiková P, Mifkovič A, Wsólová L, Vovk O, Polák Š. Zygomaticofacial foramen in dry adult human skulls: a morphological study. Folia Morphol (Warsz) 2025;84(2):452-462.",
+     "pmid": "39291444",
+     "doi": "10.5603/fm.100537",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Aksu F, Ceri NG, Arman C, Zeybek FG, Tetik S. Location and incidence of the zygomaticofacial foramen: an anatomic study. Clin Anat 2009;22(5):559-62.",
+     "pmid": "19418451",
+     "doi": "10.1002/ca.20805",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Fibiger G, Majka K, Obrzut J, Osiowski M, Osiowski A, Chudy R, et al. Zygomaticofacial foramen and its surgical anatomy in plastic and maxillofacial surgery - a systematic review plus meta-analysis. Folia Morphol (Warsz) 2025;84(4):858-870.",
+     "pmid": "40116440",
+     "doi": "10.5603/fm.104757",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Martins C, Li X, Rhoton AL. Role of the zygomaticofacial foramen in the orbitozygomatic craniotomy: anatomic report. Neurosurgery 2003;53(1):168-72.",
+     "pmid": "12823886",
+     "doi": "10.1227/01.neu.0000068841.17293.bb",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Loukas M, Owens DG, Tubbs RS, Spentzouris G, Elochukwu A, Jordan R. Zygomaticofacial, zygomaticoorbital and zygomaticotemporal foramina: anatomical study. Anat Sci Int 2008;83(2):77-82.",
+     "pmid": "18507616",
+     "doi": "10.1111/j.1447-073X.2007.00207.x",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ]
+  },
+  "zygomaticotemporal_foramen": {
+   "transmits": "Zygomaticotemporal nerve (end branch of the zygomatic nerve)",
+   "bone": "Zygomatic (the side facing the temple, behind the lateral orbital rim)",
+   "basis": "literature: PubMed records read for skull-page-round2-text (22 Dec 2026)",
+   "refs": [
+    {
+     "citation": "Kim HS, Oh JH, Choi DY, Lee JG, Choi JH, Hu KS, et al. Three-dimensional courses of zygomaticofacial and zygomaticotemporal canals using micro-computed tomography in Korean. J Craniofac Surg 2013;24(5):1565-8.",
+     "pmid": "24036727",
+     "doi": "10.1097/SCS.0b013e318299775d",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Janis JE, Hatef DA, Thakar H, Reece EM, McCluskey PD, Schaub TA, et al. The zygomaticotemporal branch of the trigeminal nerve: Part II. Anatomical variations. Plast Reconstr Surg 2010;126(2):435-442.",
+     "pmid": "20375758",
+     "doi": "10.1097/PRS.0b013e3181e094d7",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "size_refs": [],
+   "bone_refs": [
+    {
+     "citation": "Janis JE, Hatef DA, Thakar H, Reece EM, McCluskey PD, Schaub TA, et al. The zygomaticotemporal branch of the trigeminal nerve: Part II. Anatomical variations. Plast Reconstr Surg 2010;126(2):435-442.",
+     "pmid": "20375758",
+     "doi": "10.1097/PRS.0b013e3181e094d7",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Janis JE, Hatef DA, Thakar H, Reece EM, McCluskey PD, Schaub TA, et al. The zygomaticotemporal branch of the trigeminal nerve: Part II. Anatomical variations. Plast Reconstr Surg 2010;126(2):435-442.",
+     "pmid": "20375758",
+     "doi": "10.1097/PRS.0b013e3181e094d7",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Hwang K. Surgical Anatomy for Asian facial Contouring: A Personal Perspective. J Craniofac Surg 2023;34(3):1097-1100.",
+     "pmid": "36730887",
+     "doi": "10.1097/SCS.0000000000009111",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Loukas M, Owens DG, Tubbs RS, Spentzouris G, Elochukwu A, Jordan R. Zygomaticofacial, zygomaticoorbital and zygomaticotemporal foramina: anatomical study. Anat Sci Int 2008;83(2):77-82.",
+     "pmid": "18507616",
+     "doi": "10.1111/j.1447-073X.2007.00207.x",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ]
+  },
+  "zygomatico_orbital_foramen": {
+   "name": "Zygomatico-orbital foramen",
+   "transmits": "Zygomaticofacial and zygomaticotemporal nerves, as they enter the zygomatic bone",
+   "size": "0.2 to 1.1 mm across",
+   "bone": "Zygomatic (orbital surface)",
+   "basis": "literature: PubMed records read for skull-page-round2-text (22 Dec 2026)",
+   "refs": [
+    {
+     "citation": "Kim HS, Oh JH, Choi DY, Lee JG, Choi JH, Hu KS, et al. Three-dimensional courses of zygomaticofacial and zygomaticotemporal canals using micro-computed tomography in Korean. J Craniofac Surg 2013;24(5):1565-8.",
+     "pmid": "24036727",
+     "doi": "10.1097/SCS.0b013e318299775d",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Iwanaga J, Wilson C, Watanabe K, Oskouian RJ, Tubbs RS. Anatomical Study of the Zygomaticotemporal Branch Inside the Orbit. Cureus 2017;9(9):e1727.",
+     "pmid": "29201576",
+     "doi": "10.7759/cureus.1727",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Iwanaga J, Wilson C, Watanabe K, Oskouian RJ, Tubbs RS. Anatomical Study of the Zygomaticotemporal Branch Inside the Orbit. Cureus 2017;9(9):e1727.",
+     "pmid": "29201576",
+     "doi": "10.7759/cureus.1727",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Iwanaga J, Wilson C, Watanabe K, Oskouian RJ, Tubbs RS. Anatomical Study of the Zygomaticotemporal Branch Inside the Orbit. Cureus 2017;9(9):e1727.",
+     "pmid": "29201576",
+     "doi": "10.7759/cureus.1727",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Kim HS, Oh JH, Choi DY, Lee JG, Choi JH, Hu KS, et al. Three-dimensional courses of zygomaticofacial and zygomaticotemporal canals using micro-computed tomography in Korean. J Craniofac Surg 2013;24(5):1565-8.",
+     "pmid": "24036727",
+     "doi": "10.1097/SCS.0b013e318299775d",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Iwanaga J, Wilson C, Watanabe K, Oskouian RJ, Tubbs RS. Anatomical Study of the Zygomaticotemporal Branch Inside the Orbit. Cureus 2017;9(9):e1727.",
+     "pmid": "29201576",
+     "doi": "10.7759/cureus.1727",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Loukas M, Owens DG, Tubbs RS, Spentzouris G, Elochukwu A, Jordan R. Zygomaticofacial, zygomaticoorbital and zygomaticotemporal foramina: anatomical study. Anat Sci Int 2008;83(2):77-82.",
+     "pmid": "18507616",
+     "doi": "10.1111/j.1447-073X.2007.00207.x",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ]
+  },
+  "posterior_superior_alveolar_foramina": {
+   "transmits": "Posterior superior alveolar nerve",
+   "bone": "Maxilla (infratemporal surface, over the back of the maxillary sinus)",
+   "basis": "literature: PubMed records read for skull-page-round2-text (22 Dec 2026)",
+   "refs": [
+    {
+     "citation": "Iwanaga J, Tubbs RS. Palatal Injection does not Block the Superior Alveolar Nerve Trunks: Correcting an Error Regarding the Innervation of the Maxillary Teeth. Cureus 2018;10(1):e2120.",
+     "pmid": "29600124",
+     "doi": "10.7759/cureus.2120",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "size_refs": [],
+   "bone_refs": [
+    {
+     "citation": "Iwanaga J, Tubbs RS. Palatal Injection does not Block the Superior Alveolar Nerve Trunks: Correcting an Error Regarding the Innervation of the Maxillary Teeth. Cureus 2018;10(1):e2120.",
+     "pmid": "29600124",
+     "doi": "10.7759/cureus.2120",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Iwanaga J, Tubbs RS. Palatal Injection does not Block the Superior Alveolar Nerve Trunks: Correcting an Error Regarding the Innervation of the Maxillary Teeth. Cureus 2018;10(1):e2120.",
+     "pmid": "29600124",
+     "doi": "10.7759/cureus.2120",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ]
+  },
+  "lesser_palatine_foramen": {
+   "transmits": "Lesser palatine nerve",
+   "bone": "Palatine (underside of the pyramidal process)",
+   "basis": "literature: PubMed records read for skull-page-round2-text (22 Dec 2026)",
+   "refs": [
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "size_refs": [],
+   "bone_refs": [
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Bahşi İ, Orhan M, Kervancıoğlu P, Yalçın ED. Morphometric evaluation and clinical implications of the greater palatine foramen, greater palatine canal and pterygopalatine fossa on CBCT images and review of literature. Surg Radiol Anat 2019;41(5):551-567.",
+     "pmid": "30617510",
+     "doi": "10.1007/s00276-019-02179-x",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ]
+  },
+  "inferior_orbital_fissure": {
+   "transmits": "Infra-orbital nerve, zygomatic nerve and branches of the pterygopalatine ganglion to the orbit",
+   "size": "About 29 mm long (25 to 35 mm)",
+   "bone": "Between the greater wing of the sphenoid and the maxilla",
+   "basis": "literature: PubMed records read for skull-page-round2-text (22 Dec 2026)",
+   "refs": [
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Xu Y, Nunez MA, Mohyeldin A, Fernandez-Miranda JC, Cohen-Gadol AA. Endoscopic Anatomy of the Zygomatic Nerve: Implications for the Endoscopic Transmaxillary Approach. J Neurol Surg B Skull Base 2022;83(4):430-434.",
+     "pmid": "35903653",
+     "doi": "10.1055/s-0041-1739237",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "De Battista JC, Zimmer LA, Theodosopoulos PV, Froelich SC, Keller JT. Anatomy of the inferior orbital fissure: implications for endoscopic cranial base surgery. J Neurol Surg B Skull Base 2012;73(2):132-8.",
+     "pmid": "23542710",
+     "doi": "10.1055/s-0032-1301398",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Xu Y, Nunez MA, Mohyeldin A, Fernandez-Miranda JC, Cohen-Gadol AA. Endoscopic Anatomy of the Zygomatic Nerve: Implications for the Endoscopic Transmaxillary Approach. J Neurol Surg B Skull Base 2022;83(4):430-434.",
+     "pmid": "35903653",
+     "doi": "10.1055/s-0041-1739237",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "De Battista JC, Zimmer LA, Theodosopoulos PV, Froelich SC, Keller JT. Anatomy of the inferior orbital fissure: implications for endoscopic cranial base surgery. J Neurol Surg B Skull Base 2012;73(2):132-8.",
+     "pmid": "23542710",
+     "doi": "10.1055/s-0032-1301398",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "De Battista JC, Zimmer LA, Theodosopoulos PV, Froelich SC, Keller JT. Anatomy of the inferior orbital fissure: implications for endoscopic cranial base surgery. J Neurol Surg B Skull Base 2012;73(2):132-8.",
+     "pmid": "23542710",
+     "doi": "10.1055/s-0032-1301398",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Xu Y, Nunez MA, Mohyeldin A, Fernandez-Miranda JC, Cohen-Gadol AA. Endoscopic Anatomy of the Zygomatic Nerve: Implications for the Endoscopic Transmaxillary Approach. J Neurol Surg B Skull Base 2022;83(4):430-434.",
+     "pmid": "35903653",
+     "doi": "10.1055/s-0041-1739237",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Hwang K. Morphometry of the Bony Orbit and Periorbital Structures: Personal Perspectives From Decades of Related Research. J Craniofac Surg 2023;34(5):1575-1579.",
+     "pmid": "36872473",
+     "doi": "10.1097/SCS.0000000000009239",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ]
+  },
+  "sphenopalatine_foramen": {
+   "transmits": "Nasopalatine nerve, sphenopalatine artery and vein, into the nose",
+   "size": "About 5 to 6 mm across",
+   "bone": "Palatine (at its ethmoidal crest, in the side wall of the nose)",
+   "basis": "literature: PubMed records read for skull-page-round2-text (22 Dec 2026)",
+   "refs": [
+    {
+     "citation": "Iwanaga J, Tubbs RS. Palatal Injection does not Block the Superior Alveolar Nerve Trunks: Correcting an Error Regarding the Innervation of the Maxillary Teeth. Cureus 2018;10(1):e2120.",
+     "pmid": "29600124",
+     "doi": "10.7759/cureus.2120",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Prades JM, Asanau A, Timoshenko AP, Faye MB, Martin C. Surgical anatomy of the sphenopalatine foramen and its arterial content. Surg Radiol Anat 2008;30(7):583-7.",
+     "pmid": "18648719",
+     "doi": "10.1007/s00276-008-0390-x",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Iwanaga J, Pineda E, Miyamoto Y, Wysiadecki G, Anadkat S, Tubbs RS. The sphenopalatine vein: anatomical study of a rarely described structure. Anat Cell Biol 2023;56(2):200-204.",
+     "pmid": "36843319",
+     "doi": "10.5115/acb.22.231",
+     "where_read": "abstract (PubMed)",
+     "source": "wiring pass (PubMed, 23 Dec 2026)"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Prades JM, Asanau A, Timoshenko AP, Faye MB, Martin C. Surgical anatomy of the sphenopalatine foramen and its arterial content. Surg Radiol Anat 2008;30(7):583-7.",
+     "pmid": "18648719",
+     "doi": "10.1007/s00276-008-0390-x",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Hwang SH, Joo YH, Seo JH, Kim SW, Cho JH, Kang JM. Three-dimensional computed tomography analysis to help define an endoscopic endonasal approach of the pterygopalatine fossa. Am J Rhinol Allergy 2011;25(5):346-50.",
+     "pmid": "22186250",
+     "doi": "10.2500/ajra.2011.25.3638",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Wareing MJ, Padgham ND. Osteologic classification of the sphenopalatine foramen. Laryngoscope 1998;108(1 Pt 1):125-7.",
+     "pmid": "9432081",
+     "doi": "10.1097/00005537-199801000-00024",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Scanavine AB, Navarro JA, Megale SR, Anselmo-Lima WT. Anatomical study of the sphenopalatine foramen. Braz J Otorhinolaryngol 2009;75(1):37-41.",
+     "pmid": "19488558",
+     "doi": "10.1016/s1808-8694(15)30829-6",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Hwang SH, Joo YH, Seo JH, Kim SW, Cho JH, Kang JM. Three-dimensional computed tomography analysis to help define an endoscopic endonasal approach of the pterygopalatine fossa. Am J Rhinol Allergy 2011;25(5):346-50.",
+     "pmid": "22186250",
+     "doi": "10.2500/ajra.2011.25.3638",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Wareing MJ, Padgham ND. Osteologic classification of the sphenopalatine foramen. Laryngoscope 1998;108(1 Pt 1):125-7.",
+     "pmid": "9432081",
+     "doi": "10.1097/00005537-199801000-00024",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Scanavine AB, Navarro JA, Megale SR, Anselmo-Lima WT. Anatomical study of the sphenopalatine foramen. Braz J Otorhinolaryngol 2009;75(1):37-41.",
+     "pmid": "19488558",
+     "doi": "10.1016/s1808-8694(15)30829-6",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ]
+  },
+  "pterygoid_canal": {
+   "name": "Pterygoid (vidian) canal",
+   "transmits": "Nerve of the pterygoid canal (vidian nerve), on its way to the pterygopalatine ganglion",
+   "size": "About 2.4 mm across on CT; 12 to 14 mm long",
+   "bone": "Sphenoid (where the pterygoid process joins the body)",
+   "basis": "literature: PubMed records read for skull-page-round2-text (22 Dec 2026)",
+   "refs": [
+    {
+     "citation": "Osawa S, Rhoton AL, Seker A, Shimizu S, Fujii K, Kassam AB. Microsurgical and endoscopic anatomy of the vidian canal. Neurosurgery 2009;64(5 Suppl 2):385-411.",
+     "pmid": "19404118",
+     "doi": "10.1227/01.NEU.0000338945.54863.D9",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Hwang SH, Joo YH, Seo JH, Kim SW, Cho JH, Kang JM. Three-dimensional computed tomography analysis to help define an endoscopic endonasal approach of the pterygopalatine fossa. Am J Rhinol Allergy 2011;25(5):346-50.",
+     "pmid": "22186250",
+     "doi": "10.2500/ajra.2011.25.3638",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Gong W, Cao W, Zhang W, Xiang R, Xu Y. Imaging anatomy of the vidian canal and its clinical significance. Quant Imaging Med Surg 2023;13(12):8704-8728.",
+     "pmid": "38106302",
+     "doi": "10.21037/qims-23-1033",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Osawa S, Rhoton AL, Seker A, Shimizu S, Fujii K, Kassam AB. Microsurgical and endoscopic anatomy of the vidian canal. Neurosurgery 2009;64(5 Suppl 2):385-411.",
+     "pmid": "19404118",
+     "doi": "10.1227/01.NEU.0000338945.54863.D9",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Osawa S, Rhoton AL, Seker A, Shimizu S, Fujii K, Kassam AB. Microsurgical and endoscopic anatomy of the vidian canal. Neurosurgery 2009;64(5 Suppl 2):385-411.",
+     "pmid": "19404118",
+     "doi": "10.1227/01.NEU.0000338945.54863.D9",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Hwang SH, Joo YH, Seo JH, Kim SW, Cho JH, Kang JM. Three-dimensional computed tomography analysis to help define an endoscopic endonasal approach of the pterygopalatine fossa. Am J Rhinol Allergy 2011;25(5):346-50.",
+     "pmid": "22186250",
+     "doi": "10.2500/ajra.2011.25.3638",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Açar G, Çiçekcibaşı AE, Çukurova İ, Özen KE, Şeker M, Güler İ. The anatomic analysis of the vidian canal and the surrounding structures concerning vidian neurectomy using computed tomography scans. Braz J Otorhinolaryngol 2019;85(2):136-143.",
+     "pmid": "29337014",
+     "doi": "10.1016/j.bjorl.2017.11.008",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ]
+  },
+  "incisive_fossa": {
+   "name": "Incisive fossa and canal",
+   "transmits": "Nasopalatine nerve, from the nose to the front of the palate",
+   "size": "Opening about 4.5 mm across; canal about 11 mm long (cone-beam CT)",
+   "bone": "Maxilla (front of the hard palate, in the midline)",
+   "basis": "literature: PubMed records read for skull-page-round2-text (22 Dec 2026)",
+   "refs": [
+    {
+     "citation": "Iwanaga J, Tubbs RS. Palatal Injection does not Block the Superior Alveolar Nerve Trunks: Correcting an Error Regarding the Innervation of the Maxillary Teeth. Cureus 2018;10(1):e2120.",
+     "pmid": "29600124",
+     "doi": "10.7759/cureus.2120",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Friedrich RE, Laumann F, Zrnc T, Assaf AT. The Nasopalatine Canal in Adults on Cone Beam Computed Tomograms-A Clinical Study and Review of the Literature. In Vivo 2015;29(4):467-86.",
+     "pmid": "26130792",
+     "doi": null,
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Iwanaga J, Tubbs RS. Palatal Injection does not Block the Superior Alveolar Nerve Trunks: Correcting an Error Regarding the Innervation of the Maxillary Teeth. Cureus 2018;10(1):e2120.",
+     "pmid": "29600124",
+     "doi": "10.7759/cureus.2120",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Friedrich RE, Laumann F, Zrnc T, Assaf AT. The Nasopalatine Canal in Adults on Cone Beam Computed Tomograms-A Clinical Study and Review of the Literature. In Vivo 2015;29(4):467-86.",
+     "pmid": "26130792",
+     "doi": null,
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ]
+  },
+  "pterygomaxillary_fissure": {
+   "transmits": "Posterior superior alveolar nerve and the end part of the maxillary artery",
+   "size": "About 22 to 23 mm high and 7 mm wide",
+   "bone": "Between the maxilla and the pterygoid process of the sphenoid",
+   "basis": "literature: PubMed records read for skull-page-round2-text (22 Dec 2026)",
+   "refs": [
+    {
+     "citation": "Sneha JM, Goshi RC, Vidya CS, Doddawad VG. Morphometric Analysis of Pterygomaxillary Fissure in Dry Skulls and its Clinical Significance During Head and Neck Injury. Indian J Otolaryngol Head Neck Surg 2025;77(2):749-753.",
+     "pmid": "40065930",
+     "doi": "10.1007/s12070-024-05240-3",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Apinhasmit W, Methathrathip D, Ploytubtim S, Chompoopong S, Ariyawatkul T, Lertsirithong A. Anatomical study of the maxillary artery at the pterygomaxillary fissure in a Thai population: its relationship to maxillary osteotomy. J Med Assoc Thai 2004;87(10):1212-7.",
+     "pmid": "15560700",
+     "doi": null,
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "size_refs": [
+    {
+     "citation": "Sneha JM, Goshi RC, Vidya CS, Doddawad VG. Morphometric Analysis of Pterygomaxillary Fissure in Dry Skulls and its Clinical Significance During Head and Neck Injury. Indian J Otolaryngol Head Neck Surg 2025;77(2):749-753.",
+     "pmid": "40065930",
+     "doi": "10.1007/s12070-024-05240-3",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "bone_refs": [
+    {
+     "citation": "Sneha JM, Goshi RC, Vidya CS, Doddawad VG. Morphometric Analysis of Pterygomaxillary Fissure in Dry Skulls and its Clinical Significance During Head and Neck Injury. Indian J Otolaryngol Head Neck Surg 2025;77(2):749-753.",
+     "pmid": "40065930",
+     "doi": "10.1007/s12070-024-05240-3",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ],
+   "position_refs": [
+    {
+     "citation": "Sneha JM, Goshi RC, Vidya CS, Doddawad VG. Morphometric Analysis of Pterygomaxillary Fissure in Dry Skulls and its Clinical Significance During Head and Neck Injury. Indian J Otolaryngol Head Neck Surg 2025;77(2):749-753.",
+     "pmid": "40065930",
+     "doi": "10.1007/s12070-024-05240-3",
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Tashi S, Purohit BS, Becker M, Mundada P. The pterygopalatine fossa: imaging anatomy, communications, and pathology revisited. Insights Imaging 2016;7(4):589-99.",
+     "pmid": "27230518",
+     "doi": "10.1007/s13244-016-0498-1",
+     "where_read": "full text (PMC)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    },
+    {
+     "citation": "Apinhasmit W, Methathrathip D, Ploytubtim S, Chompoopong S, Ariyawatkul T, Lertsirithong A. Anatomical study of the maxillary artery at the pterygomaxillary fissure in a Thai population: its relationship to maxillary osteotomy. J Med Assoc Thai 2004;87(10):1212-7.",
+     "pmid": "15560700",
+     "doi": null,
+     "where_read": "abstract (PubMed)",
+     "source": "skull-page-round2-text.json (PubMed, 22 Dec 2026)"
+    }
+   ]
+  }
+ }
+}
