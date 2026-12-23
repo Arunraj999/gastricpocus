@@ -13,7 +13,7 @@ export const COL = { cyan: '#3FE0F0', sheath: '#C9D2DE', epi: '#CFC8BE', fat: [2
 /* ------------------------------------------------ figure record: steps, labels, key ------------------------------------------------ */
 export const STEPS = [
   { n: 1, id: 'locate', short: 'Locate', head: 'Where we are', sec: 30,
-    cap: 'Right distal posterior thigh and popliteal fossa. The sciatic nerve runs here as two trunks, tibial and common fibular, in one shared envelope. They part at a level that varies between people.', refs: [5, 6, 7],
+    cap: 'Right distal posterior thigh and popliteal fossa. The sciatic nerve is used as the example. Here it runs as two trunks, tibial and common fibular, in one shared envelope. They part at a level that varies between people.', refs: [5, 6, 7],
     note: 'Skin and muscle are made translucent. The ring marks the level drawn in the next steps, just above the division in this example.',
     alt: 'Back of a right thigh and knee, skin and muscle made translucent, showing the sciatic nerve running down to the popliteal fossa and dividing into the tibial nerve, medially, and the common fibular nerve, laterally. Illustrative cutaway, layers separated for teaching.' },
   { n: 2, id: 'envelope', short: 'Outer boundary', head: 'The shared envelope', sec: 30,
@@ -200,8 +200,8 @@ export function mountNerveFigure(host, opts = {}) {
   const reduced = () => !!opts.reduced || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const S = { step: opts.step || 1, labels: opts.labels !== false, sel: null, hot: null, secS: STEPS[(opts.step || 1) - 1].sec, tilt: 0, quiz: null, mode: 'poster', playing: false, narrow: false, stills: null, api: null, view: null };
   host.classList.add('nf'); host.innerHTML = `
-<div class="nf-head"><h3>Inside the sciatic nerve</h3><p>${esc(QUIZ.q)}</p><span class="nf-tag">Draft for clinical sign-off</span></div>
-<div class="nf-stage" tabindex="0" role="group" aria-label="Sciatic nerve cutaway. Use the step buttons below to change the view.">
+<div class="nf-head"><h3>Microanatomy of the nerve</h3><p>${esc(QUIZ.q)}</p><span class="nf-tag">Draft for clinical sign-off</span></div>
+<div class="nf-stage" tabindex="0" role="group" aria-label="Nerve cutaway. The sciatic nerve is used as the example. Use the step buttons below to change the view.">
   <img class="nf-poster" alt="" decoding="async"><svg class="nf-lead" aria-hidden="true"></svg><div class="nf-labs"></div>
   <div class="nf-loc" hidden><img alt="" loading="lazy"><i></i><b>Right knee from behind</b></div><span class="nf-mag" hidden></span>
   <div class="nf-orient" hidden><svg viewBox="-46 -46 92 92" aria-hidden="true"></svg></div>

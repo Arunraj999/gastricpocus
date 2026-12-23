@@ -1,6 +1,7 @@
 /* NORA² page text translations, keyed by the English wording.
    Order of languages: fr, es, de, it, tr, sv, ta, pt, ar. To translate another piece of text, add a line with the exact English wording. */
 window.NORA_TEXT = {
+"# of # blocks open": ["# blocs disponibles sur #","# de # bloqueos disponibles","# von # Blockaden verfügbar","# di # blocchi disponibili","Hazır bloklar: # / #","# av # blockader tillgängliga","தயாரான நரம்புத் தடைகள்: # / #","# de # bloqueios disponíveis","الإحصارات المتاحة: # من #"],
 "Search blocks, videos and meetings": ["Rechercher des blocs, vidéos et réunions","Buscar bloqueos, vídeos y reuniones","Blockaden, Videos und Veranstaltungen suchen","Cerca blocchi, video e incontri","Blok, video ve toplantı ara","Sök blockader, videor och möten","நரம்புத் தடைகள், காணொளிகள், கூட்டங்களைத் தேடுங்கள்","Pesquisar bloqueios, vídeos e eventos","البحث في الإحصارات والفيديوهات والاجتماعات"],
 "Close": ["Fermer","Cerrar","Schließen","Chiudi","Kapat","Stäng","மூடு","Fechar","إغلاق"],
 "Put NORA² on your phone": ["Installez NORA² sur votre téléphone","Ponga NORA² en su teléfono","NORA² auf Ihrem Telefon","Metti NORA² sul telefono","NORA²'yi telefonunuza ekleyin","Lägg NORA² på din telefon","NORA²-ஐ உங்கள் கைபேசியில் நிறுவுங்கள்","Tenha o NORA² no seu celular","ثبّت NORA² على هاتفك"],
