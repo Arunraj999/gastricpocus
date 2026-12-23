@@ -294,7 +294,7 @@
         deep: "Too deep. Withdraw to the back of the artery.",
         medial: [304, "The fluid is on the caudad side of the artery, beside the vein. The published technique places it behind the artery."],
         good: { "in": "The fluid spreads behind the artery and lifts it forwards, reaching the three cords." },
-        tail: "In the first clinical study of this approach, 40 mL of mepivacaine 1.5% placed here gave surgical anaesthesia in 96% of 50 patients."
+        tail: "In the first clinical study of this approach, surgery was completed under the block in 96% of 50 patients. The volume shown is illustrative."
       },
       steps: [
         { to: 5, say: "The needle went in behind the clavicle and has crossed its shadow out of sight. It comes into view here, almost parallel to the probe.", hold: 4600 },
