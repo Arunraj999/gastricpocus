@@ -209,7 +209,7 @@
       ["Bone · none", "No bone is involved in this block."]],
     level: ["Sub-Tenon's: around the globe", "The fluid lies between Tenon's capsule and the sclera and tracks back around the globe to the optic nerve, where the short ciliary nerves pierce the sclera.", 6],
     cites: { derm: [3, 4, 27], myo: [33, 4, 5], osteo: [] },
-    note: "Draft awaiting clinical sign-off (6 December 2026). The head is shown skin only. The 3D skin map has whole divisions only: the ophthalmic division is tinted pale to mark the nerve involved. The cornea and conjunctiva are not skin and are not drawn. The eye and lid muscles are not yet in the 3D model."
+    note: "Draft awaiting review. The head is shown skin only. The 3D skin map has whole divisions only: the ophthalmic division is tinted pale to mark the nerve involved. The cornea and conjunctiva are not skin and are not drawn. The eye and lid muscles are not yet in the 3D model."
   };
   var PRESS = "No injection pressure study was found for ophthalmic blocks. At the interscalene roots, with the needle touching a root, opening injection pressure reached 15 psi or more";
   var REFUSE = "No injection pressure study was found for ophthalmic blocks. At the interscalene roots, opening injection pressure reached 15 psi or more in 35 of 36 injections with the needle touching a root; 1 mm away it stayed below 15 psi.";

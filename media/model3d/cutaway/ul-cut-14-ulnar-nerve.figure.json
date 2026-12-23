@@ -12,7 +12,7 @@
    "variant": "Mid-forearm: in the plane under flexor carpi ulnaris, where the ulnar artery approaches the nerve from the radial side [R2]. The page also teaches the levels above the elbow and at the wrist.",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
    "patient_still": {
     "position": "Supine with the arm straight and the forearm supinated [sehmbi2015].",
     "caption": "Adult model, right forearm, mid-forearm, ulnar side; arm at the side. Illustrative.",
@@ -503,7 +503,7 @@
     {
      "n": 17,
      "adds": "Whole block, free turning",
-     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off. Seen from the elbow, so the ulnar side is on the left.",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review. Seen from the elbow, so the ulnar side is on the left.",
      "cite": []
     }
    ],

@@ -33,7 +33,7 @@
       rec: i === 2 ? "strong" : undefined, c: 52,
       x: "A bright line with rounded corners and a dark acoustic shadow beneath. The target is the curved corner facing the needle, deep to erector spinae, not the flat back surface. Depth here: no thoracic ESP depth study in children was found, so the drawing uses a paravertebral one, which put a point just in front of the process at about 1.2 cm at 5 kg. The back surface is drawn about 2 mm shallower, a thickness not measured.",
       hit: ["Bone contact: transverse process", "The tip touches the transverse process. Withdraw a fraction so that the tip lies just off the bone, deep to erector spinae, then inject a small volume and watch the muscle lift."] }; }
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). The drawing on the right is an original illustration of an infant's back, not an ultrasound image; no 3D model is shown on children's pages. Its depths and proportions are illustrative except where the page cites a measurement.";
+  var NOTE = "Draft awaiting review. The drawing on the right is an original illustration of an infant's back, not an ultrasound image; no 3D model is shown on children's pages. Its depths and proportions are illustrative except where the page cites a measurement.";
   var ESM = "iliocostalis thoracis|longissimus thoracis|spinalis thoracis|semispinalis thoracis|multifidus";
   var RECLAB = { strong: ["Name on the scan", "name on the scan"], weak: ["Worth finding", "worth finding"] };
   var STIM = "There is no nerve to find, so a nerve stimulator has no end point here. None of the paediatric studies read for this page used one.";

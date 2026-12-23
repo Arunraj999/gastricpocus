@@ -139,7 +139,7 @@
       view: { body: "shoulder" }, peel: { c: [-88, -110, 1356], r: 260 },
       level: ["Why the mechanism is disputed", "In a cadaver study, dye placed with this technique stayed superficial: on the supraclavicular nerves, the superficial muscles and the front and upper periosteum. It did not reach the clavipectoral fascia in the deep muscle plane, and covered only 4% of the back and lower surface of the bone.", 1],
       cites: { derm: [1, 15], myo: [8, 13, 4, 10, 3], osteo: [1, 2, 16] },
-      note: "Draft awaiting clinical sign-off (6 December 2026). The trials read for this page did not map the skin numbness of this block given on its own, so the skin view is marked variable. Bone coverage follows two cadaver dye studies; with a fracture made first, the pattern was the same (57% of the front and upper periosteum, 6.5% of the back and lower). The innervation of the clavicle is itself debated."
+      note: "Draft awaiting review. The trials read for this page did not map the skin numbness of this block given on its own, so the skin view is marked variable. Bone coverage follows two cadaver dye studies; with a fracture made first, the pattern was the same (57% of the front and upper periosteum, 6.5% of the back and lower). The innervation of the clavicle is itself debated."
     },
     steps: [
       { to: 14, say: "The probe lies across the front of the clavicle, 2 to 3 cm from the fracture. The needle enters at the caudad end of the probe, in plane, and travels towards the head." },

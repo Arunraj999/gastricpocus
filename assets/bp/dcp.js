@@ -174,7 +174,7 @@
       view: { body: "neck" }, peel: { c: [-70, -40, 1450], r: 260, rg: "neck" },
       level: ["Level C" + L + (L === 4 ? ": the last of three" : L === 2 ? ": the first of three" : ": the second of three"), "5 mL here, as in the three-level ultrasound technique. The skin coverage shown is that of all three injections together." + (L === 4 ? " A single injection at C4 is the common alternative; trials gave 10 to 20 mL." : ""), 8],
       cites: { derm: [8, 1], myo: [2, 10, 33], osteo: [25] },
-      note: "Draft awaiting clinical sign-off (6 December 2026). Skin territories are whole-nerve maps. The diaphragm, middle scalene and levator scapulae are shown as partly blocked (motor branches from Gray's Anatomy); the infrahyoid and laryngeal muscles, longus capitis and the vertebrae are not in the 3D model."
+      note: "Draft awaiting review. Skin territories are whole-nerve maps. The diaphragm, middle scalene and levator scapulae are shown as partly blocked (motor branches from Gray's Anatomy); the infrahyoid and laryngeal muscles, longus capitis and the vertebrae are not in the 3D model."
     };
   }
   var PRESS = "No pressure study exists for the cervical plexus. At the interscalene roots, with the needle touching a root, opening injection pressure reached 15 psi or more";

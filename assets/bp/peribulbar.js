@@ -103,7 +103,7 @@
     level: k === "peri" ? ["Peribulbar: outside the cone", "The fluid is placed in the extraconal fat behind the equator. It can reach the cone: in cadavers no membrane separated the fat outside the cone from the fat inside it.", 2]
       : ["Retrobulbar: inside the cone", "The fluid is placed in the intraconal fat behind the globe, beside the optic nerve and its vessels.", 20],
     cites: { derm: [4, 40], myo: k === "peri" ? [4, 32, 3, 39] : [4, 48, 49, 59], osteo: [] },
-    note: "Draft awaiting clinical sign-off (6 December 2026). The head is shown skin only. The 3D skin map has whole divisions only: the ophthalmic division is tinted pale to mark the nerve involved. The cornea and conjunctiva are not skin and are not drawn. The eye and lid muscles are not yet in the 3D model."
+    note: "Draft awaiting review. The head is shown skin only. The 3D skin map has whole divisions only: the ophthalmic division is tinted pale to mark the nerve involved. The cornea and conjunctiva are not skin and are not drawn. The eye and lid muscles are not yet in the 3D model."
   }; };
   var ALTS = [["peribulbar", "Peribulbar (extraconal)"], ["retrobulbar", "Retrobulbar (intraconal)"]];
   var SV = { region: "Right eye and orbit", view: { body: "face" } };

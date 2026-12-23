@@ -140,7 +140,7 @@
       view: { body: "neck" }, peel: { c: [-70, -40, 1400], r: 200, rg: "neck" },
       level: ["C6, beneath the prevertebral fascia", "With the lateral approach, 5 mL spread from C4 to T1 beneath the fascia.", 1],
       cites: { derm: [4, 44, 13, 27, 12], myo: [4, 14] },
-      note: "Draft awaiting clinical sign-off (6 December 2026). This is a sympathetic block, not a somatic one: no skin is numb, so the 3D skin is shown uncoloured. The sympathetic trunk, the larynx and its muscles are not in the 3D model, and the 3D view shows the right side only."
+      note: "Draft awaiting review. This is a sympathetic block, not a somatic one: no skin is numb, so the 3D skin is shown uncoloured. The sympathetic trunk, the larynx and its muscles are not in the 3D model, and the 3D view shows the right side only."
     },
     steps: [
       { to: 14, say: "The needle enters at the lateral end of the probe, in plane, and travels from lateral to medial." },

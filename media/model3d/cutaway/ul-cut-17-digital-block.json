@@ -3,14 +3,14 @@
  "id": "ul-cut-17-digital-block",
  "version": 1,
  "generated": "2026-12-19",
- "status": "Draft for clinical sign-off. Software output for review; not clinical validation. Adult anatomy model; illustrative; not to scale.",
+ "status": "Draft awaiting review. Software output for review; not clinical validation. Adult anatomy model; illustrative; not to scale.",
  "language": "en-GB",
  "page": "digital-block.html",
  "brief": "docs/nora2-ai/cutaway/plan-upper-limb.json (id ul-cut-17-digital-block) and docs/nora2-ai/cutaway/defs-upper-limb.json (id digital-traditional-dorsal); the page's text and references",
  "units": "mm",
  "captions": {
-  "child_page": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft for clinical sign-off.",
-  "adult_page": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+  "child_page": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft awaiting review.",
+  "adult_page": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
   "key": [
    "Real (adult model, cut by the block): the proximal phalanx, the extensor, lumbrical and flexor tendons and the synovial flexor tendon sheath; the ulnar palmar digital nerve and artery, the dorsal digital nerves, the ulnar palmar digital vein and the dorsal digital veins are tubes round centre lines of the adult model.",
    "Constructed from published anatomy: the outline of the finger (skin and subcutaneous tissue), the radial palmar digital nerve, artery and vein, the dorsal digital arteries (re-seated in the subcutaneous tissue), the fibrous flexor sheath, Grayson's ligaments.",
@@ -1443,7 +1443,7 @@
   "mesh_integrity_after_quantisation": true
  },
  "still": {
-  "status": "Data for the still picture of the patient. A rendered picture of an illustrative adult body surface; no measurement; no patient. Draft for clinical sign-off.",
+  "status": "Data for the still picture of the patient. A rendered picture of an illustrative adult body surface; no measurement; no patient. Draft awaiting review.",
   "body": {
    "label": "Adult model, right hand, back of the hand towards the viewer; two needles at the sides of the base of the middle finger. Illustrative.",
    "source": "media/model3d/cutaway/body-adult-arm-r (site atlas skin, BodyParts3D-derived)",
@@ -5961,7 +5961,7 @@
     "variant": "Traditional dorsal digital block: one needle on each side of the base of the finger from the back, first under the dorsal skin, then advanced beside the phalanx towards the palm [R2, DEF]. Shown on the right middle finger.",
     "show_first": true,
     "buildable": true,
-    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
     "patient_still": {
      "position": "Not stated in the sources [DEF]. The picture shows the right hand from the back.",
      "caption": "Adult model, right hand seen from the back; needles at the sides of the base of the middle finger. Illustrative.",

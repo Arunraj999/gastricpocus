@@ -26,6 +26,6 @@
     peel: { c: [-150, -60, 1250], r: 520 },
     level: ["The front of the joint only", "The suprascapular nerve supplies the back and top of the joint and the subacromial region. An anterior injection was not designed to reach it.", 3],
     cites: { derm: [5, 1], myo: [2, 7, 4, 25, 5, 16], osteo: [3, 14, 19, 1] },
-    note: "Draft awaiting clinical sign-off (6 December 2026). The 3D second screen for this block, including these skin, motor and joint views, follows the sources cited and has not yet been reviewed. The model colours whole bones: a pale bone means only part of it (here the joint capsule) is covered."
+    note: "Draft awaiting review. The model colours whole bones: a pale bone means only part of it (here the joint capsule) is covered."
   }
 };

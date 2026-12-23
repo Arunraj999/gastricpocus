@@ -12,7 +12,7 @@
    "variant": "Level 1, spiral groove: beside the nerve on the back of the humerus, beneath the lateral head of triceps [ref1, ref3]. Show first (the page's player opens on this level).",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
    "patient_still": {
     "position": "Either the arm lying across the chest with the shoulder adducted and internally rotated and the elbow flexed [ref3], or the arm abducted to 90 degrees with the elbow flexed to 90 degrees [ref43]. Operator on the side being blocked [ref3].",
     "caption": "Adult model, right arm, posterolateral side at point B; arm at the side. Illustrative.",
@@ -466,7 +466,7 @@
     {
      "n": 15,
      "adds": "Whole block, free turning",
-     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off. Seen from the elbow, so the back of the arm is on the left and the needle side on the right.",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review. Seen from the elbow, so the back of the arm is on the left and the needle side on the right.",
      "cite": []
     }
    ],

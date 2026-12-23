@@ -56,7 +56,7 @@
     view: { body: "neck" }, peel: { c: [-70, -40, 1400], r: 200, rg: "neck" },
     level: lvl,
     cites: { derm: [2, 21], myo: [2, 10] },
-    note: "Draft awaiting clinical sign-off (6 December 2026). These blocks numb mucosa, not skin, so the 3D skin is shown uncoloured. The larynx, its cartilages and its muscles are not yet in the 3D model."
+    note: "Draft awaiting review. These blocks numb mucosa, not skin, so the 3D skin is shown uncoloured. The larynx, its cartilages and its muscles are not yet in the 3D model."
   }; };
   var DERM_SLN = [["iSLN", "Mucosa above the vocal cords (internal branch): base of the tongue, back of the epiglottis, aryepiglottic folds and arytenoids", "yes"],
     ["RLN", "Vocal cords and the trachea below them (recurrent laryngeal nerve): add a transtracheal injection or topical spray", "no"],

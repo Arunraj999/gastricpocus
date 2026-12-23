@@ -779,7 +779,7 @@
     setOp();
   };
   P.pocus = function () {
-    if (false && li >= 0 && /gastric|airway/.test(location.pathname)) { var ph = $(".pagehead"), nt = TX[/airway/.test(location.pathname) ? "The airway POCUS pages are shown in English until the text has been signed off; translations will follow." : "The gastric POCUS pages are shown in English until the text has been signed off; translations will follow."]; if (ph && nt) ph.insertAdjacentHTML("beforeend", '<p class="note" style="margin-top:10px">' + nt[li] + "</p>"); }
+    if (false && li >= 0 && /gastric|airway/.test(location.pathname)) { var ph = $(".pagehead"), nt = TX[/airway/.test(location.pathname) ? "The airway POCUS pages are shown in English until the text has been reviewed; translations will follow." : "The gastric POCUS pages are shown in English until the text has been reviewed; translations will follow."]; if (ph && nt) ph.insertAdjacentHTML("beforeend", '<p class="note" style="margin-top:10px">' + nt[li] + "</p>"); }
     var out = $("#gv-out");
     if (out) {
       var f1 = function (x, d) { return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); };
@@ -868,7 +868,7 @@
   if (li >= 0) {
     trTree(document.body);
     var top = $(".top");
-    if (top && TX["Translated text is awaiting review by a clinician who speaks the language. If anything is unclear, the English version is the reference."]) top.insertAdjacentHTML("afterend", '<p class="langnote">' + TX["Translated text is awaiting review by a clinician who speaks the language. If anything is unclear, the English version is the reference."][li] + "</p>");
+    if (top && TX["Translated text is awaiting review. If anything is unclear, the English version is the reference."]) top.insertAdjacentHTML("afterend", '<p class="langnote">' + TX["Translated text is awaiting review. If anything is unclear, the English version is the reference."][li] + "</p>");
     try { new MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, trTree); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   }
 })();

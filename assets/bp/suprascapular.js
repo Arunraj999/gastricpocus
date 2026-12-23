@@ -4,7 +4,7 @@
    Reference numbers are those on suprascapular.html. Draft awaiting clinical sign-off (6 December 2026). */
 (function () {
   var BP = window.NORA_BP = window.NORA_BP || {};
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). The 3D second screen for this block, including these skin, myotome and osteotome views, follows the sources cited and has not yet been reviewed. The model colours whole bones: a pale bone means only part of it (here the joint capsule and ligaments) is covered.";
+  var NOTE = "Draft awaiting review. The model colours whole bones: a pale bone means only part of it (here the joint capsule and ligaments) is covered.";
   var BACK = { body: "shoulder", hv: [-0.6, 0.4, -0.75] };
   var SSN = { cap: "External rotation of the shoulder", who: "Suprascapular nerve → infraspinatus and supraspinatus", re: "supraspinatus|infraspinatus", move: "sext",
     view: { body: "shoulder", hv: [-0.55, 0.5, -0.7], zoom: 0.85 }, mus: ["Supraspinatus", "Infraspinatus"],
@@ -136,12 +136,12 @@
     dsn: rec([
       { movement: "Scapular elevation and retraction", muscles: "levator scapulae, rhomboid major and minor", nerve: "dorsal scapular nerve", roots: "C5 (C4)", acceptable: false, sketch: "scapelev",
         action: "withdraw: a nerve inside the middle scalene; the tip is too deep and posterior. Come back to the plane under omohyoid",
-        note: "This nerve was located in or on the middle scalene at the interscalene level, 77% of them by stimulation (Hanson and Auyong 2013). The movement wording is the player's, inferred from the muscles the nerve supplies (levator scapulae and the rhomboids): the cited abstract names the nerve, not the movement, and no source read names the stimulator response of this nerve. NYSORA's interscalene table reads a 'twitch of the scapula' at this level as serratus anterior, which it attributes to the thoracodorsal nerve; the player keeps the dorsal scapular nerve's own muscles. Awaiting Dr Mohanraj's decision." }
+        note: "This nerve was located in or on the middle scalene at the interscalene level, 77% of them by stimulation (Hanson and Auyong 2013). The movement wording is the player's, inferred from the muscles the nerve supplies (levator scapulae and the rhomboids): the cited abstract names the nerve, not the movement, and no source read names the stimulator response of this nerve. NYSORA's interscalene table reads a 'twitch of the scapula' at this level as serratus anterior, which it attributes to the thoracodorsal nerve; the player keeps the dorsal scapular nerve's own muscles. Awaiting review." }
     ], [HANSON, NEAL, NYS, ROOTS]),
     ltn: rec([
       { movement: "Scapular protraction: the chest wall twitches", muscles: "serratus anterior", nerve: "long thoracic nerve", roots: "C5, C6, C7", acceptable: false, sketch: "scappro",
         action: "withdraw: a nerve inside the middle scalene; the tip is too deep. Come back to the plane under omohyoid",
-        note: "Sources differ: the cited study found this nerve by stimulation in 23% of the nerves in the middle scalene (Hanson and Auyong 2013) but its abstract names neither the muscle nor the movement; a secondary source (NYSORA) names serratus anterior. Kept pending Dr Mohanraj's decision." }
+        note: "Sources differ: the cited study found this nerve by stimulation in 23% of the nerves in the middle scalene (Hanson and Auyong 2013) but its abstract names neither the muscle nor the movement; a secondary source (NYSORA) names serratus anterior. Kept, awaiting review." }
     ], [HANSON, NYS, ROOTS])
   };
 })();

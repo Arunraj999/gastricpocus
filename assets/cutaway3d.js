@@ -1788,7 +1788,7 @@ function matchLayers(C, token) {
 }
 function captionOf(C) {
   const man = C.man, def = C.def || {}, top = C.defTop || {}, st = man.still || {}, child = def.population ? def.population === 'child' : /child|infant|baby/i.test((st.body && st.body.label) || '');
-  let cap = (man.captions && (child ? man.captions.child_page : man.captions.adult_page)) || def.caption || top.caption_child || 'Illustrative. Not to scale. Draft for clinical sign-off.';
+  let cap = (man.captions && (child ? man.captions.child_page : man.captions.adult_page)) || def.caption || top.caption_child || 'Illustrative. Not to scale. Draft awaiting review.';
   if (man.closed_up && man.closed_up.on && !/closed up/i.test(cap)) cap += ' Layers closed up; not to scale.';
   return cap;
 }
@@ -2021,7 +2021,7 @@ function buildFurniture(C) {
   const ids = []; for (const s of (C.tour ? C.tour.steps : [])) for (const id of s.cite || []) if (!ids.includes(id)) ids.push(id);
   const list = (title, arr) => { const xs = (arr || []).map(x => clean(typeof x === 'string' ? x : (x && (x.text || x.name)) || '')).filter(Boolean); return xs.length ? '<h4>' + esc(title) + '</h4><ul>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : ''; };
   d.src.innerHTML = list('Sources named in the guide', ids.map(id => (top.source_ids || {})[id]).filter(Boolean)) + list('Anatomy and body', [top.credit || '', ...(man.credits || [])].filter(Boolean))
-      + '<p>Illustrative teaching figure. Depths, angles and volumes in it are not measurements. Draft awaiting clinical review.</p>';
+      + '<p>Illustrative teaching figure. Depths, angles and volumes in it are not measurements. Draft awaiting review.</p>';
 }
 function measure(C) {
   const el = C.el, st = C.dom.stage; C.narrow = el.clientWidth < 560; C.G.narrow = C.narrow; el.classList.toggle('cw3d-narrow', C.narrow); C.W = Math.max(50, st.clientWidth); C.H = Math.max(50, st.clientHeight);

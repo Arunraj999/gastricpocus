@@ -72,7 +72,7 @@
     view: { body: "neck" }, peel: { c: [-70, -40, 1450], r: 260, rg: "neck" },
     level: lvl,
     cites: { derm: [1, 19, 32], myo: [10, 33, 1], osteo: [25] },
-    note: "Draft awaiting clinical sign-off (6 December 2026). Skin territories are whole-nerve maps. The bone view follows one cadaver study of the clavicle; deep structures of the neck are not shown."
+    note: "Draft awaiting review. Skin territories are whole-nerve maps. The bone view follows one cadaver study of the clavicle; deep structures of the neck are not shown."
   }; };
 
   /* ---------- svFig: an original axial section at the nerve point and a side view of the branches ----------

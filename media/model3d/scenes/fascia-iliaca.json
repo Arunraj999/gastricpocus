@@ -2,9 +2,9 @@
  "id": "fascia-iliaca",
  "title": "Fascia iliaca block: 3D anatomy (suprainguinal and infrainguinal)",
  "page": "fascia-iliaca.html",
- "status": "draft for clinical sign-off",
+ "status": "draft awaiting review",
  "side": "right",
- "caption": "Illustrative. Adult anatomy model. Draft for clinical sign-off.",
+ "caption": "Illustrative. Adult anatomy model. Draft awaiting review.",
  "kicker": "Right groin, adult model: both approaches",
  "summary": "The fascia iliaca lines the inner surface of iliacus and psoas. The femoral nerve and the lateral femoral cutaneous nerve run in the iliac fossa beneath it; the obturator nerve runs along the medial border of psoas, deep in the pelvis, and is reached inconsistently.[5][17] The local anaesthetic, in green, is placed beneath the fascia iliaca on iliacus: below the inguinal ligament (infrainguinal) or above it, in the iliac fossa (suprainguinal).[5][1] ASIS: anterior superior iliac spine. AIIS: anterior inferior iliac spine. LFCN: lateral femoral cutaneous nerve. DCIA: deep circumflex iliac artery.",
  "pack": {
@@ -1706,7 +1706,7 @@
   "isoMuscle": 0.1,
   "isoOther": 0.14,
   "releaseAfter": 4000,
-  "note": "Illustrative. Adult anatomy model. Draft for clinical sign-off.",
+  "note": "Illustrative. Adult anatomy model. Draft awaiting review.",
   "focus": [
    "n_femoral",
    "n_lfcn",

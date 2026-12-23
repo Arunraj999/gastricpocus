@@ -324,7 +324,7 @@ const CSS = `.bs3d{background:#0B1020;color:#E9EEF8;border-radius:14px;overflow:
 @media (prefers-reduced-motion:reduce){.bs3d *{transition:none!important;animation:none!important}}`;
 function injectCSS() { if (document.getElementById('bs3d-css')) return; const s = document.createElement('style'); s.id = 'bs3d-css'; s.textContent = CSS; document.head.appendChild(s); }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const TAGS = { illustrative: ['ill', 'illustrative'], schematic: ['sch', 'schematic'], draft: ['warn', 'draft for sign-off'], made: ['chk', 'constructed from published anatomy'], derived: ['ill', 'derived, illustrative'], described: ['sch', 'schematic, drawn to the described course'] };
+const TAGS = { illustrative: ['ill', 'illustrative'], schematic: ['sch', 'schematic'], draft: ['warn', 'draft awaiting review'], made: ['chk', 'constructed from published anatomy'], derived: ['ill', 'derived, illustrative'], described: ['sch', 'schematic, drawn to the described course'] };
 const tagHTML = fl => (fl || []).filter(f => TAGS[f]).map(f => `<span class="bs3d-tag ${TAGS[f][0]}">${TAGS[f][1]}</span>`).join(' ');
 const KIND = { bone: 'Bone', muscle: 'Muscle', nerve: 'Nerve', vessel: 'Vessel', marker: 'Block level', landmark: 'Bony landmark', schematic: 'Schematic', territory: 'Periosteal territory', ligament: 'Ligament', fascia: 'Fascia', skin: 'Skin', cut: 'Cut face', probe: 'Probe position', needle: 'Needle', la: 'Local anaesthetic' };
 const RAD = { root: 2.4, trunk: 2.8, division: 2.1, cord: 2.5, nerve: 1.9, branch: 1.3 };
@@ -336,7 +336,7 @@ export function mountBlockScene(el, opts = {}) {
   let renderer, scene, camera, controls, root, frameC = new THREE.Vector3(), frameR = 100, frameBox = [], terr = null, occT = 0, lastCam = '', ro;
   const items = [], byId = {}, labs = [], groupsOn = {}, ray = new THREE.Raycaster(), _v = new THREE.Vector3(), _w = new THREE.Vector3();
   let blk = null, PK = null; /* block extras: both stay null unless the scene names a mesh pack or has a "block" section */
-  el.classList.add('bs3d'); el.innerHTML = `<div class="bs3d-cap"><h2 class="bs3d-t">3D anatomy</h2><span class="bs3d-tag">Adult</span><span class="bs3d-tag warn">Draft for clinical sign-off</span><p class="bs3d-sub"></p></div>
+  el.classList.add('bs3d'); el.innerHTML = `<div class="bs3d-cap"><h2 class="bs3d-t">3D anatomy</h2><span class="bs3d-tag">Adult</span><span class="bs3d-tag warn">Draft awaiting review</span><p class="bs3d-sub"></p></div>
 <div class="bs3d-stage" tabindex="0" role="application" aria-roledescription="3D model" aria-label="3D anatomy model. Drag or use the arrow keys to turn it; plus and minus zoom; Escape clears the selection."><p class="bs3d-load">Loading 3D anatomy…</p><svg class="bs3d-lines" aria-hidden="true"></svg><div class="bs3d-labs"></div><div class="bs3d-badge" aria-hidden="true"></div><svg class="bs3d-comp" viewBox="-39 -39 78 78" aria-hidden="true"></svg><p class="bs3d-hint">Drag to turn · scroll or pinch to zoom · arrow keys when focused</p></div>
 <div class="bs3d-bar bs3d-views" role="toolbar" aria-label="Views"></div><div class="bs3d-bar bs3d-togs" role="toolbar" aria-label="Show or hide"></div>
 <div class="bs3d-info" aria-live="polite"></div><div class="bs3d-list" role="group" aria-label="Structures in this scene"></div><div class="bs3d-leg"></div><details class="bs3d-src"><summary>Sources</summary><div></div></details>`;
@@ -365,7 +365,7 @@ export function mountBlockScene(el, opts = {}) {
   /* ---------- build ---------- */
   async function build() {
     S = typeof opts.scene === 'string' ? await fetchJSON(/\.json/.test(opts.scene) ? opts.scene : SCENES + opts.scene + '.json?v=2') : opts.scene; scrub(S); if (disposed) return;
-    $('.bs3d-t').textContent = S.title; $('.bs3d-sub').innerHTML = esc(S.caption || 'Adult anatomy. Draft for clinical sign-off.') + (S.side ? ` Right side shown.` : '');
+    $('.bs3d-t').textContent = S.title; $('.bs3d-sub').innerHTML = esc(S.caption || 'Adult anatomy. Draft awaiting review.') + (S.side ? ` Right side shown.` : '');
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setClearColor(0x0B1020, 1); renderer.localClippingEnabled = true;
     stage.insertBefore(renderer.domElement, stage.firstChild); renderer.domElement.setAttribute('aria-hidden', 'true');
     scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(30, 1, 5, 6000);

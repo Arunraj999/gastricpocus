@@ -12,7 +12,7 @@
       "variant": "Posterior approach: floor of the supraspinous fossa, beneath the fascia of supraspinatus [R3].",
       "show_first": true,
       "buildable": true,
-      "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+      "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
       "patient_still": {
         "position": "Drawn: sitting, seen from behind. Both positions are described: the description followed on the page has the patient prone with a pillow under the chest [R3]; other studies sit the patient [R39].",
         "caption": "Drawn: patient sitting, seen from behind (right shoulder). Both positions are described: prone in the description followed here, sitting in other studies. Probe over the supraspinous fossa, just above the spine of the scapula. Illustrative.",
@@ -479,7 +479,7 @@
         {
           "n": 15,
           "adds": "Whole block, free turning",
-          "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off. Nerve depth set to the published median of 35 mm; layers closed up; subcutaneous fat drawn thinner than the model.",
+          "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review. Nerve depth set to the published median of 35 mm; layers closed up; subcutaneous fat drawn thinner than the model.",
           "cite": []
         }
       ],

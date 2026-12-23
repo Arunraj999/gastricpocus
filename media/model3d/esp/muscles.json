@@ -38,11 +38,11 @@
  },
  "statement": "Software output for review. Geometry: Z-Anatomy meshes (BodyParts3D-derived), ADULT, at source resolution. The fibre lines follow the sculpted relief of the source meshes and are ILLUSTRATIVE: they are not measured fascicles, pennation or intramuscular tendons, and no attachment is assumed. Tendon and aponeurosis areas are the source's own \"Tendon\" material. Nothing here is anatomically validated; that needs review by a qualified human expert. There is no paediatric muscle geometry: these meshes must not be scaled and presented as a child.",
  "encoding": "<key>.bin, little-endian: pos u16x3 (p = q_min + q * q_step, site mm), pi u16x3 (same grid; streamline foot-point coordinate), fib i8x3 (/127, unit tangent fibre direction), ten u8 (/255 tendon weight), lc u8 (log2 c = v/255*10-5), att u8 (0 none, 1 origin footprint, 2 insertion footprint), pad to 4, idx u16 or u32 triangles",
- "what": "Back muscles for the ESP 3D anatomy scene, layers L1 to L5, both sides. Draft for clinical sign-off. Adult anatomy.",
+ "what": "Back muscles for the ESP 3D anatomy scene, layers L1 to L5, both sides. Draft awaiting review. Adult anatomy.",
  "labels_on_screen": [
   "Adult anatomy",
   "Fibre lines are illustrative",
-  "Draft for clinical sign-off"
+  "Draft awaiting review"
  ],
  "loading": {
   "module": "assets/musclefibre.js (unchanged)",

@@ -1,5 +1,5 @@
 {
- "about": "Adult body surface for the STILL picture of the cutaway tissue blocks (the patient with the probe). The site atlas skin (media/model3d/skin2_pos.wasm, skin2_idx.wasm: BodyParts3D-derived adult body surface), cropped to the head, neck, shoulders and upper trunk. No vertex moved. Illustrative body: no measurement, no anatomy claim. Draft for clinical sign-off.",
+ "about": "Adult body surface for the STILL picture of the cutaway tissue blocks (the patient with the probe). The site atlas skin (media/model3d/skin2_pos.wasm, skin2_idx.wasm: BodyParts3D-derived adult body surface), cropped to the head, neck, shoulders and upper trunk. No vertex moved. Illustrative body: no measurement, no anatomy claim. Draft awaiting review.",
  "generated": "2026-12-10",
  "written_by": "docs/nora2-ai/cutaway/reports/build-ul-cut-01-interscalene.md (worker script make_body_adult.py, scratchpad)",
  "format": {

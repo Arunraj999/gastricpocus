@@ -3,7 +3,7 @@
  "generated": "2026-12-06",
  "block": "fascia iliaca compartment block",
  "population": "adult",
- "caption": "Adult anatomy model (BodyParts3D / Z-Anatomy). Draft for clinical sign-off.",
+ "caption": "Adult anatomy model (BodyParts3D / Z-Anatomy). Draft awaiting review.",
  "statement": "Software output for review. Adult geometry from Z-Anatomy (built on BodyParts3D). Checked by software only: not anatomically or clinically validated. There is no child geometry here.",
  "frame": "site model frame, millimetres: +x = patient's left (right limb is x < -0.6), -y = anterior, +z = superior",
  "za_to_site": {

@@ -12,7 +12,7 @@
    "variant": "Median nerve above the wrist: beneath the forearm fascia beside the nerve, proximal to the carpal tunnel [R1]. Show first (the page's player opens on this nerve). The needle shows the median injection; the ulnar nerve and artery and the radial artery are in the block.",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
    "patient_still": {
     "position": "Not stated in the sources for the wrist level [DEF]. The plan: supine, forearm supinated, wrist slightly extended [PLAN]. The model cannot be posed: its arm hangs at the side with the forearm close to supinated.",
     "caption": "Adult model, right wrist; arm at the side, forearm close to supinated. Illustrative.",
@@ -715,7 +715,7 @@
     {
      "n": 28,
      "adds": "Whole block, free turning",
-     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off. Seen from the elbow, so the ulnar side is on the left.",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review. Seen from the elbow, so the ulnar side is on the left.",
      "cite": []
     }
    ],

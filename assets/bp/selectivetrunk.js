@@ -3,7 +3,7 @@
    Reference numbers are those on selective-trunk.html. Original schematic, not an ultrasound image and not to scale.
    Draft awaiting clinical sign-off (6 December 2026). */
 (function () {
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). The 3D second screen for this block follows the sources cited and has not yet been reviewed. Each view shows one trunk only: no study has measured a single trunk injection on its own, so the skin, muscle and bone shown for one trunk follow the roots that form it (standard anatomy). The studies measured the complete block of all three trunks. The model colours whole bones and whole dermatomes: a pale one means part of it is covered, or it is covered in some patients only.";
+  var NOTE = "Draft awaiting review. Each view shows one trunk only: no study has measured a single trunk injection on its own, so the skin, muscle and bone shown for one trunk follow the roots that form it (standard anatomy). The studies measured the complete block of all three trunks. The model colours whole bones and whole dermatomes: a pale one means part of it is covered, or it is covered in some patients only.";
   var ALTS = [["setb_upper", "Superior trunk (C5–C6)"], ["setb_middle", "Middle trunk (C7)"], ["setb_lower", "Inferior trunk (C8–T1)"]];
   /* muscle groups (BodyParts3D names, right side; anchored where a lower-limb muscle shares the name) */
   var ST_RE = "deltoid|supraspinatus|infraspinatus|teres minor|subscapularis|biceps brachii|\\bbrachialis|brachioradialis",
@@ -213,7 +213,7 @@
         note: "This nerve was located in or on the middle scalene at the interscalene level, 77% of them by stimulation (Hanson and Auyong 2013); too posterior (Neal 2009). The movement wording is the player's: the cited abstract names the nerve, not the movement." }], [HANSON, NEAL, ROOTS]),
       ltn: rec([{ movement: "Scapular protraction: the chest wall twitches", muscles: "serratus anterior", nerve: "long thoracic nerve", roots: "C5, C6, C7", acceptable: false, sketch: "scappro",
         action: "withdraw out of the middle scalene, towards the trunk you are aiming for",
-        note: "Sources differ: the cited study found this nerve by stimulation in 23% of the nerves in the middle scalene (Hanson and Auyong 2013) but its abstract names neither the muscle nor the movement; a secondary source (NYSORA) names serratus anterior. Kept pending Dr Mohanraj's decision." }], [HANSON, NYS, ROOTS])
+        note: "Sources differ: the cited study found this nerve by stimulation in 23% of the nerves in the middle scalene (Hanson and Auyong 2013) but its abstract names neither the muscle nor the movement; a secondary source (NYSORA) names serratus anterior. Kept, awaiting review." }], [HANSON, NYS, ROOTS])
     };
   }
   P.setb_upper.stim = trunk("st");

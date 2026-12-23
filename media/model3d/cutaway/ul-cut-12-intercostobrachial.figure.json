@@ -12,7 +12,7 @@
    "variant": "Intercostobrachial nerve, distal approach: in the axilla, beneath the axillary fascia on the conjoint tendon, about 3 cm caudal to the axillary artery [R11; R12]. The approach shown in the page's player.",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
    "patient_still": {
     "position": "Supine, with the shoulder abducted to expose the axilla [R18]. The still shows the probe on the inner arm just below the armpit.",
     "caption": "Adult (illustrative body surface). For the block the shoulder is abducted; the probe is shown on the front of the inner arm just below the armpit. Illustrative.",
@@ -605,7 +605,7 @@
     {
      "n": 25,
      "adds": "Whole block, free turning",
-     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
      "cite": []
     }
    ],

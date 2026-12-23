@@ -1,7 +1,7 @@
 {
  "format": "nora2-skin-region-1",
  "generated": "2026-12-07 01:19",
- "caption": "Adult anatomy model (BodyParts3D / Z-Anatomy). Draft for clinical sign-off.",
+ "caption": "Adult anatomy model (BodyParts3D / Z-Anatomy). Draft awaiting review.",
  "what": "Site atlas adult skin, lower trunk and both upper thighs, arms left out; a see-through outline only.",
  "source": "media/model3d/skin2_pos.wasm, skin2_idx.wasm, skin2_att.wasm (site atlas skin), with the atlas dignity smoothing of the groin (assets/a3skin.js neutralGroin)",
  "frame": "site model frame, mm: +x patient left, -y anterior, +z superior",

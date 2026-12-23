@@ -1,7 +1,7 @@
 {
  "format": "nora2-skin-region-1",
  "generated": "2026-12-11 03:29",
- "caption": "Illustrative. Adult anatomy model. Draft for clinical sign-off.",
+ "caption": "Illustrative. Adult anatomy model. Draft awaiting review.",
  "frame": "site model frame, millimetres: +x = patient's left (right side is x < -0.6), -y = anterior, +z = superior",
  "what": "Site atlas adult skin (media/model3d/tr/skin_tr) cropped for the thoracic paravertebral guided tour: the whole back of the trunk and neck (vertex attribute region = trunk or neck; the arms left out), behind y = -70 mm and above z = 1040 mm, plus a 12 mm band each side of each probe plane through the whole body, so that each plane cuts the skin at the back and at the front. A see-through outline only.",
  "source": "media/model3d/tr/skin_tr.json / .bin (mesh skin_tr)",

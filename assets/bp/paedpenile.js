@@ -19,7 +19,7 @@
   var BP = window.NORA_BP = window.NORA_BP || {};
   var ALTS = [["paedpenile", "Beneath Buck's fascia"], ["paedpenilesp", "Subpubic space"]];
   var SENS = "No motor response: a sensory nerve";
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). The coverage shown follows the sources cited on this page and has not yet been reviewed. The skin map has no separate territory for the dorsal nerve of the penis: the pale area is the whole pudendal territory, marked 'partly' because this block reaches only its penile part.";
+  var NOTE = "Draft awaiting review. The skin map has no separate territory for the dorsal nerve of the penis: the pale area is the whole pudendal territory, marked 'partly' because this block reaches only its penile part.";
   var DN = { cap: SENS, who: "Dorsal nerve of the penis (pudendal nerve) → skin of the shaft and glans", re: "^nomuscle$", view: { body: "groin" }, mus: [],
     palsy: "numbness of the penis. Haematoma, urethral injury and ischaemia of the glans have been reported after penile block." };
   var RECLAB = { strong: ["Named in the technique", "technique"], weak: ["Worth finding", "worth finding"] };

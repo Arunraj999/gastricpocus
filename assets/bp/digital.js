@@ -22,7 +22,7 @@
 (function () {
   var BP = window.NORA_BP = window.NORA_BP || {};
   var ALTS = [["digital_web", "Traditional (dorsal)"], ["digital_sc", "Single subcutaneous (palmar)"], ["digital_transthecal", "Transthecal"]];
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). The 3D second screen for these blocks, including the skin, motor and bone views, follows the sources cited on this page and has not yet been reviewed. The 3D skin is mapped by whole nerve, so the finger is not coloured: read the list.";
+  var NOTE = "Draft awaiting review. The 3D skin is mapped by whole nerve, so the finger is not coloured: read the list.";
   var REFS = { press: 30, dog: 31, last: 32 };
   var PRESS = "No study has measured injection pressure at a digital nerve. The nearest evidence is from brachial plexus roots: in patients, with the needle touching a root, opening injection pressure reached 15 psi or more";
   var REFUSE = "No study has measured injection pressure at a digital nerve. At brachial plexus roots in patients, needle contact raised opening injection pressure to 15 psi or more in 35 of 36 injections; 1 mm away it was usually below 15 psi. Withdraw slightly before injecting.";

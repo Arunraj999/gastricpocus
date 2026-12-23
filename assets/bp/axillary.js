@@ -93,7 +93,7 @@
     "Supraclavicular nerves (C3, C4)": "no"
   };
   var myoNote = "Triceps is shown pale: branches to it leave the radial nerve high in the axilla and may leave above the injection. Deltoid is not blocked: the axillary nerve has already left the plexus. There is no extensor carpi ulnaris in the 3D model.";
-  var note = "Draft awaiting clinical sign-off (6 December 2026). The schematic, the 3D second screen and these skin, muscle and bone views follow the sources cited and have not yet been reviewed. The model colours whole cutaneous territories and whole bones: a pale one means it is covered in some patients only, or was not tested separately.";
+  var note = "Draft awaiting review. The model colours whole cutaneous territories and whole bones: a pale one means it is covered in some patients only, or was not tested separately.";
   var tryIt = { say: "Now try it yourself: drag the needle, change the current, and see what happens off target.", hold: 3200 };
 
   var N = (window.NORA_BP = window.NORA_BP || {});

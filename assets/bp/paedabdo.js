@@ -46,7 +46,7 @@
   var REFUSE = "No study has measured opening injection pressure at these nerves in children. Withdraw slightly until the tip lies beside the nerve, not against it.";
   var CONS = "No consensus list of structures exists for these blocks in children. These are the structures named in the techniques cited on this page.";
   var NOMUS = "These nerves also carry motor fibres to the abdominal wall muscles. No muscle is tinted: the cited studies measured pain relief, not abdominal wall weakness.";
-  function note(extra) { return "Draft awaiting clinical sign-off (6 December 2026). The drawing on the right is an original illustration of a child's anatomy; no adult 3D model is shown on this page. " + extra + " The coverage shown follows the sources cited on this page and has not yet been reviewed."; }
+  function note(extra) { return "Draft awaiting review. The drawing on the right is an original illustration of a child's anatomy; no adult 3D model is shown on this page. " + extra + ""; }
   function refs(o) { var r = { dog: 51, last: 44, cons: 1 }; for (var k in o) r[k] = o[k]; return r; }
   function C(n) { return ' <a class="cite" href="#ref-' + n + '">' + n + "</a>"; }
   var OSTEO = [["No bone or joint: a block of the abdominal wall", "no"]];

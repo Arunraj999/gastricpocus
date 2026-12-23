@@ -62,7 +62,7 @@
     view: { body: "face" },
     level: ["Ultrasound-guided, extraoral", "2 mL of bupivacaine 0.5% each side in adults (10 mg; 20 mg for both sides), beside the foramen and not into it. Infants having cleft lip repair received 0.5 to 1 mL each side.", 39],
     cites: { derm: [1, 2, 34], myo: [1], osteo: [42] },
-    note: "Draft awaiting clinical sign-off (6 December 2026). The 3D skin shows the whole maxillary division in pale colour because only one of its branches is blocked: read the list for the exact area. The head is shown skin-only."
+    note: "Draft awaiting review. The 3D skin shows the whole maxillary division in pale colour because only one of its branches is blocked: read the list for the exact area. The head is shown skin-only."
   };
   var PRESS = "We found no pressure study for the infraorbital nerve. At the interscalene roots, with the needle touching a root, opening injection pressure reached 15 psi or more";
   var REFUSE = "We found no pressure study for the infraorbital nerve. At the interscalene roots, opening injection pressure reached 15 psi or more in 35 of 36 injections with the needle touching a root; 1 mm away it stayed below 15 psi.";

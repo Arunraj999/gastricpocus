@@ -24,7 +24,7 @@
    gap between them, the coccyx (all cartilage before about 2 years, 56), and the positions of the roots and veins. */
 (function () {
   var BP = window.NORA_BP = window.NORA_BP || {};
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). Child anatomy only: no adult 3D model is shown. The drawing is of a child of about 1 year (10 kg); proportions illustrative. In term infants the cord usually ends at L1–L2 (range to L3) and the dural sac at about S2. The levels come from imaging of the spread, which varies widely and keeps rising after injection.";
+  var NOTE = "Draft awaiting review. Child anatomy only: no adult 3D model is shown. The drawing is of a child of about 1 year (10 kg); proportions illustrative. In term infants the cord usually ends at L1–L2 (range to L3) and the dural sac at about S2. The levels come from imaging of the spread, which varies widely and keeps rising after injection.";
   var RECLAB = { strong: ["Named in the technique", "technique"], weak: ["Worth finding", "worth finding"] };
   var CONS = "No consensus list of structures exists for paediatric caudal block. These are the structures named in the ultrasound studies cited on this page.";
   var STIM = "A nerve stimulator is not part of routine caudal block. As a confirmation test, a current of 1 to 10 mA through an insulated needle in the canal produced anal sphincter contraction (S2 to S4) when the needle was correctly placed. It cannot be used once a neuromuscular blocking drug has been given.";

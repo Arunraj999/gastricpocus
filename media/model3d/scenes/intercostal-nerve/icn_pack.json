@@ -3,7 +3,7 @@
  "generated": "2026-12-19",
  "pack": "icn_pack",
  "population": "adult",
- "caption": "Illustrative. Adult anatomy model. Draft for clinical sign-off.",
+ "caption": "Illustrative. Adult anatomy model. Draft awaiting review.",
  "statement": "Software output for review. Adult geometry from Z-Anatomy (built on BodyParts3D). There is no child geometry here.",
  "frame": "site model frame, millimetres: +x = patient's left (right side is x < -0.6), -y = anterior, +z = superior",
  "za_to_site": {

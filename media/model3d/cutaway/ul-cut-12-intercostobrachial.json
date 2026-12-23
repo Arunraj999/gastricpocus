@@ -3,14 +3,14 @@
  "id": "ul-cut-12-intercostobrachial",
  "version": 1,
  "generated": "2026-12-19",
- "status": "Adult anatomy. Draft for clinical sign-off. Software output for review: not anatomically or clinically validated.",
+ "status": "Adult anatomy. Draft awaiting review. Software output for review: not anatomically or clinically validated.",
  "language": "en-GB",
  "page": "intercostobrachial.html",
  "brief": "docs/nora2-ai/cutaway/plan-upper-limb.json (id ul-cut-12-intercostobrachial; the planned substitute medial-cutaneous-forearm-midarm for the parts the source model holds) and docs/nora2-ai/cutaway/defs-upper-limb.json (id intercostobrachial-distal, the approach the page shows first); the lead's instruction of 11 December 2026: build the intercostobrachial block itself, construct the nerve and the opened armpit from published anatomy",
  "units": "mm",
  "captions": {
-  "child_page": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft for clinical sign-off.",
-  "adult_page": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+  "child_page": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft awaiting review.",
+  "adult_page": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
   "key": [
    "Real (adult model, cut by the block): muscles, bones, discs, lung surface.",
    "Drawn (illustrative): skin thickness, fat, fascia between the muscles, pleura or peritoneum, the needle, the local anaesthetic.",
@@ -7635,7 +7635,7 @@
     "variant": "Intercostobrachial nerve, distal approach: in the axilla, beneath the axillary fascia on the conjoint tendon, about 3 cm caudal to the axillary artery [R11; R12]. The approach shown in the page's player.",
     "show_first": true,
     "buildable": true,
-    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
     "patient_still": {
      "position": "Supine, with the shoulder abducted to expose the axilla [R18]. The still shows the probe on the inner arm just below the armpit.",
      "caption": "Adult (illustrative body surface). For the block the shoulder is abducted; the probe is shown on the front of the inner arm just below the armpit. Illustrative.",
@@ -8228,7 +8228,7 @@
      {
       "n": 25,
       "adds": "Whole block, free turning",
-      "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+      "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
       "cite": []
      }
     ],
@@ -8393,7 +8393,7 @@
   "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived). Constructed structures: NORA\u00b2, from the published anatomy cited."
  },
  "still": {
-  "status": "Data for the still picture of the patient. Placements on an illustrative adult body surface; no measurement; no patient. Draft for clinical sign-off.",
+  "status": "Data for the still picture of the patient. Placements on an illustrative adult body surface; no measurement; no patient. Draft awaiting review.",
   "body": {
    "label": "Adult (illustrative body surface). The page: supine with the shoulder abducted to expose the axilla; the surface of the model is not posed: its arm hangs at the side and its armpit is closed.",
    "source": "media/model3d/cutaway/body-adult/ (site atlas skin, BodyParts3D-derived, cropped; manifest.json)",

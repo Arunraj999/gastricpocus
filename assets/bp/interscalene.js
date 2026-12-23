@@ -66,14 +66,14 @@
         responses: [
           { movement: "Scapular elevation and retraction", muscles: "levator scapulae, rhomboid major and minor", nerve: "dorsal scapular nerve", roots: "C5 (C4)", acceptable: false, sketch: "scapelev",
             action: "withdraw: a nerve inside the middle scalene, not the plexus; the needle is too posterior. Steer away from it and continue towards the groove",
-            note: "Found by stimulation in 77% of the nerves seen in or on the middle scalene (ref 8); too posterior (Neal 2009). The movement wording is the player's, inferred from the muscles the nerve supplies (levator scapulae and the rhomboids): the cited abstract names the nerve, not the movement, and no source read names the stimulator response of this nerve. NYSORA's interscalene table reads a 'twitch of the scapula' at this level as serratus anterior, which it attributes to the thoracodorsal nerve; the player keeps the dorsal scapular nerve's own muscles. Awaiting Dr Mohanraj's decision." }
+            note: "Found by stimulation in 77% of the nerves seen in or on the middle scalene (ref 8); too posterior (Neal 2009). The movement wording is the player's, inferred from the muscles the nerve supplies (levator scapulae and the rhomboids): the cited abstract names the nerve, not the movement, and no source read names the stimulator response of this nerve. NYSORA's interscalene table reads a 'twitch of the scapula' at this level as serratus anterior, which it attributes to the thoracodorsal nerve; the player keeps the dorsal scapular nerve's own muscles. Awaiting review." }
         ],
         sources: ["ref:8", NEAL, NYS, ROOTS] },
       ltn: { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: NOTE_THR,
         responses: [
           { movement: "Scapular protraction: the chest wall twitches", muscles: "serratus anterior", nerve: "long thoracic nerve", roots: "C5, C6, C7", acceptable: false, sketch: "scappro",
             action: "withdraw: a nerve inside the middle scalene, not the plexus. Steer away from it and continue towards the groove",
-            note: "Sources differ: the cited study found this nerve by stimulation in 23% of the nerves in the middle scalene (ref 8) but its abstract names neither the muscle nor the movement; a secondary source (NYSORA) names serratus anterior. Kept pending Dr Mohanraj's decision (block-check question 6, 7 December 2026)." }
+            note: "Sources differ: the cited study found this nerve by stimulation in 23% of the nerves in the middle scalene (ref 8) but its abstract names neither the muscle nor the movement; a secondary source (NYSORA) names serratus anterior. Kept, awaiting review." }
         ],
         sources: ["ref:8", NYS, ROOTS] }
     }

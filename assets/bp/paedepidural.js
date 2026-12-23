@@ -19,7 +19,7 @@
 (function () {
   var BP = window.NORA_BP = window.NORA_BP || {};
   var ALTS = [["paedepi_lumbar", "Lumbar (L3–L4)"], ["paedepi_thoracic", "Thoracic (T6–T7)"]];
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). Child anatomy only: no adult 3D model is shown. The drawing is an infant of about 5 kg; proportions illustrative. At term the cord usually ends at L1–L2 (range to L3) and the dural sac at about S2. The dermatome band is an estimate: no study cited on this page maps it in infants.";
+  var NOTE = "Draft awaiting review. Child anatomy only: no adult 3D model is shown. The drawing is an infant of about 5 kg; proportions illustrative. At term the cord usually ends at L1–L2 (range to L3) and the dural sac at about S2. The dermatome band is an estimate: no study cited on this page maps it in infants.";
   var RECLAB = { strong: ["Find on the pre-scan", "pre-scan"], weak: ["Worth finding", "worth finding"] };
   var STIM = "A nerve stimulator on the needle has no role. Stimulation through a catheter threaded from the sacral hiatus (the epidural stimulation or Tsui test) tracks the catheter by the twitches it produces; it was the routine method in a series of 289 children.";
   var PRESS = "No study has measured opening injection pressure at the cauda equina or the spinal cord in children. A needle that touches them has already crossed the dura";

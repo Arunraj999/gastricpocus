@@ -598,11 +598,11 @@
     {
      "n": 18,
      "adds": "Whole block, free turning",
-     "caption": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft for clinical sign-off.",
+     "caption": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft awaiting review.",
      "cite": []
     }
    ],
-   "caption": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft for clinical sign-off.",
+   "caption": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft awaiting review.",
    "key": [
     "Solid: real model geometry.",
     "Drawn to sourced relations, illustrative: skin thickness, fat, fascia, tissue between the processes, pleura sheet, spinal cord.",
@@ -683,6 +683,6 @@
   "abd-52": "Ofri 2018, page reference 52",
   "x-aksu2025": "Aksu 2025, a verified full-text source in the brief; not in this page's reference list"
  },
- "caption_child": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft for clinical sign-off.",
+ "caption_child": "Child of about 1 year (illustrative body). Tissue block: adult anatomy model, shown for a child's block; illustrative, not verified child anatomy. Not to scale. Draft awaiting review.",
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Child body: MakeHuman (CC0)."
 }

@@ -94,7 +94,7 @@
     stages: [null, null, ["Muscle · not in the 3D model", "The chewing muscles, mylohyoid, anterior digastric and the two tensors are supplied by this nerve. They are not yet in the 3D model: read the list."], null, null],
     level: ["Lateral extraoral, behind the lateral pterygoid plate", "Close to the trunk, so the auriculotemporal nerve is included. In cadavers, injectate placed lower, in the pterygomandibular space, did not reach it.", 17],
     cites: { derm: [14, 8, 34, 36], myo: [1, 7, 18], osteo: [14, 10] },
-    note: "Draft awaiting clinical sign-off (6 December 2026). The 3D skin shows the whole mandibular division on one side. The head is shown skin-only; the jaw muscles are not yet in the model."
+    note: "Draft awaiting review. The 3D skin shows the whole mandibular division on one side. The head is shown skin-only; the jaw muscles are not yet in the model."
   };
   var PRESS = "We found no pressure study for the mandibular nerve. At the interscalene roots, with the needle touching a root, opening injection pressure reached 15 psi or more";
   var REFUSE = "We found no pressure study for the mandibular nerve. At the interscalene roots, opening injection pressure reached 15 psi or more in 35 of 36 injections with the needle touching a root; 1 mm away it stayed below 15 psi.";

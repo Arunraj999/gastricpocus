@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"tx-cut-01-erector-spinae\", from docs/nora2-ai/cutaway/defs-tx-cut-01-erector-spinae.json. Illustrative. Draft figure. Awaiting clinical review.",
+ "about": "Figure words for the cutaway tissue block \"tx-cut-01-erector-spinae\", from docs/nora2-ai/cutaway/defs-tx-cut-01-erector-spinae.json. Illustrative. Draft figure awaiting review.",
  "written_by": "make_figure_tx_cut_01.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-01-erector-spinae.json",
  "source_sha256_16": "8e0b9dec9dc6dcba",
@@ -12,7 +12,7 @@
    "variant": "Thoracic, long-axis (parasagittal) view at T5, needle in plane from the caudal end.",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure. Awaiting clinical review.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure awaiting review.",
    "patient_still": {
     "position": "Sitting, lateral or prone [R7]; seen from behind.",
     "caption": "Adult, right upper back: probe parasagittal about 3 cm from the midline over the T5 transverse process.",

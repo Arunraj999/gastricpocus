@@ -12,7 +12,7 @@
    "variant": "Sagittal view, the page's first approach: the probe along the spine over the rib, slid medially until the transverse process shows; the space lies just below and deep to the transverse process; needle in plane from the caudal end [R1]. The page also teaches the transverse view.",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure. Awaiting clinical review.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure awaiting review.",
    "patient_still": {
     "position": "Sitting (the page describes the landmark technique with the patient sitting [R1]).",
     "caption": "Adult model, right side of the upper back at T5/T6, probe along the spine just lateral to the midline. Illustrative.",
@@ -442,7 +442,7 @@
     {
      "n": 18,
      "adds": "Whole block, free turning",
-     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure. Awaiting clinical review. Seen from the side, so the caudal end is on the left.",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure awaiting review. Seen from the side, so the caudal end is on the left.",
      "cite": []
     }
    ],

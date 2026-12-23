@@ -56,7 +56,7 @@
   var STIM = "The greater occipital nerve is mainly a skin nerve, and none of the techniques referenced on this page uses a twitch to find it. This model does not use a nerve stimulator for this block.";
   var CONS = "No consensus statement lists core sonoanatomy for this block. The structures marked are those named in the technique descriptions referenced on this page.";
   var RECLAB = { strong: ["Named in the technique descriptions", "named in the technique descriptions"], weak: ["Also worth finding", "also worth finding"] };
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). Skin territories are whole-nerve maps. The head is shown skin-only, with no peel.";
+  var NOTE = "Draft awaiting review. Skin territories are whole-nerve maps. The head is shown skin-only, with no peel.";
   var GON_NOMUS = "Mainly a skin nerve, but not purely sensory in dissections: in 41 cadavers it sent 1 to 3 small branches into semispinalis capitis on 67 of 82 sides. Whether these carry motor fibres was not tested. No study read for this page reported neck weakness after the block.";
   var GON_R3 = SENS("Greater occipital nerve (C2) → skin of the back of the scalp", "Numbness of the back of the scalp on that side.", GON_NOMUS);
   var TON_R3 = SENS("Third occipital nerve (C3) → skin of the lower back of the head near the midline", "Numbness of the lower back of the head near the midline.", "Its skin branch is reached here. The third occipital nerve also supplies semispinalis capitis; no weakness after this block was reported in the studies read for this page.");

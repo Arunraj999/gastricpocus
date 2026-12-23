@@ -8,7 +8,7 @@
   var D = window.NORA_BP = window.NORA_BP || {};
   var ALTS = [["ulnar_arm", "Above the elbow"], ["ulnar_forearm", "Mid-forearm"], ["ulnar_wrist", "Wrist"]];
   var REC = { strong: ["Named in the technique", "technique"], weak: ["Worth finding", "worth finding"] };
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). Coverage is drawn from the cited anatomical studies; muscle lists without a reference number are standard anatomical teaching. Not yet reviewed by Dr Arun Mohanraj FRCA EDRA.";
+  var NOTE = "Draft awaiting review. Coverage is drawn from the cited anatomical studies; muscle lists without a reference number are standard anatomical teaching.";
   var CONS = "No consensus list of structures has been published for ulnar nerve block. These are the structures named in the anatomical and ultrasound studies cited on this page.";
   var PRESS = "No study of injection pressure at the ulnar nerve was found. In patients having interscalene block, with the needle touching a root, opening injection pressure reached 15 psi or more";
   var REFUSE = "No study of injection pressure at the ulnar nerve was found. At the brachial plexus roots, opening pressure reached 15 psi or more in 35 of 36 injections with the needle touching a root, and stayed below 15 psi 1 mm away.";
@@ -353,7 +353,7 @@
     sources: ["ref:19", "ref:37", "ref:38", NEAL, SEHMBI],
     un: rec([
       { movement: "The fingers spread and the thumb draws in", muscles: "the interossei, abductor digiti minimi, adductor pollicis", nerve: "ulnar nerve (deep branch)", roots: "C8, T1", acceptable: true, move: "fingerabd", sketch: "generic",
-        note: "No source read names the twitch at the wrist (ref 19 does not give it). Flaring of the fingers and thumb adduction are named for the ulnar nerve in general (Neal 2009); at the wrist only the hand muscles remain to answer (standard anatomy). Marked for Dr Mohanraj's decision." }
+        note: "No source read names the twitch at the wrist (ref 19 does not give it). Flaring of the fingers and thumb adduction are named for the ulnar nerve in general (Neal 2009); at the wrist only the hand muscles remain to answer (standard anatomy). Awaiting review." }
     ], ["ref:19", NEAL, SEHMBI, ROOTS])
   };
 })();

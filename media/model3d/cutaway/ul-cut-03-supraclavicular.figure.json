@@ -1,5 +1,5 @@
 {
- "about": "Cutaway tissue block: definition for the supraclavicular block (UL-03) in the shared per-block shape of docs/nora2-ai/block-figures/cutaway-spec.md section 6, built from docs/nora2-ai/cutaway/defs-upper-limb.json (id supraclavicular-corner-pocket) and docs/nora2-ai/cutaway/plan-upper-limb.json (id ul-cut-03-supraclavicular). Every word is the page's, its references' or the plan's; constructed structures carry their own sources. Local draft. Software and drawing definitions only: not anatomical or clinical validation, no clinical sign-off by an AI. Draft for clinical sign-off.",
+ "about": "Cutaway tissue block: definition for the supraclavicular block (UL-03) in the shared per-block shape of docs/nora2-ai/block-figures/cutaway-spec.md section 6, built from docs/nora2-ai/cutaway/defs-upper-limb.json (id supraclavicular-corner-pocket) and docs/nora2-ai/cutaway/plan-upper-limb.json (id ul-cut-03-supraclavicular). Every word is the page's, its references' or the plan's; constructed structures carry their own sources. Local draft. Software and drawing definitions only: not anatomical or clinical validation, no clinical sign-off by an AI. Draft awaiting review.",
  "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
  "written": "2026-12-10; round 2 text pass 19 December 2026 (text_ul_cut_03_09_r2.py)",
  "source_ids": {
@@ -42,7 +42,7 @@
    "variant": "Corner pocket injection, with the commonly added second injection among the trunks [R5, R7] drawn as a second named needle and pool (Show all needles). Show first.",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
    "patient_still": {
     "position": "Not stated in the sources for this block; the page says the head is turned to the other side (no reference). Candidate from a technique that starts with the same view: supine [R51]. The still shows the adult surface as it is: not posed, head not turned.",
     "caption": "Adult model, right supraclavicular fossa. Illustrative.",

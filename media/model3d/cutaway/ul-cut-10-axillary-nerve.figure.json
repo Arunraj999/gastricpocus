@@ -12,7 +12,7 @@
    "variant": "Posterior approach behind the surgical neck of the humerus, tip cranial to the posterior circumflex humeral artery [r1]. The only picture needed (definition axillary-nerve).",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
    "patient_still": {
     "position": "Not settled by the sources: the lateral position in the cadaver studies [r20, r21]; seated with the shoulder in neutral in the landmark study [r3]; the page asks for the back of the shoulder accessible and the arm by the side. The still shows the adult surface as it is: standing in the anatomical position, arm at the side, not posed.",
     "caption": "Adult model, back of the right shoulder below the posterolateral corner of the acromion. Position not settled by the sources (lateral or seated); the surface is not posed. Illustrative.",
@@ -494,7 +494,7 @@
     {
      "n": 17,
      "adds": "Whole block, free turning",
-     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
      "cite": []
     }
    ],

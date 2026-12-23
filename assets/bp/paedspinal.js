@@ -26,7 +26,7 @@
    the lengths of the posterior arches, the vertebral bodies (16 mm), and the positions of the roots and the vein. */
 (function () {
   var BP = window.NORA_BP = window.NORA_BP || {};
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). Child anatomy only: no adult 3D model is shown. The drawing is a term infant of about 3 kg; proportions illustrative. The cord ends at L2/L3 at 27 to 29 weeks postmenstrual age, reaching L1/L2 at about 40 weeks, and below L2 in 13% of infants aged 0 to 30 days. The intercristal line crosses L4/L5 when prone. The upper level of the block varies widely.";
+  var NOTE = "Draft awaiting review. Child anatomy only: no adult 3D model is shown. The drawing is a term infant of about 3 kg; proportions illustrative. The cord ends at L2/L3 at 27 to 29 weeks postmenstrual age, reaching L1/L2 at about 40 weeks, and below L2 in 13% of infants aged 0 to 30 days. The intercristal line crosses L4/L5 when prone. The upper level of the block varies widely.";
   var ROOT_R = { cap: "Roots of the cauda equina", who: "Lower lumbar and sacral roots in the cerebrospinal fluid → legs, bladder and anal sphincter",
     re: "gluteus maximus|gluteus medius|gluteus minimus|extensor hallucis longus|soleus", view: { body: "backlegs" },
     mus: ["Gluteus medius", "Gluteus minimus", "Extensor hallucis longus", "Gluteus maximus", "Soleus"],

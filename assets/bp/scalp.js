@@ -56,7 +56,7 @@
   var CONS = "No consensus statement lists core sonoanatomy for the scalp block. The structures marked are those named in the anatomical and technique studies referenced on this page.";
   var RECLAB = { strong: ["Named in the technique descriptions", "named in the technique descriptions"], weak: ["Also worth finding", "also worth finding"] };
   var WRONG = "Note where this nerve lies and keep the needle away from it.";
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). The head is shown skin-only: there is no head peel, and the facial muscles and temporalis are not yet in the 3D model. Skin territories are whole-division or whole-nerve maps; the exact branch area is in the list.";
+  var NOTE = "Draft awaiting review. The head is shown skin-only: there is no head peel, and the facial muscles and temporalis are not yet in the 3D model. Skin territories are whole-division or whole-nerve maps; the exact branch area is in the list.";
   var MYO = [["VII", "Raising the eyebrow, closing the eye", "Frontalis, orbicularis oculi (facial nerve)", "no"]];
   var MYONOTE = "No muscle is meant to be blocked: at these sites the scalp nerves are skin branches. The facial nerve must be spared. Transient facial palsy has been reported after auriculotemporal injection (7 of 42 patients in one series), after zygomaticotemporal injection (two patients) and after an occipital nerve block; in cadavers, landmark scalp blocks stained branches of the facial nerve. The facial muscles and temporalis are not yet in the 3D model, so nothing is tinted.";
   var OSTEO_T = "Bone: no osseous block is shown for the scalp block";

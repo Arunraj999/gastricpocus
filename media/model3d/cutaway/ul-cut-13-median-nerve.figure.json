@@ -12,7 +12,7 @@
    "variant": "Mid-forearm: in the plane between flexor digitorum superficialis and flexor digitorum profundus [ref1]. Show first (the page's player opens on this level).",
    "show_first": true,
    "buildable": true,
-   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
    "patient_still": {
     "position": "Supine with the arm straight and the forearm supinated; operator on the side being blocked [sehmbi2015]. The model cannot be posed: its arm hangs at the side with the forearm close to supinated.",
     "caption": "Adult model, right forearm, arm at the side with the forearm close to supinated (straight and supinated on an arm board for the block). Illustrative.",
@@ -785,7 +785,7 @@
     {
      "n": 31,
      "adds": "Whole block, free turning",
-     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft for clinical sign-off.",
+     "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
      "cite": []
     }
    ],

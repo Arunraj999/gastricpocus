@@ -94,7 +94,7 @@
     view: { body: "face" },
     level: ["Suprazygomatic approach", "The needle crosses temporalis and the lateral pterygoid to the pterygomaxillary fissure. On MRI in children, the injectate reached the nerve in the fossa after 65% (landmark) and 70% (ultrasound) of blocks.", 7],
     cites: { derm: [35, 36, 1], myo: [1, 29], osteo: [32] },
-    note: "Draft awaiting clinical sign-off (6 December 2026). Skin territories are whole-division maps on an adult 3D model; the head is shown skin-only. The branch areas listed above are from cadaver studies and the technique review."
+    note: "Draft awaiting review. Skin territories are whole-division maps on an adult 3D model; the head is shown skin-only. The branch areas listed above are from cadaver studies and the technique review."
   };
   var SV = { region: "Left side of the face", view: { body: "face" } };
   var PRESS = "No pressure study exists for the maxillary nerve. At the interscalene roots, with the needle touching a root, opening injection pressure reached 15 psi or more";

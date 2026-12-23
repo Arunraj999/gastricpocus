@@ -93,7 +93,7 @@
       view: { body: "neck" }, peel: { c: [-90, -40, 1380], r: 250, rg: "neck" },
       level: ["Why above the prevertebral layer", "The supraclavicular nerves leave C4 with the phrenic nerve, run beneath the prevertebral layer and then pierce it; the phrenic nerve stays beneath. Fluid kept above the layer is meant to reach the nerves and spare the phrenic nerve.", 1],
       cites: { derm: [2, 1, 7], myo: [2, 11, 22], osteo: [3] },
-      note: "Draft awaiting clinical sign-off (6 December 2026). The innervation of the clavicle is debated: the bone view follows one cadaver study of 40 clavicles. Skin territories are whole-nerve maps."
+      note: "Draft awaiting review. The innervation of the clavicle is debated: the bone view follows one cadaver study of 40 clavicles. Skin territories are whole-nerve maps."
     },
     steps: [
       { to: 14, say: "The needle enters at the lateral end of the probe, in plane, through the subcutaneous fat." },

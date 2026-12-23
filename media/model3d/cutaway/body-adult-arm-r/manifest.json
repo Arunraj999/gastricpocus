@@ -1,5 +1,5 @@
 {
- "about": "Adult body surface for the STILL picture of the forearm cutaway tissue blocks (the patient with the probe). The site atlas skin (media/model3d/skin2_pos.wasm, skin2_idx.wasm: BodyParts3D-derived adult body surface), cropped to a sphere of 320 mm round the front of the right mid-forearm (the right arm from above the elbow to the hand, with the right side of the trunk and hip beside it). No vertex moved. Illustrative body: no measurement, no anatomy claim. Draft for clinical sign-off.",
+ "about": "Adult body surface for the STILL picture of the forearm cutaway tissue blocks (the patient with the probe). The site atlas skin (media/model3d/skin2_pos.wasm, skin2_idx.wasm: BodyParts3D-derived adult body surface), cropped to a sphere of 320 mm round the front of the right mid-forearm (the right arm from above the elbow to the hand, with the right side of the trunk and hip beside it). No vertex moved. Illustrative body: no measurement, no anatomy claim. Draft awaiting review.",
  "generated": "2026-12-11",
  "written_by": "docs/nora2-ai/cutaway/make_body_arm_r.py (build of ul-cut-13-median-nerve; docs/nora2-ai/cutaway/reports/build-ul-cut-13-median-nerve.md)",
  "why": "the shared still body media/model3d/cutaway/body-adult is cropped to z >= 1000 mm and holds no forearm; it is not changed",

@@ -10,7 +10,7 @@
    abstract. Orientation: the needle always enters from the right edge, so the anterior (biceps) side is on the right.
    The engine has no tendon type: the tendon of latissimus dorsi and teres major is drawn as a muscle shape. */
 (function () {
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). This block, its schematic and the 3D skin, myotome and osteotome views follow the sources cited on this page and have not yet been reviewed. The 3D skin shows the whole territory of the lateral cutaneous nerve of the forearm; how far it reaches onto the thumb and the back of the hand varies. The model colours whole bones: pale humerus, radius and ulna mark only the front of the elbow joint capsule.";
+  var NOTE = "Draft awaiting review. The 3D skin shows the whole territory of the lateral cutaneous nerve of the forearm; how far it reaches onto the thumb and the back of the hand varies. The model colours whole bones: pale humerus, radius and ulna mark only the front of the elbow joint capsule.";
   var LIMB = { body: "limb" };
   var MED = "pronator teres|flexor carpi radialis|palmaris longus|flexor digitorum superficialis|flexor digitorum profundus|flexor pollicis longus|pronator quadratus|abductor pollicis brevis|opponens pollicis|superficial head of flexor pollicis brevis|lumbricals of hand";
   var ULN = "flexor carpi ulnaris|flexor digitorum profundus|abductor digiti minimi of hand|flexor digiti minimi brevis of hand|opponens digiti minimi of hand|palmar interossei|dorsal interossei|adductor pollicis|deep head of flexor pollicis brevis";

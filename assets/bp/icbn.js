@@ -10,7 +10,7 @@
 (function () {
   var BP = window.NORA_BP = window.NORA_BP || {};
   var ALTS = [["icbn", "Intercostobrachial (axilla)"], ["mcnarm", "Medial cutaneous nerve of the forearm (upper arm)"]];
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). The 3D second screen for these blocks, including the skin, motor and bone views, follows the sources cited on this page and has not yet been reviewed.";
+  var NOTE = "Draft awaiting review.";
   var SENS = "No motor response: a sensory nerve";
   var PRESS = "No study has measured injection pressure at these small cutaneous nerves. The nearest evidence is from brachial plexus roots: in patients, with the needle touching a root, opening injection pressure reached 15 psi or more";
   var REFUSE = "No study has measured injection pressure at these cutaneous nerves. At brachial plexus roots in patients, needle contact raised opening injection pressure to 15 psi or more in 35 of 36 injections; 1 mm away it was usually below 15 psi. Withdraw slightly before injecting.";

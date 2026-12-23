@@ -512,7 +512,7 @@ const markMaterial = (colour, opacity = 1) => new THREE.MeshBasicMaterial({ colo
 /* ====================================================================================================================
    4. THE FIGURE
    ==================================================================================================================== */
-const CAPTION = 'Child of about 1 year (illustrative body). Spine: adult scan reshaped to child proportions; illustrative, not verified infant anatomy. Draft for clinical sign-off.';
+const CAPTION = 'Child of about 1 year (illustrative body). Spine: adult scan reshaped to child proportions; illustrative, not verified infant anatomy. Draft awaiting review.';
 const LEVEL_TAGS = ['T7', 'T10', 'T12', 'L1', 'L2', 'L3', 'L4', 'L5', 'S1'];
 /* camera directions in the body frame (x = patient's left, y = posterior, z = cranial), one per pose */
 const VIEWS = {

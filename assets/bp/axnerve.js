@@ -2,7 +2,7 @@
    Reference numbers are those on axillary-nerve.html. Original schematic, not to scale for any one patient.
    Draft awaiting clinical sign-off (6 December 2026). */
 (function () {
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). This block, its schematic and the 3D skin, myotome and osteotome views follow the sources cited on this page and have not yet been reviewed. The model colours whole bones: a pale humerus means only part of it (here the back of the joint capsule and the humeral head) is covered.";
+  var NOTE = "Draft awaiting review. The model colours whole bones: a pale humerus means only part of it (here the back of the joint capsule and the humeral head) is covered.";
   var BACK = { body: "backarm" };
   (window.NORA_BP = window.NORA_BP || {})["axnerve"] = {
     title: "Axillary nerve block: posterior approach, behind the surgical neck of the humerus",

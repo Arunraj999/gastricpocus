@@ -1,6 +1,6 @@
 {
  "title": "NORA² child figures: trunk dermatome field and groin nerve territories",
- "status": "Draft for clinical sign-off. Illustrative. An adult map carried to a child surface model by landmarks; nothing here is measured in children and nothing is validated.",
+ "status": "Draft awaiting review. Illustrative. An adult map carried to a child surface model by landmarks; nothing here is measured in children and nothing is validated.",
  "built": "2026-12-06",
  "script": "docs/nora2-ai/childfig/build_derm.mjs",
  "readme": "docs/nora2-ai/childfig/DERM.md",

@@ -200,7 +200,7 @@ export function mountNerveFigure(host, opts = {}) {
   const reduced = () => !!opts.reduced || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const S = { step: opts.step || 1, labels: opts.labels !== false, sel: null, hot: null, secS: STEPS[(opts.step || 1) - 1].sec, tilt: 0, quiz: null, mode: 'poster', playing: false, narrow: false, stills: null, api: null, view: null };
   host.classList.add('nf'); host.innerHTML = `
-<div class="nf-head"><h3>Microanatomy of the nerve</h3><p>${esc(QUIZ.q)}</p><span class="nf-tag">Draft for clinical sign-off</span></div>
+<div class="nf-head"><h3>Microanatomy of the nerve</h3><p>${esc(QUIZ.q)}</p><span class="nf-tag">Draft awaiting review</span></div>
 <div class="nf-stage" tabindex="0" role="group" aria-label="Nerve cutaway. The sciatic nerve is used as the example. Use the step buttons below to change the view.">
   <img class="nf-poster" alt="" decoding="async"><svg class="nf-lead" aria-hidden="true"></svg><div class="nf-labs"></div>
   <div class="nf-loc" hidden><img alt="" loading="lazy"><i></i><b>Right knee from behind</b></div><span class="nf-mag" hidden></span>

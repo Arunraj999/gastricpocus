@@ -44,7 +44,7 @@
     peel: { c: [-150, -60, 1250], r: 760 },
     level: ["Why this level", "The trunk is blocked where C5 and C6 have joined and the suprascapular nerve still lies alongside the trunk, so the nerve to the back of the shoulder joint is included. The supraclavicular nerves are not: the skin over the top of the shoulder needs its own injection.", 1],
     cites: { derm: [1, 29], myo: [33, 7, 8], osteo: [21, 15, 37] },
-    note: "Draft awaiting clinical sign-off (6 December 2026). The 3D second screen for this block, including these dermatome, myotome and osteotome views, follows the sources cited and has not yet been reviewed. The model colours whole bones: a pale bone means part of it is covered."
+    note: "Draft awaiting review. The model colours whole bones: a pale bone means part of it is covered."
   }
 };
 
@@ -74,7 +74,7 @@
     sources: ["ref:3", "ref:24", "ref:25", NB, FRANCO, KAPRAL, NEAL, NYS],
     other: [
       { movement: "Shoulder shrug: scapular elevation", muscles: "trapezius", nerve: "spinal accessory nerve (cranial nerve XI)", roots: "XI, with C3 and C4", acceptable: false, action: "withdraw: the needle is too far back; reinsert it further forward", note: "One source (NYSORA, secondary). The nerve is not drawn on this image. " + ROOTS + "." },
-      { movement: "Local twitch of a neck muscle", muscles: "sternocleidomastoid, omohyoid or a scalene muscle", nerve: "none: the muscle itself is stimulated", roots: "", acceptable: false, action: "advance or redirect: the tip is in muscle, not beside a nerve (the player's own reading of this drawing, see the note)", note: "NYSORA's interscalene troubleshooting table (secondary, landmark technique) reads a local twitch of the neck muscles as direct stimulation of the anterior scalene or sternocleidomastoid and says to withdraw the needle to the skin and reinsert it 15 degrees posteriorly. On this in-plane drawing the needle comes from behind through the middle scalene, so the player reads a muscle twitch as a tip still in muscle, short of the trunk. No source read gives an action for this approach. Awaiting Dr Mohanraj's decision." }
+      { movement: "Local twitch of a neck muscle", muscles: "sternocleidomastoid, omohyoid or a scalene muscle", nerve: "none: the muscle itself is stimulated", roots: "", acceptable: false, action: "advance or redirect: the tip is in muscle, not beside a nerve (the player's own reading of this drawing, see the note)", note: "NYSORA's interscalene troubleshooting table (secondary, landmark technique) reads a local twitch of the neck muscles as direct stimulation of the anterior scalene or sternocleidomastoid and says to withdraw the needle to the skin and reinsert it 15 degrees posteriorly. On this in-plane drawing the needle comes from behind through the middle scalene, so the player reads a muscle twitch as a tip still in muscle, short of the trunk. No source read gives an action for this approach. Awaiting review." }
     ],
     st: rec([
       { movement: "Shoulder abduction", muscles: "deltoid, supraspinatus", nerve: "axillary and suprascapular nerves", roots: "C5, C6 (C4)", acceptable: true, move: "sabd", sketch: "sabd",
@@ -95,12 +95,12 @@
     ssn: rec([
       { movement: "Slight shoulder abduction and external rotation", muscles: "supraspinatus, infraspinatus", nerve: "suprascapular nerve", roots: "C5, C6", acceptable: false, move: "sabd", sketch: "sabd",
         action: "redirect medially onto the trunk: this is the suprascapular nerve after it has left the trunk, and an injection here is an anterior suprascapular nerve block, which may spare the axillary nerve",
-        note: "The movement is the one named for this nerve on nerveblocks.co.uk (shoulder page). No source names this response as one to reject at the superior trunk: the position is the player's teaching, because the block is defined by the trunk, and is marked for Dr Mohanraj's decision. With 1 mL beside the nerve the block was of the nerve alone in 8 of 11 volunteers, but with 5 mL in cadavers dye reached the superior trunk in 9 of 10 (suprascapular.html)." }
+        note: "The movement is the one named for this nerve on nerveblocks.co.uk (shoulder page). No source names this response as one to reject at the superior trunk: the position is the player's teaching, because the block is defined by the trunk, and is awaiting review. With 1 mL beside the nerve the block was of the nerve alone in 8 of 11 volunteers, but with 5 mL in cadavers dye reached the superior trunk in 9 of 10 (suprascapular.html)." }
     ], [NEAL, ROOTS, { short: "nerveblocks.co.uk, shoulder page (Cambridge Anaesthetics)", cite: "Cambridge Anaesthetics. Advanced nerve blocks: axillary and suprascapular nerve blocks (reached from nerveblocks.co.uk; dated 2009). Suprascapular nerve: slight external rotation and abduction of the shoulder. Read 7 Dec 2026 for verification only.", url: "http://www.cambridgeorthopaedics.com/cambridgeanaesthetics/advancednerveblocks/AXNSSN.htm" }]),
     mt: rec([
       { movement: "Elbow extension", muscles: "triceps", nerve: "radial nerve", roots: "C6, C7, C8", acceptable: false, move: "elbowext", sketch: "elbowext",
         action: "redirect cranially onto the superior trunk: the tip is on C7, below the trunk this block is named for",
-        note: "A triceps response means the middle trunk or C7 (Neal 2009). Sources differ on its worth: at the interscalene level a triceps response is accepted for shoulder surgery (Borgeat 2012). For a superior trunk block the trunk itself is the end point, so the player rejects it; marked for Dr Mohanraj's decision." }
+        note: "A triceps response means the middle trunk or C7 (Neal 2009). Sources differ on its worth: at the interscalene level a triceps response is accepted for shoulder surgery (Borgeat 2012). For a superior trunk block the trunk itself is the end point, so the player rejects it; awaiting review." }
     ], [NEAL, BORG, ROOTS]),
     phr: rec([
       { movement: "Diaphragm contraction: a hiccup-like twitch", muscles: "diaphragm", nerve: "phrenic nerve", roots: "C3, C4, C5", acceptable: false, sketch: "dia",
@@ -110,12 +110,12 @@
     dsn: rec([
       { movement: "Scapular elevation and retraction", muscles: "levator scapulae, rhomboid major and minor", nerve: "dorsal scapular nerve", roots: "C5 (C4)", acceptable: false, sketch: "scapelev",
         action: "withdraw: a nerve inside the middle scalene, not the plexus; the tip is too deep and posterior. Steer back towards the trunk",
-        note: "This nerve was located in or on the middle scalene at the interscalene level, 77% of them by stimulation (ref 23); too posterior (Neal 2009). The movement wording is the player's, inferred from the muscles the nerve supplies (levator scapulae and the rhomboids): the cited abstract names the nerve, not the movement, and no source read names the stimulator response of this nerve. NYSORA's interscalene table reads a 'twitch of the scapula' at this level as serratus anterior, which it attributes to the thoracodorsal nerve; the player keeps the dorsal scapular nerve's own muscles. Awaiting Dr Mohanraj's decision." }
+        note: "This nerve was located in or on the middle scalene at the interscalene level, 77% of them by stimulation (ref 23); too posterior (Neal 2009). The movement wording is the player's, inferred from the muscles the nerve supplies (levator scapulae and the rhomboids): the cited abstract names the nerve, not the movement, and no source read names the stimulator response of this nerve. NYSORA's interscalene table reads a 'twitch of the scapula' at this level as serratus anterior, which it attributes to the thoracodorsal nerve; the player keeps the dorsal scapular nerve's own muscles. Awaiting review." }
     ], ["ref:23", NEAL, NYS, ROOTS]),
     ltn: rec([
       { movement: "Scapular protraction: the chest wall twitches", muscles: "serratus anterior", nerve: "long thoracic nerve", roots: "C5, C6, C7", acceptable: false, sketch: "scappro",
         action: "withdraw: a nerve inside the middle scalene, not the plexus; the tip is too deep. Steer back towards the trunk",
-        note: "Sources differ: the cited study found this nerve by stimulation in 23% of the nerves in the middle scalene (ref 23) but its abstract names neither the muscle nor the movement; a secondary source (NYSORA) names serratus anterior. Kept pending Dr Mohanraj's decision." }
+        note: "Sources differ: the cited study found this nerve by stimulation in 23% of the nerves in the middle scalene (ref 23) but its abstract names neither the muscle nor the movement; a secondary source (NYSORA) names serratus anterior. Kept, awaiting review." }
     ], ["ref:23", NYS, ROOTS])
   };
 })();

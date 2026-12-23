@@ -56,7 +56,7 @@
         myoNote: "Shoulder abduction by deltoid is also used as a clinical test of C5.",
         osteo: [["Scapula and shoulder joint", "yes", 11], ["Humerus", "yes", 7], ["Clavicle", "part", 10], ["Radius, ulna and hand", "no", 16]],
         cites: { derm: [1, 16], myo: [21, 16] },
-        note: "Draft awaiting clinical sign-off: the dermatome view was rebuilt on 13 November 2026; the myotome and osteotome views have not yet been revised." },
+        note: "Draft awaiting review. The myotome and osteotome views have not yet been revised." },
       scanTitle: "Sonoanatomy at the C7 level",
       zoneNote: { scm: ["", "Too medial and superficial for this approach. "], asm: ["warn", "You have crossed the groove and passed the roots. Withdraw. "] },
       wrongNote: "Note where this nerve lies and steer the needle away from it, then continue towards the groove.",

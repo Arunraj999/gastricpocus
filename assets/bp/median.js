@@ -24,7 +24,7 @@
   var CONS = "Structures to identify. The median, ulnar and radial nerves were followed on ultrasound from the elbow to the wrist in 11 volunteers.";
   var PRESS = "At the interscalene roots (not the median nerve), with the needle touching a root, opening injection pressure reached 15 psi or more";
   var REFUSE = "At the interscalene roots, opening injection pressure reached 15 psi or more in 35 of 36 injections with the needle touching a root; 1 mm away it stayed below 15 psi. These figures come from the brachial plexus, not the median nerve.";
-  var NOTE = "Draft awaiting clinical sign-off (6 December 2026). Coverage at each level is inferred from dissection and ultrasound studies of where each branch leaves the median nerve; it has not been measured after blocks at each level. The 3D skin shows the whole median territory as one area: it cannot show the palm and the fingers separately.";
+  var NOTE = "Draft awaiting review. Coverage at each level is inferred from dissection and ultrasound studies of where each branch leaves the median nerve; it has not been measured after blocks at each level. The 3D skin shows the whole median territory as one area: it cannot show the palm and the fingers separately.";
   var SKIN_TITLE = "Skin supplied through the median nerve";
   var SPARED_SKIN = [["MABC", "Inner forearm (medial cutaneous nerve of forearm)", "no"], ["LABC", "Outer forearm (lateral cutaneous nerve of forearm)", "no"], ["Ulnar", "Little finger and the ulnar side of the hand", "no"]];
   var ULNAR_MYO = ["Ulnar", "Grip and finger spreading", "Flexor carpi ulnaris, the hypothenar muscles and the interossei", "no"];
@@ -371,7 +371,7 @@
     sources: ["ref:17", "ref:26", "ref:27", NEAL],
     mn: rec(THR_D, [
       { movement: "Thumb abduction: the thumb lifts away from the palm", muscles: "abductor pollicis brevis, opponens pollicis, the superficial head of flexor pollicis brevis (through the recurrent branch), the first and second lumbricals", nerve: "median nerve", roots: "C8, T1", acceptable: true, move: "thabd", sketch: "thopp",
-        note: "No source read names the twitch at the wrist (ref 17 does not give it). Thumb opposition is the response named for the median nerve in general (Neal 2009); the movement shown follows from the muscles the nerve still supplies below the forearm branches (standard anatomy). Marked for Dr Mohanraj's decision." }
+        note: "No source read names the twitch at the wrist (ref 17 does not give it). Thumb opposition is the response named for the median nerve in general (Neal 2009); the movement shown follows from the muscles the nerve still supplies below the forearm branches (standard anatomy). Awaiting review." }
     ], ["ref:17", NEAL, ROOTS]),
     mn2: { threshold_mA: MODEL, slope: SLOPE, limit_mm: 0, pulse_ms: 0.1, threshold_note: "No response at any distance: this part of a high division is mainly sensory. Inside it the engine still shows the 0.2 mA warning.",
       responses: [

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "status": "draft for clinical sign-off",
+ "status": "draft awaiting review",
  "anatomy": "adult",
  "note": "Anatomy and wording for the ESP 3D scene. Adult anatomy only. Nothing here is clinically validated. No figure from the model is a clinical number. Spec: docs/nora2-ai/block-figures/esp-3d-spec.md.",
  "evidence_class_for_children": "C: adult-derived comparison only. Nothing here is child anatomy.",
@@ -1513,7 +1513,7 @@
  },
  "captions": {
   "adult": "Adult anatomy.",
-  "draft": "Draft for clinical sign-off.",
+  "draft": "Draft awaiting review.",
   "no_numbers": "Nothing measured from this model is a clinical number.",
   "fibres": "Fibre lines are illustrative.",
   "nerves": "Dashed nerve paths are drawn by NORA². They are not from the anatomy data.",
@@ -1542,8 +1542,8 @@
  "tour": [
   {
    "id": "back",
-   "caption": "The back, seen from behind. The model stands in the atlas pose with the arms by the sides; the block itself is done sitting, lateral or prone, and the scapulae move with the arms. Adult anatomy. Draft for clinical sign-off.",
-   "shows": "Intact back with the skin as a ghost; nothing else is labelled. The tags 'Adult anatomy' and 'Draft for clinical sign-off' appear and stay for every step. The pose is stated: standing atlas pose, scapulae in the atlas position; which patient position to draw is open (plan question 2).",
+   "caption": "The back, seen from behind. The model stands in the atlas pose with the arms by the sides; the block itself is done sitting, lateral or prone, and the scapulae move with the arms. Adult anatomy. Draft awaiting review.",
+   "shows": "Intact back with the skin as a ghost; nothing else is labelled. The tags 'Adult anatomy' and 'Draft awaiting review' appear and stay for every step. The pose is stated: standing atlas pose, scapulae in the atlas position; which patient position to draw is open (plan question 2).",
    "grade": "standard anatomy text, needs his check",
    "cite": "Kot 2019"
   },
