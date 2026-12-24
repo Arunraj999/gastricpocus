@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brachial plexus: levels, branches and blocks in 3D · NORA²</title>
-<meta name="description" content="The brachial plexus in rotating 3D: roots, trunks, divisions, cords and every branch, where each block is placed and what it covers, and the sheath and its septa.">
+<title>Plexus anatomy in 3D: brachial, lumbar, sacral and cervical · NORA²</title>
+<meta name="description" content="The brachial, lumbar, sacral and cervical plexuses: rotating 3D anatomy, the nerves of each with their roots and supply, and the blocks that reach them.">
 <meta name="theme-color" content="#0A1B3D">
-<meta property="og:title" content="Brachial plexus: levels, branches and blocks in 3D · NORA²">
-<meta property="og:description" content="The brachial plexus in rotating 3D: roots, trunks, divisions, cords and every branch, where each block is placed and what it covers, and the sheath and its septa.">
+<meta property="og:title" content="Plexus anatomy in 3D: brachial, lumbar, sacral and cervical · NORA²">
+<meta property="og:description" content="The brachial, lumbar, sacral and cervical plexuses: rotating 3D anatomy, the nerves of each with their roots and supply, and the blocks that reach them.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="media/brand/nora2-logo.webp">
 <link rel="manifest" href="manifest.webmanifest">
@@ -19,14 +19,31 @@
 <link rel="stylesheet" href="assets/site.css?v=102">
 
 <script data-goatcounter="https://regionalanesthesia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+.pxbar{background:#0A1B3D;padding:10px 0;margin:0 0 14px;position:relative;z-index:20}
+.pxt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pxt button{font-family:inherit;font-weight:800;font-size:17px;line-height:1.25;color:#fff;background:#16305f;border:2px solid #4a6aa8;border-radius:14px;padding:14px 10px;min-height:64px;cursor:pointer;text-align:center}
+.pxt button small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:3px}
+.pxt button:hover{border-color:#F4B63F}
+.pxt button:focus-visible{outline:3px solid #F4B63F;outline-offset:2px}
+.pxt button[aria-selected="true"]{background:#F4B63F;border-color:#F4B63F;color:#0A1B3D}
+@media (min-width:761px){.pxbar{position:sticky;top:var(--pxtop,0px)}}
+@media (max-width:760px){.pxt{grid-template-columns:1fr 1fr}.pxt button{font-size:16px;min-height:52px;padding:9px 6px}}
+[data-plexus] h2{margin:26px 0 10px}[data-plexus] h3{margin:20px 0 8px}[data-plexus]>p{margin:0 0 12px}[data-plexus]>.tscroll{margin:0 0 14px}
+[data-plexus][hidden]{display:none!important}
+</style>
 </head>
 <body data-page="basics">
 <div id="site-header"></div>
 <main>
 <div class="wrap"><div class="pagehead a3-head"><p class="crumb"><a href="index.html">Home</a> / <a href="ultrasound-physics.html">Basics</a> / Plexus anatomy</p>
-<span class="eyebrow">Upper limb: introductory anatomy</span><h1>Brachial plexus: levels, branches and blocks</h1>
-<p class="lede">The right brachial plexus in rotating 3D, from the C5 to T1 roots to the terminal nerves: each stage in its own colour, every branch, where each block is placed and what it covers, and the sheath with its septa.</p><p class="note" style="margin-top:10px">Looking for the lumbar or sacral plexus? <a href="#plexus-viewer">Open the plexus viewer: brachial, lumbar and sacral</a>.</p></div></div>
+<h1>Plexus anatomy</h1>
+<p class="lede">Choose a plexus below. Each one opens its own anatomy: the 3D model, its nerves with their roots and supply, and the blocks that reach it.</p></div></div>
+<div class="pxbar" id="plexus-bar"><div class="wrap"><div class="pxt" role="tablist" aria-label="Choose a plexus"><button type="button" role="tab" id="tab-brachial" data-tab="brachial" aria-selected="true">Brachial plexus<small>C5 to T1: upper limb</small></button><button type="button" role="tab" id="tab-lumbar" data-tab="lumbar" aria-selected="false">Lumbar plexus<small>L1 to L4: front of the thigh</small></button><button type="button" role="tab" id="tab-sacral" data-tab="sacral" aria-selected="false">Sacral plexus<small>L4 to S4: buttock, leg and foot</small></button><button type="button" role="tab" id="tab-cervical" data-tab="cervical" aria-selected="false">Cervical plexus<small>C1 to C4: neck</small></button></div></div></div>
 <section class="wrap"><div class="notice a3-notice"><b>Draft awaiting review.</b> Educational, not a protocol. No doses are given here: see each block page.</div>
+</section>
+<section class="wrap" data-plexus="brachial" id="brachial"><h2>Brachial plexus: levels, branches and blocks</h2>
+<p>The right brachial plexus in rotating 3D, from the C5 to T1 roots to the terminal nerves: each stage in its own colour, every branch, where each block is placed and what it covers, and the sheath with its septa.</p>
 <!--NORA-SCENE3D:start--><div class="scene3d" id="scene3d" data-scene="plexus-levels" style="min-height:420px;margin:12px 0 18px"></div><script type="module">
 /* NORA-SCENE3D: rotating 3D of the plexus, local draft. Loads when it nears the screen; if it cannot load it is simply left out. */
 const host = document.getElementById('scene3d');
@@ -43,7 +60,63 @@ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es =
 <li>Select any nerve for its card: where it leaves the plexus, its roots, and its muscles, skin and bone or joint supply.</li>
 <li><b>Show</b> adds layers one at a time: side branches, sheath and septa, vessels, muscles and skin.</li>
 </ul></section>
-<section class="wrap" id="blocks"><h2>Where each block meets the plexus</h2>
+<section class="wrap" data-plexus="lumbar" id="lumbar"><h2>Lumbar plexus</h2>
+<p>The lumbar plexus forms from the anterior rami of L1 to L4, often with a contribution from T12, inside psoas major. Its three main branches for the lower limb are the lateral femoral cutaneous nerve (L2, L3), the femoral nerve (L2 to L4) and the obturator nerve (L2 to L4). The iliohypogastric, ilioinguinal and genitofemoral nerves leave higher up.</p>
+</section>
+<section class="wrap" data-plexus="sacral" id="sacral"><h2>Sacral plexus</h2>
+<p>The sciatic nerve, the largest branch, is formed from the L4 to S3 roots on the front of the sacrum and leaves the pelvis through the greater sciatic foramen, usually below piriformis. It carries two divisions in one sheath, tibial (medial) and common peroneal (lateral, also called common fibular), which separate above the popliteal fossa. The posterior femoral cutaneous nerve leaves the pelvis with the sciatic nerve and supplies the skin of the back of the thigh.</p>
+</section>
+<section class="wrap" data-plexus="brachial lumbar sacral" id="plexus-viewer"><h2 id="px-title">Brachial plexus: whole-arm model</h2>
+<p class="a3-help">Turn the model and select any nerve to see its roots and what it supplies.</p>
+<div class="px-bar" role="toolbar" aria-label="View"><span id="px-views" style="display:contents"></span><button class="btn" id="px-mus" aria-pressed="false">Muscles</button><button class="btn" id="px-lab" aria-pressed="true">Labels</button><button class="btn" id="px-spin" aria-pressed="false">Rotate</button></div>
+<div class="px-main"><div id="px-stage"><p id="px-load" class="a3-hint" style="position:absolute;left:16px;top:14px">Loading the model…</p></div>
+<div><div id="px-info"></div>
+<div class="px-leg" id="px-leg"></div></div></div>
+<p class="a3-help" id="px-note" style="color:#F4B63F"></p>
+<p class="a3-help">Drag to turn. Scroll or pinch to zoom. Right-drag or two-finger drag to move. Right side shown.</p>
+</section>
+<section class="wrap" data-plexus="lumbar" id="lumbar-nerves"><h2>Lumbar plexus: nerves, roots and supply</h2>
+<div class="tscroll"><table><thead><tr><th>Nerve</th><th>Roots</th><th>Supply</th></tr></thead><tbody>
+<tr><th scope="row"><i class="dot" style="background:#FFD23F"></i> Femoral nerve</th><td>L2, L3, L4</td><td>Iliacus, pectineus, sartorius and quadriceps. Skin of the front of the thigh and, through the saphenous nerve, the medial leg and foot. Branches to the hip and knee joints.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#B9A2F5"></i> Genitofemoral nerve</th><td>L1, L2</td><td>Genital branch: cremaster and the skin of the scrotum or labium majus. Femoral branch: skin over the femoral triangle.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#5FA8F5"></i> Ilio-inguinal nerve</th><td>L1</td><td>Skin of the upper medial thigh and of the root of the penis and front of the scrotum, or the mons and labium majus.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#8ECDF7"></i> Iliohypogastric nerve</th><td>L1 (T12)</td><td>Skin above the pubis and over the upper lateral buttock; motor twigs to internal oblique and transversus abdominis.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#F7B267"></i> Lateral femoral cutaneous nerve</th><td>L2, L3</td><td>Skin of the lateral thigh. Sensory only.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#45C48B"></i> Obturator nerve</th><td>L2, L3, L4</td><td>The adductor muscles, gracilis and obturator externus. A variable patch of skin on the medial thigh. Branches to the hip and knee joints.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#FF8A4C"></i> Saphenous nerve</th><td>L3, L4</td><td>Skin of the medial leg down to the medial malleolus and the medial border of the foot; its infrapatellar branch supplies the skin below the kneecap. Sensory only.</td></tr>
+</tbody></table></div>
+<h3>Blocks that reach it</h3>
+<p class="cta"><a class="btn sm" href="lumbar-plexus.html">Lumbar plexus block</a> <a class="btn sm" href="fascia-iliaca.html">Fascia iliaca block</a> <a class="btn sm" href="femoral.html">Femoral nerve block</a> <a class="btn sm" href="obturator.html">Obturator nerve block</a> <a class="btn sm" href="lfcn.html">Lateral femoral cutaneous nerve block</a> <a class="btn sm" href="adductor-canal.html">Adductor canal block</a> <a class="btn sm" href="saphenous.html">Saphenous nerve block</a> <a class="btn sm" href="ilioinguinal-iliohypogastric.html">Ilioinguinal and iliohypogastric block</a></p>
+</section>
+<section class="wrap" data-plexus="sacral" id="sacral-nerves"><h2>Sacral plexus: nerves, roots and supply</h2>
+<div class="tscroll"><table><thead><tr><th>Nerve</th><th>Roots</th><th>Supply</th></tr></thead><tbody>
+<tr><th scope="row"><i class="dot" style="background:#FF8A4C"></i> Common fibular nerve</th><td>L4 to S2</td><td>Winds round the neck of the fibula, where it divides into the superficial and deep fibular nerves. Supplies the short head of biceps femoris.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#FF6FAE"></i> Deep fibular nerve</th><td>L4, L5 (S1)</td><td>Tibialis anterior and the long and short toe extensors. Skin of the first web space.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#8ECDF7"></i> Posterior femoral cutaneous nerve</th><td>S1, S2, S3</td><td>Skin of the back of the thigh and upper calf, and of the lower buttock.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#FFD23F"></i> Sciatic nerve</th><td>L4, L5, S1, S2, S3</td><td>The hamstrings and the hamstring part of adductor magnus, then every muscle below the knee through its tibial and common fibular divisions.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#E5484D"></i> Pudendal nerve</th><td>S2, S3, S4</td><td>The perineum and the external anal and urethral sphincters.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#F7B267"></i> Superficial fibular nerve</th><td>L5, S1 (S2)</td><td>Fibularis longus and brevis. Skin of the lower lateral leg and most of the dorsum of the foot.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#45C48B"></i> Superior gluteal nerve</th><td>L4, L5, S1</td><td>Gluteus medius, gluteus minimus and tensor fasciae latae.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#B48CF8"></i> Sural nerve</th><td>S1, S2</td><td>Skin of the lateral ankle and the lateral border of the foot. Sensory only.</td></tr>
+<tr><th scope="row"><i class="dot" style="background:#38BDF8"></i> Tibial nerve</th><td>L4 to S3</td><td>The calf muscles, the deep flexors of the leg and, through the plantar nerves, the muscles of the sole. Skin of the heel and sole.</td></tr>
+</tbody></table></div>
+<h3>Blocks that reach it</h3>
+<p class="cta"><a class="btn sm" href="proximal-sciatic.html">Proximal sciatic nerve block</a> <a class="btn sm" href="popliteal-sciatic.html">Popliteal sciatic nerve block</a> <a class="btn sm" href="ankle.html">Ankle block</a></p>
+</section>
+<section class="wrap" data-plexus="cervical" id="cervical"><h2>Cervical plexus</h2>
+<p>The cervical plexus is formed by the anterior rami of C1 to C4. Loops between C2 and C4 give four skin branches. The plexus lies beneath the prevertebral layer of the deep cervical fascia, in the groove between longus capitis and the middle scalene.<a class="cite" href="#cref-1">1</a><a class="cite" href="#cref-2">2</a></p>
+<p>The skin branches run backwards, pierce the prevertebral layer, cross the space beneath sternocleidomastoid and come out around the nerve point, near the middle of its posterior border.<a class="cite" href="#cref-1">1</a><a class="cite" href="#cref-3">3</a></p>
+<div class="tscroll"><table><thead><tr><th>Skin branch</th><th>Roots</th></tr></thead><tbody>
+<tr><th scope="row">Lesser occipital nerve</th><td>C2, C3</td></tr>
+<tr><th scope="row">Great auricular nerve</th><td>C2, C3</td></tr>
+<tr><th scope="row">Transverse cervical nerve</th><td>C2, C3</td></tr>
+<tr><th scope="row">Supraclavicular nerves</th><td>C3, C4</td></tr>
+</tbody></table></div>
+<p><b>The phrenic nerve</b> starts close to the nerve point and runs down on the front of the anterior scalene, beneath the prevertebral layer.<a class="cite" href="#cref-3">3</a><a class="cite" href="#cref-1">1</a> <b>The accessory nerve</b> is not part of the plexus.</p>
+<h3>Blocks that reach it</h3>
+<p class="cta"><a class="btn sm" href="superficial-cervical-plexus.html">Superficial and intermediate cervical plexus blocks</a> <a class="btn sm" href="deep-cervical-plexus.html">Deep cervical plexus block</a> <a class="btn sm" href="head-neck-anatomy.html">Head and neck anatomy in 3D</a></p>
+<h3>References</h3><ol class="refs"><li id="cref-1"><span>Kim JS, Ko JS, Bang S, Kim H, Lee SY. Cervical plexus block. Korean J Anesthesiol 2018; 71: 274-88. PMID 29969890. <span class="chip rev">Review</span><br><a href="https://doi.org/10.4097/kja.d.18.00143" rel="noopener">https://doi.org/10.4097/kja.d.18.00143</a></span></li><li id="cref-2"><span>Usui Y, Kobayashi T, Kakinuma H, Watanabe K, Kitajima T, Matsuno K. An anatomical basis for blocking of the deep cervical plexus and cervical sympathetic tract using an ultrasound-guided technique. Anesth Analg 2010; 110: 964-8. PMID 20008914. <span class="chip obs">Cadaver study</span><br><a href="https://doi.org/10.1213/ANE.0b013e3181c91ea0" rel="noopener">https://doi.org/10.1213/ANE.0b013e3181c91ea0</a></span></li><li id="cref-3"><span>Hamada T, Usami A, Kishi A, Kon H, Takada S. Anatomical study of phrenic nerve course in relation to neck dissection. Surg Radiol Anat 2015; 37: 255-8. PMID 25026999. <span class="chip obs">Cadaver study</span><br><a href="https://doi.org/10.1007/s00276-014-1343-1" rel="noopener">https://doi.org/10.1007/s00276-014-1343-1</a></span></li></ol></section>
+<section class="wrap" data-plexus="brachial" id="blocks"><h2>Where each block meets the plexus</h2>
 <div class="tscroll"><table><thead><tr><th>Block</th><th>Stage</th><th>Landmark</th><th>Covers</th><th>Commonly misses or spares</th></tr></thead><tbody>
 <tr><th scope="row"><a href="interscalene.html">Interscalene</a></th><td>C5 and C6 roots and the superior trunk, between the anterior and middle scalene muscles.</td><td>Interscalene groove at the level of the cricoid cartilage, behind the lateral border of sternocleidomastoid <a class="cite" href="#ref-1">1</a>.</td><td>C5 and C6 through the superior trunk, C7 in part, and the lower cervical plexus (sensory C3 to C5) at the volumes used for shoulder surgery <a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-3">3</a>.</td><td>C8 and T1 are usually spared: the inferior trunk, the ulnar nerve and the medial cutaneous nerves <a class="cite" href="#ref-3">3</a>. The intercostobrachial nerve (T2) is spared. The phrenic nerve is almost always involved: it lies 1.8 mm from the C5 root at the cricoid <a class="cite" href="#ref-4">4</a>; hemidiaphragmatic paresis was 100% with the landmark technique <a class="cite" href="#ref-2">2</a>, and 21% against 90% with injection outside against inside the sheath <a class="cite" href="#ref-5">5</a>.</td></tr>
 <tr><th scope="row"><a href="superior-trunk.html">Superior trunk</a></th><td>The superior trunk, where the suprascapular nerve still lies alongside it, under the prevertebral layer <a class="cite" href="#ref-6">6</a>.</td><td>Trace C5 and C6 down to their union, then scan back and forth until the suprascapular nerve is seen to join the trunk <a class="cite" href="#ref-6">6</a>.</td><td>Suprascapular, axillary and subscapular nerves and the lateral pectoral fibres, so most of the supply of the shoulder joint <a class="cite" href="#ref-6">6</a><a class="cite" href="#ref-7">7</a>. In 70 patients the suprascapular, axillary and musculocutaneous nerves were blocked in all <a class="cite" href="#ref-8">8</a>.</td><td>Skin over the tip of the shoulder and the clavicle (supraclavicular nerves, cervical plexus) needs a separate injection <a class="cite" href="#ref-6">6</a><a class="cite" href="#ref-8">8</a>. The median and ulnar nerves were spared in all 70 patients and the radial nerve was partly blocked in 20% <a class="cite" href="#ref-8">8</a>. The phrenic nerve is affected less often, not spared: complete paresis 4.8% <a class="cite" href="#ref-9">9</a>, any paresis 76.3% <a class="cite" href="#ref-10">10</a>.</td></tr>
@@ -54,7 +127,7 @@ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es =
 <tr><th scope="row"><a href="axillary-plexus.html">Axillary</a></th><td>The terminal nerves around the axillary artery, with a separate injection for the musculocutaneous nerve in coracobrachialis <a class="cite" href="#ref-34">34</a><a class="cite" href="#ref-35">35</a>.</td><td>The junction of the axilla and the arm <a class="cite" href="#ref-34">34</a>.</td><td>Median, ulnar and radial nerves by injection around the artery <a class="cite" href="#ref-36">36</a>; the musculocutaneous nerve by its own injection <a class="cite" href="#ref-35">35</a><a class="cite" href="#ref-36">36</a>.</td><td>The axillary and suprascapular nerves leave the plexus above this level. The medial cutaneous nerve of the arm and the intercostobrachial nerve need separate blocks <a class="cite" href="#ref-37">37</a>. The musculocutaneous nerve lies outside coracobrachialis in 22% <a class="cite" href="#ref-35">35</a> and is absent in 1.7 to 13.3% of limbs <a class="cite" href="#ref-38">38</a>.</td></tr>
 </tbody></table></div>
 <p>The retroclavicular block has the same target as the infraclavicular block; only the path of the needle differs. Statements are taken from the block pages, where the full reference lists and the doses are given.</p></section>
-<section class="wrap" id="sheath"><h2>Sheath compartments and septa</h2>
+<section class="wrap" data-plexus="brachial" id="sheath"><h2>Sheath compartments and septa</h2>
 <p>Complete Anatomy describes a sleeve of prevertebral fascia round the roots, trunks and divisions and says nothing about septa <a class="cite" href="#ref-39">39</a>. Connective tissue between the nerves is described as denser from the neck to the arm <a class="cite" href="#ref-65">65</a>; the sheath itself was described as denser near its origin and looser distally <a class="cite" href="#ref-56">56</a>. An educational review describes the plexus sheath as having several compartments with septa that limit spread, without saying which cords share a compartment <a class="cite" href="#ref-40">40</a>. Histology shows fat-filled compartments bounded by collagen layers outside the nerves <a class="cite" href="#ref-66">66</a>.</p>
 <div class="tscroll"><table><thead><tr><th>Level</th><th>What the studies describe</th><th>Strength of the evidence</th></tr></thead><tbody>
 <tr><th scope="row">Interscalene (roots)</th><td>One sheath round the roots, under the prevertebral layer. Injection inside it behaves differently from injection outside it <a class="cite" href="#ref-5">5</a>. Septa between the roots are assumed by some authors <a class="cite" href="#ref-60">60</a> and no study cited here demonstrates them; the C6 and C7 roots often split within the root <a class="cite" href="#ref-61">61</a>.</td><td>Moderate for the sheath (one randomised trial); weak for septa.</td></tr>
@@ -65,7 +138,7 @@ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es =
 <tr><th scope="row">Axilla</th><td>The studies disagree. One compartment for each nerve, with septa that limit spread round the artery <a class="cite" href="#ref-56">56</a>; the same, with septa that hold at low volume and leak at higher volume <a class="cite" href="#ref-57">57</a>; septa present but incomplete, so that one injection stained the median, radial and ulnar nerves together <a class="cite" href="#ref-58">58</a>; no septa in 12 dissections <a class="cite" href="#ref-59">59</a>.</td><td>Conflicting.</td></tr>
 </tbody></table></div>
 <p><b>How strong is this evidence?</b> The anatomical studies in this table are small. The costoclavicular septum rests on the largest series. For the lateral infraclavicular fossa a septum is described, but not which cords it separates. For the axilla the dissection studies contradict each other, so the figure draws those septa as dashed lines. In the figure the sleeve and the septa are schematic.</p></section>
-<section class="wrap" id="branches"><h2>Branches by stage</h2>
+<section class="wrap" data-plexus="brachial" id="branches"><h2>Branches by stage</h2>
 <p>In about 84% of limbs the roots are C5 to T1. A plexus that takes a branch from C4 is common, and one that takes a branch from T2 is rare; Complete Anatomy gives a shifted plexus in up to half <a class="cite" href="#ref-39">39</a>. The nerve to subclavius is taken from the superior trunk in the usual account; Complete Anatomy lists it with the branches of the roots (C5, C6), beside the dorsal scapular and long thoracic nerves<a class="cite" href="#ref-39">39</a>. Both are given here. Root values follow standard anatomical descriptions unless a reference is shown.</p>
 <div class="tscroll"><table><thead><tr><th>Nerve</th><th>Stage</th><th>Leaves from</th><th>Roots</th><th>Supplies</th></tr></thead><tbody>
 <tr><th scope="row"><i class="dot" style="background:#FFD84D"></i> C5 root (anterior ramus)</th><td>Root</td><td>Anterior ramus of C5, just lateral to the intervertebral foramen <a class="cite" href="#ref-39">39</a>.</td><td>C5</td><td>Runs on to the superior trunk. Gives the dorsal scapular nerve, a root of the long thoracic nerve and a contribution to the phrenic nerve.</td></tr>
@@ -106,7 +179,7 @@ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es =
 <tr><th scope="row"><i class="dot" style="background:#D8C8A8"></i> Phrenic nerve</th><td>Side branch</td><td>A contribution from the C5 root joins the phrenic nerve (C3 to C5). Neither is counted as part of the plexus <a class="cite" href="#ref-39">39</a>.</td><td>(C3) C4, C5.</td><td><b>Muscles:</b> Diaphragm.<br>Lies 1.8 mm from the C5 root at the level of the cricoid <a class="cite" href="#ref-4">4</a>.</td></tr>
 </tbody></table></div>
 <p>The intercostobrachial nerve (T2) and the supraclavicular nerves (C3, C4) are not part of the plexus; no plexus block covers them reliably<a class="cite" href="#ref-40">40</a>.</p></section>
-<section class="wrap" id="references"><h2>References</h2>
+<section class="wrap" data-plexus="brachial" id="references"><h2>References</h2>
 <ol class="refs">
 <li id="ref-1"><span>Winnie AP. Interscalene brachial plexus block. Anesth Analg 1970; 49: 455-66.<br><a href="https://pubmed.ncbi.nlm.nih.gov/5534420/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/5534420/</a></span></li>
 <li id="ref-2"><span>Urmey WF, Talts KH, Sharrock NE. One hundred percent incidence of hemidiaphragmatic paresis associated with interscalene brachial plexus anesthesia as diagnosed by ultrasonography. Anesth Analg 1991; 72: 498-503.<br><a href="https://doi.org/10.1213/00000539-199104000-00014" rel="noopener">https://doi.org/10.1213/00000539-199104000-00014</a></span></li>
@@ -175,25 +248,41 @@ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es =
 <li id="ref-65"><span>Van de Velde J, Bogaert S, Vandemaele P, et al. Brachial plexus 3D reconstruction from MRI with dissection validation: a baseline study for clinical applications. Surg Radiol Anat 2016; 38: 229-36.<br><a href="https://doi.org/10.1007/s00276-015-1549-x" rel="noopener">https://doi.org/10.1007/s00276-015-1549-x</a></span></li>
 <li id="ref-66"><span>Reina MA, Boezaart AP, Tubbs RS, et al. Another (internal) epineurium: beyond the anatomical barriers of nerves. Clin Anat 2020; 33: 199-206.<br><a href="https://doi.org/10.1002/ca.23442" rel="noopener">https://doi.org/10.1002/ca.23442</a></span></li>
 </ol></section>
-<section class="wrap" id="plexus-viewer"><h2>Plexus viewer: brachial, lumbar and sacral</h2>
-<p class="a3-help">Choose the brachial, lumbar or sacral plexus, turn the model and select any nerve to see its roots and what it supplies.</p></section>
-<section class="wrap">
-<div class="px-bar" role="toolbar" aria-label="Plexus"><button class="btn" data-px="brachial" aria-pressed="true">Brachial plexus</button><button class="btn" data-px="lumbar" aria-pressed="false">Lumbar plexus</button><button class="btn" data-px="sacral" aria-pressed="false">Sacral plexus</button><button class="btn" disabled>Cervical plexus · soon</button></div>
-<div class="px-bar" role="toolbar" aria-label="View"><span id="px-views" style="display:contents"></span><button class="btn" id="px-mus" aria-pressed="false">Muscles</button><button class="btn" id="px-lab" aria-pressed="true">Labels</button><button class="btn" id="px-spin" aria-pressed="false">Rotate</button></div>
-<div class="px-main"><div id="px-stage"><p id="px-load" class="a3-hint" style="position:absolute;left:16px;top:14px">Loading the model…</p></div>
-<div><div id="px-info"></div>
-<div class="px-leg" id="px-leg"></div></div></div>
-<p class="a3-help" id="px-note" style="color:#F4B63F"></p>
-<p class="a3-help">Drag to turn. Scroll or pinch to zoom. Right-drag or two-finger drag to move. Right side shown.</p>
-</section>
-<section class="wrap"><p class="a3-src">Nerve and vessel paths: Z-Anatomy, licensed under CC Attribution-Share Alike 4.0, derived from BodyParts3D. Skeleton and muscles: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan. Root values follow standard anatomical descriptions: the model shows the usual C5 to T1 brachial plexus. Root levels vary. A meta-analysis of 40 anatomical studies (3055 upper limbs) found the usual root-to-trunk pattern in about 84%, a pre-fixed plexus (one that takes a branch from C4) in about 11%, a post-fixed plexus (one that takes a branch from T2) in about 1%, and a branch from both C4 and T2 in fewer than 1 in 1000 (Benes et al., Ann Anat 2021, <a href="https://doi.org/10.1016/j.aanat.2021.151751">doi:10.1016/j.aanat.2021.151751</a>). Studies define these terms differently, so figures vary between reports (Pellerin et al., Surg Radiol Anat 2010, <a href="https://doi.org/10.1007/s00276-009-0619-3">doi:10.1007/s00276-009-0619-3</a>). On ultrasound, the roots can then appear one level higher or lower than expected, so name them by tracing back from the trunks rather than by position alone (Bottomley, Gadsden and West, BJA Educ 2023, <a href="https://doi.org/10.1016/j.bjae.2022.12.002">doi:10.1016/j.bjae.2022.12.002</a>). The derived nerve data file is shared under the same CC BY-SA 4.0 licence.</p></section>
+<section class="wrap" data-plexus="brachial lumbar sacral"><p class="a3-src">Nerve and vessel paths: Z-Anatomy, licensed under CC Attribution-Share Alike 4.0, derived from BodyParts3D. Skeleton and muscles: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan. Root values follow standard anatomical descriptions: the model shows the usual C5 to T1 brachial plexus. Root levels vary. A meta-analysis of 40 anatomical studies (3055 upper limbs) found the usual root-to-trunk pattern in about 84%, a pre-fixed plexus (one that takes a branch from C4) in about 11%, a post-fixed plexus (one that takes a branch from T2) in about 1%, and a branch from both C4 and T2 in fewer than 1 in 1000 (Benes et al., Ann Anat 2021, <a href="https://doi.org/10.1016/j.aanat.2021.151751">doi:10.1016/j.aanat.2021.151751</a>). Studies define these terms differently, so figures vary between reports (Pellerin et al., Surg Radiol Anat 2010, <a href="https://doi.org/10.1007/s00276-009-0619-3">doi:10.1007/s00276-009-0619-3</a>). On ultrasound, the roots can then appear one level higher or lower than expected, so name them by tracing back from the trunks rather than by position alone (Bottomley, Gadsden and West, BJA Educ 2023, <a href="https://doi.org/10.1016/j.bjae.2022.12.002">doi:10.1016/j.bjae.2022.12.002</a>). The derived nerve data file is shared under the same CC BY-SA 4.0 licence.</p></section>
 </main>
 <div id="site-footer"></div>
+<script>
+/* The plexus bar: one button per plexus, each showing only its own sections. */
+(function(){
+  var K=['brachial','lumbar','sacral','cervical'],T={brachial:'Brachial plexus: whole-arm model',lumbar:'Lumbar plexus in 3D',sacral:'Sacral plexus in 3D'};
+  var bar=document.getElementById('plexus-bar'),B=[].slice.call(bar.querySelectorAll('[data-tab]')),S=[].slice.call(document.querySelectorAll('[data-plexus]')),cur='';
+  function show(k){
+    if(k===cur)return;cur=k;
+    B.forEach(function(b){var on=b.dataset.tab===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
+    S.forEach(function(x){x.hidden=x.dataset.plexus.split(' ').indexOf(k)<0;});
+    if(T[k]){document.getElementById('px-title').textContent=T[k];window.__pxwant=k;if(window.__pxload)window.__pxload(k);}
+  }
+  function top(){scrollTo(0,Math.max(0,bar.previousElementSibling.getBoundingClientRect().bottom+scrollY-head()));}
+  function head(){var m=0;[].forEach.call(document.querySelectorAll('header,#site-header,#site-header > *'),function(h){if(/sticky|fixed/.test(getComputedStyle(h).position))m=Math.max(m,h.getBoundingClientRect().height);});return Math.round(m);}
+  function fit(){bar.style.setProperty('--pxtop',head()+'px');}
+  function pick(k){show(k);top();try{history.replaceState(null,'','#'+k);}catch(e){}}
+  B.forEach(function(b,i){b.onclick=function(){pick(b.dataset.tab);};
+    b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();var n=B[(i+d+B.length)%B.length];n.focus();pick(n.dataset.tab);}};});
+  function fromHash(){
+    var h=decodeURIComponent(location.hash.slice(1)),q=new URLSearchParams(location.search).get('px'),el=h&&document.getElementById(h),p=el&&el.closest('[data-plexus]');
+    if(K.indexOf(h)>=0)show(h);
+    else if(p){if(p.dataset.plexus.split(' ').indexOf(cur)<0)show(p.dataset.plexus.split(' ')[0]);el.scrollIntoView();}
+    else if(!cur)show(K.indexOf(q)>=0?q:'brachial');
+  }
+  addEventListener('hashchange',fromHash);addEventListener('resize',fit);addEventListener('load',fit);
+  fromHash();if(!cur)show('brachial');fit();setTimeout(fit,1200);
+})();
+</script>
 
 <script src="assets/i18n.js?v=58"></script>
 <script src="assets/i18n-text.js?v=94"></script>
 <script src="assets/content.js?v=104"></script>
 <script src="assets/site.js?v=96"></script>
-<script type="module" src="assets/plexus3d.js?v=4"></script>
+<script type="module" src="assets/plexus3d.js?v=5"></script>
 </body>
 </html>

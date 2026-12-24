@@ -25,14 +25,14 @@ function tube(line,rmin,k){const n=line.length,S=10,pos=new Float32Array(n*S*3),
     for(let j=0;j<S;j++){const a=j/S*6.2832,c=Math.cos(a)*r,s=Math.sin(a)*r,o=(i*S+j)*3;pos[o]=P[i].x+N.x*c+B.x*s;pos[o+1]=P[i].y+N.y*c+B.y*s;pos[o+2]=P[i].z+N.z*c+B.z*s;}
     if(i<n-1)for(let j=0;j<S;j++){const a=i*S+j,b=i*S+(j+1)%S,c=a+S,d=b+S;idx.push(a,b,c,b,d,c);}}
   return geom(pos,new Uint32Array(idx));}
-function info(p){if(!p){panel.innerHTML='<p class="a3-hint">Turn the model, then select any part of the plexus. Selecting a root, trunk or cord lights up everything downstream of it.</p>';return;}
+function info(p){if(!p){panel.innerHTML='<p class="a3-hint">'+(CUR==='brachial'?'Turn the model, then select any part of the plexus. Selecting a root, trunk or cord lights up everything downstream of it.':'Turn the model, then select any nerve to see its roots and what it supplies.')+'</p>';return;}
   const f=p.i?[0,p.i[0],p.i[1]]:(INFO.find(x=>x[0].test(p.n))||[0,'','']);panel.innerHTML=`<p class="a3-where">${KIND[p.k]}</p><h3><span class="px-dot" style="background:${p.col}"></span>${p.n}</h3>${f[1]?`<p><b>Roots:</b> ${f[1]}</p>`:''}<p>${f[2]}</p>${DOWN[p.c]&&p.k!=='nerve'?'<p class="a3-ov">Lit on the model: every part that carries fibres onward from here.</p>':''}${p.made?'<p class="a3-note">This segment is drawn by NORA² to join the divisions to the terminal nerves; the source model has no separate object for it.</p>':''}`;}
 function paint(){const dn=sel&&sel.k!=='nerve'&&sel.k!=='branch'?DOWN[sel.c]:null;for(const p of parts){const on=!sel||p===sel||(dn&&dn.test(p.n))||(sel&&sel.k==='nerve'&&p.c===sel.c&&p.k!=='cord');p.mesh.material.opacity=on?1:0.14;p.mesh.material.emissive.set(p===sel?'#553300':'#000000');p.mesh.material.depthWrite=on;}}
 function pick(ev){const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2(((ev.clientX-r.left)/r.width)*2-1,-((ev.clientY-r.top)/r.height)*2+1),camera);const h=ray.intersectObjects(parts.map(p=>p.mesh))[0];sel=h?h.object.userData.p:null;paint();info(sel);}
 const BV={'Neck and axilla':[[-74,1362,84],[-0.42,0.2,0.88],470],'From above':[[-78,1368,84],[-0.15,0.95,0.3],430],'From behind':[[-80,1362,60],[-0.35,0.25,-0.9],520],'Whole arm':[[-170,1060,95],[-0.35,0.08,0.93],1750]};
 const BLEG=[['C5','#E5484D'],['C6','#F2994A'],['C7','#F2C94C'],['C8','#6FCF97'],['T1','#2DB7A3'],['Anterior divisions','#F7B267'],['Posterior divisions','#A594F9'],['Lateral cord','#FF9F5A'],['Medial cord','#35C2B5'],['Posterior cord','#8E7DF0'],['Musculocutaneous','#FF7A59'],['Median','#FFD23F'],['Ulnar','#38BDF8'],['Radial','#B48CF8'],['Axillary','#FF6FAE']];
 function view(v){const V=VIEWS[v];if(!V)return;controls.target.set(...V[0]);const l=Math.hypot(...V[1]);camera.position.set(V[0][0]+V[1][0]/l*V[2],V[0][1]+V[1][1]/l*V[2],V[0][2]+V[1][2]/l*V[2]);controls.update();document.querySelectorAll('[data-pxv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pxv===v));}
-async function load(name){CUR=name;const D=await fetch(BASE+'plexus_'+name+'_r.json?v=3').then(r=>r.json());
+async function load(name){CUR=name;const D=await fetch(BASE+'plexus_'+name+'_r.json?v=4').then(r=>r.json());if(CUR!==name)return;
   if(G){root.remove(G);G.traverse(o=>{if(o.geometry)o.geometry.dispose();});}G=new THREE.Group();root.add(G);labs.forEach(l=>l.el.remove());labs=[];parts=[];sel=null;
   for(const v of D.vessels||[]){const art=/arter/i.test(v.n);for(const l of v.l){if(l.length<2)continue;G.add(new THREE.Mesh(tube(l,art?3.2:3.6,art?1.25:1.3),new THREE.MeshStandardMaterial({color:art?'#D43D2F':'#3A66D0',roughness:0.45,transparent:true,opacity:0.85})));}}
   const leg=[];for(const p of D.nerves){p.col=p.col||COL[p.c]||'#C9D1E3';let big=null;
@@ -48,8 +48,8 @@ async function init(){
   root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=120;controls.maxDistance=4600;controls.autoRotateSpeed=1.0;
   const [bp,bi]=await Promise.all([buf('bone_pos.wasm',Float32Array),buf('bone_idx.wasm',Uint32Array)]);
   root.add(new THREE.Mesh(geom(bp,bi),new THREE.MeshStandardMaterial({color:'#D8CFBA',roughness:0.75,metalness:0.02})));
-  const rs=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(rs).observe(stage);rs();
-  await load(['brachial','lumbar','sacral'].includes(Q.get('px'))?Q.get('px'):'brachial');
+  const rs=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(rs).observe(stage);rs();
+  window.__pxload=load;await load(window.__pxwant||(['brachial','lumbar','sacral'].includes(Q.get('px'))?Q.get('px'):'brachial'));
   let down=null;renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)pick(e);down=null;});
   document.querySelectorAll('[data-px]').forEach(b=>b.onclick=()=>load(b.dataset.px));
   $('#px-lab').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);stage.classList.toggle('nolab',!on);};
