@@ -1,0 +1,64 @@
+{
+ "about": "Adult woman, thorax patient, for the still picture beside chest wall blocks (first use: interpectoral and pectoserratus plane blocks). Lying on her back, right arm out at 90 degrees, head turned to her left. Her skin is registered round the site atlas skeleton, so a probe placed at a block's site coordinates rests on her skin at the same bony level. Breast tissue lies as it does supine. MakeHuman-derived surface (CC0).",
+ "format": {
+  "note": "Raw little-endian arrays without headers. The .wasm extension follows the site convention for raw binaries; these are not WebAssembly.",
+  "positions": "body_pos.wasm: Float32, 3 per vertex, mm, site frame (+x patient left, +y posterior, +z superior)",
+  "normals": "body_nrm.wasm: Int16 normalised (value / 32767), 3 per vertex; area-weighted vertex normals",
+  "indices": "body_idx.wasm: Uint32, 3 per triangle",
+  "part": "body_part.wasm: Uint8 per vertex, index into parts",
+  "colour": "body_col.wasm: Uint8, 3 per vertex, sRGB skin colour sampled from the CC0 skin picture (not read by the present engine)",
+  "drape": "drape_pos.wasm / drape_nrm.wasm / drape_idx.wasm: the theatre drape as laid on her, same encodings (not read by the present engine)"
+ },
+ "parts": [
+  "body",
+  "head"
+ ],
+ "part_rule": "head = the vertices weighted to the head bones; the data stops at the underside of the jaw (z 1478 mm): there is no face in this data set. The picture must be framed below the chin.",
+ "method": [
+  "MakeHuman base mesh through the MPFB add-on in Blender (CC0), adult woman, African target, posed with the standard rig, two levels of subdivision",
+  "registered into the site frame: one shift in z (-1.22 mm), one scale in x (1.0082), depth scaled by level so that her midline skin front and back lies where the atlas skin lies, lower chest widened to cover the atlas ribs; the right shoulder joint lands 0.7 mm from the atlas humeral head centre",
+  "breast tissue: the difference between her and a twin without breast tissue, flattened, spread and let fall to the side and towards the shoulder for the supine position",
+  "bony relief from the atlas bones in place: clavicle, sternal notch, sternal angle, ribs where the cover is thin",
+  "under the probe footprint the skin lies on the probe face (the probe presses the soft tissue in), eased out over 45 mm; the probe is at the block's own site coordinates and was not moved"
+ ],
+ "skin": {
+  "colour_file": "body_col.wasm",
+  "mean_srgb": [
+   110,
+   68,
+   50
+  ],
+  "picture": "young_darkskinned_female_diffuse.png (MakeHuman community skin, CC0)"
+ },
+ "valid_region": "front and right side of the chest from the clavicle to about rib 8, right shoulder and arm to the elbow. Not for abdominal blocks.",
+ "flags": [
+  "constructed from published anatomy",
+  "illustrative posture"
+ ],
+ "vertices": 70110,
+ "triangles": 139626,
+ "extras": {
+  "drape": {
+   "vertices": 25976,
+   "triangles": 42154
+  }
+ },
+ "files": {
+  "positions": "body_pos.wasm",
+  "normals": "body_nrm.wasm",
+  "indices": "body_idx.wasm",
+  "part": "body_part.wasm"
+ },
+ "sha256": {
+  "body_pos.wasm": "7bdf1071d316f373a48c14f6d642afb3615adfe46df64e5366eba172bc00ed60",
+  "body_nrm.wasm": "c68968daa28b8ee796bf0e8a02726e45255943684a74e43e8ad935c13a438a3c",
+  "body_idx.wasm": "90a0635edd2844f948fe1f4f2454c4a264f82034af4653c4ef738be071bb977b",
+  "body_part.wasm": "3f2a6f82bf83c50e4d7a4df17c8443e3f79dcbcee343ccc24aa71099726ab412",
+  "body_col.wasm": "dc437113ffb4d126530989e09f84d54d8dc4e17ab852554122c5a78d3b28e84b",
+  "drape_pos.wasm": "6a27bb66086344d0fba0ef29cbe2bb45e8d84848bea50a278b52aa99f783956f",
+  "drape_nrm.wasm": "264f671b4068e93242db201defc706e6dd54c159f92b2fba6d436adfd50eb996",
+  "drape_idx.wasm": "4da7bbd10183f10afb5c060ddc692e087c3375302d12ecf1a4f9913329b1e0d2"
+ },
+ "licence": "CC0 1.0 (MakeHuman base mesh, targets and community skin are CC0; this derivative is offered under CC0 as well)",
+ "attribution": "MakeHuman / MPFB (CC0); no attribution required"
+}

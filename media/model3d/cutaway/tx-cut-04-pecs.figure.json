@@ -1,142 +1,551 @@
 {
- "about": "Figure words for the cutaway tissue block \"tx-cut-04-pecs\", copied from docs/nora2-ai/cutaway/defs-tx-cut-04-pecs.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
- "written_by": "apply_cutaway.py",
- "source": "docs/nora2-ai/cutaway/defs-tx-cut-04-pecs.json",
- "source_sha256_16": "b354a82eb90f723b",
+ "about": "Figure words for the tissue block \"tx-cut-04-pecs\". Illustrative. Draft awaiting review.",
  "blocks": [
   {
    "id": "tx-cut-04-pecs",
    "page": "pecs.html",
-   "block": "Interpectoral and pectoserratus plane blocks (PECS II): probe towards the anterior axillary line over the fourth rib",
+   "block": "Interpectoral and pectoserratus plane blocks (PECS I and II)",
    "population": "adult",
-   "variant": "One picture with both injections: the interpectoral and the pectoserratus plane.",
+   "variant": "Ultrasound-guided, one needle and two stops: in plane from the upper end of an oblique probe, the pectoserratus plane over the fourth rib first, then drawn back to the interpectoral plane.",
    "show_first": true,
-   "buildable": true,
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
    "patient_still": {
-    "position": "Supine with the arm abducted [2, 39].",
-    "caption": "Adult model, right front of the chest. Illustrative.",
+    "caption": "Adult woman (illustrative).",
     "probe": {
-     "site": "Moved laterally from below the clavicle towards the anterior axillary line, over the fourth rib",
-     "orientation": "Across the chest, medial to lateral",
-     "src": [
-      "R39",
-      "R9"
-     ]
+     "site": "Right upper outer chest: the probe oblique, in line with the deltopectoral groove, over the third and fourth ribs",
+     "orientation": "Oblique, in line with the deltopectoral groove: upper end towards the clavicle, lower end towards the front fold of the armpit",
+     "src": []
     }
    },
    "box": {
-    "where": "A block of the right front of the chest under the probe, cut along the line of the probe. The cut face holds both in-plane needles; skin on top, pectoralis major, pectoralis minor, serratus anterior on the ribs, the pleura and lung beneath.",
+    "where": "A block of the right upper outer chest under the probe, cut along the line of the probe: skin, the upper outer part of the breast, pectoralis major, pectoralis minor, serratus anterior on the ribs, the pleura and lung beneath.",
     "style": "box",
     "why": "Two planes one above the other: between the two pectoral muscles, and between pectoralis minor and serratus anterior."
    },
+   "layers": [
+    {
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "skin",
+     "number": null,
+     "src": [],
+     "note": "outer surface from the body surface; skin thickness is drawn (illustrative)",
+     "show": "label"
+    },
+    {
+     "name": "Subcutaneous fat",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "fat",
+     "number": null,
+     "src": [],
+     "note": "drawn under the skin",
+     "show": "label"
+    },
+    {
+     "name": "Fat of the breast (constructed)",
+     "kind": "breast",
+     "in_data": false,
+     "data_name": "breast",
+     "number": null,
+     "src": [
+      "BR1",
+      "CA"
+     ],
+     "note": "constructed from published anatomy: the upper outer part of the breast, drawn as lobulated fat; its thickness and extent here are figure choices",
+     "show": "label"
+    },
+    {
+     "name": "Fibrous septa of the breast (constructed)",
+     "kind": "ligament",
+     "in_data": false,
+     "data_name": "breast_septa_con",
+     "number": null,
+     "src": [
+      "BR1",
+      "CA"
+     ],
+     "note": "constructed from published anatomy: thin fibrous sheets across the fat of the breast; their number, spacing and shape are illustrative",
+     "show": "key"
+    },
+    {
+     "name": "Gland lobules (constructed)",
+     "kind": "gland",
+     "in_data": false,
+     "data_name": "breast_lobules_con",
+     "number": null,
+     "src": [
+      "BR1",
+      "CA"
+     ],
+     "note": "constructed from published anatomy: a few small gland lobules in the fat; their number, size and places are illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Fibrous layer behind the breast (constructed)",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "breast_fascia",
+     "number": null,
+     "src": [
+      "BR1"
+     ],
+     "note": "constructed from published anatomy: a thin fascial layer on the deep surface of the breast",
+     "show": "key"
+    },
+    {
+     "name": "Retromammary fat (constructed)",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "fat_deep",
+     "number": null,
+     "src": [
+      "BR1"
+     ],
+     "note": "constructed from published anatomy: a thin layer of fat between the breast and the pectoral fascia; its thickness here is a figure choice",
+     "show": "label"
+    },
+    {
+     "name": "Pectoral fascia",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "pec_fascia",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "drawn on the surface of pectoralis major",
+     "show": "key"
+    },
+    {
+     "name": "Pectoralis major",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "sternocostal_head_of_pectoralis_major_muscle_r pmj_tissue",
+     "number": null,
+     "src": [
+      "R9",
+      "CA"
+     ],
+     "note": "real model muscle, cut by the block. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Fat deep to pectoralis major (constructed)",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "ax_fat",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed from published anatomy: beyond the outer border of pectoralis minor the space between pectoralis major and serratus anterior is drawn as fat; the lateral thoracic artery and vein run in it",
+     "show": "label"
+    },
+    {
+     "name": "Interpectoral plane",
+     "kind": "plane",
+     "in_data": false,
+     "data_name": "plane_ip",
+     "number": null,
+     "src": [
+      "R3"
+     ],
+     "note": "drawn loose tissue between pectoralis major and pectoralis minor; it ends at the outer border of pectoralis minor",
+     "show": "label"
+    },
+    {
+     "name": "Thoraco-acromial artery, pectoral branch (constructed)",
+     "kind": "artery",
+     "in_data": false,
+     "data_name": "pectoral_branch_wall_con pectoral_branch_lumen_con",
+     "number": null,
+     "src": [
+      "V19",
+      "CA"
+     ],
+     "note": "constructed from published anatomy: a tube with a wall and a lumen in the plane between the two pectoral muscles; its calibre and course are illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Lateral pectoral nerve (constructed)",
+     "kind": "nerve",
+     "in_data": false,
+     "data_name": "lpn_con",
+     "number": null,
+     "src": [
+      "R4",
+      "CA"
+     ],
+     "note": "constructed from published anatomy: on the deep surface of pectoralis major at the needle end of the block",
+     "show": "key"
+    },
+    {
+     "name": "Medial pectoral nerve (constructed)",
+     "kind": "nerve",
+     "in_data": false,
+     "data_name": "mpn_con",
+     "number": null,
+     "src": [
+      "R4",
+      "CA"
+     ],
+     "note": "constructed from published anatomy: between the two pectoral muscles",
+     "show": "key"
+    },
+    {
+     "name": "Clavipectoral fascia",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "cpf",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "drawn round pectoralis minor",
+     "show": "key"
+    },
+    {
+     "name": "Pectoralis minor",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "pectoralis_minor_muscle_r",
+     "number": null,
+     "src": [
+      "R4",
+      "R9",
+      "CA"
+     ],
+     "note": "real model muscle; its outer border is constructed from published anatomy: carried outwards so that it lies over serratus anterior on the fourth rib. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Pectoserratus plane",
+     "kind": "plane",
+     "in_data": false,
+     "data_name": "plane_ps",
+     "number": null,
+     "src": [
+      "R3"
+     ],
+     "note": "drawn loose tissue between pectoralis minor and serratus anterior; it ends at the outer border of pectoralis minor",
+     "show": "label"
+    },
+    {
+     "name": "Lateral thoracic artery (constructed)",
+     "kind": "artery",
+     "in_data": false,
+     "data_name": "lateral_thoracic_artery_wall_con lateral_thoracic_artery_lumen_con",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed from published anatomy: on serratus anterior just lateral to the outer border of pectoralis minor; its calibre and course are illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Lateral thoracic vein (constructed)",
+     "kind": "vein",
+     "in_data": false,
+     "data_name": "lateral_thoracic_vein_wall_con lateral_thoracic_vein_lumen_con",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed from published anatomy: beside the lateral thoracic artery on serratus anterior; its calibre and course are illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Serratus anterior",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "serratus_anterior_muscle_r",
+     "number": null,
+     "src": [
+      "R9",
+      "CA"
+     ],
+     "note": "real model muscle on the ribs. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Built-up part of serratus anterior (constructed)",
+     "kind": "muscle",
+     "in_data": false,
+     "data_name": "sa_con",
+     "number": null,
+     "src": [
+      "R9",
+      "CA"
+     ],
+     "note": "constructed from published anatomy: serratus anterior built up to a continuous layer beneath pectoralis minor and lateral to it. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Fourth rib",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "fourth_rib_r",
+     "number": null,
+     "src": [
+      "R9"
+     ],
+     "note": "real model bone, cut by the block. Inside of cut bone illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Third rib",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "third_rib_r",
+     "number": null,
+     "src": [
+      "R9"
+     ],
+     "note": "real model bone at the needle end of the block",
+     "show": "label"
+    },
+    {
+     "name": "Fifth rib",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "fifth_rib_r",
+     "number": null,
+     "src": [],
+     "note": "real model bone at the edge of the block",
+     "show": "key"
+    },
+    {
+     "name": "External intercostal muscle",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "ext_intercostal_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "real model muscle between the ribs",
+     "show": "key"
+    },
+    {
+     "name": "Internal intercostal muscle (constructed)",
+     "kind": "muscle",
+     "in_data": false,
+     "data_name": "iic_con",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed from published anatomy",
+     "show": "key"
+    },
+    {
+     "name": "Intercostal nerve (constructed)",
+     "kind": "nerve",
+     "in_data": false,
+     "data_name": "icn3_con icn4_con",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed from published anatomy: under the lower border of its rib, between the internal and the innermost intercostal muscle",
+     "show": "key"
+    },
+    {
+     "name": "Intercostal neurovascular plane (constructed)",
+     "kind": "plane",
+     "in_data": false,
+     "data_name": "nvp",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed from published anatomy: the thin plane between the internal and the innermost intercostal muscle",
+     "show": "key"
+    },
+    {
+     "name": "Innermost intercostal muscle (constructed)",
+     "kind": "muscle",
+     "in_data": false,
+     "data_name": "imic_con",
+     "number": null,
+     "src": [
+      "CA",
+      "IM"
+     ],
+     "note": "constructed from published anatomy",
+     "show": "key"
+    },
+    {
+     "name": "Endothoracic fascia (constructed)",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "endo",
+     "number": null,
+     "src": [
+      "IM"
+     ],
+     "note": "constructed from published anatomy",
+     "show": "key"
+    },
+    {
+     "name": "Pleura and lung",
+     "kind": "lung",
+     "in_data": true,
+     "data_name": "pleura",
+     "number": null,
+     "src": [
+      "R9"
+     ],
+     "note": "real model lung surface",
+     "show": "label"
+    }
+   ],
    "target": {
-    "name": "Interpectoral and pectoserratus planes",
-    "where": "between pectoralis major and pectoralis minor; between pectoralis minor and serratus anterior over the fourth rib",
+    "name": "Pectoserratus and interpectoral planes",
+    "where": "between pectoralis minor and serratus anterior over the fourth rib; between pectoralis major and pectoralis minor",
     "src": [
-     "R3",
-     "R9"
+     "R3"
     ]
    },
    "needles": [
     {
-     "name": "Needle A: interpectoral plane",
-     "approach": "in plane, lateral to medial [39]",
-     "from": "the lateral end of the probe",
+     "name": "First stop: pectoserratus plane (PECS II)",
+     "approach": "in plane",
+     "from": "the upper end of the probe, heading down and outwards",
      "through": [
       "Skin",
-      "Subcutaneous tissue",
+      "Subcutaneous fat",
+      "Fat of the breast (constructed)",
+      "Fibrous layer behind the breast (constructed)",
+      "Retromammary fat (constructed)",
       "Pectoral fascia",
-      "Pectoralis major"
+      "Connective tissue of pectoralis major",
+      "Surface of pectoralis major",
+      "Pectoralis major",
+      "Interpectoral plane (between pectoralis major and pectoralis minor)",
+      "Surface of pectoralis minor",
+      "Pectoralis minor",
+      "Pectoserratus plane (between pectoralis minor and serratus anterior)"
      ],
-     "endpoint": "Between pectoralis major and pectoralis minor [3, 9].",
+     "through_note": "skin, fat, the upper outer part of the breast, pectoralis major, the interpectoral plane and pectoralis minor",
+     "endpoint": "Between pectoralis minor and serratus anterior, over the fourth rib",
      "src": [
-      "R39",
-      "R9"
-     ]
+      "R3"
+     ],
+     "role": "block"
     },
     {
-     "name": "Needle B: pectoserratus plane",
-     "approach": "in plane, lateral to medial [39]",
-     "from": "the lateral end of the probe",
+     "name": "Second stop: drawn back to the interpectoral plane (PECS I)",
+     "approach": "in plane; the same needle drawn back",
+     "from": "the first stop (same skin entry and path)",
      "through": [
       "Skin",
-      "Subcutaneous tissue",
+      "Subcutaneous fat",
+      "Fat of the breast (constructed)",
+      "Fibrous layer behind the breast (constructed)",
+      "Retromammary fat (constructed)",
       "Pectoral fascia",
+      "Connective tissue of pectoralis major",
       "Pectoralis major",
-      "Pectoralis minor"
+      "Interpectoral plane (between pectoralis major and pectoralis minor)"
      ],
-     "endpoint": "Between pectoralis minor and serratus anterior over the fourth rib [9].",
+     "through_note": "the same path as the first stop; the tip is drawn back until it lies between the two pectoral muscles",
+     "endpoint": "Between pectoralis major and pectoralis minor, beside the pectoral branch of the thoraco-acromial artery and clear of it",
      "src": [
-      "R9"
-     ]
+      "R3"
+     ],
+     "role": "block"
     }
    ],
    "deposits": [
     {
-     "name": "Local anaesthetic in the interpectoral plane",
-     "plane": "between pectoralis major and pectoralis minor",
-     "needle": "Needle A: interpectoral plane",
+     "name": "First deposit: pectoserratus plane",
+     "plane": "between pectoralis minor and serratus anterior: a thin sheet along the plane. Extent illustrative; no volume shown.",
+     "needle": "First stop: pectoserratus plane (PECS II)",
      "src": [
-      "R3",
-      "R9"
+      "R2",
+      "R3"
      ]
     },
     {
-     "name": "Local anaesthetic in the pectoserratus plane",
-     "plane": "between pectoralis minor and serratus anterior",
-     "needle": "Needle B: pectoserratus plane",
+     "name": "Second deposit: interpectoral plane",
+     "plane": "between pectoralis major and pectoralis minor: a thin sheet along the plane, beside the artery and outside it. Extent illustrative; no volume shown.",
+     "needle": "Second stop: drawn back to the interpectoral plane (PECS I)",
      "src": [
-      "R3",
-      "R9"
+      "R3"
      ]
     }
    ],
    "danger": [
     {
-     "name": "Pectoral branch of the thoraco-acromial artery",
-     "where": "in the interpectoral plane; find it before you inject",
+     "name": "Thoraco-acromial artery, pectoral branch",
+     "where": "in the interpectoral plane, between the two pectoral muscles; find it before you inject",
      "src": [
-      "R9"
+      "V19",
+      "CA"
+     ]
+    },
+    {
+     "name": "Lateral thoracic artery and lateral thoracic vein",
+     "where": "on serratus anterior just lateral to the outer border of pectoralis minor, close to the first stop",
+     "src": [
+      "CA"
      ]
     },
     {
      "name": "Pleura",
-     "where": "beneath the rib and the intercostal muscles",
+     "where": "beneath the ribs and the intercostal muscles",
      "src": [
-      "PAGE",
       "R9"
      ]
     }
    ],
+   "conflicts": [
+    "Rib level. Drawn with the deep injection over the fourth rib and the third rib at the needle end of the probe; other descriptions place the deep injection at the third rib [CHK, ROB].",
+    "Probe direction. Drawn oblique, in line with the deltopectoral groove; other descriptions place the probe sagittal for the interpectoral injection and across the chest towards the anterior axillary line for the pectoserratus injection [CHK].",
+    "Order. Drawn with the deep (pectoserratus) injection first and the needle then drawn back; the two injections can also be given in the other order.",
+    "One picture. Both stops are shown at one probe position; the interpectoral injection is also described one rib higher, over the third rib [V19]."
+   ],
+   "definition_id": "pecs",
+   "key_layers": {
+    "breast": "constructed from published anatomy: the upper outer part of the breast, drawn as lobulated fat [BR1]",
+    "breast_septa": "constructed from published anatomy: thin fibrous sheets across the fat of the breast [BR1]; number and shape illustrative",
+    "breast_lobules": "constructed from published anatomy: a few small gland lobules [BR1]; number and places illustrative",
+    "breast_fascia": "constructed from published anatomy: a thin fascial layer behind the breast [BR1]",
+    "retro": "constructed from published anatomy: a thin layer of fat between the breast and the pectoral fascia",
+    "ax_fat": "constructed from published anatomy: fat between pectoralis major and serratus anterior, beyond the outer border of pectoralis minor",
+    "pmin": "real model muscle; outer border constructed from published anatomy",
+    "sa": "real model muscle, built up to a continuous layer (the built-up part is constructed from published anatomy)",
+    "artery": "tubes with a wall and a lumen, constructed from published anatomy; calibre and course illustrative",
+    "vein": "a tube with a wall and a lumen, constructed from published anatomy; calibre and course illustrative",
+    "nerve": "constructed from published anatomy; calibre and course illustrative"
+   },
    "labels": {
     "picture": [
      "Skin",
-     "Subcutaneous tissue",
-     "Pectoral fascia",
+     "Subcutaneous fat",
+     "Fat of the breast (constructed)",
+     "Gland lobules (constructed)",
+     "Retromammary fat (constructed)",
      "Pectoralis major",
      "Interpectoral plane",
+     "Thoraco-acromial artery, pectoral branch (constructed)",
      "Pectoralis minor",
-     "Clavipectoral fascia",
+     "Fat deep to pectoralis major (constructed)",
      "Pectoserratus plane",
+     "Lateral thoracic artery (constructed)",
+     "Lateral thoracic vein (constructed)",
      "Serratus anterior",
-     "Third rib",
+     "Built-up part of serratus anterior (constructed)",
      "Fourth rib",
-     "Fifth rib",
-     "External intercostal muscle",
-     "Internal intercostal muscle",
-     "Innermost intercostal muscle",
-     "Intercostal neurovascular plane",
-     "Endothoracic fascia",
+     "Third rib",
      "Pleura and lung",
-     "Lateral pectoral nerve",
-     "Medial pectoral nerve",
-     "Pectoral branch of the thoraco-acromial artery",
-     "Lateral thoracic artery",
-     "Needle A: interpectoral plane",
-     "Needle B: pectoserratus plane",
-     "Local anaesthetic in the interpectoral plane",
-     "Local anaesthetic in the pectoserratus plane",
+     "First stop: pectoserratus plane (PECS II)",
+     "Second stop: drawn back to the interpectoral plane (PECS I)",
+     "First deposit: pectoserratus plane",
+     "Second deposit: interpectoral plane",
      "Probe"
     ],
     "numbers_on_bone": [],
@@ -145,258 +554,348 @@
      "Pectoralis minor",
      "Serratus anterior",
      "Fourth rib",
-     "Needle A: interpectoral plane",
-     "Local anaesthetic in the interpectoral plane"
-    ]
+     "Pectoserratus plane",
+     "Interpectoral plane"
+    ],
+    "key_only": [
+     "Fibrous septa of the breast (constructed)",
+     "Fibrous layer behind the breast (constructed)",
+     "Pectoral fascia",
+     "Clavipectoral fascia",
+     "Lateral pectoral nerve (constructed)",
+     "Medial pectoral nerve (constructed)",
+     "External intercostal muscle",
+     "Internal intercostal muscle (constructed)",
+     "Intercostal nerve (constructed)",
+     "Intercostal neurovascular plane (constructed)",
+     "Innermost intercostal muscle (constructed)",
+     "Endothoracic fascia (constructed)",
+     "Fifth rib"
+    ],
+    "anchors": {
+     "Pectoralis major": [
+      6.0,
+      0.0,
+      -18.91
+     ],
+     "Interpectoral plane": [
+      10.0,
+      0.0,
+      -31.36
+     ],
+     "Pectoserratus plane": [
+      2.0,
+      0.0,
+      -42.36
+     ],
+     "Fat deep to pectoralis major (constructed)": [
+      -24.0,
+      0.0,
+      -36.6
+     ],
+     "Retromammary fat (constructed)": [
+      38.0,
+      0.0,
+      -17.23
+     ],
+     "Fat of the breast (constructed)": [
+      36.0,
+      0.0,
+      -11.46
+     ],
+     "Gland lobules (constructed)": [
+      35.88,
+      0.0,
+      -13.18
+     ]
+    },
+    "deposit_anchors": {}
    },
    "tour": [
     {
-     "n": 1,
      "adds": "Skin",
-     "caption": "Skin of the right front of the chest. This block shows the block view: the probe has moved laterally from below the clavicle towards the anterior axillary line, over the fourth rib. The first scan, below the lateral third of the clavicle, is shown in the 3D anatomy above.",
-     "cite": [
-      "PAGE",
-      "R39"
-     ]
+     "caption": "Skin of the right upper outer chest. The probe lies obliquely, in line with the deltopectoral groove, over the third and fourth ribs.",
+     "cite": [],
+     "n": 1
     },
     {
-     "n": 2,
-     "adds": "Subcutaneous tissue",
-     "caption": "Skin and fat, the first layers under the probe.",
-     "cite": [
-      "PAGE"
-     ]
+     "adds": "Subcutaneous fat",
+     "caption": "Subcutaneous fat.",
+     "cite": [],
+     "n": 2
     },
     {
-     "n": 3,
+     "adds": "Fat of the breast (constructed), Fibrous septa of the breast (constructed), Gland lobules (constructed)",
+     "caption": "The upper outer part of the breast lies under the probe: lobules of fat between fibrous septa, with a few gland lobules. It is thin under the needle end of the probe and thicker towards the other end.",
+     "cite": [
+      "BR1",
+      "CA"
+     ],
+     "n": 3
+    },
+    {
+     "adds": "Fibrous layer behind the breast (constructed), Retromammary fat (constructed)",
+     "caption": "Behind the breast a thin fascial layer and a thin layer of fat separate it from the pectoral fascia.",
+     "cite": [
+      "BR1"
+     ],
+     "n": 4
+    },
+    {
      "adds": "Pectoral fascia",
      "caption": "The pectoral fascia covers pectoralis major.",
      "cite": [
       "CA"
-     ]
+     ],
+     "n": 5
     },
     {
-     "n": 4,
      "adds": "Pectoralis major",
      "caption": "Pectoralis major: the large superficial muscle of the front of the chest.",
      "cite": [
-      "PAGE"
-     ]
-    },
-    {
-     "n": 5,
-     "adds": "Lateral pectoral nerve",
-     "caption": "The lateral pectoral nerve reaches the deep surface of pectoralis major and supplies its upper part.",
-     "cite": [
-      "PAGE",
-      "CA"
-     ]
-    },
-    {
-     "n": 6,
-     "adds": "Pectoral branch of the thoraco-acromial artery",
-     "caption": "The pectoral branch of the thoraco-acromial artery runs in the plane between the two pectoral muscles: find it before you inject.",
-     "cite": [
       "R9"
-     ]
+     ],
+     "n": 6
     },
     {
-     "n": 7,
      "adds": "Interpectoral plane",
      "caption": "The interpectoral plane lies between pectoralis major and pectoralis minor.",
      "cite": [
       "R3"
-     ]
+     ],
+     "n": 7
     },
     {
-     "n": 8,
-     "adds": "Pectoralis minor",
-     "caption": "Pectoralis minor lies beneath pectoralis major, running from the third to fifth ribs to the coracoid process. The medial pectoral nerve passes through it; the lateral pectoral nerve does not.",
+     "adds": "Thoraco-acromial artery, pectoral branch (constructed)",
+     "caption": "The pectoral branch of the thoraco-acromial artery runs in the plane between the two pectoral muscles: find it before you inject.",
      "cite": [
-      "CA",
-      "R4"
-     ]
+      "V19",
+      "CA"
+     ],
+     "n": 8
     },
     {
-     "n": 9,
-     "adds": "Clavipectoral fascia",
-     "caption": "The clavipectoral fascia splits round pectoralis minor.",
+     "adds": "Lateral pectoral nerve (constructed), Medial pectoral nerve (constructed)",
+     "caption": "The lateral pectoral nerve lies on the deep surface of pectoralis major; the medial pectoral nerve runs between the two pectoral muscles.",
+     "cite": [
+      "R4",
+      "CA"
+     ],
+     "n": 9
+    },
+    {
+     "adds": "Pectoralis minor",
+     "caption": "Pectoralis minor lies beneath pectoralis major. At this level its outer border lies over serratus anterior on the fourth rib.",
+     "cite": [
+      "R9",
+      "CA"
+     ],
+     "n": 10
+    },
+    {
+     "adds": "Fat deep to pectoralis major (constructed)",
+     "caption": "Beyond the outer border of pectoralis minor, fat fills the space between pectoralis major and serratus anterior. The two planes exist only where pectoralis minor lies between the muscles.",
+     "cite": [
+      "R3",
+      "CA"
+     ],
+     "n": 11
+    },
+    {
+     "adds": "Lateral thoracic artery (constructed), Lateral thoracic vein (constructed)",
+     "caption": "The lateral thoracic artery and vein run on serratus anterior, just lateral to the outer border of pectoralis minor.",
      "cite": [
       "CA"
-     ]
+     ],
+     "n": 12
     },
     {
-     "n": 10,
      "adds": "Pectoserratus plane",
      "caption": "The pectoserratus plane lies between pectoralis minor and serratus anterior.",
      "cite": [
       "R3"
-     ]
+     ],
+     "n": 13
     },
     {
-     "n": 11,
      "adds": "Serratus anterior",
-     "caption": "Serratus anterior lies on the outer surface of the ribs on the side of the chest, beneath and lateral to pectoralis minor.",
+     "caption": "Serratus anterior lies on the ribs, beneath pectoralis minor and lateral to it.",
      "cite": [
-      "PAGE"
-     ]
-    },
-    {
-     "n": 12,
-     "adds": "Lateral thoracic artery",
-     "caption": "The lateral thoracic artery runs down deep to pectoralis major, along the lateral border of pectoralis minor.",
-     "cite": [
+      "R9",
       "CA"
-     ]
+     ],
+     "n": 14
     },
     {
-     "n": 13,
      "adds": "Fourth rib",
-     "caption": "In the block view pectoralis major, pectoralis minor and rib 4 are the core structures.",
+     "caption": "The fourth rib lies beneath the pectoserratus plane; the third rib is at the needle end of the probe.",
      "cite": [
       "R9"
-     ]
+     ],
+     "n": 15
     },
     {
-     "n": 14,
-     "adds": "External intercostal muscle",
-     "caption": "Between the ribs: the intercostal muscles, in three layers. The external intercostal is the outermost.",
-     "cite": [
-      "R9",
-      "CA"
-     ]
-    },
-    {
-     "n": 15,
-     "adds": "Internal intercostal muscle",
-     "caption": "Deep to it, the internal intercostal muscle fills the space between the ribs.",
-     "cite": [
-      "CA"
-     ]
-    },
-    {
-     "n": 16,
-     "adds": "Intercostal neurovascular plane",
-     "caption": "The intercostal nerve runs between the internal and the innermost intercostal muscle.",
-     "cite": [
-      "CA"
-     ]
-    },
-    {
-     "n": 17,
-     "adds": "Innermost intercostal muscle",
-     "caption": "The innermost intercostal muscle lies on the endothoracic fascia and the pleura.",
+     "adds": "External intercostal muscle, Internal intercostal muscle (constructed), Intercostal neurovascular plane (constructed), Intercostal nerve (constructed), Innermost intercostal muscle (constructed), Endothoracic fascia (constructed)",
+     "caption": "Between the ribs: the external, the internal and the innermost intercostal muscle. The intercostal nerve runs under the lower border of its rib, between the inner two.",
      "cite": [
       "CA",
       "IM"
-     ]
+     ],
+     "n": 16
     },
     {
-     "n": 18,
-     "adds": "Endothoracic fascia",
-     "caption": "The endothoracic fascia lines the chest wall over the pleura.",
-     "cite": [
-      "CA",
-      "IM"
-     ]
-    },
-    {
-     "n": 19,
      "adds": "Pleura and lung",
-     "caption": "The pleura lies deeper, beneath the rib and the intercostal muscles.",
-     "cite": [
-      "PAGE",
-      "R9"
-     ]
-    },
-    {
-     "n": 20,
-     "adds": "Needle A: interpectoral plane",
-     "caption": "Needle A, in plane from lateral to medial: through the skin, the fat and pectoralis major into the plane beneath it. Here it is shown from the same lateral entry as needle B; in a cadaver study the two planes were injected from one entry point. The page describes the interpectoral injection first, with the probe below the lateral third of the clavicle.",
-     "cite": [
-      "R39",
-      "R9",
-      "R5",
-      "R2"
-     ]
-    },
-    {
-     "n": 21,
-     "adds": "Local anaesthetic in the interpectoral plane",
-     "caption": "Local anaesthetic separates pectoralis major from pectoralis minor.",
+     "caption": "The pleura lies deeper, beneath the ribs and the intercostal muscles.",
      "cite": [
       "R9"
-     ]
+     ],
+     "n": 17
     },
     {
-     "n": 22,
-     "adds": "Needle B: pectoserratus plane",
-     "caption": "Needle B continues through pectoralis minor to the plane on serratus anterior, with a rib under the tip and the pleura deeper.",
-     "cite": [
-      "R9"
-     ]
+     "adds": "Probe",
+     "caption": "The probe lies obliquely, in line with the deltopectoral groove: its upper end towards the clavicle, its lower end towards the front fold of the armpit.",
+     "cite": [],
+     "n": 18
     },
     {
-     "n": 23,
-     "adds": "Local anaesthetic in the pectoserratus plane",
-     "caption": "Local anaesthetic opens the plane between pectoralis minor and serratus anterior. If a muscle swells instead, the tip is in muscle: stop and reposition.",
+     "adds": "Needle, tip in Skin",
+     "caption": "The needle enters in plane at the upper end of the probe. The skin dimples under the tip before it gives.",
+     "cite": [],
+     "n": 19
+    },
+    {
+     "adds": "Needle, tip in Retromammary fat",
+     "caption": "Through the fat of the breast: the fat is pressed ahead of the tip, and the fibrous layer behind the breast tents before the tip passes through it.",
+     "cite": [],
+     "n": 20
+    },
+    {
+     "adds": "Needle, tip in Surface of pectoralis major",
+     "caption": "The pectoral fascia and then the surface of pectoralis major tent ahead of the tip, then give.",
+     "cite": [],
+     "n": 21
+    },
+    {
+     "adds": "Needle, tip in Pectoralis major",
+     "caption": "The needle passes through pectoralis major.",
+     "cite": [],
+     "n": 22
+    },
+    {
+     "adds": "Needle, tip in Surface of pectoralis minor",
+     "caption": "It crosses the interpectoral plane, clear of the pectoral branch of the artery. The surface of pectoralis minor tents ahead of the tip, then gives.",
+     "cite": [],
+     "n": 23
+    },
+    {
+     "adds": "Needle at its endpoint",
+     "caption": "First stop: the tip in the pectoserratus plane, between pectoralis minor and serratus anterior, with the fourth rib beneath it and the pleura deeper.",
      "cite": [
-      "PAGE"
-     ]
+      "R3"
+     ],
+     "n": 24
+    },
+    {
+     "adds": "Local anaesthetic",
+     "caption": "Local anaesthetic spreads as a thin sheet in the pectoserratus plane, peeling pectoralis minor off serratus anterior. Spread shown is illustrative.",
+     "cite": [
+      "R2",
+      "R3"
+     ],
+     "n": 25
+    },
+    {
+     "adds": "Needle, second stop",
+     "caption": "The same needle is drawn back along its path until the tip lies between pectoralis major and pectoralis minor, beside the pectoral branch of the artery and clear of it. This injection is described one rib higher, at the third rib; here both stops are shown at one probe position.",
+     "cite": [
+      "V19"
+     ],
+     "n": 26
+    },
+    {
+     "adds": "Local anaesthetic, second deposit",
+     "caption": "A second thin sheet separates pectoralis major from pectoralis minor, beside the artery and outside it. Spread shown is illustrative.",
+     "cite": [
+      "R3"
+     ],
+     "n": 27
+    },
+    {
+     "adds": "Whole block, free turning",
+     "caption": "The whole block with both stops and both sheets of local anaesthetic. Turn it freely.",
+     "cite": [],
+     "n": 28
     }
    ],
-   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
    "key": [
-    "Solid: real model geometry (Z-Anatomy).",
-    "Re-seated by NORA² (constructed from published anatomy): the lateral pectoral nerve on the deep surface of pectoralis major; the pectoral branch of the thoraco-acromial artery between pectoralis major and pectoralis minor; the lateral thoracic artery deep to pectoralis major, lateral to pectoralis minor; the intercostal nerves between the internal and innermost intercostal muscles.",
-    "Constructed from published anatomy: the internal and innermost intercostal muscles, the plane of the intercostal nerve between them, and the endothoracic fascia (Complete Anatomy; Im 1989).",
-    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the pectoral and clavipectoral fascia, the loose tissue of the two planes, the local anaesthetic."
+    "Solid: real model geometry.",
+    "Constructed from published anatomy: the upper outer part of the breast (lobulated fat, fibrous septa, a few gland lobules), the fascial layer and the retromammary fat behind it [BR1]; the outer border of pectoralis minor, carried over serratus anterior on the fourth rib; serratus anterior built up to a continuous layer; the fat deep to pectoralis major beyond that border; the pectoral branch of the thoraco-acromial artery, the lateral thoracic artery and the lateral thoracic vein, drawn as tubes with a wall and a lumen; the lateral and medial pectoral nerves and the intercostal nerves; the internal and innermost intercostal muscles, the plane between them and the endothoracic fascia [IM].",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous fat, the pectoral and clavipectoral fascia, the loose tissue of the two planes.",
+    "Fibre lines illustrative.",
+    "Inside of cut bone illustrative.",
+    "The block of tissue is modelled with the arm by the side; the patient picture shows the arm out.",
+    "Needle path illustrative: no depth or angle here is a measurement. The dimple of the skin and the tenting of each layer ahead of the tip are illustrative.",
+    "Spread of local anaesthetic illustrative: two thin sheets, one in each plane. No volume is shown."
    ],
    "orientation": {
-    "side": "Right front of the chest",
+    "side": "Right upper outer chest: the probe oblique, in line with the deltopectoral groove, over the third and fourth ribs",
     "faces": {
-     "u_plus": "Lateral (towards the armpit; both needles enter here)",
-     "u_minus": "Medial (towards the sternum)",
-     "v_plus": "Caudal",
-     "v_minus": "Cranial (the scan face)",
+     "u_plus": "Cephalad",
+     "u_minus": "Caudal",
+     "v_plus": "Shoulder side",
+     "v_minus": "Breast side",
      "w_plus": "Skin",
-     "w_minus": "Deep (the lung)"
+     "w_minus": "Deep"
     },
-    "opening_view": "Three-quarter from in front and slightly above: skin on top, the scan face in front; both needles enter from the lateral end."
+    "opening_view": "Three-quarter from the breast side and slightly above: skin on top, the scan face in front, the lower end of the probe on the left, the upper end and the needle on the right."
    },
-   "constructed": [
-    {
-     "name": "Re-seated nerves and vessels in the pectoral planes",
-     "tag": "constructed from published anatomy",
-     "sources": [
-      "CA",
-      "R9",
-      "PAGE"
-     ]
-    },
-    {
-     "name": "Internal and innermost intercostal muscles, the plane of the intercostal nerve between them, and the endothoracic fascia",
-     "tag": "constructed from published anatomy",
-     "sources": [
-      "CA",
-      "IM"
-     ]
-    }
-   ]
+   "real_vs_drawn": {
+    "real": [
+     "skin surface",
+     "pectoralis major",
+     "pectoralis minor (except its outer border)",
+     "serratus anterior (except its built-up part)",
+     "third, fourth and fifth ribs",
+     "external intercostal muscle",
+     "lung surface"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous fat",
+     "pectoral and clavipectoral fascia",
+     "loose tissue of the interpectoral and pectoserratus planes",
+     "the needle",
+     "the local anaesthetic"
+    ],
+    "constructed": [
+     "fat, fibrous septa and gland lobules of the breast",
+     "fascial layer behind the breast",
+     "retromammary fat",
+     "outer border of pectoralis minor",
+     "built-up part of serratus anterior",
+     "fat deep to pectoralis major",
+     "pectoral branch of the thoraco-acromial artery",
+     "lateral thoracic artery",
+     "lateral thoracic vein",
+     "lateral and medial pectoral nerves",
+     "intercostal nerves",
+     "internal and innermost intercostal muscles, the plane between them and the endothoracic fascia"
+    ]
+   },
+   "lead": "The block of tissue under the probe, enlarged. Drag the block to turn it; select it first to zoom."
   }
  ],
- "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
- "written": "2026-12-19",
  "source_ids": {
-  "PAGE": "pecs.html, the page's own text",
-  "R2": "Blanco R, et al. Rev Esp Anestesiol Reanim 2012;59:470-5 (page reference 2)",
-  "R3": "El-Boghdadly K, et al. Reg Anesth Pain Med 2021;46:571-80 (page reference 3)",
-  "R4": "Porzionato A, et al. Clin Anat 2012;25:559-75 (page reference 4)",
-  "R9": "Ashken T, et al. Reg Anesth Pain Med 2022;47:762-72 (page reference 9)",
-  "R39": "Zheng T, et al. (page reference 39)",
-  "R5": "Page reference 5 (cadaver study: three injections from one entry point, deep to the lateral part of pectoralis minor, between the two pectoral muscles and beneath pectoralis major)",
+  "R2": "Blanco R, et al. Rev Esp Anestesiol Reanim 2012;59:470-5. doi:10.1016/j.redar.2012.07.003",
+  "R3": "El-Boghdadly K, et al. Reg Anesth Pain Med 2021;46:571-80. doi:10.1136/rapm-2020-102451",
+  "R4": "Porzionato A, et al. Clin Anat 2012;25:559-75. doi:10.1002/ca.21301",
+  "R9": "Ashken T, et al. Reg Anesth Pain Med 2022;47:762-72. doi:10.1136/rapm-2022-103738",
+  "V19": "Versyck B, et al. The pecs anesthetic blockade: a correlation between magnetic resonance imaging, ultrasound imaging, reconstructed cross-sectional anatomy and cross-sectional histology. Clin Anat 2019;32:421-9. doi:10.1002/ca.23333",
+  "CHK": "Chakraborty A, et al. Indian J Anaesth 2016;60:703-11. doi:10.4103/0019-5049.191665",
+  "ROB": "Robinson H, et al. Anesth Analg 2020;131:928-34. doi:10.1213/ANE.0000000000005039",
+  "BR1": "Jesinger RA. Breast anatomy for the interventionalist. Tech Vasc Interv Radiol 2014;17:3-9. doi:10.1053/j.tvir.2013.12.002",
   "IM": "Im JG, et al. Costal pleura: appearances at high-resolution CT. Radiology 1989;171:125-31. doi:10.1148/radiology.171.1.2928515",
-  "CA": "Complete Anatomy (Elsevier), read 19 December 2026 for facts only (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19-thorax.md, tx-pecs and tx-serratus)"
+  "CA": "Complete Anatomy (Elsevier), 3D anatomy atlas, consulted as a reference for anatomical relations; nothing copied"
  },
- "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP)."
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Patient picture: body surface and skin derived from MakeHuman (CC0), rendered for NORA2."
 }

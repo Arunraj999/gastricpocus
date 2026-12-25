@@ -94,6 +94,49 @@
 <p class="note">Structures to identify, from the international Delphi consensus on intermediate and advanced blocks.<a class="cite" href="#ref-9">9</a></p>
 <div class="grid g2"><div class="fact"><span class="chip obs">Cadaver study</span><h3>Dye around the pectoral nerves</h3><p>In three embalmed cadavers, 10 mL of dye was given from one entry point as three injections: deep to the lateral part of pectoralis minor, between the two pectoral muscles, and beneath pectoralis major. It stained every branch of both pectoral nerves and did not reach the cords of the brachial plexus.<a class="cite" href="#ref-5">5</a></p></div><div class="fact"><span class="chip rct">RCTs</span><h3>Volumes and splits</h3><p>In a trial of subpectoral augmentation, the PECS I injection took 10 mL and the PECS II injection 20 mL of bupivacaine 0.25%, which is 75 mg. The abstract does not say whether these volumes were for each side or for the patient; given on both sides, they would be 150 mg.<a class="cite" href="#ref-32">32</a> A trial of device insertion used 0.5 mL/kg of ropivacaine 0.25%, split equally between the two planes, up to 30 mL (75 mg).<a class="cite" href="#ref-39">39</a> The best dose is not yet known.<a class="cite" href="#ref-8">8</a></p></div><div class="fact"><span class="chip rct">RCT</span><h3>Volume in a head-to-head trial</h3><p>PECS II with 25 mL of ropivacaine 0.5% was compared with a paravertebral block of the same drug and volume.<a class="cite" href="#ref-19">19</a></p></div><div class="fact"><span class="chip obs">Pharmacokinetic study</span><h3>The typical dose</h3><p>A typical block uses 30 mL of ropivacaine 0.25% to 0.5%, which is 75 to 150 mg.<a class="cite" href="#ref-29">29</a></p></div></div></section>
 <section id="needle"><h2>Needle path and spread</h2>
+<!--NORA-CUTAWAY:start id=tx-cut-04-pecs--><figure class="cutaway" id="cutaway-tx-cut-04-pecs" data-block="tx-cut-04-pecs" data-def="media/model3d/cutaway/tx-cut-04-pecs.figure.json?v=pecs-v148" data-style="box" data-stage="" style="margin:14px 0 18px;max-width:100%"><div class="cutaway-host" style="position:relative;min-height:200px"><img class="cutaway-poster" src="media/figs/cutaway/tx-cut-04-pecs.jpg?v=pecs-v148" width="1280" height="606" alt="Interpectoral and pectoserratus plane blocks (PECS I and II): still picture of the tissue block in its default view. The magnified block cut out under the probe, with the layers in cross-section from the skin and the edge of the breast to the pleura, the needle through them and the local anaesthetic as a thin sheet in each plane. Illustrative, not to scale." loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;vertical-align:top"></div><figcaption class="cutaway-cap" style="font-size:13.5px;color:var(--mute);line-height:1.5;margin:8px 0 0;max-width:820px"><b>Tissue block under the probe (still picture).</b> Adult anatomy model. Illustrative. Not to scale. Draft awaiting review. The spread of local anaesthetic is illustrative. The turning block, with its guided build-up, loads in place of this picture when this part of the page is on screen. <span class="cutaway-note" hidden>The turning block could not be loaded on this device; the still picture stays. </span>Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Patient picture: body surface and skin derived from MakeHuman (CC0), rendered for NORA2.</figcaption></figure><script type="module">
+/* NORA-CUTAWAY: cutaway tissue block. The poster is a still of the
+   default view; the turning block loads when the figure nears the screen. One live block per page: another cutaway figure on
+   the same page takes over only once this one has left the screen; it comes back when it is looked at again. */
+const REG = window.__noraCutaway || (window.__noraCutaway = { live: null, figs: [], bound: false });
+const ENGINE = './assets/cutaway3d.js?v=11';
+const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+function unmount(x) {
+  if (x.fig) { try { x.fig.dispose(); } catch (e) { /* already gone */ } }
+  if (x.el) x.el.remove(); x.fig = x.el = null; x.poster.hidden = false; x.cap.hidden = false; x.state = 'poster'; delete x.fg.dataset.ready;
+  if (REG.live === x) REG.live = null;
+}
+function mount(x) {
+  if (x.state !== 'poster') return; x.state = 'loading';
+  if (REG.live && REG.live !== x) unmount(REG.live); REG.live = x;
+  import(ENGINE).then(m => {
+    if (x.state !== 'loading') return;
+    const el = document.createElement('div'); el.className = 'cutaway-live'; x.host.appendChild(el); x.el = el;
+    const d = x.fg.dataset;
+    const fig = m.mountCutaway(el, { block: d.block, def: d.def || undefined, style: d.style || undefined, stage: d.stage || undefined, labDraft: true });
+    x.fig = fig; window.__cutaway = fig;
+    return fig.ready.then(() => { if (x.state !== 'loading') return; x.state = 'live'; x.poster.hidden = true; x.cap.hidden = true; d.ready = '1'; });
+  }).catch(e => { console.warn('cutaway', e); unmount(x); x.state = 'failed'; x.fg.dataset.ready = 'error'; x.note.hidden = false; });
+}
+function choose() {
+  if (REG.live && REG.live.state !== 'failed' && onScreen(REG.live.fg)) return;
+  const near = REG.figs.filter(x => x.near && x.state === 'poster'); if (!near.length) return;
+  const mid = window.innerHeight / 2, dist = x => { const r = x.fg.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - mid); };
+  near.sort((a, b) => dist(a) - dist(b)); mount(near[0]);
+}
+for (const fg of document.querySelectorAll('figure.cutaway:not([data-bound])')) {
+  fg.dataset.bound = '1';
+  REG.figs.push({ fg, host: fg.querySelector('.cutaway-host'), poster: fg.querySelector('.cutaway-poster'), cap: fg.querySelector('.cutaway-cap'), note: fg.querySelector('.cutaway-note'), fig: null, el: null, state: 'poster', near: false });
+}
+if (!REG.bound) {
+  REG.bound = true;
+  if ('IntersectionObserver' in window) {
+    REG.io = new IntersectionObserver(es => { for (const e of es) { const x = REG.figs.find(f => f.fg === e.target); if (x) x.near = e.isIntersecting; } choose(); }, { rootMargin: '400px' });
+    let tick = false; window.addEventListener('scroll', () => { if (tick || REG.figs.length < 2) return; tick = true; requestAnimationFrame(() => { tick = false; choose(); }); }, { passive: true });
+  }
+}
+for (const x of REG.figs) { if (REG.io && !x.observed) { x.observed = true; REG.io.observe(x.fg); } else if (!REG.io && x.state === 'poster') mount(x); }
+</script><p class="cutaway-draftnote" style="font-size:13.5px;line-height:1.5;margin:-6px 0 18px;padding:8px 12px;border-left:3px solid #E0A526;background:rgba(224,165,38,.10);border-radius:0 8px 8px 0;max-width:820px"><b>Draft awaiting review.</b></p><!--NORA-CUTAWAY:end id=tx-cut-04-pecs-->
 
 <p>The pectoserratus injection is given first. The needle enters in plane at the upper end of the probe and heads down and outwards. For the pectoserratus injection it passes through skin, subcutaneous fat, pectoralis major and pectoralis minor to the plane on serratus anterior, with the fourth rib under the tip and the pleura deeper.<a class="cite" href="#ref-9">9</a> For the interpectoral injection the tip lies higher, in the plane between pectoralis major and pectoralis minor.</p>
 <p>Blanco used dye on X-ray and gadolinium MRI to show how the injection spreads.<a class="cite" href="#ref-2">2</a> In cadavers, 10 mL of dye given as three injections, one of them deep to pectoralis minor, stained the pectoral nerves without reaching the brachial plexus cords.<a class="cite" href="#ref-5">5</a> This does not show that an interpectoral injection alone reaches the medial pectoral nerve.</p>
