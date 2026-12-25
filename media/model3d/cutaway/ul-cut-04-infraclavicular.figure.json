@@ -1,195 +1,121 @@
 {
- "about": "Figure words for the cutaway tissue block \"ul-cut-04-infraclavicular\", copied from docs/nora2-ai/cutaway/defs-ul-cut-04-infraclavicular.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
- "written_by": "apply_cutaway.py",
- "source": "docs/nora2-ai/cutaway/defs-ul-cut-04-infraclavicular.json",
- "source_sha256_16": "35078d178c484d88",
+ "about": "Figure words for the tissue block \"ul-cut-04-infraclavicular\". Illustrative. Draft awaiting review.",
  "blocks": [
   {
    "id": "ul-cut-04-infraclavicular",
    "page": "infraclavicular.html",
-   "block": "Infraclavicular brachial plexus block (lateral sagittal, paracoracoid)",
+   "block": "Infraclavicular brachial plexus block (lateral sagittal)",
    "population": "adult",
-   "variant": "Ultrasound-guided lateral sagittal (paracoracoid) approach with one injection behind the axillary artery [R11, R13, R14].",
+   "variant": "Ultrasound-guided lateral sagittal approach with the arm out at 90 degrees: a steep in-plane needle from the clavicle end, a small first deposit beside the lateral cord, the rest behind the axillary artery.",
    "show_first": true,
-   "buildable": true,
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
    "patient_still": {
-    "position": "Supine, head turned away, arm abducted 90 degrees with the elbow flexed (scan position [R4]); alternatives on the page: arm by the side [R1], abducted 110 degrees [R9]. The figure shows the arm at the side with the head straight.",
-    "caption": "Adult (illustrative body surface). The definition: supine, head turned away, arm abducted 90 degrees with the elbow flexed [R4].",
+    "position": "Supine, the arm out at 90 degrees with the elbow bent.",
+    "caption": "Adult (illustrative body surface). Supine, the arm out at 90 degrees with the elbow bent.",
     "probe": {
-     "site": "Lateral infraclavicular fossa, just medial to the coracoid process and below the clavicle",
+     "site": "Lateral infraclavicular fossa: just medial to the coracoid process, the upper end of the probe just below the lower border of the clavicle",
      "orientation": "Parasagittal",
      "src": [
       "R4",
-      "PAGE"
+      "R6"
      ]
     }
    },
    "box": {
-    "where": "A block of the right lateral infraclavicular fossa just medial to the coracoid process, cut in the parasagittal plane of the probe down to the chest wall. The scan face holds the steep in-plane needle from the cephalad end; the clavicle is at the cephalad edge, caudad is towards the axilla, skin on top; the block runs medially from the scan face.",
+    "where": "A block of the right lateral infraclavicular fossa just medial to the coracoid process, cut in the parasagittal plane of the probe down to the chest wall. The clavicle end is on the left with the needle; the axilla is to the right; skin on top; the block runs medially from the scan face.",
     "style": "box",
-    "why": "Three cords round an artery beneath two pectoral muscles, with the deposit behind the artery."
+    "why": "Three cords round an artery beneath pectoralis minor, a steep needle from the clavicle end, and two deposits."
    },
    "layers": [
     {
      "name": "Skin",
      "kind": "skin",
      "in_data": true,
-     "data_name": "skin_ul_r (adult upper limb skin)",
+     "data_name": "skin",
      "number": null,
      "src": [
       "PAGE",
       "R4"
      ],
-     "data_file": "media/model3d/ul/sets/cut_infraclav_ul.json",
-     "note": "outer surface only is in the data; skin thickness is drawn (illustrative)",
+     "note": "outer surface from the body surface, posed with the arm out and pressed in a little under the probe; skin thickness is drawn (illustrative)",
      "show": "label"
     },
     {
      "name": "Subcutaneous tissue",
      "kind": "fat",
      "in_data": false,
-     "data_name": null,
+     "data_name": "fat",
      "number": null,
      "src": [
       "PLAYER"
      ],
-     "note": "drawn between the skin and the real deltoid and pectoral muscles",
+     "note": "drawn between the skin and pectoralis major",
      "show": "label"
     },
     {
-     "name": "Deltoid fascia",
-     "kind": "fascia",
-     "in_data": true,
-     "data_name": "deltoid_fascia_r",
-     "number": null,
-     "src": [
-      "MODEL"
-     ],
-     "note": "real Z-Anatomy sheet over deltoid, cephalad of the artery",
-     "show": "key"
-    },
-    {
-     "name": "Deltoid, clavicular part",
+     "name": "Pectoralis major (constructed)",
      "kind": "muscle",
-     "in_data": true,
-     "data_name": "clavicular_part_of_deltoid_muscle_r",
-     "number": null,
-     "src": [
-      "CA19",
-      "MODEL",
-      "kumar1997"
-     ],
-     "note": "real muscle: the clavicular part arises from the lateral third of the clavicle [CA19; Kumar 1997]; its anterior border meets pectoralis major at the deltopectoral groove, cephalad of the artery; the needle from the cephalad end passes its edge",
-     "show": "label"
-    },
-    {
-     "name": "Pectoral fascia",
-     "kind": "fascia",
-     "in_data": true,
-     "data_name": "pectoral_fascia_r",
-     "number": null,
-     "src": [
-      "PLAYER"
-     ],
-     "note": "real Z-Anatomy sheet on pectoralis major",
-     "show": "key"
-    },
-    {
-     "name": "Pectoralis major",
-     "kind": "muscle",
-     "in_data": true,
-     "data_name": "clavicular_head_of_pectoralis_major_muscle_r sternocostal_head_of_pectoralis_major_muscle_r",
+     "in_data": false,
+     "data_name": "clavicular_head_of_pectoralis_major_muscle_r",
      "number": null,
      "src": [
       "R2",
-      "PLAYER"
+      "CA24"
      ],
-     "note": "both heads, real; the cords lie deep to pectoralis major and pectoralis minor [R2]; over pectoralis minor and the artery under the probe [Klaastad 2004; Wilson 1998; CA19]",
+     "note": "constructed layer: its place and thickness under the probe follow the ultrasound appearance of this approach with the arm out; attachments and relations as read in Complete Anatomy [CA24]; it lies over pectoralis minor and the artery under the probe [R2]. Fibre lines illustrative",
      "show": "label"
     },
     {
-     "name": "Cephalic vein",
-     "kind": "vein",
-     "in_data": true,
-     "data_name": "cephalic_vein_tube_r",
+     "name": "Loose tissue under pectoralis major",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "subpectoral",
      "number": null,
      "src": [
-      "CA19",
-      "R7",
-      "radkowski2006"
+      "PLAYER"
      ],
-     "note": "closed tube at the source radius on the source centre line, re-seated into the deltopectoral groove between pectoralis major and the clavicular deltoid (constructed from published anatomy) [CA19; Radkowski 2006]",
-     "show": "label"
+     "note": "drawn: fat and loose tissue round pectoralis major and in the thin plane between the two pectoral muscles, where the pectoral branch of the thoraco-acromial artery runs",
+     "show": "key"
     },
     {
-     "name": "Thoraco-acromial artery, pectoral and deltoid branches",
+     "name": "Thoraco-acromial artery, pectoral branch (constructed)",
      "kind": "artery",
      "in_data": true,
      "data_name": "pectoral_branches_tube_r",
      "number": null,
      "src": [
-      "CA19",
-      "R7",
-      "gray1918",
-      "prakash2014",
-      "versyck2019"
+      "CA24",
+      "kompatscher2005"
      ],
-     "note": "closed tubes: the pectoral branches re-seated between pectoralis major and minor, and the deltoid branch constructed over pectoralis minor to the deltopectoral groove beside the cephalic vein (constructed from published anatomy) [CA19; Prakash 2014; Versyck 2019; gray1918]",
-     "show": "key"
+     "note": "closed tube, constructed from published anatomy: the artery leaves the axillary artery at the upper border of pectoralis minor and its pectoral branch runs down on the underside of pectoralis major, between the two pectoral muscles [CA24; kompatscher2005]",
+     "show": "label"
     },
     {
-     "name": "Lateral pectoral nerve",
-     "kind": "nerve",
-     "in_data": true,
-     "data_name": "lateral_pectoral_nerve__reseated_r",
-     "number": null,
-     "src": [
-      "CA19",
-      "macchi2007",
-      "prakash2014"
-     ],
-     "note": "from the lateral cord, with the thoraco-acromial artery above and medial to pectoralis minor, through the clavipectoral fascia to the deep surface of pectoralis major; the curated path re-seated onto that deep surface (constructed from published anatomy) [CA19; Macchi 2007; Prakash 2014]",
-     "show": "key"
-    },
-    {
-     "name": "Clavipectoral fascia",
-     "kind": "fascia",
-     "in_data": true,
-     "data_name": "clavipectoral_fascia_r",
-     "number": null,
-     "src": [
-      "PLAYER",
-      "wiki_cpf"
-     ],
-     "note": "real Z-Anatomy sheet: the layer on the front of pectoralis minor and the part above it towards the clavicle Fix round: listed in the key only (its cut lies at the edge of the block at this plane, off the needle path).",
-     "show": "key"
-    },
-    {
-     "name": "Subclavius",
+     "name": "Pectoralis minor (constructed)",
      "kind": "muscle",
-     "in_data": true,
-     "data_name": "subclavius_muscle_r",
-     "number": null,
-     "src": [
-      "MODEL"
-     ],
-     "note": "real; under the clavicle at the cephalad edge",
-     "show": "key"
-    },
-    {
-     "name": "Pectoralis minor",
-     "kind": "muscle",
-     "in_data": true,
+     "in_data": false,
      "data_name": "pectoralis_minor_muscle_r",
      "number": null,
      "src": [
       "R2",
       "R4",
-      "gray1918"
+      "gray1918",
+      "CA24"
      ],
-     "note": "real; the second part of the axillary artery lies deep to it",
+     "note": "constructed layer: its tapered upper tip lies under the probe near the clavicle end, as on the ultrasound appearance of this approach with the arm out; the second part of the axillary artery and the cords lie deep to it [R2, R4, gray1918]. Fibre lines illustrative",
      "show": "label"
+    },
+    {
+     "name": "Loose tissue round pectoralis minor",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "round_pm",
+     "number": null,
+     "src": [
+      "wiki_cpf"
+     ],
+     "note": "drawn: the tissue that encloses pectoralis minor and runs on from its upper border towards the clavicle, where the clavipectoral fascia lies [wiki_cpf]",
+     "show": "key"
     },
     {
      "name": "Fascia beneath pectoralis minor (constructed)",
@@ -201,7 +127,7 @@
       "PLAYER",
       "wiki_cpf"
      ],
-     "note": "constructed from published anatomy: the deep layer of the clavipectoral fascia. The clavipectoral fascia splits at the upper border of pectoralis minor to invest the muscle and continues down from its lower border to the axillary fascia [wiki_cpf]; the source has only the front layer. Drawn 0.6 mm thick under the real deep surface of the muscle (thickness a figure choice)",
+     "note": "constructed from published anatomy: the deep layer of the clavipectoral fascia. The clavipectoral fascia splits at the upper border of pectoralis minor to invest the muscle and continues down from its lower border to the axillary fascia [wiki_cpf]. Drawn 0.6 mm thick under the deep surface of the muscle (thickness a figure choice)",
      "show": "label"
     },
     {
@@ -227,8 +153,20 @@
       "karmakar2021",
       "gray1918"
      ],
-     "note": "constructed from published anatomy: a sheath round the cords, seen at the lateral infraclavicular fossa in 67.7% [R18]; an all-inclusive neurovascular sheath [karmakar2021]; the artery, vein and plexus in one fibrous sheath [gray1918]. Fix round: drawn 0.4 mm thick round the artery, the vein and the three cords (Gray and the ASRA article put the vein inside; Areeruk describes the sheath round the cords and the artery [R18]), as a smooth, slightly loose outline (no straight edges).",
+     "note": "constructed from published anatomy: a sheath round the cords, seen at the lateral infraclavicular fossa after the injection in 67.7% [R18]; an all-inclusive neurovascular sheath [karmakar2021]; the artery, vein and plexus in one fibrous sheath [gray1918]. Drawn 0.4 mm thick round the artery, the vein and the three cords, as a smooth, slightly loose outline; thickness and outline are figure choices",
      "show": "label"
+    },
+    {
+     "name": "Subparaneural space (constructed)",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "subparaneural",
+     "number": null,
+     "src": [
+      "R18"
+     ],
+     "note": "the space inside the constructed sheath, round the artery, the vein and the cords [R18]; the local anaesthetic is drawn here",
+     "show": "key"
     },
     {
      "name": "Axillary artery",
@@ -241,46 +179,46 @@
       "R4",
       "R6"
      ],
-     "note": "second part; closed tube on the source centre line and radius; 3.2 cm deep with the arm by the side and 2.5 cm at 90 degrees [R6]",
+     "note": "second part; a closed tube on the course of the model artery, lying under pectoralis minor as on the ultrasound appearance of this approach with the arm out; published depth 3.2 cm with the arm by the side and 2.5 cm at 90 degrees [R6]",
      "show": "label"
     },
     {
      "name": "Lateral cord (constructed)",
      "kind": "nerve",
      "in_data": true,
-     "data_name": "lateral_cord_tube_r (on lateral_cord__constructed_r and lateral_cord_continued__constructed_r)",
+     "data_name": "lateral_cord_tube_r",
      "number": null,
      "src": [
       "R4",
       "gray1918"
      ],
-     "note": "constructed from published anatomy: a tube 3.1 mm across with its epineurium and fascicles on the constructed centre line; cephalad and slightly superficial to the artery in 89%, 0.72 cm from its centre [R4]",
+     "note": "constructed from published anatomy: a tube 3.1 mm across with its epineurium and fascicles; drawn on the head side of the artery at about 9 o'clock, as on the ultrasound appearance of this approach with the arm out; in a study of 200 patients it lay at 10 to 11 o'clock in 89% [R4]",
      "show": "label"
     },
     {
      "name": "Posterior cord (constructed)",
      "kind": "nerve",
      "in_data": true,
-     "data_name": "posterior_cord_tube_r (on posterior_cord_of_brachial_plexus__curated_r and posterior_cord_continued__constructed_r)",
+     "data_name": "posterior_cord_tube_r",
      "number": null,
      "src": [
       "R4",
       "gray1918"
      ],
-     "note": "constructed from published anatomy: a tube 3.4 mm across (the largest cord) with its epineurium and fascicles, on the corrected path behind the clavicle carried on to the lower border of pectoralis minor; behind the artery in 92%, 0.62 cm from its centre, the hardest to see [R4]",
+     "note": "constructed from published anatomy: a tube 3.4 mm across (the largest cord) with its epineurium and fascicles; drawn on the head side of the artery at about 8 o'clock, deep to the lateral cord, as on the ultrasound appearance of this approach with the arm out; in a study of 200 patients it lay behind the artery, at 6 to 7 o'clock, in 92% and was the hardest cord to see [R4]",
      "show": "label"
     },
     {
      "name": "Medial cord (constructed)",
      "kind": "nerve",
      "in_data": false,
-     "data_name": "medial_cord_tube_r (on medial_cord__constructed_r)",
+     "data_name": "medial_cord_tube_r",
      "number": null,
      "src": [
       "R4",
       "gray1918"
      ],
-     "note": "constructed from published anatomy (no medial cord in the source): a tube 2.9 mm across (the smallest cord) with its epineurium and fascicles; on the caudad side of the artery in 92%, 0.7 cm from its centre [R4], between the artery and the vein [gray1918]; drawn along the first 43.9 mm of the source ulnar nerve curve, which lies there",
+     "note": "constructed from published anatomy (the model has no medial cord): a tube 2.9 mm across (the smallest cord) with its epineurium and fascicles; on the foot side of the artery (caudad in 92% [R4]), between the artery and the vein [gray1918]",
      "show": "label"
     },
     {
@@ -292,20 +230,20 @@
      "src": [
       "R4"
      ],
-     "note": "closed tube on the source centre line and radius; caudad to the artery [R4; CA19: medial to the artery]",
+     "note": "a closed tube on the course of the model vein; on the foot side of the artery [R4]. Drawn slightly flattened under the probe (illustrative)",
      "show": "label"
     },
     {
-     "name": "Subscapularis",
-     "kind": "muscle",
-     "in_data": true,
-     "data_name": "subscapularis_muscle_r",
+     "name": "Fat beneath the vessels",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "axfat_deep",
      "number": null,
      "src": [
       "PLAYER"
      ],
-     "note": "real; deep to the vessels",
-     "show": "label"
+     "note": "drawn: the fat of the axilla under the sheath, down to serratus anterior and the chest wall",
+     "show": "key"
     },
     {
      "name": "Serratus anterior",
@@ -323,12 +261,12 @@
      "name": "Rib of the chest wall",
      "kind": "bone",
      "in_data": true,
-     "data_name": "second_rib_r third_rib_r",
+     "data_name": "third_rib_r",
      "number": null,
      "src": [
-      "DEF"
+      "MODEL"
      ],
-     "note": "",
+     "note": "real; cut by the block",
      "show": "key"
     },
     {
@@ -338,10 +276,9 @@
      "data_name": "pleura",
      "number": null,
      "src": [
-      "R6",
-      "R1"
+      "R6"
      ],
-     "note": "real Z-Anatomy surface; 4.7 cm (SD 0.5) deep whatever the arm position [R6]; never closer than 7.5 cm in the sagittal plane of the landmark technique [R1]",
+     "note": "real surface of the model; deep to the vessels, on the chest wall",
      "show": "label"
     },
     {
@@ -352,243 +289,160 @@
      "number": null,
      "src": [
       "PAGE",
-      "R1"
+      "sivashanmugam2020"
      ],
-     "note": "real; cut by the box at the cephalad edge",
+     "note": "real bone, drawn raised as with the arm out [sivashanmugam2020]; cut by the block at the cephalad edge, beyond the upper end of the probe",
      "show": "label"
     },
     {
-     "name": "Scapula (coracoid process)",
-     "kind": "bone",
-     "in_data": true,
-     "data_name": "scapula_r",
+     "name": "Deep tissue",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "deep",
      "number": null,
      "src": [
-      "PAGE",
       "MODEL"
      ],
-     "note": "real; the probe lies just medial to the coracoid process [PAGE]; in this plane the root of the process is cut by the box, cephalad and deep of the vessels, 0.8 mm from the needle path (model geometry)",
-     "show": "label"
+     "note": "drawn: the tissue of the chest wall in which serratus anterior, the rib and the pleura stand",
+     "show": "key"
     }
    ],
    "target": {
-    "name": "Behind the axillary artery, among the three cords",
-    "where": "deep to pectoralis major and pectoralis minor, posterior to the second part of the axillary artery; the single point closest to all three cords on MRI is cranioposterior to the artery and next to it",
+    "name": "Beside the lateral cord, then behind the axillary artery",
+    "where": "deep to pectoralis minor, inside the sheath round the artery and the cords: first between the lateral cord and the artery, then behind the artery next to the posterior cord",
     "src": [
-     "R2",
      "R3",
-     "R14"
+     "R4",
+     "R14",
+     "R17"
     ]
    },
    "needles": [
     {
-     "name": "Needle: behind the axillary artery",
-     "approach": "in-plane (player; the page text does not state the approach)",
-     "from": "cephalad end of the probe, just below the clavicle (player; no entry distance or angle given)",
+     "name": "First stop: beside the lateral cord",
+     "approach": "in plane",
+     "from": "the clavicle end of the probe, between the probe and the lower border of the clavicle; steep",
      "through": [
       "Skin",
       "Subcutaneous tissue",
-      "Deltoid fascia",
-      "Deltoid, clavicular part (edge)",
+      "Pectoralis major",
+      "Loose tissue under pectoralis major",
       "Pectoralis minor",
       "Fascia beneath pectoralis minor (constructed)",
-      "Paraneural sheath (constructed)"
+      "Fat of the axilla",
+      "Paraneural sheath (constructed)",
+      "Subparaneural space (constructed)"
      ],
-     "through_note": "from the cephalad end of the probe the needle crosses the edge of the clavicular deltoid where it meets pectoralis major, then pectoralis minor and the fascia beneath it, to the space behind the artery; under the probe, over the artery, the layers are pectoralis major and pectoralis minor [PLAYER; Klaastad 2004; CA19]",
-     "endpoint": "Behind (posterior to) the axillary artery, 1 mm off its wall and slightly cephalad of straight behind (cranioposterior [R3]), inside the paraneural sheath, between the artery and the posterior cord [R14]",
+     "through_note": "from the clavicle end the needle crosses pectoralis major and the upper part of pectoralis minor, then the fat of the axilla, and enters the sheath between the lateral cord and the artery",
+     "endpoint": "Between the lateral cord and the axillary artery, inside the sheath",
      "src": [
-      "PLAYER",
-      "R3",
-      "R14",
-      "R7"
+      "R4",
+      "R17"
      ],
-     "role": "block",
-     "indentation": {
-      "tag": "illustrative",
-      "status": "drawn by the viewer (assets/cutaway3d.js, needle indentation) from ul-cut-04-infraclavicular.indentation.json",
-      "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
-      "events": [
-       {
-        "at_mm": 0.0,
-        "surface": "Skin",
-        "kind": "dimple",
-        "depth_mm": 2.0,
-        "radius_mm": 6.0,
-        "spring_back": 0.7,
-        "pop": true,
-        "relax_mm": 3.0,
-        "words": "the skin dimples under the tip, then gives and springs most of the way back"
-       },
-       {
-        "at_mm": 1.75,
-        "surface": "Subcutaneous tissue",
-        "kind": "compress",
-        "depth_mm": 1.0,
-        "radius_mm": 5.0,
-        "spring_back": null,
-        "pop": false,
-        "relax_mm": 0.0,
-        "words": "the fat is pressed down ahead of the tip and round the shaft while the needle advances"
-       },
-       {
-        "at_mm": 15.67,
-        "surface": "Deltoid fascia",
-        "kind": "tent then pop",
-        "depth_mm": 1.2,
-        "radius_mm": 4.0,
-        "spring_back": 0.7,
-        "pop": true,
-        "relax_mm": 2.0,
-        "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
-       },
-       {
-        "at_mm": 16.79,
-        "surface": "Clavicular part of deltoid muscle, right",
-        "kind": "tent then pop",
-        "depth_mm": 0.8,
-        "radius_mm": 3.0,
-        "spring_back": 0.7,
-        "pop": true,
-        "relax_mm": 2.0,
-        "words": "the muscle surface tents a little ahead of the tip, then gives"
-       },
-       {
-        "at_mm": 24.64,
-        "surface": "Pectoralis minor muscle, right",
-        "kind": "tent then pop",
-        "depth_mm": 0.8,
-        "radius_mm": 3.0,
-        "spring_back": 0.7,
-        "pop": true,
-        "relax_mm": 2.0,
-        "words": "the muscle surface tents a little ahead of the tip, then gives"
-       },
-       {
-        "at_mm": 33.25,
-        "surface": "Fascia beneath pectoralis minor (constructed from published anatomy)",
-        "kind": "tent then pop",
-        "depth_mm": 1.2,
-        "radius_mm": 4.0,
-        "spring_back": 0.7,
-        "pop": true,
-        "relax_mm": 2.0,
-        "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back"
-       },
-       {
-        "at_mm": 38.4,
-        "surface": "Paraneural sheath (constructed from published anatomy)",
-        "kind": "tent then pop",
-        "depth_mm": 1.5,
-        "radius_mm": 4.0,
-        "spring_back": 0.6,
-        "pop": true,
-        "relax_mm": 2.0,
-        "words": "the sheath tents ahead of the tip, then the tip pops through into the space round the cords. This is the pop at the target: draw it clearly"
-       }
-      ],
-      "data": "media/model3d/cutaway/ul-cut-04-infraclavicular.indentation.json (with the timing on the needle progress and the cross-section dent of each surface; written by docs/nora2-ai/cutaway/indent_ul_cut_04.py)",
-      "source": "the 10 December dictum of Dr Mohanraj (needle indentation on every block); depths, radii and spring-back are figure choices, not measurements"
-     }
+     "role": "block"
+    },
+    {
+     "name": "Second stop: behind the artery",
+     "approach": "in plane; the same needle taken on",
+     "from": "the first stop (same skin entry and path)",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Pectoralis major",
+      "Loose tissue under pectoralis major",
+      "Pectoralis minor",
+      "Fascia beneath pectoralis minor (constructed)",
+      "Fat of the axilla",
+      "Paraneural sheath (constructed)",
+      "Subparaneural space (constructed)"
+     ],
+     "through_note": "the same path as the first stop as far as the sheath; from the first stop the tip goes on inside the sheath, between the cords and the artery, to lie behind the artery",
+     "endpoint": "Behind the axillary artery, a little towards the clavicle side of straight behind, inside the sheath, next to the posterior cord",
+     "src": [
+      "R3",
+      "R14"
+     ],
+     "role": "block"
     }
    ],
    "deposits": [
     {
-     "name": "Local anaesthetic behind the artery",
-     "plane": "inside the paraneural sheath, under the artery and the three cords and round the needle tip, wider than the artery along the probe so that it shows on both sides of its deep wall (the double bubble [R15]); it lifts the artery and the cords as a whole, so the artery stays round (moved upwards [R14]). Extent illustrative; no volume shown.",
-     "needle": "Needle: behind the axillary artery",
+     "name": "First deposit: beside the lateral cord",
+     "plane": "inside the sheath, between the lateral cord and the axillary artery; a small amount. Extent illustrative; no volume shown.",
+     "needle": "First stop: beside the lateral cord",
+     "src": [
+      "R17",
+      "R18"
+     ]
+    },
+    {
+     "name": "Second deposit: behind the artery",
+     "plane": "inside the sheath, behind the axillary artery, spreading beneath the artery and the cords (the double bubble [R15]) and moving the artery upwards [R14]; the rest of the local anaesthetic. Extent illustrative; no volume shown.",
+     "needle": "Second stop: behind the artery",
      "src": [
       "R14",
-      "R15",
-      "R11",
-      "R13"
+      "R15"
      ]
     }
    ],
    "danger": [
     {
-     "name": "Pleura",
-     "where": "deep to the vessels, 4.7 cm from the skin",
+     "name": "Thoraco-acromial artery, pectoral branch",
+     "where": "between the two pectoral muscles at the clavicle end, close to the needle path",
      "src": [
-      "R6",
-      "R1"
-     ]
-    },
-    {
-     "name": "Cephalic vein",
-     "where": "at the entry point",
-     "src": [
-      "R7"
-     ]
-    },
-    {
-     "name": "Thoraco-acromial artery",
-     "where": "superficial to the middle of the needle path",
-     "src": [
+      "CA24",
+      "kompatscher2005",
       "R7"
      ]
     },
     {
      "name": "Axillary artery and vein",
-     "where": "the vein is caudad and deeper; aberrant vessels may lie beside the cords (block abandoned in 13.05% of 912 patients)",
+     "where": "the vein is on the foot side of the artery; aberrant vessels may lie beside the cords (block abandoned in 13.05% of 912 patients [R35])",
      "src": [
       "R4",
       "R35"
      ]
     },
     {
-     "name": "Lateral cord",
-     "where": "cephalad of the artery, beside the path to a tip behind it, about 2 mm from the artery wall [R4]",
+     "name": "Lateral and posterior cords",
+     "where": "drawn on the head side of the artery (positions vary: in a study of 200 patients the posterior cord lay behind the artery in 92%); the needle passes between these cords and the artery",
      "src": [
       "R4"
+     ]
+    },
+    {
+     "name": "Pleura",
+     "where": "deep to the vessels, on the chest wall",
+     "src": [
+      "R6",
+      "R1"
      ]
     }
    ],
    "conflicts": [
-    "Arm position. By the side (landmark technique [R1]); abducted 90 degrees with the elbow flexed (scan position [R4]); abducted 110 degrees recommended [R9].",
-    "Where round the artery. One injection behind the artery after a radial-type twitch [R14]; the MRI point closest to all three cords is cranioposterior to the artery [R3]. The tip is drawn cranioposterior, 1 mm off the wall.",
+    "Arm position. Abducted 90 degrees with the elbow flexed (scan position [R4]), drawn here; by the side (landmark technique [R1]); abducted 110 degrees recommended [R9].",
+    "Where round the artery. One injection behind the artery after a radial-type twitch [R14]; the MRI point closest to all three cords is cranioposterior to the artery [R3]. Two stops are drawn: beside the lateral cord, then behind the artery on its head side, just off the wall.",
     "Screen orientation. The page's scan puts caudad on the left; this block opens with cephalad on the left and caudad on the right (the needle end on the left), and states both on screen.",
-    "Layers the needle crosses. Page and plan: pectoral fascia, pectoralis major, pectoralis minor, the fascia beneath it [PLAYER]. Model: deltoid fascia, the clavicular part of deltoid, pectoralis minor, the fascia beneath it (constructed) (the skin over the artery lies over deltoid with the arm at the side).",
-    "Axillary vein. Page: caudad and deeper than the artery in 95% [R4]. Model: caudad and about 5 mm more superficial. Drawn as sourced.",
-    "Sheath and vein. Gray [gray1918] and Karmakar [karmakar2021] put the vein in the same sheath; Areeruk [R18] describes a paraneural sheath round the cords and the artery. Fix round: the drawn sheath encloses the vein too (the commonest description); the variant is recorded."
-   ],
-   "not_stated": [
-    "Operator side",
-    "Probe marker direction",
-    "Needle angle and entry distance",
-    "Which part of pectoralis major is crossed",
-    "Which rib lies beneath the vessels",
-    "Root values of the cords",
-    "The course of the septum inside the sheath in this plane"
-   ],
-   "geometry_gaps": [
-    "Subcutaneous tissue (drawn)",
-    "Fat of the axilla (drawn)",
-    "Fascia beneath pectoralis minor, the deep layer of the clavipectoral fascia (constructed from published anatomy)",
-    "Paraneural sheath (constructed from published anatomy)",
-    "Medial cord (constructed from published anatomy: tube, epineurium and illustrative fascicles)",
-    "Lateral and posterior cords (constructed from published anatomy as tubes with epineurium and illustrative fascicles; carried on beyond the upper border of pectoralis minor)",
-    "Needle corridor: the needle to the drawn tip passes through the constructed lateral cord (no clear straight line in this plane)",
-    "Deep tissue of the chest wall and the axilla: wide drawn bands with straight walls beside the coracoid process (no intercostal muscles, no subscapularis contact in the source here)"
+    "Axillary vein. Page: caudad and deeper than the artery in 95% [R4]. Drawn on the foot side of the artery, slightly nearer the skin.",
+    "Sheath and vein. Gray [gray1918] and Karmakar [karmakar2021] put the vein in the same sheath; Areeruk [R18] describes a paraneural sheath round the cords and the artery. The drawn sheath encloses the vein too (the commonest description).",
+    "Cords round the artery. In a study of 200 patients the lateral cord lay at 10 to 11 o'clock in 89%, the posterior cord at 6 to 7 o'clock in 92% and the medial cord at 2 to 4 o'clock in 92% [R4]. Drawn here: lateral cord at about 9 o'clock, posterior cord at about 8 o'clock, medial cord at about 3 o'clock, as on the ultrasound appearance of this approach with the arm out."
    ],
    "definition_id": "infraclavicular",
-   "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
-   "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json",
    "key_layers": {
-    "lateral_cord": "constructed from published anatomy: a tube with its epineurium and fascicles on the upper limb pack's constructed centre line [Kumar2018, Moayeri2008, R4]",
-    "posterior_cord": "constructed from published anatomy: a tube with its epineurium and fascicles on the curated centre line of the source posterior cord, carried on behind the artery [Kumar2018, Moayeri2008, gray1918]",
-    "medial_cord": "constructed from published anatomy: a tube with its epineurium and fascicles along the first part of the source ulnar curve [Kumar2018, Moayeri2008, R4]",
-    "artery": "source centre line and radius, drawn as a closed tube; no lumen is shown",
-    "vein": "source centre line and radius, drawn as a closed tube; no lumen is shown",
-    "cephalic": "closed tube at the source radius in the deltopectoral groove (constructed from published anatomy)",
-    "thoracoacromial": "closed tubes between pectoralis major and minor and over pectoralis minor (constructed from published anatomy)"
+    "lateral_cord": "constructed from published anatomy: a tube with its epineurium and fascicles [Kumar2018, Moayeri2008, R4]",
+    "posterior_cord": "constructed from published anatomy: a tube with its epineurium and fascicles [Kumar2018, Moayeri2008, gray1918]",
+    "medial_cord": "constructed from published anatomy: a tube with its epineurium and fascicles [Kumar2018, Moayeri2008, R4]",
+    "artery": "a closed tube on the course of the model artery, placed as on the ultrasound appearance of this approach; no lumen is shown",
+    "vein": "a closed tube on the course of the model vein, drawn slightly flattened under the probe; no lumen is shown",
+    "thoracoacromial": "closed tube from the axillary artery over the upper border of pectoralis minor, then between pectoralis major and minor (constructed from published anatomy) [CA24; kompatscher2005]"
    },
    "labels": {
     "picture": [
      "Skin",
      "Subcutaneous tissue",
-     "Deltoid, clavicular part",
-     "Pectoralis major",
-     "Pectoralis minor",
+     "Pectoralis major (constructed)",
+     "Thoraco-acromial artery, pectoral branch (constructed)",
+     "Pectoralis minor (constructed)",
      "Fascia beneath pectoralis minor (constructed)",
      "Fat of the axilla",
      "Paraneural sheath (constructed)",
@@ -598,222 +452,224 @@
      "Posterior cord (constructed)",
      "Medial cord (constructed)",
      "Clavicle",
-     "Scapula (coracoid process)",
-     "Subscapularis",
-     "Pleura",
-     "Needle: behind the axillary artery",
-     "Local anaesthetic behind the artery",
+     "First stop: beside the lateral cord",
+     "Second stop: behind the artery",
+     "First deposit: beside the lateral cord",
+     "Second deposit: behind the artery",
      "Probe"
     ],
     "numbers_on_bone": [],
     "first_six_at_360px": [
-     "Pectoralis minor",
+     "Pectoralis minor (constructed)",
+     "Thoraco-acromial artery, pectoral branch (constructed)",
      "Axillary artery",
-     "Posterior cord (constructed)",
      "Lateral cord (constructed)",
-     "Needle: behind the axillary artery",
-     "Local anaesthetic behind the artery"
+     "Posterior cord (constructed)",
+     "Second stop: behind the artery"
     ],
     "key_only": [
-     "Cephalic vein",
-     "Clavipectoral fascia",
-     "Deltoid fascia",
-     "Pectoral fascia",
-     "Subclavius",
-     "Thoraco-acromial artery, pectoral branches",
-     "Loose tissue under pectoralis major and deltoid (drawn)",
+     "Loose tissue under pectoralis major (drawn)",
      "Loose tissue round pectoralis minor (drawn)",
      "Subparaneural space (constructed)",
      "Serratus anterior",
-     "Omohyoid",
-     "Coracoclavicular ligament",
+     "Rib of the chest wall",
+     "Pleura",
      "Fat beneath the vessels (drawn)",
-     "Deep tissue of the chest wall and the axilla (drawn)",
-     "Lateral and medial pectoral nerves (source and corrected paths)"
-    ]
+     "Deep tissue of the chest wall (drawn)"
+    ],
+    "anchors": {
+     "Fat of the axilla": [
+      -10.0,
+      -0.3,
+      -23.8
+     ]
+    },
+    "deposit_anchors": {
+     "Second deposit: behind the artery": [
+      5.5,
+      -0.3,
+      -30.5
+     ]
+    }
    },
    "tour": [
     {
      "n": 1,
      "adds": "Skin",
-     "caption": "Skin of the right lateral infraclavicular fossa, just medial to the coracoid process and below the clavicle.",
-     "cite": [
-      "R4",
-      "PAGE"
-     ]
-    },
-    {
-     "n": 2,
-     "adds": "Subcutaneous tissue",
-     "caption": "Subcutaneous tissue (drawn).",
-     "cite": [
-      "PLAYER"
-     ]
-    },
-    {
-     "n": 3,
-     "adds": "Pectoralis major",
-     "caption": "Pectoralis major lies over pectoralis minor and the artery under the probe; the cords lie deep to both. The cephalic vein runs in the groove between pectoralis major and deltoid. In ten cadavers the needle crossed it at the entry point once and passed close to it in three.",
-     "cite": [
-      "CA19",
-      "MODEL",
-      "R2",
-      "R7",
-      "klaastad2004"
-     ]
-    },
-    {
-     "n": 4,
-     "adds": "Deltoid, clavicular part",
-     "caption": "Deltoid, clavicular part: it arises from the lateral third of the clavicle and meets pectoralis major at the deltopectoral groove, cephalad of the artery.",
-     "cite": [
-      "CA19",
-      "kumar1997"
-     ]
-    },
-    {
-     "n": 5,
-     "adds": "Clavipectoral fascia",
-     "caption": "The clavipectoral fascia on the front of pectoralis minor.",
-     "cite": [
-      "PLAYER",
-      "wiki_cpf"
-     ]
-    },
-    {
-     "n": 6,
-     "adds": "Pectoralis minor",
-     "caption": "Pectoralis minor: the second part of the axillary artery lies deep to it. The pectoral branches of the thoraco-acromial artery run between pectoralis major and minor with the lateral pectoral nerve on the deep surface of pectoralis major; the artery or its branches lay superficial to the middle of the needle path in five of ten cadavers.",
-     "cite": [
-      "R2",
-      "gray1918",
-      "R7"
-     ]
-    },
-    {
-     "n": 7,
-     "adds": "Fascia beneath pectoralis minor",
-     "caption": "The fascia beneath pectoralis minor (constructed from published anatomy: the clavipectoral fascia splits to invest the muscle and continues down from its lower border).",
-     "cite": [
-      "PLAYER",
-      "wiki_cpf"
-     ]
-    },
-    {
-     "n": 8,
-     "adds": "Fat of the axilla",
-     "caption": "The fat round the artery, the vein and the cords (drawn).",
-     "cite": [
-      "PLAYER"
-     ]
-    },
-    {
-     "n": 9,
-     "adds": "Paraneural sheath",
-     "caption": "A paraneural sheath surrounds the cords, the artery and the vein (constructed from published anatomy). It was seen at the lateral infraclavicular fossa in 67.7%, and a septum in 81.5%.",
-     "cite": [
-      "R18",
-      "karmakar2021",
-      "gray1918"
-     ]
-    },
-    {
-     "n": 10,
-     "adds": "Axillary artery",
-     "caption": "The second part of the axillary artery: 3.2 cm deep with the arm by the side and 2.5 cm with it abducted to 90 degrees. This model has the arm by the side.",
-     "cite": [
-      "R6"
-     ]
-    },
-    {
-     "n": 11,
-     "adds": "Axillary vein",
-     "caption": "Axillary vein: caudad and medial to the artery.",
+     "caption": "Skin of the right infraclavicular fossa, just medial to the coracoid process and below the clavicle. The arm is out at 90 degrees.",
      "cite": [
       "R4"
      ]
     },
     {
-     "n": 12,
-     "adds": "Lateral cord, posterior cord, medial cord and nerves",
-     "caption": "The three cords round the artery: the lateral cord cephalad and slightly superficial (89%), the posterior cord behind it (92%) and the medial cord caudad (92%), each 0.6 to 0.7 cm from its centre. Constructed from published anatomy: each cord is a tube with its epineurium and fascicles; the posterior is the largest.",
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Subcutaneous tissue.",
+     "cite": []
+    },
+    {
+     "n": 3,
+     "adds": "Pectoralis major",
+     "caption": "Pectoralis major lies under the probe.",
+     "cite": [
+      "R2"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Thoraco-acromial artery, pectoral branch",
+     "caption": "The thoraco-acromial artery leaves the axillary artery at the upper border of pectoralis minor. Its pectoral branch runs down between the two pectoral muscles, close to the needle path.",
+     "cite": [
+      "CA24",
+      "kompatscher2005"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Pectoralis minor",
+     "caption": "Pectoralis minor: its tapered upper tip lies under the probe near the clavicle end. The second part of the axillary artery and the three cords lie deep to it.",
      "cite": [
       "R4",
-      "gray1918",
-      "Kumar2018",
-      "Moayeri2008"
+      "gray1918"
      ]
     },
     {
-     "n": 13,
-     "adds": "Fat beneath the vessels",
-     "caption": "Fat beneath the vessels and the cords, down to the muscles of the chest wall (drawn).",
+     "n": 6,
+     "adds": "Fascia beneath pectoralis minor",
+     "caption": "The fascia beneath pectoralis minor.",
      "cite": [
-      "PLAYER"
+      "wiki_cpf"
      ]
     },
     {
-     "n": 14,
-     "adds": "Subscapularis and serratus anterior",
-     "caption": "Subscapularis and serratus anterior, deep to the vessels.",
-     "cite": [
-      "PLAYER",
-      "MODEL"
-     ]
+     "n": 7,
+     "adds": "Fat of the axilla",
+     "caption": "The fat round the artery, the vein and the cords.",
+     "cite": []
     },
     {
-     "n": 15,
-     "adds": "Scapula (coracoid process)",
-     "caption": "The coracoid process of the scapula, cut cephalad of the vessels. A rib of the chest wall and the pleura lie deeper, at the far edge of the block; the pleura lay 4.7 cm deep whatever the arm position.",
+     "n": 8,
+     "adds": "Paraneural sheath",
+     "caption": "A common sheath surrounds the artery, the vein and the cords. A septum inside it can hold back the spread of local anaesthetic.",
      "cite": [
-      "PAGE",
-      "R6",
-      "DEF"
-     ]
-    },
-    {
-     "n": 16,
-     "adds": "Probe",
-     "caption": "Probe parasagittal in the lateral infraclavicular fossa, just medial to the coracoid process and below the clavicle.",
-     "cite": [
-      "R4",
-      "PAGE"
-     ]
-    },
-    {
-     "n": 17,
-     "adds": "Local anaesthetic",
-     "caption": "Local anaesthetic under the artery and the cords, showing on both sides of the artery (the double bubble) and lifting them as a whole. Spread shown is illustrative; no volume is shown. If it stays on one side, a septum may be in the way.",
-     "cite": [
-      "R14",
-      "R15",
+      "R18",
       "R17"
      ]
     },
     {
-     "n": 18,
-     "adds": "Whole block, free turning",
-     "caption": "One injection behind the artery works as well as three. Scan with colour Doppler first: the cephalic vein, the thoraco-acromial artery and aberrant vessels lie in or near the path.",
+     "n": 9,
+     "adds": "Axillary artery",
+     "caption": "The second part of the axillary artery, deep to pectoralis minor.",
      "cite": [
-      "R11",
-      "R13",
+      "R4"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Axillary vein",
+     "caption": "Axillary vein, on the foot side of the artery. Under the probe the vein flattens a little; the artery keeps its shape.",
+     "cite": [
+      "R4"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Lateral cord, posterior cord, medial cord and nerves",
+     "caption": "The three cords round the artery. Drawn here: the lateral and posterior cords on the head side, the medial cord on the foot side between the artery and the vein. Positions vary: in a study of 200 patients the posterior cord lay behind the artery, at 6 to 7 o'clock, in 92%.",
+     "cite": [
+      "R4",
+      "R5"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Fat beneath the vessels",
+     "caption": "Fat beneath the vessels and the cords.",
+     "cite": []
+    },
+    {
+     "n": 13,
+     "adds": "Serratus anterior",
+     "caption": "Serratus anterior on the chest wall, deep to the vessels. The ribs and the pleura lie deeper.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Probe",
+     "caption": "The probe lies in the parasagittal plane just medial to the coracoid process, its upper end just below the lower border of the clavicle. Scan with colour Doppler before the needle goes in: the thoraco-acromial artery, the cephalic vein and other vessels can lie in or near the path.",
+     "cite": [
+      "R4",
       "R7",
       "R35"
      ]
+    },
+    {
+     "n": 15,
+     "adds": "Needle, tip in Pectoralis major",
+     "caption": "The needle enters at the clavicle end of the probe, in plane, between the probe and the clavicle, and goes steeply down into pectoralis major.",
+     "cite": []
+    },
+    {
+     "n": 16,
+     "adds": "Needle, tip in Pectoralis minor",
+     "caption": "It crosses the upper part of pectoralis minor. The pectoral branch of the thoraco-acromial artery lies between the two muscles, close to the path.",
+     "cite": [
+      "CA24",
+      "kompatscher2005"
+     ]
+    },
+    {
+     "n": 17,
+     "adds": "Needle at its endpoint",
+     "caption": "First stop: the tip beside the lateral cord, between it and the artery.",
+     "cite": [
+      "R4"
+     ]
+    },
+    {
+     "n": 18,
+     "adds": "Local anaesthetic",
+     "caption": "A small first deposit beside the lateral cord. Spread shown is illustrative.",
+     "cite": [
+      "R17"
+     ]
+    },
+    {
+     "n": 19,
+     "adds": "Needle, second stop",
+     "caption": "The same needle goes on between the cords and the artery to lie behind the artery.",
+     "cite": [
+      "R14"
+     ]
+    },
+    {
+     "n": 20,
+     "adds": "Local anaesthetic, second deposit",
+     "caption": "The rest of the local anaesthetic behind the artery: it spreads beneath the artery and the cords and lifts the artery. Spread shown is illustrative; no volume is shown.",
+     "cite": [
+      "R14",
+      "R15"
+     ]
+    },
+    {
+     "n": 21,
+     "adds": "Whole block, free turning",
+     "caption": "The whole block with both stops and both deposits. Turn it freely.",
+     "cite": []
     }
    ],
    "key": [
     "Solid: real model geometry.",
-    "Nerves. Constructed from published anatomy: the lateral, posterior and medial cords, drawn as tubes with their epineurium and fascicles on the cut. Sizes from published measurements (posterior the largest, about 3.4 mm across; lateral 3.1; medial 2.9) [Kumar2018]; about a third of each cut is nerve fascicles, the rest connective tissue [Moayeri2008]; the number and layout of the fascicles are illustrative. The cords run on the upper limb pack's curated and constructed centre lines, carried on to the lower border of pectoralis minor, where published anatomy divides them [R4, gray1918]. Thin lines: the pectoral nerves and the anterior division of the inferior trunk (source curves and curated paths).",
-    "Constructed from published anatomy: the fascia beneath pectoralis minor, the deep layer of the clavipectoral fascia [wiki_cpf]; the paraneural sheath round the artery, the vein and the cords [R18, karmakar2021, gray1918], drawn as a smooth, slightly loose outline.",
-    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the loose tissue under pectoralis major and deltoid and round pectoralis minor, the fat of the axilla and beneath the vessels, the deep tissue of the chest wall.",
-    "Vessels: closed tubes on the source centre lines and radii, coloured; no lumen is shown. The cephalic vein and the pectoral branches of the thoraco-acromial artery are re-seated to their published relations, and the deltoid branch is constructed (constructed from published anatomy).",
+    "Nerves. Constructed from published anatomy: the lateral, posterior and medial cords, drawn as tubes with their epineurium and fascicles on the cut. Sizes from published measurements (posterior the largest, about 3.4 mm across; lateral 3.1; medial 2.9) [Kumar2018]; about a third of each cut is nerve fascicles, the rest connective tissue [Moayeri2008]; the number and layout of the fascicles are illustrative.",
+    "Constructed layers: pectoralis major and pectoralis minor under the probe, laid out to the ultrasound appearance of this approach with the arm out; the fascia beneath pectoralis minor, the deep layer of the clavipectoral fascia [wiki_cpf]; the paraneural sheath round the artery, the vein and the cords [R18, karmakar2021, gray1918], drawn as a smooth, slightly loose outline.",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the loose tissue under pectoralis major and round pectoralis minor, the fat of the axilla and beneath the vessels, the deep tissue of the chest wall.",
+    "Vessels: closed tubes, coloured; no lumen is shown. The axillary artery and vein follow the course of the model vessels; the vein is drawn slightly flattened under the probe. The thoraco-acromial artery and its pectoral branch are constructed from published anatomy.",
     "Fibre lines illustrative.",
-    "Inside of cut bone illustrative. The rib is a rib of the chest wall.",
-    "Spread of local anaesthetic illustrative: a pool under the artery and the cords that lifts them whole.",
+    "Inside of cut bone illustrative. The rib is a rib of the chest wall. The clavicle is drawn raised, as with the arm out [sivashanmugam2020].",
     "Needle path illustrative: no depth or angle here is a measurement.",
-    "Under the probe the layers over the artery are pectoralis major and pectoralis minor; the clavicular deltoid lies cephalad, where its border meets pectoralis major.",
-    "The figure shows the arm by the side and the head straight; the scan position on the page is the arm abducted 90 degrees [R4]."
+    "Spread of local anaesthetic illustrative: a small pool beside the lateral cord and a larger one behind the artery, which lifts the artery a little."
    ],
    "orientation": {
     "side": "Right lateral infraclavicular fossa, just medial to the coracoid process, below the clavicle",
@@ -825,53 +681,40 @@
      "w_plus": "Skin",
      "w_minus": "Deep (towards the chest wall)"
     },
-    "opening_view": "Three-quarter from the shoulder side and slightly above: skin on top, the scan face in front, cephalad (clavicle and needle) on the left and caudad (axilla) on the right."
+    "opening_view": "Three-quarter from the shoulder side and slightly above: skin on top, the scan face in front, the clavicle end and the needle on the left, the axilla on the right."
    },
    "real_vs_drawn": {
     "real": [
-     "skin surface",
-     "deltoid fascia, pectoral fascia and clavipectoral fascia (sheets)",
-     "clavicular part of deltoid",
-     "pectoralis major (both heads)",
-     "pectoralis minor",
-     "subclavius",
-     "omohyoid",
+     "skin surface (posed with the arm out)",
      "serratus anterior",
-     "subscapularis",
-     "clavicle, scapula (coracoid process), second and third ribs (cut by the box)",
-     "coracoclavicular ligament",
+     "clavicle (drawn raised, as with the arm out) and a rib of the chest wall (cut by the block)",
      "pleura",
-     "axillary artery and vein (closed tubes on the source centre lines and radii); cephalic vein and the pectoral branches of the thoraco-acromial artery (closed tubes at the source radii, re-seated, constructed from published anatomy)"
+     "the course of the axillary artery and vein (drawn as closed tubes)"
     ],
     "drawn": [
      "skin thickness",
      "subcutaneous tissue",
-     "loose tissue under pectoralis major and deltoid and round pectoralis minor",
+     "loose tissue under pectoralis major and round pectoralis minor",
      "fat of the axilla and the fat beneath the vessels",
-     "deep tissue of the chest wall and the axilla",
+     "deep tissue of the chest wall",
      "fibre lines",
-     "needle, probe and deposit"
+     "needle, probe and deposits"
     ],
     "constructed": [
+     "pectoralis major and pectoralis minor as layers under the probe (place and thickness to the ultrasound appearance of this approach with the arm out)",
+     "the place of the three cords round the artery (to the ultrasound appearance of this approach with the arm out; published positions vary [R4])",
      "fascia beneath pectoralis minor (the deep layer of the clavipectoral fascia)",
      "paraneural sheath round the artery, the vein and the cords",
-     "the lateral, posterior and medial cords as tubes with their epineurium and fascicles (sizes from published measurements; the fascicle count and layout illustrative), on the pack's constructed and curated centre lines"
-    ],
-    "left_out": [
-     "septum inside the paraneural sheath",
-     "terminal branches (radial, axillary, ulnar, median and medial cutaneous nerves): they arise beyond the block level; the cords are drawn instead",
-     "lateral thoracic and other small vessels"
+     "the lateral, posterior and medial cords as tubes with their epineurium and fascicles (sizes from published measurements; the fascicle count and layout illustrative)",
+     "the thoraco-acromial artery and its pectoral branch (closed tube)"
     ]
-   }
+   },
+   "lead": "The block of tissue under the probe, enlarged. Drag the block to turn it; select it first to zoom."
   }
  ],
- "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
- "written": "2026-12-11",
  "source_ids": {
   "PAGE": "infraclavicular.html, the page's own text where it carries no reference number",
-  "PLAYER": "the page's needle path panel and player (infraclavicular.html, section \"Needle path and nerve stimulator\": from the skin through the pectoral fascia, pectoralis major, pectoralis minor and the fascia beneath it to the fat around the artery; in plane from the cephalad end, just below the clavicle); no reference",
-  "PLAN": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-04-infraclavicular): probe parasagittal just medial to the coracoid process, below the clavicle; tip behind the artery",
-  "DEF": "docs/nora2-ai/cutaway/defs-upper-limb.json (id infraclavicular)",
+  "PLAYER": "the page's needle path panel and player (infraclavicular.html, section \"Needle path and nerve stimulator\": from the skin through the pectoral fascia, pectoralis major, pectoralis minor and the fascia beneath it to the fat around the artery; in plane from the cephalad end, just below the clavicle)",
   "MODEL": "Z-Anatomy model (CC BY-SA 4.0, on BodyParts3D) structure names, for real structures in the block that the page does not name",
   "R1": "Klaastad 2004, page reference 1 (lateral and sagittal technique, MRI)",
   "R2": "Sandhu and Capan 2002, page reference 2",
@@ -881,27 +724,19 @@
   "R6": "Ruiz 2009, page reference 6 (arm abduction and the anatomic relations)",
   "R7": "Sivapurapu 2020, page reference 7 (cadaver study of four approaches)",
   "R9": "Bigeleisen and Wilson 2006, page reference 9",
-  "R11": "Desgagnes 2009, page reference 11",
-  "R13": "Fredrickson 2009, page reference 13",
   "R14": "Bloc 2007, page reference 14 (spread behind the artery after a radial-type response)",
   "R15": "Tran, Charghi and Finlayson 2006, page reference 15 (the double bubble sign)",
   "R17": "Morimoto 2007, page reference 17 (septa and local anaesthetic spread)",
   "R18": "Areeruk 2021, page reference 18 (paraneural sheath and fascial compartments of the cords)",
-  "R33": "Kavrut Ozturk and Kavakli 2017, page reference 33",
   "R35": "Diwan 2021, page reference 35 (aberrant vessels)",
-  "gray1918": "Gray H. Anatomy of the Human Body, 20th ed., 1918, The Axilla (public domain text, as reproduced at https://theodora.com/anatomy/the_axilla.html, read 10 December 2026): the axillary artery enclosed with the axillary vein and the brachial plexus in a fibrous sheath; second portion covered in front by the pectorales major and minor, the posterior cord behind it, the lateral cord on its lateral side, the medial cord on its medial side",
-  "wiki_cpf": "Clavipectoral fascia, Wikipedia (https://en.wikipedia.org/wiki/Clavipectoral_fascia, read 10 December 2026), incorporating public domain text from page 437 of Gray's Anatomy, 20th ed., 1918: at the upper border of pectoralis minor the fascia splits into two layers to invest the muscle, and from its lower border it extends down to join the axillary fascia",
+  "gray1918": "Gray H. Anatomy of the Human Body, 20th ed., 1918, The Axilla (public domain text, as reproduced at https://theodora.com/anatomy/the_axilla.html, accessed 10 December 2026): the axillary artery enclosed with the axillary vein and the brachial plexus in a fibrous sheath; second portion covered in front by the pectorales major and minor, the posterior cord behind it, the lateral cord on its lateral side, the medial cord on its medial side",
+  "wiki_cpf": "Clavipectoral fascia, Wikipedia (https://en.wikipedia.org/wiki/Clavipectoral_fascia, accessed 10 December 2026), incorporating public domain text from page 437 of Gray's Anatomy, 20th ed., 1918: at the upper border of pectoralis minor the fascia splits into two layers to invest the muscle, and from its lower border it extends down to join the axillary fascia",
   "karmakar2021": "Karmakar MK et al. How I do it: costoclavicular brachial plexus block. ASRA Pain Medicine News, November 2021 (https://www.asra.com/test-pages/widgets/blog-landing/asra-news/2021/11/01/how-i-do-it-costoclavicular-brachial-plexus-block, read 10 December 2026): the paraneural sheath, a multilayered network of collagen fibres round the cords, an all-inclusive neurovascular sheath that also encloses the axillary vessels; a septum from the artery divides an anterior compartment (lateral cord) from a posterior one (medial and posterior cords); described at the costoclavicular space",
-  "Kumar2018": "Kumar et al. 2018, Anesthesia Essays and Researches, doi 10.4103/aer.AER_140_18; with Won 2012 (Muscle Nerve, doi 10.1002/mus.23503), Haun 2009 (J Manipulative Physiol Ther, doi 10.1016/j.jmpt.2009.08.003) and Akboru 2010 (Turk Neurosurg 20(2):142-150): scoping review for the size of the cords (fix round, 11 December 2026); not page references",
+  "Kumar2018": "Kumar et al. 2018, Anesthesia Essays and Researches, doi 10.4103/aer.AER_140_18; with Won 2012 (Muscle Nerve, doi 10.1002/mus.23503), Haun 2009 (J Manipulative Physiol Ther, doi 10.1016/j.jmpt.2009.08.003) and Akboru 2010 (Turk Neurosurg 20(2):142-150): the size of the cords; not page references",
   "Moayeri2008": "Moayeri et al. 2008, Anesthesiology, doi 10.1097/01.anes.0000299433.25179.70: neural and non-neural tissue in the brachial plexus (about one third neural at this level); not a page reference",
-  "CA19": "Complete Anatomy (Elsevier), read 19 December 2026: pectoralis major and minor, deltoid, clavipectoral fascia, cephalic vein, thoraco-acromial artery, lateral pectoral nerve, cords, axillary vein (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md, ul-cut-04-06). Reference only; nothing copied.",
-  "kumar1997": "Kumar VP et al. J Bone Joint Surg Br 1997;79(4), PMID 9250765, doi 10.1302/0301-620x.79b4.7353 (deltoid: the clavicular origin on the lateral third of the clavicle)",
-  "klaastad2004": "Klaastad O et al. Anesth Analg 2004;98:252-6, PMID 14693630, doi 10.1213/01.ANE.0000094337.75996.AE (lateral sagittal infraclavicular approach)",
-  "wilson1998": "Wilson JL et al. Anesth Analg 1998, PMID 9768785 (coracoid approach)",
-  "radkowski2006": "Radkowski CA et al. Clin Orthop Relat Res 2006, doi 10.1097/01.blo.0000181146.78434.da (cephalic vein in the deltopectoral groove)",
-  "macchi2007": "Macchi V et al. Clin Anat 2007, doi 10.1002/ca.20328 (lateral pectoral nerve with the thoraco-acromial vessels on the deep surface of pectoralis major)",
-  "prakash2014": "Prakash KG et al. J Clin Diagn Res 2014, doi 10.7860/JCDR/2014/8631.4545 (pectoral nerves and the thoraco-acromial artery)",
-  "versyck2019": "Versyck B et al. Clin Anat 2019, doi 10.1002/ca.23333 (pectoral branch of the thoraco-acromial artery between pectoralis major and minor)"
+  "CA24": "Complete Anatomy (Elsevier), 3D anatomy atlas, consulted as a reference: pectoralis major and minor, clavipectoral fascia, axillary artery and vein, thoraco-acromial artery, the three cords.",
+  "kompatscher2005": "Kompatscher P, Manestar M, Schuster A, Lang A, Beer GM. The thoracoacromial vessels as recipient vessels in microsurgery and supermicrosurgery: an anatomical and sonographic study. Plast Reconstr Surg 2005;115:77-83. PMID 15622236",
+  "sivashanmugam2020": "Sivashanmugam T, Kulandyan I, Velraj J, Murugesan R, Srinivasan P. Sonographic visualization and cannulation of the axillary vein in two arm positions during mechanical ventilation: a randomized trial. J Vasc Access 2020;21(2):210-216, PMID 31451025, doi 10.1177/1129729819869504 (abduction of the arm moved the clavicle cephalad by 2.2 cm, SD 0.6); not a page reference"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
 }

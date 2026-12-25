@@ -1,0 +1,34 @@
+{
+ "about": "Adult body surface for the still picture of the infraclavicular block: right arm out at 90 degrees, turned out, elbow bent; the skin of the right shoulder girdle follows the raised clavicle. BodyParts3D-derived surface.",
+ "format": {
+  "note": "Raw little-endian arrays without headers. The .wasm extension follows the site convention for raw binaries; these are not WebAssembly.",
+  "positions": "body_pos.wasm: Float32, 3 per vertex, mm, site frame (+x patient left, +y posterior, +z superior)",
+  "normals": "body_nrm.wasm: Int16 normalised (value / 32767), 3 per vertex; area-weighted vertex normals",
+  "indices": "body_idx.wasm: Uint32, 3 per triangle",
+  "part": "body_part.wasm: Uint8 per vertex, index into parts"
+ },
+ "parts": [
+  "body",
+  "head"
+ ],
+ "flags": [
+  "constructed from published anatomy",
+  "illustrative posture"
+ ],
+ "vertices": 128204,
+ "triangles": 255914,
+ "files": {
+  "positions": "body_pos.wasm",
+  "normals": "body_nrm.wasm",
+  "indices": "body_idx.wasm",
+  "part": "body_part.wasm"
+ },
+ "sha256": {
+  "body_pos.wasm": "e1ca789a74aae71e35ee42f139d9301f38136ba2210697e9a58a466281feff55",
+  "body_nrm.wasm": "e1509eb548bd2ca8ab94f8ec6bd5ca6cdb76b41120b8788da2d7c5db7749afd2",
+  "body_idx.wasm": "1dc127f202784a5d48a11e6b3993ddb5b7d7d2d1916c1d2e6773309d6d18b7df",
+  "body_part.wasm": "9ad1b6b5e3b950bad7cae27015d335175e5311f1f546d30f04adcbce52669721"
+ },
+ "licence": "as the site atlas skin (BodyParts3D-derived body surface, CC BY-SA 2.1 JP; this derivative CC BY-SA 4.0)",
+ "attribution": "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan"
+}

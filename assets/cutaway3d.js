@@ -1249,7 +1249,7 @@ function buildProps(C) {
   C.needles = []; const wAx = P ? V3(P.normal).normalize() : new THREE.Vector3(0, 0, 1);
   const place = (N, t) => { N.t = t; N.obj.position.copy(N.entry).lerp(N.tip, t); N.obj.userData.U.uIn.value = N.len * t; };
   const make = (n, tip, o) => {
-    const entry = V3(n.entry), dir = entry.clone().sub(tip).normalize(), len = entry.distanceTo(tip), obj = needleObject(len + 15, Object.assign({ marks: C.opts.needleMarks }, o));
+    const entry = V3(n.entry), dir = entry.clone().sub(tip).normalize(), len = entry.distanceTo(tip), nx = (man.needles || []).find(q => q.continues && q.continues === n.id), obj = needleObject((nx ? V3(nx.entry).distanceTo(V3(nx.tip)) : len) + 15, Object.assign({ marks: C.opts.needleMarks }, o));
     let x = new THREE.Vector3().crossVectors(wAx, dir); if (x.lengthSq() < 1e-6) x.set(0, 1, 0); x.normalize(); const y = new THREE.Vector3().crossVectors(dir, x);
     obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, dir)); C.block.add(obj); obj.visible = false;
     return { n, id: n.id, label: n.label, entry, tip, dir, len, obj, t: 0, on: false, place };
@@ -1528,7 +1528,7 @@ function buildLabels(C) {
     const anc = defAnchor(L.anchors, text) || Object.values(man.anchors || {}).find(a => a && a.label && same(text, a.label) && a.p);
     if (N) { lab.kind = 'needle'; lab.needle = N; }
     else if (norm(text) === 'probe' && C.probe) lab.kind = 'probe';
-    else if (dk >= 0) { lab.kind = 'deposit'; lab.dep = dk; }
+    else if (dk >= 0) { lab.kind = 'deposit'; lab.dep = dk; const da = defAnchor(L.deposit_anchors, text); if (da) lab.fixed = { p: V3(da.p), n: null, only: true }; }
     else {
       let rs = recs.filter(R => R.list !== 'deposits' && R.rec.label && same(text, R.rec.label));
       if (!rs.length && def.layers) { const dl = def.layers.find(l => same(text, l.name)); if (dl && dl.data_name) { const ids = String(dl.data_name).split(/[^A-Za-z0-9_]+/); rs = recs.filter(R => ids.includes(R.id)); } }
@@ -1565,7 +1565,7 @@ function refreshCandidates(C) {
     if (lab.kind === 'path') for (const q of lab.paths) for (const run of q.runs || []) if (run.length > 1) { for (const f of [0.5, 0.25, 0.75]) lab.cands.push({ p: run[Math.floor((run.length - 1) * f)].clone(), n: null, w: f === 0.5 ? 0 : 20, ray: true }); }
     if (lab.kind === 'cath') lab.cands = lab.cpts.map((p, i) => ({ p: p.clone(), n: null, w: i * 25, ray: true }));
     if (lab.fixed) lab.cands.push({ p: lab.fixed.p.clone(), n: s.axis === 'v' && Math.abs(lab.fixed.p.y - s.at) < 0.5 ? new THREE.Vector3(0, s.side || -1, 0) : null, w: -30, fixed: true });
-    if (lab.kind === 'deposit') { const d = man.deposits[lab.dep], F = C.fields[lab.dep], cu = d.centre_uv[0], cv = s.axis === 'v' ? s.at + 0.2 * -(s.side || -1) : d.centre_uv[1];
+    if (lab.kind === 'deposit' && !(lab.fixed && lab.fixed.only)) { const d = man.deposits[lab.dep], F = C.fields[lab.dep], cu = d.centre_uv[0], cv = s.axis === 'v' ? s.at + 0.2 * -(s.side || -1) : d.centre_uv[1];
       for (const du of [0, 0.45, -0.45]) { const u = cu + du * d.radius_u, fl = F && sampleField(F.f, F.floor, u, cv); if (fl == null || fl === false) continue; const rf = sampleField(F.f, F.roof, u, cv) + sampleField(F.f, F.lift, u, cv), pu = sampleField(F.f, F.push, u, cv); lab.cands.push({ p: new THREE.Vector3(u, s.at, (fl - pu + rf) / 2), n: new THREE.Vector3(0, s.side || -1, 0), w: du ? 25 : 0 }); } }
   }
   for (const nm of C.numbers) { nm.cands = []; const R = nm.R; if (!R.any) continue; const cs = cutCandidates(C, R, 5), ac = R.rec.anchor_cut && V3(R.rec.anchor_cut);
@@ -1803,11 +1803,12 @@ function buildTour(C) {
   }
   const stillCap = (def.patient_still && def.patient_still.caption) || (C.still && C.still.label) || '';
   steps.push({ adds: 'The patient and the probe', caption: 'Where the probe rests on the patient. The box marks the block of tissue that is shown enlarged beside it.', small: stillCap, cite: [], st: { intro: true, layers: [], probe: false, nt: -1, g: 0 } });
-  let layers = [], probe = false, nt = -1, g = 0;
+  let layers = [], probe = false, nt = -1, g = 0, ni = 0;
   for (const t of src) {
     const a = String(t.adds || ''), ex = {}; let m;
     if (norm(a) === 'probe') { probe = true; ex.light = ['probe']; }
     else if ((m = /^needle,?\s+tip in\s+(.+)$/i.exec(a)) && N0) { const s = N0.stops.find(q => same(m[1], q.label) || same(m[1], bare(q.label).split('. ')[0])); nt = s ? (s.from + Math.min(s.to, 1)) / 2 : Math.max(nt, 0.1); ex.stop = s ? s.id : null; if (!s) C.tourWarnings.push('step ' + (steps.length + 1) + ' names a needle stop the needle does not cross: "' + m[1] + '"'); }
+    else if (/^needle,?\s+(second|next)\s+stop/i.test(a) && C.needles[ni + 1] && C.needles[ni + 1].n.continues === C.needles[ni].id) { ni++; nt = 1; g = 0; }   /* the same needle taken on to its next stop */
     else if (/^needle at its endpoint/i.test(a)) nt = 1;
     else if (/^contrast needle/i.test(a)) { ex.contrast = true; if (nt < 0) nt = 1; }
     else if (/^local anaesthetic/i.test(a)) { g = /first stage/i.test(a) ? 0.45 : 1; nt = 1; ex.light = ['deposit']; }
@@ -1816,7 +1817,7 @@ function buildTour(C) {
     else if (/^whole block/i.test(a)) { layers = all.slice(); probe = true; if (N0) nt = 1; g = 1; ex.free = true; }
     else { let ids = matchLayers(C, a); if (!ids.size) for (const tok of a.split(/\s+and\s+|,\s*/)) for (const id of matchLayers(C, tok.replace(/^the\s+/i, ''))) ids.add(id); for (const id of ids) if (!layers.includes(id)) layers.push(id); ex.light = [...ids]; ex.words = a;
       if (!ids.size) C.tourWarnings.push('step ' + (steps.length + 1) + ' names nothing in the block: "' + a + '"'); }
-    steps.push({ adds: a, caption: t.caption || '', cite: t.cite || [], st: Object.assign({ layers: layers.slice(), probe, nt, g }, ex) });
+    steps.push({ adds: a, caption: t.caption || '', cite: t.cite || [], st: Object.assign({ layers: layers.slice(), probe, nt, g, ni }, ex) });
   }
   /* a part no step names comes in with the layer it lies in (its cut group), a ligament with the bone, anything else with the deepest layer */
   /* a layer that gathers parts of several depths (the loose sheets of the source) never comes in whole: each part waits for its own depth */
@@ -1900,7 +1901,8 @@ function setTimeline(C, x, keep) {
   const n = C.needles.length; if (!n) return; x = clamp(x, 0, n); C.S.x = x; const tour = C.S.tour >= 0 ? C.tour.steps[C.S.tour].st : null;
   let act = clamp(Math.ceil(x - 1e-9) - 1, 0, n - 1), lit = null, capt = '', small = '';
   C.needles.forEach((N, i) => { const s = clamp(x - i, 0, 1), t = Math.min(1, s / T_NEEDLE), g = ease(clamp((s - T_DEP) / (1 - T_DEP), 0, 1));
-    N.on = (i === 0 || x > i) && !(tour && tour.nt < 0); N.obj.visible = N.on; N.place(N, t); for (const k of N.deps) setDep(C, k, N.on ? g : 0); N.g = g; });
+    const pv = i > 0 && N.n.continues && N.n.continues === C.needles[i - 1].id ? C.needles[i - 1] : null, t0 = pv ? Math.min(1, pv.len / N.len) : 0;   /* the same needle taken on: it starts at the stop before */
+    N.on = (i === 0 || x > i) && !(tour && tour.nt < 0); N.obj.visible = N.on; N.place(N, pv ? t0 + (1 - t0) * t : t); if (pv && N.on) pv.obj.visible = false; for (const k of N.deps) setDep(C, k, N.on ? g : 0); N.g = g; });
   const N = C.needles[act], pre = n > 1 ? bare(N.label) + ': ' : '';
   for (const R of C.recs) R.uLit.value = R.planeLit || 0;
   for (const lab of C.labels) lab.on = false;
@@ -1942,7 +1944,7 @@ function applyTour(C, i, ms) {
   if (d.still.classList.contains('hl') !== !!st.intro) { d.still.classList.toggle('hl', !!st.intro); C.stillMove = performance.now() + (C.reduce ? 60 : 700); }
   for (const R of C.recs) R.planeLit = st.plane && R.rec.between ? 0.75 : 0;
   syncVis(C, ms);
-  const xT = st.nt < 0 ? 0 : st.g > 0 ? T_DEP + (1 - T_DEP) * (st.g >= 1 ? 1 : 0.5 * st.g + 0.12) : st.nt * T_NEEDLE;
+  const xT = (st.nt < 0 ? 0 : st.g > 0 ? T_DEP + (1 - T_DEP) * (st.g >= 1 ? 1 : 0.5 * st.g + 0.12) : st.nt * T_NEEDLE) + (st.nt < 0 ? 0 : st.ni || 0);
   if (C.ind && ms && !C.reduce && C.live && prev >= 0 && prev < i && st.nt > 0 && !(st.g > 0) && C.S.x < xT - 1e-4 && C.S.x <= T_NEEDLE) {
     /* with indentation the needle is not put at the step's place at once: it goes there, so each surface on the way is seen to tent and give (in 2.6 s at most) */
     let ms0 = 0; for (let x = C.S.x; x < xT; x += 0.002) ms0 += 0.002 * 7500 / indentRate(C, x);
