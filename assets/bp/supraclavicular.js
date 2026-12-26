@@ -74,17 +74,28 @@
   var FRANCO = { short: "Franco 2004", cite: "Franco CD, Domashevich V, Voronov G, Rafizad AB, Jelev TJ. The supraclavicular block with a nerve stimulator: to decrease or not to decrease, that is the question. Anesth Analg 2004; 98: 1167-71.", url: "https://doi.org/10.1213/01.ANE.0000105868.84160.09" };
   var RIEG = { short: "Riegler 1992", cite: "Riegler FX. Brachial plexus block with the nerve stimulator: motor response characteristics at three sites. Reg Anesth 1992; 17: 295-9.", url: "https://pubmed.ncbi.nlm.nih.gov/1419945/" };
   var ASRAN = { short: "Khurana 2020 (ASRA News)", cite: "Khurana J, Ip VHY, Sondekoppam Vijayashankar R, Tsui B. Nerve stimulator in regional anesthesia: is it out of vogue? ASRA News, 1 November 2020.", url: "https://asra.com/guidelines-articles/how-i-do-it/asra-news/2020/11/01/nerve-stimulator-in-regional-anesthesia-is-it-out-of-vogue" };
+var MIL = { short: "Buckenmaier 2008", cite: "Buckenmaier C, Bleckner L. Military Advanced Regional Anesthesia and Analgesia Handbook. Washington, DC: Borden Institute; 2008. Chapter 8, supraclavicular block.", url: "https://dvcipm.usuhs.edu/sites/default/files/2025-04/chapt8.pdf" };
       var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, NOTE_THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. During this block the median lowest current was 0.60 mA with the tip outside a trunk and 0.30 mA inside it (ref 24); no source gives the current at a given distance.";
   function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: NOTE_THR, responses: responses, sources: sources }; }
   P.supraclavicular.stim = {
     start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
     note: "Start current: sources differ. 0.9 mA, turned down once a twitch is found (Franco 2004); 1 to 1.5 mA (Khurana 2020); 0.5 mA at 0.1 ms and 2 Hz beside ultrasound, as a warning that the tip was too close rather than a twitch to accept (ref 11). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz. The kind of twitch matters as much as the current: a clear finger twitch at 0.9 mA, injected without turning down, was as good as one at 0.5 mA, all 59 blocks complete within 30 minutes (Franco 2004). A twitch at 0.2 mA or less was never seen with the tip outside a trunk; between 0.2 and 0.5 mA it did not rule out a tip inside (ref 24). No twitch does not prove distance (ref 25).",
-    sources: ["ref:11", "ref:24", "ref:25", FRANCO, ASRAN, NEAL, RIEG],
-    other: [],
+    sources: ["ref:11", "ref:24", "ref:25", FRANCO, ASRAN, NEAL, RIEG, MIL],
+    other: [
+  { movement: "Local twitch of the pectoral muscles", muscles: "pectoralis major, pectoralis minor", nerve: "lateral and medial pectoral nerves", roots: "C5 to T1", acceptable: false,
+    action: "withdraw and redirect backwards, towards the plexus, with the first rib and the pleura in view: the tip is in front of the plexus",
+    note: "Contraction of pectoralis means that the needle is in front of the plexus (Buckenmaier 2008)." },
+  { movement: "Movement of the scapula", muscles: "levator scapulae, the rhomboids or serratus anterior", nerve: "dorsal scapular or long thoracic nerve", roots: "C5 (C4); C5, C6, C7", acceptable: false,
+    action: "withdraw and redirect forwards, towards the plexus: the tip is behind the plexus",
+    note: "Scapular movement means that the needle is behind the plexus (Buckenmaier 2008)." },
+  { movement: "Local twitch of a neck muscle", muscles: "omohyoid, sternocleidomastoid or a scalene muscle", nerve: "the muscle itself is stimulated; sternocleidomastoid also through the accessory nerve (cranial nerve XI)", roots: "", acceptable: false,
+    action: "do not inject: the tip is in or against the muscle, not beside the plexus. Find the tip on ultrasound and redirect towards the plexus, with the first rib and the pleura in view",
+    note: "The twitch stays in the neck. A plexus response moves the shoulder, arm, forearm or hand." }
+ ],
     ut: rec([
       { movement: "Shoulder abduction and elbow flexion", muscles: "deltoid, biceps, brachialis", nerve: "axillary and musculocutaneous nerves", roots: "C5, C6", acceptable: true, move: "elbowflex", sketch: "elbowflex",
-        note: "A deltoid response marks the superior trunk (Neal 2009). At the supraclavicular site the strongest movement was at the elbow in 62% and in the fingers in 31% (Riegler 1992). For forearm and hand surgery a response in the hand is preferred: hand contraction from the middle trunk went with higher success (Neal 2009), and the ulnar side is the part most often spared, the reason for the corner pocket and intertruncal injections (ref 11)." }
-    ], [NEAL, RIEG, FRANCO, "ref:11", ROOTS]),
+        note: "A deltoid response marks the superior trunk (Neal 2009). At the supraclavicular site the strongest movement was at the elbow in 62% and in the fingers in 31% (Riegler 1992). With the landmark technique, a biceps twitch usually means that the needle is too far lateral (Buckenmaier 2008). For forearm and hand surgery a response in the hand is preferred: hand contraction from the middle trunk went with higher success (Neal 2009), and the ulnar side is the part most often spared, the reason for the corner pocket and intertruncal injections (ref 11)." }
+    ], [NEAL, RIEG, FRANCO, MIL, "ref:11", ROOTS]),
     mt: rec([
       { movement: "Elbow and wrist extension", muscles: "triceps, extensor carpi radialis longus and brevis", nerve: "radial nerve", roots: "C6, C7, C8", acceptable: true, move: "elbowext", sketch: "elbowext",
         note: "Hand contraction or paraesthesia from the middle trunk at supraclavicular block went with higher success for hand surgery (Neal 2009). A clear finger twitch, flexion or extension, was the end point in the stimulator trial (Franco 2004)." },

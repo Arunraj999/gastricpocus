@@ -58,6 +58,7 @@
   var FRANCO = { short: "Franco 2004", cite: "Franco CD, Domashevich V, Voronov G, Rafizad AB, Jelev TJ. The supraclavicular block with a nerve stimulator: to decrease or not to decrease, that is the question. Anesth Analg 2004; 98: 1167-71.", url: "https://doi.org/10.1213/01.ANE.0000105868.84160.09" };
   var KAPRAL = { short: "Kapral 2008", cite: "Kapral S, Greher M, Huber G, et al. Ultrasonographic guidance improves the success rate of interscalene brachial plexus blockade. Reg Anesth Pain Med 2008; 33: 253-8.", url: "https://doi.org/10.1016/j.rapm.2007.10.011" };
   var ASRAN = { short: "Khurana 2020 (ASRA News)", cite: "Khurana J, Ip VHY, Sondekoppam Vijayashankar R, Tsui B. Nerve stimulator in regional anesthesia: is it out of vogue? ASRA News, 1 November 2020.", url: "https://asra.com/guidelines-articles/how-i-do-it/asra-news/2020/11/01/nerve-stimulator-in-regional-anesthesia-is-it-out-of-vogue" };
+var MIL = { short: "Buckenmaier 2008", cite: "Buckenmaier C, Bleckner L. Military Advanced Regional Anesthesia and Analgesia Handbook. Washington, DC: Borden Institute; 2008. Chapter 7, interscalene block.", url: "https://dvcipm.usuhs.edu/sites/default/files/2025-04/chapt7.pdf" };
 var CHEC = { short: "Checcucci 2008", cite: "Checcucci G, Allegra A, Bigazzi P, Gianesello L, Ceruso M, Gritti G. A new technique for regional anesthesia for arthroscopic shoulder surgery based on a suprascapular nerve block and an axillary nerve block: an evaluation of the first results. Arthroscopy 2008; 24: 689-96.", url: "https://doi.org/10.1016/j.arthro.2008.01.019" };
     var ISN = { short: "ISNCSCI key muscles (ASIA)", cite: "American Spinal Injury Association. International Standards for Neurological Classification of Spinal Cord Injury (ISNCSCI) worksheet, key muscles: C5 elbow flexors, C6 wrist extensors, C7 elbow extensors, C8 finger flexors (distal phalanx of the middle finger), T1 small finger abductors. The same standard as the page's ASIA reference, which is listed under its key sensory points.", url: "https://asia-spinalinjury.org/international-standards-neurological-classification-sci-isncsci-worksheet/" };
   var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, NOTE_THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance; no source gives a measured current for this response at the superior trunk.";
@@ -65,8 +66,15 @@ var CHEC = { short: "Checcucci 2008", cite: "Checcucci G, Allegra A, Bigazzi P, 
   P.superiortrunk.stim = {
     start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
     note: "None of this page's sources sets a current for this block: the one trial that added a stimulator used the same sequence as for its interscalene blocks and looked for a biceps or deltoid twitch (ref 3). Start current: sources differ. 1 to 1.5 mA (Khurana 2020); 0.9 mA (Franco 2004); 0.5 mA throughout at 0.1 ms and 2 Hz in an interscalene trial (Kapral 2008). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz. Accept a twitch still present at 0.5 mA or less (Khurana 2020; Franco 2004) or at 0.5 to 0.8 mA (Neal 2009): the figures differ and the kind of twitch matters more than the current (Franco 2004). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 24). No twitch does not prove distance (ref 25).",
-    sources: ["ref:3", "ref:24", "ref:25", ASRAN, FRANCO, KAPRAL, NEAL],
-    other: [],
+    sources: ["ref:3", "ref:24", "ref:25", ASRAN, FRANCO, KAPRAL, NEAL, MIL],
+    other: [
+  { movement: "Shoulder shrug: scapular elevation", muscles: "trapezius", nerve: "accessory nerve (cranial nerve XI)", roots: "XI, with C3 and C4", acceptable: false,
+    action: "withdraw and redirect forwards, towards the superior trunk: the tip is behind the plexus",
+    note: "Described for the interscalene block, just above this level. A trapezius twitch means that the needle tip is too far back (Buckenmaier 2008). The accessory nerve is not part of the brachial plexus." },
+  { movement: "Local twitch of a neck muscle", muscles: "sternocleidomastoid, omohyoid or a scalene muscle", nerve: "the muscle itself is stimulated; sternocleidomastoid also through the accessory nerve (cranial nerve XI)", roots: "", acceptable: false,
+    action: "do not inject: the tip is in or against the muscle, not beside the plexus. Find the tip on ultrasound and redirect towards the superior trunk",
+    note: "The twitch stays in the neck. A plexus response moves the shoulder, arm, forearm or hand." }
+ ],
     st: rec([
       { movement: "Shoulder abduction", muscles: "deltoid, supraspinatus", nerve: "axillary and suprascapular nerves", roots: "C5, C6 (C4)", acceptable: true, move: "sabd", sketch: "sabd",
         note: "A deltoid response is the one named for the superior trunk (Neal 2009) and the trial on the page looked for a deltoid or biceps twitch (ref 3). At the interscalene level a deltoid response is a satisfactory end point (Silverstein 2000) and deltoid or triceps responses gave a better surgical block than a biceps response (Borgeat 2012)." },

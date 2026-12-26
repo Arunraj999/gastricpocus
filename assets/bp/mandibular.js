@@ -1,5 +1,5 @@
 /* NORA² block player: mandibular nerve block, lateral extraoral approach through the mandibular notch (id "mand_cs").
-   DRAFT awaiting clinical sign-off (6 December 2026). Original schematic section, not an ultrasound image.
+   Draft awaiting review. Original schematic section, not an ultrasound image.
 
    View: transverse (axial) section just below the zygomatic arch, through the mandibular notch. Top = lateral (skin),
    bottom = medial (deep); left = anterior, right = posterior. The needle goes in perpendicular to the skin between the
@@ -37,7 +37,7 @@
      6 Matys 2020, 7 Iwanaga 2019, 8 Takezawa 2018, 9 Espitalier 2012, 10 Prasad 2022, 11 Kampitak 2018, 12 Jain 2016, 13 Martinus 2024,
      14 Venkatraman 2021, 16 Liu 2025, 17 Kumita 2022, 45 Bigeleisen 2009, 46 Perlas 2006, 47 Gadsden 2014,
      48 Hadzic 2004, 49 Neal 2018, 51 Brenner 1998, 52 Rusu 2024 (36 Corumlu 2020 in the skin cites),
-     53 Piagkou 2025, 54 Espitalier 2011, 57 Kucukguven 2021, 63 NYSORA, 64 ropivacaine SmPC */
+     53 Piagkou 2025, 54 Espitalier 2011, 57 Kucukguven 2021, 64 ropivacaine SmPC */
   var REFS = { stim: 45, sens: 46, press: 47, dog: 48, last: 49, cons: 11, where: 11 };
 
   var SKIN = "M0 47H640";
@@ -126,7 +126,7 @@
     la: { "in": [380, 322, 44, 28], ex: [380, 322, 44, 28] },
     consensus: CONS, recLab: RECLAB,
     refs: REFS, pressNote: PRESS,
-    stimNote: "In the stimulator technique, contraction of the chewing muscles confirms that the mandibular nerve is near. One series started at 1.5 mA and reduced the current to 0.4 mA with the twitch still present; NYSORA advises the lowest current, around 0.5 mA. No study has measured thresholds for this nerve: the 0.2 mA check in this model comes from brachial plexus studies.",
+    stimNote: "In the stimulator technique, contraction of the chewing muscles confirms that the mandibular nerve is near. One series started at 1.5 mA and reduced the current to 0.4 mA with the twitch still present. No study has measured thresholds for this nerve: the 0.2 mA check in this model comes from brachial plexus studies.",
     avoidNote: "Aspirate before injecting: the maxillary artery and the pterygoid veins lie in the fossa.",
     wrongNote: "Note where this structure lies and keep the needle away from it.",
     inj: {

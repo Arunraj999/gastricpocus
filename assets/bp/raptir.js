@@ -65,13 +65,18 @@
   var BLOC05 = { short: "Bloc 2005", cite: "Bloc S, Garnier T, Komly B, et al. Efficiency of secondary posterior trunk single stimulation, low volume infraclavicular plexus block for upper limb surgery [in French]. Ann Fr Anesth Reanim 2005; 24: 1329-33.", url: "https://doi.org/10.1016/j.annfar.2005.06.015" };
   var LECAM = { short: "Lecamwasam 2006", cite: "Lecamwasam H, Mayfield J, Rosow L, Chang Y, Carter C, Rosow C. Stimulation of the posterior cord predicts successful infraclavicular block. Anesth Analg 2006; 102: 1564-8.", url: "https://doi.org/10.1213/01.ane.0000205750.58424.b2" };
   var ASRAN = { short: "Khurana 2020 (ASRA News)", cite: "Khurana J, Ip VHY, Sondekoppam Vijayashankar R, Tsui B. Nerve stimulator in regional anesthesia: is it out of vogue? ASRA News, 1 November 2020.", url: "https://asra.com/guidelines-articles/how-i-do-it/asra-news/2020/11/01/nerve-stimulator-in-regional-anesthesia-is-it-out-of-vogue" };
+var BORG01 = { short: "Borgeat 2001", cite: "Borgeat A, Ekatodramis G, Dumont C. An evaluation of the infraclavicular block via a modified approach of the Raj technique. Anesth Analg 2001; 93: 436-41.", url: "https://doi.org/10.1097/00000539-200108000-00040" };
       var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, NOTE_THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. No study has measured stimulation thresholds at the cords; the 0.2 mA warning was measured at the trunks (ref 24).";
   function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: NOTE_THR, responses: responses, sources: sources }; }
   P.raptir.stim = {
     start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
     note: "None of this page's sources describes a stimulator end point for the retroclavicular approach; the trial in reference 8 used ultrasound only. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz (1 to 1.5 mA is usual when searching for a nerve, Khurana 2020). The cords reached are those of the classical infraclavicular block, so its evidence is used: a posterior cord response predicted success, failure 5.8% against 28.3% after the lateral cord and 15.4% after the medial cord; stimulating more than one cord also predicted success (Lecamwasam 2006). Injection after a radial-type response at 0.3 to 0.6 mA succeeded in 92% (Bloc 2005); success 90% after a radial-type, 74% median-type and 68% ulnar-type response (Bloc 2006). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 24).",
-    sources: ["ref:8", "ref:24", LECAM, BLOC06, BLOC05, NEAL, ASRAN],
-    other: [],
+    sources: ["ref:8", "ref:24", LECAM, BLOC06, BLOC05, NEAL, ASRAN, BORG01],
+    other: [
+  { movement: "Local twitch of the pectoral muscles", muscles: "pectoralis major, pectoralis minor", nerve: "the lateral and medial pectoral nerves, or the muscle itself", roots: "C5 to T1 (pectoral nerves)", acceptable: false,
+    action: "do not inject: the tip is not beside the cords. Find it on ultrasound, withdraw and realign the needle under the clavicle, towards the cords",
+    note: "In this approach the needle passes behind the clavicle and not through the pectoral muscles, so this twitch means that the needle has drifted forwards or that a pectoral nerve is being stimulated. The infraclavicular block succeeded in 97% after a response in the wrist or fingers and in 44% after a triceps or biceps response (Borgeat 2001)." }
+ ],
     lc: rec([
       { movement: "Elbow flexion", muscles: "biceps, brachialis, coracobrachialis", nerve: "musculocutaneous nerve, from the lateral cord", roots: "C5, C6, C7", acceptable: false, move: "elbowflex", sketch: "elbowflex",
         action: "redirect towards the posterior cord, behind the artery, and seek wrist and finger extension before injecting",

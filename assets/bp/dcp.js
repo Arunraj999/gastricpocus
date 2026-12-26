@@ -107,7 +107,7 @@
       s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (on ? 8 : 6) + '" fill="' + (on ? NER : "#0B1020") + '" stroke="' + NER + '" stroke-width="2"' + (on ? ' data-k="' + root + '"' : "") + "/>";
       s += tx(p[0] - 14, p[1] + 5, "C" + q[0] + " · " + q[1], { a: "end", f: 15, c: on ? NER : LAB, b: on }); });
     s += (P2[L] ? '<g class="spread"><circle cx="' + P2[L][0] + '" cy="' + P2[L][1] + '" r="18" fill="#1FC8B4" opacity=".55"/></g>' : "") + "</g>";
-    s += tx(8, 18, "Side view · right side, face to the right", o) + tx(8, 34, "Distances below the mastoid tip (NYSORA)", o);
+    s += tx(8, 18, "Side view · right side, face to the right", o) + tx(8, 34, "Approx. distances below the mastoid tip", o);
     s += tx(8, 176, "Mastoid process", o) + lq(130, 172, 212, 166);
     s += tx(8, 290, "Transverse process", o) + tx(8, 306, "line, mastoid to C6", o) + lq(160, 298, 292, 264);
     s += tx(505, 270, "Cricoid", o) + lq(503, 266, 462, 290);

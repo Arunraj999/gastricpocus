@@ -3,7 +3,7 @@
    digital_transthecal  single palmar injection into the flexor tendon sheath
    digital_sc           single palmar subcutaneous injection over the sheath
    New block ids: each entry is registered whole by reg() in blockplayer.js. Reference numbers are those on digital-block.html.
-   Draft awaiting clinical sign-off (6 December 2026).
+   Draft awaiting review.
 
    Field of view, mm = 0.055 mm per pixel: 35 mm wide and 19 mm deep.
    The brief suggested 0.03–0.04 mm per pixel. At that scale the frame is only 10–14 mm deep. A cross-section of the base of
@@ -252,10 +252,10 @@
    response is sought, so each carries a block-level record with none: true (stim-format.md section 3); the engine then shows "No motor response
    is sought for this block", the compartment the needle enters and the muscles affected, and disables the stimulator. The wording repeats the
    page's "Needle path and nerve stimulator" section of digital-block.html and the registry's stimNote; the page's reference 2 (Borbón 2022
-   meta-analysis) is cited for the trials, none of which used a stimulator. Draft awaiting clinical sign-off by Dr Arun Mohanraj. */
+   meta-analysis) is cited for the trials, none of which used a stimulator. Draft awaiting review. */
 (function () {
   var P = (window.NORA_BP = window.NORA_BP || {});
-  var NOTE = "Digital blocks are landmark techniques and a nerve stimulator is not used: the proper palmar and dorsal digital nerves are sensory, so there is no twitch to seek, and none of the trials read for the page used one (page text; ref 2). The finger has no muscle bellies: a twitch from the flexor or extensor tendons is not possible, and the muscles that move the finger lie in the forearm and hand, outside the scene.";
+  var NOTE = "Digital blocks are landmark techniques and a nerve stimulator is not used: the proper palmar and dorsal digital nerves are sensory, so there is no twitch to seek, and none of the trials cited on this page used one (ref 2). The finger has no muscle bellies: a twitch from the flexor or extensor tendons is not possible, and the muscles that move the finger lie in the forearm and hand, outside the scene.";
   var SRC = ["ref:2", "Roots: the digital nerves carry C6 to C8 fibres through the median, ulnar and radial nerves (standard anatomy, Gray's Anatomy)"];
   if (P.digital_web) P.digital_web.stim = { none: true, compartment: "the subcutaneous tissue at the side of the finger, beside the palmar digital nerve at the side of the flexor sheath", muscles_affected: [], note: NOTE, sources: SRC };
   if (P.digital_sc) P.digital_sc.stim = { none: true, compartment: "the palmar subcutaneous fat over the flexor sheath, in the midline at the base of the finger", muscles_affected: [], note: NOTE, sources: SRC };

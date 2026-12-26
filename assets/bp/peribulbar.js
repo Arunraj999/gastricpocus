@@ -37,7 +37,7 @@
      10 Katsev 1989, 11 Birch 1995, 12 Liu 1992, 13 Hamilton 1992, 14 Nicoll 1987, 15 Duker 1991, 38 Bergen 1982,
      39 Feibel 1993, 40 Pushker 2001, 46 Riad 2009, 47 Scott 1995, 48 Martin 1986, 49 Kimbrough 1987, 50 Chua 2021,
      51 RCoA/RCOphth 2012, 52 Radunovic 2019, 53 Acar 2019, 54 Karim 2004, 55 Izci 2006, 56 Natori 1995, 57 Lieber 2020,
-     58 Pan 2011, 59 NYSORA (secondary source) */
+     58 Pan 2011 */
 
   var GLOBE = "M357 74.1A115 115 0 1 1 243 74.1A78 78 0 0 1 357 74.1Z", SCLERA = "M357 74.1A115 115 0 1 1 243 74.1";
   var SKIN = "M0 47H238C242 40 244 32 248 30H352C356 32 358 40 360 47H640";

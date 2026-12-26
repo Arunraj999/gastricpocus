@@ -35,7 +35,7 @@
      1 Fell 2025, 2 Captier 2009, 3 Marston 2018, 4 Prigge 2014, 5 Pusnik 2026, 6 Peters 2024, 7 Suleiman 2026 (MRI),
      8 Mireault 2021, 9 Echaniz 2020, 10 Jerman 2026, 11 Sola 2012, 29 Nader 2013, 32 Radder 2018, 35 Yang 2014, 36 Hu 2007,
      37 Gadsden 2014, 38 Hadzic 2004, 39 Neal 2018, 40 Piagkou 2025, 43 Tashi 2016, 44 Iwanaga 2018,
-     46 APA 2012, 47 Suresh 2018, 48 Vittinghoff 2018, 49 RA-UK Plan A Paeds, 50 ASRA News 2026, 51 NYSORA, 52 ropivacaine SmPC */
+     46 APA 2012, 47 Suresh 2018, 48 Vittinghoff 2018, 49 RA-UK Plan A Paeds, 50 ASRA News 2026, 52 ropivacaine SmPC */
   var REFS = { press: 37, dog: 38, last: 39, cons: 1, where: 10 };
 
   var SKIN = "M0 47H640";
