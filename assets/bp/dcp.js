@@ -93,7 +93,7 @@
   function Q(x, y) { return [Math.round(0.86 * x + 82), Math.round(0.86 * y + 40)]; }
   function lq(x0, y0, x, y) { var q = Q(x, y); return ld(x0, y0, q[0], q[1]); }
   function side(L) {
-    var root = L === 4 ? "c4" : L === 3 ? "c3" : "c2", P2 = { 2: [240, 205], 3: [263, 234], 4: [287, 263] }, o = { f: 13 }, g = { a: "middle", f: 15 }, s = '<g transform="matrix(.86 0 0 .86 82 40)">';
+    var root = L === 4 ? "c4" : L === 3 ? "c3" : "c2", P2 = { 2: [235, 199], 3: [253, 220], 4: [270, 241] }, o = { f: 13 }, g = { a: "middle", f: 15 }, s = '<g transform="matrix(.86 0 0 .86 82 40)">';
     s += '<path d="M120 300C126 240 130 170 150 120C170 70 220 40 290 36C360 32 420 60 440 110C452 140 470 158 480 176C486 188 476 196 464 196C468 212 462 222 448 226C450 250 456 280 458 312C460 340 456 364 452 384H150C138 360 120 330 120 300Z" fill="#151B2C" stroke="#C99A86" stroke-width="3"/>';
     s += '<ellipse cx="232" cy="118" rx="16" ry="26" fill="#2A2F40" stroke="#C99A86"/>' + tx(232, 84, "Ear", g);
     s += '<path d="M252 146C258 170 260 190 266 206C320 214 390 220 446 224" fill="none" stroke="' + BONE + '" stroke-width="4" opacity=".75"/>' + tx(360, 208, "Mandible", g);
@@ -103,9 +103,9 @@
     s += '<path d="M206 156L362 380" stroke="#E7B6BE" stroke-width="1.5" stroke-dasharray="5 3" fill="none"/>';
     s += '<ellipse cx="452" cy="290" rx="9" ry="6" fill="none" stroke="' + BONE + '" stroke-width="3"/>';
     s += '<path d="M218 178L312 292" stroke="#9FD3FF" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/><circle cx="312" cy="292" r="7" fill="' + BONE + '"/>';
-    [[2, "2 cm"], [3, "4 cm"], [4, "6 cm"]].forEach(function (q) { var p = P2[q[0]], on = q[0] === L;
+    [[2, "1.5 cm"], [3, "3 cm"], [4, "4.5 cm"]].forEach(function (q) { var p = P2[q[0]], on = q[0] === L;
       s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (on ? 8 : 6) + '" fill="' + (on ? NER : "#0B1020") + '" stroke="' + NER + '" stroke-width="2"' + (on ? ' data-k="' + root + '"' : "") + "/>";
-      s += tx(p[0] - 14, p[1] + 5, "C" + q[0] + " · " + q[1], { a: "end", f: 15, c: on ? NER : LAB, b: on }); });
+      s += tx(p[0] - 12, p[1] + 5, "C" + q[0] + " " + q[1], { a: "end", f: 15, c: on ? NER : LAB, b: on }); });
     s += (P2[L] ? '<g class="spread"><circle cx="' + P2[L][0] + '" cy="' + P2[L][1] + '" r="18" fill="#1FC8B4" opacity=".55"/></g>' : "") + "</g>";
     s += tx(8, 18, "Side view · right side, face to the right", o) + tx(8, 34, "Approx. distances below the mastoid tip", o);
     s += tx(8, 176, "Mastoid process", o) + lq(130, 172, 212, 166);
