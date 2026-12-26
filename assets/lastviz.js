@@ -37,7 +37,7 @@ const citer = refs => (...keys) => [...new Set(keys.flatMap(k => (refs && refs[k
 /* two clocks, each with its own zero: minutes after the injection (0 to 60), and minutes after the first features of toxicity (0 to 360) */
 export const CLOCKS = { inj: { max: 60, zero: 'The injection', ticks: [[0, 'injection'], [30, '30 min'], [60, '60 min']] }, ev: { max: 360, zero: 'The first features', ticks: [[0, '0'], [120, '2 h'], [360, '6 h']] } };
 export const fmtMin = m => { m = Math.round(m); if (m < 60) return `${m} minute${m === 1 ? '' : 's'}`; const h = Math.floor(m / 60), r = m % 60; return `${h} hour${h === 1 ? '' : 's'}${r ? ` ${r} minute${r === 1 ? '' : 's'}` : ''}`; };
-export const STEPS = ['Stop all local anaesthetic, pumps included, and call for help.', 'Secure the airway and give 100% oxygen.', 'Cardiac arrest: give 20% lipid emulsion. No arrest: consider it early.', 'Afterwards: observe and report.'];
+export const STEPS = ['Stop all local anaesthetic, pumps included, and call for help.', 'Secure the airway and give 100% oxygen.', 'Cardiac arrest: give 20% lipid emulsion. No arrest: consider it.', 'Afterwards: observe and report.'];
 
 export function mountLastViz(host, opts = {}) {
   if (!document.getElementById('lv-css')) { const s = document.createElement('style'); s.id = 'lv-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -60,7 +60,7 @@ ${[['inj', 'After the injection', 'lv-t1', 'Time after the injection', [['gold',
 <h4 style="margin:18px 0 4px;font-size:.98rem;color:#fff">Aspirate, then inject slowly</h4><div class="lv-pulse" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i${i % 3 === 0 ? ` class="a" style="animation-delay:${i / 3 * 1.5}s"` : ''}></i>`).join('')}</div>
 <p class="lv-note">Small aliquots, with a pause of 30 to 45 seconds between them.${c('review')} Monitoring continues for at least 30 minutes after the injection.${c('review')} The moving bars show the rhythm only. They are not to time scale.</p></div></div></div>
 <div class="lv-pane" role="tabpanel" tabindex="0" id="lv-p-first" aria-labelledby="lv-t-first" hidden><p class="lv-key">A memory game. <b>Put this page's immediate steps in the order the page lists them.</b></p><div class="lv-cards"></div><p class="lv-say" aria-live="polite"></p>
-<p class="lv-note">The order and wording follow the steps on this page.${c('review')} This is a memory aid for the page, not a protocol. Seizures, the circulation, cardiac arrest, drug doses and what to avoid are in the text of this page and in your hospital guideline.</p><button type="button" class="lv-again" style="margin-top:10px">Shuffle and try again</button></div></div>`;
+<p class="lv-note">The order and wording follow the steps on this page.${c('handbook')} This is a memory aid for the page, not a protocol. Seizures, the circulation, cardiac arrest, drug doses and what to avoid are in the text of this page and in your hospital guideline.</p><button type="button" class="lv-again" style="margin-top:10px">Shuffle and try again</button></div></div>`;
   const el = host.firstElementChild, tabs = [...el.querySelectorAll('[role=tab]')], calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* --- strips --- */
   const FILL = { cns: [68, 77], aty: [40, 40], cvs: [20, 20] };
