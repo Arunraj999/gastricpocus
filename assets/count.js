@@ -1,4 +1,4 @@
-/* What your numbers can tell you: zero-event slider, range tool, chart guesses. Nothing is stored or sent. */
+/* Interpreting outcome data: zero-event slider, range tool, chart answers. Nothing is stored or sent. */
 (function(){
   'use strict';
   var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
@@ -19,11 +19,11 @@
     var r=function(){var N=+n.value;k.max=N;if(+k.value>N)k.value=N;var K=+k.value,w=wilson(K,N);
       $('#ct-nv').textContent=N;$('#ct-kv').textContent=K;$('#ct-p').textContent=pc(K/N);$('#ct-lo').textContent=pc(w[0]);$('#ct-hi').textContent=pc(w[1]);
       var b=$('#ct-band');b.style.left=(w[0]*100)+'%';b.style.width=((w[1]-w[0])*100)+'%';$('#ct-dot').style.left=(K/N*100)+'%';
-      var q=w[1]-w[0];$('#ct-say').textContent=q>0.3?'Far too few blocks to say much.':q>0.08?'A first impression, not a league table.':'Now the number starts to mean something.';};
+      var q=w[1]-w[0];$('#ct-say').textContent=q>0.3?'The confidence interval is wide, so the estimate is imprecise.':q>0.08?'Do not use this estimate to rank departments.':'The confidence interval spans no more than eight percentage points.';};
     n.addEventListener('input',r);k.addEventListener('input',r);r();
   }
   $$('.ct-g').forEach(function(g){var a=g.getAttribute('data-a'),out=$('.ct-a',g);out.hidden=true;$('.gh-b',g).hidden=false;
     $$('.gh-b button',g).forEach(function(b){b.addEventListener('click',function(){
       $$('.gh-b button',g).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-      $('.ct-v',g).textContent=b.getAttribute('data-v')===a?'Yes. ':'Look again. ';out.hidden=false;g.classList.add('done');});});});
+      $('.ct-v',g).textContent=b.getAttribute('data-v')===a?'Correct. ':'Incorrect. ';out.hidden=false;g.classList.add('done');});});});
 })();

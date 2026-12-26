@@ -15,7 +15,7 @@
         var v = c.getAttribute("data-v"), agree = b.getAttribute("data-a") === "1";
         if (v === "h" || agree === (v === "t")) same++;
         score.hidden = false;
-        score.textContent = done < cards.length ? done + " of " + cards.length + " opened" : "All twelve opened. You and the evidence agreed on " + same + ".";
+        score.textContent = done < cards.length ? done + " of " + cards.length + " statements opened" : "You have opened all twelve statements. Your responses matched the assessments for " + same + " of them.";
       });
     });
   });

@@ -23,30 +23,30 @@
 <body data-page="basics">
 <div id="site-header"></div>
 <main>
-<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / <a href="ultrasound-physics.html">Basics</a> / Local anaesthetic pharmacokinetics</p><h1>Local anaesthetic pharmacokinetics</h1><p class="lede">What the body does to a local anaesthetic after you inject it: how it reaches the blood, where it goes, and how it is cleared. Core ideas first, then the detail for EDRA.</p>
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / <a href="ultrasound-physics.html">Basics</a> / Local anaesthetic pharmacokinetics</p><h1>Local anaesthetic pharmacokinetics</h1><p class="lede">This page describes the absorption, distribution and clearance of local anaesthetics after injection. The introductory chapters are followed by an advanced section at EDRA level.</p>
 <p class="langnote" style="border-radius:12px;text-align:left;padding:10px 14px;margin:10px 0 0"><b>Draft awaiting review.</b></p></div></div>
 
 <section style="padding-top:40px"><div class="wrap">
 <div class="head"><p class="eyebrow"><span class="dot"></span>Basics · Pharmacology</p><h2>Learning objectives</h2></div>
 <div class="grid g3">
-<div class="tile"><span class="n">Core</span><h3>Speak the language</h3><p>Define concentration, Cmax, Tmax, AUC, clearance, volume of distribution and half-life, and read a concentration–time curve.</p></div>
-<div class="tile"><span class="n">Core</span><h3>Explain the journey</h3><p>Explain why the injection site, the drug and adrenaline change uptake, and why free drug matters more than total drug.</p></div>
-<div class="tile"><span class="n">Core</span><h3>Know who is different</h3><p>Name the patients and techniques that change exposure: neonates, pregnancy, organ failure, catheters and high-volume plane blocks.</p></div>
-<div class="tile"><span class="n">Advanced</span><h3>Read a PK paper</h3><p>Judge a plasma concentration study by its assay (total or free), sampling (arterial or venous, timing) and population.</p></div>
-<div class="tile"><span class="n">Advanced</span><h3>Think in models</h3><p>Explain compartment models, apparent parameters, context-sensitive behaviour and the post-operative rise in alpha-1 acid glycoprotein.</p></div>
-<div class="tile"><span class="n">Advanced</span><h3>Link to safety</h3><p>Explain why a measured plasma level is not a safety line, and why toxicity is a clinical judgement. See <a href="last.html">LAST</a>.</p></div>
+<div class="tile"><span class="n">Core</span><h3>Terms and units</h3><p>Define concentration, Cmax, Tmax, AUC, clearance, volume of distribution and half-life, and read a concentration–time curve.</p></div>
+<div class="tile"><span class="n">Core</span><h3>Absorption and free drug</h3><p>Explain why the injection site, the drug and adrenaline change uptake, and why free drug matters more than total drug.</p></div>
+<div class="tile"><span class="n">Core</span><h3>Patient- and technique-related factors</h3><p>Name the patients and techniques that change exposure: neonates, pregnancy, organ failure, catheters and high-volume plane blocks.</p></div>
+<div class="tile"><span class="n">Advanced</span><h3>Appraisal of a pharmacokinetic study</h3><p>Judge a plasma concentration study by its assay (total or free), sampling (arterial or venous, timing) and population.</p></div>
+<div class="tile"><span class="n">Advanced</span><h3>Pharmacokinetic models</h3><p>Explain compartment models, apparent parameters, context-sensitive behaviour and the post-operative rise in alpha-1 acid glycoprotein.</p></div>
+<div class="tile"><span class="n">Advanced</span><h3>Plasma concentration and toxicity</h3><p>Explain why a measured plasma level does not define safety, and why toxicity is a clinical judgement. See <a href="last.html">Managing local anaesthetic toxicity</a>.</p></div>
 </div>
-<p class="note" style="margin-top:14px">This page teaches principles. It gives no clinical dosing recommendations (study doses appear only as evidence) and no "safe" plasma levels. For doses use the <a href="dose.html">dose calculator</a> and the block pages. Related pages: <a href="pharmacodynamics.html">pharmacodynamics</a>, <a href="pharmacology-lab.html">pharmacology lab</a>, <a href="last.html">local anaesthetic systemic toxicity</a>.</p>
+<p class="note" style="margin-top:14px">This page teaches principles. It gives no clinical dosing recommendations (study doses appear only as evidence) and no "safe" plasma levels. For doses use the <a href="dose.html">dose calculator</a> and the block pages. Related pages: <a href="pharmacodynamics.html">pharmacodynamics</a>, <a href="pharmacology-lab.html">pharmacology lab</a>, <a href="last.html">managing local anaesthetic toxicity</a>.</p>
 </div></section>
 
-<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Part 1</p><h2>Core: the eight chapters</h2><p class="lede">Introductory level. Read these first.</p></div></div></section>
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Part 1</p><h2>Core chapters</h2><p class="lede">Read these introductory chapters first.</p></div></div></section>
 
 <section><div class="wrap doc" style="grid-template-columns:1fr"><article>
 
 <section id="ch1"><h2>1. Concepts and units</h2>
 <p>Pharmacokinetics (PK) describes the time course of a drug in the body. For a nerve block the drug starts outside the circulation, so the plasma curve first rises as drug is absorbed, then falls as it is distributed and cleared.<a class="cite" href="#ref-16">16</a><a class="cite" href="#ref-3">3</a></p>
 <div id="la-pk" style="margin:18px 0 22px"><p class="note">A moving concentration&ndash;time curve loads here. It shows the peak (Cmax), the time to peak (Tmax) and the area under the curve, and lets you change uptake and clearance.</p></div>
-<script type="module">import { mountPkCurve } from './assets/lacharts.js?v=1';
+<script type="module">import { mountPkCurve } from './assets/lacharts.js?v=2';
 mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 3], peak: 4, units: 16, free: [4, 5, 8], adr: 12, adrvar: [8, 9], half: [16, 25], model: [16, 26], factors: [3, 1] } });</script>
 
 <ul>
@@ -60,8 +60,8 @@ mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 
 </section>
 
 <section id="ch2"><h2>2. Absorption and vascularity</h2>
-<p>Absorption sets the peak. Cmax and Tmax depend on the blood supply at the injection site and the mass of drug deposited.<a class="cite" href="#ref-4">4</a> Other factors are the drug's physicochemical and vasoactive properties, tissue binding at the site, the rate of injection and whether adrenaline is added.<a class="cite" href="#ref-3">3</a><a class="cite" href="#ref-1">1</a></p>
-<p><b>Site.</b> One teaching review lists peak plasma concentration after a single dose in this order: intrapleural, intercostal, lumbar epidural, brachial plexus, subcutaneous, sciatic, femoral.<a class="cite" href="#ref-1">1</a> Treat this ranking with care. It comes from older single-dose studies, the same review elsewhere calls subcutaneous infiltration the least absorbed, and it does not include modern fascial plane blocks.<a class="cite" href="#ref-1">1</a> The wider point stands: maximum doses that ignore the site of injection are not evidence based.<a class="cite" href="#ref-2">2</a></p>
+<p>Absorption influences the peak plasma concentration. Cmax and Tmax depend on the blood supply at the injection site and the mass of drug deposited.<a class="cite" href="#ref-4">4</a> Other factors are the drug's physicochemical and vasoactive properties, tissue binding at the site, the rate of injection and whether adrenaline is added.<a class="cite" href="#ref-3">3</a><a class="cite" href="#ref-1">1</a></p>
+<p><b>Site.</b> One teaching review lists peak plasma concentration after a single dose in this order: intrapleural, intercostal, lumbar epidural, brachial plexus, subcutaneous, sciatic, femoral.<a class="cite" href="#ref-1">1</a> Treat this ranking with care. It comes from older single-dose studies, the same review elsewhere calls subcutaneous infiltration the least absorbed, and it does not include modern fascial plane blocks.<a class="cite" href="#ref-1">1</a> Maximum doses that ignore the injection site are not evidence based.<a class="cite" href="#ref-2">2</a></p>
 <p><b>Fascial planes.</b> Plane blocks put large volumes onto muscle, which has a rich blood supply.<a class="cite" href="#ref-4">4</a> They can produce transient plasma levels similar to those of an intravenous lidocaine infusion.<a class="cite" href="#ref-6">6</a></p>
 <p><b>The drug.</b> Lidocaine is absorbed faster than bupivacaine. Ropivacaine and levobupivacaine constrict vessels at low concentrations and dilate them at clinical concentrations.<a class="cite" href="#ref-1">1</a></p>
 <p><b>Adrenaline</b> constricts local vessels and slows uptake.<a class="cite" href="#ref-1">1</a> After erector spinae plane (ESP) block, adding it halved the mean Cmax and slightly delayed Tmax.<a class="cite" href="#ref-12">12</a> The size of the effect varies by block; see chapter 8 and the advanced section.<a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-9">9</a></p>
@@ -71,7 +71,7 @@ mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 
 <section id="ch3"><h2>3. Distribution</h2>
 <p>Once in plasma, drug goes first to well-perfused organs: brain, heart, liver and lungs.<a class="cite" href="#ref-4">4</a> Lipid-soluble drugs have a larger volume of distribution.<a class="cite" href="#ref-1">1</a></p>
 <p><b>Protein binding.</b> Amide local anaesthetics bind mainly to alpha-1 acid glycoprotein (AAG) and less to albumin. Typical binding is about 95% for bupivacaine and levobupivacaine, 94% for ropivacaine, 70% for lidocaine and 55% for prilocaine.<a class="cite" href="#ref-1">1</a> Esters such as chloroprocaine bind so little that it is clinically unimportant.<a class="cite" href="#ref-4">4</a></p>
-<p><b>Free drug acts.</b> Only the unbound (free) drug crosses membranes, produces effects and toxicity, and is metabolised.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-5">5</a> Most clinical studies measure total drug. Total concentration can mislead when binding changes.<a class="cite" href="#ref-8">8</a></p>
+<p><b>Free drug.</b> Only the unbound (free) drug crosses membranes, produces effects and toxicity, and is metabolised.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-5">5</a> Most clinical studies measure total drug. Total concentration can mislead when binding changes.<a class="cite" href="#ref-8">8</a></p>
 <p><b>Acid–base.</b> Local anaesthetics are weak bases. Hypoxia, hypercarbia and acidaemia reduce protein binding.<a class="cite" href="#ref-1">1</a> Acidosis also traps the ionised form on the acidic side of a membrane. In the fetus this is called ion trapping.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-21">21</a></p>
 <p><b>Placenta.</b> Transfer depends on protein binding, pKa and maternal and fetal pH. The fetal to maternal ratio is about 0.3 for bupivacaine and 0.5 to 0.7 for lidocaine.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-22">22</a></p>
 </section>
@@ -80,7 +80,7 @@ mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 
 <ul>
 <li><b>Esters</b> are hydrolysed in plasma by plasma cholinesterase (pseudocholinesterase). Plasma half-life ranges from under a minute for chloroprocaine to about 8 minutes for tetracaine. Atypical cholinesterase prolongs it.<a class="cite" href="#ref-1">1</a></li>
 <li><b>Amides</b> are metabolised in the liver, much more slowly. They accumulate with liver dysfunction or reduced liver blood flow.<a class="cite" href="#ref-1">1</a></li>
-<li><b>Enzymes.</b> Hepatic cytochrome P450 enzymes do the work. Ropivacaine depends mainly on CYP1A2, with CYP3A4.<a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-8">8</a> Bupivacaine depends mainly on CYP3A4.<a class="cite" href="#ref-5">5</a> Lidocaine uses both CYP1A2 and CYP3A4.<a class="cite" href="#ref-23">23</a></li>
+<li><b>Enzymes.</b> Hepatic cytochrome P450 enzymes carry out this metabolism. Ropivacaine depends mainly on CYP1A2, with CYP3A4.<a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-8">8</a> Bupivacaine depends mainly on CYP3A4.<a class="cite" href="#ref-5">5</a> Lidocaine uses both CYP1A2 and CYP3A4.<a class="cite" href="#ref-23">23</a></li>
 <li><b>Liver blood flow.</b> Lidocaine has a high hepatic extraction ratio, so its clearance depends mostly on liver blood flow. Low cardiac output and critical illness therefore reduce it.<a class="cite" href="#ref-1">1</a></li>
 <li><b>Metabolites.</b> Lidocaine is N-deethylated to monoethylglycinexylidide (MEGX).<a class="cite" href="#ref-23">23</a> Prilocaine forms o-toluidine, which oxidises haemoglobin and can cause methaemoglobinaemia.<a class="cite" href="#ref-1">1</a></li>
 <li><b>Excretion.</b> Very little amide is excreted unchanged in urine; metabolites are excreted by the kidney and can accumulate in renal failure.<a class="cite" href="#ref-1">1</a></li>
@@ -109,12 +109,12 @@ mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 
 </section>
 
 <section id="ch7"><h2>7. Linking PK, PD and toxicity</h2>
-<p>Pharmacokinetics gives the concentration; pharmacodynamics gives the effect (see <a href="pharmacodynamics.html">pharmacodynamics</a>). Toxic effects follow the free concentration at the brain and heart, not the number on a lab report.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-5">5</a></p>
-<p>The same dose gives very different plasma levels in different people.<a class="cite" href="#ref-4">4</a> Many patients in plasma studies exceed a published threshold without symptoms, and a level below a threshold does not rule out toxicity.<a class="cite" href="#ref-7">7</a><a class="cite" href="#ref-9">9</a> Local anaesthetic systemic toxicity (LAST) is a clinical safety problem with drug, patient and technique risk factors. It is not a single plasma line.<a class="cite" href="#ref-4">4</a> Recognition and treatment are on the <a href="last.html">LAST page</a>.</p>
+<p>Pharmacokinetics gives the concentration; pharmacodynamics gives the effect (see <a href="pharmacodynamics.html">pharmacodynamics</a>). Toxic effects follow the free concentration at the brain and heart rather than the value on a laboratory report.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-5">5</a></p>
+<p>The same dose gives very different plasma levels in different people.<a class="cite" href="#ref-4">4</a> Many patients in plasma studies exceed a published threshold without symptoms, and a level below a threshold does not rule out toxicity.<a class="cite" href="#ref-7">7</a><a class="cite" href="#ref-9">9</a> Local anaesthetic systemic toxicity (LAST) is a clinical safety problem with drug, patient and technique risk factors. It is not defined by a single plasma concentration.<a class="cite" href="#ref-4">4</a> Recognition and treatment are described in <a href="last.html">Managing local anaesthetic toxicity</a>.</p>
 </section>
 
-<section id="ch8"><h2>8. Evidence comparison: the short version</h2>
-<p>Studies of plasma levels after plane blocks use different drugs, doses, populations, assays and sampling times. Four habits keep you honest:<a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-7">7</a></p>
+<section id="ch8"><h2>8. Comparison of plasma concentration studies</h2>
+<p>Studies of plasma levels after plane blocks use different drugs, doses, populations, assays and sampling times. When comparing these studies, check the following four points.<a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-7">7</a></p>
 <ul>
 <li>Check whether the assay measured <b>total</b> or <b>free</b> drug.</li>
 <li>Check whether blood was <b>arterial</b> or <b>venous</b>, and whether sampling started early enough to catch the peak.</li>
@@ -126,32 +126,32 @@ mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 
 
 </article></div></section>
 
-<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Part 2</p><h2>Advanced: EDRA level</h2><p class="lede">The same chapters in more depth. Read the core first.</p></div></div></section>
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Part 2</p><h2>Advanced: EDRA level</h2><p class="lede">Read the core section before these more detailed chapters.</p></div></div></section>
 
 <section><div class="wrap doc" style="grid-template-columns:1fr"><article>
 
-<section id="adv-models"><h2>A1. Apparent parameters and where they come from</h2>
+<section id="adv-models"><h2>A1. Apparent pharmacokinetic parameters</h2>
 <p>A population PK study after superficial serratus anterior plane block fitted 388 arterial samples from 41 adults.<a class="cite" href="#ref-16">16</a> The best fit was a two-compartment model with mixed absorption: about 27% zero-order and the rest first-order. The modelled absorption rate constant was higher with more dilute solutions (32.0, 19.4 and 14.4 per hour for 0.25%, 0.5% and 0.75%). The observed median Tmax was shorter with dilute drug at the same mg/kg, but the difference was not statistically significant (P = 0.245).<a class="cite" href="#ref-16">16</a></p>
 <p>Because bioavailability from the plane is unknown, clearance and volumes are reported as CL/F, Vc/F and Vp/F. The "/F" marks them as apparent values.<a class="cite" href="#ref-16">16</a> Simulated regimens from such models are predictions, not measurements; they hold only for patients like those studied.<a class="cite" href="#ref-16">16</a><a class="cite" href="#ref-13">13</a><a class="cite" href="#ref-26">26</a></p>
 </section>
 
-<section id="adv-csht"><h2>A2. Infusions: why half-life misleads</h2>
-<p>In multicompartment models the time for plasma concentration to halve after stopping an infusion depends on how long the infusion ran. This "context-sensitive half-time" can differ greatly from the elimination half-life.<a class="cite" href="#ref-25">25</a> The concept was built for intravenous anaesthetics, but the lesson applies to local anaesthetic infusions: the elimination half-life alone does not predict how levels behave during and after a long infusion.<a class="cite" href="#ref-25">25</a></p>
+<section id="adv-csht"><h2>A2. Half-life and context-sensitive half-time in infusions</h2>
+<p>In multicompartment models the time for plasma concentration to halve after stopping an infusion depends on how long the infusion ran. This "context-sensitive half-time" can differ greatly from the elimination half-life.<a class="cite" href="#ref-25">25</a> The concept was built for intravenous anaesthetics, but the principle applies to local anaesthetic infusions: the elimination half-life alone does not predict how levels behave during and after a long infusion.<a class="cite" href="#ref-25">25</a></p>
 <p>Clearance can also change with time. During a 24-hour epidural ropivacaine infusion, total clearance fell by an average of 21% in the last 12 hours.<a class="cite" href="#ref-18">18</a></p>
 </section>
 
-<section id="adv-aag"><h2>A3. The post-operative AAG rise: total up, free steady</h2>
+<section id="adv-aag"><h2>A3. Post-operative rise in AAG: effect on total and free drug</h2>
 <p>AAG is an acute phase protein, so its concentration rises after surgery.<a class="cite" href="#ref-5">5</a> More binding protein captures more drug. Total concentration rises while free concentration stays flat or falls.</p>
 <ul>
 <li>Adult epidural ropivacaine infusion for 24 hours: total levels rose steadily, unbound levels stayed stable, and the unbound fraction fell as AAG rose.<a class="cite" href="#ref-18">18</a></li>
 <li>Children aged 1 to 9 years, epidural ropivacaine for 24 to 72 hours: mean AAG rose from 13 to 25 µmol/L; total ropivacaine rose; unbound ropivacaine stayed stable (mean about 0.02 mg/L).<a class="cite" href="#ref-19">19</a></li>
 <li>Incisional wound infusion for 96 hours: AAG rose by a mean of 63% at 48 hours; total Cmax was high (4.5 mg/L, n = 5) while the maximum unbound level was low (0.07 mg/L).<a class="cite" href="#ref-17">17</a></li>
 </ul>
-<p>Two lessons follow. A high total level late in an infusion may reflect binding, not danger. And the protection depends on the AAG rise, which may be smaller in neonates, who start with less AAG.<a class="cite" href="#ref-5">5</a></p>
+<p>Late in an infusion, increased protein binding may raise the total drug concentration while the free concentration remains stable. Neonates have lower baseline AAG concentrations and may have a smaller rise in AAG.<a class="cite" href="#ref-5">5</a></p>
 </section>
 
-<section id="adv-free"><h2>A4. Total versus free in practice</h2>
-<p>After bilateral TAP block with ropivacaine in 28 women, the mean peak total venous level was 2.54 µg/mL but the mean peak unbound level was 0.14 µg/mL.<a class="cite" href="#ref-10">10</a> In volunteer infusions, central nervous system symptoms appeared at a mean free concentration about half as high for bupivacaine as for ropivacaine.<a class="cite" href="#ref-20">20</a> Published thresholds come from small volunteer studies with arterial or venous sampling; they are reference points for research, not safety lines for a patient.<a class="cite" href="#ref-20">20</a><a class="cite" href="#ref-8">8</a></p>
+<section id="adv-free"><h2>A4. Total and free concentrations in clinical studies</h2>
+<p>After bilateral TAP block with ropivacaine in 28 women, the mean peak total venous level was 2.54 µg/mL but the mean peak unbound level was 0.14 µg/mL.<a class="cite" href="#ref-10">10</a> In volunteer infusions, central nervous system symptoms appeared at a mean free concentration about half as high for bupivacaine as for ropivacaine.<a class="cite" href="#ref-20">20</a> Published thresholds come from small volunteer studies with arterial or venous sampling; they are reference points for research and do not define safety for a patient.<a class="cite" href="#ref-20">20</a><a class="cite" href="#ref-8">8</a></p>
 </section>
 
 <section id="adv-paed"><h2>A5. Neonates, infants and pregnancy in detail</h2>
@@ -163,7 +163,7 @@ mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 
 <p>Inhibiting CYP1A2 with fluvoxamine cut intravenous lidocaine clearance by 41% in nine volunteers; adding the CYP3A4 inhibitor erythromycin cut it by a further 21%.<a class="cite" href="#ref-24">24</a> In liver microsomes, CYP1A2 dominated lidocaine N-deethylation at therapeutic concentrations, and CYP3A4 became more important at high concentrations.<a class="cite" href="#ref-23">23</a> Fluvoxamine can also raise ropivacaine levels.<a class="cite" href="#ref-8">8</a></p>
 </section>
 
-<section id="adv-disagree"><h2>A7. Where the sources disagree</h2>
+<section id="adv-disagree"><h2>A7. Differences between sources</h2>
 <div class="tscroll"><table><thead><tr><th>Question</th><th>One view</th><th>Another view</th></tr></thead><tbody>
 <tr><td>Does adrenaline lower Cmax after plane blocks?</td><td>Yes: it reduced absorption across TAP and rectus sheath studies,<a class="cite" href="#ref-9">9</a> and halved Cmax after ESP block.<a class="cite" href="#ref-12">12</a></td><td>In TAP block it reliably delays Tmax but does not consistently lower Cmax.<a class="cite" href="#ref-8">8</a></td></tr>
 <tr><td>Do age, weight and pregnancy change blood levels after perineural injection?</td><td>Not closely related (1979 review).<a class="cite" href="#ref-3">3</a></td><td>End-stage pregnancy and old age increase uptake or reduce clearance enough to justify lower doses.<a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-4">4</a></td></tr>
@@ -194,18 +194,18 @@ mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 
 </article></div></section>
 
 <section><div class="wrap">
-<div class="head"><p class="eyebrow"><span class="dot"></span>Avoid these</p><h2>Common pitfalls</h2></div>
+<div class="head"><p class="eyebrow"><span class="dot"></span>Errors in interpreting pharmacokinetic data</p><h2>Common pitfalls</h2></div>
 <div class="grid g3">
-<div class="fact"><h3>Reading total as free</h3><p>Most studies measure total drug. Free drug drives toxicity and can change when binding changes.<a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-4">4</a></p></div>
-<div class="fact"><h3>Treating a threshold as a safe line</h3><p>Thresholds come from small volunteer studies. Patients cross them without symptoms, and a level below a threshold does not rule out LAST.<a class="cite" href="#ref-20">20</a><a class="cite" href="#ref-7">7</a></p></div>
-<div class="fact"><h3>Comparing across studies</h3><p>Different assays, sampling sites and times make cross-study Cmax rankings unreliable.<a class="cite" href="#ref-8">8</a></p></div>
+<div class="fact"><h3>Confusing total with free concentration</h3><p>Most studies measure total drug. Free drug drives toxicity and can change when binding changes.<a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-4">4</a></p></div>
+<div class="fact"><h3>Treating a threshold as a safe limit</h3><p>Thresholds come from small volunteer studies. Patients cross them without symptoms, and a level below a threshold does not rule out LAST.<a class="cite" href="#ref-20">20</a><a class="cite" href="#ref-7">7</a></p></div>
+<div class="fact"><h3>Comparing results without accounting for differences between studies</h3><p>Different assays, sampling sites and times make cross-study Cmax rankings unreliable.<a class="cite" href="#ref-8">8</a></p></div>
 <div class="fact"><h3>Stopping sampling too soon</h3><p>If the curve is still rising at the last sample, the true peak may have been missed.<a class="cite" href="#ref-28">28</a></p></div>
-<div class="fact"><h3>Trusting half-life for infusions</h3><p>Behaviour after an infusion depends on its duration, not only the half-life.<a class="cite" href="#ref-25">25</a></p></div>
-<div class="fact"><h3>Ignoring the second peak</h3><p>Slow-release formulations can peak again many hours later.<a class="cite" href="#ref-27">27</a></p></div>
+<div class="fact"><h3>Relying on elimination half-life alone during and after an infusion</h3><p>The time course of plasma concentration after an infusion depends on the duration of the infusion as well as the elimination half-life.<a class="cite" href="#ref-25">25</a></p></div>
+<div class="fact"><h3>Overlooking a second peak</h3><p>Slow-release formulations can peak again many hours later.<a class="cite" href="#ref-27">27</a></p></div>
 </div>
 </div></section>
 
-<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Test yourself</p><h2>Single best answer questions</h2><p class="lede">Graded Basic, Intermediate and EDRA. Pick one answer, then open the box.</p></div></div></section>
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Self-assessment</p><h2>Single best answer questions</h2><p class="lede">The questions are graded Basic, Intermediate and EDRA. Choose one answer before opening the answer box.</p></div></div></section>
 
 <section><div class="wrap doc" style="grid-template-columns:1fr"><article><section>
 <div class="tile"><span class="n">Q1 · Basic</span><p>Which local anaesthetic is cleared mainly by plasma cholinesterase? A. Bupivacaine. B. Chloroprocaine. C. Lidocaine. D. Ropivacaine.</p><details><summary>Answer</summary><p><b>B.</b> Esters are hydrolysed in plasma; amides are metabolised in the liver.<a class="cite" href="#ref-1">1</a></p></details></div>
@@ -215,21 +215,21 @@ mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 
 <div class="tile"><span class="n">Q5 · Intermediate</span><p>Fetal acidosis increases fetal lidocaine because: A. Lidocaine becomes more lipid soluble. B. Ionised drug is trapped on the acidic fetal side. C. Fetal cholinesterase is inhibited. D. Maternal AAG rises.</p><details><summary>Answer</summary><p><b>B.</b> Ion trapping: in ewes, fetal acidosis raised the fetal to maternal ratio from 0.76 to 1.21.<a class="cite" href="#ref-21">21</a></p></details></div>
 <div class="tile"><span class="n">Q6 · Intermediate</span><p>Lidocaine clearance falls most with: A. Low cardiac output. B. Low plasma cholinesterase. C. Respiratory alkalosis. D. High AAG.</p><details><summary>Answer</summary><p><b>A.</b> Lidocaine has a high hepatic extraction ratio, so clearance follows liver blood flow.<a class="cite" href="#ref-1">1</a></p></details></div>
 <div class="tile"><span class="n">Q7 · EDRA</span><p>During a 72-hour epidural ropivacaine infusion, total plasma ropivacaine rises but unbound stays stable. Best explanation? A. Saturated metabolism. B. Rising AAG after surgery. C. Falling clearance of free drug. D. Assay error.</p><details><summary>Answer</summary><p><b>B.</b> AAG is an acute phase protein; it rose from 13 to 25 µmol/L in children while unbound levels stayed stable.<a class="cite" href="#ref-19">19</a><a class="cite" href="#ref-18">18</a></p></details></div>
-<div class="tile"><span class="n">Q8 · EDRA</span><p>A TAP study reports mean total venous ropivacaine above a published threshold with no toxicity. The best interpretation: A. The block is unsafe. B. The threshold is wrong. C. Total venous levels cannot reliably predict free drug at the target, and thresholds are not safety lines. D. Arterial levels would be lower.</p><details><summary>Answer</summary><p><b>C.</b> In 28 women the mean total peak was 2.54 µg/mL but unbound was 0.14 µg/mL.<a class="cite" href="#ref-10">10</a></p></details></div>
+<div class="tile"><span class="n">Q8 · EDRA</span><p>A TAP study reports mean total venous ropivacaine above a published threshold with no toxicity. The best interpretation: A. The block is unsafe. B. The threshold is wrong. C. Total venous levels cannot reliably predict free drug at the target, and thresholds do not define safety. D. Arterial levels would be lower.</p><details><summary>Answer</summary><p><b>C.</b> In 28 women the mean total peak was 2.54 µg/mL but unbound was 0.14 µg/mL.<a class="cite" href="#ref-10">10</a></p></details></div>
 <div class="tile"><span class="n">Q9 · EDRA</span><p>A serratus plane PK model reports CL/F. The "/F" shows that: A. Clearance was measured in free drug. B. Bioavailability from the plane is unknown, so the value is apparent. C. The model is one-compartment. D. Clearance is fixed by weight.</p><details><summary>Answer</summary><p><b>B.</b> Extravascular absorption is not measured directly, so parameters are apparent.<a class="cite" href="#ref-16">16</a></p></details></div>
 <div class="tile"><span class="n">Q10 · EDRA</span><p>In volunteers, fluvoxamine reduced intravenous lidocaine clearance by about: A. 5%. B. 20%. C. 40%. D. 80%.</p><details><summary>Answer</summary><p><b>C.</b> 41%, through CYP1A2 inhibition; adding erythromycin reduced it further.<a class="cite" href="#ref-24">24</a></p></details></div>
 <div class="tile"><span class="n">Q11 · EDRA</span><p>Why is elimination half-life a poor guide to how plasma levels fall after a long infusion? A. Clearance is zero-order. B. The fall depends on infusion duration in multicompartment models. C. Half-life ignores protein binding. D. Infusions bypass the liver.</p><details><summary>Answer</summary><p><b>B.</b> This is the context-sensitive half-time.<a class="cite" href="#ref-25">25</a></p></details></div>
 </section></article></div></section>
 
 <section><div class="wrap">
-<div class="head"><p class="eyebrow"><span class="dot"></span>Summary</p><h2>Take-home points</h2></div>
+<div class="head"><p class="eyebrow"><span class="dot"></span>Summary</p><h2>Key points</h2></div>
 <div class="grid g3">
-<div class="tile"><span class="n">01</span><h3>Site and mass set the peak</h3><p>Vascular sites give faster, higher peaks; a larger mass gives a higher peak; adrenaline slows uptake, by an amount that varies by block.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-12">12</a><a class="cite" href="#ref-8">8</a></p></div>
-<div class="tile"><span class="n">02</span><h3>Free drug acts</h3><p>AAG binds amides. Free fraction rises in infants, pregnancy and acidosis, and falls as AAG rises after surgery.<a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-18">18</a></p></div>
-<div class="tile"><span class="n">03</span><h3>Esters fast, amides hepatic</h3><p>Esters are hydrolysed in plasma; amides need liver CYP enzymes and liver blood flow.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-5">5</a></p></div>
-<div class="tile"><span class="n">04</span><h3>Infusions accumulate</h3><p>Catheters and repeated doses raise exposure over hours to days.<a class="cite" href="#ref-4">4</a></p></div>
-<div class="tile"><span class="n">05</span><h3>Read studies carefully</h3><p>Total or free, arterial or venous, timing and n: compare within studies, not across them.<a class="cite" href="#ref-8">8</a></p></div>
-<div class="tile"><span class="n">06</span><h3>No plasma safety line</h3><p>LAST is a clinical judgement. Doses live on the <a href="dose.html">dose calculator</a>; recognition and treatment on the <a href="last.html">LAST page</a>.<a class="cite" href="#ref-4">4</a></p></div>
+<div class="tile"><span class="n">01</span><h3>Determinants of peak concentration</h3><p>Vascular sites give faster, higher peaks; a larger mass gives a higher peak; adrenaline slows uptake, by an amount that varies by block.<a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-12">12</a><a class="cite" href="#ref-8">8</a></p></div>
+<div class="tile"><span class="n">02</span><h3>Free drug and protein binding</h3><p>AAG binds amides. Free fraction rises in infants, pregnancy and acidosis, and falls as AAG rises after surgery.<a class="cite" href="#ref-5">5</a><a class="cite" href="#ref-4">4</a><a class="cite" href="#ref-18">18</a></p></div>
+<div class="tile"><span class="n">03</span><h3>Metabolism of esters and amides</h3><p>Esters are hydrolysed in plasma; amides need liver CYP enzymes and liver blood flow.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-5">5</a></p></div>
+<div class="tile"><span class="n">04</span><h3>Accumulation during infusions</h3><p>Catheters and repeated doses raise exposure over hours to days.<a class="cite" href="#ref-4">4</a></p></div>
+<div class="tile"><span class="n">05</span><h3>Interpretation of plasma studies</h3><p>Total or free, arterial or venous, timing and n: compare within studies, not across them.<a class="cite" href="#ref-8">8</a></p></div>
+<div class="tile"><span class="n">06</span><h3>Plasma concentration and toxicity</h3><p>No single plasma concentration establishes safety. The diagnosis of LAST is clinical.<a class="cite" href="#ref-4">4</a> For doses, see the <a href="dose.html">dose calculator</a>. For recognition and treatment, see <a href="last.html">Managing local anaesthetic toxicity</a>.</p></div>
 </div>
 </div></section>
 
@@ -269,9 +269,9 @@ mountPkCurve(document.getElementById('la-pk'), { refs: { taylor: 1, curve: [16, 
 <div id="site-footer"></div>
 
 <script src="assets/i18n.js?v=58"></script>
-<script src="assets/i18n-text.js?v=95"></script>
+<script src="assets/i18n-text.js?v=96"></script>
 <script src="assets/content.js?v=105"></script>
 <script src="assets/usim.js"></script>
-<script src="assets/site.js?v=113"></script>
+<script src="assets/site.js?v=114"></script>
 </body>
 </html>

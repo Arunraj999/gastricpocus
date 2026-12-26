@@ -66,14 +66,14 @@ export const FACTS = [
   'In 30 patients having an interscalene block, the needle first produced a paraesthesia. As the current was raised to 1.0 mA at 0.2 ms, only 30% had any motor response.{28}'
 ];
 export const PONDER = [
-  'The screen shows the current you set. What would tell you the current that actually flowed?',
-  'A twitch disappears after 1 mL is injected. Name two different explanations.',
-  'Two patients show the same threshold. Are their needle tips equally close to the nerve?'
+  '<b>Why might the delivered current be lower than the value on the display?</b> The display shows the set current. As resistance increases, the stimulator raises its output voltage. If the voltage required exceeds its maximum output, the delivered current falls below the set current. If the return electrode detaches and breaks the circuit, no current flows.',
+  '<b>Why might a twitch disappear after injection of 1 mL?</b> The needle may have moved away from the nerve. In pigs, 1 mL of saline immediately abolished the twitch by reducing the current density at the nerve.{20}',
+  '<b>Does the same threshold in two patients mean that the needle tips are equally close to the nerve?</b> No. Response thresholds vary between patients and between nerves, so a current cannot be converted into a distance.{16,1}'
 ];
 const CTX_SAY = {
   motor: '', sensory: 'This target has no motor fibres. Its sensory axons can fire, but no muscle is connected to them, so nothing moves.',
   neuropathy: 'In this example the threshold is raised four times (a teaching value, not a measurement).',
-  nmb: 'The nerve fires. The muscle cannot answer.'
+  nmb: 'The nerve fires, but neuromuscular block prevents a visible twitch in response.'
 };
 const PATHS = { tib: ['Tibial example', 'Possible movement: plantar flexion (tibial nerve to gastrocnemius and soleus).{11}'], cf: ['Common fibular example', 'Possible movement: dorsiflexion (deep fibular branch to tibialis anterior).{11,12}'] };
 
@@ -181,7 +181,7 @@ export function mountStimBench(host, { refs = {} } = {}) {
   <div class="sb-inv"><h4>Five short investigations</h4>
     <div class="sb-row" style="margin-top:0">${INVESTIGATIONS.map((v, i) => `<button type="button" data-inv="${i}" aria-pressed="false">${i + 1} · ${v.name}</button>`).join('')}</div>
     <div data-o="inv"></div></div>
-  <div class="sb-inv"><h4>One reading, two contexts</h4>
+  <div class="sb-inv"><h4>The same reading in two clinical situations</h4>
     <p class="sb-sub">The display reads 0.50 mA at 0.1 ms, and no muscle moves. Hold that reading still. Here it is in two different situations.</p>
     <div class="sb-row" style="margin-top:6px"><button type="button" data-a="two" aria-expanded="false" aria-controls="sb-two">Reveal the two contexts</button></div>
     <div data-o="two" id="sb-two" hidden>
@@ -191,7 +191,7 @@ export function mountStimBench(host, { refs = {} } = {}) {
       </div>
       <div class="sb-verdict"><b>Can this reading establish needle position?</b> No. Response thresholds vary between patients and between nerves. An absent response cannot exclude nerve contact or a tip inside the nerve. No single current proves a safe site for injection.${r(16, 1)}</div>
     </div></div>
-  <div class="sb-fact"><b>Did you know?</b> <span data-o="fact"></span> <button type="button" data-a="fact" style="margin-left:6px">Another</button></div>
+  <div class="sb-fact"><b>Background:</b> <span data-o="fact"></span> <button type="button" data-a="fact" style="margin-left:6px">Next fact</button></div>
   <div class="sb-pond"><b>Points to ponder.</b> <span data-o="pond"></span> <button type="button" data-a="pond" style="margin-left:6px">Another</button></div>
   <p class="sb-note">A teaching simulation. It is not a protocol and gives no setting for a patient.</p>
   <span class="sb-sr" aria-live="polite" data-o="sr"></span></div>`;
@@ -207,7 +207,7 @@ export function mountStimBench(host, { refs = {} } = {}) {
   ];
   function guideHtml(band, close, open, lim) {
     const now = open ? 'No current flows, so there is nothing to read.' : `Set to <b>${fmt.mA(S.iSet)}</b> at ${fmt.ms(S.width)}.${lim ? ` Delivered <b>${fmt.mA(m.iDel)}</b>: the band below follows the delivered current.` : ''} Model: <b>${resp.moves ? 'twitch present' : resp.fires ? 'the axon fires, but no muscle moves' : 'no twitch'}</b>.`;
-    return `<h4>The minimum current: what a twitch means at each level</h4><p class="sb-now">${now}${close ? ' <strong class="sb-close">Twitch at 0.2 mA or less: the tip may be touching the nerve or inside it.</strong>' : ''}</p>
+    return `<h4>Interpretation of the minimum current required to elicit a twitch</h4><p class="sb-now">${now}${close ? ' <strong class="sb-close">Twitch at 0.2 mA or less: the tip may be touching the nerve or inside it.</strong>' : ''}</p>
       <div class="sb-bands">${BANDS.map((b, i) => `<div class="sb-band${i === band && !open ? ' on' : ''}${i === 0 ? ' warn' : ''}"><b>${b[0]}</b><p>${cite(b[1])}</p></div>`).join('')}</div>
       <p class="sb-note">${Math.abs(S.width - 0.1e-3) > 1e-9 ? 'The review\'s range is quoted for a 0.1 ms pulse.' + r(16) + ' Pulse duration changes the threshold: in volunteers, the threshold at 0.1 ms was on average 1.82 times that at 0.3 ms.' + r(5) + ' ' : ''}A missing twitch does not exclude contact or a tip inside the nerve.${r(14, 15)} No single current proves a safe site for injection.${r(16, 1)} In this model the threshold falls as the tip nears the nerve. In tissue the relation changes with the surroundings and the equipment,${r(1, 4)} so a current cannot be read back as a distance.${r(1)}</p>`;
   }
@@ -291,7 +291,7 @@ export function mountStimBench(host, { refs = {} } = {}) {
     if (v) { const grp = host.querySelector(`[data-g="${v.hot}"]`); if (grp) grp.classList.add('sb-hot');
       if (box.dataset.i !== String(S.inv)) { box.dataset.i = String(S.inv); box.innerHTML = `<div class="sb-q"><p>${v.todo}</p><p><strong>${v.q}</strong></p><button type="button" data-a="ans" aria-expanded="false" aria-controls="sb-ans">Show the answer</button><div class="sb-ans" id="sb-ans" hidden>${cite(v.a)}</div></div>`; } }
     else { box.innerHTML = ''; box.dataset.i = ''; }
-    $('fact').innerHTML = cite(FACTS[S.fact % FACTS.length]); $('pond').textContent = PONDER[S.pond % PONDER.length];
+    $('fact').innerHTML = cite(FACTS[S.fact % FACTS.length]); $('pond').innerHTML = cite(PONDER[S.pond % PONDER.length]);
     const iB = m.valid ? m.iDel : S.iSet, band = iB <= 0.2e-3 + 1e-9 ? 0 : iB <= 0.5e-3 + 1e-9 ? 1 : 2, close = resp.moves && m.valid && m.iDel <= 0.2e-3 + 1e-9, gk = [band, resp.moves, resp.fires, close, S.width, S.iSet, iB, open, lim].join('|');
     if (gk !== lastGuide) { lastGuide = gk; $('guide').innerHTML = guideHtml(band, close, open, lim); }
     if (close && !wasClose) $('sr').textContent = 'Twitch at 0.2 milliamp or less: the tip may be touching the nerve or inside it.'; wasClose = close;

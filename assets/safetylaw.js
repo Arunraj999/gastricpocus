@@ -37,9 +37,42 @@
     show(btns[0]);
   });
 
+  /* Under the section buttons: how many sections there are, and a way to read them all. At the end of each section: the next one. */
+  $$(".sl-bar[data-sl-tabs]").forEach(function (bar) {
+    var btns = $$("button[aria-controls]", bar), ps = btns.map(function (b) { return d.getElementById(b.getAttribute("aria-controls")); });
+    if (btns.length < 3 || ps.some(function (p) { return !p || !p.classList.contains("sl-panel"); })) return;
+    var name = function (b) { return (b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.nodeValue : b.textContent).trim(); };
+    var line = d.createElement("p"), all = d.createElement("button"), say = d.createElement("span"), open = false;
+    line.className = "sl-all"; all.type = "button"; line.appendChild(say); line.appendChild(all); bar.insertAdjacentElement("afterend", line);
+    var paint = function () { say.textContent = open ? "All " + btns.length + " sections are shown below. " : "This page has " + btns.length + " sections. One is shown at a time. "; all.textContent = open ? "Show one section at a time" : "Show all sections"; root.classList.toggle("sl-open", open); };
+    all.addEventListener("click", function () {
+      open = !open; if (open) ps.forEach(function (p) { p.hidden = false; }); else bar._show(btns.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || btns[0]); paint();
+    });
+    btns.forEach(function (b, i) { b.addEventListener("click", function () { if (open) { ps.forEach(function (p) { p.hidden = false; }); ps[i].scrollIntoView({ block: "start" }); } }); });
+    ps.forEach(function (p, i) {
+      if (i === btns.length - 1) return;
+      var w = d.createElement("div"), n = d.createElement("button"); w.className = "wrap sl-on"; n.type = "button"; n.className = "sl-next"; n.textContent = "Next section: " + name(btns[i + 1]);
+      n.addEventListener("click", function () { btns[i + 1].click(); bar.scrollIntoView({ block: "start" }); btns[i + 1].focus({ preventScroll: true }); });
+      w.appendChild(n); p.appendChild(w);
+    });
+    paint();
+  });
+
+  /* The reference list stays folded until a reader asks for it or follows a reference number. */
+  var list = d.querySelector("#references ol.refs") || d.querySelector("ol.refs"), fold = null;
+  if (list) {
+    var count = $$("li", list).length; fold = d.createElement("details"); fold.className = "sl-refs";
+    var sum = d.createElement("summary"); sum.textContent = "Show the " + count + " references"; fold.appendChild(sum);
+    list.parentNode.insertBefore(fold, list); fold.appendChild(list);
+    fold.addEventListener("toggle", function () { sum.textContent = (fold.open ? "Hide the " : "Show the ") + count + " references"; });
+    d.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#ref-"]'); if (a) fold.open = true; }, true);
+    addEventListener("beforeprint", function () { fold.open = true; });
+  }
+
   /* A link or address ending in #name opens the section that holds it. */
   var openFor = function (id, jump) {
     var t = id && d.getElementById(id); if (!t) return;
+    if (fold && fold.contains(t)) fold.open = true;
     for (var p = t; p && p !== d.body; p = p.parentElement) {
       if (p.classList && p.classList.contains("sl-panel") && p.hidden) {
         var b = d.querySelector('[data-sl-tabs] button[aria-controls="' + p.id + '"]');

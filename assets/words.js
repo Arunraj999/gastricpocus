@@ -1,4 +1,4 @@
-/* NORA² "What the patient hears" page: 10,000 dots for one risk. Own work for NORA²; nothing is stored or sent. */
+/* NORA² "Communicating risk to patients" page: 10,000 dots for one risk. Own work for NORA²; nothing is stored or sent. */
 (function () {
   "use strict";
   var c = document.getElementById("wd-dots"); if (!c || !c.getContext) return;
@@ -20,5 +20,5 @@
   }
   bs.forEach(function (b) { b.addEventListener("click", function () { pick(b); }); });
   pick(bs[0]);
-  Array.prototype.forEach.call(document.querySelectorAll('.gh-call button'), function (b) { b.addEventListener('click', function () { var v = b.closest('.gh-call').querySelector('.gh-v'); if (/^Not/.test(v.textContent)) v.textContent = 'Look again. '; }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.gh-call button'), function (b) { b.addEventListener('click', function () { var v = b.closest('.gh-call').querySelector('.gh-v'); if (/^Not/.test(v.textContent)) v.textContent = 'Check your answer. '; }); });
 })();

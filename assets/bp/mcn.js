@@ -140,7 +140,7 @@
       bones: { "right humerus": "part", "right radius": "part", "right ulna": "part" },
       view: LIMB,
       peel: { c: [-200, -90, 1170], r: 500 },
-      level: ["What level to block", "In the axilla the block is proximal to the branches to biceps (about 12 to 13 cm below the acromion or coracoid) and brachialis (about 17 cm), so the elbow weakens and the outer forearm goes numb. At the elbow only the lateral cutaneous nerve of the forearm is left: a block there numbs the skin and spares movement.", 7],
+      level: ["Choice of block level", "In the axilla the block is proximal to the branches to biceps (about 12 to 13 cm below the acromion or coracoid) and brachialis (about 17 cm), so the elbow weakens and the outer forearm goes numb. At the elbow only the lateral cutaneous nerve of the forearm is left: a block there numbs the skin and spares movement.", 7],
       cites: { derm: [10, 13, 12, 15], myo: [7, 8, 9], osteo: [16] },
       note: NOTE
     }

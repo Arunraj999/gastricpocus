@@ -23,7 +23,7 @@
 <body data-page="basics">
 <div id="site-header"></div>
 <main>
-<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / <a href="ultrasound-physics.html">Basics</a> / Local anaesthetic pharmacodynamics</p><h1>Local anaesthetic pharmacodynamics</h1><p class="lede">What the drug does once it reaches the nerve. The core comes first and reads at introductory level. The advanced section further down goes to EDRA standard.</p>
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="index.html">Home</a> / <a href="ultrasound-physics.html">Basics</a> / Local anaesthetic pharmacodynamics</p><h1>Local anaesthetic pharmacodynamics</h1><p class="lede">This page describes how local anaesthetics act once they reach the nerve. The core section is introductory. The advanced section covers the subject at EDRA level.</p>
 <p class="langnote" style="border-radius:12px;text-align:left;padding:10px 14px;margin:10px 0 0"><b>Draft awaiting review.</b></p></div></div>
 
 <section style="padding-top:40px"><div class="wrap">
@@ -43,20 +43,20 @@
 <li>Explain why bupivacaine block accumulates in the heart and lidocaine block does not.</li>
 <li>Weigh the volunteer data on stereoisomer toxicity, and the trial evidence on dexamethasone route.</li>
 </ul>
-<p class="note">Doses are not on this page. They live on the <a href="dose.html">dose calculator</a> and on each block page. Absorption, distribution and clearance are on <a href="pharmacokinetics.html">local anaesthetic pharmacokinetics</a>. Treatment of toxicity is on <a href="last.html">managing local anaesthetic toxicity</a>.</p></div>
+<p class="note">This page gives no dosing recommendations. For doses, see the <a href="dose.html">dose calculator</a> and the individual block pages. Absorption, distribution and clearance are on <a href="pharmacokinetics.html">local anaesthetic pharmacokinetics</a>. Treatment of toxicity is on <a href="last.html">managing local anaesthetic toxicity</a>.</p></div>
 </div></div></section>
 
 <section class="band ink" id="charts"><div class="wrap">
-<div class="head"><p class="eyebrow"><span class="dot"></span>See it first</p><h2>Two charts to play with</h2><p class="lede">Drag the pH. Tap a drug. The chapters below explain what you see.</p></div>
+<div class="head"><p class="eyebrow"><span class="dot"></span>Interactive charts</p><h2>Ionisation and physicochemical properties</h2><p class="lede">Move the pH line or select a drug to explore the charts. The chapters below explain the results.</p></div>
 <div id="la-ion" style="margin-top:18px"><p class="note" style="color:#C9D5EE">A moving chart of the un-ionised share of each drug against pH loads here. The same figures are worked in chapter 3 below.</p></div>
 <div id="la-prop" style="margin-top:22px"><p class="note" style="color:#C9D5EE">A chart of protein binding against lipid solubility for the six drugs loads here. The same values are in the drug comparison table below.</p></div>
 </div></section>
-<script type="module">import { mountIonChart, mountPropChart } from './assets/lacharts.js?v=1';
+<script type="module">import { mountIonChart, mountPropChart } from './assets/lacharts.js?v=2';
 mountIonChart(document.getElementById('la-ion'), { refs: { taylor: 1, becker: 2 } });
 mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 2, strichartz: 3, dose: [10, 23], lido: 2, prilo: 19, chlo: 18, bupi: [1, 7], levo: 21, ropi: [20, 13], ester: 13 } });</script>
 
 <section><div class="wrap">
-<div class="head"><p class="eyebrow"><span class="dot"></span>Part 1 &middot; Core</p><h2>The eight core chapters</h2></div>
+<div class="head"><p class="eyebrow"><span class="dot"></span>Part 1 &middot; Core</p><h2>Structure, mechanism and clinical use</h2></div>
 <div class="grid g2" style="align-items:start">
 
 <div class="tile"><span class="n">01</span><h3>Chemical fundamentals</h3>
@@ -66,7 +66,7 @@ mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 
 <li>Ester breakdown gives para-aminobenzoic acid or, for some esters, a closely related compound, which can cause allergy. True allergy to amides is very rare; reactions are more often to additives such as methylparaben.<a class="cite" href="#ref-1">1</a></li>
 <li>The drugs compared here are weak bases with a pKa above 7.4, so most of the drug is ionised at body pH.<a class="cite" href="#ref-2">2</a></li>
 <li>Longer carbon chains on the ring, the link or the amine raise lipid solubility, potency and duration.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-3">3</a></li>
-<li>Stereochemistry matters. Bupivacaine is a racemate of two enantiomers. Levobupivacaine and ropivacaine are single levo-enantiomers.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-21">21</a> Ropivacaine is the pure S-(&minus;)-enantiomer.<a class="cite" href="#ref-20">20</a> Prilocaine is used as a racemate.<a class="cite" href="#ref-16">16</a></li>
+<li>The drugs differ in stereochemistry. Bupivacaine is a racemate of two enantiomers. Levobupivacaine and ropivacaine are single levo-enantiomers.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-21">21</a> Ropivacaine is the pure S-(&minus;)-enantiomer.<a class="cite" href="#ref-20">20</a> Prilocaine is used as a racemate.<a class="cite" href="#ref-16">16</a></li>
 </ul></div>
 
 <div class="tile"><span class="n">02</span><h3>Molecular mechanism</h3>
@@ -95,7 +95,7 @@ mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 
 <li><b>Lipid solubility and onset: sources differ.</b> Taylor and McLeod tie onset mainly to pKa.<a class="cite" href="#ref-1">1</a> Becker and Reed state that greater lipid solubility generally slows clinical onset, although it speeds onset in isolated fibres.<a class="cite" href="#ref-2">2</a></li>
 <li><b>Protein binding and duration.</b> Drugs with higher binding, mainly to &alpha;<sub>1</sub>-acid glycoprotein, last longer.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a></li>
 <li><b>Vasoactivity: sources differ.</b> Lidocaine dilates local vessels and shortens its own block; Becker and Reed say bupivacaine does not.<a class="cite" href="#ref-2">2</a> El-Boghdadly and colleagues describe bupivacaine as vasodilatory, with faster systemic absorption.<a class="cite" href="#ref-13">13</a> Levobupivacaine and ropivacaine have concentration-dependent effects on vessels.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-13">13</a></li>
-<li><b>Correlation is not cause.</b> These links come from ranking drugs against each other. In one block, duration also depends on dose, concentration, site and adjuvants.<a class="cite" href="#ref-10">10</a><a class="cite" href="#ref-23">23</a></li>
+<li><b>These associations do not establish causation.</b> These links come from ranking drugs against each other. In one block, duration also depends on dose, concentration, site and adjuvants.<a class="cite" href="#ref-10">10</a><a class="cite" href="#ref-23">23</a></li>
 </ul></div>
 
 <div class="tile"><span class="n">05</span><h3>Fibre selectivity and block characteristics</h3>
@@ -124,12 +124,12 @@ mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 
 <li><b>Nerve.</b> All local anaesthetics are potentially neurotoxic, depending on concentration and time. Intrafascicular injection is the main risk.<a class="cite" href="#ref-29">29</a></li>
 <li><b>Methaemoglobinaemia.</b> A prilocaine metabolite derived from o-toluidine oxidises haemoglobin.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-19">19</a> Benzocaine and lidocaine can also cause it.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-22">22</a></li>
 <li><b>Infants</b> have less &alpha;<sub>1</sub>-acid glycoprotein, so more drug is free.<a class="cite" href="#ref-39">39</a> <b>Pregnancy</b> lowers this protein and raises cardiac output, giving faster absorption and higher free peaks.<a class="cite" href="#ref-13">13</a> <b>Older and frail patients</b> clear the drug more slowly and have less muscle reservoir.<a class="cite" href="#ref-13">13</a></li>
-<li>Recognition and treatment: <a href="last.html">managing local anaesthetic toxicity</a>. Rates of nerve injury: <a href="complications.html">complications</a>.</li>
+<li>Recognition and treatment: <a href="last.html">managing local anaesthetic toxicity</a>. Rates of nerve injury: <a href="complications.html">complications of regional anaesthesia</a>.</li>
 </ul></div>
 </div>
 
 <div class="head" style="margin-top:40px"><p class="eyebrow"><span class="dot"></span>Chapter 06</p><h2>Drug comparisons</h2></div>
-<div class="tscroll"><table><thead><tr><th>Drug</th><th>Class</th><th>pKa</th><th>Protein binding (%)</th><th>Partition coefficient</th><th>Onset</th><th>Points that matter</th></tr></thead><tbody>
+<div class="tscroll"><table><thead><tr><th>Drug</th><th>Class</th><th>pKa</th><th>Protein binding (%)</th><th>Partition coefficient</th><th>Onset</th><th>Clinical points</th></tr></thead><tbody>
 <tr><td>Lidocaine</td><td>Amide</td><td>7.8</td><td>70</td><td>110</td><td>Fast</td><td>Vasodilates and shortens its own block.<a class="cite" href="#ref-2">2</a> Spinal use declined because of transient neurological symptoms.<a class="cite" href="#ref-17">17</a></td></tr>
 <tr><td>Prilocaine</td><td>Amide</td><td>7.7</td><td>55</td><td>50</td><td>Fast</td><td>Methaemoglobinaemia. UK product information advises against use under 6 months, for obstetric paracervical or pudendal block, and for continuous techniques.<a class="cite" href="#ref-19">19</a></td></tr>
 <tr><td>Chloroprocaine</td><td>Ester</td><td>9.1</td><td>Low<a class="cite" href="#ref-13">13</a></td><td>17</td><td>Fast</td><td>Plasma half-life of seconds in vitro and minutes in vivo. UK licence: adult spinal anaesthesia for procedures up to 40 minutes.<a class="cite" href="#ref-18">18</a> Lower risk of transient neurological symptoms than lidocaine.<a class="cite" href="#ref-17">17</a></td></tr>
@@ -140,18 +140,18 @@ mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 
 <p class="note" style="margin-top:12px">Class, pKa, protein binding, partition coefficient and onset are from the corrected Table 1 of Taylor and McLeod, unless another source is cited in the cell; the source does not state the partition measure or units, and a dash means it gives no value.<a class="cite" href="#ref-1">1</a> The original version of that table listed prilocaine as an ester; the published correction lists it as an amide. Values from other sources are in the <a href="#ref-3">references</a> and differ slightly.</p>
 </div></section>
 
-<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Common pitfalls</p><h2>Mistakes to avoid</h2></div>
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Common pitfalls</p><h2>Errors in applying drug properties</h2></div>
 <div class="grid g3">
-<div class="tile"><span class="n">pKa</span><h3>Treating pKa as onset</h3><p>The un-ionised fraction is one input. Chloroprocaine starts fast despite the highest pKa.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a></p></div>
-<div class="tile"><span class="n">Tables</span><h3>Treating rankings as rules</h3><p>Lipid solubility, protein binding and duration rank together across drugs. They do not set the duration of the block in front of you.<a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-10">10</a></p></div>
-<div class="tile"><span class="n">Size</span><h3>Assuming small fibres block first</h3><p>In nerve recordings, C fibres were the least susceptible, not the most.<a class="cite" href="#ref-8">8</a></p></div>
-<div class="tile"><span class="n">Licence</span><h3>Forgetting the licence</h3><p>Perineural adjuvants are off-label in the UK. Consent and local policy should reflect this.<a class="cite" href="#ref-29">29</a><a class="cite" href="#ref-30">30</a></p></div>
-<div class="tile"><span class="n">Strength</span><h3>Comparing labels, not drug</h3><p>Levobupivacaine strength is stated as base, so the same label strength holds more drug than bupivacaine hydrochloride.<a class="cite" href="#ref-21">21</a></p></div>
-<div class="tile"><span class="n">Oximeter</span><h3>Missing methaemoglobin</h3><p>An oximeter reading of 90% or less with an arterial oxygen tension of 70 mmHg or more was present in 91.8% of reported episodes.<a class="cite" href="#ref-22">22</a></p></div>
+<div class="tile"><span class="n">pKa</span><h3>Predicting onset from pKa alone</h3><p>The un-ionised fraction is one of several factors affecting onset. Chloroprocaine has the highest pKa of the drugs shown, yet its onset is rapid.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a></p></div>
+<div class="tile"><span class="n">Tables</span><h3>Predicting block duration from drug rankings</h3><p>Across drugs, lipid solubility and protein binding are associated with duration of action. These rankings alone cannot predict the duration of an individual block.<a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-10">10</a></p></div>
+<div class="tile"><span class="n">Size</span><h3>Assuming that small fibres are blocked first</h3><p>In nerve recordings, the small C fibres were the least susceptible.<a class="cite" href="#ref-8">8</a></p></div>
+<div class="tile"><span class="n">Licence</span><h3>Overlooking licence status</h3><p>Perineural adjuvants are off-label in the UK. Consent and local policy should reflect this.<a class="cite" href="#ref-29">29</a><a class="cite" href="#ref-30">30</a></p></div>
+<div class="tile"><span class="n">Strength</span><h3>Comparing drugs by label strength alone</h3><p>Levobupivacaine strength is stated as base, so the same label strength holds more drug than bupivacaine hydrochloride.<a class="cite" href="#ref-21">21</a></p></div>
+<div class="tile"><span class="n">Oximeter</span><h3>Overlooking methaemoglobinaemia</h3><p>An oximeter reading of 90% or less with an arterial oxygen tension of 70 mmHg or more was present in 91.8% of reported episodes.<a class="cite" href="#ref-22">22</a></p></div>
 </div></div></section>
 
 <section><div class="wrap">
-<div class="head"><p class="eyebrow"><span class="dot"></span>Part 2 &middot; Advanced (EDRA level)</p><h2>The same chapters, in more depth</h2></div>
+<div class="head"><p class="eyebrow"><span class="dot"></span>Part 2 &middot; Advanced (EDRA level)</p><h2>Experimental and trial evidence</h2></div>
 <div class="grid g2" style="align-items:start">
 
 <div class="fact"><span class="chip sr">A1 &middot; Chemistry</span><h3>Structure, partitioning and pKa</h3>
@@ -170,21 +170,21 @@ mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 
 <li>Both charged and neutral forms inhibit the channel. Plugging the open pore contributes little. Binding is weak: dissociation constants are 1 to 10 mM when calculated from drug in the membrane.<a class="cite" href="#ref-5">5</a></li>
 </ul></div>
 
-<div class="fact"><span class="chip sr">A3 &middot; Use dependence</span><h3>Fast-in, slow-out</h3>
+<div class="fact"><span class="chip sr">A3 &middot; Use dependence</span><h3>Bupivacaine and lidocaine at the cardiac sodium channel</h3>
 <ul>
 <li>In guinea-pig ventricle, bupivacaine bound inactivated channels avidly and recovered slowly in diastole (time constant about 1,557 ms). Lidocaine recovered about ten times faster (about 154 ms).<a class="cite" href="#ref-7">7</a></li>
 <li>So bupivacaine block builds up at normal heart rates, and lidocaine block does not.<a class="cite" href="#ref-7">7</a> This helps explain why bupivacaine cardiac toxicity is hard to reverse.<a class="cite" href="#ref-7">7</a></li>
 <li>In rat sciatic nerve, use dependence added only modest extra block in small myelinated fibres. In C fibres it sometimes relieved block.<a class="cite" href="#ref-8">8</a></li>
 </ul></div>
 
-<div class="fact"><span class="chip sr">A4 &middot; pH</span><h3>Beyond the equation</h3>
+<div class="fact"><span class="chip sr">A4 &middot; pH</span><h3>Limitations of the Henderson&ndash;Hasselbalch equation</h3>
 <ul>
 <li>Structure&ndash;potency data suggest the charged drug outside the nerve may also contribute to block.<a class="cite" href="#ref-3">3</a> External protons affect how drug leaves the closed channel.<a class="cite" href="#ref-5">5</a></li>
 <li>Carbon dioxide potentiates block, but not by raising membrane uptake: partitioning was the same with and without it.<a class="cite" href="#ref-3">3</a></li>
 <li>Becker and Reed list onset modifiers that the equation ignores: vasodilation, tissue dispersion, sequestration in fat and myelin, and concentration.<a class="cite" href="#ref-2">2</a></li>
 </ul></div>
 
-<div class="fact"><span class="chip sr">A5 &middot; Differential block</span><h3>Fibre data and the volume question</h3>
+<div class="fact"><span class="chip sr">A5 &middot; Differential block</span><h3>Fibre susceptibility, volume and concentration</h3>
 <ul>
 <li>Gokin and colleagues ranked rat fibre susceptibility to lidocaine: A&gamma; &gt; A&delta; = A&alpha; motor &gt; A&alpha;&beta; sensory &gt; C. Faster C fibres were more susceptible than slower ones. Block did not follow the size principle.<a class="cite" href="#ref-8">8</a></li>
 <li>Gasser and Erlanger already found that fibre size did not rigidly predict block. In later compound action potential studies, half-maximal block of C fibres needed 2 to 4 times the concentration needed for A fibres. Small fibres also carry tetrodotoxin-resistant sodium channels and calcium channels, which offers another explanation.<a class="cite" href="#ref-41">41</a></li>
@@ -205,7 +205,7 @@ mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 
 <li>Ropivacaine and levobupivacaine have higher ratios of the dose causing cardiovascular collapse to the dose causing seizures than racemic bupivacaine.<a class="cite" href="#ref-13">13</a></li>
 <li>Twelve volunteers, crossover, intravenous infusion: the maximum tolerated unbound arterial concentration was twice as high with ropivacaine. Bupivacaine widened the QRS and reduced systolic and diastolic function; ropivacaine reduced systolic function only.<a class="cite" href="#ref-14">14</a></li>
 <li>Fourteen volunteers, crossover: levobupivacaine and ropivacaine at equal concentration, milligram dose and rate had similar nervous system and cardiovascular effects. The study had industry authorship.<a class="cite" href="#ref-15">15</a></li>
-<li>Animal and volunteer infusion data cannot tell you which drug is safe after an accidental intravascular injection.</li>
+<li>Animal and volunteer infusion data cannot show which drug is safe after an accidental intravascular injection.</li>
 </ul></div>
 
 <div class="fact"><span class="chip sr">A7 &middot; Adjuvants</span><h3>Trial evidence in detail</h3>
@@ -235,7 +235,7 @@ mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 
 </ul></div>
 </div></div></section>
 
-<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Test yourself</p><h2>Ten graded questions</h2></div>
+<section class="band ink"><div class="wrap"><div class="head"><p class="eyebrow"><span class="dot"></span>Self-assessment</p><h2>Questions on pharmacodynamics</h2></div>
 <p class="note" style="color:#C9D5EE">Single best answer. Basic, then Intermediate, then EDRA level.</p>
 <div class="grid g2" style="align-items:start">
 
@@ -263,11 +263,11 @@ mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 
 <section><div class="wrap">
 <div class="head"><p class="eyebrow"><span class="dot"></span>Summary</p><h2>Key points</h2></div>
 <div class="grid g3">
-<div class="tile"><span class="n">Mechanism</span><h3>Inside the pore</h3><p>The base crosses the membrane; the charged form blocks the sodium channel from inside, most of all in open and inactivated states.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-6">6</a></p></div>
-<div class="tile"><span class="n">Properties</span><h3>Trends, not rules</h3><p>Lipid solubility tracks potency and protein binding tracks duration across drugs. pKa is one of several influences on onset.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-3">3</a></p></div>
-<div class="tile"><span class="n">Safety</span><h3>Enantiomers and licences</h3><p>Ropivacaine and levobupivacaine have a higher ratio of the dose causing cardiovascular collapse to the dose causing seizures than racemic bupivacaine.<a class="cite" href="#ref-13">13</a> Perineural adjuvants are off-label in the UK.<a class="cite" href="#ref-29">29</a></p></div>
+<div class="tile"><span class="n">Mechanism</span><h3>Site of action</h3><p>The base crosses the membrane; the charged form blocks the sodium channel from inside, most of all in open and inactivated states.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-6">6</a></p></div>
+<div class="tile"><span class="n">Properties</span><h3>Associations with potency, duration and onset</h3><p>Lipid solubility tracks potency and protein binding tracks duration across drugs. pKa is one of several influences on onset.<a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-2">2</a><a class="cite" href="#ref-3">3</a></p></div>
+<div class="tile"><span class="n">Safety</span><h3>Enantiomers and licence status</h3><p>Ropivacaine and levobupivacaine have a higher ratio of the dose causing cardiovascular collapse to the dose causing seizures than racemic bupivacaine.<a class="cite" href="#ref-13">13</a> Perineural adjuvants are off-label in the UK.<a class="cite" href="#ref-29">29</a></p></div>
 </div>
-<p class="cta" style="margin-top:24px"><a class="btn y" href="pharmacokinetics.html">Next: Pharmacokinetics</a><a class="btn" href="dose.html">Dose calculator</a><a class="btn" href="last.html">Toxicity</a><a class="btn" href="complications.html">Complications</a></p>
+<p class="cta" style="margin-top:24px"><a class="btn y" href="pharmacokinetics.html">Next: Pharmacokinetics</a><a class="btn" href="dose.html">Dose calculator</a><a class="btn" href="last.html">Managing local anaesthetic toxicity</a><a class="btn" href="complications.html">Complications of regional anaesthesia</a></p>
 </div></section>
 
 <section><div class="wrap doc" style="grid-template-columns:1fr"><article><section><h2>References</h2><ol class="refs">
@@ -317,9 +317,9 @@ mountPropChart(document.getElementById('la-prop'), { refs: { taylor: 1, becker: 
 <div id="site-footer"></div>
 
 <script src="assets/i18n.js?v=58"></script>
-<script src="assets/i18n-text.js?v=95"></script>
+<script src="assets/i18n-text.js?v=96"></script>
 <script src="assets/content.js?v=105"></script>
 <script src="assets/usim.js"></script>
-<script src="assets/site.js?v=113"></script>
+<script src="assets/site.js?v=114"></script>
 </body>
 </html>

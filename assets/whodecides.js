@@ -1,4 +1,4 @@
-/* NORA² "Who can say yes?" page: choose a patient and a nation. Own work for NORA²; nothing is stored or sent. */
+/* NORA² "Capacity and authority to consent" page: choose a patient and a nation. Own work for NORA²; nothing is stored or sent. */
 (function () {
   "use strict";
   var root = document.querySelector("[data-who]"); if (!root) return;

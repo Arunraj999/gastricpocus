@@ -1,4 +1,4 @@
-/* NORA² "Who can hear you?" page: choose how to ask, and see who hears. Own work for NORA²; nothing is stored or sent. */
+/* NORA² "Confidentiality and privacy" page: choose how to ask, and see who hears. Own work for NORA²; nothing is stored or sent. */
 (function () {
   "use strict";
   var root = document.querySelector("[data-room]"); if (!root) return;

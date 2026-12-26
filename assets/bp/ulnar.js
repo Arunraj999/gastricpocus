@@ -98,7 +98,7 @@
       { to: "L", say: "Advance towards the nerve, keeping it between the tip and the artery. The twitch returns at 0.5 mA: the tip is close.", hold: 2800 },
       { say: "Down to 0.2 mA. No twitch: the stimulator gives no sign that the tip is inside the nerve.", ma: 0.2, hold: 2800 },
       { say: "Inject against low pressure and watch the fluid fill the canal around the nerve.", inject: 1, vol: 5, hold: 3800 },
-      { say: "At this level every forearm branch is still in the nerve, so wrist flexion and grip will be weak. Stay above the cubital tunnel: see Which level to block, on this page.", hold: 5200 },
+      { say: "At this level every forearm branch is still in the nerve, so wrist flexion and grip will be weak. Stay above the cubital tunnel: see Choice of block level, on this page.", hold: 5200 },
       tryIt
     ],
     cover: {

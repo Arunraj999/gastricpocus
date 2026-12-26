@@ -133,7 +133,7 @@
       tail: "In the cohort study this trunk received the largest share, 10 mL, with 7 mL to the superior and 8 mL to the middle trunk: 25 mL in all.",
       twitch: "The tip nears the lateral side of the inferior trunk. The long finger flexors twitch: the fingers flex.",
       pass: " On the way the needle passes beneath the superior and middle trunks, so the first twitch may come from one of them. Keep going.",
-      next: "That completes the three trunks. All three together are needed for a whole-limb block: open What the block covers, below.",
+      next: "That completes the three trunks. All three together are needed for a whole-limb block: open Distribution of the block, below.",
       derm: { C3: "no", C4: "no", C5: "no", C6: "no", C7: "no", C8: "yes", T1: "yes", T2: "no" },
       dermL: [SPINE.concat("no"), ["C5", "Outer upper arm: superior trunk", "no"], ["C6", "Outer forearm and thumb: superior trunk", "no"], ["C7", "Middle finger: middle trunk", "no"], ["C8", "Little finger and inner hand", "yes"], ["T1", "Inner forearm", "yes"], T2.concat("no")],
       myo: [k("c5", "no"), k("c6", "no"), k("c7", "no"), k("c8", "yes"), k("t1", "yes"), ["C8–T1", "Thumb adduction", "Adductor pollicis", "yes"]],

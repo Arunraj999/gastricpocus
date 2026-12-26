@@ -1,4 +1,4 @@
-/* NORA² "Going home numb" page: ten phone calls, sorted by how fast the patient must be seen. Own work for NORA²; nothing is stored, scored or sent. */
+/* NORA² "Discharge after a nerve block" page: ten phone calls, sorted by how fast the patient must be seen. Own work for NORA²; nothing is stored, scored or sent. */
 (function () {
   "use strict";
   Array.prototype.forEach.call(document.querySelectorAll(".gh-call"), function (c) {
@@ -8,7 +8,7 @@
       b.addEventListener("click", function () {
         var ok = b.getAttribute("data-v") === right;
         bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        v.textContent = ok ? "Correct. " : "Not quite. "; a.hidden = false; c.classList.add("done");
+        v.textContent = ok ? "Correct. " : "Incorrect. "; a.hidden = false; c.classList.add("done");
       });
     });
   });

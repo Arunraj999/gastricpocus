@@ -98,3 +98,13 @@
 .sl-tw td:last-child,.sl-tw th:last-child{white-space:nowrap}
 .sl-part,.sl-panel{scroll-margin-top:130px}
 .sl-card h4{margin:0 0 8px}
+
+/* Section count, "show all", next section, and the folded reference list */
+.sl-all{margin:14px 0 0;color:#C4D0EA;font-size:.95rem}
+.sl-all button{font:inherit;font-weight:700;color:#FFD87A;background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sl-all button:focus-visible,.sl-refs>summary:focus-visible{outline:3px solid #7FE3D8;outline-offset:3px;border-radius:6px}
+.sl-on{padding-top:6px;padding-bottom:34px}.sl-open .sl-on{display:none}
+.sl-refs>summary{cursor:pointer;font-weight:700;color:#FFD87A;padding:14px 18px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);list-style-position:inside}
+.sl-refs[open]>summary{margin-bottom:14px}
+@media print{.sl-all,.sl-on,.sl-refs>summary{display:none!important}}
+@media (max-width:560px){main .btn{white-space:normal;text-align:center}}

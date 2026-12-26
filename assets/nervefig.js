@@ -12,11 +12,11 @@ export const COL = { cyan: '#3FE0F0', sheath: '#C9D2DE', epi: '#CFC8BE', fat: [2
 
 /* ------------------------------------------------ figure record: steps, labels, key ------------------------------------------------ */
 export const STEPS = [
-  { n: 1, id: 'locate', short: 'Locate', head: 'Where we are', sec: 30,
-    cap: 'Right distal posterior thigh and popliteal fossa. The sciatic nerve is used as the example. Here it runs as two trunks, tibial and common fibular, in one shared envelope. They part at a level that varies between people.', refs: [5, 6, 7],
+  { n: 1, id: 'locate', short: 'Locate', head: 'Distal thigh and popliteal fossa', sec: 30,
+    cap: 'Right distal posterior thigh and popliteal fossa. The sciatic nerve is used as the example. Here it runs as two trunks, tibial and common fibular, in one shared sheath. They part at a level that varies between people.', refs: [5, 6, 7],
     note: 'Skin and muscle are made translucent. The ring marks the level drawn in the next steps, just above the division in this example.',
     alt: 'Back of a right thigh and knee, skin and muscle made translucent, showing the sciatic nerve running down to the popliteal fossa and dividing into the tibial nerve, medially, and the common fibular nerve, laterally. Illustrative cutaway, layers separated for teaching.' },
-  { n: 2, id: 'envelope', short: 'Outer boundary', head: 'The shared envelope', sec: 30,
+  { n: 2, id: 'envelope', short: 'Outer boundary', head: 'The shared sheath', sec: 30,
     cap: 'A thin, multilayered sheath of collagen wraps both components. Fat lies between this sheath and each component’s own epineurium, and more fat lies between the sheath and the muscle around it.', refs: [1, 3, 4],
     note: 'Magnified view of a short length of the nerve. The sheath is drawn back as one sleeve, so that the layers under it stand out beyond its edge. This is the arrangement at the popliteal fossa. It is not the same at every nerve or level.',
     alt: 'A short length of the sciatic nerve. A thin shared sheath wraps both components. Near the cut end it is drawn back as one sleeve with a soft rolled edge. Yellow fat lies under the sheath. The larger tibial and the smaller common fibular component each keep their own epineurium and stand out beyond the fat.' },

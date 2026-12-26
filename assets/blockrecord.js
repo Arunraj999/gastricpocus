@@ -1,4 +1,4 @@
-/* NORA² "The block record" page: twelve questions for the reader's own last note. Own work for NORA²; nothing is stored or sent. */
+/* NORA² "Documentation of nerve blocks" page: twelve questions for the reader's own last note. Own work for NORA²; nothing is stored or sent. */
 (function () {
   "use strict";
   var box = document.getElementById("br"); if (!box) return;
@@ -7,8 +7,8 @@
     var done = rows.filter(function (r, i) { return s[i]; }).length, no = rows.filter(function (r, i) { return s[i] === "n"; });
     U.textContent = "";
     if (!done) { H.textContent = h0; P.textContent = p0; return; }
-    H.textContent = "Your note answers " + (done - no.length) + " of " + rows.length;
-    P.textContent = done < rows.length ? (rows.length - done) + " still to check." : no.length ? "Add these lines to your next note:" : "A colleague could take over from this note tonight.";
+    H.textContent = "Your record answers " + (done - no.length) + " of " + rows.length;
+    P.textContent = done < rows.length ? "Questions remaining: " + (rows.length - done) + "." : no.length ? "Include these missing items in your next block record:" : "You answered yes to every question. Check that the night team has the information needed to take over care.";
     no.forEach(function (r) { var l = document.createElement("li"); l.textContent = r.getAttribute("data-l"); U.appendChild(l); });
   }
   rows.forEach(function (r, i) {

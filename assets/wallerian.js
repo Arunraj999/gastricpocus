@@ -38,7 +38,7 @@ export const PHASES = [
   { name: 'Sprouting', cap: 'New sprouts grow from the upper end, led by a growth cone that feels its way forward.', labels: [['Sprouts', 'last', 1], ['Growth cone', 'lesion', -1], ['Last node', 'node', -1]], time: '', refs: [5, 11] },
   { name: 'Crossing the lesion', cap: 'Some sprouts find their old tube, some enter a wrong one, and some never cross.', labels: [['Right tube', 0.8, 0], ['Wrong tube', 0.75, -2], ['Lost sprouts can form a neuroma', 'last', 1]], time: '', refs: [5, 6, 11] },
   { name: 'Possible reinnervation', cap: 'If an axon reaches its target, it may reconnect, but the new myelin is thinner than before.', labels: [['Possible reconnection', 'muscle', -2], ['Thinner new myelin', 0.6, -1], ['Extra branches removed', 'last', 1]], time: '', refs: [5, 8] },
-  { name: 'When support runs out', side: true, cap: 'The guide bands and the target do not wait for ever, so a long distance can limit recovery.', labels: [['Support fades with time', 0.62, -1], ['Tube shrinks', 0.92, 1], ['Muscle wastes', 'muscle', -2]], time: 'Durations differ between species and studies.{8,10,11}', refs: [5, 8, 10, 11, 12] }
+  { name: 'Loss of distal support', side: true, cap: 'Support from distal Schwann cells declines over time, and denervated muscle wastes. A long distance to the target can therefore limit recovery.', labels: [['Support fades with time', 0.62, -1], ['Tube shrinks', 0.92, 1], ['Muscle wastes', 'muscle', -2]], time: 'Durations differ between species and studies.{8,10,11}', refs: [5, 8, 10, 11, 12] }
 ];
 const TRANS_ALT = ['a normal myelin ring around the axon', 'axon fragments inside the myelin ring', 'myelin ovoids and two Schwann cell nuclei', 'a macrophage holding debris', 'Schwann cell profiles, no axon', 'Schwann cell profiles, no axon', 'Schwann cell profiles with one regrowing axon', 'a regrown axon in a thin myelin ring', 'a shrunken tube with small Schwann cell profiles'];
 export const FACTS = [
@@ -50,9 +50,9 @@ export const FACTS = [
   'In animal genetics, rapid breakdown of the cut axon needs a protein called SARM1.{13}'
 ];
 export const PONDER = [
-  'Why might a nerve conduction test done on the first day after an injury look normal?',
-  'Why does the distance from the lesion to the target matter?',
-  'A sprout that enters the wrong tube still grows. Where might it end up?'
+  '<b>Why might stimulation distal to a nerve injury still produce a normal response on the first day?</b> The distal axon initially remains intact and can conduct impulses. Even after complete transection, the response to stimulation distal to the lesion may remain normal for up to a week.{6}',
+  '<b>How does the distance from the lesion to the target affect recovery?</b> The support given by the distal Schwann cells fades with time, and denervated muscle wastes. A long distance can therefore limit recovery.{8,10,11}',
+  '<b>Why might axonal regrowth fail to restore function completely?</b> Some sprouts enter the wrong endoneurial tube and may reach the wrong target. Sprouts that fail to cross the lesion may form a neuroma. Regenerated myelinated axons may have thinner myelin sheaths.'
 ];
 
 export function mountWallerian(host, { refs = {} } = {}) {
@@ -62,7 +62,7 @@ export function mountWallerian(host, { refs = {} } = {}) {
   const still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const S = { k: 0, from: 0, t: 1, fact: 0 };
   host.innerHTML = `<div class="wl">
-  <h3>After the lesion: one nerve fibre, step by step</h3>
+  <h3>Changes in one nerve fibre after a lesion</h3>
   <p class="wl-sub">Below a lesion the fibre is taken apart in an orderly way. Then, if the path is kept, it may regrow. Step through what happens.</p>
   <span class="wl-tag">Illustrative schematic · constructed from published descriptions, not a real specimen</span>
   <div class="wl-steps" role="group" aria-label="Steps">${PHASES.map((p, i) => `<button type="button" data-k="${i}" aria-pressed="false">${p.side ? 'Side panel · ' : (i + 1) + ' · '}${p.name}</button>`).join('')}</div>
@@ -71,7 +71,7 @@ export function mountWallerian(host, { refs = {} } = {}) {
   <div class="wl-info"><div class="wl-x"><canvas data-o="trans" width="240" height="240" style="width:100%" role="img" aria-label="Cross-section of the fibre below the lesion"></canvas>Cross-section at the dashed line</div>
     <div><p class="wl-cap" data-o="cap"></p><ul class="wl-lab" data-o="lab"></ul><p class="wl-time" data-o="time"></p>
       <div class="wl-nav"><button type="button" data-a="prev"><span aria-hidden="true">← </span>Back</button><button type="button" data-a="next">Next<span aria-hidden="true"> →</span></button></div></div></div>
-  <div class="wl-fact"><b>Did you know?</b> <span data-o="fact" aria-live="polite"></span> <button type="button" data-a="fact" style="margin-left:6px">Another</button></div>
+  <div class="wl-fact"><b>Background:</b> <span data-o="fact" aria-live="polite"></span> <button type="button" data-a="fact" style="margin-left:6px">Next fact</button></div>
   <div class="wl-pond"><b>Points to ponder.</b> <span data-o="pond"></span></div>
   <span class="wl-sr" aria-live="polite" data-o="sr"></span></div>`;
   const $ = k => host.querySelector(`[data-o="${k}"]`), cv = $('long'), tv = $('trans');
@@ -180,7 +180,7 @@ export function mountWallerian(host, { refs = {} } = {}) {
     $('cap').textContent = p.cap; $('lab').innerHTML = p.labels.map((l, i) => `<li><b>${i + 1}</b>${l[0]}</li>`).join('');
     $('time').innerHTML = (p.time ? cite(p.time) + ' ' : '') + 'Timing is approximate and from animal studies. Sources for this step:' + r(...p.refs);
     cv.setAttribute('aria-label', `${p.name}. ${p.cap}`); host.querySelector('[data-a="prev"]').setAttribute('aria-disabled', String(k === 0)); host.querySelector('[data-a="next"]').setAttribute('aria-disabled', String(k === PHASES.length - 1)); tv.setAttribute('aria-label', 'Cross-section below the lesion: ' + TRANS_ALT[k]);
-    $('fact').innerHTML = cite(FACTS[S.fact % FACTS.length]); $('pond').textContent = PONDER[S.fact % PONDER.length];
+    $('fact').innerHTML = cite(FACTS[S.fact % FACTS.length]); $('pond').innerHTML = cite(PONDER[S.fact % PONDER.length]);
     if (!quiet) $('sr').textContent = `${p.side ? 'Side panel' : 'Step ' + (k + 1)}: ${p.name}. ${p.cap}`;
     trans(k); cancelAnimationFrame(raf); S.t < 1 ? (raf = requestAnimationFrame(tick)) : draw();
   }
