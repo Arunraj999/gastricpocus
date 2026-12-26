@@ -15,6 +15,8 @@
 .sl-steps>button::before{counter-increment:sl;content:counter(sl);display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;margin-right:.5em;background:rgba(255,255,255,.18);font-size:.8em}
 .sl-steps>button[aria-selected="true"]::before{background:#06231F;color:#7FE3D8}
 .sl-card{border:1px solid var(--hair);border-radius:var(--r);background:var(--card);padding:24px;display:grid;gap:14px;box-shadow:var(--sh)}
+.sl-card{align-content:start}
+.sl-card>.chip{justify-self:start}
 .sl-card h3{margin:0}
 .sl-card p{margin:0;max-width:72ch}
 .sl-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
