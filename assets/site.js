@@ -573,17 +573,17 @@
   };
   P.practice = function () {
     var w = $("#lipid-w"), sel = $("#lipid-sel"), o = $("#lipid-out"); if (!w || !o) return;
-    var r = function (x) { return Math.round(x).toLocaleString("en-GB"); };
+    var r = function (x, d) { return (+x.toFixed(d == null ? 1 : d)).toLocaleString("en-GB", { maximumFractionDigits: 2 }); };
     var go = function () {
       var v = parseFloat(w.value);
       if (!(v > 0)) { o.innerHTML = '<p class="lede">Enter a weight.</p>'; return; }
-      var small = v < 70, bolus = small ? 1.5 * v : 100;
+      var bolus = 1.5 * v; /* UK handbook 3-10: every step is per kilogram, at any weight; the maximum is never rounded up */
       var step = function (n, big, label, text) { return '<div class="rc-step"><span class="rc-n">' + n + '</span><div><div class="big">' + big + "</div><b>" + label + "</b><p>" + text + "</p></div></div>"; };
       o.innerHTML =
-        step(1, r(bolus) + " mL", "Give now: bolus", "Over 2 to 3 minutes" + (small ? " (1.5 mL/kg)." : " (fixed dose at 70 kg and above).")) +
-        step(2, small ? (0.25 * v).toFixed(1) + " mL/min" : "200 to 250 mL", "Then: infusion", small ? "0.25 mL/kg/min, until the circulation is stable or the maximum is reached." : "Given over 15 to 20 minutes.") +
-        step(3, r(bolus) + " mL × 2", "If still unstable", "Repeat the bolus up to two more times, or raise the infusion to " + (0.5 * v).toFixed(1) + " mL/min (0.5 mL/kg/min).") +
-        step(4, r(12 * v) + " mL", "Do not exceed", "Maximum total dose, 12 mL/kg.");
+        step(1, r(bolus) + " mL", "First: bolus", "In circulatory arrest give it at once; without arrest, consider it early. Over 2 to 3 minutes (1.5 mL/kg).") +
+        step(2, r(0.25 * v, 2) + " mL/min", "At the same time: infusion", "15 mL/kg/h, which is " + r(15 * v) + " mL/h on a pump.") +
+        step(3, r(bolus) + " mL again", "At 5 and at 10 minutes, if unstable", "Repeat the bolus if the circulation is not stable or gets worse. At any time after 5 minutes, for the same reason, also increase the infusion once, to " + r(0.5 * v, 2) + " mL/min (30 mL/kg/h).") +
+        step(4, r(Math.floor(120 * v + 1e-6) / 10) + " mL", "Do not exceed", "Maximum total dose, 12 mL/kg.");
     };
     $("#lipid-form").addEventListener("submit", function (e) { e.preventDefault(); });
     w.addEventListener("input", function () { go(); });
@@ -843,7 +843,7 @@
       out.innerHTML = '<span class="eyebrow">' + D[s.drug].n + (s.epi ? " · " + T("dose.epi") : "") + '</span><div class="big">' + fmt(L.max) + ' mg</div><p>' + T("dose.max") + (s.conc ? ": <b>" + fmt(vol, 1) + " mL of " + s.conc + "%</b>" : "") + ".</p>" +
         '<dl class="work"><div><dt>' + T("dose.dw") + '</dt><dd>' + fmt(s.dw, 1) + " kg " + dwText(s.DW, s.w, fmt) + "</dd></div><div><dt>" + T("dose.wl") + "</dt><dd>" + L.perKg + " mg/kg × " + fmt(s.dw, 1) + " kg = " + fmt(L.byWt) + " mg</dd></div><div><dt>" + T("dose.cap") + "</dt><dd>" + L.cap + " mg" + (L.capped ? " (this is the limit that applies)" : "") + "</dd></div>" + (s.red ? "<div><dt>Risk-factor reduction</dt><dd>" + s.red + "% taken off</dd></div>" : "") + "</dl>" +
         dwNote(s.DW) +
-        '<div class="rescue"><b>20% lipid emulsion if toxicity is suspected</b><span>' + (s.dw < 70 ? "Bolus " + fmt(1.5 * s.dw) + " mL (1.5 mL/kg) over 2 to 3 min, then " + fmt(0.25 * s.dw, 1) + " mL/min (0.25 mL/kg/min)." : "Bolus 100 mL over 2 to 3 min, then 200 to 250 mL over 15 to 20 min.") + " Ceiling " + fmt(12 * s.dw) + ' mL (12 mL/kg). Follow your local emergency guideline. <a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-4">4</a></span></div>';
+        '<div class="rescue"><b>20% lipid emulsion for suspected serious systemic toxicity</b><span>Give at once in circulatory arrest; without arrest, consider it early. Bolus 1.5 mL/kg over 2 to 3 min (about 100 mL for a 70 kg adult), and at the same time start an infusion at 15 mL/kg/h (17.5 mL/min for a 70 kg adult). At 5 and 10 min, repeat the bolus if the circulation is not stable or gets worse. At any time after 5 min, for the same reason, also increase the infusion once, from 15 to 30 mL/kg/h. Do not exceed 12 mL/kg (840 mL for a 70 kg adult). <a class="cite" href="#ref-1">1</a><a class="cite" href="#ref-5">5</a> <a href="last.html#lipid-form"><b>Work out the volumes for this patient</b></a>. Follow your local emergency guideline.</span></div>';
       /* multi-injection plan: fractions of each drug\'s maximum are added together */
       var tot = 0, vt = 0;
       $$(".prow", rows).forEach(function (el, i) {
