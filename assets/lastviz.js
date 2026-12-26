@@ -37,7 +37,7 @@ const citer = refs => (...keys) => [...new Set(keys.flatMap(k => (refs && refs[k
 /* two clocks, each with its own zero: minutes after the injection (0 to 60), and minutes after the first features of toxicity (0 to 360) */
 export const CLOCKS = { inj: { max: 60, zero: 'The injection', ticks: [[0, 'injection'], [30, '30 min'], [60, '60 min']] }, ev: { max: 360, zero: 'The first features', ticks: [[0, '0'], [120, '2 h'], [360, '6 h']] } };
 export const fmtMin = m => { m = Math.round(m); if (m < 60) return `${m} minute${m === 1 ? '' : 's'}`; const h = Math.floor(m / 60), r = m % 60; return `${h} hour${h === 1 ? '' : 's'}${r ? ` ${r} minute${r === 1 ? '' : 's'}` : ''}`; };
-export const STEPS = ['Stop all local anaesthetic, pumps included, and call for help.', 'Secure the airway and give 100% oxygen.', 'Give 20% lipid emulsion early in any event judged potentially serious.', 'Afterwards: observe and report.'];
+export const STEPS = ['Stop all local anaesthetic, pumps included, and call for help.', 'Secure the airway and give 100% oxygen.', 'Cardiac arrest: give 20% lipid emulsion. No arrest: consider it early.', 'Afterwards: observe and report.'];
 
 export function mountLastViz(host, opts = {}) {
   if (!document.getElementById('lv-css')) { const s = document.createElement('style'); s.id = 'lv-css'; s.textContent = CSS; document.head.appendChild(s); }
