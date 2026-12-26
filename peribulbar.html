@@ -441,7 +441,7 @@
 <script src="assets/i18n-text.js?v=94"></script>
 <script src="assets/content.js?v=105"></script>
 <script src="assets/usim.js"></script>
-<script src="assets/site.js?v=99"></script>
+<script src="assets/site.js?v=100"></script>
 <script src="assets/bp/peribulbar.js?v=7"></script>
 <script src="assets/blockplayer.js?v=137"></script>
 <script type="module">var host = document.getElementById('eye-3d'); if (host) { var keep = host.innerHTML, done = false; var go = function () { if (done) return; done = true; host.textContent = ''; import('./assets/eyeintro.js?v=2').then(function (m) { return m.mountEye(host, { view: host.dataset.view, cite: {"anker": 76, "ripart": 2, "natori1995": 56} }); }).then(function () { host.dataset.ready = '1'; }).catch(function (e) { console.warn('eye', e); host.innerHTML = keep; }); }; if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '700px' }); io.observe(host); } else go(); }</script>
