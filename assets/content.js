@@ -280,6 +280,7 @@ window.NORA = {
     { name: "Intermediate cervical plexus block", region: "head", page: "superficial-cervical-plexus.html", also: "ICP carotid endarterectomy clavicle thyroid neck" },
     { name: "Deep cervical plexus block", region: "head", page: "deep-cervical-plexus.html", also: "DCP C2 C3 C4 carotid endarterectomy neck phrenic" },
     { name: "Supraclavicular nerve block", region: "head", page: "supraclavicular-nerve.html", also: "SCN clavicle fracture cutaneous shoulder skin intermediate cervical plexus" },
+    { name: "Eye blocks: introduction (the eye and orbit in 3D)", region: "head", page: "eye-blocks-anatomy.html", also: "introduction relevant anatomy eye orbit globe Tenon capsule sub-Tenon space conjunctiva extraocular muscles optic nerve ciliary ganglion peribulbar retrobulbar extraconal intraconal" },
     { name: "Sub-Tenon's block", region: "head", page: "sub-tenon.html", also: "eye ophthalmic cataract vitreoretinal cannula Tenon capsule" },
     { name: "Peribulbar block", region: "head", page: "peribulbar.html", also: "eye ophthalmic extraconal akinesia cataract vitreoretinal" },
     { name: "Retrobulbar block", region: "head", page: "peribulbar.html", also: "eye ophthalmic intraconal akinesia cataract vitreoretinal" },
