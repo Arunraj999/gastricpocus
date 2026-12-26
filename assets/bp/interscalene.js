@@ -9,6 +9,8 @@
   var SILV = { short: "Silverstein 2000", cite: "Silverstein WB, Saiyed MU, Brown AR. Interscalene block with a nerve stimulator: a deltoid motor response is a satisfactory endpoint for successful block. Reg Anesth Pain Med 2000; 25: 356-9.", url: "https://doi.org/10.1053/rapm.2000.7597" };
   var BORG = { short: "Borgeat 2012", cite: "Borgeat A, Ekatodramis G, Guzzella S, Ruland P, Votta-Velis G, Aguirre J. Deltoid, triceps, or both responses improve the success rate of the interscalene catheter surgical block compared with the biceps response. Br J Anaesth 2012; 109: 975-80.", url: "https://doi.org/10.1093/bja/aes296" };
   var TONI = { short: "Tonidandel 2002", cite: "Tonidandel WL, Mayfield JB. Successful interscalene block with a nerve stimulator may also result after a pectoralis major motor response. Reg Anesth Pain Med 2002; 27: 491-3.", url: "https://doi.org/10.1053/rapm.2002.34332" };
+  var BLUM = { short: "Blumenthal 2003", cite: "Blumenthal S, Nadig M, Borgeat A. Pectoralis major motor for interscalene block: what to do with it? Reg Anesth Pain Med 2003; 28: 155.", url: "https://doi.org/10.1053/rapm.2003.50034" };
+  var ZHAO = { short: "Zhao 2023", cite: "Zhao Y, Qin S, Yang X, Gao C, Yuan X, Li T, Chen Z. Comparison of the anesthesia effect of ultrasound-guided middle and low interscalene brachial plexus block: a randomized, controlled, non-inferiority trial. BMC Anesthesiol 2023; 23: 1.", url: "https://doi.org/10.1186/s12871-022-01963-4" };
   var SINHA = { short: "Sinha 2007", cite: "Sinha SK, Abrams JH, Weller RS. Ultrasound-guided interscalene needle placement produces successful anesthesia regardless of motor stimulation above or below 0.5 mA. Anesth Analg 2007; 105: 848-52.", url: "https://doi.org/10.1213/01.ane.0000271912.84440.01" };
   var RIEG = { short: "Riegler 1992", cite: "Riegler FX. Brachial plexus block with the nerve stimulator: motor response characteristics at three sites. Reg Anesth 1992; 17: 295-9.", url: "https://pubmed.ncbi.nlm.nih.gov/1419945/" };
   var ASRAN = { short: "Khurana 2020 (ASRA News)", cite: "Khurana J, Ip VHY, Sondekoppam Vijayashankar R, Tsui B. Nerve stimulator in regional anesthesia: is it out of vogue? ASRA News, 1 November 2020.", url: "https://asra.com/guidelines-articles/how-i-do-it/asra-news/2020/11/01/nerve-stimulator-in-regional-anesthesia-is-it-out-of-vogue" };
@@ -21,11 +23,14 @@ var KLEIN = { short: "Klein 2009", cite: "Klein SM, Pham Dang C, Horlocker TT, B
       /* block-level record */
       start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
       note: "Start current: sources differ. 1 to 1.5 mA (Khurana 2020); 0.5 mA throughout in the stimulator arm of the trial the page cites (ref 7). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz; Play the block starts its search at 1.0 mA and comes down. Accept a twitch that is still present at 0.5 mA or less (ref 7). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 22). No twitch does not prove distance (ref 23). With the needle placed by ultrasound, success was the same above and below 0.5 mA (Sinha 2007).",
-      sources: ["ref:7", "ref:22", "ref:23", ASRAN, SINHA, RIEG, NEAL, MIL],
+      sources: ["ref:7", "ref:22", "ref:23", ASRAN, SINHA, RIEG, NEAL, MIL, KLEIN, TONI, ZHAO, BLUM],
       other: [
   { movement: "Shoulder shrug: scapular elevation", muscles: "trapezius", nerve: "accessory nerve (cranial nerve XI)", roots: "XI, with C3 and C4", acceptable: false,
     action: "withdraw and redirect forwards, towards the interscalene groove: the tip is behind the plexus",
     note: "A trapezius twitch means that the needle tip is too far back (Buckenmaier 2008). The accessory nerve is not part of the brachial plexus." },
+  { movement: "Twitch of the front of the chest", muscles: "pectoralis major", nerve: "fibres for the lateral and medial pectoral nerves, still inside the plexus at this level", roots: "C5 to T1", acceptable: false,
+    action: "the needle is slightly too far forward. Withdraw a little, redirect backwards towards the groove, and look for a deltoid or biceps twitch",
+    note: "Sources differ. An atlas reads this twitch as a needle less than 0.5 cm too far forward (Klein 2009). One retrospective series accepted it: the block succeeded in 38 of 40, as after a biceps (38 of 40) or a deltoid twitch (37 of 40) (Tonidandel 2002). The authors of a reply to that series had only seen it together with another twitch, mainly biceps (Blumenthal 2003). A later trial under ultrasound also counted it as a response of the superior trunk (Zhao 2023)." },
   { movement: "Local twitch of a neck muscle", muscles: "sternocleidomastoid or a scalene muscle", nerve: "the muscle itself is stimulated; sternocleidomastoid also through the accessory nerve (cranial nerve XI)", roots: "", acceptable: false,
     action: "do not inject: the tip is in or against the muscle, not beside the plexus. Find the tip on ultrasound and redirect towards the groove",
     note: "The twitch stays in the neck. A plexus response moves the shoulder, arm, forearm or hand." }
@@ -41,10 +46,10 @@ var KLEIN = { short: "Klein 2009", cite: "Klein SM, Pham Dang C, Horlocker TT, B
       c6: { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: NOTE_THR,
         responses: [
           { movement: "Elbow flexion", muscles: "biceps, brachialis", nerve: "musculocutaneous nerve", roots: "C5, C6", acceptable: true, move: "elbowflex", sketch: "elbowflex",
-            note: "In the ISNCSCI motor examination (ASIA) the elbow flexors are the key muscle of C5 and the wrist extensors the key muscle of C6; biceps takes fibres from both roots (Gray's). The page's reference 21 names the same standard under its key sensory points. An interscalene block followed a biceps response in stimulator series (Silverstein 2000, Tonidandel 2002). A twitch of pectoralis major has also been accepted at this level: the block succeeded in 38 of 40, as after a biceps (38 of 40) or a deltoid twitch (37 of 40) (Tonidandel 2002). An atlas reads it as a needle lying slightly in front of the plexus (Klein 2009)." },
+            note: "In the ISNCSCI motor examination (ASIA) the elbow flexors are the key muscle of C5 and the wrist extensors the key muscle of C6; biceps takes fibres from both roots (Gray's). The page's reference 21 names the same standard under its key sensory points. An interscalene block followed a biceps response in stimulator series (Silverstein 2000, Tonidandel 2002). A pectoralis major twitch is listed under the other responses." },
           { movement: "Wrist extension", muscles: "extensor carpi radialis longus and brevis", nerve: "radial nerve", roots: "C6, C7", acceptable: true, move: "wristext", sketch: "wristext" }
         ],
-        sources: [SILV, TONI, KLEIN, RIEG, "ref:21", ISN, ROOTS] },
+        sources: [SILV, TONI, RIEG, "ref:21", ISN, ROOTS] },
       c7: { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: NOTE_THR,
         responses: [
           { movement: "Elbow extension", muscles: "triceps", nerve: "radial nerve", roots: "C6, C7, C8", acceptable: true, move: "elbowext", sketch: "elbowext",
