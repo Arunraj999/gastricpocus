@@ -1456,11 +1456,17 @@ function drawStill(C) {
   const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, pw, ph); ctx.drawImage(r.domElement, 0, 0, pw, ph);
   r.setPixelRatio(prev); r.setSize(C.W, C.H, false); S.drawn = pw;
 }
+/* is the opening picture still on its way to its resting size? Asked of the browser, not of a clock */
+function stillShrinks(C, w) {
+  const e = C.dom.still; if (e.getAnimations) return e.getAnimations().some(a => a.playState !== 'finished' && a.playState !== 'idle');
+  return !C.reduce && Math.abs(w - (C.narrow ? 0.46 * C.W : Math.min(0.27 * C.W, 300))) > 6;
+}
 function placeStill(C) {
   const S = C.still, d = C.dom; if (!S) { d.still.hidden = true; C.stillRect = null; return; }
   const b = S.box, i = d.stillBox;
   const ch = (d.stillImg || d.stillCv).clientHeight, cw = (d.stillImg || d.stillCv).clientWidth; i.style.left = (b[0] * cw) + 'px'; i.style.top = (b[1] * ch) + 'px'; i.style.width = (b[2] * cw) + 'px'; i.style.height = (b[3] * ch) + 'px';
-  const sr = d.stage.getBoundingClientRect(), fr = d.still.getBoundingClientRect(), big = d.still.classList.contains('hl') || (C.stillMove || 0) > performance.now();
+  const sr = d.stage.getBoundingClientRect(), fr = d.still.getBoundingClientRect(), hl = d.still.classList.contains('hl'), run = !hl && stillShrinks(C, fr.width), big = hl || run || (C.stillMove || 0) > performance.now();
+  if (run) C.stillMove = Math.max(C.stillMove || 0, performance.now() + 60);   /* a busy page can start the shrink late: look again until it has really ended */
   /* the place it rests in is what the block is laid out round; while it is enlarged for the first tour step only the small box follows it */
   if (!big) C.stillRect = { x: fr.left - sr.left, y: fr.top - sr.top, w: fr.width, h: fr.height };
   else if (!C.stillRect) { const w = C.narrow ? 0.46 * C.W : Math.min(0.27 * C.W, 300); C.stillRect = { x: C.narrow ? 8 : 12, y: C.narrow ? 8 : 12, w, h: w * ch / Math.max(cw, 1) + (C.narrow ? 3 : 37) }; }
@@ -2050,10 +2056,12 @@ function render(C, now) {
   const full = C.needFull && !C.camTween && now - (C.lastFull || 0) > 130 && (!C.user || now - (C.lastMove || 0) > 0); if (full) { C.needFull = false; C.lastFull = now; }
   updateOverlay(C, full);
 }
+const isBig = C => C.dom.still.classList.contains('hl');
 function frame(C, now) {
   if (C.dead) return; C.raf = requestAnimationFrame(t => frame(C, t)); if (C.asleep || !C.renderer || !C.live || C.lost) return;
   if (C.settle && now - (C.lastMove || 0) > 260) { C.settle = false; C.needFull = true; C.dirty = true; }
-  if (C.stillMove) { const end = performance.now() >= C.stillMove; if (end) C.stillMove = 0; placeStill(C); if (end) C.needFull = true; C.dirty = true; }
+  if (C.stillMove) { const end = performance.now() >= C.stillMove; if (end) C.stillMove = 0; placeStill(C); if (end) C.needFull = true; C.dirty = true;
+    if (end && !C.stillMove && C.stillLate && !isBig(C)) { C.stillLate = false; goView(C, C.S.view, 0); } }   /* the page was resized while the picture was enlarged or shrinking: lay the block out round its resting place */
   render(C, now);
 }
 function bindEvents(C) {
@@ -2093,7 +2101,7 @@ function bindEvents(C) {
   on(C.dom.gl, 'webglcontextlost', e => { e.preventDefault(); C.lost = true; });
   on(C.dom.gl, 'webglcontextrestored', () => { C.lost = false; C.renderer.setClearColor(0x000000, 0); if (C.envRT) C.envRT.dispose(); C.envRT = studioEnv(C.renderer, C.paper); C.scene.environment = C.envRT.texture; if (C.still && C.still.scene) C.still.scene.environment = C.envRT.texture; C.dirty = true; C.needFull = true; });
 }
-function relayout(C) { placeStill(C); if (C.still && !C.still.image && Math.abs((C.still.drawn || 0) - Math.round(stillWidth(C) * Math.min(window.devicePixelRatio || 1, 2))) > 40) { drawStill(C); placeStill(C); } goView(C, C.S.view, 0); C.needFull = true; C.dirty = true; }
+function relayout(C) { if (C.still && (C.stillMove || isBig(C))) C.stillLate = true; placeStill(C); if (C.still && !C.still.image && Math.abs((C.still.drawn || 0) - Math.round(stillWidth(C) * Math.min(window.devicePixelRatio || 1, 2))) > 40) { drawStill(C); placeStill(C); } goView(C, C.S.view, 0); C.needFull = true; C.dirty = true; }
 function playTimeline(C, on) {
   const n = C.needles.length; if (!n) return; C.S.playing = false; clearTimeout(C.stepTimer); if (on && C.S.cath) { C.S.cath = false; syncVis(C, 0); }
   if (on) { if (C.S.x >= n - 1e-6) setTimeline(C, 0);
