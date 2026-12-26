@@ -18,6 +18,16 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=102">
 <script data-goatcounter="https://regionalanesthesia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+.eyefigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.eyefigs a{display:block;font-weight:800;font-size:17px;line-height:1.25;color:#fff;background:#16305f;border:2px solid #4a6aa8;border-radius:14px;padding:14px 10px;min-height:64px;text-align:center;text-decoration:none}
+.eyefigs a small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:3px}
+.eyefigs a:hover{border-color:#F4B63F}.eyefigs a:focus-visible{outline:3px solid #F4B63F;outline-offset:2px}
+@media (max-width:760px){.eyefigs{grid-template-columns:1fr}.eyefigs a{font-size:16px;min-height:52px;padding:9px 6px}}
+.eye-one .he-nav{display:none}
+.eye-more{border-top:1px solid #22345c}
+#eye,#eye-cut,#eye-muscles{scroll-margin-top:80px}
+</style>
 </head>
 <body data-page="block">
 <div id="site-header"></div>
@@ -32,12 +42,25 @@
 
 <section id="eye" class="band ink"><div class="wrap">
 <div class="head"><p class="eyebrow"><span class="dot"></span>Rotating 3D model</p><h2>The right eye in its orbit</h2></div>
+<nav class="eyefigs" aria-label="The three figures"><a href="#eye">The eye, opened<small>Seven views</small></a><a href="#eye-cut">Sliding cut<small>Move a cut through the eye</small></a><a href="#eye-muscles">The whole eye<small>Its muscles and their nerves</small></a></nav>
 <div id="eye-intro"><p class="note" style="color:#C9D5EE">This rotating figure needs JavaScript and WebGL.</p></div>
 <p class="fig-cap" style="font-size:14px;color:#C9D5EE;margin:12px 0 0;max-width:860px">Choose a button above the model, then drag to turn it. The names can be switched off. A right eye is shown: the nose is on the side of the optic nerve and medial rectus, the temple on the side of lateral rectus.</p>
 </div></section>
 
+<section id="eye-cut" class="band ink eye-more"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Rotating 3D model</p><h2>Sliding cut through the eye and the orbit</h2></div>
+<div id="eye-fig-cut" class="eye-one" data-view="cut"><p class="note" style="color:#C9D5EE">This rotating figure needs JavaScript and WebGL.</p></div>
+<p class="fig-cap" style="font-size:14px;color:#C9D5EE;margin:12px 0 0;max-width:860px">Move the slider to pass the cut through the eye, half a millimetre at a time. Choose the direction of the cut below the model, and drag to turn it. Draft awaiting review.</p>
+</div></section>
+
+<section id="eye-muscles" class="band ink eye-more"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Rotating 3D model</p><h2>The whole eye with its muscles and nerves</h2></div>
+<div id="eye-fig-muscles" class="eye-one" data-view="muscles"><p class="note" style="color:#C9D5EE">This rotating figure needs JavaScript and WebGL.</p></div>
+<p class="fig-cap" style="font-size:14px;color:#C9D5EE;margin:12px 0 0;max-width:860px">Choose a muscle to see its nerve and its action, then drag to turn the eye. Draft awaiting review.</p>
+</div></section>
+
 <section style="padding-top:44px"><div class="wrap doc">
-<nav class="toc" aria-label="On this page"><a href="#eye"><span>01</span>The model</a><a href="#buttons"><span>02</span>What each button shows</a><a href="#model"><span>03</span>About the model</a><a href="#next"><span>04</span>The blocks</a><a href="#references"><span>05</span>References</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#eye"><span>01</span>The eye, opened</a><a href="#eye-cut"><span>02</span>Sliding cut</a><a href="#eye-muscles"><span>03</span>The whole eye</a><a href="#buttons"><span>04</span>What each button shows</a><a href="#model"><span>05</span>About the model</a><a href="#next"><span>06</span>The blocks</a><a href="#references"><span>07</span>References</a></nav>
 <article>
 <section id="buttons"><h2>What each button shows</h2>
 <ul>
@@ -67,5 +90,20 @@
 <script src="assets/content.js?v=105"></script>
 <script src="assets/site.js?v=96"></script>
 <script type="module">import { mountEye } from './assets/eyeintro.js?v=2'; var host = document.getElementById('eye-intro'); var keep = host ? host.innerHTML : ''; if (host) { host.textContent = ''; Promise.resolve().then(function () { return mountEye(host, { cite: {"anker": 1, "guise": 2, "ripart": 16, "margolis": 3, "tesapirat2020": 4, "natori1995": 5, "kim2016": 26, "khan2014": 15, "kakizaki2025": 27, "wiedenmann2023": 28}, debug: /[?&]check=1/.test(location.search) }); }).then(function (api) { host.dataset.ready = '1'; }).catch(function (e) { console.warn('eye', e); host.innerHTML = keep; }); }</script>
+<script type="module">
+/* The sliding cut and the whole eye, each as a figure of its own. A figure starts when it comes near the screen; on a phone it is closed again when it is far away, so that only the figures in reach use memory. */
+var CITE = {"anker": 1, "guise": 2, "ripart": 16, "margolis": 3, "tesapirat2020": 4, "natori1995": 5, "kim2016": 26, "khan2014": 15, "kakizaki2025": 27, "wiedenmann2023": 28}, PHONE = matchMedia('(max-width:760px)').matches;
+[].forEach.call(document.querySelectorAll('.eye-one'), function (host) {
+  var keep = host.innerHTML, api = null, state = 0;
+  function open() { if (state) return; state = 1; host.textContent = '';
+    import('./assets/eyeintro.js?v=2').then(function (m) { return m.mountEye(host, { view: host.dataset.view, views: [host.dataset.view], cite: CITE }); })
+      .then(function (a) { api = a; state = 2; host.style.minHeight = ''; host.dataset.ready = '1'; })
+      .catch(function (e) { console.warn('eye', e); state = 3; host.innerHTML = keep; }); }
+  function close() { if (state !== 2 || !api || !api.destroy) return; host.style.minHeight = host.offsetHeight + 'px'; api.destroy(); api = null; state = 0; delete host.dataset.ready; }
+  if (!('IntersectionObserver' in window)) { open(); return; }
+  new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) open(); }, { rootMargin: '500px' }).observe(host);
+  if (PHONE) new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting) close(); }, { rootMargin: '1500px' }).observe(host);
+});
+</script>
 </body>
 </html>
