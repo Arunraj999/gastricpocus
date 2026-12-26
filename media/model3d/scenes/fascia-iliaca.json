@@ -985,7 +985,7 @@
    "anchor": {
     "z": 872
    },
-   "note": "Leaves the pelvis between iliacus and psoas, beneath the fascia iliaca, and passes under the inguinal ligament lateral to the femoral artery. A reliable target: sensory block in 88% after a landmark injection with contrast.[17] Striped parts (a fine dashed line along the nerve): the path of the source model was moved by NORA² (the lumbar part into psoas; the thigh part lateral to the artery). Drawn from inside psoas downwards and its upper end fades: the plexus is not in the data, so no line is drawn to the spine. Below the ligament it thins and its smaller branches fan out. Root values are not stated on the page: L2 to L4 is standard anatomy (as femoral.html and lfcn.html have it) and is not written on the model until Dr Mohanraj confirms it.",
+   "note": "Leaves the pelvis between iliacus and psoas, beneath the fascia iliaca, and passes under the inguinal ligament lateral to the femoral artery. A reliable target: sensory block in 88% after a landmark injection with contrast.[17] Striped parts (a fine dashed line along the nerve): the path of the source model was moved by NORA² (the lumbar part into psoas; the thigh part lateral to the artery). Drawn from inside psoas downwards and its upper end fades: the plexus is not in the data, so no line is drawn to the spine. Below the ligament it thins and its smaller branches fan out.",
    "citation": "Statements from the page text (Anatomy), reference [17]. Path: Z-Anatomy \"Femoral nerve\", position corrected by NORA² where striped; drawn as a smooth tube through the stored points."
   },
   {
@@ -1038,7 +1038,7 @@
    "anchor": {
     "z": 842
    },
-   "note": "Runs in the iliac fossa beneath the fascia iliaca and passes under the inguinal ligament close to the anterior superior iliac spine. A reliable target: sensory block in 90% after a landmark injection with contrast.[17] Striped part: laid on the front of iliacus by NORA²; where it leaves psoas is a modelling choice. Drawn from inside psoas downwards; its branches in the thigh are not drawn. Root values are not stated on the page: L2, L3 is standard anatomy (as femoral.html and lfcn.html have it) and is not written on the model until Dr Mohanraj confirms it.",
+   "note": "Runs in the iliac fossa beneath the fascia iliaca and passes under the inguinal ligament close to the anterior superior iliac spine. A reliable target: sensory block in 90% after a landmark injection with contrast.[17] Striped part: laid on the front of iliacus by NORA²; Drawn from inside psoas downwards; its branches in the thigh are not drawn.",
    "citation": "Statements from the page text (Anatomy), reference [17]. Path: Z-Anatomy \"Lateral femoral cutaneous nerve\", position corrected by NORA² where striped; drawn as a smooth tube through the stored points."
   },
   {
@@ -1070,7 +1070,7 @@
    "anchor": {
     "z": 846
    },
-   "note": "Runs along the medial border of psoas, deep in the pelvis, and leaves through the obturator canal. Reached inconsistently, even from above the ligament: 38% after a landmark injection [17]; MRI spread to its expected position in 8 of 10 suprainguinal and 1 of 10 infrainguinal injections [1]; blocked in 2.4% after 40 mL above the ligament in a 2026 trial [10]. Much of it lies behind psoas, so it is drawn to show through. Drawn from inside psoas to the obturator canal: no line is drawn to the spine. Root values are not stated on the page: L2 to L4 is standard anatomy (as femoral.html and lfcn.html have it) and is not written on the model until Dr Mohanraj confirms it.",
+   "note": "Runs along the medial border of psoas, deep in the pelvis, and leaves through the obturator canal. Reached inconsistently, even from above the ligament: 38% after a landmark injection [17]; MRI spread to its expected position in 8 of 10 suprainguinal and 1 of 10 infrainguinal injections [1]; blocked in 2.4% after 40 mL above the ligament in a 2026 trial [10]. Much of it lies behind psoas, so it is drawn to show through. Drawn from inside psoas to the obturator canal: no line is drawn to the spine.",
    "citation": "Statements from the page text, references [1], [10] and [17]. Path: Z-Anatomy \"Obturator nerve\", as supplied, drawn as a smooth tube through the stored points."
   },
   {
