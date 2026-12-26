@@ -8,7 +8,7 @@
       b.addEventListener("click", function () {
         var ok = b.getAttribute("data-v") === right;
         bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        v.textContent = ok ? "Yes. " : "Not this one. "; a.hidden = false; c.classList.add("done");
+        v.textContent = ok ? "Correct. " : "Not quite. "; a.hidden = false; c.classList.add("done");
       });
     });
   });
