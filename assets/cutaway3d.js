@@ -1099,7 +1099,7 @@ function materialsFor(R, G, L) {
     case 'muscle': { const c = rec.colour || '#B4574C', has = !!R.m.pi, sv = seedVec(rec.id).x;   /* bundle size differs a little from muscle to muscle */
       const cut = T('MUSCUT', { c: [tone(c, 0.03), tone(c, -0.12), '#E9C6BA', '#DCD2BE', '#EFE8DE'], cell: 0.95 + 0.45 * (sv - Math.floor(sv)), rim: 0.2, defs: Object.assign({ CW_FACE: 1 }, has ? { CW_MUS: 1 } : { CW_MUS: 1, CW_NEUTRAL: 1 }) });
       const out = muscleOuter(rec, G, L, R); return [out, cut, out]; }
-    case 'bone': { const out = T('BONEOUT', { c: ['#ECEAE4'] }), cut = T('BONECUT', { c: ['#EEEBE4', '#E6D9CB', '#8A2E2B', '#B04A42'], defs: { CW_FACE: 1 } }); return [out, cut, out]; }
+    case 'bone': { const out = T('BONEOUT', { c: ['#ECEAE4'] }), cut = T('BONECUT', { c: Array.isArray(rec.cut_colours) && rec.cut_colours.length === 4 ? rec.cut_colours : ['#EEEBE4', '#E6D9CB', '#8A2E2B', '#B04A42'], defs: { CW_FACE: 1 } }); return [out, cut, out]; }
     case 'disc': if (rec.kind === 'cartilage' || rec.cut_fill === 'cartilage') { const out = T('CARTOUT', { c: ['#E6E8E8', '#D9DDDF'], coat: 0.45, coatRough: 0.25 }), cut = T('CARTCUT', { c: ['#E9EBEA', '#DDE1E2', '#CDD2D4'], defs: { CW_FACE: 1 }, coat: 0.35, coatRough: 0.25 }); return [out, cut, out]; }   /* costal and other hyaline cartilage: pale grey-white, no disc rings */
       { const out = T('DISCOUT', { c: ['#C4D3E2', '#AFC3D8'], coat: 0.6, coatRough: 0.2 }), cut = T('DISCCUT', { c: ['#CBD8E6', '#AFC3D8', '#EDF1F6'], defs: { CW_FACE: 1 }, coat: 0.5, coatRough: 0.2 }); return [out, cut, out]; }
     case 'lung': { const out = T('LUNGOUT', { c: ['#D9A39C', '#CF948E'], coat: 0.5, coatRough: 0.2 }), cut = T('LUNGCUT', { c: ['#D89F99', '#C4827E', '#EAD3CF'], defs: { CW_FACE: 1 } }); return [out, cut, out]; }
@@ -2122,7 +2122,7 @@ async function start(C) {
   measure(C);
   if (!initGL(C)) {   /* no WebGL2: the poster of the default view, with the same words */
     C.needles = []; C.paths = []; C.layers = []; C.skipped = []; C.depLayer = { recs: [] }; C.layerById = new Map(); buildFurniture(C); d.load.hidden = true; d.still.hidden = true; d.views.hidden = d.lay.hidden = d.ndl.hidden = true;
-    const im = document.createElement('img'); im.className = 'cw3d-poster'; im.alt = clean(man.name) + ': picture of the default view.'; im.src = new URL(o.block + '.jpg', POSTERS).href; d.stage.appendChild(im); C.fallback = true; return getState(C);
+    const im = document.createElement('img'); im.className = 'cw3d-poster'; im.alt = clean(man.name) + ': picture of the default view.'; im.src = new URL(o.block + '.jpg?v=192', POSTERS).href; d.stage.appendChild(im); C.fallback = true; return getState(C);
   }
   measure(C); C.G.shared.uAtlas.value = C.blank = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); C.blank.needsUpdate = true;
   buildBlock(C);

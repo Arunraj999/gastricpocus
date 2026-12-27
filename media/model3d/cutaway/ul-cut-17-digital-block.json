@@ -2985,7 +2985,13 @@
       "v1"
      ]
     ]
-   }
+   },
+   "cut_colours": [
+    "#F4F1EA",
+    "#E9DFD0",
+    "#C9A07C",
+    "#D8B592"
+   ]
   },
   {
    "id": "extensor_digitorum_r",
@@ -6049,7 +6055,13 @@
       ],
       "note": "its base, cut; real geometry",
       "show": "label",
-      "data_name": "proximal_phalanx_of_third_finger_of_hand_r"
+      "data_name": "proximal_phalanx_of_third_finger_of_hand_r",
+      "cut_colours": [
+       "#F4F1EA",
+       "#E9DFD0",
+       "#C9A07C",
+       "#D8B592"
+      ]
      },
      {
       "name": "Palmar digital nerve",
