@@ -658,7 +658,7 @@ export function mountEspScene(el, opts = {}) {
     const load = $('.esp3d-load'), sizes = {}, say = () => { const got = Object.values(sizes).reduce((a, b) => a + b, 0), tot = M ? M.chunks.bones.bytes + M.chunks.bones_full.bytes : 7.6e6; if (load) load.textContent = `Loading 3D anatomy… ${Math.min(99, Math.round(got / tot * 100))}%`; };
     M = await getJSON(ESP + 'esp.json', { cache: 'no-cache' }); if (disposed) return;
     const v = '?v=' + encodeURIComponent(M.generated + '.' + M.version), bin = c => ESP + c.file + '?v=' + c.sha256.slice(0, 10);
-    [G, I, bonesBuf, fullBuf] = await Promise.all([getJSON(ESP + 'group.json' + v), getJSON(ESP + 'info.json' + v + '.1'), getBytes(bin(M.chunks.bones), n => { sizes.a = n; say(); }), getBytes(bin(M.chunks.bones_full), n => { sizes.b = n; say(); })]);
+    [G, I, bonesBuf, fullBuf] = await Promise.all([getJSON(ESP + 'group.json' + v), getJSON(ESP + 'info.json' + v + '.2'), getBytes(bin(M.chunks.bones), n => { sizes.a = n; say(); }), getBytes(bin(M.chunks.bones_full), n => { sizes.b = n; say(); })]);
     if (disposed) return;
     BOX.full = G.camera.frame_box;
     for (const s of M.structures) {

@@ -31,8 +31,8 @@
     "why": "The nerve runs in a thin plane between two muscle layers, a few millimetres from the pleura."
    },
    "target": {
-    "name": "Plane between the internal and innermost intercostal muscles",
-    "where": "deep to the internal intercostal muscle, superficial to the innermost intercostal muscle, just below the rib above",
+    "name": "Plane deep to the internal intercostal muscle or its membrane, superficial to the innermost intercostal muscle",
+    "where": "deep to the internal intercostal muscle, which becomes a membrane at and medial to the angle of the rib; superficial to the innermost intercostal muscle; just below the rib above",
     "src": [
      "R2"
     ]
@@ -50,7 +50,7 @@
       "External intercostal muscle",
       "Internal intercostal muscle"
      ],
-     "endpoint": "In the plane deep to the internal intercostal muscle, just below the eighth rib, short of the pleura [R2].",
+     "endpoint": "In the plane deep to the internal intercostal muscle or its membrane, just below the eighth rib, short of the pleura [R2].",
      "src": [
       "R2",
       "R12",
@@ -174,7 +174,7 @@
     {
      "n": 7,
      "adds": "Internal intercostal muscle",
-     "caption": "The internal intercostal muscle lies deep to the external. Towards the spine it is replaced by the internal intercostal membrane.",
+     "caption": "The internal intercostal muscle lies deep to the external. At and medial to the angle of the rib it is replaced by the internal intercostal membrane.",
      "cite": [
       "PAGE",
       "CA"
@@ -192,7 +192,7 @@
     {
      "n": 9,
      "adds": "Plane between internal and innermost intercostal",
-     "caption": "The target: the plane between the internal and the innermost intercostal muscles, just below the rib above.",
+     "caption": "The target: the plane deep to the internal intercostal muscle or its membrane and superficial to the innermost intercostal muscle, just below the rib above.",
      "cite": [
       "R2"
      ]

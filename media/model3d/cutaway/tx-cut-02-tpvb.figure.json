@@ -15,9 +15,9 @@
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft figure awaiting review.",
    "patient_still": {
     "position": "Sitting (the page describes the landmark technique with the patient sitting [R1]).",
-    "caption": "Adult model, right side of the upper back at T5/T6, probe along the spine just lateral to the midline. Illustrative.",
+    "caption": "Adult model, right side of the upper back at T5/T6: probe parasagittal, about 3 cm from the midline. The block is described here with the patient sitting. Illustrative.",
     "probe": {
-     "site": "Over the right T5 and T6 transverse processes, along the spine (sagittal), just lateral to the spinous processes",
+     "site": "Over the right T5 and T6 transverse processes, along the spine (parasagittal), about 3 cm from the midline",
      "orientation": "Sagittal (long axis of the spine)",
      "src": [
       "R1",
@@ -288,7 +288,7 @@
     {
      "n": 1,
      "adds": "Skin",
-     "caption": "Skin of the right upper back at T5/T6, just lateral to the spinous processes.",
+     "caption": "Skin of the right upper back at T5/T6, about 3 cm from the midline.",
      "cite": [
       "R1"
      ]

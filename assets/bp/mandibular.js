@@ -105,10 +105,10 @@
     cap: "Adult, left side, front to the left; the zygomatic arch, masseter and ramus are cut away. The needle enters below the middle of the arch over the mandibular notch, meets the lateral pterygoid plate, and is withdrawn slightly and redirected backwards and downwards to the mandibular nerve leaving the foramen ovale. The maxillary artery is drawn on the outer surface of the lateral pterygoid, its usual course, with the deep course dashed. Proportions illustrative. Original illustration, not to scale." };
 
   R.mand_cs = {
-    title: "Mandibular nerve block: lateral extraoral approach through the mandibular notch, with a nerve stimulator",
+    title: "Axial section below the zygomatic arch for the lateral extraoral approach with a nerve stimulator (anatomy, not an ultrasound view)",
     scanTitle: "Schematic transverse section below the zygomatic arch, through the mandibular notch, adult (not an ultrasound image)",
     mm: 0.11, entry: [372, 46], target: [358, 306], ori: ["Anterior", "Posterior"], no3d: 1,
-    sv: { region: "Left side of the head", view: { body: "head" } }, coverVol: 5,
+    sv: { region: "Right side of the head", view: { body: "head" } }, coverVol: 5,
     fascia: [
       { id: "inv", n: "Skin", d: SKIN, t: "The skin below the zygomatic arch. No fascial pop is modelled for this block." },
       { id: "pre", n: "Skin", d: SKIN, t: "The skin below the zygomatic arch. No fascial pop is modelled for this block." }
