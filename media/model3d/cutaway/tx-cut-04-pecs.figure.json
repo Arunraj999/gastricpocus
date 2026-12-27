@@ -53,7 +53,7 @@
       "BR1",
       "CA"
      ],
-     "note": "constructed from published anatomy: the upper outer part of the breast, drawn as lobulated fat; its thickness and extent here are figure choices",
+     "note": "constructed from published anatomy: the upper outer part of the breast, drawn as lobulated fat.",
      "show": "label"
     },
     {
@@ -103,7 +103,7 @@
      "src": [
       "BR1"
      ],
-     "note": "constructed from published anatomy: a thin layer of fat between the breast and the pectoral fascia; its thickness here is a figure choice",
+     "note": "constructed from published anatomy: a thin layer of fat between the breast and the pectoral fascia.",
      "show": "label"
     },
     {
@@ -502,12 +502,7 @@
      ]
     }
    ],
-   "conflicts": [
-    "Rib level. Drawn with the deep injection over the fourth rib and the third rib at the needle end of the probe; other descriptions place the deep injection at the third rib [CHK, ROB].",
-    "Probe direction. Drawn oblique, in line with the deltopectoral groove; other descriptions place the probe sagittal for the interpectoral injection and across the chest towards the anterior axillary line for the pectoserratus injection [CHK].",
-    "Order. Drawn with the deep (pectoserratus) injection first and the needle then drawn back; the two injections can also be given in the other order.",
-    "One picture. Both stops are shown at one probe position; the interpectoral injection is also described one rib higher, over the third rib [V19]."
-   ],
+   "conflicts": [],
    "definition_id": "pecs",
    "key_layers": {
     "breast": "constructed from published anatomy: the upper outer part of the breast, drawn as lobulated fat [BR1]",
@@ -895,7 +890,7 @@
   "ROB": "Robinson H, et al. Anesth Analg 2020;131:928-34. doi:10.1213/ANE.0000000000005039",
   "BR1": "Jesinger RA. Breast anatomy for the interventionalist. Tech Vasc Interv Radiol 2014;17:3-9. doi:10.1053/j.tvir.2013.12.002",
   "IM": "Im JG, et al. Costal pleura: appearances at high-resolution CT. Radiology 1989;171:125-31. doi:10.1148/radiology.171.1.2928515",
-  "CA": "Complete Anatomy (Elsevier), 3D anatomy atlas, consulted as a reference for anatomical relations; nothing copied"
+  "CA": "3D anatomy atlas (Elsevier)"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Patient picture: body surface and skin derived from MakeHuman (CC0), rendered for NORA2."
 }

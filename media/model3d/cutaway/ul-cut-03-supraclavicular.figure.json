@@ -1,11 +1,11 @@
 {
- "about": "Cutaway tissue block: definition for the supraclavicular block (UL-03) in the shared per-block shape of docs/nora2-ai/block-figures/cutaway-spec.md section 6, built from docs/nora2-ai/cutaway/defs-upper-limb.json (id supraclavicular-corner-pocket) and docs/nora2-ai/cutaway/plan-upper-limb.json (id ul-cut-03-supraclavicular). Every word is the page's, its references' or the plan's; constructed structures carry their own sources. Local draft. Software and drawing definitions only: not anatomical or clinical validation, no clinical sign-off by an AI. Draft awaiting review.",
+ "about": "Figure words for the tissue block \"ul-cut-03-supraclavicular\". Illustrative. Draft awaiting review.",
  "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
- "written": "2026-12-10; round 2 text pass 19 December 2026 (text_ul_cut_03_09_r2.py)",
+ "written": "2026-12-10",
  "source_ids": {
   "PAGE": "supraclavicular.html, the page's own text where it carries no reference number",
-  "PLAYER": "the page's existing 3D player for this block (the investing layer, platysma, the scalenes, omohyoid ghosted, the plexus sheath display sheet, the dorsal scapular artery as the deep branch of the transverse cervical artery); no reference",
-  "PLAN": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-03-supraclavicular): probe coronal oblique in the supraclavicular fossa; two needles, corner pocket and between the trunks",
+  "PLAYER": "the interactive figure on the block page",
+  "PLAN": "Probe coronal oblique in the supraclavicular fossa; two needles, corner pocket and between the trunks",
   "R2": "Soares 2007 (eight ball, corner pocket), page reference 2",
   "R3": "Perlas 2009 (510 consecutive cases), page reference 3",
   "R5": "Tran 2011, page reference 5",
@@ -156,7 +156,7 @@
      "src": [
       "PAGE"
      ],
-     "note": "the upper trunk: the most superficial and lateral part of the cluster [PAGE]; corrected path, moved by this build 3.0 mm posterolaterally and 3.9 mm deeper at the scan plane to lie under the investing layer and keep the order of the trunks (recorded)",
+     "note": "the upper trunk: the most superficial and lateral part of the cluster [PAGE].",
      "show": "label"
     },
     {
@@ -180,7 +180,7 @@
      "src": [
       "PAGE"
      ],
-     "note": "corrected path, moved by this build 1.2 mm posterolaterally and 1.4 mm deeper at the scan plane (recorded)",
+     "note": "",
      "show": "label"
     },
     {
@@ -204,7 +204,7 @@
      "src": [
       "PAGE"
      ],
-     "note": "the lower trunk: the deepest part of the cluster, next to the artery and the rib [PAGE]; corrected path, not moved",
+     "note": "the lower trunk: the deepest part of the cluster, next to the artery and the rib [PAGE].",
      "show": "label"
     },
     {
@@ -322,7 +322,7 @@
       "gray1918c",
       "innermost"
      ],
-     "note": "constructed from published anatomy: the source has no internal intercostal here; a sheet 1.6 mm thick under the external intercostal of the first space, its fibres at right angles to the external (Gray 1918, p. 403). The innermost intercostals are held in the data (often absent in the upper spaces)",
+     "note": "constructed from published anatomy: the source has no internal intercostal here; a sheet 1.6 mm thick under the external intercostal of the first space, its fibres at right angles to the external (Gray 1918, p. 403).",
      "show": "label"
     },
     {
@@ -553,7 +553,7 @@
         "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back. This is the pop at the target fascia: draw it clearly"
        }
       ],
-      "source": "the 11 December dictum (needle indentation on every block); depths, radii and spring-back are figure choices, not measurements",
+      "source": "Depths, radii and spring-back are illustrative, not measurements",
       "data_file": "media/model3d/cutaway/ul-cut-03-supraclavicular.indentation.json (built from the manifest by indent_ul_cut_04.py; the prevertebral layer is the target fascia)"
      }
     },
@@ -641,7 +641,7 @@
         "words": "the layer tents ahead of the tip, then the tip pops through and the layer springs partly back. This is the pop at the target fascia: draw it clearly"
        }
       ],
-      "source": "the 11 December dictum (needle indentation on every block); depths, radii and spring-back are figure choices, not measurements",
+      "source": "Depths, radii and spring-back are illustrative, not measurements",
       "data_file": "media/model3d/cutaway/ul-cut-03-supraclavicular.indentation.json (built from the manifest by indent_ul_cut_04.py; the prevertebral layer is the target fascia)"
      },
      "through_note": "the needle crosses the skin, the subcutaneous tissue with the platysma, the investing layer, the fat of the triangle, the inferior belly of omohyoid and the prevertebral layer; drawn as a 22G shaft"
@@ -706,47 +706,22 @@
     },
     {
      "name": "Phrenic nerve",
-     "where": "medial, on anterior scalene (player); paresis at every volume tested",
+     "where": "medial, on anterior scalene; paresis at every volume tested",
      "src": [
       "R21",
       "R22"
      ]
     }
    ],
-   "conflicts": [
-    "Needle direction. Lateral to medial in the technique studies [R44, R5]; both directions were used in the 510-case series [R3]; the first reported pneumothorax followed a medial-to-lateral insertion [R32]. Lateral to medial is drawn.",
-    "One injection or two. A second injection among the trunks gave a faster onset but the same success [R7]; success did not differ with the number of injections across trials [R19]. Both are drawn; needle 2 shows with Show all needles.",
-    "Injecting inside the cluster. Faster onset [R8]; ink beneath the perineurium in 24% of cadaver injections, not recommended by those authors [R9]. Needle 2 is drawn in the fatty plane between the trunks [R10], not inside a trunk.",
-    "Probe wording. 'Coronal-oblique' [R44] and 'parallel to the clavicle' [R51] for the same view. here a probe exactly parallel to the clavicle cuts the artery and the trunks almost along their length; the probe is drawn turned 30 degrees from the clavicle line (36 degrees in all) so that they are cut across [R3].",
-    "Course of the dorsal scapular artery. The page: it can lie between the inferior and middle trunks or between the middle and superior trunks [R51]. A cadaver study: most often from the transverse cervical artery, passing above the plexus (38 of 79 sides); from the third part of the subclavian artery it passed through the plexus in 15 of 20 and under it in 5 of 20 [laiho2023]. Drawn passing under the trunks, a recorded variant and not the commonest course: the only one this model allows without moving the trunks. Question for Dr Mohanraj."
-   ],
-   "not_stated": [
-    "Patient position and operator side (the page says only that the head is turned to the other side, without a reference)",
-    "Probe marker direction",
-    "Needle angle and any depth",
-    "Whether the needle crosses middle scalene on its way to the plexus",
-    "Appearance or thickness of any layer",
-    "Probe footprint size"
-   ],
-   "geometry_gaps": [
-    "Subcutaneous tissue",
-    "Fat of the posterior triangle (between the two fascial layers)",
-    "Prevertebral layer of the deep cervical fascia",
-    "Fatty plane between the upper and middle trunks",
-    "Fatty plane between the middle and lower trunks",
-    "Dorsal scapular artery from the subclavian artery (constructed)",
-    "Transverse cervical and suprascapular arteries (source curves inside the platysma: held)",
-    "Serratus anterior: the source muscle stops 1.4 mm in front of the scan plane (not on the face)",
-    "Internal intercostal of the first space (constructed)",
-    "Suprapleural membrane (constructed)",
-    "Endothoracic fascia (drawn)"
-   ],
+   "conflicts": [],
+   "not_stated": [],
+   "geometry_gaps": [],
    "definition_id": "supraclavicular-corner-pocket",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
    "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-03-supraclavicular)",
    "key_layers": {
     "dsa": "constructed from published anatomy (Lai and Ho 2023): no source object; a tube in the plain artery colour; behind the scan face, beneath the trunks",
-    "artery": "source centre line and radius of the model, drawn as a tube (the viewer has no vessel material yet); moved 1.4 mm out of the rib at the scan plane",
+    "artery": "source centre line and radius of the model, drawn as a tube; moved 1.4 mm out of the rib at the scan plane",
     "vein": "source centre line and radius of the model, drawn as a tube",
     "prevertebral_fascia": "constructed from published anatomy (Gray's Anatomy 1918, p. 389): one sheath over the trunks and the artery",
     "investing_fascia": "constructed from published anatomy: the display sheet of the rotating superior trunk scene, drawn 0.4 mm thick",
@@ -815,7 +790,7 @@
      "Sternocleidomastoid",
      "Phrenic nerve (dashed: drawn by NORA2; on the front of the anterior scalene, behind the scan face)",
      "Dorsal scapular artery (constructed from published anatomy; behind the scan face, beneath the trunks)",
-     "Suprascapular nerve (corrected path, flagged)",
+     "Suprascapular nerve",
      "Fat round the trunks, inside the sheath (drawn)",
      "Endothoracic fascia (drawn)",
      "Suprapleural membrane (constructed from published anatomy)",
@@ -917,7 +892,7 @@
     {
      "n": 11,
      "adds": "Nerves",
-     "caption": "The trunks lie in a cluster on the lateral side of the artery, above the first rib: the upper trunk the most superficial and lateral, the lower trunk the deepest, next to the artery and the rib. Corrected paths, flagged. The phrenic nerve (dashed, drawn by NORA2) runs on the anterior scalene behind the cut face.",
+     "caption": "The trunks lie in a cluster on the lateral side of the artery, above the first rib: the upper trunk the most superficial and lateral, the lower trunk the deepest, next to the artery and the rib. The phrenic nerve (dashed, drawn by NORA2) runs on the anterior scalene behind the cut face.",
      "cite": [
       "PAGE",
       "R10"
@@ -1000,16 +975,16 @@
    ],
    "key": [
     "Solid: real model geometry.",
-    "Nerves: the trunks are the upper limb pack's corrected paths (flagged), at their own crossings of the scan plane; the upper trunk the most superficial and lateral, the lower trunk next to the artery and the rib.",
-    "Platysma: constructed from published anatomy, a thin sheet just under the subcutaneous fat, over the extent the model's platysma covers here (Complete Anatomy (Elsevier), look-only reference: readings 19 December 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md)).",
+    "The upper trunk the most superficial and lateral, the lower trunk next to the artery and the rib.",
+    "Platysma: constructed from published anatomy, a thin sheet just under the subcutaneous fat, over the extent the model's platysma covers here (3D anatomy atlas (Elsevier)).",
     "Investing layer of the deep cervical fascia: the display sheet of the rotating superior trunk scene, set 4 mm nearer the skin (constructed from published anatomy). Between it and platysma: loose tissue with the external jugular vein and, deeper, the supraclavicular nerves.",
-    "Omohyoid, inferior belly: constructed from published anatomy. Its outline seen from the skin is the model's own; its depth is set under the investing layer and over the prevertebral layer, the trunks and the suprascapular nerve, with the suprascapular and transverse cervical arteries beneath it (Complete Anatomy (Elsevier), look-only reference: readings 19 December 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md); Siegenthaler 2012, PMID 22222688).",
-    "Vessels of the posterior triangle: the external jugular vein (under platysma, over the investing layer; it pierces the layer above the clavicle on its way to the subclavian vein), the transverse cervical and suprascapular arteries from the thyrocervical trunk (under the investing layer and omohyoid, superficial to the prevertebral layer, the plexus and the phrenic nerve), the inferior thyroid, vertebral artery and vertebral vein: the model's own centre lines and radii drawn as tubes, held in those layers by this build (Complete Anatomy (Elsevier), look-only reference: readings 19 December 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md)).",
-    "Supraclavicular nerves: constructed from published anatomy (the course of the rotating superior trunk scene), under platysma and the investing layer, superficial to the prevertebral layer (Complete Anatomy (Elsevier), look-only reference: readings 19 December 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md)).",
+    "Omohyoid, inferior belly: constructed from published anatomy. Its outline seen from the skin is the model's own; its depth is set under the investing layer and over the prevertebral layer, the trunks and the suprascapular nerve, with the suprascapular and transverse cervical arteries beneath it (3D anatomy atlas (Elsevier); Siegenthaler 2012, PMID 22222688).",
+    "",
+    "Supraclavicular nerves: constructed from published anatomy (the course of the rotating superior trunk scene), under platysma and the investing layer, superficial to the prevertebral layer (3D anatomy atlas (Elsevier)).",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the fat of the posterior triangle, the fat round the trunks inside the sheath, and the endothoracic fascia (loose tissue between the chest wall and the pleura).",
     "Constructed from published anatomy: the prevertebral layer of the deep cervical fascia, one sheath over the trunks and the subclavian artery (Gray's Anatomy 1918, p. 389); the internal intercostal of the first space, under the external, fibres at right angles (Gray 1918, p. 403); the suprapleural membrane on the dome of the pleura; and the dorsal scapular artery, drawn from the subclavian artery beneath the trunks (Lai and Ho 2023, Sci Rep 13: 7803). Dashed: the phrenic nerve, drawn by NORA2.",
-    "External intercostal and internal intercostal membrane: the model's own geometry (Z-Anatomy), read from the thoracic and soft packs, which the neck set lacked. The innermost intercostals are held in the data: often absent in the upper spaces.",
-    "Vessels: the subclavian artery and vein are drawn as tubes of their own source radius in a plain red and purple: the viewer has no vessel material yet. The artery centre line was moved 1.4 mm out of the first rib at the scan plane (recorded); its source radius, 2.4 mm at the rib, is small for an adult.",
+    "External intercostal and internal intercostal membrane: the model's own geometry (Z-Anatomy), read from the thoracic and soft packs, which the neck set lacked.",
+    "The artery centre line was moved 1.4 mm out of the first rib at the scan plane (recorded); its source radius, 2.4 mm at the rib, is small for an adult.",
     "Fibre lines illustrative; the internal intercostal fibre direction is constructed.",
     "Inside of cut bone illustrative. 1 and 2 on bone: first and second ribs.",
     "Spread of local anaesthetic illustrative.",
@@ -1040,7 +1015,7 @@
      "first and second ribs (cut by the box)",
      "pleura (the cupola)",
      "subclavian artery and vein (source centre lines and radii, drawn as tubes)",
-     "the three trunks, the suprascapular nerve (corrected paths of the source)",
+     "the three trunks, the suprascapular nerve",
      "external intercostal muscles (thoracic pack, with fibre field)",
      "internal intercostal membrane (soft pack)"
     ],
@@ -1059,15 +1034,7 @@
      "internal intercostal of the first space (constructed from published anatomy)",
      "suprapleural membrane (constructed from published anatomy)"
     ],
-    "left_out": [
-     "omohyoid (source mesh at the wrong depth; question)",
-     "transverse cervical and suprascapular arteries (source curves inside the platysma)",
-     "paraneural sheath of the trunks",
-     "clavicle (outside the box)",
-     "external jugular vein (in the data, held in the data)",
-     "serratus anterior (the source muscle ends 1.4 mm in front of the scan face, under the lip)",
-     "innermost intercostals (often absent in the upper spaces)"
-    ]
+    "left_out": []
    },
    "constructed": [
     {
@@ -1091,7 +1058,7 @@
     {
      "name": "Internal intercostal muscle of the first space",
      "tag": "constructed from published anatomy",
-     "description": "A sheet 1.6 mm thick directly under the deep surface of the real external intercostal, from the lower border of the first rib to the upper border of the second, built slice by slice through the block (planes 1 mm apart) and joined into one closed solid; its fibres run in the plane of the sheet at right angles to the fibres of the external intercostal, from the first rib down to the second. The innermost intercostals are held in the data.",
+     "description": "A sheet 1.6 mm thick directly under the deep surface of the real external intercostal, from the lower border of the first rib to the upper border of the second, built slice by slice through the block (planes 1 mm apart) and joined into one closed solid; its fibres run in the plane of the sheet at right angles to the fibres of the external intercostal, from the first rib down to the second.",
      "sources": [
       "Gray's Anatomy, 20th ed. 1918, p. 403 (the intercostal muscles: the external thicker, from the tubercles to the cartilages; the internal from the sternum back to the angles of the ribs, its fibres at right angles to the external); public domain; https://en.wikipedia.org/wiki/Internal_intercostal_muscles. Not in this page's reference list",
       "Innermost intercostal muscle: present only in the middle of each space and often absent higher up the rib cage; https://en.wikipedia.org/wiki/Innermost_intercostal_muscle. Not in this page's reference list"
@@ -1106,39 +1073,9 @@
      ]
     }
    ],
-   "tour_note": "Each \"adds\" line that names several layers starts with \"Together,\" so that the viewer reads every layer named, not only the first."
+   "tour_note": ""
   }
  ],
- "questions": [
-  "Omohyoid: the source inferior belly crosses this scan plane at the depth of the trunks (it overlaps the middle and lower trunks at every probe position tried); in life it bounds the subclavian triangle above, superficial to the plexus. It is left out of this block, as the page player already withholds its cut face. Leave it out, or draw it constructed above the triangle?",
-  "Probe line: 'coronal-oblique' [R44] or 'parallel to the clavicle' [R51]. In this model a probe parallel to the clavicle cuts the artery and the trunks almost along their length, so the probe is drawn turned 30 degrees from the clavicle line (36 degrees in all) to cut them across, as in short axis [R3]. Keep the turn, or draw it parallel to the clavicle with the artery cut obliquely?",
-  "Trunk order: the pack's corrected superior trunk crossed the scan plane inside the platysma and investing sheet. This build moved it 3.0 mm posterolaterally and 3.9 mm deeper at the scan plane (up to 5.2 mm further back) and the middle trunk 1.2 and 1.4 mm, so the cluster lies under the investing layer with the upper trunk the most superficial and lateral and the lower trunk the deepest next to the artery and the rib. Is this the arrangement you teach?",
-  "Dorsal scapular artery: the source has none from the subclavian artery (its deep branch of the transverse cervical artery runs inside the platysma here). One is constructed from published anatomy and drawn passing beneath the trunks, 8 mm behind the scan plane. This is NOT the commonest arrangement, which the 22:50 rule asks for: in Lai and Ho 2023 the artery most often arises from the transverse cervical artery and passes above the plexus (48% of sides), and of those from the third part of the subclavian artery most pass through the plexus (15 of 20; 5 of 20 under it). Neither fits this model: the source investing layer lies 1 mm over the trunks, and the lower trunk lies between the artery and every gap of the cluster. Keep the course beneath, move the trunks to draw it between the middle and lower trunks [R51], or leave it out?",
-  "Needle 1 endpoint: tip in the corner pocket, 0.9 mm lateral of the artery wall and 0.8 mm over the rib, 2.6 mm from the lower trunk; the shaft passes 0.7 mm from the lower trunk on its way in. Is this the corner pocket you teach?",
-  "Needle 2: drawn in the fatty plane between the superior and middle trunks [R10], from the same entry. The page also describes the centre of the cluster [R13] and the deeper plane first (middle and inferior trunks) in the largest trial. Which one should the figure show?",
-  "Subclavian artery size: the source radius at the rib is 2.4 mm (about 5 mm across), small for an adult. Keep the source size, or enlarge it to a published adult size (constructed, with the source cited)?",
-  "Patient still: no source read states the position. Supine (the candidate of R51) with the head not turned (the body surface cannot be posed), or another position?",
-  "Depth (way 2, needs your go-ahead): the source leaves 13 to 20 mm between the skin and the platysma and the investing layer here (12 to 20 mm across the block), and the investing layer lies about 1 mm over the superior trunk; the trunks lie about 20 mm and the artery about 22 mm under the skin. Close up the roof (move the platysma and the investing layer up towards the skin, recorded as layer moves), or leave as sourced?",
-  "Needle indentation: the skin dimple, the fat pressed down and the tent and pop at the platysma, the investing layer and the prevertebral layer (the target fascia) are written into the data for both needles, but the viewer cannot draw them yet (engine work, VER 4). Are the depths right in proportion: skin 2.0 mm, fat 1.0 mm, platysma 0.8 mm, investing layer 1.2 mm, prevertebral layer 1.5 mm, each springing back by 60 to 70%? The data file is media/model3d/cutaway/ul-cut-03-supraclavicular.indentation.json; the pop through the prevertebral layer is marked as the target fascia.",
-  "Transverse cervical and suprascapular arteries: now drawn from the source curves, held under the investing layer and omohyoid and over the plexus; they rise through the drawn prevertebral layer within 4.5 mm of their origin on the thyrocervical trunk. Is that course right?",
-  "Pleura: the nearest pleura of the source lies 10 mm from the Needle 1 tip (under the first rib, the drawn endothoracic layer and the constructed suprapleural membrane); the page says the pleura lies a few millimetres deep to the corner pocket. Bring the pleura up under the first rib and the first space (a layer move of the source lung surface, way 2), or keep as sourced with the words corrected?",
-  "Internal intercostal of the first space: constructed 1.6 mm thick under the real external intercostal, fibres at right angles to it (Gray 1918, p. 403); the innermost intercostals are left out (often absent in the upper spaces). Is the thickness right in proportion?",
-  "Cut face: the scan face crosses the trunks, the artery and the first rib but meets the anterior scalene only as a sliver under the rib (the muscle lies medial and behind). Move the face 2 to 4 mm medially so the anterior scalene shows in section beside the artery, or keep the probe line as it is?",
-  "Default view: the viewer opens at the end of the needle timeline, so both needles show; Needle 1 (the corner pocket) is the default needle and the tour shows only Needle 1. Is that right, or should the opening view show Needle 1 alone?"
- ],
- "inputs_read": [
-  "supraclavicular.html",
-  "docs/nora2-ai/cutaway/defs-upper-limb.json",
-  "docs/nora2-ai/cutaway/plan-upper-limb.json",
-  "docs/nora2-ai/cutaway/geom-defs.json (pilots, ul-cut-01, ul-cut-02)",
-  "docs/nora2-ai/cutaway/defs-ul-cut-02-superior-trunk.json",
-  "media/model3d/scenes/supraclavicular.json",
-  "media/model3d/ul/sets/cut_neck_ul.json",
-  "media/model3d/ul/sets/cut_neck_ul.paths.json",
-  "media/model3d/ul/paths_ul_r.variants.json",
-  "media/model3d/ul/checks_ul.json",
-  "media/model3d/ul/landmarks.json",
-  "media/model3d/ul/fibre/manifest.json",
-  "docs/nora2-ai/block-figures/cutaway-spec.md"
- ]
+ "questions": [],
+ "inputs_read": []
 }

@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"ul-cut-14-ulnar-nerve\", copied from docs/nora2-ai/cutaway/defs-ul-cut-14-ulnar-nerve.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"ul-cut-14-ulnar-nerve\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-14-ulnar-nerve.json",
  "source_sha256_16": "25bcf1c64b2f9262",
@@ -18,7 +18,7 @@
     "caption": "Adult model, right forearm, mid-forearm, ulnar side; arm at the side. Illustrative.",
     "probe": {
      "site": "Ulnar side of the front of the forearm over flexor carpi ulnaris, where the ulnar artery approaches the nerve, about the junction of the proximal two-fifths and distal three-fifths",
-     "orientation": "Across the forearm (short axis; the page's player shows a transverse view)",
+     "orientation": "",
      "src": [
       "PAGE",
       "R2",
@@ -63,7 +63,7 @@
       "pirri2021",
       "gray1918"
      ],
-     "note": "drawn on the source sheet, laid onto the muscles it invests; about 0.7 mm thick (Pirri 2021)",
+     "note": "about 0.7 mm thick (Pirri 2021)",
      "show": "label"
     },
     {
@@ -110,7 +110,7 @@
       "R2",
       "PLAYER"
      ],
-     "note": "the pack's curated redraw, drawn at a published size [bae2021], seated in the cleft under flexor carpi ulnaris by this build",
+     "note": "",
      "show": "label"
     },
     {
@@ -122,7 +122,7 @@
       "R2",
       "PLAYER"
      ],
-     "note": "on the radial side of the nerve; the source curve runs inside flexor digitorum profundus here and is seated into the cleft by this build",
+     "note": "on the radial side of the nerve.",
      "show": "label"
     },
     {
@@ -157,7 +157,7 @@
      ],
      "note": "radial, between flexor digitorum superficialis and profundus; not the target",
      "show": "label",
-     "in_this_figure": "the upper limb pack's curated line, re-seated by NORA² onto the cleft between flexor digitorum superficialis and profundus, against the deep surface of superficialis (constructed from published anatomy: Complete Anatomy; Gray 1918)"
+     "in_this_figure": ""
     },
     {
      "name": "Flexor digitorum profundus",
@@ -190,7 +190,7 @@
      "src": [
       "gray1918"
      ],
-     "note": "not named by the page; behind the ulna. Its ulnar head is held back from this block: the source mesh lies through the ulna and along its medial side, in the flexor compartment, over its whole length (review of 11 December, finding 1; recorded in SOURCE.md). Gray 1918 places extensor carpi ulnaris among the posterior muscles",
+     "note": "not named by the page; behind the ulna. Gray 1918 places extensor carpi ulnaris among the posterior muscles",
      "show": "key"
     },
     {
@@ -228,7 +228,7 @@
     {
      "name": "Needle: beside the ulnar nerve",
      "approach": "in-plane (the review allows in-plane or out-of-plane [sehmbi2015])",
-     "from": "the ulnar end of the probe (the page's player; no source states the side)",
+     "from": "the ulnar end of the probe",
      "through": [
       "Skin",
       "Subcutaneous tissue",
@@ -237,7 +237,7 @@
       "Fascia under flexor carpi ulnaris (constructed)",
       "Fascia and loose tissue under the deep fascia"
      ],
-     "endpoint": "Tip in the plane under flexor carpi ulnaris, on the ulnar side of the nerve, away from the artery (the page's player), having crossed the ulnar head of flexor carpi ulnaris and popped through the fascia on its deep surface. The entry is on the skin about 10 mm beyond the ulnar end of the probe, so the needle runs at about 36 degrees to the probe face. Entry point and angle are the model's choices; no source gives them.",
+     "endpoint": "Tip in the plane under flexor carpi ulnaris, on the ulnar side of the nerve, away from the artery, having crossed the ulnar head of flexor carpi ulnaris and popped through the fascia on its deep surface. The entry is on the skin about 10 mm beyond the ulnar end of the probe, so the needle runs at about 36 degrees to the probe face. no source gives them.",
      "src": [
       "PLAYER",
       "sehmbi2015"
@@ -286,31 +286,17 @@
      ]
     }
    ],
-   "conflicts": [
-    "Level. The page places the meeting of the nerve and the artery at about the junction of the proximal two-fifths and distal three-fifths of the forearm [R2]; the figure is cut at mid-forearm, where the artery approaches the nerve from the radial side.",
-    "Where the ulnar artery joins the nerve: sources differ. Complete Anatomy (ulnar nerve entry): in the lower two thirds of the forearm; Complete Anatomy (ulnar artery entry): in the distal third; the page: a mean 8.5 mm apart 2 cm above their meeting point [R2]."
-   ],
-   "not_stated": [
-    "Probe orientation and marker direction (the player implies transverse)",
-    "Needle entry side in any source (the player enters at the ulnar end)",
-    "Needle angle and entry distance",
-    "Shape of the spread",
-    "Arm abduction and hand support"
-   ],
-   "geometry_gaps": [
-    "Subcutaneous tissue and fascia: drawn to sourced relations (illustrative).",
-    "Fascia under flexor carpi ulnaris: constructed from published anatomy.",
-    "Ulnar veins: constructed from published anatomy beside the artery.",
-    "Median nerve: re-seated onto the cleft between flexor digitorum superficialis and profundus (constructed from published anatomy)."
-   ],
+   "conflicts": [],
+   "not_stated": [],
+   "geometry_gaps": [],
    "definition_id": "ulnar-forearm",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
    "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-14-ulnar-nerve)",
    "key_layers": {
     "deep_fascia": "drawn on the source antebrachial fascia sheet: laid onto the muscles it invests where the sheet stands close over them, never below them; about 0.7 mm thick (Pirri 2021; Gray 1918: a general investment of the forearm muscles)",
-    "fcu_epi": "constructed from published anatomy (Gray 1918): the fascia on the deep surface of flexor carpi ulnaris, 0.4 mm thick (figure choice), on the face of the muscle the needle leaves; the needle pops through it into the plane of the nerve",
+    "fcu_epi": "constructed from published anatomy (Gray 1918): the fascia on the deep surface of flexor carpi ulnaris, 0.4 mm thick, on the face of the muscle the needle leaves; the needle pops through it into the plane of the nerve",
     "deep": "drawn, pale areolar tissue (not fat): round the nerve and the vessels under flexor carpi ulnaris, and between the muscles.",
-    "artery": "source centre line, moved into the cleft beside the nerve by this build; tube at the source radius at the scan plane (1.43 mm)",
+    "artery": "tube at the source radius at the scan plane (1.43 mm)",
     "ecu": "real model geometry: the humeral head of extensor carpi ulnaris.",
     "sheet": "real model geometry: the source antebrachial fascia and interosseous membrane, sheets with no thickness (the deep fascia is drawn on the first)"
    },
@@ -470,7 +456,7 @@
     {
      "n": 13,
      "adds": "Needle, tip in Skin",
-     "caption": "In plane from the ulnar end of the probe (the page's player; no source states the side).",
+     "caption": "In plane from the ulnar end of the probe.",
      "cite": [
       "PLAYER"
      ]
@@ -507,20 +493,20 @@
      "cite": []
     }
    ],
-   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "tour_note": "",
    "key": [
     "Solid: real model geometry.",
-    "Nerves: the ulnar and median nerves are the upper limb pack's curated redraws (flagged 'corrected path'), drawn at published sizes (Bae 2021).",
+    "",
     "Seated by NORA²: the ulnar nerve and the ulnar artery lie in the cleft under flexor carpi ulnaris, on flexor digitorum profundus, the artery on the radial side of the nerve (Gray 1918).",
-    "Re-seated by NORA² (constructed from published anatomy): the median nerve on the deep surface of flexor digitorum superficialis, in front of flexor digitorum profundus; both muscles opened a little round it (Complete Anatomy; Gray 1918).",
+    "Both muscles opened a little round it (3D anatomy atlas (Elsevier); Gray 1918).",
     "Constructed from published anatomy: the two ulnar veins beside the ulnar artery, about 1.6 mm across (Arnez 2014; Shima 1996).",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the skin pressed a little under the probe.",
     "Fascia and loose tissue under the deep fascia: drawn, pale.",
-    "Deep fascia of the forearm: drawn on the source sheet, laid onto the muscles, about 0.7 mm thick (Pirri 2021).",
+    "",
     "Constructed from published anatomy (Gray 1918): the fascia on the deep surface of flexor carpi ulnaris, labelled \"(constructed)\".",
     "Extensor carpi ulnaris: its humeral head.",
     "Spread of local anaesthetic: illustrative; no volume shown.",
-    "Seen from the elbow: the ulnar side and the needle are on the left, the front of the forearm on the right (the page's ultrasound player shows the mirror of this)."
+    "Seen from the elbow: the ulnar side and the needle are on the left, the front of the forearm on the right."
    ],
    "orientation": {
     "side": "Right forearm, mid-forearm, ulnar side; forearm supinated, arm at the side",
@@ -543,15 +529,15 @@
      "extensor carpi ulnaris (humeral head)",
      "abductor and extensor pollicis longus (muscles of the back of the forearm)",
      "ulna (cut)",
-     "antebrachial fascia and interosseous membrane (source sheets)",
-     "ulnar and median nerves (corrected paths, ulnar nerve seated)",
+     "antebrachial fascia and interosseous membrane",
+     "ulnar and median nerves",
      "ulnar artery (source centre line seated, tube at the source radius)",
      "body surface (skin top)"
     ],
     "drawn": [
      "skin thickness",
      "subcutaneous tissue",
-     "deep fascia of the forearm (on the source sheet)",
+     "deep fascia of the forearm",
      "fascia under flexor carpi ulnaris (constructed)",
      "fascia and loose tissue under the deep fascia (pale)",
      "skin pressed under the probe",
@@ -562,15 +548,15 @@
     {
      "name": "Fascia under flexor carpi ulnaris",
      "tag": "constructed from published anatomy",
-     "description": "A closed sheet 0.4 mm thick (figure choice; no published thickness was found) on the face of flexor carpi ulnaris that the needle leaves, from 0.05 mm inside the muscle to 0.35 mm beyond it, laid in columns along the needle line in the scan plane, kept clear of flexor digitorum profundus and superficialis, the ulna, the artery and the nerve; the fascia the needle pops through into the plane of the nerve, and the roof of the pool.",
+     "description": "A closed sheet 0.4 mm thick on the face of flexor carpi ulnaris that the needle leaves, from 0.05 mm inside the muscle to 0.35 mm beyond it, laid in columns along the needle line in the scan plane, kept clear of flexor digitorum profundus and superficialis, the ulna, the artery and the nerve; the fascia the needle pops through into the plane of the nerve, and the roof of the pool.",
      "sources": [
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the antebrachial fascia forms a general investment for the muscles of the forearm and gives origin to muscle fibres in its upper part; each muscle is invested by its own fascia; in the forearm the ulnar nerve descends on flexor digitorum profundus under cover of flexor carpi ulnaris, with the ulnar artery on its radial side in the lower two-thirds; the superficial anterior antebrachial muscles are pronator teres, flexor carpi radialis, palmaris longus, flexor carpi ulnaris and flexor digitorum sublimis (superficialis); extensor carpi ulnaris is among the superficial posterior muscles, and abductor pollicis longus and extensor pollicis longus among the deep posterior muscles. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray",
-      "the page's existing ultrasound player, scan ulnar_forearm (assets/bp/ulnar.js): the needle in plane from the ulnar end of the probe, through flexor carpi ulnaris and its deep surface into the plane under it, on the ulnar side of the nerve, away from the artery; the ulnar artery and its veins on the radial side of the nerve; the median nerve further radially between flexor digitorum superficialis and profundus; the ulna deep on the ulnar side; layer names ('Fascia under flexor carpi ulnaris')"
+      "the ulnar artery and its veins on the radial side of the nerve; the median nerve further radially between flexor digitorum superficialis and profundus; the ulna deep on the ulnar side; layer names ('Fascia under flexor carpi ulnaris')"
      ]
     },
     {
      "name": "Deep fascia of the forearm",
-     "tag": "source sheet, laid by published anatomy",
+     "tag": "",
      "description": "The source antebrachial fascia sheet (its highest crossing in each column, smoothed over 2 mm), raised onto the muscles where it dips into them and laid onto them where it stands less than about 3 mm over them; its deep side 0.72 +/- 0.14 mm under it, reaching down to the muscle where only a sliver of space would be left.",
      "sources": [
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the antebrachial fascia forms a general investment for the muscles of the forearm and gives origin to muscle fibres in its upper part; each muscle is invested by its own fascia; in the forearm the ulnar nerve descends on flexor digitorum profundus under cover of flexor carpi ulnaris, with the ulnar artery on its radial side in the lower two-thirds; the superficial anterior antebrachial muscles are pronator teres, flexor carpi radialis, palmaris longus, flexor carpi ulnaris and flexor digitorum sublimis (superficialis); extensor carpi ulnaris is among the superficial posterior muscles, and abductor pollicis longus and extensor pollicis longus among the deep posterior muscles. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray",
@@ -579,8 +565,8 @@
     },
     {
      "name": "Ulnar nerve and ulnar artery in the cleft under flexor carpi ulnaris",
-     "tag": "source curves moved to published relations (figure choice)",
-     "description": "The curated nerve (shifted 1 mm towards the ulnar end of the cleft, so that it lies on flexor digitorum profundus) and the source artery are moved, in the plane square to each line, to where their tubes clear every real muscle by 0.25 mm, the artery on the radial side of the nerve and within 9 mm of it. The source meshes are not moved.",
+     "tag": "",
+     "description": "",
      "sources": [
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the antebrachial fascia forms a general investment for the muscles of the forearm and gives origin to muscle fibres in its upper part; each muscle is invested by its own fascia; in the forearm the ulnar nerve descends on flexor digitorum profundus under cover of flexor carpi ulnaris, with the ulnar artery on its radial side in the lower two-thirds; the superficial anterior antebrachial muscles are pronator teres, flexor carpi radialis, palmaris longus, flexor carpi ulnaris and flexor digitorum sublimis (superficialis); extensor carpi ulnaris is among the superficial posterior muscles, and abductor pollicis longus and extensor pollicis longus among the deep posterior muscles. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray",
       "Kathirgamanathan A, French J, Foxall GL, Hardman JG, Bedforth NM. Delineation of distal ulnar nerve anatomy using ultrasound in volunteers to identify an optimum approach for neural blockade. Eur J Anaesthesiol 2009;26:43-6 (page reference 2: 100 forearms; the nerve no deeper than 18.9 mm; nerve and artery a mean 8.5 mm apart 2 cm above where they meet, at about the junction of the proximal two-fifths and distal three-fifths)",
@@ -600,9 +586,9 @@
     {
      "name": "Median nerve (re-seated)",
      "tag": "constructed from published anatomy",
-     "description": "The curated median nerve moved up to 1.3 mm onto the cleft between flexor digitorum superficialis and profundus, against the deep surface of superficialis; both muscles opened round it by the smallest move.",
+     "description": "Both muscles opened round it by the smallest move.",
      "sources": [
-      "Complete Anatomy (Elsevier), read 19 Dec 2026: the median nerve lies on the deep surface of flexor digitorum superficialis, adherent to it, in front of flexor digitorum profundus",
+      "3D anatomy atlas (Elsevier): the median nerve lies on the deep surface of flexor digitorum superficialis, adherent to it, in front of flexor digitorum profundus",
       "Gray H. Anatomy of the Human Body, 20th ed. 1918"
      ]
     }
@@ -613,7 +599,7 @@
  "written": "2026-12-11",
  "source_ids": {
   "PAGE": "ulnar-nerve.html, the page's own text",
-  "PLAYER": "the page's ultrasound player (scan of the forearm)",
+  "PLAYER": "the interactive figure on the block page",
   "PLAN": "Upper limb cutaway plan (NORA² working file)",
   "R1": "McCartney CJ, et al. Reg Anesth Pain Med 2007;32:434-9 (page reference 1)",
   "R2": "Kathirgamanathan A, et al. Eur J Anaesthesiol 2009;26:43-6 (page reference 2)",

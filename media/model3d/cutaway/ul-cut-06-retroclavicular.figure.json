@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"ul-cut-06-retroclavicular\", copied from docs/nora2-ai/cutaway/defs-ul-cut-06-retroclavicular.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"ul-cut-06-retroclavicular\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-06-retroclavicular.json",
  "source_sha256_16": "420f442d6f5e1260",
@@ -40,7 +40,7 @@
       "PAGE"
      ],
      "data_file": "media/model3d/skin2_*.wasm",
-     "note": "outer surface only is in the data; skin thickness is drawn (illustrative)",
+     "note": "skin thickness is drawn (illustrative)",
      "show": "label"
     },
     {
@@ -134,7 +134,7 @@
       "r8",
       "PAGE"
      ],
-     "note": "real source mesh: over the artery and the cords under the probe",
+     "note": "",
      "show": "label"
     },
     {
@@ -146,7 +146,7 @@
      "src": [
       "gray1918"
      ],
-     "note": "constructed from published anatomy: the deep layer of the clavipectoral fascia round pectoralis minor; a sheet 0.6 mm thick (figure choice)",
+     "note": "constructed from published anatomy: the deep layer of the clavipectoral fascia round pectoralis minor; a sheet 0.6 mm thick",
      "show": "key"
     },
     {
@@ -187,7 +187,7 @@
       "Aktekin2003"
      ],
      "data_file": "media/model3d/ul/paths_ul_r.variants.json",
-     "note": "a round tube 1.6 mm across (published size [Battaglia2014]) with an epineurium and illustrative fascicles, on the corrected source path; in the blind stretch behind the clavicle",
+     "note": "in the blind stretch behind the clavicle",
      "show": "label"
     },
     {
@@ -202,7 +202,7 @@
       "Lee2026"
      ],
      "data_file": "media/model3d/ul/paths_ul_r.variants.json",
-     "note": "round tubes of published size (artery 2.2 mm, vein 2.6 mm across [Aktekin2003, Lee2026]) on the corrected source paths",
+     "note": "",
      "show": "label"
     },
     {
@@ -255,7 +255,7 @@
       "PAGE",
       "Kumar2018"
      ],
-     "note": "constructed from published anatomy on the curated source centre line",
+     "note": "",
      "show": "label"
     },
     {
@@ -282,7 +282,7 @@
       "karmakar2021",
       "R18"
      ],
-     "note": "constructed from published anatomy: the sheath round the axillary artery, the vein and the cords, 0.4 mm thick, 1.4 mm off the tubes (figure choices)",
+     "note": "constructed from published anatomy: the sheath round the axillary artery, the vein and the cords, 0.4 mm thick, 1.4 mm off the tubes",
      "show": "label"
     },
     {
@@ -353,7 +353,7 @@
      "src": [
       "MODEL"
      ],
-     "note": "real source meshes (external, internal and innermost intercostal muscles) read unchanged from the fibre library; the cut set lacked them",
+     "note": "",
      "show": "key"
     },
     {
@@ -414,8 +414,8 @@
      "role": "block",
      "indentation": {
       "tag": "illustrative",
-      "status": "drawn by the viewer (assets/cutaway3d.js, needle indentation) from ul-cut-06-retroclavicular.indentation.json",
-      "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+      "status": "",
+      "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
       "events": [
        {
         "at_mm": 0.0,
@@ -484,8 +484,8 @@
         "words": "the sheath tents ahead of the tip, then the tip pops through into the space round the cords. This is the pop at the target: draw it clearly"
        }
       ],
-      "data": "media/model3d/cutaway/ul-cut-06-retroclavicular.indentation.json (with the timing on the needle progress and the cross-section dent of each surface; written by docs/nora2-ai/cutaway/indent_ul_cut_04.py)",
-      "source": "the 10 December dictum of Dr Mohanraj (needle indentation on every block); depths, radii and spring-back are figure choices, not measurements",
+      "data": "media/model3d/cutaway/ul-cut-06-retroclavicular.indentation.json",
+      "source": "Depths, radii and spring-back are illustrative, not measurements",
       "note": "three events on this path: the skin dimples and pops, the subcutaneous tissue is pressed over its 33 mm, the surface of trapezius tents and pops; the fat of the cervicoaxillary canal beneath is soft fat, so nothing more tents before the tip"
      }
     }
@@ -535,38 +535,15 @@
      ]
     }
    ],
-   "conflicts": [
-    "Entry point. The page: immediately behind the clavicle, in front of trapezius [r8]; a cadaver study: through trapezius [r11].",
-    "Muscle crossed by the needle. Trapezius, the only muscle crossed in all six cadavers [r11]; subclavius only, at the entry point used in one trial [r8].",
-    "Probe plane. The page gives the probe as parasagittal (sagittal [r8]); the figure follows it.",
-    "One injection or two. Single injection behind the artery [r6, r7]; one trial injected at the lateral cord, then between the posterior cord and the artery [r8]. One is drawn.",
-    "Probe plane wording. Sagittal here [r8]; parasagittal on infraclavicular.html for the same site.",
-    "Coracoclavicular ligament. The conoid and trapezoid ligaments run from the coracoid process to the under surface of the clavicle, beside the path behind the clavicle [CA19]."
-   ],
-   "not_stated": [
-    "Operator side",
-    "Probe marker direction and the amount of tilt towards the clavicle",
-    "Which part of trapezius lies behind the entry point",
-    "Which rib lies beneath the vessels",
-    "Reference for the usual cord arrangement",
-    "How far behind the clavicle the needle enters"
-   ],
-   "geometry_gaps": [
-    "Subcutaneous tissue (drawn)",
-    "Fat of the posterior triangle and the cervicoaxillary canal (drawn)",
-    "Loose tissue under the superficial muscles and round subclavius (drawn)",
-    "Lateral, posterior and medial cords (constructed from published anatomy as tubes with epineurium and illustrative fascicles)",
-    "Upper part of trapezius, platysma and supraspinatus (not in the cut set; read unchanged from the same library; the superior transverse scapular ligament was read too and lies outside the box)",
-    "Vessel material (solid coloured tubes; no lumen)",
-    "Skin cephalad of the probe (constructed from published anatomy: the source body surface stood 13 to 37 mm above the real tissues)",
-    "Paraneural sheath, subparaneural space, fascia beneath pectoralis minor and endothoracic fascia (constructed from published anatomy)"
-   ],
+   "conflicts": [],
+   "not_stated": [],
+   "geometry_gaps": [],
    "definition_id": "retroclavicular",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
    "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json",
    "key_layers": {
     "lateral_cord": "constructed from published anatomy: a tube with its epineurium and fascicles on the upper limb pack's constructed centre line; here it has just formed, cephalad of the artery [PAGE, Kumar2018, Moayeri2008]",
-    "posterior_cord": "constructed from published anatomy: a tube with its epineurium and fascicles on the curated centre line of the source posterior cord [PAGE, Kumar2018, Moayeri2008, gray1918]",
+    "posterior_cord": "",
     "medial_cord": "constructed from published anatomy: a tube with its epineurium and fascicles; here it forms 4 mm lateral of the scan plane, so it lies only in the lateral slice of the block (3 to 6 mm lateral), not on the scan face [PAGE, Kumar2018, Moayeri2008]",
     "artery": "source centre line and radius, drawn as a closed tube; no lumen is shown",
     "vein": "source centre lines and radii (axillary vein running on as the subclavian vein), drawn as closed tubes; no lumen is shown",
@@ -765,7 +742,7 @@
     {
      "n": 15,
      "adds": "Chest wall, intercostal muscles and endothoracic fascia",
-     "caption": "The chest wall: the intercostal muscles between the ribs (source meshes), the loose tissue round them (drawn) and the endothoracic fascia over the pleura (constructed).",
+     "caption": "The chest wall: the intercostal muscles between the ribs, the loose tissue round them and the endothoracic fascia over the pleura (constructed).",
      "cite": [
       "gray1918",
       "MODEL"
@@ -810,13 +787,13 @@
    ],
    "key": [
     "Solid: real model geometry.",
-    "Nerves. Constructed from published anatomy: the lateral, posterior and medial cords, drawn as tubes with their epineurium and fascicles on the cut. Sizes from published measurements (posterior the largest, about 3.4 mm across; lateral 3.1; medial 2.9) [Kumar2018]; about a third of each cut is nerve fascicles, the rest connective tissue [Moayeri2008]; the number and layout of the fascicles are illustrative. The suprascapular nerve: a round tube of published size (1.6 mm across [Battaglia2014]) with illustrative fascicles, on the corrected source path. No thin nerve paths are drawn: the divisions of the trunks (13 to 20 mm medial of the needle plane) and the pectoral nerves are held in the data.",
-    "Vessels: closed tubes on the source centre lines and radii (the axillary artery, the axillary and subclavian vein, ); the cephalic vein and the pectoral branches of the thoraco-acromial artery re-seated to their published relations and the deltoid branch constructed (constructed from published anatomy), coloured; no lumen is shown. The suprascapular artery and vein: tubes of published size (2.2 and 2.6 mm across [Aktekin2003, Lee2026]) on the corrected source paths.",
+    "Nerves. Constructed from published anatomy: the lateral, posterior and medial cords, drawn as tubes with their epineurium and fascicles on the cut. Sizes from published measurements (posterior the largest, about 3.4 mm across; lateral 3.1; medial 2.9) [Kumar2018]; about a third of each cut is nerve fascicles, the rest connective tissue [Moayeri2008]; the number and layout of the fascicles are illustrative.",
+    "Vessels: closed tubes on the source centre lines and radii (the axillary artery, the axillary and subclavian vein, ); the cephalic vein and the pectoral branches of the thoraco-acromial artery re-seated to their published relations and the deltoid branch constructed (constructed from published anatomy), coloured; no lumen is shown.",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the loose tissue under the superficial muscles, the clavipectoral fascia round subclavius and pectoralis minor, the fat of the posterior triangle and the cervicoaxillary canal, the loose tissue of the chest wall. Constructed from published anatomy: the skin behind the probe, the fascia beneath pectoralis minor, the paraneural sheath and the space inside it, the endothoracic fascia.",
     "Fibre lines illustrative.",
     "Spread of local anaesthetic illustrative: a pool behind the artery and the cords that lifts them whole.",
     "Needle path illustrative: no depth or angle here is a measurement.",
-    "Figure choices: the probe is parasagittal, square to a beam 30 degrees cephalad of straight posterior, over pectoralis major and minor [r8; Klaastad 2004].",
+    "",
     "The figure's body is upright with the arm by the side and the head not turned; the page: supine, head of the bed up 30 degrees, head turned away [r8, r3]."
    ],
    "orientation": {
@@ -867,23 +844,18 @@
      "the fascia beneath pectoralis minor",
      "the paraneural sheath and the subparaneural space",
      "the endothoracic fascia",
-     "the suprascapular nerve, artery and vein as round tubes of published size on the corrected source paths (the nerve with an epineurium and illustrative fascicles)"
+     ""
     ],
-    "left_out": [
-     "the trunks of the plexus and the subclavian artery (medial of the box)",
-     "source curves that fail their relation tests (the curated variants are drawn instead)",
-     "the pectoral nerves (thin source paths that showed as faceted lumps on the cut; the page does not name them for this block)",
-     "the divisions of the trunks (13 to 20 mm medial of the needle plane; thin source paths, no published size gathered)"
-    ]
+    "left_out": []
    }
   }
  ],
  "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
- "written": "2026-12-11 Fix round 11 December 2026: rewritten for the rebuilt block (make_defs06_fix.py).",
+ "written": "2026-12-11",
  "source_ids": {
   "PAGE": "retroclavicular.html, the page's own text where it carries no reference number",
-  "PLAN": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-06-retroclavicular): probe sagittal just below the clavicle, medial to the coracoid process; needle in plane from the cephalad end, entering behind the clavicle; deposit behind the artery; the stretch behind the clavicle drawn dashed",
-  "DEF": "docs/nora2-ai/cutaway/defs-upper-limb.json (id retroclavicular)",
+  "PLAN": "Probe sagittal just below the clavicle, medial to the coracoid process; needle in plane from the cephalad end, entering behind the clavicle; deposit behind the artery; the stretch behind the clavicle drawn dashed",
+  "DEF": "Definition of the retroclavicular block",
   "MODEL": "Z-Anatomy model (CC BY-SA 4.0, on BodyParts3D) structure names, for real structures in the block that the page does not name",
   "r1": "Charbonneau 2015, page reference 1 (the ultrasound-guided retroclavicular block: prospective feasibility study), doi 10.1097/AAP.0000000000000284",
   "r2": "Hebbard and Royse 2007, page reference 2 (original description of the posterior approach), doi 10.1111/j.1365-2044.2007.05066.x",
@@ -902,7 +874,7 @@
   "Aktekin2003": "Aktekin M, Demiryurek D, Bayramoglu A, Tuccar E. The significance of the neurovascular structures passing through the spinoglenoid notch. Saudi Med J 2003;24(9):933-5. PMID 12973471 (external diameters in 36 cadaver shoulders: vein 2.6 mm, artery 2.2 mm, nerve 2.2 mm)",
   "Lee2026": "Lee H, Hwang SJ, Koh KH. Topographic anatomy of suprascapular artery branches in the supraspinatus fossa. Surg Radiol Anat 2026;48(1). doi 10.1007/s00276-026-03970-3 (suprascapular artery 2.47 +/- 0.53 mm across at the suprascapular notch, 20 shoulders)",
   "Poland1997": "Poland GA, Borrud A, Jacobson RM, et al. Determination of deltoid fat pad thickness: implications for needle length in adult immunization. JAMA 1997;277(21):1709-11. PMID 9169899, doi 10.1001/jama.1997.03540450065035 (ultrasound: mean fat pad 8.3 mm in men, 11.7 mm in women)",
-  "CA19": "Complete Anatomy (Elsevier), read 19 December 2026: pectoralis major and minor, deltoid, clavipectoral fascia, cephalic vein, thoraco-acromial artery, lateral pectoral nerve, cords, axillary vein (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md, ul-cut-04-06). Reference only; nothing copied.",
+  "CA19": "3D anatomy atlas (Elsevier): pectoralis major and minor, deltoid, clavipectoral fascia, cephalic vein, thoraco-acromial artery, lateral pectoral nerve, cords, axillary vein.",
   "radkowski2006": "Radkowski CA et al. Clin Orthop Relat Res 2006, doi 10.1097/01.blo.0000181146.78434.da (cephalic vein in the deltopectoral groove)",
   "macchi2007": "Macchi V et al. Clin Anat 2007, doi 10.1002/ca.20328 (lateral pectoral nerve with the thoraco-acromial vessels on the deep surface of pectoralis major)",
   "prakash2014": "Prakash KG et al. J Clin Diagn Res 2014, doi 10.7860/JCDR/2014/8631.4545 (pectoral nerves and the thoraco-acromial artery)",

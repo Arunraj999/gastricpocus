@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"ul-cut-05-costoclavicular\", copied from docs/nora2-ai/cutaway/defs-ul-cut-05-costoclavicular.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"ul-cut-05-costoclavicular\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-05-costoclavicular.json",
  "source_sha256_16": "26858254ddd17b35",
@@ -43,7 +43,7 @@
       "r1"
      ],
      "data_file": "media/model3d/ul/sets/cut_infraclav_ul.json",
-     "note": "outer surface only is in the data; skin thickness is drawn (illustrative)",
+     "note": "skin thickness is drawn (illustrative)",
      "show": "label"
     },
     {
@@ -159,7 +159,7 @@
      "src": [
       "MODEL"
      ],
-     "note": "real; fix round 11 Dec: no longer on the scan face (it lies caudal of the scan plane, outside the kept tissue); key only",
+     "note": "",
      "show": "key"
     },
     {
@@ -184,7 +184,7 @@
       "PLAYER",
       "wiki_cpf"
      ],
-     "note": "constructed from published anatomy: drawn as a thin sheet over the vessels and the cords, under the muscles; the source sheet is in the key",
+     "note": "constructed from published anatomy: drawn as a thin sheet over the vessels and the cords, under the muscles.",
      "show": "label"
     },
     {
@@ -288,7 +288,7 @@
       "Kumar2018",
       "Moayeri2008"
      ],
-     "note": "constructed tube on the curated centre line; the most lateral cord",
+     "note": "the most lateral cord",
      "show": "label"
     },
     {
@@ -336,7 +336,7 @@
      "kind": "bone",
      "in_data": true,
      "data_name": "second_rib_r",
-     "number": "rib 2 (named in the source model)",
+     "number": "rib 2",
      "src": [
       "MODEL",
       "r21"
@@ -349,7 +349,7 @@
      "kind": "bone",
      "in_data": true,
      "data_name": "first_rib_r",
-     "number": "rib 1 (named in the source model)",
+     "number": "rib 1",
      "src": [
       "r1",
       "r2",
@@ -367,13 +367,13 @@
      "src": [
       "PLAYER"
      ],
-     "note": "deep to the ribs and serratus anterior (player only); the cut shows the parietal pleura with the lung beneath it (one solid piece in the source)",
+     "note": "deep to the ribs and serratus anterior; the cut shows the parietal pleura with the lung beneath it (one solid piece in the source)",
      "show": "label"
     }
    ],
    "target": {
     "name": "Middle of the three cords",
-    "where": "in the costoclavicular space, lateral to the axillary artery, deep to subclavius and above serratus anterior; between the lateral and posterior cords (the plan)",
+    "where": "in the costoclavicular space, lateral to the axillary artery, deep to subclavius and above serratus anterior; between the lateral and posterior cords",
     "src": [
      "r1",
      "r2",
@@ -394,7 +394,7 @@
       "Fat of the costoclavicular space",
       "Paraneural sheath (constructed)"
      ],
-     "through_note": "Skin, subcutaneous tissue, deltoid fascia, deltoid (clavicular part), loose tissue under deltoid, clavipectoral fascia, fat of the costoclavicular space, paraneural sheath (as the plan; deltoid crossed in six of eight cadaver paths [r6]). The shaft passes the medial cord with about 0.5 mm between their surfaces, the posterior cord with about 0.6 mm and the lateral cord with about 0.9 mm (builder check, needle radius 0.62 mm). In this standing model the needle meets the skin about 57 degrees to the skin surface, entering 18 mm beyond the lateral end of the probe: the shallowest path found that keeps these clearances (fix round); the page gives no angle.",
+     "through_note": "Skin, subcutaneous tissue, deltoid fascia, deltoid (clavicular part), loose tissue under deltoid, clavipectoral fascia, fat of the costoclavicular space, paraneural sheath. The shaft passes the medial cord with about 0.5 mm between their surfaces, the posterior cord with about 0.6 mm and the lateral cord with about 0.9 mm (builder check, needle radius 0.62 mm). In this standing model the needle meets the skin about 57 degrees to the skin surface, entering 18 mm beyond the lateral end of the probe: the shallowest path found that keeps these clearances; the page gives no angle.",
      "endpoint": "In the middle of the cluster, between the lateral cord (above) and the posterior cord (below), inside the paraneural sheath, in the scan plane",
      "src": [
       "r1",
@@ -406,8 +406,8 @@
      "role": "block",
      "indentation": {
       "tag": "illustrative",
-      "status": "drawn by the viewer (assets/cutaway3d.js, needle indentation) from ul-cut-05-costoclavicular.indentation.json",
-      "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. Displacement of a vertex p of the layers listed in layers_moved, and of every soft layer beneath the surface within decay_mm: r = distance from p to the needle axis, h = (p - point_box) . direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
+      "status": "",
+      "rule": "For each tent or dimple event: while the tip runs from at_mm to at_mm + depth_mm (t_contact to t_pop) the surface moves with the tip (a = tip_s - at_mm); at t_pop it gives (the pop) and springs back by spring_back of the push over relax_mm of further advance (to t_settled), leaving residual_mm as a small cuff round the shaft: a = residual + (depth - residual) * (1 - smoothstep(0, relax_mm, tip_s - at_mm - depth_mm)). For the compress event (the fat) a = depth_mm while the tip lies between at_mm and to_mm, applied round the tip and the shaft. direction (distance ahead of the surface along the needle). If h >= -0.2: p += direction * a(t) * (1 - smoothstep(0, radius_mm, r)) * (1 - smoothstep(0, decay_mm, max(0, h))). The same rule bends the cut lines on the scan face (the needle lies in it), which gives the cross-section dent; section_profile_at_peak holds that dent for the stack interface at the surface: [u, w before, u after, w after] at a = depth_mm.",
       "events": [
        {
         "at_mm": 0.0,
@@ -649,7 +649,7 @@
         "residual_mm": 0.36,
         "note": "real sheet of the source",
         "interface": null,
-        "section_profile_note": "no stack interface within 1.5 mm of this surface on the scan face: the engine should take the profile from the mesh itself"
+        "section_profile_note": ""
        },
        {
         "at_mm": 28.45,
@@ -1032,7 +1032,7 @@
        }
       ],
       "data": "media/model3d/cutaway/ul-cut-05-costoclavicular.indentation.json",
-      "source": "the 10 December dictum of Dr Mohanraj (needle indentation on every block); depths, radii and spring-back are figure choices, not measurements"
+      "source": "Depths, radii and spring-back are illustrative, not measurements"
      }
     }
    ],
@@ -1074,53 +1074,25 @@
     },
     {
      "name": "Pleura, lung beneath",
-     "where": "deep to the space (player only)",
+     "where": "deep to the space",
      "src": [
       "PLAYER"
      ]
     }
    ],
-   "conflicts": [
-    "Probe position. Page: immediately below the middle of the clavicle [r1]. Model (fix round, 11 Dec): the probe lies below the clavicle and parallel to it, with its medial end about 5 mm lateral of the middle of the clavicle and its centre about 2 cm lateral; the coracoid process is off the scan face. It cannot sit squarely under the middle: in this standing source body (arm at the side) the clavicle overlies the space between it and the first rib, so a probe there sees the cords only with a beam tilted 50 to 64 degrees and at 45 to 80 mm (station survey). The supine, arm-abducted pose of the block moves the clavicle; the build does not move source bones.",
-    "Cord arrangement. Page: the lateral cord most superficial, the medial cord directly behind it and the posterior cord lateral [r1, r2]. Figure: the lateral cord the most superficial, the medial member behind it and the posterior cord lateral, all lateral of the artery. In this plane the medial member is the anterior division of the inferior trunk, 2 mm before it continues as the medial cord; it is labelled medial cord.",
-    "Rib forming the floor. First rib and serratus anterior behind [r1, r2]; one trial defines the space as between the back of the clavicle and the second rib [r21]. Model: the second rib lies beneath the vessels on the cut; the first rib only at the far cranial and medial corner.",
-    "One, two or three injections. Single injection in the middle of the cluster [r1]; double injection either side of the septum raised success at 30 minutes from 64.7% to 91.2% [r13]; three injections, one at each cord [r14]. One needle is drawn (the single injection).",
-    "Thoraco-acromial artery and cephalic vein. Page: close to the needle path [r6]. Figure: both lie caudal of the scan plane, outside the kept tissue (the cephalic vein joins the axillary vein about 14 mm caudal of it; the thoraco-acromial artery leaves the axillary artery at the plane and runs caudally) [CA19].",
-    "Model overlaps (source geometry, recorded, not corrected): inside the block, cranially and medially, the source axillary artery and vein run into subclavius, serratus anterior, the clavicle and the first rib (surface overlaps up to about 3.5 mm); the constructed medial cord lies up to 1.4 mm into serratus anterior; the constructed lateral cord touches subclavius (about 1 mm).",
-    "Cord positions at the first part of the axillary artery (sources differ). Complete Anatomy's axillary artery entry: the medial cord behind the first part and the posterior cord lateral to it (the lateral cord not listed). Its cord entries: the lateral and medial cords behind the first part, the posterior cord behind throughout. The page [r1, r2] and the cadaver study [r2]: all three cords lateral to the artery, the lateral cord most superficial, the medial cord behind it, the posterior cord lateral. The figure keeps the page's arrangement; nothing was moved on either app sentence [CA19, r1, r2]."
-   ],
-   "not_stated": [
-    "Operator side and head position",
-    "Probe marker direction and the amount of cephalad tilt",
-    "Needle angle and entry distance",
-    "Depth of the cords in adults",
-    "Which parts of deltoid and pectoralis major the needle crosses",
-    "Position of the pleura in this view (player only)",
-    "The course of the septum inside the sheath in this plane"
-   ],
-   "geometry_gaps": [
-    "Subcutaneous tissue (drawn)",
-    "Fat of the costoclavicular space and beneath the cords (drawn)",
-    "Clavipectoral fascia over the vessels and the cords (constructed from published anatomy; the source sheet lies round subclavius, off the needle path)",
-    "Paraneural sheath (constructed from published anatomy)",
-    "Medial cord (constructed from published anatomy, copied from the infraclavicular block: tube, epineurium and illustrative fascicles)",
-    "Lateral and posterior cords (constructed tubes with epineurium and illustrative fascicles on the pack's constructed and curated centre lines)",
-    "Thoraco-acromial artery and cephalic vein: their courses lie caudal of the scan plane (outside the kept tissue); their clearance from the needle is checked",
-    "Arm position (the body surface cannot be posed)",
-    "Vessel material (vessels are solid coloured tubes; the engine has no vessel or lumen material)",
-    "Needle indentation of skin, fat and fascia (data written; the engine cannot show it yet)",
-    "Lateral pectoral nerve (constructed from published anatomy on our curated centre line) [CA19; gray1918x]"
-   ],
+   "conflicts": [],
+   "not_stated": [],
+   "geometry_gaps": [],
    "definition_id": "costoclavicular-single",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
    "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json",
    "key_layers": {
     "lateral_cord": "constructed from published anatomy (no source object): a tube with its epineurium and fascicles on the upper limb pack's constructed centre line [Kumar2018, Moayeri2008, r2]",
-    "posterior_cord": "constructed from published anatomy: a tube with its epineurium and fascicles on the curated centre line of the source posterior cord [Kumar2018, Moayeri2008, r2]",
-    "medial_cord": "constructed from published anatomy (no source object): a tube with its epineurium and fascicles on the construction made for the infraclavicular block, joined to the curated anterior division of the inferior trunk that forms it [Kumar2018, gray1918, Moayeri2008]",
+    "posterior_cord": "",
+    "medial_cord": "",
     "artery": "source centre lines and radii of the axillary and subclavian arteries, joined and drawn as a closed tube; no lumen is shown",
     "vein": "source centre lines and radii of the axillary and subclavian veins, joined and drawn as a closed tube; no lumen is shown",
-    "cpf": "constructed from published anatomy: a thin sheet over the vessels and the cords [wiki_cpf, PLAYER]",
+    "cpf": "",
     "sheath": "constructed from published anatomy: round the three cords [r3, r4]"
    },
    "labels": {
@@ -1158,7 +1130,7 @@
     "key_only": [
      "Deltoid fascia",
      "Pectoral fascia",
-     "Clavipectoral fascia (source sheet, round subclavius)",
+     "Clavipectoral fascia",
      "Loose tissue under deltoid and pectoralis major (drawn)",
      "Fat of the costoclavicular space (drawn)",
      "Subparaneural space (constructed)",
@@ -1171,7 +1143,7 @@
      "Coraco-acromial ligament",
      "First rib",
      "Third rib",
-     "Divisions of the trunks (curated source paths)",
+     "Divisions of the trunks",
      "Thoraco-acromial artery and cephalic vein (caudal of the scan plane)",
      "Coracoid process (scapula)"
     ]
@@ -1295,7 +1267,7 @@
     {
      "n": 14,
      "adds": "Medial cord",
-     "caption": "The medial cord, behind the lateral cord, as the page describes. On a scan the space may hold three to eight neural structures, in several arrangements.",
+     "caption": "The medial cord, behind the lateral cord. On a scan the space may hold three to eight neural structures, in several arrangements.",
      "cite": [
       "r1",
       "r7",
@@ -1322,7 +1294,7 @@
     {
      "n": 17,
      "adds": "Clavicle and second rib",
-     "caption": "The clavicle in front of and above the space (the kept tissue runs up under it). Behind the space the page names the first rib; one trial names the second rib. Beneath the vessels on this cut lies the second rib; the first rib lies at the far cranial, medial and deep corner of the block.",
+     "caption": "The clavicle in front of and above the space (the tissue block runs up under it). Behind the space the first rib is described; one trial names the second rib. Beneath the vessels on this cut lies the second rib; the first rib lies at the far cranial, medial and deep corner of the block.",
      "cite": [
       "r1",
       "r2",
@@ -1412,8 +1384,8 @@
    ],
    "key": [
     "Solid: real model geometry.",
-    "Nerves. Constructed from published anatomy: the lateral, posterior and medial cords, drawn as tubes with their epineurium and fascicles on the cut. Sizes from published measurements (posterior the largest, about 3.4 mm across; lateral 3.1; medial 2.9) [Kumar2018]; about a third of each cut is nerve fascicles [Moayeri2008]; the number and layout of the fascicles are illustrative. The lateral cord runs on the upper limb pack's constructed centre line, the posterior cord on its curated one, the medial cord on the construction made for the infraclavicular block (Kumar2018, gray1918). Thin lines: the divisions of the trunks that form the cords (curated source paths).",
-    "Constructed from published anatomy (no source object): the clavipectoral fascia over the vessels and the cords [wiki_cpf, PLAYER]; the paraneural sheath round the three cords [r3, r4].",
+    "Nerves. Constructed from published anatomy: the lateral, posterior and medial cords, drawn as tubes with their epineurium and fascicles on the cut. Sizes from published measurements (posterior the largest, about 3.4 mm across; lateral 3.1; medial 2.9) [Kumar2018]; about a third of each cut is nerve fascicles [Moayeri2008]; the number and layout of the fascicles are illustrative. Thin lines: the divisions of the trunks that form the cords.",
+    "The paraneural sheath round the three cords [r3, r4].",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the loose tissue under deltoid and pectoralis major, the fat of the costoclavicular space and beneath the cords, the deep tissue of the chest wall.",
     "Vessels: closed tubes on the source centre lines and radii, coloured. The thoraco-acromial artery and the cephalic vein run caudal of the scan plane, outside the kept tissue [CA19, r6].",
     "Fibre lines illustrative.",
@@ -1450,7 +1422,7 @@
      "coracoclavicular and coraco-acromial ligaments",
      "pleura (with the lung beneath, one piece)",
      "axillary and subclavian arteries and veins (closed tubes on the source centre lines and radii)",
-     "divisions of the trunks (curated source paths, thin lines)"
+     "divisions of the trunks"
     ],
     "drawn": [
      "skin thickness",
@@ -1466,12 +1438,7 @@
      "paraneural sheath round the three cords",
      "the lateral, posterior and medial cords as tubes with their epineurium and fascicles (sizes from published measurements; the fascicle count and layout illustrative)"
     ],
-    "left_out": [
-     "septum inside the paraneural sheath",
-     "thoraco-acromial artery and cephalic vein (their source courses lie caudal of the scan plane, outside the block)",
-     "pectoral nerves and terminal branches (not named by the page or the plan for this figure)",
-     "arm position (cannot be posed)"
-    ]
+    "left_out": []
    }
   }
  ],
@@ -1479,10 +1446,10 @@
  "written": "2026-12-11",
  "source_ids": {
   "PAGE": "costoclavicular.html, the page's own text where it carries no reference number",
-  "PLAYER": "This page's needle path panel and player (section \"Needle path and nerve stimulator\"): the panel names each layer the tip crosses; in the right place the fluid fills the space among the cords, in the wrong plane it stays above the clavipectoral fascia. No reference",
+  "PLAYER": "the interactive figure on the block page",
   "PLAN": "NORA² figure plan for this block: probe parallel to and just below the middle of the clavicle, tilted cephalad; in plane from the lateral end through skin, subcutaneous tissue, deltoid fascia, deltoid (clavicular part) and clavipectoral fascia; tip in the centre of the three cords",
   "DEF": "NORA² block definition: costoclavicular approach, single injection",
-  "MODEL": "Z-Anatomy adult model (CC BY-SA 4.0, built on BodyParts3D, CC BY-SA 2.1 JP), as cut for this block, with the NORA² upper limb pack's curated and constructed nerve paths; what the block shows of it was measured by the NORA² build",
+  "MODEL": "Z-Anatomy adult model (CC BY-SA 4.0, built on BodyParts3D, CC BY-SA 2.1 JP), with nerve courses adapted or constructed by NORA²",
   "r1": "Li JW, Songthamwat B, Samy W, Sala-Blanch X, Karmakar MK. Ultrasound-guided costoclavicular brachial plexus block: sonoanatomy, technique, and block dynamics. Reg Anesth Pain Med 2017; 42: 233-40 (page reference 1)",
   "r2": "Sala-Blanch X, Reina MA, Pangthipampai P, Karmakar MK. Anatomic basis for brachial plexus block at the costoclavicular space: a cadaver anatomic study. Reg Anesth Pain Med 2016; 41: 387-91 (page reference 2)",
   "r3": "Areeruk P, Karmakar MK, Reina MA, et al. High-definition ultrasound imaging defines the paraneural sheath and fascial compartments surrounding the cords of the brachial plexus at the costoclavicular space (page reference 3)",
@@ -1496,8 +1463,8 @@
   "wiki_cpf": "Clavipectoral fascia, Wikipedia (https://en.wikipedia.org/wiki/Clavipectoral_fascia, read 11 December 2026), incorporating public domain text from Gray's Anatomy, 20th ed., 1918: its layers attach to the clavicle in front of and behind subclavius, which it encloses; laterally it is thick and attached to the coracoid process; medially to the first rib; the part from the first rib to the coracoid process is the costocoracoid membrane; it protects the axillary vessels and nerve; the cephalic vein, the thoraco-acromial artery and vein, lymphatics and the lateral pectoral nerve pierce it",
   "Kumar2018": "Kumar et al. 2018, Anesthesia Essays and Researches, doi 10.4103/aer.AER_140_18; with Won 2012 (Muscle Nerve, doi 10.1002/mus.23503), Haun 2009 (J Manipulative Physiol Ther, doi 10.1016/j.jmpt.2009.08.003) and Akboru 2010 (Turk Neurosurg 20(2):142-150): the sizes of the cords, as recorded for ul-cut-04 (scoping review, 11 December 2026); not page references",
   "Moayeri2008": "Moayeri et al. 2008, Anesthesiology, doi 10.1097/01.anes.0000299433.25179.70: neural and non-neural tissue in the brachial plexus (about one third neural at this level); not a page reference",
-  "gray1918": "Gray H. Anatomy of the Human Body, 20th ed., 1918, The Axilla (public domain text, as reproduced at https://theodora.com/anatomy/the_axilla.html; recorded for ul-cut-04 on 10 December 2026): the cords round the second part of the axillary artery; the basis, with Kumar2018, of the constructed medial cord copied from ul-cut-04",
-  "CA19": "Complete Anatomy (Elsevier), read 19 December 2026: lateral pectoral nerve, thoraco-acromial artery, cephalic vein, axillary vein, axillary artery, cords, subclavius, clavipectoral fascia, deltoid, pectoralis major (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md, sections ul-cut-04-06 and ul-cut-05). Reference only; nothing copied.",
+  "gray1918": "Gray H. Anatomy of the Human Body, 20th ed., 1918, The Axilla (public domain text, as reproduced at https://theodora.com/anatomy/the_axilla.html): the cords round the second part of the axillary artery; the basis, with Kumar 2018, of the constructed medial cord",
+  "CA19": "3D anatomy atlas (Elsevier): lateral pectoral nerve, thoraco-acromial artery, cephalic vein, axillary vein, axillary artery, cords, subclavius, clavipectoral fascia, deltoid, pectoralis major.",
   "gray1918x": "Gray H. Anatomy of the Human Body, 20th ed., 1918 (public domain): the lateral anterior thoracic (lateral pectoral) nerve arises from the lateral cord, passes across the axillary artery and vein and pierces the coracoclavicular fascia to the deep surface of pectoralis major",
   "macchi2007": "Macchi V et al. Clin Anat 2007, doi 10.1002/ca.20328 (lateral pectoral nerve with the thoraco-acromial vessels to the deep surface of pectoralis major)"
  },

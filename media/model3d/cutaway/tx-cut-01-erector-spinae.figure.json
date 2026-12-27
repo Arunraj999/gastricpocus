@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"tx-cut-01-erector-spinae\", from docs/nora2-ai/cutaway/defs-tx-cut-01-erector-spinae.json. Illustrative. Draft figure awaiting review.",
+ "about": "Figure words for the tissue block \"tx-cut-01-erector-spinae\". Illustrative. Draft awaiting review.",
  "written_by": "make_figure_tx_cut_01.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-01-erector-spinae.json",
  "source_sha256_16": "8e0b9dec9dc6dcba",
@@ -220,7 +220,7 @@
     "Solid: real model geometry.",
     "Constructed from published anatomy: the muscle depth between the fat and the bone, shared by trapezius, rhomboid major and erector spinae in the proportions 4 : 5 : 8 measured at T4 (Nairn 2017, page reference 75); erector spinae reaches the bone line between the processes.",
     "Constructed from published anatomy: the intertransversarii and intertransverse ligament between the processes, the superior costotransverse ligament (from the lower border of each process to the upper border of the rib below), the fat and loose tissue of the paravertebral space and the endothoracic fascia (Ardon 2020; Bonvicini 2021).",
-    "Dashed: nerves constructed from published anatomy: the dorsal rami of T4 and T5 with their medial branches (Chua 1995) and lateral branches (Complete Anatomy).",
+    "Dashed: nerves constructed from published anatomy: the dorsal rami of T4 and T5 with their medial branches (Chua 1995) and lateral branches (3D anatomy atlas (Elsevier)).",
     "Skin, fat and fascia: drawn, illustrative.",
     "Fibre lines and the inside of cut bone: illustrative.",
     "Spread of local anaesthetic: illustrative; no volume shown.",
@@ -274,11 +274,11 @@
   "R7": "Kot P, et al. The erector spinae plane block: a narrative review. Korean J Anesthesiol 2019;72:209-20 (page reference 7)",
   "R12": "Ardon AE, et al. Paravertebral block: anatomy and relevant safety issues. Korean J Anesthesiol 2020;73:394-400 (page reference 12)",
   "R14": "Aponte A, et al. Can J Anaesth 2019;66:886-93 (page reference 14)",
-  "EXPERT": "Dr Mohanraj, expert opinion, stated on the page (aim for the curve, not the flat top)",
+  "EXPERT": "Arun Mohanraj's practice (aim for the curve, not the flat top)",
   "NAIRN": "Nairn BC. From structure to function: a characterization of the upper-thoracic erector spinae. PhD dissertation, York University, 2017 (page reference 75)",
   "BONV": "Bonvicini D, et al. Anatomical basis of erector spinae plane block: a dissection and histotopographic pilot study. J Anesth 2021;35:102-11",
   "CHUA": "Chua WH, Bogduk N. The surgical anatomy of thoracic facet denervation. Acta Neurochir (Wien) 1995;136:140-4",
-  "CA": "Elsevier Complete Anatomy (reference only; own words)",
+  "CA": "3D anatomy atlas (Elsevier)",
   "CATH": "Catheter technique: expert opinion of the page's clinical author (consultant anaesthetist)"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."

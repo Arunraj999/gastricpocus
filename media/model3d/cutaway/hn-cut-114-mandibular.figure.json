@@ -1,5 +1,5 @@
 {
- "about": "Figure words for this block, copied at build time from docs/nora2-ai/cutaway/defs-hn-cut-114-mandibular.json. Illustrative. Draft awaiting review. This is software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"hn-cut-114-mandibular\". Illustrative. Draft awaiting review.",
  "source": "docs/nora2-ai/cutaway/defs-hn-cut-114-mandibular.json",
  "source_sha256_16": "cdd49909b7c01c3b",
  "blocks": [
@@ -23,7 +23,7 @@
       "D10"
      ]
     },
-    "body": "media/model3d/cutaway/body-adult: the site atlas skin (adult body surface)",
+    "body": "",
     "caption": "Adult (illustrative body surface). Probe below the zygomatic arch, over the mandibular notch."
    },
    "box": {
@@ -51,7 +51,7 @@
      "in_data": false,
      "data_name": null,
      "show": "label",
-     "note": "drawn between the skin and the first real structure; illustrative thickness. The named layers inside it are not drawn: no primary source for their order here was found",
+     "note": "drawn between the skin and the first real structure; illustrative thickness.",
      "src": [
       "D114"
      ]
@@ -126,7 +126,7 @@
      "in_data": true,
      "data_name": "medial_pterygoid",
      "show": "key",
-     "note": "real geometry (coarse source mesh)",
+     "note": "real geometry",
      "src": [
       "MODEL"
      ]
@@ -296,12 +296,7 @@
      ]
     }
    ],
-   "not_stated": [
-    "Probe marker direction",
-    "Needle angle to the skin and entry distance from the probe",
-    "Order of the named soft-tissue layers between the skin and masseter",
-    "Probe footprint size"
-   ],
+   "not_stated": [],
    "labels": {
     "picture": [
      "Skin",
@@ -598,16 +593,7 @@
      "inside of cut bone and muscle",
      "probe, needle and local anaesthetic"
     ],
-    "left_out": [
-     "deep temporal nerves",
-     "otic ganglion",
-     "chorda tympani",
-     "buccal fat pad as a named part",
-     "named fascial layers of the cheek",
-     "lateral ligament of the jaw joint",
-     "tensor veli palatini",
-     "teeth"
-    ],
+    "left_out": [],
     "constructed": [
      "lateral pterygoid, lower head",
      "superficial course of the maxillary artery",

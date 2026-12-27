@@ -84,7 +84,7 @@
    "k": "nerve",
    "change": "Taken from our data: the curated centre line of the lateral pectoral nerve (lateral_pectoral_nerve__curated_r, spline 0, at its source radius) as re-seated for ul-cut-04 on 19 December 2026 (media/model3d/cutaway/ul-cut-04-infraclavicular.constructed-paths.json, lateral_pectoral_nerve__reseated_r_0), points 5 to 45 copied unchanged: it leaves the front of the lateral cord in the costoclavicular space, runs forward across the front of the axillary artery and reaches the clavipectoral fascia at the scan plane. In this block it lies 0.7 mm or more from every other solid. Constructed from published anatomy.",
    "basis": [
-    "Complete Anatomy (Elsevier), read 19 December 2026 (docs/nora2-ai/anatomy-audit/ca-readings-2026-12-19.md, ul-cut-04-06): the lateral pectoral nerve arises from the lateral cord, runs forward with the thoraco-acromial artery between subclavius and pectoralis minor and pierces the clavipectoral fascia to reach the deep surface of pectoralis major",
+    "3D anatomy atlas (Elsevier): the lateral pectoral nerve arises from the lateral cord, runs forward with the thoraco-acromial artery between subclavius and pectoralis minor and pierces the clavipectoral fascia to reach the deep surface of pectoralis major",
     "Gray H. Anatomy of the Human Body, 20th ed., 1918 (public domain): the lateral anterior thoracic nerve arises from the lateral cord, passes across the axillary artery and vein, pierces the coracoclavicular fascia and is distributed to the deep surface of pectoralis major",
     "Macchi 2007 doi 10.1002/ca.20328"
    ],

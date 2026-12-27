@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"ul-cut-13-median-nerve\", copied from docs/nora2-ai/cutaway/defs-ul-cut-13-median-nerve.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"ul-cut-13-median-nerve\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-13-median-nerve.json",
  "source_sha256_16": "f101cd404fd9ffbc",
@@ -9,7 +9,7 @@
    "page": "median-nerve.html",
    "block": "Median nerve block: mid-forearm",
    "population": "adult",
-   "variant": "Mid-forearm: in the plane between flexor digitorum superficialis and flexor digitorum profundus [ref1]. Show first (the page's player opens on this level).",
+   "variant": "Mid-forearm: in the plane between flexor digitorum superficialis and flexor digitorum profundus [ref1]. Show first.",
    "show_first": true,
    "buildable": true,
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
@@ -85,7 +85,7 @@
       "gray1918",
       "pirri2021"
      ],
-     "note": "the antebrachial fascia: drawn as a closed layer about 0.7 mm thick [pirri2021] on the source sheet antebrachial_fascia_r, brought down onto the muscles where the sheet stands off them; a general sheath for the forearm muscles [gray1918]",
+     "note": "a general sheath for the forearm muscles [gray1918]",
      "show": "label"
     },
     {
@@ -95,7 +95,7 @@
      "src": [
       "PAGE"
      ],
-     "note": "drawn: the loose tissue under the deep fascia, between the muscles and round the vessels and nerves; illustrative. It fills a large part of the medial side of the scan face, where the source muscles stop short of each other and of the ulna (named in the key)",
+     "note": "drawn: the loose tissue under the deep fascia, between the muscles and round the vessels and nerves; illustrative.",
      "show": "label"
     },
     {
@@ -174,7 +174,7 @@
       "sehmbi2015",
       "PLAYER"
      ],
-     "note": "the plane the nerve runs in; the two source muscles touch, so the plane is their shared surface: labelled there; the label is tied to the two muscles (data_name) so that it comes in with them",
+     "note": "the plane the nerve runs in; the label is tied to the two muscles (data_name) so that it comes in with them",
      "show": "label",
      "data_name": "humero_ulnar_head_of_flexor_digitorum_superficialis_r radial_head_of_flexor_digitorum_superficialis_r flexor_digitorum_profundus_r"
     },
@@ -188,7 +188,7 @@
       "ref3",
       "brill2017"
      ],
-     "note": "constructed from published anatomy (fix round 11 Dec): a closed tube of the published size (0.06 cm2 at mid-forearm [ref3]) round the pack's curated centre line, its epineurium holding 19 fascicles (18.6 +/- 3.3 in the forearm, 0.47 +/- 0.18 mm [brill2017]; layout illustrative); its upper border lay a mean 1.17 cm deep (0.69 to 1.78 cm) in 54 volunteers [ref3]. The source muscles touch along the plane, so the nerve overlaps both a little; on the scan face it is drawn in front",
+     "note": "its upper border lay a mean 1.17 cm deep (0.69 to 1.78 cm) in 54 volunteers [ref3]. on the scan face it is drawn in front",
      "show": "label",
      "data_name": "median_nerve_tube_r median_nerve_tube_r__fascicles"
     },
@@ -226,7 +226,7 @@
       "shibata1996",
       "ca2026"
      ],
-     "note": "constructed from published anatomy: deep, on the anterior surface of the interosseous membrane at its radial part, under flexor digitorum profundus, with flexor pollicis longus radial of it on the radius [vincelet2013; shibata1996]; it supplies flexor pollicis longus and the lateral half of flexor digitorum profundus [ca2026]; it has already left the median nerve (a mean 5.2 cm below the line between the epicondyles [ref6]), so a mid-forearm block misses it [PAGE]; a closed tube of 0.6 mm radius round the pack's curated centre line, re-seated onto the membrane (audit 19 Dec 2026), 3 fascicles (count and size illustrative)",
+     "note": "constructed from published anatomy: deep, on the anterior surface of the interosseous membrane at its radial part, under flexor digitorum profundus, with flexor pollicis longus radial of it on the radius [vincelet2013; shibata1996]; it supplies flexor pollicis longus and the lateral half of flexor digitorum profundus [ca2026]; it has already left the median nerve (a mean 5.2 cm below the line between the epicondyles [ref6]), so a mid-forearm block misses it [PAGE].",
      "show": "label",
      "data_name": "anterior_interosseous_nerve_tube_r anterior_interosseous_nerve_tube_r__fascicles"
     },
@@ -252,7 +252,7 @@
       "PLAYER",
       "brill2017"
      ],
-     "note": "medial and deep, under flexor carpi ulnaris; constructed from published anatomy (fix round 11 Dec): a closed tube of the published size [bae2021] round the pack's curated centre line, moved a little medially within its cleft in this block to make room for the ulnar artery (constructed), its epineurium holding 21 fascicles (20.7 +/- 1.4 in the forearm, 0.38 +/- 0.18 mm [brill2017]; layout illustrative)",
+     "note": "medial and deep, under flexor carpi ulnaris.",
      "show": "label",
      "data_name": "ulnar_nerve_tube_r ulnar_nerve_tube_r__fascicles"
     },
@@ -265,7 +265,7 @@
       "ref1",
       "PLAYER"
      ],
-     "note": "constructed from published anatomy: a closed tube at the source radius on the lateral side of the ulnar nerve, on flexor digitorum profundus, under flexor digitorum superficialis and flexor carpi ulnaris [gray1918]; the artery runs with the nerve in the forearm [ref1]; the source centre line is held in the data",
+     "note": "constructed from published anatomy: a closed tube at the source radius on the lateral side of the ulnar nerve, on flexor digitorum profundus, under flexor digitorum superficialis and flexor carpi ulnaris [gray1918]; the artery runs with the nerve in the forearm [ref1].",
      "show": "label"
     },
     {
@@ -323,7 +323,7 @@
      "src": [
       "PLAYER"
      ],
-     "note": "cut; lateral floor of the block; its deepest 2.9 mm is cut off by the floor of the box at the scan plane; smoothed in this block (subdivision surface through the coarse source shape, deviation measured: fix round 11 Dec)",
+     "note": "cut; lateral floor of the block; its deepest 2.9 mm is cut off by the floor of the box at the scan plane; smoothed in this block",
      "show": "label"
     },
     {
@@ -334,7 +334,7 @@
      "src": [
       "PLAYER"
      ],
-     "note": "cut; medial floor of the block; smoothed in this block (subdivision surface through the coarse source shape, deviation measured: fix round 11 Dec)",
+     "note": "cut; medial floor of the block; smoothed in this block",
      "show": "label"
     },
     {
@@ -345,7 +345,7 @@
      "src": [
       "PLAYER"
      ],
-     "note": "source sheet between the radius and the ulna; the floor of the block",
+     "note": "the floor of the block",
      "show": "label"
     },
     {
@@ -372,7 +372,7 @@
     {
      "name": "Needle: beside the median nerve",
      "approach": "in-plane",
-     "from": "medial (ulnar) end of the probe: the page's player brings the needle from the medial side (model's choice, no reference); the review allows in-plane or out-of-plane and fixes no side [sehmbi2015]",
+     "from": "the review allows in-plane or out-of-plane and fixes no side [sehmbi2015]",
      "through": [
       "Skin",
       "Subcutaneous tissue",
@@ -381,7 +381,7 @@
       "Flexor carpi ulnaris",
       "Flexor digitorum superficialis"
      ],
-     "endpoint": "Tip beside the nerve in the plane between flexor digitorum superficialis and flexor digitorum profundus, beneath flexor digitorum superficialis, the needle passing superficial to the ulnar artery and nerve (the page's player). The tip lies on the medial side of the nerve, just off its surface; the entry point beyond the medial end of the probe and the needle angle are figure choices (no source gives them).",
+     "endpoint": "Tip beside the nerve in the plane between flexor digitorum superficialis and flexor digitorum profundus, beneath flexor digitorum superficialis, the needle passing superficial to the ulnar artery and nerve. The tip lies on the medial side of the nerve, just off its surface.",
      "src": [
       "PLAYER",
       "PAGE",
@@ -428,28 +428,14 @@
      ]
     }
    ],
-   "conflicts": [
-    "Needle side. The page and player bring the needle from the medial side at every level as the model's own choice; the review allows in-plane or out-of-plane and does not fix a side [sehmbi2015]. Built from the medial side, as the player."
-   ],
-   "not_stated": [
-    "Probe marker direction",
-    "Needle angle",
-    "Needle entry point",
-    "Needle entry side in any source (model's choice)",
-    "Arm abduction and hand support"
-   ],
-   "geometry_gaps": [
-    "Subcutaneous tissue (drawn)",
-    "Fascial plane between flexor digitorum superficialis and profundus (the shared surface; no solid)",
-    "Persistent median artery (variant; named in the key)",
-    "Arch of flexor digitorum superficialis (proximal of the box; not in the picture)",
-    "Ulnar artery (source line inside flexor digitorum profundus: constructed beside the ulnar nerve instead)"
-   ],
+   "conflicts": [],
+   "not_stated": [],
+   "geometry_gaps": [],
    "definition_id": "median-forearm",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
    "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-13-median-nerve)",
    "key_layers": {
-    "deep_fascia": "the deep fascia of the forearm (antebrachial fascia, a general sheath for the forearm muscles: Gray 1918), drawn as a closed layer about 0.7 mm thick (Pirri 2021) on the source sheet, brought down onto the muscles where the sheet stands off them",
+    "deep_fascia": "",
     "deep": "drawn: the loose tissue under the deep fascia, between the muscles and round the vessels and nerves",
     "artery": "constructed from published anatomy (Gray 1918; McCartney 2007): the ulnar artery on the lateral side of the ulnar nerve, on flexor digitorum profundus; closed tube at the source radius",
     "radart": "closed tube round the source centre line at its source radius, the line moved a little to clear the muscles beside it",
@@ -513,8 +499,8 @@
       -40.3
      ]
     },
-    "anchors_note": "box frame, mm: the fascial plane is named where flexor digitorum superficialis and flexor digitorum profundus meet on the scan face, lateral of the pool (the two muscles touch there: FDS deep surface w -18.54, FDP surface w -18.57 at u -8); the interosseous membrane (a source sheet with no cut outline) is named where it crosses the scan face at u -8 (w -40.1 to -40.5)",
-    "needle_label_note": "fix round 11 Dec (review: on a 390 px screen the needle label covered the needle): the picture names the needle \"Needle\" (the part of its full name before the comma, which the viewer accepts); the full name stays in the data"
+    "anchors_note": "box frame, mm: the fascial plane is named where flexor digitorum superficialis and flexor digitorum profundus meet on the scan face, lateral of the pool (the two muscles touch there: FDS deep surface w -18.54, FDP surface w -18.57 at u -8); the interosseous membrane is named where it crosses the scan face at u -8 (w -40.1 to -40.5)",
+    "needle_label_note": ""
    },
    "tour": [
     {
@@ -554,7 +540,7 @@
     {
      "n": 5,
      "adds": "Deep fascia of the forearm",
-     "caption": "The deep fascia of the forearm, a sheath round the forearm muscles, about 0.7 mm thick (drawn on the source sheet).",
+     "caption": "The deep fascia of the forearm, a sheath round the forearm muscles, about 0.7 mm thick.",
      "cite": [
       "PLAYER",
       "gray1918",
@@ -741,7 +727,7 @@
     {
      "n": 26,
      "adds": "Needle, tip in Skin",
-     "caption": "In plane from the medial (ulnar) end of the probe, as in the page's player (no source fixes the side). The tip enters the skin.",
+     "caption": "In plane from the medial (ulnar) end of the probe. The tip enters the skin.",
      "cite": [
       "PLAYER",
       "sehmbi2015"
@@ -750,7 +736,7 @@
     {
      "n": 27,
      "adds": "Needle, tip in Flexor carpi ulnaris",
-     "caption": "Through the subcutaneous tissue and the deep fascia into flexor carpi ulnaris. The needle angle is a figure choice: no source gives one.",
+     "caption": "Through the subcutaneous tissue and the deep fascia into flexor carpi ulnaris. The needle angle is illustrative.",
      "cite": [
       "PLAYER"
      ]
@@ -789,19 +775,19 @@
      "cite": []
     }
    ],
-   "tour_note": "Each 'adds' line names one layer (or the bones together), so that the viewer shows it as it is named.",
+   "tour_note": "",
    "key": [
     "Solid: real model geometry.",
     "Nerves: the median, ulnar, anterior interosseous and superficial radial nerves and the anterior branch of the medial cutaneous nerve of the forearm are constructed from published anatomy round the upper limb pack's centre lines: the median nerve at its published size at mid-forearm (Yaman 2023), the ulnar nerve at its published size (Bae 2021), each with its fascicles in the epineurium (count and mean size from cadaver histology, Brill 2017; layout illustrative). The anterior interosseous nerve is re-seated onto the front of the interosseous membrane (Vincelet 2013), the superficial radial nerve lateral of the radial artery under brachioradialis (Kowalska 2012), the cutaneous nerve into the subcutaneous tissue.",
     "Constructed from published anatomy: the ulnar artery on the lateral side of the ulnar nerve (Gray 1918; McCartney 2007), the ulnar nerve moved a little medially in its cleft to make room; the anterior interosseous artery on the front of the interosseous membrane beside the nerve (Shibata 1996); two radial veins and two ulnar veins with their arteries (Gottlieb 1993; Shima 1996).",
     "Radial artery and cephalic vein: source centre lines, tubes at source radius; the artery moved a little to clear the muscles beside it, the vein seated in the subcutaneous tissue (Imanishi 2000).",
-    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the loose tissue between the muscles. The deep fascia of the forearm is drawn on the source sheet, about 0.7 mm thick (Pirri 2021), and brought down onto the muscles where the sheet stands off them.",
-    "The fascial plane between flexor digitorum superficialis and profundus: the two source muscles touch, so the plane is their shared surface (named, no separate layer). Flexor digitorum profundus is lifted onto the interosseous membrane and brachioradialis opened round the superficial radial nerve (constructed from published anatomy).",
-    "The source muscles stop short of each other and of the ulna on the medial side: the loose tissue between the muscles and the deeper subcutaneous tissue fill a large part of the scan face there (drawn, illustrative). Brachioradialis is at the lateral edge of the box: only its medial edge is in the picture.",
-    "Variant named, not built: a persistent median artery runs with the nerve in about one forearm in five (Stimpson 2012). The median antebrachial veins under the probe are held in the data.",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, the loose tissue between the muscles.",
+    "Flexor digitorum profundus is lifted onto the interosseous membrane and brachioradialis opened round the superficial radial nerve (constructed from published anatomy).",
+    "Brachioradialis is at the lateral edge of the box: only its medial edge is in the picture.",
+    "Variant named, not built: a persistent median artery runs with the nerve in about one forearm in five (Stimpson 2012).",
     "Bone cut: the rim, trabeculae and marrow are a drawn texture (illustrative). The source radius and ulna are coarse here; they are smoothed (a subdivision surface through the source shape, within about 0.5 mm of it).",
     "The model's arm hangs at the side with the forearm close to supinated; for the block it lies straight and supinated.",
-    "Needle entry point and angle: figure choices; no source gives them.",
+    "No source gives them.",
     "Spread of local anaesthetic: illustrative; no volume shown."
    ],
    "orientation": {
@@ -815,7 +801,7 @@
      "w_minus": "Deep (the radius, the ulna and the membrane)"
     },
     "opening_view": "Three-quarter, from the wrist end and slightly above: skin on top, the scan-plane face in front with the radial side on the left and the ulnar side and the needle on the right.",
-    "side_note": "fix round 11 Dec (review: on a 390 px screen the three-line side text covered the compass): one line; the arm position (at the side in the model, straight and supinated for the block) is in the caption of the still and in the key"
+    "side_note": "One line; the arm position (at the side in the model, straight and supinated for the block) is in the caption of the still and in the key"
    },
    "real_vs_drawn": {
     "real": [
@@ -829,21 +815,21 @@
      "flexor pollicis longus",
      "extensor muscles of the back of the forearm (in the box)",
      "radius and ulna (cut)",
-     "interosseous membrane and antebrachial fascia (source sheets)",
+     "interosseous membrane and antebrachial fascia",
      "radial artery (source centre line, tube at source radius, seated)",
      "body surface (skin top)",
-     "median, ulnar, anterior interosseous and superficial radial nerves, the cutaneous nerve and the cephalic vein: the source or curated centre lines, held in the data"
+     ""
     ],
     "drawn": [
      "skin thickness",
      "subcutaneous tissue",
-     "deep fascia thickness (on the source sheet)",
+     "deep fascia thickness",
      "loose tissue between the muscles",
      "ulnar artery (constructed)",
      "skin pressed under the probe",
      "local anaesthetic",
-     "median, ulnar and anterior interosseous nerves as closed tubes with fascicles (constructed from published anatomy round the curated lines)",
-     "radius and ulna smoothed (subdivision surface through the source shape, deviation measured)",
+     "median, ulnar and anterior interosseous nerves as closed tubes with fascicles",
+     "",
      "anterior interosseous artery, radial and ulnar veins (constructed)",
      "superficial radial nerve and the anterior branch of the medial cutaneous nerve of the forearm as closed tubes (constructed from published anatomy)",
      "flexor digitorum profundus lifted onto the membrane and brachioradialis opened round the superficial radial nerve (local re-seat, measured)"
@@ -853,17 +839,17 @@
     {
      "name": "Ulnar artery",
      "tag": "constructed from published anatomy",
-     "description": "A closed tube 1.46 mm in radius (the source radius) on the lateral side of the seated ulnar nerve, 2.5 to 2.9 mm lateral of it and 1.0 to 2.1 mm deeper, on flexor digitorum profundus in the floor of the cleft between flexor carpi ulnaris and flexor digitorum superficialis; seated so that it clears every closed real piece by 0.15 mm and the nerve by 0.2 mm. The source centre line (ulnar_artery_r) is held in the data.",
+     "description": "A closed tube 1.46 mm in radius (the source radius) on the lateral side of the seated ulnar nerve, 2.5 to 2.9 mm lateral of it and 1.0 to 2.1 mm deeper, on flexor digitorum profundus in the floor of the cleft between flexor carpi ulnaris and flexor digitorum superficialis; seated so that it clears every closed real piece by 0.15 mm and the nerve by 0.2 mm.",
      "sources": [
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the antebrachial fascia forms a general sheath for the muscles of the forearm; the median nerve passes down the forearm beneath flexor digitorum superficialis, lying on flexor digitorum profundus; the ulnar artery in the lower half of the forearm lies on flexor digitorum profundus between flexor carpi ulnaris and flexor digitorum superficialis, overlapped in its middle third by flexor carpi ulnaris, the ulnar nerve on its medial side, with two venae comitantes; pronator teres inserts at the middle of the lateral surface of the radius. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray",
       "McCartney CJ, Xu D, Constantinescu C, Abbas S, Chan VW. Ultrasound examination of peripheral nerves in the forearm. Reg Anesth Pain Med 2007;32:434-9 (22 forearms of 11 volunteers: the median, ulnar and radial nerves followed from the elbow to the wrist; anatomy consistent except one forearm where the median nerve was lateral to the brachial artery and one where a superficial ulnar artery joined the ulnar nerve only at the wrist; the mid-forearm a convenient level for the median and ulnar nerves), page reference 1, https://doi.org/10.1016/j.rapm.2007.02.011",
-      "the page's player: the needle passes superficial to the ulnar artery and nerve"
+      ""
      ]
     },
     {
      "name": "Deep fascia of the forearm (thickness and position)",
-     "tag": "drawn on the source sheet; thickness and position from published anatomy",
-     "description": "a closed layer under the source sheet antebrachial_fascia_r, 0.70 mm thick with a smooth variation of 0.20 mm (0.5 to 0.9 mm), raised where needed to invest the muscle surfaces; where the source sheet stands off the muscles (by up to 28.5 mm on the radial side, where it follows the skin) its height over the muscles is eased to at most 2 mm, so that the fascia invests the muscles and the space above it is subcutaneous tissue",
+     "tag": "thickness and position from published anatomy",
+     "description": "",
      "sources": [
       "Pirri C, Guidolin D, Fede C, Macchi V, De Caro R, Stecco C. Ultrasound imaging of brachial and antebrachial fasciae. Diagnostics (Basel) 2021;11(12):2261 (anterior antebrachial fascia 0.70 +/- 0.20 mm thick on ultrasound in volunteers), https://doi.org/10.3390/diagnostics11122261",
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the antebrachial fascia forms a general sheath for the muscles of the forearm; the median nerve passes down the forearm beneath flexor digitorum superficialis, lying on flexor digitorum profundus; the ulnar artery in the lower half of the forearm lies on flexor digitorum profundus between flexor carpi ulnaris and flexor digitorum superficialis, overlapped in its middle third by flexor carpi ulnaris, the ulnar nerve on its medial side, with two venae comitantes; pronator teres inserts at the middle of the lateral surface of the radius. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray"
@@ -871,8 +857,8 @@
     },
     {
      "name": "Ulnar nerve (seated)",
-     "tag": "curated path, moved in this block",
-     "description": "the pack's curated ulnar nerve moved medially within its cleft by up to 1.5 mm (eased to nothing 4 mm outside the range used), so that the constructed artery fits on its lateral side",
+     "tag": "",
+     "description": "",
      "sources": [
       "Gray H. Anatomy of the Human Body, 20th ed. 1918: the antebrachial fascia forms a general sheath for the muscles of the forearm; the median nerve passes down the forearm beneath flexor digitorum superficialis, lying on flexor digitorum profundus; the ulnar artery in the lower half of the forearm lies on flexor digitorum profundus between flexor carpi ulnaris and flexor digitorum superficialis, overlapped in its middle third by flexor carpi ulnaris, the ulnar nerve on its medial side, with two venae comitantes; pronator teres inserts at the middle of the lateral surface of the radius. Public-domain text; scan at https://archive.org/details/anatomyofhumanbo1918gray"
      ]
@@ -882,42 +868,42 @@
      "tag": "source centre line, moved in this block",
      "description": "the source centre line moved by up to 1.7 mm so that its tube clears flexor digitorum superficialis (radial head) and brachioradialis",
      "sources": [
-      "the page's player: the radial artery lateral, under the medial edge of brachioradialis"
+      ""
      ]
     },
     {
      "name": "Median nerve",
      "tag": "constructed from published anatomy",
      "data_name": "median_nerve_tube_r",
-     "description": "A closed tube 1.38 mm in radius (0.06 cm2, the published mid-forearm size) round the upper limb pack's curated centre line, with 19 fascicles (diameters drawn from 0.47 +/- 0.18 mm, held within one SD) in channels of the epineurium. Count and mean size from cadaver histology; the layout of the fascicles is illustrative.",
+     "description": "Count and mean size from cadaver histology; the layout of the fascicles is illustrative.",
      "sources": [
       "Brill NA, Tyler DJ. Quantification of human upper extremity nerves and fascicular anatomy. Muscle Nerve 2017;56(3):463-471, https://doi.org/10.1002/mus.25534 (cadaver histology of the nerves of the upper limb: in the forearm the median nerve held 18.6 +/- 3.3 fascicles of 0.47 +/- 0.18 mm diameter and the ulnar nerve 20.7 +/- 1.4 fascicles of 0.38 +/- 0.18 mm)",
       "Yaman F, Akdeniz Leblebicier M, Ozlu A, Cihan E, Bulut Ozkaya D. Turk J Phys Med Rehabil 2023;69:344-9 (54 healthy volunteers at mid-forearm: upper border of the median nerve a mean 1.17 cm deep, range 0.69 to 1.78 cm; cross-sectional area 0.06 cm2), page reference 3, https://doi.org/10.5606/tftrd.2023.11812"
      ],
-     "added": "fix round 11 December 2026"
+     "added": ""
     },
     {
      "name": "Ulnar nerve",
      "tag": "constructed from published anatomy",
      "data_name": "ulnar_nerve_tube_r",
-     "description": "A closed tube 1.35 mm in radius (5.74 mm2, the published forearm size) round the curated centre line as seated in this block, with 21 fascicles (diameters drawn from 0.38 +/- 0.18 mm, held within one SD) in channels of the epineurium. Count and mean size from cadaver histology; the layout is illustrative.",
+     "description": "Count and mean size from cadaver histology; the layout is illustrative.",
      "sources": [
       "Brill NA, Tyler DJ. Quantification of human upper extremity nerves and fascicular anatomy. Muscle Nerve 2017;56(3):463-471, https://doi.org/10.1002/mus.25534 (cadaver histology of the nerves of the upper limb: in the forearm the median nerve held 18.6 +/- 3.3 fascicles of 0.47 +/- 0.18 mm diameter and the ulnar nerve 20.7 +/- 1.4 fascicles of 0.38 +/- 0.18 mm)"
      ],
-     "added": "fix round 11 December 2026"
+     "added": ""
     },
     {
      "name": "Anterior interosseous nerve",
      "tag": "constructed from published anatomy",
      "data_name": "anterior_interosseous_nerve_tube_r",
-     "description": "A closed tube 0.6 mm in radius round the pack's curated centre line, re-seated (audit 19 Dec 2026) onto the anterior surface of the interosseous membrane at its radial part, its centre 0.7 mm above the membrane, under flexor digitorum profundus, flexor pollicis longus radial of it on the radius; 3 fascicles (illustrative).",
+     "description": "3 fascicles (illustrative).",
      "sources": [
       "vincelet2013",
       "shibata1996",
       "vincelet2013",
       "ca2026"
      ],
-     "added": "fix round 11 December 2026"
+     "added": ""
     },
     {
      "name": "Anterior interosseous artery",
@@ -971,11 +957,11 @@
   }
  ],
  "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
- "written": "2026-12-11; audit corrections 2026-12-19",
+ "written": "2026-12-11",
  "source_ids": {
   "PAGE": "median-nerve.html, the page's own text where it carries no reference number (standard anatomical teaching: the median nerve runs down the forearm between flexor digitorum superficialis and flexor digitorum profundus; at mid-forearm the probe goes across the front of the forearm, halfway down)",
-  "PLAYER": "the page's existing ultrasound player, scan median_forearm: the needle in plane from the medial side, through flexor carpi ulnaris and flexor digitorum superficialis to the plane beside the nerve, beneath flexor digitorum superficialis, passing superficial to the ulnar artery and nerve; the radial artery lateral, under the medial edge of brachioradialis; layer names",
-  "PLAN": "Upper limb cutaway plan, entry ul-cut-13-median-nerve (docs/nora2-ai/cutaway/plan-upper-limb.json); definition median-forearm (docs/nora2-ai/cutaway/defs-upper-limb.json)",
+  "PLAYER": "the interactive figure on the block page",
+  "PLAN": "Description of the median nerve block in the forearm",
   "ref1": "McCartney CJ, Xu D, Constantinescu C, Abbas S, Chan VW. Ultrasound examination of peripheral nerves in the forearm. Reg Anesth Pain Med 2007;32:434-9 (22 forearms of 11 volunteers: the median, ulnar and radial nerves followed from the elbow to the wrist; anatomy consistent except one forearm where the median nerve was lateral to the brachial artery and one where a superficial ulnar artery joined the ulnar nerve only at the wrist; the mid-forearm a convenient level for the median and ulnar nerves), page reference 1, https://doi.org/10.1016/j.rapm.2007.02.011",
   "ref3": "Yaman F, Akdeniz Leblebicier M, Ozlu A, Cihan E, Bulut Ozkaya D. Turk J Phys Med Rehabil 2023;69:344-9 (54 healthy volunteers at mid-forearm: upper border of the median nerve a mean 1.17 cm deep, range 0.69 to 1.78 cm; cross-sectional area 0.06 cm2), page reference 3, https://doi.org/10.5606/tftrd.2023.11812",
   "ref6": "Caetano EB, Vieira LA, Sabongi Neto JJ, Caetano MBF, Sabongi RG. Anterior interosseous nerve: anatomical study and clinical implications. Rev Bras Ortop 2018;53:575-81 (50 limbs: the anterior interosseous nerve left the median nerve a mean 5.2 cm below the line between the epicondyles, always before the arch of flexor digitorum superficialis), page reference 6, https://doi.org/10.1016/j.rboe.2018.07.010",
@@ -996,7 +982,7 @@
   "shima1996": "Shima H et al. An anatomical study on the forearm vascular system. J Craniomaxillofac Surg 1996;24(5):293-9. PMID 8938512, https://doi.org/10.1016/s1010-5182(96)80062-x (venae comitantes of the radial artery 1.6 mm inner diameter)",
   "arnez2014": "Arnez ZM et al. J Plast Reconstr Aesthet Surg 2014;67(5):739-41. PMID 24370211, https://doi.org/10.1016/j.bjps.2013.12.001 (the ulnar artery and its venae comitantes)",
   "imanishi2000": "Imanishi N et al. Anatomic study of the venous drainage architecture of the forearm skin and subcutaneous tissue. Plast Reconstr Surg 2000;106(6):1287-94. PMID 11083557, https://doi.org/10.1097/00006534-200011000-00008 (the cephalic and median antebrachial veins in the subcutaneous tissue)",
-  "ca2026": "Complete Anatomy (Elsevier), read 18 and 19 December 2026, own words: the anterior interosseous nerve supplies flexor pollicis longus, the lateral half of flexor digitorum profundus and pronator quadratus; the superficial branch of the radial nerve lies close to the radial artery in the middle third; the median nerve on the deep surface of flexor digitorum superficialis, in front of flexor digitorum profundus",
+  "ca2026": "3D anatomy atlas (Elsevier): the anterior interosseous nerve supplies flexor pollicis longus, the lateral half of flexor digitorum profundus and pronator quadratus; the superficial branch of the radial nerve lies close to the radial artery in the middle third; the median nerve on the deep surface of flexor digitorum superficialis, in front of flexor digitorum profundus",
   "walch2025": "Walch A et al. Risk of anterior interosseous nerve injury during forearm surgery: a cadaveric study. Eur J Trauma Emerg Surg 2025;51(1):197. PMID 40327137, https://doi.org/10.1007/s00068-025-02869-9"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."

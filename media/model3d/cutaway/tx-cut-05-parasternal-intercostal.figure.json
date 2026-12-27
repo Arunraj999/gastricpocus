@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"tx-cut-05-parasternal-intercostal\", copied from docs/nora2-ai/cutaway/defs-tx-cut-05-parasternal-intercostal.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"tx-cut-05-parasternal-intercostal\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-05-parasternal-intercostal.json",
  "source_sha256_16": "a2a3b67c8b2fe06a",
@@ -330,7 +330,7 @@
      ]
     }
    ],
-   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "tour_note": "",
    "key": [
     "Solid: real model geometry (Z-Anatomy).",
     "Constructed from published anatomy: transversus thoracis (its slips and the muscle between them) and the parietal pleura behind the internal thoracic vessels, as in the rotating 3D scene of this page.",
@@ -401,7 +401,7 @@
   "R20": "Biswas A, et al. Acta Anaesthesiol Scand 2025;69:e70134 (page reference 20)",
   "R22": "Christensen J, et al. Reg Anesth Pain Med 2026;51:1133-6 (page reference 22)",
   "R24": "Sun J, et al. J Pain Res 2025;18:5321-9 (page reference 24)",
-  "CA": "Complete Anatomy (Elsevier), read 19 Dec 2026: relations only, nothing copied"
+  "CA": "3D anatomy atlas (Elsevier)"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP)."
 }

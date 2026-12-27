@@ -3635,7 +3635,7 @@
     "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
     "triangles_in_source": 0,
     "sources": [
-     "Complete Anatomy (Elsevier), entry Dorsal digital branches of radial nerve (right), read 19 December 2026: dorsal skin of the proximal and middle phalanges of the lateral three digits"
+     "3D anatomy atlas (Elsevier), entry Dorsal digital branches of radial nerve (right): dorsal skin of the proximal and middle phalanges of the lateral three digits"
     ]
    },
    "modifications": "closed tube of radius 0.35 mm (illustrative calibre) round the pack's curated centre line dorsal_digital_branches_ofadial_nerve__curated_r (spline 3), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); cut exactly by the planes v = 0 and v = 10",
@@ -3750,7 +3750,7 @@
     "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
     "triangles_in_source": 0,
     "sources": [
-     "Complete Anatomy (Elsevier), entry Dorsal digital branches of ulnar nerve (right), read 19 December 2026: dorsal digital nerves to the medial two and a half fingers, including (if present) the adjacent sides of the ring and middle fingers"
+     "3D anatomy atlas (Elsevier), entry Dorsal digital branches of ulnar nerve (right): dorsal digital nerves to the medial two and a half fingers, including (if present) the adjacent sides of the ring and middle fingers"
     ]
    },
    "modifications": "closed tube of radius 0.35 mm (illustrative calibre) round the pack's curated centre line dorsal_digital_branches_ofadial_nerve__curated_r (spline 4), resampled every 0.4 mm and lightly smoothed (3 passes, ends held); cut exactly by the planes v = 0 and v = 10",
@@ -5003,7 +5003,7 @@
     "licence": "CC BY-SA 4.0 (derivative of Z-Anatomy CC BY-SA 4.0, built on BodyParts3D CC BY-SA 2.1 JP)",
     "triangles_in_source": 0,
     "sources": [
-     "Complete Anatomy (Elsevier), entry Fibrous sheaths of digits of hand (right), read 19 December 2026: osseoaponeurotic tunnels from the palmar fascia to the distal phalanx, annular and cruciform parts, over the synovial sheaths",
+     "3D anatomy atlas (Elsevier), entry Fibrous sheaths of digits of hand (right): osseoaponeurotic tunnels from the palmar fascia to the distal phalanx, annular and cruciform parts, over the synovial sheaths",
      "Doyle JR. Anatomy of the finger flexor tendon sheath and pulley system. J Hand Surg Am 1988;13:473-84, PMID 3418049, doi 10.1016/s0363-5023(88)80082-0"
     ]
    },
@@ -6448,7 +6448,7 @@
     "key": [
      "Real (adult model, cut by the block): the proximal phalanx, the extensor and lumbrical tendons, the synovial flexor tendon sheath and the two flexor tendons. The ulnar palmar digital nerve, artery and vein, both dorsal digital nerves and the dorsal digital veins are tubes round centre lines of the adult model (sizes illustrative).",
      "Constructed from published anatomy: the outline of the finger (skin and subcutaneous tissue), with the palmar nerves about 3 mm under the skin (Guillemin 2024); the radial palmar digital nerve, artery and vein (mirror of the ulnar side); the dorsal digital arteries, seated in the subcutaneous tissue (Ardouin 2010); the radial dorsal digital vein, seated over the lumbrical tendon (Lucas 1984); the fibrous flexor sheath (Doyle 1988); Grayson's ligaments (de-Ary-Pires 2007, Zwanenburg 2019).",
-     "Each palmar digital nerve gives a dorsal branch to the skin over the back of the middle and distal phalanges (Complete Anatomy; Wolf-Mandroux 2020).",
+     "Each palmar digital nerve gives a dorsal branch to the skin over the back of the middle and distal phalanges (3D anatomy atlas (Elsevier); Wolf-Mandroux 2020).",
      "Drawn (illustrative): skin thickness, subcutaneous tissue, the needles (a 22 gauge shaft), the local anaesthetic.",
      "Tendon fibre lines are illustrative."
     ],
@@ -6524,7 +6524,7 @@
       "tag": "constructed from published anatomy",
       "description": "On each slice the tissue from 0.06 mm outside the synovial sheath and the two flexor tendons to 0.46 mm beyond them, wrapping their palmar side and sides and running to the palmar surface of the proximal phalanx straight dorsal of the sides of the synovial sheath, stopped 0.06 mm short of the bone; it fills the tunnel floor between the synovial sheath and the bone. Thickness illustrative.",
       "sources": [
-       "Complete Anatomy (Elsevier), Fibrous sheaths of digits of hand, read 19 December 2026",
+       "3D anatomy atlas (Elsevier), Fibrous sheaths of digits of hand",
        "Doyle JR. J Hand Surg Am 1988;13:473-84, PMID 3418049, doi 10.1016/s0363-5023(88)80082-0"
       ]
      },
@@ -6573,7 +6573,7 @@
    "ruaro2018": "Ruaro B, et al. Microvasc Res 2018;115:28-33, doi 10.1016/j.mvr.2017.08.004",
    "gray1918": "Gray H. Anatomy of the Human Body, 20th edition, 1918 (public domain)",
    "MODEL": "Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP): the NORA2 upper limb pack",
-   "CA": "Complete Anatomy (Elsevier), entries read 19 December 2026 (reference for facts only)",
+   "CA": "3D anatomy atlas (Elsevier)",
    "doyle1988": "Doyle JR. J Hand Surg Am 1988;13:473-84, PMID 3418049, doi 10.1016/s0363-5023(88)80082-0",
    "ardouin2010": "Ardouin L, et al. Surg Radiol Anat 2010;32:719-23, PMID 20461513, doi 10.1007/s00276-010-0676-7",
    "lucas1984": "Lucas GL. J Hand Surg Am 1984;9:448-50, PMID 6725907, doi 10.1016/s0363-5023(84)80242-7"

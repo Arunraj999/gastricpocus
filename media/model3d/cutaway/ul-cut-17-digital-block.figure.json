@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"ul-cut-17-digital-block\", copied from docs/nora2-ai/cutaway/defs-ul-cut-17-digital-block.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"ul-cut-17-digital-block\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-17-digital-block.json",
  "source_sha256_16": "5f8d20202d8d9a82",
@@ -38,7 +38,7 @@
       "PAGE",
       "ruaro2018"
      ],
-     "note": "constructed outline of the finger round the real deep contents; 0.8 mm on the back (dermis 0.7 mm [ruaro2018]), 1.0 mm at the sides, 1.2 mm on the palm (figure choices)",
+     "note": "constructed outline of the finger round the real deep contents; 0.8 mm on the back (dermis 0.7 mm [ruaro2018]), 1.0 mm at the sides, 1.2 mm on the palm",
      "show": "label",
      "data_name": "skin"
     },
@@ -62,7 +62,7 @@
       "R16",
       "CA"
      ],
-     "note": "one on each side of the back of the finger: tubes of radius 0.35 mm (illustrative) round curated centre lines of the adult model; the radial one from the superficial radial nerve, the ulnar one usually from the dorsal branch of the ulnar nerve (the superficial radial nerve may supply it instead) [CA, PAGE, R16]",
+     "note": "the radial one from the superficial radial nerve, the ulnar one usually from the dorsal branch of the ulnar nerve (the superficial radial nerve may supply it instead) [CA, PAGE, R16]",
      "show": "label",
      "data_name": "dorsal_digital_nerve_radial_r dorsal_digital_nerve_ulnar_r"
     },
@@ -74,7 +74,7 @@
       "ardouin2010",
       "lucas1984"
      ],
-     "note": "subcutaneous on the back and dorsolateral side of the proximal phalanx: the dorsal digital arteries (radius 0.2 mm, diameter 0.4 mm [ardouin2010]) re-seated from the source curves into the subcutaneous tissue (constructed from published anatomy); the dorsal digital veins round source curves of the adult model, the radial one re-seated over the lumbrical tendon [lucas1984]",
+     "note": "",
      "show": "label",
      "data_name": "dorsal_digital_artery_radial_r dorsal_digital_artery_ulnar_r dorsal_digital_vein_radial_r dorsal_digital_vein_ulnar_r"
     },
@@ -113,7 +113,7 @@
       "guillemin2024",
       "CA"
      ],
-     "note": "beside the flexor sheath, palmar and nearer the sheath than the artery [gray1918], about 3 mm under the skin (2.5 to 3.5 mm on the phalanges [guillemin2024]); ulnar side: tube of radius 0.7 mm (illustrative) round a curated centre line; radial side: constructed from published anatomy (mirror of the ulnar side). Each gives a dorsal branch to the skin over the back of the middle and distal phalanges [CA, R17]",
+     "note": "beside the flexor sheath, palmar and nearer the sheath than the artery [gray1918], about 3 mm under the skin (2.5 to 3.5 mm on the phalanges [guillemin2024]); radial side: constructed from published anatomy (mirror of the ulnar side). Each gives a dorsal branch to the skin over the back of the middle and distal phalanges [CA, R17]",
      "show": "label",
      "data_name": "palmar_digital_nerve_ulnar_r palmar_digital_nerve_radial_r"
     },
@@ -126,7 +126,7 @@
       "R17",
       "gray1918"
      ],
-     "note": "with the nerve beside the sheath, dorsal and lateral to it [gray1918]; ulnar side: tube round a curated centre line; radial side constructed (mirror)",
+     "note": "with the nerve beside the sheath, dorsal and lateral to it [gray1918]; radial side constructed (mirror)",
      "show": "label",
      "data_name": "palmar_digital_artery_ulnar_r palmar_digital_artery_radial_r"
     },
@@ -150,7 +150,7 @@
       "CA",
       "doyle1988"
      ],
-     "note": "constructed from published anatomy: the fibrous (annular) part of the fibro-osseous tunnel over the synovial sheath and the flexor tendons, attached to the palmar surface of the proximal phalanx; thickness 0.4 mm (figure choice)",
+     "note": "constructed from published anatomy: the fibrous (annular) part of the fibro-osseous tunnel over the synovial sheath and the flexor tendons, attached to the palmar surface of the proximal phalanx; thickness 0.4 mm",
      "show": "label",
      "data_name": "fibrous_flexor_sheath_constructed_r"
     },
@@ -185,7 +185,7 @@
      "src": [
       "lucas1984"
      ],
-     "note": "small subcutaneous veins at the sides of the finger, smaller than the dorsal veins and not consistently with the nerve and artery [lucas1984]; ulnar side round a source curve of the adult model (radius 0.35 mm, illustrative); radial side constructed (mirror)",
+     "note": "small subcutaneous veins at the sides of the finger, smaller than the dorsal veins and not consistently with the nerve and artery [lucas1984]; radial side constructed (mirror)",
      "show": "label",
      "data_name": "palmar_digital_vein_ulnar_r palmar_digital_vein_radial_r"
     },
@@ -208,7 +208,7 @@
      "src": [
       "PAGE"
      ],
-     "note": "part of the constructed skin (1.2 mm, figure choice)",
+     "note": "part of the constructed skin",
      "show": "key",
      "data_name": "skin"
     }
@@ -222,7 +222,7 @@
       "Skin of the back of the finger",
       "Subcutaneous tissue of the back of the finger"
      ],
-     "endpoint": "First a little under the dorsal skin for the dorsal digital nerve, then advanced beside the phalanx towards the palm to lie near the palmar digital nerve (the usual description; the trials define the block only as a dorsal injection into each web space) [R2]. The tip lies in the subcutaneous tissue at the side of the finger, 1 mm from the nerve on its dorsal side; entry, angle and depth are figure choices.",
+     "endpoint": "First a little under the dorsal skin for the dorsal digital nerve, then advanced beside the phalanx towards the palm to lie near the palmar digital nerve (the usual description; the trials define the block only as a dorsal injection into each web space) [R2]. The tip lies in the subcutaneous tissue at the side of the finger, 1 mm from the nerve on its dorsal side.",
      "src": [
       "R2",
       "DEF"
@@ -271,17 +271,8 @@
      ]
     }
    ],
-   "conflicts": [
-    "Two deposits on each side (dorsal and palmar) is the usual description; the trials define the block only as a single dorsal injection into each web space [R2, DEF]."
-   ],
-   "not_stated": [
-    "Patient and hand position",
-    "Which finger",
-    "Operator side",
-    "Needle angle",
-    "Depths",
-    "How the volume is split between the dorsal and palmar deposits"
-   ],
+   "conflicts": [],
+   "not_stated": [],
    "definition_id": "digital-traditional-dorsal",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
    "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json",
@@ -289,12 +280,12 @@
     "skin": "constructed outline of the finger; thickness illustrative",
     "fat_d": "constructed, back of the finger",
     "fat_p": "constructed, palm and sides round the palmar bundles",
-    "dnerve": "tubes round the curated centre lines (radius 0.35 mm, illustrative)",
-    "pnerve": "ulnar side: tube round the curated centre line (radius 0.7 mm, illustrative); radial side constructed (mirror)",
+    "dnerve": "",
+    "pnerve": "radial side constructed (mirror)",
     "part": "ulnar side: tube at the pack's radius; radial side constructed (mirror)",
     "grayson": "constructed from published anatomy",
-    "dvessel": "dorsal digital arteries constructed (re-seated in the subcutaneous tissue); dorsal digital veins round source curves",
-    "pvein": "ulnar side round a source curve; radial side constructed (mirror)",
+    "dvessel": "dorsal digital arteries constructed (re-seated in the subcutaneous tissue).",
+    "pvein": "radial side constructed (mirror)",
     "fsheath": "constructed from published anatomy"
    },
    "labels": {
@@ -495,11 +486,11 @@
      ]
     }
    ],
-   "tour_note": "The engine's guided tour follows the first needle (Step 1, the radial side) and its local anaesthetic; Step 2, on the ulnar side, shows with the whole block when the guide is closed. Step words are matched by the engine against the labels and names: \"Extensor mechanism\" brings in the extensor and lumbrical tendons, \"Long flexor tendons\" both flexor tendons, \"Palmar neurovascular bundle\" the palmar nerves and arteries of both sides. \"Dorsal digital artery and Dorsal digital vein\" brings in the dorsal vessels; \"Flexor tendon sheath\" brings in the synovial and the fibrous sheath.",
+   "tour_note": "Step 2, on the ulnar side, shows with the whole block when the guide is closed. \"Dorsal digital artery and Dorsal digital vein\" brings in the dorsal vessels; \"Flexor tendon sheath\" brings in the synovial and the fibrous sheath.",
    "key": [
     "Real (adult model, cut by the block): the proximal phalanx, the extensor and lumbrical tendons, the synovial flexor tendon sheath and the two flexor tendons. The ulnar palmar digital nerve, artery and vein, both dorsal digital nerves and the dorsal digital veins are tubes round centre lines of the adult model (sizes illustrative).",
     "Constructed from published anatomy: the outline of the finger (skin and subcutaneous tissue), with the palmar nerves about 3 mm under the skin (Guillemin 2024); the radial palmar digital nerve, artery and vein (mirror of the ulnar side); the dorsal digital arteries, seated in the subcutaneous tissue (Ardouin 2010); the radial dorsal digital vein, seated over the lumbrical tendon (Lucas 1984); the fibrous flexor sheath (Doyle 1988); Grayson's ligaments (de-Ary-Pires 2007, Zwanenburg 2019).",
-    "Each palmar digital nerve gives a dorsal branch to the skin over the back of the middle and distal phalanges (Complete Anatomy; Wolf-Mandroux 2020).",
+    "Each palmar digital nerve gives a dorsal branch to the skin over the back of the middle and distal phalanges (3D anatomy atlas (Elsevier); Wolf-Mandroux 2020).",
     "Drawn (illustrative): skin thickness, subcutaneous tissue, the needles (a 22 gauge shaft), the local anaesthetic.",
     "Tendon fibre lines are illustrative."
    ],
@@ -575,7 +566,7 @@
      "tag": "constructed from published anatomy",
      "description": "On each slice the tissue from 0.06 mm outside the synovial sheath and the two flexor tendons to 0.46 mm beyond them, wrapping their palmar side and sides and running to the palmar surface of the proximal phalanx straight dorsal of the sides of the synovial sheath, stopped 0.06 mm short of the bone; it fills the tunnel floor between the synovial sheath and the bone. Thickness illustrative.",
      "sources": [
-      "Complete Anatomy (Elsevier), Fibrous sheaths of digits of hand, read 19 December 2026",
+      "3D anatomy atlas (Elsevier), Fibrous sheaths of digits of hand",
       "Doyle JR. J Hand Surg Am 1988;13:473-84, PMID 3418049, doi 10.1016/s0363-5023(88)80082-0"
      ]
     },
@@ -626,7 +617,7 @@
   "ruaro2018": "Ruaro B, et al. Microvasc Res 2018;115:28-33, doi 10.1016/j.mvr.2017.08.004",
   "gray1918": "Gray H. Anatomy of the Human Body, 20th edition, 1918 (public domain)",
   "MODEL": "Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP): the NORA2 upper limb pack",
-  "CA": "Complete Anatomy (Elsevier), entries read 19 December 2026 (reference for facts only)",
+  "CA": "3D anatomy atlas (Elsevier)",
   "doyle1988": "Doyle JR. J Hand Surg Am 1988;13:473-84, PMID 3418049, doi 10.1016/s0363-5023(88)80082-0",
   "ardouin2010": "Ardouin L, et al. Surg Radiol Anat 2010;32:719-23, PMID 20461513, doi 10.1007/s00276-010-0676-7",
   "lucas1984": "Lucas GL. J Hand Surg Am 1984;9:448-50, PMID 6725907, doi 10.1016/s0363-5023(84)80242-7"

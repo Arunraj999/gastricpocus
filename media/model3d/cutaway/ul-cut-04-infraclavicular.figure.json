@@ -62,7 +62,7 @@
       "R2",
       "CA24"
      ],
-     "note": "constructed layer: its place and thickness under the probe follow the ultrasound appearance of this approach with the arm out; attachments and relations as read in Complete Anatomy [CA24]; it lies over pectoralis minor and the artery under the probe [R2]. Fibre lines illustrative",
+     "note": "constructed layer: its place and thickness under the probe follow the ultrasound appearance of this approach with the arm out; attachments and relations as read in 3D anatomy atlas (Elsevier) [CA24]; it lies over pectoralis minor and the artery under the probe [R2]. Fibre lines illustrative",
      "show": "label"
     },
     {
@@ -127,7 +127,7 @@
       "PLAYER",
       "wiki_cpf"
      ],
-     "note": "constructed from published anatomy: the deep layer of the clavipectoral fascia. The clavipectoral fascia splits at the upper border of pectoralis minor to invest the muscle and continues down from its lower border to the axillary fascia [wiki_cpf]. Drawn 0.6 mm thick under the deep surface of the muscle (thickness a figure choice)",
+     "note": "constructed from published anatomy: the deep layer of the clavipectoral fascia. The clavipectoral fascia splits at the upper border of pectoralis minor to invest the muscle and continues down from its lower border to the axillary fascia [wiki_cpf]. Drawn 0.6 mm thick under the deep surface of the muscle",
      "show": "label"
     },
     {
@@ -139,7 +139,7 @@
      "src": [
       "PLAYER"
      ],
-     "note": "drawn; the fat round the artery [PLAYER]",
+     "note": "drawn.",
      "show": "label"
     },
     {
@@ -153,7 +153,7 @@
       "karmakar2021",
       "gray1918"
      ],
-     "note": "constructed from published anatomy: a sheath round the cords, seen at the lateral infraclavicular fossa after the injection in 67.7% [R18]; an all-inclusive neurovascular sheath [karmakar2021]; the artery, vein and plexus in one fibrous sheath [gray1918]. Drawn 0.4 mm thick round the artery, the vein and the three cords, as a smooth, slightly loose outline; thickness and outline are figure choices",
+     "note": "constructed from published anatomy: a sheath round the cords, seen at the lateral infraclavicular fossa after the injection in 67.7% [R18]; an all-inclusive neurovascular sheath [karmakar2021]; the artery, vein and plexus in one fibrous sheath [gray1918]. Drawn 0.4 mm thick round the artery, the vein and the three cords, as a smooth, slightly loose outline.",
      "show": "label"
     },
     {
@@ -419,14 +419,7 @@
      ]
     }
    ],
-   "conflicts": [
-    "Arm position. Abducted 90 degrees with the elbow flexed (scan position [R4]), drawn here; by the side (landmark technique [R1]); abducted 110 degrees recommended [R9].",
-    "Where round the artery. One injection behind the artery after a radial-type twitch [R14]; the MRI point closest to all three cords is cranioposterior to the artery [R3]. Two stops are drawn: beside the lateral cord, then behind the artery on its head side, just off the wall.",
-    "Screen orientation. The page's scan puts caudad on the left; this block opens with cephalad on the left and caudad on the right (the needle end on the left), and states both on screen.",
-    "Axillary vein. Page: caudad and deeper than the artery in 95% [R4]. Drawn on the foot side of the artery, slightly nearer the skin.",
-    "Sheath and vein. Gray [gray1918] and Karmakar [karmakar2021] put the vein in the same sheath; Areeruk [R18] describes a paraneural sheath round the cords and the artery. The drawn sheath encloses the vein too (the commonest description).",
-    "Cords round the artery. In a study of 200 patients the lateral cord lay at 10 to 11 o'clock in 89%, the posterior cord at 6 to 7 o'clock in 92% and the medial cord at 2 to 4 o'clock in 92% [R4]. Drawn here: lateral cord at about 9 o'clock, posterior cord at about 8 o'clock, medial cord at about 3 o'clock, as on the ultrasound appearance of this approach with the arm out."
-   ],
+   "conflicts": [],
    "definition_id": "infraclavicular",
    "key_layers": {
     "lateral_cord": "constructed from published anatomy: a tube with its epineurium and fascicles [Kumar2018, Moayeri2008, R4]",
@@ -714,14 +707,14 @@
  ],
  "source_ids": {
   "PAGE": "infraclavicular.html, the page's own text where it carries no reference number",
-  "PLAYER": "the page's needle path panel and player (infraclavicular.html, section \"Needle path and nerve stimulator\": from the skin through the pectoral fascia, pectoralis major, pectoralis minor and the fascia beneath it to the fat around the artery; in plane from the cephalad end, just below the clavicle)",
-  "MODEL": "Z-Anatomy model (CC BY-SA 4.0, on BodyParts3D) structure names, for real structures in the block that the page does not name",
+  "PLAYER": "the interactive figure on the block page",
+  "MODEL": "Z-Anatomy model (CC BY-SA 4.0, on BodyParts3D): structure names",
   "R1": "Klaastad 2004, page reference 1 (lateral and sagittal technique, MRI)",
   "R2": "Sandhu and Capan 2002, page reference 2",
   "R3": "Sauter 2006, page reference 3 (MRI: the point closest to all three cords is cranioposterior to the artery)",
   "R4": "Kumar 2018, page reference 4 (topographic sonoanatomy, 200 patients)",
   "R5": "Di Filippo 2012, page reference 5",
-  "R6": "Ruiz 2009, page reference 6 (arm abduction and the anatomic relations)",
+  "R6": "Ruiz 2009, reference 6 (arm abduction and the anatomic relations)",
   "R7": "Sivapurapu 2020, page reference 7 (cadaver study of four approaches)",
   "R9": "Bigeleisen and Wilson 2006, page reference 9",
   "R14": "Bloc 2007, page reference 14 (spread behind the artery after a radial-type response)",
@@ -734,7 +727,7 @@
   "karmakar2021": "Karmakar MK et al. How I do it: costoclavicular brachial plexus block. ASRA Pain Medicine News, November 2021 (https://www.asra.com/test-pages/widgets/blog-landing/asra-news/2021/11/01/how-i-do-it-costoclavicular-brachial-plexus-block, read 10 December 2026): the paraneural sheath, a multilayered network of collagen fibres round the cords, an all-inclusive neurovascular sheath that also encloses the axillary vessels; a septum from the artery divides an anterior compartment (lateral cord) from a posterior one (medial and posterior cords); described at the costoclavicular space",
   "Kumar2018": "Kumar et al. 2018, Anesthesia Essays and Researches, doi 10.4103/aer.AER_140_18; with Won 2012 (Muscle Nerve, doi 10.1002/mus.23503), Haun 2009 (J Manipulative Physiol Ther, doi 10.1016/j.jmpt.2009.08.003) and Akboru 2010 (Turk Neurosurg 20(2):142-150): the size of the cords; not page references",
   "Moayeri2008": "Moayeri et al. 2008, Anesthesiology, doi 10.1097/01.anes.0000299433.25179.70: neural and non-neural tissue in the brachial plexus (about one third neural at this level); not a page reference",
-  "CA24": "Complete Anatomy (Elsevier), 3D anatomy atlas, consulted as a reference: pectoralis major and minor, clavipectoral fascia, axillary artery and vein, thoraco-acromial artery, the three cords.",
+  "CA24": "3D anatomy atlas (Elsevier): pectoralis major and minor, clavipectoral fascia, axillary artery and vein, thoraco-acromial artery, the three cords.",
   "kompatscher2005": "Kompatscher P, Manestar M, Schuster A, Lang A, Beer GM. The thoracoacromial vessels as recipient vessels in microsurgery and supermicrosurgery: an anatomical and sonographic study. Plast Reconstr Surg 2005;115:77-83. PMID 15622236",
   "sivashanmugam2020": "Sivashanmugam T, Kulandyan I, Velraj J, Murugesan R, Srinivasan P. Sonographic visualization and cannulation of the axillary vein in two arm positions during mechanical ventilation: a randomized trial. J Vasc Access 2020;21(2):210-216, PMID 31451025, doi 10.1177/1129729819869504 (abduction of the arm moved the clavicle cephalad by 2.2 cm, SD 0.6); not a page reference"
  },

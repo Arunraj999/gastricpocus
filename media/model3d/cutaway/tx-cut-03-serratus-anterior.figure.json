@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"tx-cut-03-serratus-anterior\", copied from docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"tx-cut-03-serratus-anterior\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-03-serratus-anterior.json",
  "source_sha256_16": "db9ea1ba1e39389d",
@@ -300,7 +300,7 @@
      ]
     }
    ],
-   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "tour_note": "",
    "key": [
     "Solid: real model geometry (Z-Anatomy).",
     "Constructed from published anatomy: the long thoracic nerve and the lateral thoracic artery on the outer surface of serratus anterior; the thoracodorsal nerve on the deep surface of latissimus dorsi and the thoracodorsal artery between latissimus dorsi and serratus anterior; the intercostal nerves on the inner side of the intercostal spaces, between the internal and innermost intercostal muscles.",

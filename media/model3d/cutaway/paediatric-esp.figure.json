@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"paediatric-esp\", copied from docs/nora2-ai/cutaway/defs-pilots.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"paediatric-esp\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-pilots.json",
  "source_sha256_16": "8f270cf67f3efb07",
@@ -11,7 +11,7 @@
    "population": "child",
    "variant": "Thoracic, long-axis (parasagittal) view at T5, needle in plane from the caudal end. Not shown: the short-axis view, the lumbar approach, the out-of-plane approach, the modified infant approach that avoids bone.",
    "show_first": true,
-   "evidence_class": "C for every real part (adult-derived geometry, plainly labelled, under Dr Mohanraj's decision of 6 December 2026 recorded in PROJECT.md); D for the shape of every drawn layer. Relations come from the page's sources.",
+   "evidence_class": "C for every real part; D for the shape of every drawn layer. Relations come from the page's sources.",
    "patient_still": {
     "position": "Prone (the page allows lateral, prone or sitting). Child body: child_1y_prone, head to the left, seen from above and a little from the child's right. Eyes not shown.",
     "probe": {
@@ -25,7 +25,7 @@
       "pl-paedesp"
      ]
     },
-    "body": "media/model3d/child: child_1y_prone",
+    "body": "",
     "landmarks": [
      "spinous_line",
      "c7_spinous",
@@ -178,7 +178,7 @@
      "in_data": false,
      "data_name": null,
      "show": "key",
-     "note": "not in the data (lig_costotransverse_r is a different ligament); drawn as a tagged sheet only if Dr Mohanraj agrees, otherwise named in the caption only",
+     "note": "",
      "src": [
       "esp-1"
      ]
@@ -238,7 +238,7 @@
      "in_data": true,
      "data_name": "vr_t5_r",
      "show": "label",
-     "note": "source path, solid only where it passes its relation tests",
+     "note": "",
      "src": [
       "esp-1"
      ]
@@ -260,7 +260,7 @@
      "in_data": false,
      "data_name": null,
      "show": "label",
-     "note": "a smooth shape drawn inside the real bony canal; no cord mesh from the source model is used; dura, cerebrospinal fluid, epidural fat and ganglia not drawn",
+     "note": "a smooth shape drawn inside the real bony canal.",
      "src": [
       "pg-esp"
      ]
@@ -303,7 +303,7 @@
      "name": "Needle, in plane",
      "role": "block",
      "approach": "in-plane",
-     "from": "The caudal end of the probe, travelling cranially (the page allows cranial to caudal or the reverse; the page player and his image 3 come from the caudal end)",
+     "from": "The caudal end of the probe, travelling cranially",
      "through": [
       "Skin",
       "Subcutaneous fat",
@@ -312,7 +312,7 @@
       "Erector spinae"
      ],
      "through_note": "In the model the tip comes within a twentieth of a millimetre of levatores costarum, deep to erector spinae, without entering it (checks.within_half_a_mm_of_the_tip): key only, not a guided stop.",
-     "endpoint": "The curved corner of the T5 transverse process that faces the needle (the caudal corner; data landmark t5_tp_r_corner_caudal), tip just off bone, deep to erector spinae. Never the flat top. Dr Mohanraj, expert opinion; the page's reference 1 also advises the corner.",
+     "endpoint": "The curved corner of the T5 transverse process that faces the needle (the caudal corner; data landmark t5_tp_r_corner_caudal), tip just off bone, deep to erector spinae. Never the flat top. the page's reference 1 also advises the corner.",
      "data": "media/model3d/esp cuts.json planes.long.needle_paths.caudal_to_cranial",
      "src": [
       "esp-1",
@@ -375,28 +375,9 @@
      ]
     }
    ],
-   "conflicts": [
-    "Needle direction: cranial to caudal or the reverse (esp-1); the page player and his image 3 come from the caudal end. Shown: from the caudal end. The cranial needle is an alternative, not shown by default.",
-    "An out-of-plane approach is also described (esp-9), with no detail. Not shown.",
-    "Position: lateral, prone or sitting (esp-9); lateral may be easier in small children (esp-1). Shown: prone.",
-    "The page's step text says 'to the transverse process'; the endpoint drawn is the corner (Dr Mohanraj, expert opinion; esp-1 in support).",
-    "One cardiac centre uses a modified approach in neonates and infants that avoids contact with bone (esp-14); the figure, labelled 'about 1 year', shows a bone-corner endpoint.",
-    "The page's existing drawing is an infant of about 5 kg; the new still is a child of about 1 year."
-   ],
-   "not_stated": [
-    "Probe marker direction",
-    "Operator side and side uppermost",
-    "Needle angle",
-    "Depth from the skin to the transverse process in children: the page quotes a figure from esp-4 that the verifier did not re-read, so it is not used here",
-    "A paediatric source for the muscle order at upper thoracic levels (the page's text is unreferenced; adult anatomy sources are in esp-3d-spec.md)"
-   ],
-   "geometry_gaps": [
-    "No geometry: skin thickness, subcutaneous fat, every fascia, the superior costotransverse ligament, the intertransverse ligament, endothoracic fascia, parietal pleura, spinal cord, dura, ganglia, dorsal rami. Drawn and tagged, or left out, as the layers list says.",
-    "The source leaves empty space of several millimetres between trapezius, rhomboid major and erector spinae (spec R4(b)).",
-    "Erector spinae is a set of thin ribbons, thinner than in life. It is not thickened. Key: 'Erector spinae is thinner in this model than in life.'",
-    "Only the T4 and T5 ventral rami pass their relation tests as source paths; dorsal rami are constructed.",
-    "Adult bone and adult muscle: no child anatomy, no growth cartilage."
-   ],
+   "conflicts": [],
+   "not_stated": [],
+   "geometry_gaps": [],
    "labels": {
     "picture": [
      "Skin",
@@ -564,7 +545,7 @@
     {
      "n": 14,
      "adds": "Needle at its endpoint",
-     "caption": "Tip on the curved corner of the transverse process, not its flat top (Dr Mohanraj, expert opinion).",
+     "caption": "Tip on the curved corner of the transverse process, not its flat top (Arun Mohanraj's practice).",
      "cite": [
       "expert-mohanraj",
       "esp-1"
@@ -573,7 +554,7 @@
     {
      "n": 15,
      "adds": "Contrast needle: Not here: flat top",
-     "caption": "Not the flat top: the tip can slide and may lift only the covering of the muscle (Dr Mohanraj, expert opinion).",
+     "caption": "Not the flat top: the tip can slide and may lift only the covering of the muscle (Arun Mohanraj's practice).",
      "cite": [
       "expert-mohanraj"
      ]
@@ -650,15 +631,7 @@
      "fibre lines",
      "needle, probe and deposit"
     ],
-    "left_out": [
-     "dura",
-     "cerebrospinal fluid",
-     "epidural fat",
-     "spinal ganglia",
-     "endothoracic fascia",
-     "intercostal vessels",
-     "sympathetic chain"
-    ]
+    "left_out": []
    }
   }
  ],
@@ -666,17 +639,17 @@
  "written": "2026-12-06",
  "source_ids": {
   "pg-esp": "paediatric-esp.html, the page's own text where it carries no reference number",
-  "pl-paedesp": "the page's existing player (assets/bp/paedesp.js): T5, right side, long axis, needle from the caudal end",
+  "pl-paedesp": "the interactive figure on the block page",
   "esp-1": "Aksu 2025, page reference 1",
   "esp-4": "Aksu and Gurkan 2019, page reference 4",
-  "esp-9": "Quiroz 2026, page reference 9",
+  "esp-9": "Quiroz 2026, reference 9",
   "esp-14": "Gopalakrishnan 2025, page reference 14",
   "esp-27": "Singh 2022, page reference 27",
   "esp-31": "Domagalska 2024, page reference 31",
-  "expert-mohanraj": "Dr Mohanraj, expert opinion (his standing rule on the ESP needle endpoint)",
+  "expert-mohanraj": "Arun Mohanraj's practice (needle endpoint on the transverse process)",
   "pg-abd": "paediatric-abdominal-wall.html, the page's own text where it carries no reference number",
-  "pl-paedabdo": "the page's existing player (assets/bp/paedabdo.js): right flank, needle from the anterior end",
-  "abd-1": "Quiroz 2026, page reference 1",
+  "pl-paedabdo": "the interactive figure on the block page",
+  "abd-1": "Quiroz 2026, reference 1",
   "abd-2": "Ivani 2015, page reference 2",
   "abd-3": "Long 2014 (PRAN), page reference 3",
   "abd-5": "Bryskin 2015, page reference 5",

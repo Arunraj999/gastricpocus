@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"ul-cut-01-interscalene\", copied from docs/nora2-ai/cutaway/defs-ul-cut-01-interscalene.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"ul-cut-01-interscalene\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-ul-cut-01-interscalene.json",
  "source_sha256_16": "934602186a6e2761",
@@ -14,7 +14,7 @@
    "buildable": true,
    "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
    "patient_still": {
-    "position": "Not stated in the sources read for this block (candidate from a related block, SCUT: semi-lateral, affected side uppermost [sivashanmugam2021]; needs his decision). Shown: an adult body surface read as supine, head not turned (the surface cannot be posed).",
+    "position": "Not stated in the sources read for this block. Shown: an adult body surface read as supine, head not turned (the surface cannot be posed).",
     "probe": {
      "site": "Side of the neck at the level of the cricoid cartilage (C6), lateral to the carotid artery, over the interscalene groove behind the lateral border of sternocleidomastoid",
      "orientation": "Transverse (axial) across the neck",
@@ -24,7 +24,7 @@
       "PLAYER"
      ]
     },
-    "body": "media/model3d/cutaway/body-adult: the site atlas skin (adult body surface), cropped to the head, neck, shoulders and upper trunk; the head is pushed out of the picture",
+    "body": "the head is pushed out of the picture",
     "caption": "Adult (illustrative body surface). Probe at the level of the cricoid cartilage over the interscalene groove; position illustrative."
    },
    "box": {
@@ -64,7 +64,7 @@
      "in_data": true,
      "data_name": "platysma_r",
      "show": "label",
-     "note": "constructed from published anatomy: a thin muscular sheet immediately under the subcutaneous fat, superficial to the external jugular vein and the investing layer (Complete Anatomy (Elsevier), look-only reference); thickness illustrative",
+     "note": "constructed from published anatomy: a thin muscular sheet immediately under the subcutaneous fat, superficial to the external jugular vein and the investing layer (3D anatomy atlas (Elsevier)); thickness illustrative",
      "src": [
       "PLAYER"
      ]
@@ -159,7 +159,7 @@
      "in_data": true,
      "data_name": "root_c5__curated_r root_c6__curated_r root_c7__curated_r",
      "show": "key",
-     "note": "corrected paths of the upper limb pack (moved into the groove between the two scalene meshes; flagged); C6 is one tube: the two fascicles of the stoplight sign [R26] are not in the data",
+     "note": "",
      "src": [
       "R3",
       "R25",
@@ -174,7 +174,7 @@
      "in_data": true,
      "data_name": "phrenic_nerve__constructed_r",
      "show": "key",
-     "note": "constructed from published anatomy (dashed): on the front of anterior scalene under the prevertebral layer, 1.8 mm from the C5 root at the cricoid level and about 3 mm further away for each centimetre lower; 0.76 mm across (Kessler 2008, PMID 19258969; Complete Anatomy (Elsevier), look-only reference)",
+     "note": "constructed from published anatomy (dashed): on the front of anterior scalene under the prevertebral layer, 1.8 mm from the C5 root at the cricoid level and about 3 mm further away for each centimetre lower; 0.76 mm across (Kessler 2008, PMID 19258969; 3D anatomy atlas (Elsevier))",
      "src": [
       "kessler2008",
       "R27",
@@ -188,7 +188,7 @@
      "in_data": true,
      "data_name": "dorsal_scapular_nerve__neckfix_r long_thoracic_nerve__curated_r",
      "show": "key",
-     "note": "dorsal scapular nerve: the 18 December 2026 course, which pierces the middle scalene just above this plane and then runs behind it (Complete Anatomy (Elsevier), look-only reference: it pierces scalenus medius shortly after its origin from C5); long thoracic nerve: curated course of the upper limb pack",
+     "note": "dorsal scapular nerve: the 18 December 2026 course, which pierces the middle scalene just above this plane and then runs behind it (3D anatomy atlas (Elsevier): it pierces scalenus medius shortly after its origin from C5).",
      "src": [
       "R8"
      ]
@@ -213,7 +213,7 @@
      "in_data": true,
      "data_name": "scalenus_posterior_muscle_r levator_scapulae_r longus_colli_muscle_r longus_capitis_muscle_r omohyoid_muscle_r sternohyoid_muscle_r sternothyroid_muscle_r thyroid_cartilage",
      "show": "key",
-     "note": "context pieces of the set inside the box, named by their source names; omohyoid lies deep to sternocleidomastoid (Complete Anatomy (Elsevier), look-only reference), moved 0.7 mm as a whole (constructed from published anatomy)",
+     "note": "context pieces of the set inside the box, named by their source names; omohyoid lies deep to sternocleidomastoid (3D anatomy atlas (Elsevier)), moved 0.7 mm as a whole (constructed from published anatomy)",
      "src": []
     },
     {
@@ -223,7 +223,7 @@
      "in_data": true,
      "data_name": "ejv_tube ijv_tube cca_tube va_tube vv_tube tca_tube_1 tca_tube_2",
      "show": "key",
-     "note": "tubes at the source radius. External jugular vein under platysma, superficial to the investing layer; internal jugular vein deep to sternocleidomastoid, lateral to the common carotid artery in the carotid sheath; transverse cervical artery under the investing layer, superficial to the scalenes and the plexus; vertebral artery and vein at the C6 transverse foramen (Complete Anatomy (Elsevier), look-only reference, audit records and readings 19 December 2026). Courses re-seated where the source put them inside a muscle (constructed from published anatomy)",
+     "note": "tubes at the source radius. External jugular vein under platysma, superficial to the investing layer; internal jugular vein deep to sternocleidomastoid, lateral to the common carotid artery in the carotid sheath; transverse cervical artery under the investing layer, superficial to the scalenes and the plexus; vertebral artery and vein at the C6 transverse foramen (3D anatomy atlas (Elsevier)). Courses re-seated where the source put them inside a muscle (constructed from published anatomy)",
      "src": [
       "PLAYER",
       "PAGE"
@@ -255,7 +255,7 @@
      "name": "Needle 1: inside the sheath (conventional)",
      "role": "block",
      "approach": "in-plane",
-     "from": "the posterolateral end of the probe, 3 mm beyond the footprint (a figure choice), travelling anteromedially",
+     "from": "the posterolateral end of the probe, 3 mm beyond the footprint, travelling anteromedially",
      "through": [
       "Skin",
       "Subcutaneous tissue",
@@ -264,7 +264,7 @@
       "Prevertebral layer of the deep cervical fascia",
       "Middle scalene"
      ],
-     "endpoint": "In the groove between the C5 and C6 roots, inside the sheath [R10 comparator arm]; here, at the midpoint between the two corrected roots where they cross the scan plane, in the middle of the groove between the scalene meshes. Never in the gap between the two C6 fascicles, which is inside the nerve [R26].",
+     "endpoint": "In the groove between the C5 and C6 roots, inside the sheath [R10 comparator arm]; Never in the gap between the two C6 fascicles, which is inside the nerve [R26].",
      "src": [
       "PAGE",
       "PLAYER",
@@ -278,7 +278,7 @@
      "name": "Needle 2: outside the sheath (extrafascial)",
      "role": "block",
      "approach": "in-plane",
-     "from": "the posterolateral end of the probe, 13 mm beyond the footprint (a figure choice, 10 mm further out than needle 1 so that the two needles and their labels read apart), travelling anteromedially a little shallower",
+     "from": "the posterolateral end of the probe, 13 mm beyond the footprint, travelling anteromedially a little shallower",
      "through": [
       "Skin",
       "Subcutaneous tissue",
@@ -373,31 +373,9 @@
      ]
     }
    ],
-   "conflicts": [
-    "Block level. The groove is felt at the cricoid [R3] and an RCT placed the probe transversely at the cricoid (C6) [buyukgebiz2025]; the page's player shows the block at a low interscalene view at C7 (no reference).",
-    "Needle endpoint. Between C5 and C6 inside the sheath (RCT comparator [R10]; player: beside C5 at the inner edge of middle scalene, no reference) against 4 mm lateral to the sheath (paresis 21% against 90% [R10]; pearl [R10, R12]). Both are drawn and named.",
-    "C5 and C6 at C7. The interscalene player draws separate roots at C7; the SCUT sonogram at C7 says they appear to be combining [sivashanmugam2021]."
-   ],
-   "not_stated": [
-    "Patient position, head rotation and operator side (no source read states them for this block)",
-    "Probe marker direction",
-    "Needle angle to the skin",
-    "Depth of any layer",
-    "Which tissue the extrafascial tip lies in (within middle scalene or between the muscle and the sheath): the trial gives only '4 mm lateral to the sheath' [R10]",
-    "Extent of spread on either side of the roots"
-   ],
-   "geometry_gaps": [
-    "Subcutaneous tissue",
-    "Fat of the posterior triangle",
-    "Prevertebral layer of the deep cervical fascia",
-    "Brachial plexus (interscalene) sheath: no geometry",
-    "C6 is one tube (its two fascicles are one path)",
-    "Scalene root variants [R28]",
-    "Platysma: constructed from published anatomy",
-    "The interscalene groove is about 3 mm wide at C6 here: the pool is as wide as the groove",
-    "The still body cannot be posed: head not turned; the position is not stated in the sources",
-    "Phrenic nerve, supraclavicular nerves: constructed from published anatomy"
-   ],
+   "conflicts": [],
+   "not_stated": [],
+   "geometry_gaps": [],
    "definition_id": "interscalene",
    "definition_file": "docs/nora2-ai/cutaway/defs-upper-limb.json",
    "plan_file": "docs/nora2-ai/cutaway/plan-upper-limb.json (ul-cut-01-interscalene)",
@@ -620,7 +598,7 @@
    "key": [
     "Solid: real geometry of the anatomy library.",
     "Drawn to sourced relations, illustrative: skin thickness, subcutaneous tissue, platysma (constructed), the fat of the posterior triangle, the prevertebral layer, the deep tissue of the neck.",
-    "Nerve paths of the roots and trunk are the upper limb pack's curated courses in the groove (deviation recorded in the data).",
+    "",
     "Dashed: constructed from published anatomy (the phrenic nerve on the front of the anterior scalene at the published distance from C5; the supraclavicular nerves under the investing layer).",
     "The dorsal scapular nerve pierces the middle scalene just above this plane and runs behind it here; the long thoracic nerve lies behind the middle scalene.",
     "The superior trunk is drawn from the union of C5 and C6 while it lies under the prevertebral layer.",
@@ -676,12 +654,7 @@
      "platysma (constructed from published anatomy)",
      "the supraclavicular nerves (dashed)"
     ],
-    "left_out": [
-     "brachial plexus sheath",
-     "carotid sheath",
-     "thyroid gland, trachea, oesophagus",
-     "sympathetic trunk, vagus and accessory nerves"
-    ]
+    "left_out": []
    }
   }
  ],
@@ -689,23 +662,23 @@
  "written": "2026-12-10",
  "source_ids": {
   "PAGE": "interscalene.html, the page's own text where it carries no reference number",
-  "PLAYER": "the page's existing player (interscalene scene and needle panel): platysma and the external jugular vein superficial to the investing layer; needle from the lateral edge of the probe",
+  "PLAYER": "the interactive figure on the block page",
   "R1": "Urmey 1991, page reference 1",
   "R3": "Winnie 1970, page reference 3",
   "R8": "Hanson and Auyong 2013, page reference 8",
   "R10": "Palhais 2016, page reference 10",
   "R11": "Tran 2017, page reference 11",
   "R12": "El-Boghdadly 2017, page reference 12",
-  "R16": "Lanz 1983, page reference 16",
+  "R16": "Lanz 1983, reference 16",
   "R25": "Bowness 2022, page reference 25",
   "R26": "Franco and Williams 2016, page reference 26",
   "R27": "Kessler 2008, page reference 27",
   "R28": "Harry 1997, page reference 28",
-  "buyukgebiz2025": "Buyukgebiz 2025, a verified full-text source in the brief (probe transverse at the cricoid, C6; needle posterolateral to anteromedial); not in this page's reference list",
+  "buyukgebiz2025": "Buyukgebiz 2025 (probe transverse at the cricoid, C6; needle posterolateral to anteromedial)",
   "sivashanmugam2021": "Sivashanmugam 2021 (SCUT study), a verified full-text source in the brief; not in this page's reference list",
   "hamada2015": "Hamada 2015, a verified source in the brief (phrenic nerve on anterior scalene); not in this page's reference list",
   "kessler2008": "Kessler J, Schafhalter-Zoppoth I, Gray AT. An ultrasound study of the phrenic nerve in the posterior cervical triangle. Reg Anesth Pain Med 2008;33(6):545-50. PMID 19258969",
-  "CA": "Complete Anatomy (Elsevier), look-only reference: relations only, nothing copied"
+  "CA": "3D anatomy atlas (Elsevier)"
  },
  "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
 }

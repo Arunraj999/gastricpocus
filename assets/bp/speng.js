@@ -1,9 +1,21 @@
-/* NORA² shoulder pericapsular (SPENG) block: second screen (3D anatomy). Patch onto DATA.speng in blockplayer.js.
+/* NORA² anterior shoulder PENG block: second screen (3D anatomy). Patch onto DATA.speng in blockplayer.js.
    A plane block with no nerve on the scan (noStim), so there are no r3 nerve shapes: the 3D panel shows the region while
-   the needle moves and the coverage once the injection is complete. Reference numbers are those on speng.html.
-   Draft awaiting clinical sign-off (6 December 2026). */
+   the needle moves and the coverage once the injection is complete. Reference numbers are those on shoulder-peng.html.
+   Draft awaiting review. */
 (window.NORA_BP = window.NORA_BP || {})["speng"] = {
   refs: { cons: 11, where: 4, press: 44, last: 28 },
+  title: "Anterior shoulder PENG block: plane between deltoid and the subscapularis tendon",
+  set: { cor: { x: "A bright curved line with a dark shadow beneath, at the cranial, medial end of the view.",
+    hit: ["Bone contact: coracoid process", "The tip is on the coracoid process, at the cranial, medial end of the scan. Withdraw and redirect caudally and laterally, over the subscapularis tendon."] } },
+  inj: {
+    skin: "A skin wheal only. The plane lies beneath deltoid.",
+    tri: "The fluid stays within the deltoid layer. Advance through the deep layer of its fascia.", triZ: [],
+    z: { del: ["The fluid swells inside deltoid. Advance until the tip is through its deep fascia, on the subscapularis tendon.", 24, 12], ssc: ["The fluid swells inside subscapularis. Withdraw to the plane on its surface.", 20, 12], sst: ["The tendon resists and the injection is tight. Withdraw a millimetre to its surface.", 9, 5] },
+    deep: "The fluid spreads beneath subscapularis, over the joint capsule. This is the deep injection of the SHAC version, given after the superficial one. In cadavers, injectate placed here sometimes entered the joint.",
+    medial: [116, "The fluid is over the coracoid, at the cranial, medial end of the scan. Redirect caudally and laterally, over the subscapularis tendon."],
+    good: { "in": "The fluid opens the plane between deltoid and the subscapularis tendon and spreads along it, lifting deltoid off the tendon." },
+    tail: "In a trial of 50 patients, 15 mL of bupivacaine 0.25% placed here was followed by no phrenic nerve palsy, against 24% after interscalene block; palsy was judged clinically."
+  },
   sv: { region: "Right shoulder joint", view: { body: "shoulder" }, blockView: { body: "shoulder" },
     level: ["Articular branches, not a nerve trunk", "The injection targets the branches to the front of the capsule: the main trunk of the axillary nerve below and the superior nerve to subscapularis above. There is no nerve on the scan to find or stimulate; the 3D view shows what the block covers once the injection is complete.", 3] },
   cover: {

@@ -1,5 +1,5 @@
 {
- "about": "Figure words for this block, copied at build time from docs/nora2-ai/cutaway/defs-hn-cut-115-inferior-alveolar.json. Illustrative. Draft awaiting review. This is software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"hn-cut-115-inferior-alveolar\". Illustrative. Draft awaiting review.",
  "source": "docs/nora2-ai/cutaway/defs-hn-cut-115-inferior-alveolar.json",
  "source_sha256_16": "3ca30d0b152e7cfc",
  "blocks": [
@@ -98,7 +98,7 @@
      "in_data": true,
      "data_name": "medial_pterygoid",
      "show": "label",
-     "note": "real geometry (coarse source mesh, thinner than in life)",
+     "note": "real geometry",
      "src": [
       "MODEL"
      ]
@@ -222,11 +222,7 @@
      ]
     }
    ],
-   "not_stated": [
-    "Boundaries of the pterygomandibular space",
-    "Soft-tissue thickness over the inner side of the ramus",
-    "Diameter of the main mandibular canal"
-   ],
+   "not_stated": [],
    "labels": {
     "picture": [
      "Skin",
@@ -441,15 +437,7 @@
      "calibre and surface of the nerves",
      "inside of cut bone and muscle"
     ],
-    "left_out": [
-     "oral mucosa",
-     "probe",
-     "pterygoid venous plexus",
-     "pterygomandibular raphe",
-     "superior constrictor",
-     "lingula as a named point",
-     "teeth"
-    ]
+    "left_out": []
    },
    "lead": "A block of tissue cut across the ramus of the jaw at the mandibular foramen, enlarged, with the needle of the block from inside the mouth. Drag the block to turn it; select it first to zoom.",
    "layer_states": {

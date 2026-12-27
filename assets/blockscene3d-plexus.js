@@ -441,7 +441,7 @@ export function mountBlockScene(el, opts = {}) {
 
   /* ---------- build ---------- */
   async function build() {
-    S = typeof opts.scene === 'string' ? await fetchJSON(/\.json/.test(opts.scene) ? opts.scene : SCENES + opts.scene + '.json?v=4') : opts.scene; scrub(S); if (disposed) return;
+    S = typeof opts.scene === 'string' ? await fetchJSON(/\.json/.test(opts.scene) ? opts.scene : SCENES + opts.scene + '.json?v=189') : opts.scene; scrub(S); if (disposed) return;
     $('.bs3d-t').textContent = S.title; $('.bs3d-sub').innerHTML = esc(S.caption || 'Adult anatomy. Draft awaiting review.') + (S.side ? ` Right side shown.` : '');
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setClearColor(0x0B1020, 1); renderer.localClippingEnabled = true;
     stage.insertBefore(renderer.domElement, stage.firstChild); renderer.domElement.setAttribute('aria-hidden', 'true');

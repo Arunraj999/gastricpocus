@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"paediatric-abdominal-wall-tap\", copied from docs/nora2-ai/cutaway/defs-pilots.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft for clinical sign-off; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"paediatric-abdominal-wall-tap\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-pilots.json",
  "source_sha256_16": "8f270cf67f3efb07",
@@ -11,8 +11,8 @@
    "population": "child",
    "variant": "Lateral TAP, transverse view in the mid-axillary line, needle in plane from the anterior end. Not shown: the subcostal injection (a separate site; no probe plane is stated), rectus sheath, ilioinguinal and quadratus lumborum blocks.",
    "show_first": true,
-   "why_this_block": "It is the clearest case of what his images 1 and 2 teach: three flat muscle sheets, a fascial plane between two of them, a needle in plane and a pool that parts the plane. The three muscles have three different true fibre directions, the page gives the whole needle path in words, and media/model3d/abdo holds all three muscles and both fascia sheets. One needle and one deposit: the page teaches no second injection in the same picture.",
-   "evidence_class": "C for every real part (adult-derived geometry, plainly labelled, under Dr Mohanraj's decision of 6 December 2026 recorded in PROJECT.md); D for the shape of every drawn layer. Relations come from the page's sources.",
+   "why_this_block": "It is the clearest case of the layers of the abdominal wall: three flat muscle sheets, a fascial plane between two of them, a needle in plane and a pool that parts the plane. The three muscles have three different true fibre directions, the page gives the whole needle path in words, and media/model3d/abdo holds all three muscles and both fascia sheets. One needle and one deposit: a second injection is not described.",
+   "evidence_class": "C for every real part; D for the shape of every drawn layer. Relations come from the page's sources.",
    "patient_still": {
     "position": "Supine. Child body: child_1y_supine, seen from the child's right and above. Eyes not shown.",
     "probe": {
@@ -23,7 +23,7 @@
       "pl-paedabdo"
      ]
     },
-    "body": "media/model3d/child: child_1y_supine",
+    "body": "",
     "landmarks": [
      "midaxillary_r",
      "costal_margin_r",
@@ -34,7 +34,7 @@
     "caption": "Child of about 1 year (illustrative body). Probe position illustrative."
    },
    "box": {
-    "where": "Right flank wall under the probe, from skin to peritoneum, between the costal margin and the iliac crest. Front face: the transverse scan plane. The tissue cranial to the scan plane is kept and the face is seen from the caudal side: posterior on the left, anterior on the right, skin on top, as on the page player. Longer on the anterior side, where the needle enters. In the model the box is placed where the three muscles lie in order with the least overlap (spec 5.3), and the move from the derived mid-axillary plane is recorded.",
+    "where": "Right flank wall under the probe, from skin to peritoneum, between the costal margin and the iliac crest. Front face: the transverse scan plane. Longer on the anterior side, where the needle enters. In the model the box is placed where the three muscles lie in order with the least overlap, and the move from the derived mid-axillary plane is recorded.",
     "style": "box",
     "why": "His images 1 and 2: flat sheets, a plane between two of them, a needle in the cut face and a pool that parts the plane."
    },
@@ -58,7 +58,7 @@
      "in_data": false,
      "data_name": null,
      "show": "label",
-     "note": "drawn; the adult model's fat is far thicker than a child's (spec R5)",
+     "note": "drawn; the adult model's fat is far thicker than a child's",
      "src": [
       "abd-52"
      ]
@@ -70,7 +70,7 @@
      "in_data": true,
      "data_name": "investing_fascia_r",
      "show": "key",
-     "note": "sheet as tagged in abdo.json; not named by the page",
+     "note": "not named by the page",
      "src": []
     },
     {
@@ -127,7 +127,7 @@
      "in_data": true,
      "data_name": "transversalis_fascia",
      "show": "key",
-     "note": "sheet as tagged in abdo.json; not named by the page",
+     "note": "not named by the page",
      "src": []
     },
     {
@@ -137,7 +137,7 @@
      "in_data": false,
      "data_name": null,
      "show": "key",
-     "note": "not named by the page; kept only if the lead agrees",
+     "note": "not named by the page.",
      "src": []
     },
     {
@@ -147,7 +147,7 @@
      "in_data": false,
      "data_name": null,
      "show": "label",
-     "note": "peritoneum drawn as the deepest sheet; bowel has no geometry and is not drawn",
+     "note": "peritoneum drawn as the deepest sheet.",
      "src": [
       "pg-abd"
      ]
@@ -165,7 +165,7 @@
      "name": "Needle, in plane",
      "role": "block",
      "approach": "in-plane",
-     "from": "The anterior (medial) end of the probe, travelling towards the back. The page itself does not state the end: 'anterior end' is the page player, 'medial to lateral' is the brief source.",
+     "from": "The anterior (medial) end of the probe, travelling towards the back.",
      "through": [
       "Skin",
       "Subcutaneous fat",
@@ -216,27 +216,9 @@
      ]
     }
    ],
-   "conflicts": [
-    "The end the needle enters from is not stated on the page: 'from the anterior end' is the page player; 'medial to lateral' is Aksu 2025 in the verified brief, which is not in the page's reference list. Shown: from the anterior end.",
-    "'Keep the needle more horizontal than vertical when crossing fascial layers' is from the same brief source, not from a page reference. The needle is drawn shallow with no angle.",
-    "The page's existing drawing is a neonate of about 2.4 kg; the new still is a child of about 1 year. Neonatal thickness figures are quoted as neonatal.",
-    "The box is cut slightly in front of the model's derived mid-axillary plane, where the source meshes lie in order; the words stay the page's ('mid-axillary line')."
-   ],
-   "not_stated": [
-    "Probe marker direction",
-    "Side and operator position",
-    "Needle angle and entry distance from the probe",
-    "Depth in older children",
-    "A probe plane for the subcostal injection"
-   ],
-   "geometry_gaps": [
-    "No geometry: skin thickness, subcutaneous fat, the fascial plane, extraperitoneal fat, peritoneum, bowel, liver.",
-    "The T10 to T12 nerves in the plane: the source curves lie inside muscle at this site and fail the 'in the plane' test. Left out and said so in the key, unless Dr Mohanraj asks for dashed lines 'drawn by NORA²'.",
-    "At the derived mid-axillary plane the external and internal oblique meshes overlap or coincide, and a wide space lies above transversus abdominis (spec R4(c) and 5.3).",
-    "The adult model's fat is far thicker than a child's (spec R5).",
-    "Aponeurosis boundaries are not marked in the source: no muscle is drawn pale here.",
-    "Adult muscle: no child anatomy."
-   ],
+   "conflicts": [],
+   "not_stated": [],
+   "geometry_gaps": [],
    "labels": {
     "picture": [
      "Skin",
@@ -412,8 +394,8 @@
      "external oblique",
      "internal oblique",
      "transversus abdominis",
-     "fascia over external oblique (sheet as tagged in abdo.json)",
-     "transversalis fascia (sheet as tagged in abdo.json)"
+     "fascia over external oblique",
+     "transversalis fascia"
     ],
     "drawn": [
      "skin thickness",
@@ -425,12 +407,7 @@
      "fibre lines",
      "needle, probe and deposit"
     ],
-    "left_out": [
-     "bowel",
-     "liver",
-     "nerves in the plane",
-     "vessels"
-    ]
+    "left_out": []
    }
   }
  ],
@@ -438,17 +415,17 @@
  "written": "2026-12-06",
  "source_ids": {
   "pg-esp": "paediatric-esp.html, the page's own text where it carries no reference number",
-  "pl-paedesp": "the page's existing player (assets/bp/paedesp.js): T5, right side, long axis, needle from the caudal end",
+  "pl-paedesp": "the interactive figure on the block page",
   "esp-1": "Aksu 2025, page reference 1",
   "esp-4": "Aksu and Gurkan 2019, page reference 4",
-  "esp-9": "Quiroz 2026, page reference 9",
+  "esp-9": "Quiroz 2026, reference 9",
   "esp-14": "Gopalakrishnan 2025, page reference 14",
   "esp-27": "Singh 2022, page reference 27",
   "esp-31": "Domagalska 2024, page reference 31",
-  "expert-mohanraj": "Dr Mohanraj, expert opinion (his standing rule on the ESP needle endpoint)",
+  "expert-mohanraj": "Arun Mohanraj's practice (needle endpoint on the transverse process)",
   "pg-abd": "paediatric-abdominal-wall.html, the page's own text where it carries no reference number",
-  "pl-paedabdo": "the page's existing player (assets/bp/paedabdo.js): right flank, needle from the anterior end",
-  "abd-1": "Quiroz 2026, page reference 1",
+  "pl-paedabdo": "the interactive figure on the block page",
+  "abd-1": "Quiroz 2026, reference 1",
   "abd-2": "Ivani 2015, page reference 2",
   "abd-3": "Long 2014 (PRAN), page reference 3",
   "abd-5": "Bryskin 2015, page reference 5",

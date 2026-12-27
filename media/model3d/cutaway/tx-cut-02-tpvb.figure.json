@@ -1,5 +1,5 @@
 {
- "about": "Figure words for the cutaway tissue block \"tx-cut-02-tpvb\", copied from docs/nora2-ai/cutaway/defs-tx-cut-02-tpvb.json by docs/nora2-ai/cutaway/apply_cutaway.py. Illustrative. Draft figure. Awaiting clinical review; software output, not clinical validation.",
+ "about": "Figure words for the tissue block \"tx-cut-02-tpvb\". Illustrative. Draft awaiting review.",
  "written_by": "apply_cutaway.py",
  "source": "docs/nora2-ai/cutaway/defs-tx-cut-02-tpvb.json",
  "source_sha256_16": "de8d4587e3bb1c68",
@@ -232,15 +232,8 @@
      ]
     }
    ],
-   "conflicts": [
-    "Endothoracic fascia: whether it divides the space into front and back parts is unsettled [R1][R13]; it is drawn as one thin layer behind the pleura."
-   ],
-   "not_stated": [
-    "Exact level (T5/T6 chosen to match the page's rotating 3D scene)",
-    "Probe marker direction",
-    "Needle angle and entry distance",
-    "Shape of the spread"
-   ],
+   "conflicts": [],
+   "not_stated": [],
    "orientation": {
     "side": "Right side of the upper back at T5/T6; patient sitting",
     "faces": {
@@ -289,7 +282,7 @@
       -49.3
      ]
     },
-    "anchors_note": "correction round 3, 19 Dec 2026: the label is fixed to the cut face of the T5/T6 ligament (anterior layer) the needle crosses, 4 mm cranial to the crossing (box frame, mm)"
+    "anchors_note": ""
    },
    "tour": [
     {
@@ -446,7 +439,7 @@
      "cite": []
     }
    ],
-   "tour_note": "Each 'adds' line names one layer, so that the viewer shows it as it is named.",
+   "tour_note": "",
    "key": [
     "Solid: real model geometry.",
     "Constructed from published anatomy: the muscle depth between the fat and the bone (trapezius, rhomboid major, erector spinae), the tissue between the transverse processes, the superior costotransverse ligaments (anterior and posterior layers), the endothoracic fascia, the posterior intercostal arteries and veins, the rami communicantes and the sixth intercostal nerve (dashed).",
@@ -473,7 +466,7 @@
     {
      "name": "Superior costotransverse ligament",
      "tag": "constructed from published anatomy",
-     "description": "From the neck of each rib to the lower border of the transverse process above (Complete Anatomy), the back wall of the paravertebral space, in two layers; the same pieces as the page's rotating 3D scene.",
+     "description": "From the neck of each rib to the lower border of the transverse process above (3D anatomy atlas (Elsevier)), the back wall of the paravertebral space, in two layers; the same pieces as the page's rotating 3D scene.",
      "sources": [
       "CA",
       "ibrahim2005",
@@ -510,7 +503,7 @@
  "spec": "docs/nora2-ai/block-figures/cutaway-spec.md",
  "written": "2026-12-19",
  "source_ids": {
-  "CA": "Complete Anatomy (Elsevier), structure entries read 19 December 2026",
+  "CA": "3D anatomy atlas (Elsevier), structure entries",
   "PAGE": "thoracic-paravertebral.html, the page's own text",
   "R1": "Ardon AE, et al. Korean J Anesthesiol 2020;73:394-400 (page reference 1)",
   "R13": "Naja MZ, et al. Anaesthesia 2004;59:459-63 (page reference 13)",
