@@ -1,0 +1,685 @@
+{
+ "about": "Figure words for the tissue block \"ll-cut-01-ipack\". Illustrative. Draft awaiting review.",
+ "blocks": [
+  {
+   "id": "ll-cut-01-ipack",
+   "page": "ipack.html",
+   "block": "iPACK block (infiltration between the popliteal artery and the capsule of the knee)",
+   "population": "adult",
+   "variant": "Ultrasound-guided, with the patient on the side: the probe across the back of the lower thigh just above the femoral condyles, the needle in plane from the lateral side, the local anaesthetic between the popliteal artery and the femur.",
+   "show_first": true,
+   "caption": "Adult anatomy model. Illustrative. Not to scale. Draft awaiting review.",
+   "patient_still": {
+    "position": "Lying on the left side, the right leg uppermost.",
+    "caption": "Adult (illustrative body surface). Lying on the left side, the right leg uppermost; seen from behind and above.",
+    "probe": {
+     "site": "Across the back of the right lower thigh, just above the flare of the femoral condyles",
+     "orientation": "Transverse",
+     "src": [
+      "PAGE"
+     ]
+    }
+   },
+   "box": {
+    "where": "A block of the back of the right lower thigh just above the knee, cut in the transverse plane of the probe down to the femur. Seen from the knee end: the medial side is on the left, the lateral side and the needle on the right; skin on top; the block runs up the thigh from the scan face.",
+    "style": "box",
+    "why": "The popliteal artery and vein in their sheath, the two nerves nearer the skin, and a needle that passes beneath them to the gap between the artery and the femur."
+   },
+   "layers": [
+    {
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "skin",
+     "number": null,
+     "src": [
+      "PAGE"
+     ],
+     "note": "outer surface from the body surface, drawn to follow the curved face of the probe where the probe rests; skin thickness is drawn (illustrative)",
+     "show": "label"
+    },
+    {
+     "name": "Subcutaneous fat",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "fat",
+     "number": null,
+     "src": [],
+     "note": "drawn between the skin and the deep fascia",
+     "show": "label"
+    },
+    {
+     "name": "Deep fascia",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "deep_fascia",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "drawn as one sheet stretched over the muscles of the back of the thigh and across the popliteal fossa; its thickness is a figure choice",
+     "show": "label"
+    },
+    {
+     "name": "Semimembranosus",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "semimembranosus_muscle_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle on the medial side of the fossa. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Semitendinosus",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "semitendinosus_muscle_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle, on the surface of semimembranosus; at this level it is tendon. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Long head of biceps femoris",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "biceps_femoris_long_head_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle on the lateral side of the fossa; at the level of the probe it is mostly tendon. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Short head of biceps femoris",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "biceps_femoris_short_head_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle, deep to the long head; the needle crosses it. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Common fibular nerve (constructed)",
+     "kind": "nerve",
+     "in_data": false,
+     "data_name": "common_fibular_nerve_tube_r",
+     "number": null,
+     "src": [
+      "Fisse2021",
+      "CA"
+     ],
+     "note": "constructed from published anatomy: a tube with its epineurium and fascicles, close to the course of the model nerve, along the edge of biceps femoris; size from published cross-sectional areas [Fisse2021]",
+     "show": "label"
+    },
+    {
+     "name": "Tibial nerve (constructed)",
+     "kind": "nerve",
+     "in_data": false,
+     "data_name": "tibial_nerve_tube_r",
+     "number": null,
+     "src": [
+      "Fisse2021",
+      "R10",
+      "CA"
+     ],
+     "note": "constructed from published anatomy: a tube with its epineurium and fascicles, close to the course of the model nerve; nearer the skin than the vessels [R10]; size from published cross-sectional areas [Fisse2021]",
+     "show": "label"
+    },
+    {
+     "name": "Popliteal fat (constructed)",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "popfat popfat_deep popfat_floor",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed from published anatomy: the fat that fills the popliteal fossa round the nerves and the vessels, between the vessels and the femur and beside the femur",
+     "show": "label"
+    },
+    {
+     "name": "Vessel sheath (constructed)",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "sheath_roof sheath_floor",
+     "number": null,
+     "src": [
+      "Trigaux1991"
+     ],
+     "note": "constructed from published anatomy: one sheath round the popliteal artery and vein [Trigaux1991]; its thickness is a figure choice",
+     "show": "label"
+    },
+    {
+     "name": "Loose tissue inside the vessel sheath",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "insheath",
+     "number": null,
+     "src": [],
+     "note": "drawn round the artery and the vein inside their sheath",
+     "show": "key"
+    },
+    {
+     "name": "Popliteal vein (constructed)",
+     "kind": "vein",
+     "in_data": false,
+     "data_name": "popliteal_vein_tube_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed from published anatomy: a tube with wall and lumen beside the course of the model vein, on the lateral side of the artery and nearer the skin. Drawn slightly flattened under the probe (illustrative)",
+     "show": "label"
+    },
+    {
+     "name": "Popliteal artery",
+     "kind": "artery",
+     "in_data": true,
+     "data_name": "popliteal_artery_tube_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "a tube with wall and lumen on the course of the model artery; wall thickness illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Lateral head of gastrocnemius",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "gastrocnemius_lateral_head_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle: only the tendinous tip of its upper end reaches this level, deep to the short head of biceps femoris",
+     "show": "key"
+    },
+    {
+     "name": "Plantaris",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "plantaris_muscle_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle beside the lateral head of gastrocnemius; the needle crosses it. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Femur",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "femur_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model bone: the back of the shaft just above the condyles, one continuous surface. Inside of cut bone illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Adductor magnus",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "adductor_magnus_muscle_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle at the edge of the block. Fibre lines illustrative",
+     "show": "key"
+    },
+    {
+     "name": "Gracilis",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "gracilis_muscle_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle at the edge of the block. Fibre lines illustrative",
+     "show": "key"
+    },
+    {
+     "name": "Sartorius",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "sartorius_muscle_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle at the edge of the block. Fibre lines illustrative",
+     "show": "key"
+    },
+    {
+     "name": "Vastus lateralis",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "vastus_lateralis_muscle_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle at the edge of the block. Fibre lines illustrative",
+     "show": "key"
+    },
+    {
+     "name": "Vastus medialis",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "vastus_medialis_muscle_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle at the edge of the block. Fibre lines illustrative",
+     "show": "key"
+    },
+    {
+     "name": "Vastus intermedius",
+     "kind": "muscle",
+     "in_data": true,
+     "data_name": "vastus_intermedius_muscle_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model muscle at the edge of the block. Fibre lines illustrative",
+     "show": "key"
+    },
+    {
+     "name": "Iliotibial tract",
+     "kind": "fascia",
+     "in_data": true,
+     "data_name": "iliotibial_tract_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real model structure on the lateral side of the thigh",
+     "show": "key"
+    }
+   ],
+   "target": {
+    "name": "Between the popliteal artery and the femur",
+    "where": "deep to the popliteal vessels, in the fat between the artery and the back of the femur, just above the femoral condyles",
+    "src": [
+     "R5",
+     "R9"
+    ]
+   },
+   "needles": [
+    {
+     "name": "Needle, in plane from the lateral side of the thigh",
+     "approach": "in plane",
+     "from": "the lateral side of the thigh, well away from the end of the probe; nearly parallel to the back of the femur",
+     "through": [
+      "Skin",
+      "Subcutaneous fat",
+      "Deep fascia",
+      "Fat under the deep fascia (constructed)",
+      "Short head of biceps femoris",
+      "Plantaris",
+      "Popliteal fat between the artery and the femur (constructed)"
+     ],
+     "through_note": "from the lateral skin the needle crosses the subcutaneous fat, the deep fascia, the short head of biceps femoris and plantaris, and reaches the fat between the popliteal artery and the femur",
+     "endpoint": "Between the popliteal artery and the femur, past the artery on its medial side",
+     "src": [],
+     "role": "block"
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Local anaesthetic between the popliteal artery and the femur",
+     "plane": "between the popliteal artery and the back of the femur, across the whole gap. Extent illustrative; no volume shown.",
+     "needle": "Needle, in plane from the lateral side of the thigh",
+     "src": [
+      "R5",
+      "R9"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Popliteal artery and vein",
+     "where": "just above the needle path: the needle passes beneath them",
+     "src": [
+      "R10"
+     ]
+    },
+    {
+     "name": "Tibial nerve and common fibular nerve",
+     "where": "nearer the skin than the vessels, on their lateral side; the needle passes deep to them",
+     "src": [
+      "R10"
+     ]
+    },
+    {
+     "name": "Superior medial and superior lateral genicular arteries",
+     "where": "small branches of the popliteal artery that run round the back of the femur just above the condyles, close to the needle's path; their level varies from knee to knee",
+     "src": [
+      "vanderWoude2016",
+      "Barner2020"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "definition_id": "ipack",
+   "key_layers": {
+    "tibial": "constructed from published anatomy: a tube with its epineurium and fascicles [Fisse2021]",
+    "fibular": "constructed from published anatomy: a tube with its epineurium and fascicles [Fisse2021]",
+    "artery": "a tube with wall and lumen on the course of the model artery",
+    "vein": "constructed from published anatomy: a tube with wall and lumen beside the artery, drawn slightly flattened under the probe",
+    "sheath": "constructed from published anatomy [Trigaux1991]",
+    "popfat": "constructed from published anatomy"
+   },
+   "labels": {
+    "picture": [
+     "Skin",
+     "Subcutaneous fat",
+     "Deep fascia",
+     "Semimembranosus",
+     "Semitendinosus",
+     "Long head of biceps femoris",
+     "Short head of biceps femoris",
+     "Tibial nerve (constructed)",
+     "Common fibular nerve (constructed)",
+     "Popliteal vein (constructed)",
+     "Popliteal artery",
+     "Plantaris",
+     "Femur",
+     "Needle",
+     "Local anaesthetic between the popliteal artery and the femur",
+     "Probe"
+    ],
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Popliteal artery",
+     "Tibial nerve (constructed)",
+     "Femur",
+     "Needle",
+     "Local anaesthetic between the popliteal artery and the femur"
+    ],
+    "key_only": [
+     "Popliteal fat (constructed)",
+     "Vessel sheath (constructed)",
+     "Loose tissue inside the vessel sheath (drawn)",
+     "Lateral head of gastrocnemius",
+     "Adductor magnus",
+     "Gracilis",
+     "Sartorius",
+     "Vastus lateralis",
+     "Vastus medialis",
+     "Vastus intermedius",
+     "Iliotibial tract"
+    ],
+    "anchors": {
+     "Deep fascia": [
+      46.55,
+      0,
+      -37
+     ],
+     "Long head of biceps femoris": [
+      27.7,
+      -0.3,
+      -13.7
+     ],
+     "Plantaris": [
+      13.0,
+      -0.3,
+      -24.5
+     ],
+     "Skin": [
+      60,
+      0,
+      -35.5
+     ],
+     "Subcutaneous fat": [
+      54,
+      0,
+      -30
+     ]
+    },
+    "deposit_anchors": {
+     "Local anaesthetic between the popliteal artery and the femur": [
+      -20.0,
+      -0.3,
+      -38.0
+     ]
+    },
+    "clear_marks": {
+     "dot": 3.2,
+     "seen": true,
+     "needle": 1.5
+    },
+    "under_still": 2000,
+    "deposit_ring": 5,
+    "fit_shaft": true,
+    "keep_clear": [
+     "Popliteal artery",
+     "Popliteal vein (constructed)",
+     "Tibial nerve (constructed)",
+     "Common fibular nerve (constructed)"
+    ],
+    "fixed_only": [
+     "Deep fascia",
+     "Subcutaneous fat"
+    ],
+    "fit_hub": true,
+    "fit_rows": true,
+    "sides": {
+     "Tibial nerve (constructed)": "lrt",
+     "Common fibular nerve (constructed)": "lrt",
+     "Popliteal artery": "lrt",
+     "Popliteal vein (constructed)": "lt",
+     "Femur": "lrb",
+     "Semimembranosus": "lrb",
+     "Local anaesthetic between the popliteal artery and the femur": "lrb",
+     "Skin": "r",
+     "Subcutaneous fat": "r",
+     "Deep fascia": "r"
+    },
+    "own_step": {
+     "Deep fascia": [
+      "three",
+      "side"
+     ],
+     "Skin": [
+      "side"
+     ]
+    }
+   },
+   "tour": [
+    {
+     "adds": "Skin",
+     "caption": "Skin of the back of the right lower thigh, just above the knee. The patient lies on the left side with the right leg uppermost.",
+     "cite": [],
+     "n": 1
+    },
+    {
+     "adds": "Subcutaneous fat",
+     "caption": "Subcutaneous fat.",
+     "cite": [],
+     "n": 2
+    },
+    {
+     "adds": "Deep fascia",
+     "caption": "The deep fascia covers the muscles of the back of the thigh and roofs the popliteal fossa.",
+     "cite": [
+      "CA"
+     ],
+     "n": 3
+    },
+    {
+     "adds": "Semimembranosus, Semitendinosus, Long head of biceps femoris, Short head of biceps femoris",
+     "caption": "The hamstrings bound the fossa: semimembranosus and semitendinosus on the medial side, biceps femoris on the lateral side.",
+     "cite": [],
+     "n": 4
+    },
+    {
+     "adds": "Nerves, Tibial nerve (constructed), Common fibular nerve (constructed)",
+     "caption": "The tibial nerve and the common fibular nerve lie just under the fascia, nearer the skin than the vessels and on their lateral side. The common fibular nerve follows the edge of biceps femoris.",
+     "cite": [
+      "R10",
+      "CA"
+     ],
+     "n": 5
+    },
+    {
+     "adds": "Popliteal fat (constructed)",
+     "caption": "Fat fills the fossa round the nerves and the vessels, and between the vessels and the femur.",
+     "cite": [],
+     "n": 6
+    },
+    {
+     "adds": "Popliteal vessels, Vessel sheath (constructed), Loose tissue inside the vessel sheath, Popliteal vein (constructed), Popliteal artery",
+     "caption": "The popliteal vein and artery lie in one sheath. The vein is on the lateral side of the artery and nearer the skin. Under the probe the vein flattens a little; the artery keeps its shape.",
+     "cite": [
+      "Trigaux1991",
+      "CA"
+     ],
+     "n": 7
+    },
+    {
+     "adds": "Lateral head of gastrocnemius, Plantaris",
+     "caption": "Plantaris lies on the back of the femur, above the lateral condyle, with the thin upper end of the lateral head of gastrocnemius beside it. The medial head of gastrocnemius begins at the upper edge of the medial condyle, outside this block.",
+     "cite": [
+      "CA"
+     ],
+     "n": 8
+    },
+    {
+     "adds": "Femur, Adductor magnus, Gracilis, Sartorius, Vastus lateralis, Vastus medialis, Vastus intermedius, Iliotibial tract",
+     "caption": "The back of the femur just above the flare of the condyles: one continuous surface. The gap between the popliteal artery and the bone is the plane of the block.",
+     "cite": [
+      "R5"
+     ],
+     "n": 9
+    },
+    {
+     "adds": "Probe",
+     "caption": "The curved probe lies across the back of the lower thigh, just above the flare of the femoral condyles. The medial side is on the left of the picture, the lateral side on the right.",
+     "cite": [],
+     "n": 10
+    },
+    {
+     "adds": "Needle, tip in Subcutaneous fat",
+     "caption": "The needle enters the skin of the lateral side of the thigh, well away from the end of the probe, in plane.",
+     "cite": [],
+     "n": 11
+    },
+    {
+     "adds": "Needle, tip in Short head of biceps femoris",
+     "caption": "It passes through the deep fascia and the short head of biceps femoris, nearly parallel to the back of the femur.",
+     "cite": [],
+     "n": 12
+    },
+    {
+     "adds": "Needle, tip in Plantaris",
+     "caption": "It passes on through plantaris, deep to the nerves and the vessels.",
+     "cite": [],
+     "n": 13
+    },
+    {
+     "adds": "Needle at its endpoint",
+     "caption": "The tip lies between the popliteal artery and the femur, past the artery on its medial side. In this drawing the needle passes clear of the bone, the popliteal vessels and both nerves.",
+     "cite": [],
+     "n": 14
+    },
+    {
+     "adds": "Local anaesthetic",
+     "caption": "Local anaesthetic fills the gap between the artery and the femur from its medial to its lateral edge. Spread shown is illustrative; no volume is shown.",
+     "cite": [
+      "R5",
+      "R9"
+     ],
+     "n": 15
+    },
+    {
+     "adds": "Whole block, free turning",
+     "caption": "The whole block with the needle and the local anaesthetic. Turn it freely. The superior medial and superior lateral genicular arteries, small branches of the popliteal artery, run round the back of the femur just above the condyles. Their level varies from knee to knee, so they can lie at the level of the needle.",
+     "cite": [
+      "vanderWoude2016",
+      "Barner2020"
+     ],
+     "n": 16
+    }
+   ],
+   "key": [
+    "Solid: real model geometry.",
+    "Nerves. Constructed from published anatomy: the tibial nerve and the common fibular nerve, drawn as tubes with their epineurium and fascicles on the cut, close to the course of the model nerves. Sizes from published cross-sectional areas [Fisse2021]; the number, size and layout of the fascicles are illustrative.",
+    "Constructed from published anatomy: the fat of the popliteal fossa; the common sheath of the popliteal artery and vein [Trigaux1991]; the popliteal vein beside the artery.",
+    "Drawn to sourced relations, illustrative: skin thickness, subcutaneous fat, the deep fascia, the loose tissue inside the vessel sheath.",
+    "Vessels: tubes with wall and lumen; wall thickness is illustrative. The popliteal artery follows the course of the model artery; the vein lies beside it, on its lateral side and nearer the skin, slightly flattened under the probe.",
+    "Fibre lines illustrative.",
+    "Inside of cut bone illustrative.",
+    "Needle path illustrative: no depth or angle here is a measurement.",
+    "Spread of local anaesthetic illustrative: one band across the gap between the artery and the femur. No volume is shown."
+   ],
+   "orientation": {
+    "side": "Back of the right lower thigh, just above the knee",
+    "faces": {
+     "u_plus": "Lateral (the outer side of the thigh; the needle end)",
+     "u_minus": "Medial (the inner side of the thigh)",
+     "v_plus": "Cranial (up the thigh)",
+     "v_minus": "Caudal (towards the knee; the viewer stands here)",
+     "w_plus": "Skin (the back of the thigh)",
+     "w_minus": "Deep (towards the front of the thigh)"
+    },
+    "opening_view": "Three-quarter from the knee end and slightly above: skin on top, the scan face in front, the medial side on the left, the lateral side and the needle on the right."
+   },
+   "real_vs_drawn": {
+    "real": [
+     "skin surface",
+     "semimembranosus, semitendinosus and the two heads of biceps femoris",
+     "plantaris and the tendinous tip of the lateral head of gastrocnemius",
+     "femur",
+     "the other muscles of the thigh at the edges of the block",
+     "the course of the popliteal artery (drawn as a tube with wall and lumen)"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous fat",
+     "deep fascia",
+     "loose tissue inside the vessel sheath",
+     "fibre lines",
+     "the needle, the probe and the local anaesthetic"
+    ],
+    "constructed": [
+     "fat of the popliteal fossa",
+     "sheath round the popliteal artery and vein",
+     "tibial and common fibular nerves as tubes with their epineurium and fascicles (sizes from published measurements; fascicle count and layout illustrative)",
+     "the place of the popliteal vein beside the artery"
+    ]
+   },
+   "lead": "The block of tissue under the probe, enlarged. Drag the block to turn it; select it first to zoom."
+  }
+ ],
+ "source_ids": {
+  "PAGE": "this page's own text",
+  "Barner2020": "Barner et al. Clin Anat 2020. doi:10.1002/ca.23535 (where the superior genicular arteries leave the popliteal artery, measured above the joint line)",
+  "vanderWoude2016": "van der Woude et al. J Exp Orthop 2016. doi:10.1186/s40634-016-0042-8 (the superior genicular arteries run along the upper ridge of each femoral condyle; the level at which they leave the popliteal artery varies)",
+  "R5": "Tran J, et al. Reg Anesth Pain Med 2019 (page reference 5). doi:10.1136/rapm-2018-100355",
+  "R9": "Niesen AD, et al. J Ultrasound Med 2019 (page reference 9). doi:10.1002/jum.14761",
+  "R10": "Kampitak W, et al. Korean J Anesthesiol 2019 (page reference 10). doi:10.4097/kja.19060",
+  "Fisse2021": "Fisse AL, et al. Eur J Neurol 2021. doi:10.1111/ene.14850 (cross-sectional areas of the tibial and common fibular nerves at the popliteal fossa)",
+  "Trigaux1991": "Trigaux JP, et al. AJR Am J Roentgenol 1991. doi:10.2214/ajr.157.6.1950877 (the popliteal artery and vein in a common sheath)",
+  "CA": "3D anatomy atlas (Elsevier)",
+  "MODEL": "Z-Anatomy model (CC BY-SA 4.0, on BodyParts3D) structure names, for real structures in the block that the page does not name"
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: the site atlas skin (BodyParts3D-derived)."
+}

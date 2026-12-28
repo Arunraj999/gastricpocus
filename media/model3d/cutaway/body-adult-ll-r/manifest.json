@@ -1,0 +1,68 @@
+{
+ "about": "Adult body surface for the patient picture of the tissue block ll-cut-01-ipack. The site atlas skin (media/model3d/skin2_pos.wasm, skin2_idx.wasm: BodyParts3D-derived adult body surface), cropped to the pelvis and both lower limbs. No vertex moved. Illustrative body: no measurement, no anatomy claim. Draft awaiting review.",
+ "generated": "2026-12-25",
+ "written_by": "make_body_ll.py (private runner of ll-cut-01-ipack)",
+ "format": {
+  "note": "Raw little-endian arrays without headers, the layout of media/model3d/child (read by assets/cutaway3d.js loadStill). The .wasm extension follows the site convention for raw binaries; these are not WebAssembly.",
+  "positions": "body_pos.wasm: Float32, 3 per vertex, mm, site frame (+x patient left, +y posterior, +z superior)",
+  "normals": "body_nrm.wasm: Int16 normalised (value / 32767), 3 per vertex; area-weighted vertex normals",
+  "indices": "body_idx.wasm: Uint32, 3 per triangle",
+  "part": "body_part.wasm: Uint8 per vertex, index into parts"
+ },
+ "parts": [
+  "body"
+ ],
+ "part_rule": "one part: the pelvis and both lower limbs (no head in this crop)",
+ "crop": {
+  "rule": "vertices at or below z 1060 mm that are joined to the lower limbs (the hands and forearms, which hang beside the thighs in the source position, are left out); a triangle is kept when all three vertices are kept",
+  "vertices": 103899,
+  "triangles": 207526,
+  "source_vertices": 190002,
+  "source_triangles": 380000,
+  "note": "the crop leaves an open edge at the waist; it lies outside the frame of the picture"
+ },
+ "bbox": [
+  [
+   -177.8,
+   -240.3,
+   -14.5
+  ],
+  [
+   175.0,
+   46.5,
+   1060.0
+  ]
+ ],
+ "files": {
+  "positions": "body_pos.wasm",
+  "normals": "body_nrm.wasm",
+  "indices": "body_idx.wasm",
+  "part": "body_part.wasm"
+ },
+ "sha256": {
+  "body_pos.wasm": "8e8778093af75a7272737d28846ca543c1f2d00ad884bef5883d9126efe4f242",
+  "body_nrm.wasm": "d0f0a6eaf52f4767c73d47f2f559e54191e687edb0b6e991e3c0ede05845781d",
+  "body_idx.wasm": "0cb5a7757914317723c537ede303dbd9e96054428e5c8534f6498bcf31dff585",
+  "body_part.wasm": "4c5dbfd682f9fdaa9c0b5528764c486ae3d0d03e8c7737109135760493f31655"
+ },
+ "bytes": {
+  "body_pos.wasm": 1246788,
+  "body_nrm.wasm": 623394,
+  "body_idx.wasm": 2490312,
+  "body_part.wasm": 103899
+ },
+ "source": {
+  "files": [
+   "media/model3d/skin2_pos.wasm",
+   "media/model3d/skin2_idx.wasm"
+  ],
+  "sha256": {
+   "skin2_pos.wasm": "d5c6c647a9223b06f947224b9d8c011b6a365c30bdcc25e1dcd2ae82a39cfbe8",
+   "skin2_idx.wasm": "3d980eeaa000ccf12b3b61412ec8408ee8936ccdbdd7a92c64ea5af1f721dba2"
+  },
+  "licence": "as the site atlas skin (BodyParts3D-derived body surface, CC BY-SA 2.1 JP; this derivative CC BY-SA 4.0)",
+  "attribution": "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan"
+ },
+ "pose": "anatomical position as in the source surface (knees straight); the camera of the picture is set behind the patient so that the body reads as lying on the left side with the right leg uppermost. The surface cannot be posed: the knee is not bent.",
+ "statement": "Software output for review. Adult body surface; not a patient, not a measurement. Not anatomically or clinically validated."
+}
