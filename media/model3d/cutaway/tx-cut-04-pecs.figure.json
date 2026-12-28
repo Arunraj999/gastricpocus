@@ -533,7 +533,6 @@
      "Lateral thoracic artery (constructed)",
      "Lateral thoracic vein (constructed)",
      "Serratus anterior",
-     "Built-up part of serratus anterior (constructed)",
      "Fourth rib",
      "Third rib",
      "Pleura and lung",
@@ -565,7 +564,8 @@
      "Intercostal neurovascular plane (constructed)",
      "Innermost intercostal muscle (constructed)",
      "Endothoracic fascia (constructed)",
-     "Fifth rib"
+     "Fifth rib",
+     "Built-up part of serratus anterior (constructed)"
     ],
     "anchors": {
      "Pectoralis major": [
@@ -574,14 +574,18 @@
       -18.91
      ],
      "Interpectoral plane": [
-      10.0,
-      0.0,
-      -31.36
+      [
+       28.0,
+       0.0,
+       -36.65
+      ]
      ],
      "Pectoserratus plane": [
-      2.0,
-      0.0,
-      -42.36
+      [
+       -7.0,
+       0.0,
+       -41.1
+      ]
      ],
      "Fat deep to pectoralis major (constructed)": [
       -24.0,
@@ -602,9 +606,74 @@
       35.88,
       0.0,
       -13.18
+     ],
+     "Lateral thoracic artery (constructed)": [
+      [
+       -22.5,
+       0.0,
+       -42.7
+      ]
+     ],
+     "Lateral thoracic vein (constructed)": [
+      [
+       -26.05,
+       0.0,
+       -44.75
+      ]
+     ],
+     "Serratus anterior": [
+      [
+       -12.2,
+       0.0,
+       -43.8
+      ]
      ]
     },
-    "deposit_anchors": {}
+    "deposit_anchors": {
+     "Second deposit: interpectoral plane": [
+      [
+       -4,
+       0,
+       -29.9
+      ]
+     ],
+     "First deposit: pectoserratus plane": [
+      [
+       -14,
+       0,
+       -42.4
+      ]
+     ]
+    },
+    "keep_clear": [
+     "Thoraco-acromial artery, pectoral branch (constructed)",
+     "Lateral thoracic artery (constructed)",
+     "Lateral thoracic vein (constructed)"
+    ],
+    "clear_marks": {
+     "dot": 3.0,
+     "seen": true,
+     "needle": 1.5
+    },
+    "fit_hub": true,
+    "fit_rows": true,
+    "fit_shaft": true,
+    "leave_out": [
+     "Skin",
+     "Subcutaneous fat",
+     "Gland lobules (constructed)",
+     "Fat of the breast (constructed)",
+     "Retromammary fat (constructed)",
+     "Fat deep to pectoralis major (constructed)"
+    ],
+    "deposit_ring": 5,
+    "under_still": 2000,
+    "sides": {
+     "Thoraco-acromial artery, pectoral branch (constructed)": "r",
+     "Second deposit: interpectoral plane": "l",
+     "Lateral thoracic artery (constructed)": "lb",
+     "Lateral thoracic vein (constructed)": "lb"
+    }
    },
    "tour": [
     {
