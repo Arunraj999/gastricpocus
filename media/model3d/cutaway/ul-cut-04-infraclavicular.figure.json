@@ -445,6 +445,7 @@
      "Posterior cord (constructed)",
      "Medial cord (constructed)",
      "Clavicle",
+     "Rib of the chest wall",
      "First stop: beside the lateral cord",
      "Second stop: behind the artery",
      "First deposit: beside the lateral cord",
@@ -465,7 +466,6 @@
      "Loose tissue round pectoralis minor (drawn)",
      "Subparaneural space (constructed)",
      "Serratus anterior",
-     "Rib of the chest wall",
      "Pleura",
      "Fat beneath the vessels (drawn)",
      "Deep tissue of the chest wall (drawn)"
@@ -475,15 +475,130 @@
       -10.0,
       -0.3,
       -23.8
+     ],
+     "Thoraco-acromial artery, pectoral branch (constructed)": [
+      [
+       -17.92,
+       0.3,
+       -12.0
+      ]
+     ],
+     "Axillary artery": [
+      [
+       6,
+       0.3,
+       -27.2
+      ]
+     ],
+     "Lateral cord (constructed)": [
+      [
+       -3.8,
+       0.3,
+       -26.9
+      ]
+     ],
+     "Posterior cord (constructed)": [
+      [
+       -0.45,
+       0.3,
+       -30.3
+      ]
+     ],
+     "Medial cord (constructed)": [
+      [
+       11.3,
+       0.3,
+       -26.9
+      ]
+     ],
+     "Clavicle": [
+      [
+       -38,
+       0.3,
+       -8
+      ]
+     ],
+     "Rib of the chest wall": [
+      [
+       37,
+       0.3,
+       -43
+      ]
+     ],
+     "Paraneural sheath (constructed)": [
+      [
+       9,
+       0,
+       -25.02
+      ]
+     ],
+     "Fascia beneath pectoralis minor (constructed)": [
+      [
+       39,
+       0,
+       -29.17
+      ]
      ]
     },
     "deposit_anchors": {
      "Second deposit: behind the artery": [
-      5.5,
-      -0.3,
-      -30.5
+      [
+       9.8,
+       0.3,
+       -29.4
+      ]
+     ],
+     "First deposit: beside the lateral cord": [
+      [
+       -0.85,
+       0.3,
+       -27.35
+      ]
      ]
-    }
+    },
+    "keep_clear": [
+     "Lateral cord (constructed)",
+     "Posterior cord (constructed)",
+     "Medial cord (constructed)",
+     "Axillary artery",
+     "Axillary vein",
+     "Thoraco-acromial artery, pectoral branch (constructed)",
+     "Clavicle"
+    ],
+    "clear_marks": {
+     "dot": 3.4,
+     "seen": true,
+     "needle": 1.5,
+     "lift": {
+      "Axillary vein": 1.5,
+      "Axillary artery": 1.5
+     }
+    },
+    "fit_hub": true,
+    "leave_out": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Fat of the axilla",
+     "Paraneural sheath (constructed)",
+     "Fascia beneath pectoralis minor (constructed)"
+    ],
+    "sides": {
+     "Rib of the chest wall": "rb",
+     "Thoraco-acromial artery, pectoral branch (constructed)": "lb",
+     "Second deposit: behind the artery": "rb",
+     "Lateral cord (constructed)": "lb"
+    },
+    "fit_rows": true,
+    "fixed_only": [
+     "Axillary artery",
+     "Posterior cord (constructed)",
+     "Lateral cord (constructed)",
+     "Medial cord (constructed)",
+     "Fascia beneath pectoralis minor (constructed)"
+    ],
+    "deposit_ring": 5,
+    "under_still": 2000,
+    "still_right": true
    },
    "tour": [
     {
