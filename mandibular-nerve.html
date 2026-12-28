@@ -245,7 +245,6 @@
 <li><b>End point.</b> The trunk just behind the posterior border of the plate,<a class="cite" href="#ref-11">11</a> or, in several clinical techniques, the pterygomandibular space beside the maxillary artery.<a class="cite" href="#ref-13">13</a><a class="cite" href="#ref-15">15</a></li>
 <li><b>Spread.</b> In cadavers, dye at the plate stained the nerve and its branches;<a class="cite" href="#ref-11">11</a> dye in the pterygomandibular space stayed below the trunk.<a class="cite" href="#ref-17">17</a> In one clinical series the masseter and temporalis twitches stopped on injection.<a class="cite" href="#ref-10">10</a></li>
 </ul>
-<div class="block-player" data-block="mand_cs"></div>
 <p class="note">The stimulator thresholds quoted below come from brachial plexus studies.</p>
 <div class="grid g2">
 <div class="fact"><span class="chip obs">Observational</span><h3>Injection pressure</h3><p>We found no pressure study for the mandibular nerve. At the interscalene roots, opening injection pressure reached 15 psi or more in 35 of 36 injections with the needle touching a root, and stayed below 15 psi with the tip 1 mm away in all but two injections. This is indirect evidence for the mandibular nerve.<a class="cite" href="#ref-47">47</a></p><p>In our institution we teach an opening injection pressure under 15 psi as the threshold.</p></div>
@@ -490,13 +489,5 @@
 <script src="assets/content.js?v=105"></script>
 <script src="assets/usim.js"></script>
 <script src="assets/site.js?v=114"></script>
-<script src="assets/bp/mandibular.js?v=191"></script>
-<script src="assets/blockplayer.js?v=137"></script>
-<script>/* The drawing in this player is an anatomical section: it opens on the anatomy view, without scanner tools. */
-(function () { var HIDE = ['.bp-bar [data-v="0"]', '.bp-bar [data-v="50"]', ".bp-bar .bp-wipe", '[data-x="motion"]', '[data-x="doppler"]', ".bp-prs", '[data-x="lens"]'];
-  function fix(el) { var a = el.querySelector('.bp-bar [data-v="100"]'); if (!a || a.getAttribute("data-only")) return; a.setAttribute("data-only", "1"); a.click(); HIDE.forEach(function (q) { [].forEach.call(el.querySelectorAll(q), function (x) { x.hidden = true; x.style.display = "none"; }); }); }
-  function watch(el) { fix(el); new MutationObserver(function () { fix(el); }).observe(el, { childList: true }); }
-  function all() { [].forEach.call(document.querySelectorAll(".block-player"), function (el) { if (!el.__noscan) { el.__noscan = 1; watch(el); } }); }
-  all(); document.addEventListener("DOMContentLoaded", all); window.addEventListener("load", all); })();</script>
 </body>
 </html>
