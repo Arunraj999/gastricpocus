@@ -297,12 +297,17 @@ window.NORA = {
     { name: "Paravertebral block in children", region: "paed", page: "paediatric-paravertebral.html", also: "PVB thoracic paravertebral children" },
     { name: "Abdominal wall blocks in children", region: "paed", page: "paediatric-abdominal-wall.html", also: "TAP rectus sheath ilioinguinal iliohypogastric quadratus lumborum QL children" },
     { name: "Penile block in children", region: "paed", page: "paediatric-penile.html", also: "dorsal penile nerve circumcision hypospadias subpubic children" },
+    { name: "Supraclavicular, infraclavicular and costoclavicular blocks in children", region: "paed", page: "paediatric-clavicular.html", also: "brachial plexus elbow humerus forearm hand fracture catheter supraclavicular infraclavicular costoclavicular children infant" },
+    { name: "Axillary brachial plexus block in children", region: "paed", page: "paediatric-axillary.html", also: "axillary forearm hand fracture musculocutaneous median ulnar radial Plan A children infant" },
+    { name: "Femoral nerve block in children", region: "paed", page: "paediatric-femoral.html", also: "femur fracture knee arthroscopy cruciate ligament quadriceps Plan A children infant" },
+    { name: "Popliteal sciatic block in children", region: "paed", page: "paediatric-popliteal-sciatic.html", also: "club foot ankle foot surgery tibial common peroneal fibular saphenous Plan A children infant" },
     { name: "Fascia iliaca block in children", region: "paed", page: "paediatric-fascia-iliaca.html", also: "femur fracture femoral nerve suprainguinal infrainguinal children" },
+    { name: "Regional anaesthesia in pregnancy: introduction", region: "obs", page: "pregnancy-ra.html", also: "pregnant obstetric physiology placental transfer labour caesarean choice of block" },
     { name: "Labour epidural analgesia", region: "obs", page: "pregnancy-labour-epidural.html", also: "labour epidural CSE DPE dural puncture epidural PIEB obstetric pregnancy" },
     { name: "Spinal anaesthesia for caesarean delivery", region: "obs", page: "pregnancy-spinal-caesarean.html", also: "caesarean section spinal phenylephrine hypotension obstetric pregnancy" },
     { name: "Epidural and combined spinal-epidural anaesthesia for caesarean delivery", region: "obs", page: "pregnancy-epidural-caesarean.html", also: "epidural top-up extension conversion caesarean CSE obstetric pregnancy" },
     { name: "Analgesia after caesarean delivery: truncal blocks and wound infiltration", region: "obs", page: "pregnancy-post-caesarean-blocks.html", also: "TAP quadratus lumborum ESP wound infiltration intrathecal morphine caesarean obstetric" },
     { name: "Accidental dural puncture and epidural blood patch", region: "obs", page: "pregnancy-dural-puncture.html", also: "PDPH post-dural puncture headache blood patch obstetric pregnancy" },
-    { name: "Nerve blocks during pregnancy for non-obstetric surgery", region: "obs", page: "", also: "pregnant non-obstetric surgery fracture breastfeeding local anaesthetic" }
+    { name: "Nerve blocks during pregnancy for non-obstetric surgery", region: "obs", page: "pregnancy-non-obstetric.html", also: "pregnant non-obstetric surgery fracture breastfeeding local anaesthetic" }
   ]
 };
