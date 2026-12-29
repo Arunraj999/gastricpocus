@@ -18,7 +18,9 @@
 
   (window.NORA_BP = window.NORA_BP || {})["supraclavicular"] = {
     refs: { stim: 24, sens: 25, press: 26, cons: 3, where: 3, "var": 34, dog: 46, last: 47 },
+    zoneNote: { omo: ["", "Too far lateral: withdraw a little and pass over this muscle. "], asm: ["warn", "Too medial: you have crossed the artery. Withdraw. "] },
     set: {
+      omo: { d: "M580 114C592 106 618 105 640 110V122C618 122 592 121 580 114Z", lx: 616, ly: 117, x: "A thin strap muscle. Over the first rib it lies lateral to the nerves; nearer the head it crosses in front of them. Ansa cervicalis (C1 to C3)." },
       lt: { x: "The deepest part of the cluster, nearest the artery and the rib. It carries the ulnar side of the hand and is the part most often missed." + C(14) +
         " In one trial the first half of the dose went to the corner pocket once the ring and little fingers flexed, or the thumb adducted, at 0.4 mA.", c: 48 }
     },

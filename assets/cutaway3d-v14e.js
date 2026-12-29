@@ -1716,6 +1716,8 @@ function buildLabels(C) {
      labels.fit_hub true: on a narrow screen the whole hub of every needle at its stop is fitted into the picture; { "<needle id>": t } also fits that needle when only the share t of its way is done */
   if (L.sides) for (const lab of labs) for (const k of Object.keys(L.sides)) if (same(lab.text, k)) lab.want = String(L.sides[k]);
   if (L.own_step) for (const lab of labs) for (const k of Object.keys(L.own_step)) if (same(lab.text, k)) lab.ownViews = L.own_step[k];
+  if (L.off_step) for (const lab of labs) for (const k of Object.keys(L.off_step)) if (same(lab.text, k)) lab.offStep = L.off_step[k];
+  if (L.off_step_narrow) for (const lab of labs) for (const k of Object.keys(L.off_step_narrow)) if (same(lab.text, k)) lab.offNarrow = L.off_step_narrow[k];
   C.el.classList.toggle('cw3d-clear', !!L.clear_marks); C.clearMarks = L.clear_marks ? Object.assign({}, L.clear_marks === true ? {} : L.clear_marks) : null; C.el.classList.toggle('cw3d-stillR', !!L.clear_marks && !!L.still_right);
   C.needleMoving = L.needle_moving || ''; C.fitHub = L.fit_hub || null; C.fitRows = !!L.fit_rows; C.fitShaft = !!L.fit_shaft; C.fixedOnly = L.fixed_only || null;
   C.leaveOut = L.leave_out && L.leave_out.length ? L.leave_out.map(k => labs.find(lab => same(lab.text, k))).filter(Boolean) : null;
@@ -1884,9 +1886,11 @@ function untangle(C, sides, cols, lay, byAnchor, nd, prb, keep) {
   if (keep) { tangle(); C.hard = hard; }
   C.tangle[1] = cur; return cur;
 }
+/* labels.off_step { "<label words>": ["<layer words>"] }: such a label is left out in the guide steps that add one of these layers, or whose text begins with these words ("=words": is exactly these words; "<words": only on a stage under 340 px; "free": outside the guide); off_step_narrow is the same on phone widths only */
 /* labels.own_step { "<label words>": [views] }: such a label is shown in the guide step that adds its structure, and outside the guide in the views named */
 function ownStep(C, lab) { const st = C.S.tour >= 0 && C.tour ? C.tour.steps[C.S.tour].st : null; return !!(st && st.words && (same(st.words, lab.text) || String(st.words).split(/,\s*/).some(w => same(w, lab.text)))); }
 function labelVisible(C, lab) {
+  const off = (lab.offStep || []).concat(C.narrow && lab.offNarrow || []).filter(w => w[0] !== '<' || C.W < 340).map(w => w.replace(/^</, '')); if (off.includes('free') && C.S.tour < 0) return false; if (off.length && C.S.tour >= 0 && C.tour) { const adds = String(C.tour.steps[C.S.tour].adds).toLowerCase(); if (off.some(w => w[0] === '=' ? adds === w.slice(1).toLowerCase() : ownStep(C, { text: w }) || adds.startsWith(w.toLowerCase()))) return false; }
   if (lab.ownViews && !(C.S.tour >= 0 ? ownStep(C, lab) : lab.ownViews.includes(C.S.view))) return false;
   if (lab.kind === 'needle') return lab.needle.obj.visible;
   if (lab.kind === 'contrast') return !!(C.contrast && C.contrast.obj.visible);
@@ -2156,7 +2160,9 @@ function buildTour(C) {
     else if (/^whole block/i.test(a)) { layers = all.slice(); probe = true; if (N0) nt = 1; g = 1; ex.free = true; }
     else { let ids = matchLayers(C, a); if (!ids.size) for (const tok of a.split(/\s+and\s+|,\s*/)) for (const id of matchLayers(C, tok.replace(/^the\s+/i, ''))) ids.add(id); for (const id of ids) if (!layers.includes(id)) layers.push(id); ex.light = [...ids]; ex.words = a;
       if (!ids.size) C.tourWarnings.push('step ' + (steps.length + 1) + ' names nothing in the block: "' + a + '"'); }
-    steps.push({ adds: a, caption: t.caption || '', cite: t.cite || [], st: Object.assign({ layers: layers.slice(), probe, nt, g, ni }, ex) });
+    /* "without": a layer that an earlier step brought in and this step alone leaves out, so that what lies behind it can be seen */
+    const out = t.without ? matchLayers(C, String(t.without)) : new Set(); if (t.without && !out.size) C.tourWarnings.push('step ' + (steps.length + 1) + ' leaves out nothing in the block: "' + t.without + '"');
+    steps.push({ adds: a, caption: t.caption || '', cite: t.cite || [], st: Object.assign({ layers: layers.filter(id => !out.has(id)), probe, nt, g, ni }, ex) });
   }
   /* a part no step names comes in with the layer it lies in (its cut group), a ligament with the bone, anything else with the deepest layer */
   /* a layer that gathers parts of several depths (the loose sheets of the source) never comes in whole: each part waits for its own depth */
@@ -2462,7 +2468,7 @@ async function start(C) {
   measure(C);
   if (!initGL(C)) {   /* no WebGL2: the poster of the default view, with the same words */
     C.needles = []; C.paths = []; C.layers = []; C.skipped = []; C.depLayer = { recs: [] }; C.layerById = new Map(); buildFurniture(C); d.load.hidden = true; d.still.hidden = true; d.views.hidden = d.lay.hidden = d.ndl.hidden = true;
-    const im = document.createElement('img'); im.className = 'cw3d-poster'; im.alt = clean(man.name) + ': picture of the default view.'; im.src = new URL(o.block + '.jpg?v=194', POSTERS).href; d.stage.appendChild(im); C.fallback = true; return getState(C);
+    const im = document.createElement('img'); im.className = 'cw3d-poster'; im.alt = clean(man.name) + ': picture of the default view.'; im.src = new URL(o.block + '.jpg?v=198', POSTERS).href; d.stage.appendChild(im); C.fallback = true; return getState(C);
   }
   measure(C); C.G.shared.uAtlas.value = C.blank = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); C.blank.needsUpdate = true;
   fitTissue(C); buildBlock(C);

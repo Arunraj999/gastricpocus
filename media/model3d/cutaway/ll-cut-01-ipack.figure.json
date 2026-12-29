@@ -482,7 +482,7 @@
     "fit_hub": true,
     "fit_rows": true,
     "sides": {
-     "Tibial nerve (constructed)": "lrt",
+     "Tibial nerve (constructed)": "lrb",
      "Common fibular nerve (constructed)": "lrt",
      "Popliteal artery": "lrt",
      "Popliteal vein (constructed)": "lt",
@@ -500,6 +500,11 @@
      ],
      "Skin": [
       "side"
+     ]
+    },
+    "off_step_narrow": {
+     "Common fibular nerve (constructed)": [
+      "<Nerves"
      ]
     }
    },
