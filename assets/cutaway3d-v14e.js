@@ -775,6 +775,9 @@ vCn=aCn;
 #endif
 #ifdef CW_DEP
 { float cwf=cwFront(uGrow,length((position.xy-uDepC.xy)*uDepC.zw)); transformed.z=aRest+(position.z-aRest)*cwf; vThick=abs(position.z-aRest)*cwf; vFull=cwf; }
+#ifdef CW_PART
+transformed.z+=aPart.x*cwFront(uPartAmt.x,aPartDn.x)+aPart.y*cwFront(uPartAmt.y,aPartDn.y)+aPart.z*cwFront(uPartAmt.z,aPartDn.z);
+#endif
 #endif
 ` + VS_IND_POS;
 /* the blended strip (section 1c): these lines are added to a material only when the block asks for it */
@@ -1233,8 +1236,8 @@ function materialsFor(R, G, L) {
     case 'lung': { const out = T('LUNGOUT', { c: ['#D9A39C', '#CF948E'], coat: 0.5, coatRough: 0.2 }), cut = T('LUNGCUT', { c: ['#D89F99', '#C4827E', '#EAD3CF'], defs: { CW_FACE: 1 } }); return [out, cut, out]; }
     case 'cord': { const out = T('CORDOUT', { c: ['#EFE2B6'] }), cut = T('CORDCUT', { c: ['#F3EBD0', '#C9B3A2', '#8F6F5E'], defs: { CW_CORD: 1 } }); return [out, cut, out]; }
     case 'deposit': { const c = ['#3588D4', '#63ADE8', '#C3E4FA'], u2 = Object.assign({ uGrow: R.uGrow, uDepC: R.uDepC }, uni);
-      const body = tissue('DEP', G, L, { c, seed: rec.id, uni: u2, shown: sh, transparent: true, side: THREE.DoubleSide, defs: Object.assign({ CW_DEP: 1, CW_NOBEVEL: 1 }, rec.even === 'early' ? { CW_EVEN: 1, CW_EVEN_EARLY: 1 } : rec.even ? { CW_EVEN: 1 } : null) });
-      const cut = tissue('DEP', G, L, { c, seed: rec.id, uni: u2, shown: sh, transparent: true, defs: Object.assign({ CW_DEP: 1, CW_CUTFACE: 1, CW_NOBEVEL: 1 }, rec.even === 'early' ? { CW_EVEN: 1, CW_EVEN_EARLY: 1 } : rec.even ? { CW_EVEN: 1 } : null) }); return [body, cut, body]; }   /* deposit.even: a pool in a closed compartment is shown in one even colour once it has filled; 'early': from the start of the spread */
+      const body = tissue('DEP', G, L, { c, seed: rec.id, uni: u2, shown: sh, transparent: true, side: THREE.DoubleSide, defs: Object.assign({ CW_DEP: 1, CW_NOBEVEL: 1 }, rec.even === 'early' ? { CW_EVEN: 1, CW_EVEN_EARLY: 1 } : rec.even ? { CW_EVEN: 1 } : null, rec.lifted_by_later === true ? { CW_PART: 1 } : null) });
+      const cut = tissue('DEP', G, L, { c, seed: rec.id, uni: u2, shown: sh, transparent: true, defs: Object.assign({ CW_DEP: 1, CW_CUTFACE: 1, CW_NOBEVEL: 1 }, rec.even === 'early' ? { CW_EVEN: 1, CW_EVEN_EARLY: 1 } : rec.even ? { CW_EVEN: 1 } : null, rec.lifted_by_later === true ? { CW_PART: 1 } : null) }); return [body, cut, body]; }   /* deposit.even: a pool in a closed compartment is shown in one even colour once it has filled; 'early': from the start of the spread */
     default: { const m = T('SHEET', { c: [rec.colour || '#E2DAC6', '#D4CAB2'], side: THREE.DoubleSide, defs: { CW_NOBEVEL: 1 } }); return [m, m, m]; }
   }
 }
@@ -1291,9 +1294,10 @@ function buildBlock(C) {
     g.setAttribute('aExt', new THREE.BufferAttribute(ext, 4)); if (lay) g.setAttribute('aLay', new THREE.BufferAttribute(lay, 2));
     R.fa = fa;
     if (R.T === 'muscle' && m.pi) { g.setAttribute('aPi', new THREE.BufferAttribute(m.pi, 3)); g.setAttribute('aTen', new THREE.BufferAttribute(m.ten, 1, true)); g.setAttribute('aLc', new THREE.BufferAttribute(m.lc, 1, true)); g.setAttribute('aFib', new THREE.BufferAttribute(m.fib, 3, true)); }
-    if (R.soft && deps.length) {
+    const own = R.T === 'deposit' && rec.lifted_by_later === true ? deps.indexOf(rec) : -1;   /* deposit.lifted_by_later: a pool moves with the tissue round it when a later deposit opens its own pocket */
+    if ((R.soft || own >= 0) && deps.length) {
       const pa = new Float32Array(n * 3), dn = new Float32Array(n * 3).fill(9); let any = false;
-      deps.slice(0, 3).forEach((d, k) => { const F = C.fields[k]; if (!F) return; const cu = d.centre_uv[0], cv = d.centre_uv[1];
+      deps.slice(0, 3).forEach((d, k) => { const F = C.fields[k]; if (!F || (own >= 0 && k <= own)) return; const cu = d.centre_uv[0], cv = d.centre_uv[1];
         for (let v = 0; v < n; v++) { const u = pos[v * 3], vv = pos[v * 3 + 1], s = partShift(F, d, u, vv, pos[v * 3 + 2]); if (s) { pa[v * 3 + k] = s; any = true; } dn[v * 3 + k] = Math.hypot((u - cu) / d.radius_u, (vv - cv) / d.radius_v); } });
       g.setAttribute('aPart', new THREE.BufferAttribute(pa, 3)); g.setAttribute('aPartDn', new THREE.BufferAttribute(dn, 3)); R.parts = any;
     }
@@ -1696,7 +1700,7 @@ function buildLabels(C) {
       const pth = C.paths.filter(q => same(text, q.p.name) || norm(q.p.name).startsWith(norm(text)));
       if (rs.length) { lab.kind = 'rec'; lab.recs = rs; rs.forEach(R => lab.layers.add(R.L.id)); }
       else if (pth.length) { lab.kind = 'path'; lab.paths = pth; lab.layers.add('path:' + pth[0].kind); }
-      if (anc) { lab.fixed = { p: V3(anc.p), n: null }; if (C.fit && C.fit.disp) lab.fixed.p.z += C.fit.disp(...anc.p); if (!lab.kind) { lab.kind = 'anchor'; const near = recs.filter(R => R.list === 'zones' && R.rec.show === 'label' && same(text, R.rec.label)); (near.length ? near : recs.filter(R => R.list === 'zones' && R.gid === (C.layers.find(l => l.recs.some(r => r.T === 'serosa')) || {}).id)).forEach(R => lab.layers.add(R.L.id)); } }
+      if (anc) { lab.fixed = { p: V3(anc.p), n: null }; if (C.fit && C.fit.disp) lab.fixed.p.z += C.fit.disp(...anc.p); if (anc.more && anc.more.length) lab.fixedMore = anc.more.map(q => { const w = V3(q); if (C.fit && C.fit.disp) w.z += C.fit.disp(...q); return w; }); if (!lab.kind) { lab.kind = 'anchor'; const near = recs.filter(R => R.list === 'zones' && R.rec.show === 'label' && same(text, R.rec.label)); (near.length ? near : recs.filter(R => R.list === 'zones' && R.gid === (C.layers.find(l => l.recs.some(r => r.T === 'serosa')) || {}).id)).forEach(R => lab.layers.add(R.L.id)); } }
     }
     if (!lab.kind) { C.unplaced.push(text); continue; }
     const b = document.createElement('button'); b.type = 'button'; b.className = 'cw3d-lab'; b.textContent = text; b.hidden = true; C.dom.labs.appendChild(b); lab.el = b;
