@@ -317,9 +317,9 @@
   var DUF = { short: "Dufour 2010", cite: "Dufour E, Cymerman A, Nourry G, et al. An ultrasonographic assessment of nerve stimulation-guided median nerve block at the elbow: a local anesthetic spread, nerve size, and clinical efficacy study. Anesth Analg 2010; 111: 561-7.", url: "https://doi.org/10.1213/ANE.0b013e3181e3a06f" };
   var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. No threshold study exists at this nerve; the 0.2 mA warning was measured at the trunks (ref 37).";
   function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: THR, responses: responses, sources: sources }; }
-  var START = "In 100 stimulator-guided median nerve blocks at the elbow, a twitch at 0.5 mA or less (2 Hz, 0.1 ms) was the end point (Dufour 2010). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 37). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz. No twitch does not prove distance (ref 38).";
+  var START = "In 100 stimulator-guided median nerve blocks at the elbow, a twitch at 0.5 mA or less (2 Hz, 0.1 ms) was the end point (Dufour 2010). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 37). The virtual stimulator starts at 1.0 mA, 0.1 ms, 2 Hz, and is turned down to 0.5 mA. No twitch does not prove distance (ref 38).";
   P.ulnar_arm.stim = {
-    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
     note: "Above the elbow every forearm branch is still inside the nerve, so the wrist flexors answer as well as the hand. " + START,
     sources: ["ref:37", "ref:38", DUF, SEHMBI, NEAL],
     un: rec([
@@ -329,7 +329,7 @@
     ], [SEHMBI, NEAL, ROOTS])
   };
   P.ulnar_forearm.stim = {
-    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
     note: "At the mid-forearm the branches to flexor carpi ulnaris and flexor digitorum profundus have usually left, so the twitch comes from the hand muscles. " + START,
     sources: ["ref:37", "ref:38", DUF, SEHMBI, NEAL],
     un: rec([
@@ -344,8 +344,8 @@
     ], [NEAL, SEHMBI, ROOTS])
   };
   P.ulnar_wrist.stim = {
-    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
-    note: "Wrist blocks placed with a stimulator succeeded as often as with ultrasound, 93% each (ref 19), but the trial's abstract says only that 'sensory-motor nerve stimulation' was used and does not name the twitch accepted or the current. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz, a teaching choice. " + START,
+    start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "Wrist blocks placed with a stimulator succeeded as often as with ultrasound, 93% each (ref 19), but the trial's abstract says only that 'sensory-motor nerve stimulation' was used and does not name the twitch accepted or the current. The virtual stimulator starts at 1.0 mA, 0.1 ms, 2 Hz, and is turned down to 0.5 mA, a teaching choice. " + START,
     sources: ["ref:19", "ref:37", "ref:38", NEAL, SEHMBI],
     un: rec([
       { movement: "The fingers spread and the thumb draws in", muscles: "the interossei, abductor digiti minimi, adductor pollicis", nerve: "ulnar nerve (deep branch)", roots: "C8, T1", acceptable: true, move: "fingerabd", sketch: "generic",

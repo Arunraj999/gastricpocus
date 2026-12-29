@@ -102,14 +102,14 @@
       note: "Beyond the suprascapular notch the nerve divides into a medial branch to supraspinatus and a lateral trunk to infraspinatus: a response from infraspinatus alone means the tip is lateral or distal." }
   ], [CHEC, "ref:39", NEAL, ROOTS]);
   P.suprascapular.stim = {
-    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
-    note: "No accepted figure for this nerve. The landmark and stimulator techniques came first, most by the posterior route (ref 2; refs 40 and 41 are landmark techniques); one study placed the needle by ultrasound and then raised the current until the muscles twitched (ref 39). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz, a teaching choice. No threshold study exists at this nerve: the 0.2 mA warning was measured at the trunks (ref 24), and no twitch does not prove distance (ref 25).",
+    start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "No accepted figure for this nerve. The landmark and stimulator techniques came first, most by the posterior route (ref 2; refs 40 and 41 are landmark techniques); one study placed the needle by ultrasound and then raised the current until the muscles twitched (ref 39). The virtual stimulator starts at 1.0 mA, 0.1 ms, 2 Hz, and is turned down to 0.5 mA, a teaching choice. No threshold study exists at this nerve: the 0.2 mA warning was measured at the trunks (ref 24), and no twitch does not prove distance (ref 25).",
     sources: ["ref:39", "ref:2", "ref:40", "ref:41", "ref:24", "ref:25", CHEC, NEAL],
     ssn: SSN
   };
   P.suprascapularant.stim = {
-    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
-    note: "Anterior approach, under omohyoid. None of this page's sources gives a stimulating current for this approach; the responses below are the nerve's own (Checcucci 2008, ref 39) and the standard supply of the neighbouring structures. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz. The brachial plexus lies beside the nerve here: a clinical volume can be expected to reach part of it. A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 24).",
+    start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "Anterior approach, under omohyoid. None of this page's sources gives a stimulating current for this approach; the responses below are the nerve's own (Checcucci 2008, ref 39) and the standard supply of the neighbouring structures. The virtual stimulator starts at 1.0 mA, 0.1 ms, 2 Hz, and is turned down to 0.5 mA. The brachial plexus lies beside the nerve here: a clinical volume can be expected to reach part of it. A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 24).",
     sources: ["ref:39", "ref:24", "ref:25", CHEC, NEAL],
     ssn: SSN,
     st: rec([

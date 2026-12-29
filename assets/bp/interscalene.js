@@ -21,8 +21,8 @@ var KLEIN = { short: "Klein 2009", cite: "Klein SM, Pham Dang C, Horlocker TT, B
   BP.interscalene = {
     stim: {
       /* block-level record */
-      start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
-      note: "Start current: sources differ. 1 to 1.5 mA (Khurana 2020); 0.5 mA throughout in the stimulator arm of the trial the page cites (ref 7). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz; Play the block starts its search at 1.0 mA and comes down. Accept a twitch that is still present at 0.5 mA or less (ref 7). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 22). No twitch does not prove distance (ref 23). With the needle placed by ultrasound, success was the same above and below 0.5 mA (Sinha 2007).",
+      start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
+      note: "Start current: sources differ. 1 to 1.5 mA (Khurana 2020); 0.5 mA throughout in the stimulator arm of the trial the page cites (ref 7). The virtual stimulator and Play the block both start at 1.0 mA, 0.1 ms, 2 Hz, and come down to 0.5 mA. Accept a twitch that is still present at 0.5 mA or less (ref 7). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 22). No twitch does not prove distance (ref 23). With the needle placed by ultrasound, success was the same above and below 0.5 mA (Sinha 2007).",
       sources: ["ref:7", "ref:22", "ref:23", ASRAN, SINHA, RIEG, NEAL, MIL, KLEIN, TONI, ZHAO, BLUM],
       other: [
   { movement: "Shoulder shrug: scapular elevation", muscles: "trapezius", nerve: "accessory nerve (cranial nerve XI)", roots: "XI, with C3 and C4", acceptable: false,

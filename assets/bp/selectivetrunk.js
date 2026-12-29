@@ -164,7 +164,7 @@
       { to: "L-2", say: o.twitch, hold: 3000 },
       { say: "Turn the current down. At 0.5 mA the twitch fades.", ma: 0.5, hold: 2400 },
       { to: "L+7", say: "Advance a millimetre. The twitch returns at 0.5 mA: the tip is close.", hold: 2400 },
-      { say: "Down to 0.2 mA. No twitch: the tip is not inside the trunk.", ma: 0.2, hold: 2800 },
+      { say: "Down to 0.2 mA. No twitch: the stimulator gives no sign that the tip is inside the trunk.", ma: 0.2, hold: 2800 },
       { say: "Inject " + o.vol + " mL against low pressure, aspirating as you go, and watch the fluid surround the trunk.", inject: 1, vol: o.vol, hold: 3800 },
       { say: o.next + " The cohort study gave 7, 8 and 10 mL to the superior, middle and inferior trunks.", flash: 1, hold: 5600 },
       { say: "Now try it yourself: drag the needle, change the current, and see what happens off target.", hold: 3200 }
@@ -184,7 +184,7 @@
   var ASRAN = { short: "Khurana 2020 (ASRA News)", cite: "Khurana J, Ip VHY, Sondekoppam Vijayashankar R, Tsui B. Nerve stimulator in regional anesthesia: is it out of vogue? ASRA News, 1 November 2020.", url: "https://asra.com/guidelines-articles/how-i-do-it/asra-news/2020/11/01/nerve-stimulator-in-regional-anesthesia-is-it-out-of-vogue" };
     var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, NOTE_THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. No source gives a current for this block; the trunk thresholds were measured during supraclavicular block (ref 12).";
   function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: NOTE_THR, responses: responses, sources: sources }; }
-  var NOTE = "None of this page's sources describes the twitch sought at each trunk for this block, and the single-entry technique paper does not mention a stimulator (ref 6). The responses are the standard motor supply of each trunk: a deltoid response marks the superior trunk and hand contraction the middle trunk (Neal 2009); a clear finger twitch was the end point of a supraclavicular stimulator trial (Franco 2004). Finger flexion follows from the muscles the inferior trunk supplies. Each trunk has its own injection in this block (ref 1): a twitch from another trunk is not the end point for the one being blocked. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz (1 to 1.5 mA is usual when searching for a nerve, Khurana 2020). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 12); no twitch does not prove distance (ref 13).";
+  var NOTE = "None of this page's sources describes the twitch sought at each trunk for this block, and the single-entry technique paper does not mention a stimulator (ref 6). The responses are the standard motor supply of each trunk: a deltoid response marks the superior trunk and hand contraction the middle trunk (Neal 2009); a clear finger twitch was the end point of a supraclavicular stimulator trial (Franco 2004). Finger flexion follows from the muscles the inferior trunk supplies. Each trunk has its own injection in this block (ref 1): a twitch from another trunk is not the end point for the one being blocked. The virtual stimulator starts at 1.0 mA, 0.1 ms, 2 Hz, and is turned down to 0.5 mA (1 to 1.5 mA is usual when searching for a nerve, Khurana 2020). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 12); no twitch does not prove distance (ref 13).";
   var SRC = ["ref:1", "ref:6", "ref:12", "ref:13", NEAL, FRANCO, ASRAN];
   function trunk(which) {
     var ST = { movement: "Shoulder abduction and elbow flexion", muscles: "deltoid, the rotator cuff, biceps, brachialis", nerve: "superior trunk: axillary, suprascapular and musculocutaneous nerves", roots: "C5, C6", move: "sabd", sketch: "sabd", note: "A deltoid response marks the superior trunk (Neal 2009) and is a satisfactory end point at the interscalene level (Silverstein 2000)." };
@@ -193,7 +193,7 @@
     function mark(r, ok, act) { r.acceptable = ok; if (!ok) r.action = act; return r; }
     var up = which === "st", mid = which === "mt", low = which === "it";
     return {
-      start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2, note: NOTE, sources: SRC,
+      start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2, note: NOTE, sources: SRC,
       st: rec([mark(ST, up, "this is the superior trunk, not the " + (mid ? "middle" : "inferior") + " trunk you are blocking: redirect caudally, or give it its own injection in its turn")], [NEAL, SILV, FRANCO, ROOTS]),
       mt: rec([mark(MT, mid, "this is the middle trunk, not the " + (up ? "superior" : "inferior") + " trunk you are blocking: redirect " + (up ? "cranially" : "caudally") + ", or give it its own injection in its turn")], [NEAL, FRANCO, ROOTS]),
       it: rec([mark(IT, low, "this is the inferior trunk, not the " + (up ? "superior" : "middle") + " trunk you are blocking: redirect cranially, or give it its own injection in its turn")], [FRANCO, NEAL, ROOTS]),

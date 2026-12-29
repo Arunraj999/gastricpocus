@@ -342,7 +342,7 @@
     action: "this is the ulnar nerve, medial to the ulnar artery: withdraw and aim laterally, towards the plane beneath flexor digitorum superficialis",
     note: "Flaring of the fingers, thumb adduction and little finger flexion are ulnar nerve responses (Neal 2009; Sehmbi 2015). For this block the position follows from the anatomy." };
   P.median_elbow.stim = {
-    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+    start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
     note: "The end point in 100 stimulator-guided blocks at the elbow was a twitch at 0.5 mA or less at 2 Hz and 0.1 ms (ref 15). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 26), so turn the current down until the twitch goes. A twitch at 0.5 mA or less did not keep the injection out of the nerve: it swelled by 75% or more in 43 of 100 (ref 15). No twitch does not prove distance (ref 27).",
     sources: ["ref:15", "ref:26", "ref:27", NEAL],
     mn: rec(THR_E, [
@@ -355,8 +355,8 @@
     ], ["ref:15", NEAL, SEHMBI, OREB, ROOTS])
   };
   P.median_forearm.stim = {
-    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
-    note: "The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz, as at the elbow (ref 15). The branches to pronator teres, the wrist flexors and flexor digitorum superficialis leave the nerve at and just below the elbow, and the anterior interosseous nerve soon after, so the twitch here comes mainly from the hand. A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 26); no twitch does not prove distance (ref 27).",
+    start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "The virtual stimulator starts at 1.0 mA, 0.1 ms, 2 Hz, and is turned down to 0.5 mA, the end point used at the elbow (ref 15). The branches to pronator teres, the wrist flexors and flexor digitorum superficialis leave the nerve at and just below the elbow, and the anterior interosseous nerve soon after, so the twitch here comes mainly from the hand. A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 26); no twitch does not prove distance (ref 27).",
     sources: ["ref:15", "ref:26", "ref:27", SEHMBI, NEAL],
     mn: rec(THR_D, [
       { movement: "Thumb opposition, with flexion of the index and middle fingers", muscles: "the thenar muscles (abductor pollicis brevis, opponens pollicis, the superficial head of flexor pollicis brevis), the first and second lumbricals; flexor digitorum superficialis if its branches have not yet left", nerve: "median nerve", roots: "C8, T1 (thenar muscles and lumbricals); C7, C8, T1 (flexor digitorum superficialis)", acceptable: true, move: "thopp", sketch: "thopp",
@@ -365,8 +365,8 @@
     un: rec(THR_D, [ULN_WRONG], [NEAL, SEHMBI, ROOTS])
   };
   P.median_wrist.stim = {
-    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
-    note: "Wrist blocks placed with a stimulator succeeded as often as with ultrasound, 93% each (ref 17), but the trial's abstract says only that 'sensory-motor nerve stimulation' was used and does not name the twitch accepted or the current. The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz, a teaching choice. At the wrist the median nerve still carries the recurrent motor branch to the thenar muscles and the branches to the first two lumbricals (standard anatomy). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 26); no twitch does not prove distance (ref 27).",
+    start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "Wrist blocks placed with a stimulator succeeded as often as with ultrasound, 93% each (ref 17), but the trial's abstract says only that 'sensory-motor nerve stimulation' was used and does not name the twitch accepted or the current. The virtual stimulator starts at 1.0 mA, 0.1 ms, 2 Hz, and is turned down to 0.5 mA, a teaching choice. At the wrist the median nerve still carries the recurrent motor branch to the thenar muscles and the branches to the first two lumbricals (standard anatomy). A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 26); no twitch does not prove distance (ref 27).",
     sources: ["ref:17", "ref:26", "ref:27", NEAL],
     mn: rec(THR_D, [
       { movement: "Thumb abduction: the thumb lifts away from the palm", muscles: "abductor pollicis brevis, opponens pollicis, the superficial head of flexor pollicis brevis (through the recurrent branch), the first and second lumbricals", nerve: "median nerve", roots: "C8, T1", acceptable: true, move: "thabd", sketch: "thopp",

@@ -351,18 +351,18 @@
   var DUF = { short: "Dufour 2010", cite: "Dufour E, Cymerman A, Nourry G, et al. An ultrasonographic assessment of nerve stimulation-guided median nerve block at the elbow: a local anesthetic spread, nerve size, and clinical efficacy study. Anesth Analg 2010; 111: 561-7.", url: "https://doi.org/10.1213/ANE.0b013e3181e3a06f" };
   var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. No threshold study exists at this nerve; the 0.2 mA warning was measured at the trunks (ref 34).";
   function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: THR, responses: responses, sources: sources }; }
-  var NOTE = "A stimulator response is described for the arm only: thumb and finger extension below the spiral groove or at the elbow (ref 3); wrist and finger extension is the hallmark of radial nerve stimulation in general (Neal 2009). In 100 stimulator-guided median nerve blocks at the elbow, a twitch at 0.5 mA or less (2 Hz, 0.1 ms) was the end point (Dufour 2010). The virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz. A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 34). No twitch does not prove distance (ref 35).";
+  var NOTE = "A stimulator response is described for the arm only: thumb and finger extension below the spiral groove or at the elbow (ref 3); wrist and finger extension is the hallmark of radial nerve stimulation in general (Neal 2009). In 100 stimulator-guided median nerve blocks at the elbow, a twitch at 0.5 mA or less (2 Hz, 0.1 ms) was the end point (Dufour 2010). The virtual stimulator starts at 1.0 mA, 0.1 ms, 2 Hz, and is turned down to 0.5 mA. A twitch at 0.2 mA or less was never seen with the tip outside a trunk (ref 34). No twitch does not prove distance (ref 35).";
   var RESP = [
     { movement: "Finger and thumb extension", muscles: "extensor digitorum, extensor pollicis longus", nerve: "radial nerve (posterior interosseous)", roots: "C7, C8 (T1)", acceptable: true, move: "fingerext", sketch: "fingerext",
       note: "Thumb and finger extension is the response named for a block in the arm (ref 3); wrist and finger extension is the hallmark of radial nerve stimulation in general (Neal 2009)." },
     { movement: "Wrist extension", muscles: "extensor carpi radialis longus and brevis", nerve: "radial nerve", roots: "C6, C7", acceptable: true, move: "wristext", sketch: "wristext",
       note: "Wrist and finger extension is the hallmark of radial nerve stimulation in general (Neal 2009); not named for this block by ref 3." }
   ];
-  P.radial_arm.stim = { start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+  P.radial_arm.stim = { start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
     note: NOTE + " In the spiral groove the branches to triceps have usually already left, so the elbow does not extend.",
     sources: ["ref:3", "ref:34", "ref:35", DUF, NEAL],
     rn: rec(RESP, ["ref:3", NEAL, ROOTS]) };
-  P.radial_elbow.stim = { start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
+  P.radial_elbow.stim = { start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
     note: NOTE + " Above the elbow triceps is no longer supplied, so the response is in the wrist, fingers and thumb.",
     sources: ["ref:3", "ref:34", "ref:35", DUF, NEAL],
     rn: rec(JSON.parse(JSON.stringify(RESP)), ["ref:3", NEAL, ROOTS]) };

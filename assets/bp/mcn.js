@@ -161,8 +161,8 @@
   var MODEL = 0.3, SLOPE = 0.04, LIMIT = 6.5, NOTE_THR = "Teaching model: 0.3 mA at contact, rising with the square of the distance. No threshold study exists at this nerve; the 0.2 mA warning was measured at the trunks (ref 32).";
   function rec(responses, sources) { return { threshold_mA: MODEL, slope: SLOPE, limit_mm: LIMIT, pulse_ms: 0.1, threshold_note: NOTE_THR, responses: responses, sources: sources }; }
   P.mcn.stim = {
-    start_mA: 0.5, pulse_ms: 0.1, frequency_Hz: 2,
-    note: "Needle contact with the nerve gave a strong biceps contraction during axillary block (ref 4). A stimulator guided the older mid-humeral technique (ref 28); the virtual stimulator starts at 0.5 mA, 0.1 ms, 2 Hz, as for the median nerve at the elbow (Dufour 2010). The nerve lay outside coracobrachialis in 1 in 5 (ref 3) and may run with the median nerve: watch for pronation or wrist flexion on stimulation (ref 4). No twitch does not prove distance (ref 33).",
+    start_mA: 1.0, pulse_ms: 0.1, frequency_Hz: 2,
+    note: "Needle contact with the nerve gave a strong biceps contraction during axillary block (ref 4). A stimulator guided the older mid-humeral technique (ref 28); the virtual stimulator starts at 1.0 mA, 0.1 ms, 2 Hz, and is turned down to 0.5 mA, the end point used for the median nerve at the elbow (Dufour 2010). The nerve lay outside coracobrachialis in 1 in 5 (ref 3) and may run with the median nerve: watch for pronation or wrist flexion on stimulation (ref 4). No twitch does not prove distance (ref 33).",
     sources: ["ref:3", "ref:4", "ref:28", "ref:32", "ref:33", NEAL, SEHMBI, DUF],
     mcn: rec([
       { movement: "Elbow flexion: biceps contracts", muscles: "biceps, brachialis, coracobrachialis", nerve: "musculocutaneous nerve", roots: "C5, C6, C7", acceptable: true, move: "elbowflex", sketch: "elbowflex",
