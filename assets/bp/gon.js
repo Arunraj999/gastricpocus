@@ -1,6 +1,5 @@
 /* NORA² block player: greater occipital nerve block at two levels (ids "gon_prox" and "gon_dist").
-   DRAFT awaiting clinical sign-off (6 December 2026; revised the same day after a scoping review, see
-   docs/nora2-ai/reviews/occipital-scalp-scoping-review.md). Original schematics, not ultrasound images.
+   Draft awaiting review. Original schematics, not ultrasound images.
 
    Orientation: in both views the needle comes in plane from the MEDIAL end of the probe (right of the image),
    as described for the proximal block (Baek 2018, ref 4; Pingree 2017, ref 3). Left = lateral, right = medial.
@@ -18,7 +17,7 @@
    1 mL reached the nerve in 5 of 5 cadavers (ref 4), hence coverVol 1. injScale 0.8 makes Enter = 4 mL.
    Distal 1.5 mL (1 mL Shim ref 6; 1.5 mL Karaoglan ref 22); coverVol 1; injScale 0.3 makes Enter = 1.5 mL.
 
-   gon_prox (C2): mm = 0.07 (44.8 x 24.8 mm). The nerve is drawn 17.5 mm deep, the median depth at C2 in
+   gon_prox (C2): mm = 0.085 (54.4 x 30 mm). The nerve is drawn 17.5 mm deep, the median depth at C2 in
    cadavers, and about 4.0 x 1.8 mm (Greher 2010, ref 2). Long-axis view of obliquus capitis inferior, from the C2
    spinous process (medial) towards the C1 transverse process (lateral) (refs 3, 4). Fascia: `inv` = investing layer
    over trapezius; `pre` = deep fascia of semispinalis capitis; the groove is the plane between semispinalis capitis
@@ -35,7 +34,8 @@
    (distal). Positions in the posterior-view insets follow Kim 2018 (ref 8, mean distances from the external occipital
    protuberance) and Shin 2018 (ref 10); proportions illustrative.
 
-   No vertebral artery is drawn in the proximal view: no source verified for this page places it in that plane.
+   Proximal view: the lamina of C2 lies beneath the nerve; the vertebral artery lies beneath the lateral part of
+   obliquus capitis inferior (ref 48).
    Every muscle is listed in inj.z, so an injection into muscle never counts as a good spread. */
 (function () {
   "use strict";
@@ -88,7 +88,7 @@
       T(198, 178, "twigs into SSC", { a: "end", f: "#F6C445", s: 12 }) + T(350, 134, "needle", { f: "#E6EAF2" }) +
       T(232, 232, "GON (C2)", { a: "middle", f: "#F6C445", w: 1 }) + T(348, 232, "TON (C3)", { a: "middle", f: "#F6C445" }) +
       T(210, 270, "obliquus capitis inferior (OCI)", { a: "middle", f: "#fff" }) + T(14, 320, "C1 transverse", { s: 11 }) + T(14, 334, "process", { s: 11 }) + T(420, 358, "C2 spinous process", { a: "end", s: 11 }) +
-      T(130, 340, "deeper structures not drawn", { f: "#5B6680", s: 11 }) +
+      '<g data-k="va"><circle cx="92" cy="340" r="16" fill="#D8402F" stroke="#7A1E16"/></g><g data-k="c2l"><path d="M206 330C260 325 330 320 384 320V340H206Z" fill="#EFE6CF"/></g>' + T(60, 370, "vertebral artery", { f: "#FF8A7A", s: 11 }) + T(262, 338, "C2 lamina", { f: "#3A3328", s: 11 }) +
       '<path d="M20 384H100" stroke="#C9D2E3" stroke-width="2"/>' + T(108, 388, "1 cm", { s: 11 }) +
       /* inset: back of the head, right side; EOP at (452, 100), about 2.9 px = 1 mm (Kim 2018 mean positions) */
       INSET + T(442, 50, "Back of head, right", { f: "#fff", s: 12 }) + '<g font-size="11">' +
@@ -153,43 +153,46 @@
   };
 
   /* ---------- Proximal: at C2, between semispinalis capitis and obliquus capitis inferior ---------- */
-  var P_INV = "M0 100C160 99 320 97 480 95C560 94 600 93 640 93";
-  var P_PRE = "M0 300C100 298 180 292 250 284C320 276 420 270 520 266C580 264 620 263 640 263";
+  var P_INV = "M0 94.7H56.5C188.2 93.9 320 92.2 451.8 90.6C517.6 89.8 550.6 88.9 583.5 88.9H640";
+  var P_PRE = "M0 259.4H56.5C138.8 257.8 204.7 252.8 262.4 246.2C320 239.6 402.4 234.7 484.7 231.4C534.1 229.8 567 228.9 583.5 228.9H640";
   R.gon_prox = {
     title: "Greater occipital nerve block at C2: the plane between semispinalis capitis and obliquus capitis inferior, in plane from medial",
     scanTitle: "Sonoanatomy at C2, along obliquus capitis inferior (schematic, not an ultrasound image)",
-    mm: 0.07, entry: [640, 70], target: [322, 292], ori: ["Lateral", "Medial"],
+    mm: 0.085, entry: [640, 70], target: [321.6, 252.8], ori: ["Lateral", "Medial"],
     alts: ALTS, altLabel: "Level", sv: SV, coverVol: 1, injScale: 0.8, svFig: FIG_P,
     fascia: [
       { id: "inv", n: "Investing layer of the deep cervical fascia, over trapezius", d: P_INV, res: 12, t: "The outer layer of the back of the neck. Beneath it lie trapezius, splenius capitis and semispinalis capitis." },
       { id: "pre", n: "Deep fascia of semispinalis capitis", d: P_PRE, res: 16, t: "Beneath it lies the plane between semispinalis capitis and obliquus capitis inferior, where the greater occipital nerve runs." }
     ],
     shapes: [
-      { id: "spl", t: "muscle", n: "Splenius capitis", l: "SPL", k: "path", d: "M0 103C110 102 230 101 340 104C300 126 230 146 150 158C90 166 40 170 0 172Z", lx: 120, ly: 136, x: "Lateral, beneath the investing layer and over semispinalis capitis." },
-      { id: "trap", t: "muscle", n: "Trapezius", l: "TRAP", k: "path", d: "M330 101C420 98 540 96 640 95V120C540 122 430 121 330 106Z", lx: 560, ly: 112, x: "A thin sheet near the midline at this level. Obliquus capitis inferior lies deep to both trapezius and semispinalis capitis.", c: 4 },
-      { id: "ssc", t: "muscle", n: "Semispinalis capitis", l: "SSC", k: "path", d: "M0 176C60 172 120 166 180 156C250 142 310 122 340 110C400 120 520 126 640 126V263C620 263 580 264 520 266C420 270 320 276 250 284C180 292 100 298 0 300Z", lx: 430, ly: 200, rec: "strong", x: "The thick muscle over the plane of the nerve. The needle passes through it.", c: 3 },
-      { id: "oci", t: "muscle", n: "Obliquus capitis inferior", l: "OCI", k: "path", d: "M30 352C90 336 170 320 250 313C330 306 420 296 500 290C550 287 590 290 610 300C616 330 600 360 560 372C460 390 320 396 200 394C120 392 60 380 30 352Z", lx: 330, ly: 352, rec: "strong", x: "Runs from the base of the C2 spinous process (medial) to the tip of the C1 transverse process (lateral). The nerve lies on its superficial surface.", c: 4 },
-      { id: "c2", t: "bone", n: "Spinous process of C2", l: "C2", k: "path", d: "M600 400V318C606 304 620 296 640 294V400Z", cortex: "M600 318C606 304 620 296 640 294", lx: 622, ly: 340, rec: "strong", x: "Bifid: slide the probe down from the occiput to find it. Obliquus capitis inferior starts here.", c: 3,
+      { id: "spl", t: "muscle", n: "Splenius capitis", l: "SPL", k: "path", d: "M0 97.2H56.5C130 96.5 200 96.2 264 97C286 98.6 312 99.6 336.5 101C303.5 116.1 245.9 132.6 180 142.5C130.6 149.1 89.4 152.3 56.5 154H0Z", lx: 155, ly: 124, x: "Lateral, beneath the investing layer and over semispinalis capitis." },
+      { id: "trap", t: "muscle", n: "Trapezius", l: "TRAP", k: "path", d: "M264 97C300 95.6 330 95.5 360 94.6C420 92.7 501.2 91.4 583.5 90.6H640V111.2H583.5C501.2 112.8 410.6 112 340 100.4C312 99.4 286 98.6 264 97Z", lx: 518, ly: 105, x: "A thin sheet near the midline at this level. Obliquus capitis inferior lies deep to both trapezius and semispinalis capitis.", c: 4 },
+      { id: "ssc", t: "muscle", n: "Semispinalis capitis", l: "SSC", k: "path", d: "M0 157.3H56.5C105.9 154 155.3 149.1 204.7 140.8C262.4 129.3 311.8 112.8 336.5 102.9C385.9 111.2 484.7 116.1 583.5 116.1H640V228.9H583.5C567 228.9 534.1 229.8 484.7 231.4C402.4 234.7 320 239.6 262.4 246.2C204.7 252.8 138.8 257.8 56.5 259.4H0Z", lx: 411, ly: 177, rec: "strong", x: "The thick muscle over the plane of the nerve. The needle passes through it.", c: 3 },
+      { id: "oci", t: "muscle", n: "Obliquus capitis inferior", l: "OCI", k: "path", d: "M81.2 302.2C130.6 289.1 196.5 275.9 262.4 270.1C328.2 264.3 402.4 256.1 468.2 251.2C509.4 248.7 542.3 251.2 558.8 259.4C563.8 284.1 550.6 308.8 517.6 318.7C435.3 333.5 320 338.5 221.2 336.8C155.3 335.2 105.9 325.3 81.2 302.2Z", lx: 328, ly: 306, rec: "strong", x: "Runs from the base of the C2 spinous process (medial) to the tip of the C1 transverse process (lateral). The nerve lies on its superficial surface.", c: 4 },
+      { id: "c2", t: "bone", n: "Spinous process of C2", l: "C2", k: "path", d: "M551 400V274C556 262 568 256 584 254.5H640V400Z", cortex: "M551 274C556 262 568 256 584 254.5H640", lx: 590, ly: 350, rec: "strong", x: "Bifid: slide the probe down from the occiput to find it. Obliquus capitis inferior starts here.", c: 3,
         hit: ["Bone contact: spinous process of C2", "Too medial and too deep. Withdraw and aim laterally along obliquus capitis inferior."] },
-      { id: "c1", t: "bone", n: "Transverse process of C1", l: "C1 TP", k: "path", d: "M0 400V372C10 362 26 356 40 360C50 366 54 380 54 400Z", cortex: "M0 372C10 362 26 356 40 360C50 366 54 380 54 400", lx: 28, ly: 392, rec: "weak", x: "Where obliquus capitis inferior ends laterally. The lateral end of the probe is aimed towards it.", c: 4,
+      { id: "c1", t: "bone", n: "Transverse process of C1", l: "C1 TP", k: "path", d: "M0 318.7H56.5C64.7 310.5 77.9 305.5 89.4 308.8C97.7 313.8 100.9 325.3 100.9 341.8V400H0Z", cortex: "M0 318.7H56.5C64.7 310.5 77.9 305.5 89.4 308.8C97.7 313.8 100.9 325.3 100.9 341.8V400", lx: 44, ly: 350, rec: "weak", x: "Where obliquus capitis inferior ends laterally. The lateral end of the probe is aimed towards it.", c: 4,
         hit: ["Bone contact: transverse process of C1", "Far too lateral and deep. Withdraw towards the nerve."] },
-      { id: "ton", t: "nerve", n: "Third occipital nerve", l: "TON", k: "circle", cx: 452, cy: 281, r: 6, lx: 452, ly: 266, rec: "weak", m: "The skin of the lower back of the head near the midline", s: "No twitch is used to find it in this block", x: "From C3, medial to the greater occipital nerve: 12 to 14.9 mm from it on obliquus capitis inferior in the dissections quoted by Baek and colleagues. In cadavers, 1 mL at C2 reached it in 3 of 5 and 5 mL in all 5.", c: 4, r3: TON_R3 },
-      { id: "gon", t: "nerve", n: "Greater occipital nerve", l: "GON", k: "duo", a: [254, 299, 13], b: [282, 297, 13], cx: 268, cy: 298, r: 13, lx: 268, ly: 330, rec: "strong", target: 1, m: "The skin of the back of the scalp", s: "No twitch is used to find it: mainly a skin nerve", x: "A flat oval on the surface of obliquus capitis inferior, beneath semispinalis capitis. In cadavers it measured about 4.0 by 1.8 mm here and lay a median 17.5 mm deep. Small branches into semispinalis capitis leave it on most sides.", c: 2, r3: GON_R3 }
+      { id: "c2l", t: "bone", n: "Lamina of C2", l: "C2 lamina", k: "path", d: "M236 400V374C288 369 336 365 380 362C440 357 500 354 551 352V400Z", cortex: "M236 374C288 369 336 365 380 362C440 357 500 354 551 352", lx: 400, ly: 384, rec: "weak", x: "The bone directly beneath obliquus capitis inferior on the line of the nerve. Position illustrative.",
+        hit: ["Bone contact: lamina of C2", "Too deep. Withdraw above obliquus capitis inferior."] },
+      { id: "va", t: "artery", n: "Vertebral artery", l: "VA", k: "circle", cx: 130, cy: 360, r: 24, lx: 130, ly: 364, avoid: 1, rec: "strong", x: "Often lies deep to obliquus capitis inferior and lateral to the nerve. Map it with colour Doppler before needling and keep the tip above the muscle. Position illustrative.", c: 48 },
+      { id: "ton", t: "nerve", n: "Third occipital nerve", l: "TON", k: "circle", cx: 428.7, cy: 243.8, r: 4.9, lx: 429, ly: 228, rec: "weak", m: "The skin of the lower back of the head near the midline", s: "No twitch is used to find it in this block", x: "From C3, medial to the greater occipital nerve: 12 to 14.9 mm from it on obliquus capitis inferior in the dissections quoted by Baek and colleagues. In cadavers, 1 mL at C2 reached it in 3 of 5 and 5 mL in all 5.", c: 4, r3: TON_R3 },
+      { id: "gon", t: "nerve", n: "Greater occipital nerve", l: "GON", k: "duo", a: [265.6, 258.6, 10.7], b: [288.7, 256.9, 10.7], cx: 277.2, cy: 257.8, r: 10.7, lx: 277, ly: 286, rec: "strong", target: 1, m: "The skin of the back of the scalp", s: "No twitch is used to find it: mainly a skin nerve", x: "A flat oval on the surface of obliquus capitis inferior, beneath semispinalis capitis. In cadavers it measured about 4.0 by 1.8 mm here and lay a median 17.5 mm deep. Small branches into semispinalis capitis leave it on most sides.", c: 2, r3: GON_R3 }
     ],
-    groove: "M0 250H640V330H0Z",
+    groove: "M0 218.2H640V284.1H0Z",
     zones: {
       air: ["Above the skin", "The needle has not entered yet. Insert it at the medial end of the probe, in plane."],
       subcut: ["Subcutaneous tissue", "Above the investing layer."],
       tri: ["Within the muscles of the back of the neck", "Above the plane of the nerve. Advance through semispinalis capitis."],
       groove: ["Plane between semispinalis capitis and obliquus capitis inferior", "The plane of the greater occipital nerve at C2."],
-      deep: ["Deep to obliquus capitis inferior", "Too deep: the nerve lies on the surface of this muscle. Withdraw."]
+      deep: ["Deep to obliquus capitis inferior", "Stop. The lamina of C2, the vertebral artery and the space between C1 and C2, with the dura, lie here. Withdraw."]
     },
     targetNote: "This is the target: in the plane between semispinalis capitis and obliquus capitis inferior, beside the nerve.",
-    la: { "in": [300, 296, 60, 12], ex: [300, 296, 60, 12] },
+    la: { "in": [303.5, 256.1, 49.4, 9.9], ex: [303.5, 256.1, 49.4, 9.9] },
     consensus: CONS, recLab: RECLAB,
     refs: REFS_P, pressNote: PRESS,
     noStim: 1, stimNote: STIM,
-    avoidNote: "Find the nerve on the surface of obliquus capitis inferior before the needle goes in, and keep the tip in the plane above that muscle.",
+    avoidNote: "Find the nerve on the surface of obliquus capitis inferior and the vertebral artery beneath the lateral part of the muscle before the needle goes in, and keep the tip in the plane above that muscle.",
     wrongNote: "Note where this nerve lies.",
     inj: {
       skin: "A skin wheal only.",
@@ -201,7 +204,7 @@
         oci: ["Inside obliquus capitis inferior, beneath the nerve. Withdraw into the plane above the muscle.", 18, 12]
       },
       deep: "Deep to obliquus capitis inferior: too deep. Withdraw into the plane above the muscle.",
-      far: [130, "In the right plane, but more than about 9 mm from the nerve. Move towards it."],
+      far: [107, "In the right plane, but more than about 9 mm from the nerve. Move towards it."],
       good: { "in": "The fluid spreads in the plane between semispinalis capitis and obliquus capitis inferior, around the nerve.", ex: "The fluid spreads in the plane around the nerve." },
       tail: "In cadavers, 1 mL here reached the greater occipital nerve in 5 of 5, the third occipital nerve in 3 of 5 and the suboccipital nerve in 1 of 5; 5 mL reached all three every time. Clinical series at this level used 4 mL.",
       refuse: REFUSE

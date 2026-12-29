@@ -1,5 +1,5 @@
 /* NORA² block player: superficial and intermediate cervical plexus block (ids "scp" and "scp_int").
-   DRAFT awaiting clinical sign-off (6 December 2026). Original schematic, not an ultrasound image.
+   Draft awaiting review. Original schematic, not an ultrasound image.
 
    Scale: mm = 0.065 mm per px, so the image is 41.6 mm wide and 23 mm deep. The targets lie 2 to 6 mm under the
    skin and the cervical roots about 1.5 cm deep, so a linear probe set to a shallow depth is the realistic view;
@@ -8,7 +8,7 @@
    Section: transverse, at the midpoint of the posterior border of sternocleidomastoid (about C4), the nerve point
    (Kim 2018, ref 1). Left = anteromedial, right = posterolateral. The needle comes in plane from the posterior end.
 
-   Fascia mapping (engine constraint, reported to the coordinator): the engine only calls an injection "good" below
+   Fascia mapping: the engine only calls an injection "good" below
    the line called `pre` and inside `groove`. Both targets here lie ABOVE the prevertebral layer, so:
    - scp (superficial / subcutaneous): `inv` and `pre` both sit on the skin line (never crossed, the entry is below
      them); the groove is the subcutaneous plane. Two extra lines, `dcf` (investing layer) and `pvf` (prevertebral
@@ -41,9 +41,13 @@
       { id: "plat", t: "muscle", n: "Platysma", l: "Plat", k: "path", d: "M0 55C140 53 300 56 440 62C300 65 140 64 0 64Z", lx: 70, ly: 61, x: "A thin sheet of muscle in the subcutaneous tissue. Dye injected at the intermediate depth spread with the branches of the plexus beneath it.", c: 5 },
       { id: "scm", t: "muscle", n: "Sternocleidomastoid", l: "SCM", k: "path", d: "M0 87C100 84 210 87 288 93C316 97 336 104 350 114C326 130 292 144 254 154C182 170 96 178 0 182Z", lx: 150, ly: 132, rec: "strong", x: "The landmark. The branches of the plexus come out from under the middle of its posterior border, the nerve point, where this view is taken.", c: 1 },
       { id: "ls", t: "muscle", n: "Levator scapulae", l: "LS", k: "path", d: "M392 168C440 148 520 132 640 126V340C580 344 500 336 450 318C424 296 416 240 416 200C410 186 400 176 392 168Z", lx: 540, ly: 240, rec: "weak", x: "Part of the floor of the posterior triangle, beneath the prevertebral layer.", c: 1 },
-      { id: "msm", t: "muscle", n: "Middle scalene", l: "MSM", k: "path", d: "M276 222C312 200 350 182 392 168C412 196 420 240 414 282C406 320 380 348 344 352C316 354 296 336 290 310C300 290 304 270 300 250C294 238 286 230 276 222Z", lx: 356, ly: 270, rec: "weak", x: "Beneath the prevertebral layer. The roots of the deep cervical plexus come out in front of it.", c: 7 },
-      { id: "lc", t: "muscle", n: "Longus capitis", l: "LC", k: "path", d: "M146 296C154 268 176 246 202 240C222 238 234 248 238 264C242 290 236 320 220 338C200 352 170 350 154 334C144 322 142 308 146 296Z", lx: 194, ly: 300, x: "Beneath the prevertebral layer, in front of the transverse processes. The deep cervical plexus lies in the groove between it and the middle scalene.", c: 7 },
-      { id: "asm", t: "muscle", n: "Anterior scalene", l: "ASM", k: "path", d: "M234 220C248 212 264 206 280 204C288 214 290 230 284 244C274 252 258 252 246 246C236 238 232 230 234 220Z", lx: 262, ly: 240, x: "Small at this level, beneath the prevertebral layer. The phrenic nerve runs obliquely down its surface.", c: 1 },
+      { id: "msm", t: "muscle", n: "Middle scalene", l: "MSM", k: "path", d: "M276 222C312 200 350 182 392 168C412 196 420 240 414 282C410 300 400 312 390 318C378 300 356 280 334 264C324 257 312 255 302 260C302 256 301 253 300 250C294 238 286 230 276 222Z", lx: 360, ly: 234, rec: "weak", x: "Beneath the prevertebral layer. The roots of the deep cervical plexus come out in front of it.", c: 7 },
+      { id: "lc", t: "muscle", n: "Longus capitis", l: "LC", k: "path", d: "M146 296C154 268 176 246 202 240C222 238 234 248 238 264C240 276 232 284 220 287C206 292 196 304 192 318C186 338 168 348 154 334C144 322 142 308 146 296Z", lx: 186, ly: 274, x: "Beneath the prevertebral layer, in front of the transverse processes. The deep cervical plexus lies in the groove between it and the middle scalene.", c: 7 },
+      { id: "asm", t: "muscle", n: "Anterior scalene", l: "ASM", k: "path", d: "M234 220C248 212 264 206 280 204C288 214 290 230 284 244C274 252 258 252 246 246C236 238 232 230 234 220Z", lx: 262, ly: 240, x: "Small at this level, beneath the prevertebral layer. Lower in the neck the phrenic nerve runs down its front.", c: 1 },
+      { id: "at4", t: "bone", n: "Anterior tubercle of C4", l: "AT", k: "path", d: "M204 318C207 304 214 297 224 297C235 297 243 304 246 318V400H204Z", cortex: "M204 318C207 304 214 297 224 297C235 297 243 304 246 318", lx: 225, ly: 340, rec: "weak", x: "The front hump of the C4 transverse process. The C4 root lies in the gutter behind it.",
+        hit: ["Bone contact: anterior tubercle of C4", "Far too deep: superficial and intermediate blocks stay above the prevertebral layer. Withdraw."] },
+      { id: "pt4", t: "bone", n: "Posterior tubercle of C4", l: "PT", k: "path", d: "M282 330C288 308 298 286 309 272C313 267 319 267 324 272C338 284 352 296 364 314C370 326 372 334 372 346V400H282Z", cortex: "M282 330C288 308 298 286 309 272C313 267 319 267 324 272C338 284 352 296 364 314C370 326 372 334 372 346", lx: 328, ly: 334, rec: "weak", x: "The back hump of the C4 transverse process, sharper and nearer the skin than the front one. Counting the transverse processes up from C7 confirms the level.", c: 1,
+        hit: ["Bone contact: posterior tubercle of C4", "Far too deep: superficial and intermediate blocks stay above the prevertebral layer. Withdraw."] },
       { id: "ijv", t: "vein", n: "Internal jugular vein", l: "IJV", k: "ellipse", cx: 120, cy: 226, rx: 46, ry: 26, lx: 120, ly: 230, x: "In the carotid sheath, under sternocleidomastoid. Keep the needle tip and the spread well lateral to the sheath.", c: 1 },
       { id: "ca", t: "artery", n: "Carotid artery", l: "CA", k: "circle", cx: 34, cy: 268, r: 40, lx: 38, ly: 272, x: "Round, pulsatile and non-compressible, medial to the internal jugular vein.", c: 1 },
       { id: "ejv", t: "vein", n: "External jugular vein", l: "EJV", k: "ellipse", cx: 236, cy: 76, rx: 18, ry: 5.5, lx: 236, ly: 70, avoid: 1, rec: "weak", x: "Runs down over sternocleidomastoid in the subcutaneous tissue, close to a superficial injection. It flattens under the probe: lighten the pressure to see it." },
@@ -53,9 +57,9 @@
         r3: SENS("Lesser occipital, great auricular, transverse cervical and supraclavicular nerves (C2–C4) → skin", "Numbness of the ear, the front of the neck and the top of the shoulder.") },
       { id: "xi", t: "nerve", n: "Accessory nerve", l: "XI", k: "circle", cx: 596, cy: 101, r: 6, lx: 596, ly: 120, avoid: 1, wrong: 1, rec: "weak", m: "Trapezius", s: "The shoulder shrugs: the accessory nerve, not the target", wn: "This motor nerve lies just under the investing layer. Keep the needle superficial to it or well away.", x: "A motor nerve to trapezius. In 50 volunteers it was seen with ultrasound every time, about 3 mm under the skin and 0.76 mm across, leaving sternocleidomastoid about 1 cm above the great auricular nerve.", c: 20,
         r3: { cap: "Elevation of the shoulder by trapezius", who: "Accessory nerve (cranial nerve XI) → trapezius", re: "trapezius", view: { body: "back", zoom: 0.62 }, mus: ["Trapezius"], palsy: "Weak trapezius: the scapula drops and moves outwards, shoulder movement is lost and the shoulder is often painful." } },
-      { id: "phr", t: "nerve", n: "Phrenic nerve", l: "Phr", k: "circle", cx: 256, cy: 217, r: 5, lx: 228, ly: 206, avoid: 1, wrong: 1, m: "The diaphragm on that side", s: "Hiccup-like twitch of the diaphragm", wn: "The tip is beneath the prevertebral layer. Withdraw above it.", x: "Formed from C3 to C5, it runs obliquely down the surface of the anterior scalene, beneath the prevertebral layer.", c: 9,
+      { id: "phr", t: "nerve", n: "Phrenic nerve", l: "Phr", k: "circle", cx: 284, cy: 262, r: 5, lx: 262, ly: 266, avoid: 1, wrong: 1, m: "The diaphragm on that side", s: "Hiccup-like twitch of the diaphragm", wn: "The tip is beneath the prevertebral layer. Withdraw above it.", x: "Formed from C3 to C5. At this level it lies beside the C4 root, at the outer edge of the anterior scalene; lower in the neck it runs down the front of that muscle, beneath the prevertebral layer.", c: 9,
         r3: { cap: "Contraction of the right hemidiaphragm", who: "Phrenic nerve (C3–C5) → diaphragm", re: "^diaphragm$", dia: 30, view: { hv: [-0.3, 0.15, 1, 3.0] }, mus: ["Diaphragm"], post: { dia: -14 }, palsy: "The right hemidiaphragm is paralysed: it rises and moves paradoxically. Patients with poor lung reserve may not tolerate it." } },
-      { id: "c4", t: "nerve", n: "C4 anterior ramus", l: "C4", k: "circle", cx: 268, cy: 278, r: 12, lx: 268, ly: 282, avoid: 1, wrong: 1, m: "The diaphragm (through the phrenic nerve), the middle scalene and levator scapulae", s: "Twitch of the neck muscles: a root of the deep cervical plexus", wn: "This is a root of the deep cervical plexus. Withdraw above the prevertebral layer.", x: "A root of the deep cervical plexus, beneath the prevertebral layer in the groove between longus capitis and the middle scalene. Not a target for this block.", c: 7,
+      { id: "c4", t: "nerve", n: "C4 anterior ramus", l: "C4", k: "circle", cx: 265, cy: 293, r: 12, lx: 265, ly: 297, avoid: 1, wrong: 1, m: "The diaphragm (through the phrenic nerve), the middle scalene and levator scapulae", s: "Twitch of the neck muscles: a root of the deep cervical plexus", wn: "This is a root of the deep cervical plexus. Withdraw above the prevertebral layer.", x: "A root of the deep cervical plexus, beneath the prevertebral layer, leaving the groove between the two tubercles of the C4 transverse process. Not a target for this block.", c: 7,
         r3: { cap: "Deep cervical plexus root", who: "C4 anterior ramus → phrenic nerve, middle scalene and levator scapulae", re: "^diaphragm$|scalenus medius|levator scapulae", view: { body: "neck" }, mus: ["Diaphragm", "Middle scalene", "Levator scapulae"], palsy: "A deep cervical plexus block: the phrenic nerve is blocked more often and diaphragm movement falls most." } }
     ];
   }
@@ -98,14 +102,14 @@
     s += '<path d="M290 130C330 124 394 102 480 80" fill="none" stroke="' + FAS + '" stroke-width="1" stroke-dasharray="5 3"/>';
     s += '<ellipse cx="450" cy="121" rx="56" ry="28" fill="none" stroke="' + FAS + '" stroke-width=".9" stroke-dasharray="3 2"/>';
     s += '<ellipse data-k="ijv" cx="424" cy="119" rx="21" ry="13" fill="' + VEI + '"/>' + tx(424, 122, "IJV", f9) + '<circle data-k="ca" cx="480" cy="118" r="15" fill="' + ART + '"/>' + tx(480, 121, "CA", f9) + '<circle cx="446" cy="137" r="4" fill="' + NER + '"/>';
-    s += '<path d="M556 204C530 202 496 202 466 200C452 194 438 190 430 196C424 202 428 212 438 214C460 216 500 218 556 218Z" fill="' + BONE + '"/>';
-    s += '<path d="M566 244C534 246 500 248 470 250C452 250 438 254 430 262C424 270 432 278 442 276C462 272 504 264 566 260Z" fill="' + BONE + '"/>';
+    s += '<path d="M556 204C536 202 512 202 488 200C476 194 464 190 456 196C450 202 454 212 464 214C484 216 512 218 556 218Z" fill="' + BONE + '"/>';
+    s += '<path d="M566 244C534 246 500 248 470 250C450 252 432 258 415 269C430 276 446 275 462 272C496 267 530 263 566 260Z" fill="' + BONE + '"/>';
     s += '<ellipse data-k="lc" cx="522" cy="170" rx="32" ry="12" fill="' + MUS + '"/>';
     s += '<ellipse data-k="asm" cx="410" cy="196" rx="20" ry="11" transform="rotate(-25 410 196)" fill="' + MUS + '"/>';
     s += '<ellipse data-k="msm" cx="384" cy="282" rx="30" ry="15" transform="rotate(20 384 282)" fill="' + MUS + '"/>';
     s += '<ellipse data-k="ls" cx="402" cy="322" rx="32" ry="15" transform="rotate(12 402 322)" fill="' + MUS + '"/>';
     s += '<path d="M600 156C574 154 548 150 522 150C496 150 470 156 452 166C436 174 420 174 404 174C382 174 364 188 354 210C344 234 340 262 344 288C348 314 358 332 380 346C420 364 500 370 600 372" fill="none" stroke="' + FAS + '" stroke-width="1.4" stroke-dasharray="5 3"/>';
-    s += '<circle data-k="phr" cx="396" cy="184" r="4" fill="' + NER + '"/>';
+    s += '<circle data-k="phr" cx="396" cy="215" r="4" fill="' + NER + '"/>';
     s += '<path data-k="c4" d="M562 254C540 250 508 248 482 244C462 240 446 234 428 230C414 228 402 228 392 230" fill="none" stroke="' + NER + '" stroke-width="5" stroke-linecap="round" opacity=".75"/>';
     s += '<path data-k="cpx" d="M388 222C360 200 330 170 304 142" fill="none" stroke="' + NER + '" stroke-width="2"/><circle data-k="cpx" cx="300" cy="140" r="4" fill="' + NER + '"/><circle data-k="cpx" cx="310" cy="146" r="4" fill="' + NER + '"/>';
     s += '<circle data-k="gan" cx="338" cy="84" r="3.5" fill="' + NER + '"/><ellipse data-k="ejv" cx="384" cy="67" rx="9" ry="4" fill="' + VEI + '"/>';
@@ -115,7 +119,7 @@
     s += "</g>" + '<rect width="166" height="400" fill="#0B1020"/>';
     s += tx(6, 18, I ? "Intermediate block" : "Superficial block", { f: 13, b: 1 }) + tx(6, 34, "About C4, right side", { f: 13 }) + tx(6, 50, "Axial, front at top", { f: 13 });
     var y = 76;
-    [["Sternocleidomastoid", 330, 104], ["Great auricular", 336, 86], ["Ext. jugular vein", 380, 69], ["Investing layer", 252, 126], ["Nerve point", 294, 126], ["Plexus branches", 302, 142, 1], ["Accessory nerve", 214, 260], ["Prevertebral layer", 352, 214], ["Phrenic nerve", 393, 186], ["C4 root (deep)", 410, 229]].forEach(function (q) {
+    [["Sternocleidomastoid", 330, 104], ["Great auricular", 336, 86], ["Ext. jugular vein", 380, 69], ["Investing layer", 252, 126], ["Nerve point", 294, 126], ["Plexus branches", 302, 142, 1], ["Accessory nerve", 214, 260], ["Prevertebral layer", 352, 214], ["Phrenic nerve", 393, 216], ["C4 root (deep)", 410, 229]].forEach(function (q) {
       s += lab(y, q[0], q[1], q[2], q[3] ? { f: 13, c: NER, b: 1 } : null); y += 19; });
     s += tx(262, 300, "Posterior", { f: 13 }) + tx(262, 316, "cervical space", { f: 13 });
     return s;
