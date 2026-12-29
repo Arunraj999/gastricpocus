@@ -111,7 +111,7 @@
       { to: "L-2", say: "The tip lies in the plane between biceps and coracobrachialis, beside the nerve. With the stimulator at 1.0 mA, biceps twitches and the elbow flexes.", on: 1, ma: 1, hold: 3000 },
       { say: "Turn the current down. At 0.5 mA the twitch fades.", ma: 0.5, hold: 2400 },
       { to: "L+7", say: "Advance a millimetre. The twitch returns at 0.5 mA: the tip is close.", hold: 2400 },
-      { say: "Down to 0.2 mA. No twitch: the tip is not inside the nerve.", ma: 0.2, hold: 2800 },
+      { say: "Down to 0.2 mA. No twitch: the stimulator gives no sign that the tip is inside the nerve.", ma: 0.2, hold: 2800 },
       { say: "Inject against low pressure. Watch the fluid fill the plane around the nerve. In axillary block studies 1 to 5.5 mL was enough for this nerve.", inject: 1, vol: 6, hold: 4000 },
       { say: "As a rescue for an incomplete axillary or infraclavicular block, this one injection adds elbow flexion weakness and a numb outer forearm.", hold: 4200 },
       { say: "Now try it yourself: drag the needle, change the current, try the variations, and see what happens off target.", hold: 3200 }

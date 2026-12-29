@@ -1483,7 +1483,7 @@ function viewDir(C, name) {
   if (name === 'side') d.copy(face).addScaledVector(w, upW ? 0.05 : 0.02);
   else if (name === 'end') d.copy(along).multiplyScalar(hub).addScaledVector(face, 0.04).addScaledVector(w, 0.05);   /* square on to the end face the needle comes from */
   else if (name === 'above') d.copy(w).addScaledVector(face, 0.16);
-  else if (name === 'along') { if (N) d.copy(N.dir).addScaledVector(face, 0.55).addScaledVector(w, 0.1); else d.copy(along).addScaledVector(face, 0.5); }
+  else if (name === 'along') { if (N) d.copy(N.dir).addScaledVector(face, +((C.def || {}).labels || {}).along_face || 0.55).addScaledVector(w, 0.1); else d.copy(along).addScaledVector(face, 0.5); }
   else d.copy(face).addScaledVector(w, upW ? 0.42 : 0.3).addScaledVector(upW ? along.clone().multiplyScalar(hub) : C.upBox, upW ? 0.34 : 0.5);
   return d.normalize();
 }
@@ -1681,6 +1681,10 @@ function defAnchor(A, text) {
   for (const k of Object.keys(A)) { if (!same(text, k)) continue; const v = A[k], p = Array.isArray(v) ? v : v && v.p; if (Array.isArray(p) && p.length === 3 && p.every(Number.isFinite)) return { p, label: k }; if (Array.isArray(p) && p.length && p.every(q => Array.isArray(q) && q.length === 3 && q.every(Number.isFinite))) return { p: p[0], more: p.slice(1), label: k }; }
   return null;
 }
+/* labels.hide_along: true = no button for the view along the needle, where it would be nearly the three-quarter view */
+/* labels.along_face: how far the view along the needle is turned towards the scan face (0.55 where it is not given) */
+/* labels.anchor_views { "<label words>": { "<view>": [u, v, w] } }: the point of a label in one named view only; every other view keeps its own choice */
+function L0(def, text) { const A = ((def || {}).labels || {}).anchor_views; if (A) for (const k of Object.keys(A)) if (same(text, k)) return A[k]; return null; }
 function buildLabels(C) {
   const man = C.man, def = C.def || {}, L = def.labels || {}, labs = [], recs = C.recs;
   let texts = L.picture && L.picture.slice();
@@ -1749,6 +1753,7 @@ function refreshCandidates(C) {
     if (lab.kind === 'path') for (const q of lab.paths) for (const run of q.runs || []) if (run.length > 1) { for (const f of [0.5, 0.25, 0.75]) lab.cands.push({ p: run[Math.floor((run.length - 1) * f)].clone(), n: null, w: f === 0.5 ? 0 : 20, ray: true }); }
     if (lab.kind === 'cath') lab.cands = lab.cpts.map((p, i) => ({ p: p.clone(), n: null, w: i * 25, ray: true }));
     if (lab.fixed) lab.cands.push({ p: lab.fixed.p.clone(), n: s.axis === 'v' && Math.abs(lab.fixed.p.y - s.at) < 0.5 ? new THREE.Vector3(0, s.side || -1, 0) : null, w: -30, fixed: true });
+    const av = L0(C.def, lab.text); if (av && C.clearMarks) for (const k of Object.keys(av)) lab.cands.push({ p: V3(av[k]), n: null, w: -31, fixed: true, only: k });
     if (lab.fixedMore && C.clearMarks) lab.fixedMore.forEach((p, i) => lab.cands.push({ p: p.clone(), n: s.axis === 'v' && Math.abs(p.y - s.at) < 0.5 ? new THREE.Vector3(0, s.side || -1, 0) : null, w: i - 29, fixed: true }));
     if (lab.kind === 'deposit' && !(lab.fixed && lab.fixed.only)) { const d = man.deposits[lab.dep], F = C.fields[lab.dep], cu = d.centre_uv[0], cv = s.axis === 'v' ? s.at + 0.2 * -(s.side || -1) : d.centre_uv[1];
       for (const du of [0, 0.45, -0.45]) { const u = cu + du * d.radius_u, fl = F && sampleField(F.f, F.floor, u, cv); if (fl == null || fl === false) continue; const rf = sampleField(F.f, F.roof, u, cv) + sampleField(F.f, F.lift, u, cv), pu = sampleField(F.f, F.push, u, cv); lab.cands.push({ p: new THREE.Vector3(u, s.at, (fl - pu + rf) / 2), n: new THREE.Vector3(0, s.side || -1, 0), w: du ? 25 : 0 }); } }
@@ -1890,11 +1895,11 @@ function untangle(C, sides, cols, lay, byAnchor, nd, prb, keep) {
   if (keep) { tangle(); C.hard = hard; }
   C.tangle[1] = cur; return cur;
 }
-/* labels.off_step { "<label words>": ["<layer words>"] }: such a label is left out in the guide steps that add one of these layers, or whose text begins with these words ("=words": is exactly these words; "<words": only on a stage under 340 px; "free": outside the guide); off_step_narrow is the same on phone widths only */
+/* labels.off_step { "<label words>": ["<layer words>"] }: such a label is left out in the guide steps that add one of these layers, or whose text begins with these words ("=words": is exactly these words; "<words": only on a stage under 340 px; "free": outside the guide; "@<view> words": only in that view); off_step_narrow is the same on phone widths only */
 /* labels.own_step { "<label words>": [views] }: such a label is shown in the guide step that adds its structure, and outside the guide in the views named */
 function ownStep(C, lab) { const st = C.S.tour >= 0 && C.tour ? C.tour.steps[C.S.tour].st : null; return !!(st && st.words && (same(st.words, lab.text) || String(st.words).split(/,\s*/).some(w => same(w, lab.text)))); }
 function labelVisible(C, lab) {
-  const off = (lab.offStep || []).concat(C.narrow && lab.offNarrow || []).filter(w => w[0] !== '<' || C.W < 340).map(w => w.replace(/^</, '')); if (off.includes('free') && C.S.tour < 0) return false; if (off.length && C.S.tour >= 0 && C.tour) { const adds = String(C.tour.steps[C.S.tour].adds).toLowerCase(); if (off.some(w => w[0] === '=' ? adds === w.slice(1).toLowerCase() : ownStep(C, { text: w }) || adds.startsWith(w.toLowerCase()))) return false; }
+  const off = (lab.offStep || []).concat(C.narrow && lab.offNarrow || []).filter(w => w[0] !== '<' || C.W < 340).map(w => w.replace(/^</, '')).filter(w => w[0] !== '@' || w.startsWith('@' + C.S.view + ' ')).map(w => w.replace(/^@\S+ /, '')); if (off.includes('free') && C.S.tour < 0) return false; if (off.length && C.S.tour >= 0 && C.tour) { const adds = String(C.tour.steps[C.S.tour].adds).toLowerCase(); if (off.some(w => w[0] === '=' ? adds === w.slice(1).toLowerCase() : ownStep(C, { text: w }) || adds.startsWith(w.toLowerCase()))) return false; }
   if (lab.ownViews && !(C.S.tour >= 0 ? ownStep(C, lab) : lab.ownViews.includes(C.S.view))) return false;
   if (lab.kind === 'needle') return lab.needle.obj.visible;
   if (lab.kind === 'contrast') return !!(C.contrast && C.contrast.obj.visible);
@@ -1988,6 +1993,7 @@ function updateOverlay(C, full) {
       if (lab.kind === 'needle') { lab.pick = { c: anchorOf(lab)[0], side: 'f' }; continue; }
       let best = null; const opts = [];
       for (const c of anchorOf(lab)) {
+        if (c.only && c.only !== C.S.view) continue;   /* labels.anchor_views: a point for one named view */
         if (!facing(c)) continue; const A = P(c.p); if (A[0] < 2 || A[0] > W - 2 || A[1] < 2 || A[1] > H - 2) continue;
         for (const side of sides) {
           const E = side === 'l' ? [xl, A[1]] : side === 'r' ? [xr, A[1]] : side === 't' ? [A[0], yt] : [A[0], yb], I = side === 'l' ? A[0] - tb[0] : side === 'r' ? tb[2] - A[0] : side === 't' ? A[1] - tb[1] : tb[3] - A[1];
@@ -2356,7 +2362,7 @@ function buildFurniture(C) {
   d.side.textContent = clean((def.orientation && def.orientation.side) || (st.side ? 'From ' + st.side : ''));
   /* bars */
   const both = man.presets.box && man.presets.stepped;
-  d.views.innerHTML = '<button type="button" class="cw3d-b go" data-a="tour" aria-pressed="false">Guide me</button><span>View</span>' + VIEWS.filter(v => v[0] !== 'along' || C.needles.length).map(v => `<button type="button" class="cw3d-b" data-v="${v[0]}" aria-pressed="false">${v[1]}</button>`).join('') + '<button type="button" class="cw3d-b" data-a="reset">Reset</button>'
+  d.views.innerHTML = '<button type="button" class="cw3d-b go" data-a="tour" aria-pressed="false">Guide me</button><span>View</span>' + VIEWS.filter(v => v[0] !== 'along' || (C.needles.length && !((C.def || {}).labels || {}).hide_along)).map(v => `<button type="button" class="cw3d-b" data-v="${v[0]}" aria-pressed="false">${v[1]}</button>`).join('') + '<button type="button" class="cw3d-b" data-a="reset">Reset</button>'
     + (both ? '<button type="button" class="cw3d-b" data-a="style" aria-pressed="false">Step the layers</button>' : '') + (C.probe ? '<button type="button" class="cw3d-b" data-a="probe" aria-pressed="true">Probe</button><button type="button" class="cw3d-b" data-a="beam" aria-pressed="true">Beam</button>' : '') + '<button type="button" class="cw3d-b" data-a="labels" aria-pressed="true">Labels</button>';
   if (C.needles.length) { d.ndl.innerHTML = `<span>Needle</span><button type="button" class="cw3d-b go" data-a="play">Play</button><input class="cw3d-rng" type="range" min="0" max="1000" step="1" value="1000" aria-label="Needle from the skin to its endpoint, then the local anaesthetic">${C.needles.length > 1 ? '<button type="button" class="cw3d-b" data-a="all">Show all needles</button>' : ''}${C.cath ? '<button type="button" class="cw3d-b" data-a="cath" aria-pressed="false">Catheter</button>' : ''}<p class="cw3d-ncap" aria-live="polite"></p>`; d.rng = d.ndl.querySelector('input'); d.ncap = d.ndl.querySelector('.cw3d-ncap'); } else d.ndl.hidden = true;
   d.lay.innerHTML = '<span>Layers</span>' + C.layers.map(L => `<button type="button" class="cw3d-b cw3d-chip" data-l="${esc(L.id)}" data-s="solid" title="${esc(L.full || L.name)}"><i style="background:${esc(L.swatch)}"></i>${esc(L.name)}<em></em></button>`).join('');

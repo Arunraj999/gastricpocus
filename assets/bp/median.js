@@ -97,7 +97,7 @@
       { to: "L-2", say: "The tip leaves the muscle and lies in the fat medial to the nerve. The wrist and fingers flex: the median nerve is answering.", hold: 2800 },
       { say: "Turn the current down. At 0.5 mA the twitch fades.", ma: 0.5, hold: 2400 },
       { to: "L+10", say: "Advance a millimetre. The twitch returns at 0.5 mA: the tip is close.", hold: 2400 },
-      { say: "Down to 0.2 mA. No twitch: the tip is not inside the nerve.", ma: 0.2, hold: 2800 },
+      { say: "Down to 0.2 mA. No twitch: the stimulator gives no sign that the tip is inside the nerve.", ma: 0.2, hold: 2800 },
       { say: "Inject against low pressure and watch the fluid spread round the nerve, beneath the aponeurosis.", inject: 1, vol: 5, hold: 4200 },
       { say: "In one forearm in 22 the nerve lay lateral to the artery: open Variations, above the image, to see why you scan first.", flash: 1, hold: 4600 },
       { say: "Now try it yourself: drag the needle, change the current, and see what happens off target.", hold: 3200 }
@@ -197,7 +197,7 @@
       { to: "L-2", say: "The tip lies in the plane beside the median nerve. The thumb moves across the palm: the median nerve is answering.", hold: 2800 },
       { say: "Turn the current down. At 0.5 mA the twitch fades.", ma: 0.5, hold: 2400 },
       { to: "L+10", say: "Advance a millimetre. The twitch returns at 0.5 mA: the tip is close.", hold: 2400 },
-      { say: "Down to 0.2 mA. No twitch: the tip is not inside the nerve.", ma: 0.2, hold: 2800 },
+      { say: "Down to 0.2 mA. No twitch: the stimulator gives no sign that the tip is inside the nerve.", ma: 0.2, hold: 2800 },
       { say: "Inject against low pressure. The plane opens and the fluid spreads round the nerve.", inject: 1, vol: 5, hold: 4200 },
       { say: "An artery runs with the median nerve in about one forearm in five: open Variations, above the image, and scan in colour before you needle.", flash: 1, hold: 4800 },
       { say: "Now try it yourself: drag the needle, change the current, and see what happens off target.", hold: 3200 }
@@ -293,7 +293,7 @@
       { to: "L-2", say: "Beneath the fascia, medial to the nerve. With the stimulator at 1.0 mA the thumb lifts away from the palm: the median nerve is answering.", on: 1, ma: 1, hold: 3000 },
       { say: "Turn the current down. At 0.5 mA the twitch fades.", ma: 0.5, hold: 2400 },
       { to: "L+12", say: "Advance a millimetre. The twitch returns at 0.5 mA: the tip is close.", hold: 2400 },
-      { say: "Down to 0.2 mA. No twitch: the tip is not inside the nerve.", ma: 0.2, hold: 2800 },
+      { say: "Down to 0.2 mA. No twitch: the stimulator gives no sign that the tip is inside the nerve.", ma: 0.2, hold: 2800 },
       { say: "Inject against low pressure and watch the fluid spread round the nerve, between the tendons.", inject: 1, vol: 5, hold: 4200 },
       { say: "Occasionally the nerve has already divided above the carpal tunnel: open Variations, above the image.", flash: 1, hold: 4400 },
       { say: "Now try it yourself: drag the needle, change the current, and see what happens off target.", hold: 3200 }

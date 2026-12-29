@@ -142,7 +142,7 @@
       { to: "L-2", say: "The tip lies at 6 o'clock beneath the artery, near the radial nerve. The wrist and fingers extend at 1.0 mA: the radial nerve is answering.", hold: 3000 },
       { say: "Turn the current down. At 0.5 mA the twitch fades.", ma: 0.5, hold: 2400 },
       { to: "L+9", say: "Advance a millimetre. The twitch returns at 0.5 mA: the tip is close.", hold: 2400 },
-      { say: "Down to 0.2 mA. No twitch: the tip is not inside the nerve.", ma: 0.2, hold: 2800 },
+      { say: "Down to 0.2 mA. No twitch: the stimulator gives no sign that the tip is inside the nerve.", ma: 0.2, hold: 2800 },
       { say: "Inject against low pressure. The fluid spreads beneath the artery and around it, towards the median, ulnar and radial nerves.", inject: 1, vol: 20, hold: 4200 },
       { say: "Next comes the second injection: choose Over the artery under Injection. Nerve positions also vary: open Variations, above the image.", flash: 1, hold: 5600 },
       tryIt
@@ -231,7 +231,7 @@
       { to: "L-20", say: "The stimulator is on at 1.0 mA. The elbow flexes: the musculocutaneous nerve is answering.", on: 1, ma: 1, hold: 3000 },
       { say: "Turn the current down. At 0.5 mA the twitch fades.", ma: 0.5, hold: 2400 },
       { to: "L", say: "Advance towards the nerve. The twitch returns at 0.5 mA: the tip is close.", hold: 2400 },
-      { say: "Down to 0.2 mA. No twitch: the tip is not inside the nerve.", ma: 0.2, hold: 2800 },
+      { say: "Down to 0.2 mA. No twitch: the stimulator gives no sign that the tip is inside the nerve.", ma: 0.2, hold: 2800 },
       { say: "Inject against low pressure. The fluid surrounds the nerve.", inject: 1, vol: 8, hold: 4200 },
       { say: "The nerve does not always lie here: it may be inside coracobrachialis, lie beside the artery or join the median nerve. Open Variations, above the image.", flash: 1, hold: 5600 },
       tryIt

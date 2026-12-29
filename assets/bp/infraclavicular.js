@@ -82,7 +82,7 @@
       { to: "L-2", say: "The tip lies behind the artery, near the posterior cord. The wrist and fingers extend at 1.0 mA: the posterior cord is answering.", hold: 3000 },
       { say: "Turn the current down. At 0.5 mA the twitch fades.", ma: 0.5, hold: 2400 },
       { to: "L+7", say: "Advance a millimetre. The twitch returns at 0.5 mA: the tip is close.", hold: 2400 },
-      { say: "Down to 0.2 mA. No twitch: the tip is not inside the cord.", ma: 0.2, hold: 2800 },
+      { say: "Down to 0.2 mA. No twitch: the stimulator gives no sign that the tip is inside the cord.", ma: 0.2, hold: 2800 },
       { say: "Inject against low pressure. The fluid spreads behind the artery and wraps round it in a U.", inject: 1, vol: 15, hold: 4200 },
       { say: "Not every patient is built like this. A second vein, cords lying on top of the artery or an aberrant vessel change the plan: open Variations, above the image.", flash: 1, hold: 5200 },
       { say: "Now try it yourself: drag the needle, change the current, and see what happens off target.", hold: 3200 }
