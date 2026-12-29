@@ -1522,6 +1522,8 @@ function defAnchor(A, text) {
   for (const k of Object.keys(A)) { if (!same(text, k)) continue; const v = A[k], p = Array.isArray(v) ? v : v && v.p; if (Array.isArray(p) && p.length === 3 && p.every(Number.isFinite)) return { p, label: k }; }
   return null;
 }
+/* labels.anchor_views { "<label words>": { "<view>": [u, v, w] } }: the point of a label in one named view only; null = no name in that view. labels.sides { "<label words>": "t" }: the sides a name may stand on (l, r wide; t, b narrow) */
+function defViews(L, text) { const A = (L || {}).anchor_views; if (A) for (const k of Object.keys(A)) if (same(text, k)) return A[k]; return null; }
 function buildLabels(C) {
   const man = C.man, def = C.def || {}, L = def.labels || {}, labs = [], recs = C.recs;
   let texts = L.picture && L.picture.slice();
@@ -1570,6 +1572,7 @@ function refreshCandidates(C) {
     }
     if (lab.kind === 'path') for (const q of lab.paths) for (const run of q.runs || []) if (run.length > 1) { for (const f of [0.5, 0.25, 0.75]) lab.cands.push({ p: run[Math.floor((run.length - 1) * f)].clone(), n: null, w: f === 0.5 ? 0 : 20, ray: true }); }
     if (lab.kind === 'cath') lab.cands = lab.cpts.map((p, i) => ({ p: p.clone(), n: null, w: i * 25, ray: true }));
+    { const av = defViews((C.def || {}).labels, lab.text); lab.viewPts = av; lab.want = defViews({ anchor_views: ((C.def || {}).labels || {}).sides }, lab.text); if (av) for (const k of Object.keys(av)) if (av[k]) lab.cands.push({ p: V3(av[k]), n: null, w: -31, fixed: true, only: k }); }   /* labels.anchor_views: a point for one named view */
     if (lab.fixed) lab.cands.push({ p: lab.fixed.p.clone(), n: s.axis === 'v' && Math.abs(lab.fixed.p.y - s.at) < 0.5 ? new THREE.Vector3(0, s.side || -1, 0) : null, w: -30, fixed: true });
     if (lab.kind === 'deposit' && !(lab.fixed && lab.fixed.only)) { const d = man.deposits[lab.dep], F = C.fields[lab.dep], cu = d.centre_uv[0], cv = s.axis === 'v' ? s.at + 0.2 * -(s.side || -1) : d.centre_uv[1];
       for (const du of [0, 0.45, -0.45]) { const u = cu + du * d.radius_u, fl = F && sampleField(F.f, F.floor, u, cv); if (fl == null || fl === false) continue; const rf = sampleField(F.f, F.roof, u, cv) + sampleField(F.f, F.lift, u, cv), pu = sampleField(F.f, F.push, u, cv); lab.cands.push({ p: new THREE.Vector3(u, s.at, (fl - pu + rf) / 2), n: new THREE.Vector3(0, s.side || -1, 0), w: du ? 25 : 0 }); } }
@@ -1667,12 +1670,14 @@ function updateOverlay(C, full) {
       if (lab.kind === 'needle') { lab.pick = { c: anchorOf(lab)[0], side: 'f' }; continue; }
       let best = null; const opts = [];
       for (const c of anchorOf(lab)) {
+        if (c.only ? c.only !== C.S.view : lab.viewPts && C.S.view in lab.viewPts) continue;
         if (!facing(c)) continue; const A = P(c.p); if (A[0] < 2 || A[0] > W - 2 || A[1] < 2 || A[1] > H - 2) continue;
         for (const side of sides) {
           const E = side === 'l' ? [xl, A[1]] : side === 'r' ? [xr, A[1]] : side === 't' ? [A[0], yt] : [A[0], yb], I = side === 'l' ? A[0] - tb[0] : side === 'r' ? tb[2] - A[0] : side === 't' ? A[1] - tb[1] : tb[3] - A[1];
           let cost = Math.max(0, I) * 1.6 + Math.hypot(A[0] - E[0], A[1] - E[1]) * 0.25 + (c.w || 0) - Math.min(c.d || 1, 3) * 9 + count[side] * (C.narrow ? 46 : 12) + (C.narrow && side === 't' && count.t >= 3 ? 240 : 0);
           for (const n of nd) { if (segCross(A, E, n.a, n.b)) cost += 520; const ds = distSeg(A, n.a, n.b); if (ds < 10) cost += 220 - ds * 12; }
           if (prb && lab.kind !== 'probe' && segRect(A, E, prb)) cost += 300;
+          if (lab.want && sides.some(k => lab.want.includes(k)) && !lab.want.includes(side)) cost += 1e5;
           opts.push({ c, side, cost, A });
         }
       }
@@ -2122,7 +2127,7 @@ async function start(C) {
   measure(C);
   if (!initGL(C)) {   /* no WebGL2: the poster of the default view, with the same words */
     C.needles = []; C.paths = []; C.layers = []; C.skipped = []; C.depLayer = { recs: [] }; C.layerById = new Map(); buildFurniture(C); d.load.hidden = true; d.still.hidden = true; d.views.hidden = d.lay.hidden = d.ndl.hidden = true;
-    const im = document.createElement('img'); im.className = 'cw3d-poster'; im.alt = clean(man.name) + ': picture of the default view.'; im.src = new URL(o.block + '.jpg?v=192', POSTERS).href; d.stage.appendChild(im); C.fallback = true; return getState(C);
+    const im = document.createElement('img'); im.className = 'cw3d-poster'; im.alt = clean(man.name) + ': picture of the default view.'; im.src = new URL(o.block + '.jpg?v=210', POSTERS).href; d.stage.appendChild(im); C.fallback = true; return getState(C);
   }
   measure(C); C.G.shared.uAtlas.value = C.blank = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); C.blank.needsUpdate = true;
   buildBlock(C);

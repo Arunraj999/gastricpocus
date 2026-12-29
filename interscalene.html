@@ -47,7 +47,7 @@
 <p>The interscalene block is one of the small set of basic blocks proposed as core skills for every anaesthetist.<a class="cite" href="#ref-13">13</a> It is still an invasive procedure with potentially serious complications, and should be performed by practitioners with appropriate experience.<a class="cite" href="#ref-15">15</a></p></section>
 
 <section id="anatomy"><h2>Anatomy</h2>
-<!--NORA-SCENE3D:start--><div class="scene3d" id="scene3d" data-scene="interscalene" style="min-height:420px;margin:12px 0 18px"></div><script type="module">
+<!--NORA-SCENE3D:start--><div class="scene3d" id="scene3d" data-scene="media/model3d/scenes/interscalene.json?v=210" style="min-height:420px;margin:12px 0 18px"></div><script type="module">
 /* NORA-SCENE3D: block-specific rotating 3D, local draft. Loads when it nears the screen; if it cannot load it is simply left out. */
 const host = document.getElementById('scene3d');
 const start = () => import('./assets/blockscene3d.js?v=191').then(m => { const sc = m.mountBlockScene(host, { scene: host.dataset.scene }); window.__scene3d = sc; return sc.ready.then(() => { host.dataset.ready = '1'; }); })
