@@ -2,7 +2,7 @@
    One engine; each block supplies its own scene in DATA. Original schematic drawings, not to scale. */
 (function () {
   "use strict";
-  var VER = 104;   /* v101 (v100 re-tagged at publish, 10 Dec 2026): virtual nerve stimulator with named motor responses (stim records, see docs/nora2-ai/blockplayer/stim-format.md) */
+  var VER = 104;   /* v101 (v100 re-tagged at publish, 10 Dec 2026): virtual nerve stimulator with named motor responses (stim records) */
   window.NORA_BLOCKPLAYER_VER = VER;
   var MM = 0.0952; /* 105 px = 1 cm */
   /* lower-case a leading ordinary word only, so "C5 root" and "EJV" keep their capitals */
@@ -568,7 +568,7 @@
   }
   /* v100 nerve stimulator records. A nerve shape may carry stim: { threshold_mA, pulse_ms, slope, limit_mm, responses: [{ movement, muscles,
      nerve, roots, acceptable, action, note, move, sketch }], sources: [...] }; a block may carry stim: { none, compartment, muscles_affected,
-     note, other: [...], start_mA, sources }. Format: docs/nora2-ai/blockplayer/stim-format.md. Without records the v99 behaviour is unchanged. */
+     note, other: [...], start_mA, sources }. Without records the v99 behaviour is unchanged. */
   var REDUCE = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   function stimRec(s) { return s && s.stim && s.stim.responses && s.stim.responses.length ? s.stim : null; }
   function respLine(r) { return esc(r.movement || "") + (r.muscles ? " (" + esc(r.muscles) + ")" : "") + (r.nerve || r.roots ? ": " + esc([r.nerve, r.roots].filter(Boolean).join(", ")) : ""); }
@@ -627,6 +627,7 @@
     if (B.stim && typeof B.stim === "object") Object.keys(B.stim).forEach(function (k) { var q = B.stim[k]; if (q && typeof q === "object" && !Array.isArray(q) && (q.responses || q.threshold_mA != null)) { B.shapes.forEach(function (s) { if (s.id === k) s.stim = q; }); delete B.stim[k]; } });
     var HAS_STIM = B.shapes.some(function (s) { return s.t === "nerve" && stimRec(s); }), NONE = !!(B.stim && B.stim.none), START_MA = B.stim && B.stim.start_mA != null ? +B.stim.start_mA : 0.5, PULSE = B.stim && B.stim.pulse_ms != null ? +B.stim.pulse_ms : 0.1;
     var I = B.inj, RL = B.recLab || { strong: ["Core structure", "core"], weak: ["Also recommended", "also recommended"] }, ORI = B.ori || ["Anteromedial", "Posterolateral"];
+    var DIR = B.entry[0] < 8 ? -1 : 1;   /* -1: the needle enters at the left edge of the image */
     var LX = { on: false, move: function () {}, off: function () {} };
     var u = "bp" + Math.random().toString(36).slice(2, 7), cite = function (n) { return n ? ' <a class="cite" href="#ref-' + n + '">' + n + "</a>" : ""; };
     var layer = function (an) {
@@ -677,7 +678,7 @@
       '<button data-x="lens" aria-pressed="false">Anatomy lens</button>' + (B.no3d || B.child || !HAS3D ? '' : '<button data-x="3d" aria-pressed="false">3D probe view</button>') + '<button data-x="sound" aria-pressed="true">Sound</button></div>' +
       (B.alts ? '<div class="bp-var bp-alt"><span>' + esc(B.altLabel || "Approach") + '</span>' + B.alts.map(function (q) { return '<button data-alt="' + q[0] + '" aria-pressed="' + (q[0] === el.getAttribute("data-block")) + '">' + esc(q[1]) + "</button>"; }).join("") + "</div>" : "") +
       (B.variants ? '<div class="bp-var"><span>' + esc(B.varLabel || "Variations") + '</span>' + B.variants.map(function (v, i) { return '<button data-var="' + i + '" aria-pressed="' + (i === VI) + '">' + esc(v.n) + (v.f ? " <b>" + v.f + "</b>" : "") + "</button>"; }).join("") + '<p class="bp-varn">' + esc(VV.t) + cite(B.varRef) + (VV.c ? cite(VV.c) : "") + "</p></div>" : "") +
-      '<div class="bp-main"><div class="bp-stage">' + svg + '<p class="bp-hint">Drag anywhere on the image to steer the needle tip. Arrow keys also work: left and right advance and withdraw, up and down change the angle. Each fascia resists the tip, tents, then gives with a pop.</p></div>' +
+      '<div class="bp-main"><div class="bp-stage">' + svg + '<p class="bp-hint">Drag anywhere on the image to steer the needle tip. Arrow keys also work: ' + (DIR > 0 ? 'left and right' : 'right and left') + ' advance and withdraw, up and down change the angle. Each fascia resists the tip, tents, then gives with a pop.</p></div>' +
       '<div class="bp-side"><div class="bp-card bp-where" aria-live="polite"></div>' +
       '<div class="bp-card bp-stim"><h4>Nerve stimulator <label class="bp-sw"' + (B.noStim || NONE ? ' style="display:none"' : '') + '><input type="checkbox" class="bp-on"> on</label></h4><div class="bp-cur"' + (B.noStim || NONE ? ' style="display:none"' : '') + '><button data-c="-0.1" aria-label="Reduce current">−</button><output>1.0 mA</output><button data-c="0.1" aria-label="Increase current">+</button><input type="range" min="0.1" max="2" step="0.1" value="1" class="bp-ma" aria-label="Stimulating current in milliamps"><small>2 Hz · ' + PULSE + ' ms</small></div><div class="bp-resp" aria-live="polite"></div></div>' +
       '<div class="bp-card bp-inj"><h4>Injection <span class="bp-vol">0 mL</span></h4><button data-a="inject">Test dose ' + (B.injScale || 1) + ' mL</button><button class="bp-hold" type="button" aria-label="Hold to inject; Enter adds ' + 5 * (B.injScale || 1) + ' mL">Hold to inject</button><button data-a="clear">Clear</button><div class="bp-psi"></div><div class="bp-injr" aria-live="polite"></div></div>' +
@@ -719,7 +720,7 @@
     }
     var name = function (z) { return byId[z] ? byId[z].n : B.zones[z][0]; };
     /* state */
-    var S = { tip: [B.entry[0] - 6, B.entry[1] + 3], on: false, ma: HAS_STIM && !NONE ? START_MA : 1, la: null, seen: {}, play: 0 };   /* a block with response records shows its start current (0.5 mA) before the stimulator is switched on, as the card says */
+    var S = { tip: [B.entry[0] - 6 * DIR, B.entry[1] + 3], on: false, ma: HAS_STIM && !NONE ? START_MA : 1, la: null, seen: {}, play: 0 };   /* a block with response records shows its start current (0.5 mA) before the stimulator is switched on, as the card says */
     var SV = null, svT = 0, svU = function () { if (!SV) return; clearTimeout(svT); svT = setTimeout(SV.update, 30); };
     var FR = { f: null, t0: 0, holes: {}, k: 0, pop: -1e9, popN: "" }, SND = { on: true };
     var nx = $$(".bp-ndl .nx"), pulse = $(".bp-ndl .pulse"), tw = $(".bp-twitch"), laE = $(".bp-la .la");
@@ -750,12 +751,12 @@
       if (S.ma <= 0.5 + 1e-9) return '<p class="bp-coach good"><b>Acceptable response at ' + S.ma.toFixed(1) + ' mA: the tip is close.</b> Turn the current down to 0.2 mA: the twitch must disappear. If it stays, the tip may be inside the nerve. A twitch between 0.2 and 0.5 mA did not rule out an intraneural tip, so confirm the tip position on ultrasound and inject only against low pressure.' + cite(B.refs.stim) + cite(B.refs.press) + "</p>";
       return '<p class="bp-coach"><b>Acceptable response.</b> Reduce the current in steps and advance only when the twitch fades, until it is still present at 0.5 mA or less.</p>'; }
     function otherList() { var O = B.stim && B.stim.other; if (!O || !O.length) return "";
-      return '<details class="bp-oth"><summary>Other responses to reject, not drawn on this image</summary><ul>' + O.map(function (r) { return "<li>" + respLine(r) + " " + respMark(r) + (r.note ? " <small>" + esc(r.note) + "</small>" : "") + "</li>"; }).join("") + "</ul>" + srcList(B.stim.sources, cite) + "</details>"; }
+      return '<details class="bp-oth"><summary>Other responses to reject</summary><ul>' + O.map(function (r) { return "<li>" + respLine(r) + " " + respMark(r) + (r.note ? " <small>" + esc(r.note) + "</small>" : "") + "</li>"; }).join("") + "</ul>" + srcList(B.stim.sources, cite) + "</details>"; }
     function stimSync() { $(".bp-cur output").textContent = S.ma.toFixed(1) + " mA"; $(".bp-ma").value = S.ma; $(".bp-on").checked = S.on; var m2 = $(".bp-ma2"), o2 = $(".bp-ma2o"), sb = $(".bp-stimbtn"); if (m2) m2.value = S.ma; if (o2) o2.textContent = S.ma.toFixed(1) + " mA"; if (sb) sb.setAttribute("aria-pressed", String(!!S.on)); }
     function draw() {
       if (scan) return;
       var e = B.entry, t = S.tip, dx = t[0] - e[0], dy = t[1] - e[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
-      var tf = "translate(" + t[0].toFixed(1) + " " + t[1].toFixed(1) + ") rotate(" + (Math.atan2(-dy, -dx) * 180 / Math.PI).toFixed(2) + ")"; nx.forEach(function (n) { n.setAttribute("transform", tf); });
+      var tf = "translate(" + t[0].toFixed(1) + " " + t[1].toFixed(1) + ") rotate(" + (Math.atan2(-dy, -dx) * 180 / Math.PI).toFixed(2) + ")" + (DIR < 0 ? " scale(1 -1)" : ""); nx.forEach(function (n) { n.setAttribute("transform", tf); });
       var tr = track(), z = tr.length ? tr[tr.length - 1].z || where(t[0], t[1]) : "air"; z = where(t[0], t[1]);
       var s = byId[z], depth = Math.max(0, (t[1] - 46) * MM / 10), head, body, warn = "";
       if (s) {
@@ -909,7 +910,7 @@
     function click() { if (!SND.on) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var t = AC.currentTime, n = AC.createBufferSource(), bf = AC.createBuffer(1, Math.round(AC.sampleRate * 0.03), AC.sampleRate), d = bf.getChannelData(0), i;
       for (i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); n.buffer = bf; var bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1800; var g = AC.createGain(); g.gain.value = 0.32; n.connect(bp); bp.connect(g); g.connect(AC.destination); n.start(t);
       var o = AC.createOscillator(), og = AC.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.07); og.gain.setValueAtTime(0.22, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.09); o.connect(og); og.connect(AC.destination); o.start(t); o.stop(t + 0.1); } catch (e) {} }
-    function popFx(f, x, y) { FR.pop = performance.now(); FR.popN = f.n; FR.k = 0; click(); try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {} FR.holes[f.id] = x; popE.setAttribute("x", (x + 9).toFixed(1)); popE.setAttribute("y", (y - 7).toFixed(1)); popE.classList.remove("on"); void popE.getBBox(); popE.classList.add("on"); }
+    function popFx(f, x, y) { FR.pop = performance.now(); FR.popN = f.n; FR.k = 0; click(); try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {} FR.holes[f.id] = x; popE.setAttribute("x", (DIR > 0 ? x + 9 : Math.max(36, x - 9)).toFixed(1)); if (DIR < 0) popE.setAttribute("text-anchor", "end"); popE.setAttribute("y", (y - 7).toFixed(1)); popE.classList.remove("on"); void popE.getBBox(); popE.classList.add("on"); }
     function steer(x, y) { var t = S.tip, e = B.entry, i, f, a0, a1; S.want = [x, y];
       if (FR.f) { f = FR.f; var yf = fy[f.id](x), d = y - yf;
         if (yf > 900 || d <= 0) { FR.f = null; tent(null); setTip(x, y); return; }          /* withdrawn, or slid off the end of the layer */
@@ -921,7 +922,7 @@
       setTip(x, y); }
     /* the guided run: no pushing needed, but each layer still gives with a pop */
     function passFx(t0, t1) { for (var i = 0; i < B.fascia.length; i++) { var f = B.fascia[i], a0 = fy[f.id](t0[0]), a1 = fy[f.id](t1[0]); if (a0 > 900 || a1 > 900) continue; if (t0[1] < a0 && t1[1] >= a1) { tent(f, t1[0], 5); setTimeout(function () { tent(null); }, 160); popFx(f, t1[0], a1); } } }
-    function setTip(x, y) { var e = B.entry; x = Math.max(8, Math.min(e[0] - 4, x)); y = Math.max(e[1] + 1 - (B.up || 0), Math.min(392, y)); S.tip = [x, y]; draw(); }
+    function setTip(x, y) { var e = B.entry; x = DIR > 0 ? Math.max(8, Math.min(e[0] - 4, x)) : Math.min(632, Math.max(e[0] + 4, x)); y = Math.max(e[1] + 1 - (B.up || 0), Math.min(392, y)); S.tip = [x, y]; draw(); }
     if (NOAN) ['[data-v="50"]', '[data-v="100"]', ".bp-wipe", '[data-x="lens"]'].forEach(function (q) { var e = $(q); if (e) { e.hidden = true; e.style.display = "none"; } });
     function setView(v) { if (NOAN) v = 0; v = Math.max(0, Math.min(100, +v)); var x = 640 * (1 - v / 100); $(".bp-clip").setAttribute("x", x); $(".bp-clipu").setAttribute("width", x); $(".bp-div").setAttribute("d", "M" + x + " 0V400"); $(".bp-div").style.opacity = v > 0 && v < 100 ? 1 : 0; $(".bp-wipe").value = v; $$("[data-v]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-v") === v)); }); el.classList.toggle("an-full", v >= 100); }
     function pick(id) { var s = byId[id]; if (!s) return; S.seen[id] = 1; var li = $('.bp-chk li[data-id="' + id + '"]'); if (li) li.classList.add("ok");
@@ -935,10 +936,10 @@
     sv.addEventListener("pointermove", function (ev) { if (LX.on) LX.move(toSvg(ev)); if (!drag || scan || LX.on) return; var p = toSvg(ev); if (!drag.moved && Math.hypot(p[0] - drag.p[0], p[1] - drag.p[1]) < 6) return; drag.moved = true; clearMsg(); steer(p[0], p[1]); ev.preventDefault(); });
     var up = function () { if (!drag) return; var d = drag; drag = null; if (!d.moved) { if (TQ.on) { if (d.id) answer(d.id); return; } if (d.id) pick(d.id); else if (d.f) { var f = B.fascia.filter(function (q) { return q.id === d.f; })[0]; $(".bp-where").className = "bp-card bp-where"; $(".bp-where").innerHTML = "<h4>" + esc(f.n) + "</h4><p>" + esc(f.t) + "</p>"; } } };
     sv.addEventListener("pointerup", up); sv.addEventListener("pointercancel", up);
-    sv.addEventListener("keydown", function (ev) { var k = ev.key, e = B.entry, t = FR.f && S.want ? S.want : S.tip, /* while a fascia tents, keep pushing along the line the learner is steering, not the clamped tip */ dx = t[0] - e[0], dy = t[1] - e[1], L = Math.hypot(dx, dy), a = Math.atan2(dy, -dx);
+    sv.addEventListener("keydown", function (ev) { var k = ev.key, e = B.entry, t = FR.f && S.want ? S.want : S.tip, /* while a fascia tents, keep pushing along the line the learner is steering, not the clamped tip */ dx = t[0] - e[0], dy = t[1] - e[1], L = Math.hypot(dx, dy), a = Math.atan2(dy, -dx * DIR);
       if (ev.target.closest && ev.target.closest(".st") && (k === "Enter" || k === " ")) { pick(ev.target.closest(".st").getAttribute("data-id")); ev.preventDefault(); return; }
-      if (scan) return; if (k === "ArrowLeft") L += 4; else if (k === "ArrowRight") L -= 4; else if (k === "ArrowDown") a += 0.03; else if (k === "ArrowUp") a -= 0.03; else return;
-      ev.preventDefault(); stop(); clearMsg(); L = Math.max(6, L); steer(e[0] - Math.cos(a) * L, e[1] + Math.sin(a) * L); });
+      if (scan) return; if (k === "ArrowLeft") L += 4 * DIR; else if (k === "ArrowRight") L -= 4 * DIR; else if (k === "ArrowDown") a += 0.03; else if (k === "ArrowUp") a -= 0.03; else return;
+      ev.preventDefault(); stop(); clearMsg(); L = Math.max(6, L); steer(e[0] - DIR * Math.cos(a) * L, e[1] + Math.sin(a) * L); });
     sv.setAttribute("tabindex", "0");
     el.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return;
       if (b.hasAttribute("data-pick")) { pick(b.getAttribute("data-pick")); return; }
@@ -961,7 +962,7 @@
     function ask(fb) { var pool = B.shapes.filter(function (s) { return s.id !== TQ.q; }), s = pool[Math.floor(Math.random() * pool.length)]; TQ.q = s.id; $$(".st").forEach(function (g) { g.classList.remove("sel"); });
       $(".bp-where").className = "bp-card bp-where"; $(".bp-where").innerHTML = (fb || "") + "<h4>Test me · " + TQ.ok + " of " + TQ.n + '</h4><p class="bp-z">Find: ' + esc(s.n) + ".</p><p><small>Labels are hidden while the test runs.</small></p>"; }
     function answer(id) { TQ.n++; var good = id === TQ.q, s = byId[TQ.q]; if (good) TQ.ok++; ask('<p class="bp-coach ' + (good ? "good" : "bad") + '">' + (good ? "<b>Correct.</b> " : "<b>Not quite.</b> You tapped: " + esc(byId[id] ? byId[id].n : "background") + ". ") + esc(s.n) + ": " + esc(s.x.split(". ")[0]) + ".</p>"); }
-    function reset() { if (scan) { home(); return; } S.on = false; S.ma = HAS_STIM && !NONE ? START_MA : 1; S.maSet = 0; FR.f = null; FR.holes = {}; tent(null); clearLa(); setTip(B.entry[0] - 6, B.entry[1] + 3); $$(".st").forEach(function (g) { g.classList.remove("sel"); }); }
+    function reset() { if (scan) { home(); return; } S.on = false; S.ma = HAS_STIM && !NONE ? START_MA : 1; S.maSet = 0; FR.f = null; FR.holes = {}; tent(null); clearLa(); setTip(B.entry[0] - 6 * DIR, B.entry[1] + 3); $$(".st").forEach(function (g) { g.classList.remove("sel"); }); }
     /* guided run: the same controls, moved for the learner, with a caption at each step */
     var cap = document.createElement("div"); cap.className = "bp-capn"; $(".bp-stage").appendChild(cap);
     function stop() { if (!S.play) return; S.play = 0; cap.classList.remove("on"); $(".bp-play").textContent = "Play the block"; }

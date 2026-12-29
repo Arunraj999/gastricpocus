@@ -412,7 +412,7 @@
 <script src="assets/usim.js"></script>
 <script src="assets/site.js?v=115"></script>
 <script src="assets/bp/subtenon.js?v=6"></script>
-<script src="assets/blockplayer.js?v=137"></script>
+<script src="assets/blockplayer.js?v=143"></script>
 <script>/* This block is not done under ultrasound: its player opens on the anatomy view and offers no ultrasound view or scanner tools. */
 (function () { var HIDE = ['.bp-bar [data-v="0"]', '.bp-bar [data-v="50"]', ".bp-bar .bp-wipe", '[data-x="motion"]', '[data-x="doppler"]', '[data-x="stim"]', ".bp-stimcur", '[data-x="lens"]'];
   function fix(el) { var a = el.querySelector('.bp-bar [data-v="100"]'); if (!a || a.getAttribute("data-only")) return; a.setAttribute("data-only", "1"); a.click(); HIDE.forEach(function (q) { [].forEach.call(el.querySelectorAll(q), function (x) { x.hidden = true; x.style.display = "none"; }); }); }

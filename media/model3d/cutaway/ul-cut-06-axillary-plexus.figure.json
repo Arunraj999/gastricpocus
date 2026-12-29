@@ -1,0 +1,831 @@
+{
+ "about": "Figure words for the tissue block \"ul-cut-06-axillary-plexus\". Illustrative. Draft awaiting review.",
+ "blocks": [
+  {
+   "id": "ul-cut-06-axillary-plexus",
+   "page": "axillary-plexus.html",
+   "block": "Axillary brachial plexus block with the musculocutaneous nerve",
+   "population": "adult",
+   "variant": "Ultrasound-guided, in plane from the front of the arm: under the artery, over the artery, then beside the musculocutaneous nerve.",
+   "show_first": true,
+   "caption": "Adult anatomy model. The nerves, vessels, muscles, tendon and deep fascia are constructed from published anatomy; skin, fat and deep tissue are illustrative; the humerus is a real bone shape. Not to scale. Draft awaiting review.",
+   "patient_still": {
+    "position": "Lying flat, the head turned away, the right arm out to the side and up, the elbow bent, the palm resting behind the head.",
+    "caption": "Adult man (illustrative). Lying flat, the right arm out to the side and up, the palm behind the head. The needle comes from the front (biceps) side of the arm.",
+    "probe": {
+     "site": "Inner side of the upper arm at the armpit fold",
+     "orientation": "Across the arm, front to back",
+     "src": []
+    }
+   },
+   "box": {
+    "where": "A block of the inner side of the right upper arm at the armpit fold, cut in the plane of the probe down to the humerus. The front of the arm and the needle are on the left; the back is on the right; skin on top. The block runs from the scan face towards the armpit.",
+    "style": "box",
+    "why": "Three nerves round the artery on the conjoint tendon, and the musculocutaneous nerve apart from them between biceps and coracobrachialis."
+   },
+   "layers": [
+    {
+     "name": "Skin",
+     "kind": "skin",
+     "in_data": true,
+     "data_name": "skin",
+     "number": null,
+     "src": [],
+     "note": "body surface with the arm out, pressed flat under the probe; thickness drawn",
+     "show": "label"
+    },
+    {
+     "name": "Subcutaneous tissue",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "fat",
+     "number": null,
+     "src": [],
+     "note": "drawn; thickness a figure choice",
+     "show": "label"
+    },
+    {
+     "name": "Deep fascia (constructed)",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "deep_fascia",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed: a thin sheet over the muscles and the vessels and nerves",
+     "show": "label"
+    },
+    {
+     "name": "Biceps, short head (constructed)",
+     "kind": "muscle",
+     "in_data": false,
+     "data_name": "short_head_of_biceps_brachii_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed layer at the front, nearer the skin, as on the ultrasound picture of this approach. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Coracobrachialis (constructed)",
+     "kind": "muscle",
+     "in_data": false,
+     "data_name": "coracobrachialis_muscle_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed layer behind and deep to biceps, as on the ultrasound picture of this approach. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Musculocutaneous nerve (constructed)",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "mcn_nerve_tube_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed: in the plane between biceps and coracobrachialis, away from the artery [CA]",
+     "show": "label"
+    },
+    {
+     "name": "Fat and connective tissue round the vessels and nerves",
+     "kind": "fat",
+     "in_data": false,
+     "data_name": "nvfat",
+     "number": null,
+     "src": [],
+     "note": "drawn",
+     "show": "key"
+    },
+    {
+     "name": "Axillary artery (constructed)",
+     "kind": "artery",
+     "in_data": true,
+     "data_name": "axillary_artery_tube_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed: a closed round tube, central and close to the skin, as on the ultrasound picture of this approach",
+     "show": "label"
+    },
+    {
+     "name": "Axillary vein (constructed)",
+     "kind": "vein",
+     "in_data": true,
+     "data_name": "axillary_vein_tube_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed: behind the artery, a little nearer the skin, drawn a little flattened by the probe",
+     "show": "label"
+    },
+    {
+     "name": "Median nerve (constructed)",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "median_nerve_tube_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed: on the front, skin side of the artery",
+     "show": "label"
+    },
+    {
+     "name": "Ulnar nerve (constructed)",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "ulnar_nerve_tube_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed: on the back, skin side of the artery",
+     "show": "label"
+    },
+    {
+     "name": "Radial nerve (constructed)",
+     "kind": "nerve",
+     "in_data": true,
+     "data_name": "radial_nerve_tube_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed: behind and deep to the artery, on the conjoint tendon",
+     "show": "label"
+    },
+    {
+     "name": "Conjoint tendon (constructed)",
+     "kind": "tendon",
+     "in_data": false,
+     "data_name": "conjoint_tendon__ax_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed: the tendon of teres major and latissimus dorsi, passing behind the artery to the humerus",
+     "show": "label"
+    },
+    {
+     "name": "Teres major and latissimus dorsi (constructed)",
+     "kind": "muscle",
+     "in_data": false,
+     "data_name": "teres_major_latissimus__ax_r",
+     "number": null,
+     "src": [
+      "CA"
+     ],
+     "note": "constructed: the muscle behind the tendon. Fibre lines illustrative",
+     "show": "label"
+    },
+    {
+     "name": "Humerus",
+     "kind": "bone",
+     "in_data": true,
+     "data_name": "humerus_r",
+     "number": null,
+     "src": [
+      "MODEL"
+     ],
+     "note": "real bone shape, set deep to the muscles",
+     "show": "label"
+    },
+    {
+     "name": "Deep tissue",
+     "kind": "fascia",
+     "in_data": false,
+     "data_name": "deep",
+     "number": null,
+     "src": [],
+     "note": "drawn",
+     "show": "key"
+    }
+   ],
+   "target": {
+    "name": "Round the axillary artery, and beside the musculocutaneous nerve",
+    "where": "on the conjoint tendon under the artery; over the skin side of the artery; between biceps and coracobrachialis",
+    "src": [
+     "bernucci2012"
+    ]
+   },
+   "needles": [
+    {
+     "name": "First stop: under the artery, by the radial nerve",
+     "approach": "in plane, front to back",
+     "from": "just in front of the front end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Deep fascia (constructed)",
+      "Biceps, short head (constructed)",
+      "Fat and connective tissue round the vessels and nerves",
+      "Coracobrachialis (constructed)"
+     ],
+     "through_note": "",
+     "endpoint": "Under the artery, on the conjoint tendon, by the radial nerve",
+     "src": [
+      "bernucci2012"
+     ],
+     "role": "block"
+    },
+    {
+     "name": "Second stop: over the artery, by the median and ulnar nerves",
+     "approach": "in plane, front to back",
+     "from": "just in front of the front end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Deep fascia (constructed)",
+      "Biceps, short head (constructed)",
+      "Fat and connective tissue round the vessels and nerves"
+     ],
+     "through_note": "",
+     "endpoint": "Over the skin side of the artery, by the median and ulnar nerves",
+     "src": [],
+     "role": "block"
+    },
+    {
+     "name": "Third stop: beside the musculocutaneous nerve",
+     "approach": "in plane, front to back",
+     "from": "just in front of the front end of the probe",
+     "through": [
+      "Skin",
+      "Subcutaneous tissue",
+      "Deep fascia (constructed)",
+      "Biceps, short head (constructed)",
+      "Fat and connective tissue round the vessels and nerves"
+     ],
+     "through_note": "",
+     "endpoint": "Between biceps and coracobrachialis, beside the musculocutaneous nerve",
+     "src": [
+      "bernucci2012"
+     ],
+     "role": "block"
+    }
+   ],
+   "deposits": [
+    {
+     "name": "First deposit: under the artery",
+     "plane": "between the artery and the conjoint tendon. Extent illustrative.",
+     "needle": "First stop: under the artery, by the radial nerve",
+     "src": [
+      "bernucci2012"
+     ]
+    },
+    {
+     "name": "Second deposit: over the artery",
+     "plane": "over the skin side of the artery. Extent illustrative.",
+     "needle": "Second stop: over the artery, by the median and ulnar nerves",
+     "src": []
+    },
+    {
+     "name": "Third deposit: round the musculocutaneous nerve",
+     "plane": "between biceps and coracobrachialis, round the nerve. Extent illustrative.",
+     "needle": "Third stop: beside the musculocutaneous nerve",
+     "src": [
+      "bernucci2012"
+     ]
+    }
+   ],
+   "danger": [
+    {
+     "name": "Axillary artery",
+     "where": "between the first and second stops: the needle passes under it and then over it",
+     "src": [
+      "CA"
+     ]
+    },
+    {
+     "name": "Axillary vein",
+     "where": "behind the artery; easily flattened by the probe, and there may be more than one vein",
+     "src": [
+      "CA"
+     ]
+    },
+    {
+     "name": "Median nerve",
+     "where": "in front of the artery, just deep to the path of the second stop",
+     "src": [
+      "CA"
+     ]
+    }
+   ],
+   "conflicts": [
+    "Order of the injections. In one trial the musculocutaneous nerve was blocked first, followed by one injection behind the artery [bernucci2012]. Here the injections round the artery come first."
+   ],
+   "definition_id": "axillary-plexus",
+   "key_layers": {},
+   "labels": {
+    "picture": [
+     "Axillary vein",
+     "Median nerve",
+     "Musculocutaneous nerve",
+     "Axillary artery",
+     "Radial nerve",
+     "Ulnar nerve",
+     "Conjoint tendon",
+     "Skin",
+     "Subcutaneous tissue",
+     "Deep fascia",
+     "Biceps, short head",
+     "Coracobrachialis",
+     "Teres major and latissimus dorsi",
+     "Humerus",
+     "First stop",
+     "Second stop",
+     "Third stop",
+     "First deposit",
+     "Second deposit",
+     "Third deposit"
+    ],
+    "anchors": {
+     "Conjoint tendon (constructed)": [
+      -9.8,
+      0.0,
+      -29.951
+     ],
+     "Teres major and latissimus dorsi (constructed)": [
+      18.6,
+      0.0,
+      -26.185
+     ],
+     "Biceps, short head (constructed)": [
+      -28.0,
+      0.0,
+      -23.218
+     ],
+     "Coracobrachialis (constructed)": [
+      -14.2,
+      0.0,
+      -27.155
+     ],
+     "Humerus": [
+      -9.2,
+      0.0,
+      -39.8
+     ],
+     "Skin": [
+      -45.2,
+      0.0,
+      -19.77
+     ],
+     "Subcutaneous tissue": [
+      -27.2,
+      0.0,
+      -2.27
+     ],
+     "Deep fascia (constructed)": [
+      -27.1,
+      0.0,
+      -3.51
+     ],
+     "Axillary artery (constructed)": [
+      2.7,
+      0.0,
+      -11.8
+     ],
+     "Axillary vein (constructed)": [
+      12.2,
+      0.0,
+      -10.0
+     ],
+     "Median nerve (constructed)": [
+      -0.6,
+      0.0,
+      -8.5
+     ],
+     "Ulnar nerve (constructed)": [
+      7.0,
+      0.0,
+      -6.9
+     ],
+     "Radial nerve (constructed)": [
+      7.1,
+      0.0,
+      -13.55
+     ]
+    },
+    "deposit_anchors": {
+     "First deposit: under the artery": [
+      [
+       1,
+       0,
+       -15
+      ],
+      [
+       -0.5,
+       0,
+       -15
+      ],
+      [
+       3.5,
+       0,
+       -15
+      ],
+      [
+       2.5,
+       0,
+       -15.5
+      ],
+      [
+       0.5,
+       0,
+       -14
+      ]
+     ],
+     "Second deposit: over the artery": [
+      [
+       2,
+       0,
+       -6.3
+      ],
+      [
+       0.9,
+       0,
+       -5.7
+      ],
+      [
+       3.5,
+       0,
+       -6
+      ],
+      [
+       4.5,
+       0,
+       -5.6
+      ],
+      [
+       -1.5,
+       0,
+       -11.4
+      ],
+      [
+       8,
+       0,
+       -9.4
+      ]
+     ],
+     "Third deposit: round the musculocutaneous nerve": [
+      [
+       -12,
+       0,
+       -16.7
+      ],
+      [
+       -15.3,
+       0,
+       -21.4
+      ],
+      [
+       -11.5,
+       0,
+       -16
+      ],
+      [
+       -15.5,
+       0,
+       -20.7
+      ]
+     ]
+    },
+    "numbers_on_bone": [],
+    "first_six_at_360px": [
+     "Axillary artery",
+     "Median nerve",
+     "Ulnar nerve",
+     "Radial nerve",
+     "Musculocutaneous nerve",
+     "Conjoint tendon",
+     "Axillary vein"
+    ],
+    "key_only": [
+     "Fat and connective tissue round the vessels and nerves",
+     "Deep tissue"
+    ],
+    "sides": {
+     "Median nerve": "lt",
+     "Musculocutaneous nerve": "lb",
+     "Biceps, short head": "l",
+     "Coracobrachialis": "l",
+     "Conjoint tendon": "lb",
+     "Ulnar nerve": "rt",
+     "Axillary vein": "rt",
+     "Axillary artery": "lb",
+     "Radial nerve": "rb"
+    },
+    "keep_clear": [
+     "Axillary artery",
+     "Axillary vein",
+     "Median nerve",
+     "Ulnar nerve",
+     "Radial nerve",
+     "Musculocutaneous nerve"
+    ],
+    "narrow_dot": 1.4,
+    "needle_moving": "Needle",
+    "fit_hub": {
+     "under": 0.357
+    },
+    "leave_out": [
+     "Skin",
+     "Subcutaneous tissue",
+     "Deep fascia",
+     "Teres major and latissimus dorsi",
+     "Humerus"
+    ],
+    "clear_marks": {
+     "dot": 1.8
+    },
+    "off_step_narrow": {
+     "Musculocutaneous nerve": [
+      "Needle at its endpoint",
+      "=Local anaesthetic",
+      "Needle, second stop",
+      "Local anaesthetic, second"
+     ],
+     "Radial nerve": [
+      "Needle, second stop",
+      "Local anaesthetic, second",
+      "Needle, next stop",
+      "Local anaesthetic, third"
+     ],
+     "Ulnar nerve": [
+      "Needle at its endpoint",
+      "=Local anaesthetic",
+      "Needle, next stop",
+      "Local anaesthetic, third"
+     ],
+     "Axillary vein": [
+      "Needle at its endpoint",
+      "=Local anaesthetic",
+      "Needle, second stop",
+      "Local anaesthetic, second",
+      "Needle, next stop",
+      "Local anaesthetic, third",
+      "Conjoint",
+      "Teres",
+      "Humerus",
+      "<Whole block",
+      "<free",
+      "<Probe",
+      "<Needle"
+     ],
+     "Biceps, short head": [
+      "Needle"
+     ],
+     "Median nerve": [
+      "Needle at its endpoint",
+      "=Local anaesthetic",
+      "Needle, next stop",
+      "Local anaesthetic, third",
+      "<Local anaesthetic, second"
+     ]
+    }
+   },
+   "tour": [
+    {
+     "n": 1,
+     "adds": "Skin",
+     "caption": "Skin of the inner side of the right upper arm at the armpit fold. The front (anterior) is on the left and the back (posterior) on the right.",
+     "cite": []
+    },
+    {
+     "n": 2,
+     "adds": "Subcutaneous tissue",
+     "caption": "Subcutaneous tissue, thin here.",
+     "cite": []
+    },
+    {
+     "n": 3,
+     "adds": "Deep fascia",
+     "caption": "The deep fascia of the arm.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 4,
+     "adds": "Biceps, short head",
+     "caption": "The short head of biceps, at the front of the arm.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 5,
+     "adds": "Coracobrachialis",
+     "caption": "Coracobrachialis, behind and deep to biceps.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 6,
+     "adds": "Musculocutaneous nerve",
+     "caption": "The musculocutaneous nerve runs in the plane between biceps and coracobrachialis, away from the other nerves.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 7,
+     "adds": "Fat and connective tissue round the vessels and nerves",
+     "caption": "Fat and loose connective tissue, in which the vessels and the other three nerves lie. Drawn pale so that the nerves stand out.",
+     "cite": []
+    },
+    {
+     "n": 8,
+     "adds": "Axillary artery",
+     "caption": "The axillary artery, round and close to the skin.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 9,
+     "adds": "Axillary vein",
+     "caption": "The axillary vein, behind the artery. The probe flattens it a little; the artery stays round.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 10,
+     "adds": "Median nerve",
+     "caption": "The median nerve, in front of the artery on the skin side.",
+     "cite": [
+      "CA",
+      "silva2014",
+      "han2014"
+     ]
+    },
+    {
+     "n": 11,
+     "adds": "Ulnar nerve",
+     "caption": "The ulnar nerve, behind the artery on the skin side. It may lie in front of the vein, as here, or deep to it.",
+     "cite": [
+      "CA",
+      "silva2014",
+      "han2014"
+     ]
+    },
+    {
+     "n": 12,
+     "adds": "Radial nerve",
+     "caption": "The radial nerve, behind and deep to the artery.",
+     "cite": [
+      "CA",
+      "han2014",
+      "silva2014"
+     ]
+    },
+    {
+     "n": 13,
+     "adds": "Conjoint tendon",
+     "caption": "The conjoint tendon of teres major and latissimus dorsi passes under the artery. The two tendons lie against each other and are often separate. The radial nerve lies on them. The tendon is an important landmark for the block.",
+     "cite": [
+      "CA",
+      "lin2025",
+      "gray2009"
+     ]
+    },
+    {
+     "n": 14,
+     "adds": "Teres major and latissimus dorsi",
+     "caption": "Teres major and latissimus dorsi, the muscles of the tendon.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 15,
+     "adds": "Humerus and deep tissue",
+     "caption": "The humerus, deep to the muscles.",
+     "cite": [
+      "MODEL"
+     ]
+    },
+    {
+     "n": 16,
+     "adds": "Probe",
+     "caption": "The probe is held from the feet side, low at the armpit fold, across the arm, front to back.",
+     "cite": []
+    },
+    {
+     "n": 17,
+     "adds": "Needle, tip in Biceps, short head (constructed)",
+     "caption": "The needle enters the skin just in front of the front end of the probe, in plane, and passes towards the back of the arm through biceps and the edge of coracobrachialis.",
+     "cite": []
+    },
+    {
+     "n": 18,
+     "adds": "Needle at its endpoint",
+     "caption": "First stop: the tip under the artery, on the conjoint tendon, by the radial nerve.",
+     "cite": [
+      "bernucci2012"
+     ]
+    },
+    {
+     "n": 19,
+     "adds": "Local anaesthetic",
+     "caption": "The first deposit spreads under the artery, round towards the radial nerve. Spread shown is illustrative.",
+     "cite": [
+      "bernucci2012"
+     ]
+    },
+    {
+     "n": 20,
+     "adds": "Needle, second stop",
+     "caption": "The needle is withdrawn to just under the skin and passed over the skin side of the artery, by the median and ulnar nerves.",
+     "cite": []
+    },
+    {
+     "n": 21,
+     "adds": "Local anaesthetic, second deposit",
+     "caption": "The second deposit spreads over the artery, so that fluid lies all round it. Spread shown is illustrative.",
+     "cite": []
+    },
+    {
+     "n": 22,
+     "adds": "Needle, next stop",
+     "caption": "The needle is withdrawn to just under the skin again and turned to the plane between biceps and coracobrachialis, beside the musculocutaneous nerve.",
+     "cite": [
+      "CA"
+     ]
+    },
+    {
+     "n": 23,
+     "adds": "Local anaesthetic, third deposit",
+     "caption": "The third deposit is a separate pool round the musculocutaneous nerve. Spread shown is illustrative.",
+     "cite": [
+      "bernucci2012"
+     ]
+    },
+    {
+     "n": 24,
+     "adds": "Whole block, free turning",
+     "caption": "The whole block with the three deposits. Turn it freely.",
+     "cite": []
+    }
+   ],
+   "key": [
+    "Solid: the humerus, real bone shape.",
+    "Constructed from published anatomy: the deep fascia, biceps, coracobrachialis, the conjoint tendon with teres major and latissimus dorsi, the artery, the vein and the four nerves, laid out as on the ultrasound picture of this approach.",
+    "Nerves: tubes with their epineurium and fascicles on the cut; the number, size and layout of the fascicles are illustrative.",
+    "Vessels: closed tubes, coloured; no lumen is shown. The vein is drawn a little flattened under the probe.",
+    "Drawn, illustrative: skin thickness, subcutaneous tissue, the fat and connective tissue round the vessels and nerves, the deep tissue, fibre lines.",
+    "Needle path and spread of local anaesthetic are illustrative."
+   ],
+   "orientation": {
+    "side": "Inner side of the right upper arm, at the armpit fold",
+    "faces": {
+     "u_plus": "Back",
+     "u_minus": "Front",
+     "v_plus": "Towards the armpit",
+     "v_minus": "Towards the hand (the viewer stands here)",
+     "w_plus": "Superficial (the skin)",
+     "w_minus": "Deep (towards the humerus)"
+    },
+    "opening_view": "Three-quarter from the hand side and slightly above."
+   },
+   "real_vs_drawn": {
+    "real": [
+     "humerus (bone shape)"
+    ],
+    "drawn": [
+     "skin thickness",
+     "subcutaneous tissue",
+     "fat and connective tissue round the vessels and nerves",
+     "deep tissue",
+     "fibre lines",
+     "needle, probe and deposits"
+    ],
+    "constructed": [
+     "deep fascia",
+     "biceps, coracobrachialis, conjoint tendon, teres major and latissimus dorsi",
+     "axillary artery and vein",
+     "median, ulnar, radial and musculocutaneous nerves"
+    ]
+   },
+   "lead": "The block of tissue under the probe, enlarged. Drag the block to turn it; select it first to zoom."
+  }
+ ],
+ "source_ids": {
+  "bernucci2012": "Bernucci et al. 2012, PMID 22660484, doi 10.1097/AAP.0b013e3182576b6f: one injection behind the artery after the musculocutaneous nerve, compared with an injection at each nerve.",
+  "CA": "3D anatomy atlas (Elsevier), consulted as a reference: biceps, coracobrachialis, teres major, latissimus dorsi, the axillary artery and vein, the median, ulnar, radial and musculocutaneous nerves.",
+  "MODEL": "Z-Anatomy model (CC BY-SA 4.0, on BodyParts3D): the humerus.",
+  "lin2025": "Lin et al. 2025, PMID 40766801, doi 10.1002/jeo2.70391: in 12 cadaver shoulders the latissimus dorsi tendon always lay in front of teres major; the two were distinct in 8 and joined along the lower border in 4.",
+  "silva2014": "Silva et al. 2014, PMID 24161518, doi 10.1016/j.redar.2013.07.009: ultrasound of both arms in 50 volunteers; the median nerve lay anterolateral to the artery in 85%, the ulnar nerve anteromedial in 90% (in front of the vein in 46%, deep to it in 54%).",
+  "han2014": "Han et al. 2014, PMID 25473459, doi 10.4097/kjae.2014.67.5.310: ultrasound in 131 patients with the arm out at 90 degrees; the commonest places on a clock face round the artery were 10 to 11 for the median, 1 to 2 for the ulnar and 3 to 5 for the radial nerve.",
+  "gray2009": "Gray 2009, PMID 19282718, doi 10.1097/AAP.0b013e31819a2753 (letter): the conjoint tendon as an important landmark for the ultrasound-guided axillary block."
+ },
+ "credit": "Anatomy: Z-Anatomy (CC BY-SA 4.0), built on BodyParts3D (CC BY-SA 2.1 JP). Adult body surface: MakeHuman (CC0). Patient picture: body surface and skin derived from MakeHuman (CC0), rendered for NORA²."
+}
