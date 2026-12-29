@@ -157,7 +157,7 @@
   };
 
   BP.digital_transthecal = {
-    title: "Digital nerve block, transthecal technique: base of the finger, palm up",
+    title: "Digital nerve block, modified transthecal technique: over the proximal phalanx, palm up",
     alts: ALTS, altLabel: "Technique",
     entry: [318, 46], target: [310, 126], mm: 0.055, ori: ["Radial", "Ulnar"],
     scanTitle: "Cross-section at the base of the finger, palm up",
@@ -166,7 +166,7 @@
     shapes: PALMAR,
     groove: "M206 205C212 162 250 122 300 122C350 122 388 162 394 205Z",
     zones: {
-      air: ["Above the skin", "The needle has not entered yet. In this model it enters the palmar crease at the base of the finger, in the midline."],
+      air: ["Above the skin", "The needle has not entered yet. In this model it enters the palm side of the finger over the proximal phalanx, in the midline."],
       subcut: ["Skin surface", "The outer layer of the skin."],
       tri: ["Dermis", "Within or just beneath the thick palmar skin. An injection here raises a wheal and does not reach the sheath."],
       groove: ["Inside the flexor tendon sheath", "The potential space between the sheath and the tendons. Local anaesthetic placed here leaves the sheath and reaches the digital nerves."],
@@ -189,7 +189,7 @@
       tail: "In a meta-analysis of 14 randomised trials and one prospective study, onset, duration, pain and incomplete anaesthesia were similar for the three techniques; in an earlier meta-analysis the transthecal injection hurt more."
     },
     steps: [
-      { to: 6, say: "In this model the needle enters the palmar flexion crease at the base of the finger, in the midline, and points straight down. A 45° angle directed towards the fingertip has also been described." },
+      { to: 6, say: "In this model the needle enters the palm side of the finger over the proximal phalanx, in the midline, and points straight down: the modified transthecal technique. One study in children injected midway between the crease at the base of the finger and the crease of the proximal interphalangeal (PIP) joint. As published, the needle passes through both tendons to bone and is then withdrawn until the fluid flows into the sheath; here it stops over the tendons. A 45° angle directed towards the fingertip has also been described." },
       { to: "pre+3", fas: "pre", hold: 2600 },
       { to: "groove+3", say: "Through the palmar fat and the roof of the flexor sheath. The tip now lies in the potential space over the tendons.", hold: 3200 },
       { to: "L", say: "Stay over the tendons. If the tip is in a tendon, injection is hard: withdraw a millimetre.", hold: 2600 },
