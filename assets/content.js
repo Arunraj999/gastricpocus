@@ -292,6 +292,8 @@ window.NORA = {
     /* On the site but not in his inventory (sympathetic block): */
     { name: "Stellate ganglion block", region: "head", page: "stellate-ganglion.html", also: "SGB sympathetic Horner cervical sympathetic chain C6 complex regional pain syndrome PTSD arrhythmia" },
     { name: "Paediatric regional anaesthesia: introduction and body map", region: "paed", page: "paediatric-ra.html", also: "children child infant neonate paediatric pediatric body map dosing" },
+    { name: "Scalp nerve blocks in children", region: "paed", page: "paediatric-scalp.html", also: "scalp block craniotomy craniosynostosis supraorbital supratrochlear auriculotemporal zygomaticotemporal head pins neurosurgery children infant" },
+    { name: "Greater and lesser occipital nerve blocks in children", region: "paed", page: "paediatric-occipital.html", also: "occipital nerve block GON migraine headache posterior fossa craniotomy Chiari children adolescent" },
     { name: "Infraorbital nerve block in children (cleft lip)", region: "paed", page: "paediatric-infraorbital.html", also: "children infant cleft lip V2 infraorbital foramen face" },
     { name: "Suprazygomatic maxillary nerve block in children (cleft palate)", region: "paed", page: "paediatric-maxillary.html", also: "children infant cleft palate V2 pterygopalatine fossa suprazygomatic" },
     { name: "Caudal epidural block in children", region: "paed", page: "paediatric-caudal.html", also: "caudal sacral hiatus children infant hypospadias circumcision hernia" },
