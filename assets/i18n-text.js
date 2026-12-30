@@ -1,6 +1,7 @@
 /* NORA² page text translations, keyed by the English wording.
    Order of languages: fr, es, de, it, tr, sv, ta, pt, ar. To translate another piece of text, add a line with the exact English wording. */
 window.NORA_TEXT = {
+"Ankle, foot and toe blocks": ["Blocs de la cheville, du pied et des orteils", "Bloqueos del tobillo, el pie y los dedos del pie", "Blockaden an Sprunggelenk, Fuß und Zehen", "Blocchi della caviglia, del piede e delle dita del piede", "Ayak bileği, ayak ve ayak parmağı blokları", "Blockader vid fotled, fot och tår", "கணுக்கால், பாதம் மற்றும் கால்விரல் தடுப்புகள்", "Bloqueios do tornozelo, do pé e dos dedos do pé", "إحصار أعصاب الكاحل والقدم وأصابع القدم"],
 
 "Low and high doses in the European guideline": ["Doses faibles et élevées dans la recommandation européenne", "Dosis bajas y altas en la guía europea", "Niedrige und hohe Dosen in der europäischen Leitlinie", "Dosi basse e alte nella linea guida europea", "Avrupa kılavuzunda düşük ve yüksek dozlar", "Låga och höga doser i den europeiska riktlinjen", "ஐரோப்பிய வழிகாட்டுதலில் குறைந்த மற்றும் அதிக அளவுகள்", "Doses baixas e altas na recomendação europeia", "الجرعات المنخفضة والعالية في الدليل الإرشادي الأوروبي"],
 "Low dose:": ["Dose faible :", "Dosis baja:", "Niedrige Dosis:", "Dose bassa:", "Düşük doz:", "Låg dos:", "குறைந்த அளவு:", "Dose baixa:", "الجرعة المنخفضة:"],
