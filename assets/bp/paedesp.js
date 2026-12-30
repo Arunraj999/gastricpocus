@@ -33,7 +33,7 @@
       rec: i === 2 ? "strong" : undefined, c: 52,
       x: "A bright line with rounded corners and a dark acoustic shadow beneath. The target is the curved corner facing the needle, deep to erector spinae, not the flat back surface. Depth here: no thoracic ESP depth study in children was found, so the drawing uses a paravertebral one, which put a point just in front of the process at about 1.2 cm at 5 kg. The back surface is drawn about 2 mm shallower, a thickness not measured.",
       hit: ["Bone contact: transverse process", "The tip touches the transverse process. Withdraw a fraction so that the tip lies just off the bone, deep to erector spinae, then inject a small volume and watch the muscle lift."] }; }
-  var NOTE = "Draft awaiting review. The drawing on the right is an original illustration of an infant's back, not an ultrasound image; no 3D model is shown on children's pages. Its depths and proportions are illustrative except where the page cites a measurement.";
+  var NOTE = "Draft awaiting review. The drawing on the right is an original illustration of an infant's back, not an ultrasound image. Its depths and proportions are illustrative except where the page cites a measurement.";
   var ESM = "iliocostalis thoracis|longissimus thoracis|spinalis thoracis|semispinalis thoracis|multifidus";
   var RECLAB = { strong: ["Name on the scan", "name on the scan"], weak: ["Worth finding", "worth finding"] };
   var STIM = "There is no nerve to find, so a nerve stimulator has no end point here. None of the paediatric studies read for this page used one.";
@@ -43,13 +43,13 @@
   var ROOTS = "Roots and muscle supply: standard anatomy (Gray's Anatomy)";
   var ESP_STIM = { none: true,
     compartment: "the erector spinae plane: the fascial plane between the deep surface of erector spinae and the transverse process, deep to the muscle and superficial to the superior costotransverse ligament and the paravertebral space (ASRA-ESRA nomenclature, ref 18)",
-    muscles_affected: ["Erector spinae (iliocostalis, longissimus, spinalis) and multifidus at the injected levels, through the dorsal rami, which the block reaches consistently", "Intercostal muscles at the injected levels, through the ventral rami, which the block reaches variably"],
+    muscles_affected: ["Erector spinae (iliocostalis, longissimus, spinalis) and multifidus at the injected levels, through the dorsal rami, which the block reaches more consistently than the ventral rami", "Intercostal muscles at the injected levels, through the ventral rami, which the block reaches variably"],
     note: "No twitch is sought: the end point is the fluid lifting erector spinae off the transverse process and spreading along the plane. None of the paediatric studies read for this page used a nerve stimulator. In adults, electrical stimulation through the needle has been described: segmental twitches of the paraspinal muscles, from the dorsal rami, suggested that the tip lay in the erector spinae compartment and not deeper; this is unvalidated and has not been studied in children (ref 58). A twitch of the intercostal muscles, the response sought in nerve-stimulator-guided paravertebral blocks (adult sources, see the paravertebral page), would mean the tip had passed through the superior costotransverse ligament into the paravertebral space: too deep for this block. Weakness of the back muscles after the block is not measured in children (ref 16). Roots: dorsal and ventral rami of T3 to T7 for a T5 injection, from standard anatomy.",
     sources: ["ref:18", "ref:58", "ref:16", "ref:3", "ref:25", ROOTS] };
   var PRESS = "No study has measured opening injection pressure for this block in children. Withdraw until the tip is clear of the nerve before injecting";
   var REFUSE = "No study has measured injection pressure for this block in children. The tip is against a nerve: withdraw slightly before injecting.";
   /* the dose step: study volume, with the sources that differ named on screen (Dr Mohanraj, 6 Dec 2026) */
-  var DOSE = "Aspirate, then give the rest slowly: 0.5 mL/kg, 2.5 mL at 5 kg, the volume used in the paediatric studies. Sources differ: 0.5 mL/kg of bupivacaine 0.25% is 1.25 mg/kg, above the ESRA–ASRA range of 0.25 to 0.75 mg/kg for fascial plane blocks and at the top of the 0.2 to 0.5 mL/kg per side that ESPA gives for rectus sheath and TAP blocks; neither names this block. It is inside the 2.5 mg/kg maximum of APAGBI and RA-UK.";
+  var DOSE = "Aspirate, then give the rest slowly: 0.5 mL/kg, 2.5 mL at 5 kg, the volume used in the paediatric studies. Sources differ: 0.5 mL/kg of bupivacaine 0.25% is 1.25 mg/kg, above the ESRA–ASRA range of 0.25 to 0.75 mg/kg for fascial plane blocks and at the top of the 0.2 to 0.5 mL/kg per side that ESPA gives for rectus sheath and TAP blocks; neither names this block. It is inside the 2.5 mg/kg maximum of APAGBI and RA-UK. This site's maximum is 2 mg/kg for all injections together, so 0.5 mL/kg of 0.25% on both sides (2.5 mg/kg) passes it at every weight.";
   var DR3 = { cap: "Dorsal ramus: back muscles and the skin of the back", who: "T5 dorsal ramus → erector spinae and the skin beside the spine", re: ESM, view: { body: "thorback" },
     mus: ["Erector spinae (iliocostalis, longissimus, spinalis)", "Multifidus and semispinalis"], palsy: "the back muscles and the skin beside the spine at this level." };
   var VR3 = { cap: "Ventral ramus: intercostal nerve", who: "T5 ventral ramus → intercostal muscles and the skin of the chest wall", re: "external intercostal", view: { body: "thorback" },
@@ -58,7 +58,7 @@
     level: ["Erector spinae plane, T5, one side", "A fascial plane block: no nerve is targeted directly. The injectate lifts erector spinae off the transverse process and spreads along the plane.", 1] };
   var COVER = {
     derm: { T3: "part", T4: "part", T5: "part", T6: "part", T7: "part" },
-    dermL: [["T4–T6, back", "Skin beside the spine on the injected side: dorsal rami, consistently reached", "yes"], ["T3–T7, front", "Chest wall in front: ventral rami, reached in most studies but variably", "part"],
+    dermL: [["T4–T6, back", "Skin beside the spine on the injected side: dorsal rami, reached more consistently than the front", "yes"], ["T3–T7, front", "Chest wall in front: ventral rami, reached in most studies but variably", "part"],
       ["T3, T7", "The outer segments: depend on the spread", "part"], ["Other side", "Needs a second block", "no"]],
     groups: [{ re: ESM, k: 6 }],
     myoTitle: "Motor effects at the injected levels",
@@ -102,7 +102,7 @@
       tp(0), tp(1), tp(2), tp(3),
       { id: "dr", t: "nerve", n: "Dorsal ramus of T5", l: "DR", k: "circle", cx: 470, cy: 231, r: 5, lx: 470, ly: 220, bright: 1, target: 1, c: 16,
         m: "The paraspinal muscles, the back of the spine and the skin of the back", s: "No twitch is sought: a fascial plane block",
-        x: "Passes back between the transverse processes into erector spinae. The dorsal rami are consistently reached by the block.", r3: DR3 },
+        x: "Passes back between the transverse processes into erector spinae. The block reaches the dorsal rami more consistently than the ventral rami.", r3: DR3 },
       { id: "vr", t: "nerve", n: "Ventral ramus of T5 (intercostal nerve)", l: "VR", k: "circle", cx: 470, cy: 255, r: 5, lx: 492, ly: 258, wrong: 1, c: 16,
         m: "The intercostal muscles and the skin of the chest wall at this level", s: "No twitch is sought: a fascial plane block",
         x: "In the paravertebral space, deep to the superior costotransverse ligament. The block reaches it in most studies, but variably.",
@@ -186,7 +186,7 @@
         hit: ["Bone contact: transverse process", "The tip touches the transverse process. Withdraw a fraction so that the tip lies just off the bone, deep to erector spinae, then inject a small volume and watch the muscle lift."] },
       { id: "dr", t: "nerve", n: "Dorsal ramus of T5 (branches)", l: "DR", k: "circle", cx: 214, cy: 209, r: 3.5, lx: 214, ly: 198, bright: 1, target: 1, c: 16,
         m: "The paraspinal muscles, the back of the spine and the skin of the back", s: "No twitch is sought: a fascial plane block",
-        x: "Its branches pass backwards between and over the transverse processes into erector spinae. The dorsal rami are consistently reached by the block.", r3: DR3 },
+        x: "Its branches pass backwards between and over the transverse processes into erector spinae. The block reaches the dorsal rami more consistently than the ventral rami.", r3: DR3 },
       { id: "vr", t: "nerve", n: "Ventral ramus of T5 (intercostal nerve)", l: "VR", k: "circle", cx: 372, cy: 262, r: 5, lx: 372, ly: 280, wrong: 1, c: 16,
         m: "The intercostal muscles and the skin of the chest wall at this level", s: "No twitch is sought: a fascial plane block",
         x: "Lateral to the transverse process, deep to the intercostal muscles, just above the pleura. The block reaches it in most studies, but variably.",
