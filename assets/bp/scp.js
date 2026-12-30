@@ -277,7 +277,7 @@
       { to: "L-4", say: "The tip is in the posterior cervical space, under the edge of sternocleidomastoid, beside the branches of the plexus. The prevertebral layer is beneath: stay above it.", hold: 3200 },
       { say: "Inject against low pressure. The fluid spreads between sternocleidomastoid and the prevertebral layer.", inject: 1, vol: 10, hold: 4000 },
       { say: "On MRI, contrast after an intermediate block came close to the phrenic nerve in 14 of 15 patients, yet diaphragm movement fell far less than after a deep block.", hold: 4400 },
-      { say: "Now try it yourself: push through the prevertebral layer to feel the second pop and see what lies beneath, then withdraw.", hold: 3400 }
+      { say: "Now try it yourself: push through the prevertebral layer to see an overshoot. Do not inject there. Withdraw above it.", hold: 3400 }
     ]
   };
 })();
