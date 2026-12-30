@@ -291,7 +291,7 @@ window.NORA = {
     { name: "Cervical erector spinae plane block", region: "head", page: "cervical-erector-spinae.html", also: "cervical ESP posterior cervical spine surgery" },
     /* On the site but not in his inventory (sympathetic block): */
     { name: "Stellate ganglion block", region: "head", page: "stellate-ganglion.html", also: "SGB sympathetic Horner cervical sympathetic chain C6 complex regional pain syndrome PTSD arrhythmia" },
-    { name: "Paediatric regional anaesthesia: introduction and body map", region: "paed", page: "paediatric-ra.html", also: "children child infant neonate paediatric pediatric body map dosing" },
+    { name: "Paediatric regional anaesthesia: introduction", region: "paed", page: "paediatric-ra.html", also: "children child infant neonate paediatric pediatric dosing blocks by region" },
     { name: "Scalp nerve blocks in children", region: "paed", page: "paediatric-scalp.html", also: "scalp block craniotomy craniosynostosis supraorbital supratrochlear auriculotemporal zygomaticotemporal head pins neurosurgery children infant" },
     { name: "Greater and lesser occipital nerve blocks in children", region: "paed", page: "paediatric-occipital.html", also: "occipital nerve block GON migraine headache posterior fossa craniotomy Chiari children adolescent" },
     { name: "Ear and neck nerve blocks in children", region: "paed", page: "paediatric-ear-neck.html", also: "great auricular nerve block superficial cervical plexus intermediate cervical plexus otoplasty ear surgery tympanomastoid mastoid cochlear implant thyroid torticollis central line vagus auricular branch children infant" },
