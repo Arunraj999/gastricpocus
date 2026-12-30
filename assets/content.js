@@ -304,6 +304,7 @@ window.NORA = {
     { name: "Epidural analgesia in children", region: "paed", page: "paediatric-epidural.html", also: "lumbar thoracic epidural catheter children infant" },
     { name: "Erector spinae plane block in children", region: "paed", page: "paediatric-esp.html", also: "ESP scoliosis spinal fusion children" },
     { name: "Paravertebral block in children", region: "paed", page: "paediatric-paravertebral.html", also: "PVB thoracic paravertebral children" },
+    { name: "Chest wall blocks in children", region: "paed", page: "paediatric-chest-wall.html", also: "serratus anterior plane block parasternal intercostal plane transversus thoracis pectointercostal PECS interpectoral pectoserratus intercostal nerve block cryoablation nerve freezing sternotomy thoracotomy thoracoscopy Nuss pectus excavatum coarctation cardiac surgery rib fracture children" },
     { name: "Abdominal wall blocks in children", region: "paed", page: "paediatric-abdominal-wall.html", also: "TAP rectus sheath ilioinguinal iliohypogastric quadratus lumborum QL children" },
     { name: "Penile block in children", region: "paed", page: "paediatric-penile.html", also: "dorsal penile nerve circumcision hypospadias subpubic children" },
     { name: "Supraclavicular, infraclavicular and costoclavicular blocks in children", region: "paed", page: "paediatric-clavicular.html", also: "brachial plexus elbow humerus forearm hand fracture catheter supraclavicular infraclavicular costoclavicular children infant" },
