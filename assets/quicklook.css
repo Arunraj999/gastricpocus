@@ -45,6 +45,17 @@
 .ql-big b{font-family:var(--display);font-weight:800;font-size:2.8rem;line-height:1}.ql-card input[type=range]{width:100%;height:44px;accent-color:#7FE3D8;margin:0}
 .ql-two>.mid{box-shadow:inset 4px 0 0 #F0A81C}.ql-two>.go{box-shadow:inset 4px 0 0 #1FA698}
 @media (max-width:560px){.ql-two{grid-template-columns:minmax(0,1fr)}}
+.ql-out{display:grid;gap:12px}.ql-out table{font-size:.95rem}
+.ql-sum{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;margin:4px 0 0}
+.ql-reach{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ql-reach li{display:grid;grid-template-columns:22px minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:center;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.05);max-width:none}
+.ql-reach li small{display:block;color:#B9C8E8;font-size:.88rem;line-height:1.4}.ql-reach em{font-style:normal}
+.ql-reach i{width:20px;height:20px;border-radius:50%;border:2px solid #6D83B8;box-sizing:border-box}
+.ql-reach .s1 i{border-color:#C98500;background:linear-gradient(90deg,#C98500 50%,transparent 50%)}.ql-reach .s2 i{border-color:#1FA698;background:#1FA698}
+.ql-reach .s0 strong{color:#B9C8E8;font-weight:600}.ql-note{display:grid;gap:8px;border-top:1px solid var(--hair);padding-top:12px}.ql-note:empty{display:none}
+@media (max-width:560px){.ql-reach li{grid-template-columns:22px minmax(0,1fr)}.ql-reach em{grid-column:2}}
+.ql-calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}.ql-calc label span{font-weight:600}.ql-calc label b{font-size:1.3rem;font-variant-numeric:tabular-nums}.ql-calc>p{grid-column:1/-1}.ql-calc .ql-sum{font-size:2.4rem;line-height:1.1}
+@media (max-width:560px){.ql-calc{grid-template-columns:minmax(0,1fr)}}
 /* comparison */
 .ql-comp td:first-child,.ql-comp th:first-child{position:sticky;left:0;background:#12306F;font-weight:700;min-width:140px;z-index:1}
 .ql-comp td{line-height:1.5}
@@ -82,3 +93,6 @@
 @media (max-width:560px){.ql-keys{grid-template-columns:minmax(0,1fr)}.ql-bar{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.ql-fill{transition:none}}
 @media print{.ql-bar,.ql-tabs,.ql-step{display:none}.ql-case[hidden],.ql-opts .fb[hidden]{display:block!important}}
+
+@media (min-width:761px) and (max-width:1100px){.ql-comp th,.ql-comp td{padding:12px 10px}.ql-comp td:first-child,.ql-comp th:first-child{min-width:112px}}
+.ql-order{list-style:none;counter-reset:o;display:grid;gap:7px;margin:0 0 12px;padding:0}.ql-order li{counter-increment:o;display:flex;align-items:center;gap:11px;margin:0;font-weight:700}.ql-order li::before{content:counter(o);flex:none;width:30px;height:30px;border-radius:50%;background:#1FA698;color:#06302B;display:grid;place-items:center;font-size:.92rem;font-weight:800}
