@@ -41,7 +41,7 @@
 .ql-units{display:grid;gap:4px;grid-template-columns:repeat(var(--c,10),minmax(0,1fr));max-width:340px}
 .ql-units i{aspect-ratio:1;border-radius:50%;background:#48609C}.ql-units i.on{background:#C98500}.ql-units i.ok{background:#1FA698}
 .ql-tab{border-top:1px solid var(--hair);padding-top:8px}.ql-tab summary{cursor:pointer;color:#B9C8E8;font-size:.9rem;font-weight:600;min-height:32px}
-.ql-tab table{font-size:.9rem;margin-top:8px}.ql-tab th,.ql-tab td{padding:8px 10px}
+.ql-tab{overflow-x:auto;-webkit-overflow-scrolling:touch}.ql-tab table{font-size:.9rem;margin-top:8px}.ql-tab th,.ql-tab td{padding:8px 10px}
 .ql-big b{font-family:var(--display);font-weight:800;font-size:2.8rem;line-height:1}.ql-card input[type=range]{width:100%;height:44px;accent-color:#7FE3D8;margin:0}
 .ql-two>.mid{box-shadow:inset 4px 0 0 #F0A81C}.ql-two>.go{box-shadow:inset 4px 0 0 #1FA698}
 @media (max-width:560px){.ql-two{grid-template-columns:minmax(0,1fr)}}
