@@ -87,7 +87,7 @@
       groups: [],
       myoTitle: "Motor block: none intended",
       myo: [["Phrenic", "Diaphragm", "Phrenic nerve, beneath the prevertebral layer", "no"], ["C5–6", "Shoulder abduction, elbow flexion", "Upper trunk, beneath the prevertebral layer", "no"]],
-      myoNote: "The supraclavicular nerves are sensory. Diaphragm movement was not measured in the descriptive study of this injection. With an intermediate cervical plexus block of 5 mL and a clavipectoral block, none of 20 patients had hemidiaphragmatic paralysis. When a modified longitudinal injection in the intermediate plane was used to improve this block in volunteers, complete paralysis followed in a third.",
+      myoNote: "The supraclavicular nerves are sensory. Diaphragm movement was not measured in the descriptive study of this injection. With an intermediate cervical plexus block of 5 mL and a clavipectoral block, none of 20 patients had hemidiaphragmatic paralysis as defined by the trial. When a modified longitudinal injection in the intermediate plane was used to improve this block in volunteers, complete paralysis followed in a third.",
       osteo: [["Clavicle: upper and front surfaces, whole length", "yes", 3], ["Clavicle: lower and back surfaces", "no", 3], ["Sternoclavicular joint", "yes", 3], ["Acromioclavicular joint (shared with the lateral pectoral nerve)", "part", 3]],
       bones: { "right clavicle": "part" },
       view: { body: "neck" }, peel: { c: [-90, -40, 1380], r: 250, rg: "neck" },

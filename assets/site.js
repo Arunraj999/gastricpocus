@@ -379,7 +379,7 @@
     miniQuiz($("#home-quiz"), [
       { q: "A small nerve is seen inside the middle scalene during an interscalene scan. It is most often the:", o: ["Long thoracic nerve", "Dorsal scapular nerve", "Suprascapular nerve", "Phrenic nerve"], a: 1, w: "The dorsal scapular nerve in 77% of cases; the long thoracic nerve in 23%." + rc(8) },
       { q: "Placing 20 mL of local anaesthetic 4 mm outside the brachial plexus sheath changed hemidiaphragmatic paresis from 90% to:", o: ["71%", "45%", "21%", "5%"], a: 2, w: "21%, with similar analgesia at 24 hours." + rc(10) },
-      { q: "Compared with interscalene block, the superior trunk block produced hemidiaphragmatic paralysis in:", o: ["4.8%", "21%", "45%", "71.4%"], a: 0, w: "4.8% against 71.4% in a randomised trial of 126 patients." + rc(5) }
+      { q: "Compared with interscalene block, the superior trunk block produced complete hemidiaphragmatic paralysis in:", o: ["4.8%", "21%", "45%", "71.4%"], a: 0, w: "4.8% against 71.4% in a randomised trial of 126 patients." + rc(5) }
     ], "interscalene.html");
     sono($("#hero-sono"), "interscalene.html");
     var rt = $("#region-tiles");
