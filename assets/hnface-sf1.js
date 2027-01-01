@@ -1,5 +1,7 @@
 /* The turning face: the skin nerves of the face, scalp and neck on photographs of one man.
-   Sixteen fixed views. On every view the same layers, locked together: photograph, coloured skin areas, nerves, numbers, and (on eight views) the skull behind.
+   Sixteen fixed views. On every view the same layers, locked together: photograph, coloured skin areas, nerves, numbers.
+   Skin only: the pack has no view with "skull": true, so the fade control (Skin, Half, Skull and the slider) is not put on the page, its hint stays empty, and fade() and the fade option do nothing.
+   The skull code below is kept as it was and runs only for a pack whose views say "skull": true (skull picture k and nerves-on-skull layer m per view).
    Self-contained: no library. Loads only its own files from media/model3d/hn/head_sf1/fig/ (figure.json, then the pictures of one view at a time).
    Use:  import { mountFaceSF1 } from './assets/hnface-sf1.js';  mountFaceSF1(document.getElementById('face-sf1'));
    Options: { v: cache key, view: 0..15, fade: 0..1, select: '6' | '6a', labels: true, areas: true }                                                   */
@@ -100,7 +102,7 @@ export async function mountFaceSF1(host, opts = {}) {
   const stops = [['Skin', 0], ['Half', 0.5], ['Skull', 1]].map(([t, val]) => { const b = el('button', 'sf1-btn', t); b.type = 'button'; b.onclick = () => setFade(val); return b; });
   fadeBox.append(stops[0], range, stops[1], stops[2]);
   const bLab = el('button', 'sf1-btn', 'Numbers'), bAr = el('button', 'sf1-btn', 'Areas'); bLab.type = bAr.type = 'button';
-  const hint = el('p', 'sf1-hint'); bar.append(fadeBox, bLab, bAr, hint);
+  const hint = el('p', 'sf1-hint'), anySkull = D.views.some(v => v.skull); if (anySkull) bar.append(fadeBox); bar.append(bLab, bAr, hint);
   const cap = el('p', 'sf1-cap', esc(D.caption)); main.append(stage, bar, cap);
   const card = el('div', 'sf1-card'); card.setAttribute('aria-live', 'polite'); side.append(card);
   notes.innerHTML = D.notes.map(n => '<p>' + esc(n) + '</p>').join('') + '<p>' + esc(D.credit) + '</p><p class="st">' + esc(D.status) + '</p>';
@@ -148,7 +150,7 @@ export async function mountFaceSF1(host, opts = {}) {
     skin.style.opacity = String(1 - t); cNerveS.style.opacity = String(1 - sstep(0.5, 1, t)); cNerveK.style.opacity = String(sstep(0, 0.5, t)); cSkull.style.opacity = t > 0 ? '1' : '0'; names.style.opacity = String(sstep(0.55, 0.9, t));
     range.value = Math.round(fade * 100); range.disabled = !can; stops[1].disabled = stops[2].disabled = !can;
     stops.forEach((b, j) => b.setAttribute('aria-pressed', String(Math.abs(fade - [0, 0.5, 1][j]) < 0.02)));
-    hint.textContent = can ? '' : 'Turn to the front, a side or the back to fade from the skin to the skull.';
+    hint.textContent = can || !anySkull ? '' : 'Turn to the front, a side or the back to fade from the skin to the skull.';
   }
   function place() {
     if (!cur) return; const sw = stage.clientWidth || W, wide = sw >= 600, S = selCodes(), selN = sel ? items.get(sel).nerve : 0; labels.textContent = ''; names.textContent = ''; stage.classList.toggle('narrow', !wide);
