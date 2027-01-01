@@ -18,6 +18,13 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=102">
 <script data-goatcounter="https://regionalanesthesia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+.hnfigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.hnfigs a{display:block;font-weight:800;font-size:17px;line-height:1.25;color:#fff;background:#16305f;border:2px solid #4a6aa8;border-radius:14px;padding:14px 10px;min-height:64px;text-align:center;text-decoration:none}
+.hnfigs a small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:3px}
+.hnfigs a:hover{border-color:#F4B63F}.hnfigs a:focus-visible{outline:3px solid #F4B63F;outline-offset:2px}
+@media (max-width:760px){.hnfigs{grid-template-columns:1fr}.hnfigs a{font-size:16px;min-height:52px;padding:9px 6px}}
+</style>
 </head>
 <body data-page="block">
 <div id="site-header"></div>
@@ -43,11 +50,18 @@
 </div></div></section>
 
 <section id="figure" class="band ink"><div class="wrap">
+<nav class="hnfigs" aria-label="The two figures"><a href="#figure">The skull and its openings<small>Rotating 3D</small></a><a href="#face-nerves">Skin nerves of the face, scalp and neck<small>Areas, numbered nerves and their blocks</small></a></nav>
 <div class="head"><p class="eyebrow"><span class="dot"></span>Figure 1 &middot; rotating 3D</p><h2>The skull, its openings and the trigeminal nerve</h2><p class="lede">Drag the skull to turn it. Choose a view to open the bone along V1, V2 or V3. Each ring marks an opening, or a place where a nerve passes into or out of the bone, and the panel says what passes through it.</p></div>
 <div id="hn-skull"><p class="note" style="color:#C9D5EE">The rotating skull needs JavaScript and WebGL. The table below gives the same openings in words.</p></div>
 <p class="note" style="margin-top:14px;color:#C9D5EE">Illustrative 3D model for teaching, built from an adult skull. Openings are widened slightly so that they can be seen. The names of constructed structures carry the words "constructed from published anatomy"; they are listed below with their sources. Part of the course of the lingual, posterior ethmoidal and facial nerves is also set from published measurements. Their names carry the words "course set from published measurements". The end of the anterior ethmoidal nerve is set at its foramen.</p>
 </div></section>
 <script type="module">import { mountSkull } from './assets/hnskull.js?v=3'; var host = document.getElementById('hn-skull'); var keep = host ? host.innerHTML : ''; if (host) { host.textContent = ''; Promise.resolve().then(function () { return mountSkull(host); }).catch(function () { if (!host.querySelector('.hs-load')) host.innerHTML = keep; }); }</script>
+
+<section id="face-nerves" class="band ink"><div class="wrap">
+<div class="head"><p class="eyebrow"><span class="dot"></span>Figure 2 &middot; turning figure</p><h2>The skin nerves of the face, scalp and neck</h2><p class="lede">Drag the head, or use the arrows, to turn it in sixteen steps. Each colour family is the skin of one group of nerves. Press a number, a nerve or a name in the list to see that nerve and the skin it supplies; the cards name selected blocks. In the front, side and back views the skin fades to the skull, where the nerves of the face leave their openings.</p></div>
+<div id="face-sf1"><p class="note" style="color:#C9D5EE">This figure needs JavaScript. The table below gives the openings of the skull in words.</p></div>
+</div></section>
+<script type="module">import { mountFaceSF1 } from './assets/hnface-sf1.js?v=1'; var fhost = document.getElementById('face-sf1'); var fkeep = fhost ? fhost.innerHTML : ''; if (fhost) { fhost.textContent = ''; Promise.resolve().then(function () { return mountFaceSF1(fhost, { v: '1' }); }).catch(function () { fhost.innerHTML = fkeep; }); }</script>
 
 <section><div class="wrap">
 <div class="head"><p class="eyebrow"><span class="dot"></span>Core</p><h2>Openings of the skull and their contents</h2><p class="lede">The first six open onto the face and the temple, where their nerves reach the skin.</p></div>
