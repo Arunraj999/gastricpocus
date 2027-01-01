@@ -248,14 +248,14 @@ window.NORA = {
     { name: "Intercostal nerve block", region: "chest", page: "intercostal-nerve.html" },
     { name: "Transversus abdominis plane (TAP) block", region: "abdo", page: "tap.html" },
     { name: "Subcostal TAP block", region: "abdo", page: "subcostal-tap.html" },
-    { name: "Rectus sheath block", region: "abdo", page: "" },
+    { name: "Rectus sheath block", region: "abdo", page: "rectus-sheath.html" },
     { name: "Quadratus lumborum block", region: "abdo", page: "quadratus-lumborum.html" },
     { name: "Ilioinguinal and iliohypogastric block", region: "abdo", page: "ilioinguinal-iliohypogastric.html", also: "hernia" },
     { name: "Spinal anaesthesia", region: "axial", page: "spinal-anaesthesia.html" },
-    { name: "Lumbar epidural", region: "axial", page: "" },
-    { name: "Thoracic epidural", region: "axial", page: "" },
+    { name: "Lumbar epidural", region: "axial", page: "lumbar-epidural.html" },
+    { name: "Thoracic epidural", region: "axial", page: "thoracic-epidural.html" },
     { name: "Combined spinal-epidural", region: "axial", page: "combined-spinal-epidural.html", also: "CSE" },
-    { name: "Neuraxial ultrasound", region: "axial", page: "" },
+    { name: "Neuraxial ultrasound", region: "axial", page: "neuraxial-ultrasound.html" },
     /* Head and neck: one row per entry of his head-to-toe inventory, chapter 1 (1.01 to 1.29, 19 Dec 2026), in his order.
        page = the live page that teaches it (its own page, or a section of a wider page). "" = named only, or not yet on the site. */
     { name: "Head and neck anatomy: introduction (skull, foramina and nerves in 3D)", region: "head", page: "head-neck-anatomy.html", also: "introduction relevant anatomy skull foramina trigeminal ganglion V1 V2 V3 ophthalmic maxillary mandibular nerve exits" },
